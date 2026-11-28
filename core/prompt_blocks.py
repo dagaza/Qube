@@ -32,6 +32,7 @@ from core.memory_filters import (
     COMPOSER_WEB_EMPTY_SUFFIX,
     RETRIEVAL_INSUFFICIENT_SUFFIX,
     LIBRARY_INSUFFICIENT_SUFFIX,
+    LIBRARY_EMPTY_SUFFIX,
     MEMORY_INSUFFICIENT_SUFFIX,
     LIBRARY_AND_MEMORY_INSUFFICIENT_SUFFIX,
     CHAT_FOLLOW_UP_WEB_EMPTY_SUFFIX,
@@ -235,6 +236,7 @@ def build_prompt_blocks(
     retrieval_insufficient: bool = False,
     library_insufficient: bool = False,
     memory_insufficient: bool = False,
+    library_sources_empty: bool = False,
     prior_web_empty_follow_up: bool = False,
     scientific_medical_disclaimer: bool = False,
     financial_disclaimer: bool = False,
@@ -324,6 +326,12 @@ def build_prompt_blocks(
             suffixes.append(LIBRARY_INSUFFICIENT_SUFFIX)
         else:
             suffixes.append(MEMORY_INSUFFICIENT_SUFFIX)
+    elif library_sources_empty:
+        # V85: an @library search that returned nothing searched the user's
+        # documents, not the web. D57's line, not the web-empty wording.
+        no_sources = True
+        persona = _BASE_PERSONA
+        suffixes.append(LIBRARY_EMPTY_SUFFIX)
     elif explicit_web_empty_results:
         no_sources = True
         persona = _BASE_PERSONA

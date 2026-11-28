@@ -41,6 +41,7 @@
 - **Memory:** "What did we decide last time?" and other recall questions asked after a conversation on another subject search your memories and documents again. They were treated as chat follow-ups and recalled only your preferences.
 - **Follow-ups:** After "Who wrote Pride and Prejudice?", "When did she die?" is no longer rewritten to "When did Pride and Prejudice die?": "he" and "she" are left alone when the earlier question asked who made a work.
 - **Follow-ups:** A question that refers to itself ("How much is the deposit and how is it protected?") no longer carries the previous conversation's subject into the web search.
+- **Library / Help:** An `@library` search that finds nothing now says your documents don't cover the question, instead of saying a web search failed, and your next message is no longer treated as following a failed web search. `@help` keeps its own "no matching help" line when internet is on. Both now show "Searching your documents..." or "Searching Qube help..." instead of "Searching the Web...", and the WEB indicator stays off.
 
 ## [1.3.60] - 2026-11-25
 

@@ -277,9 +277,11 @@ from core.rag_trigger_routing import (
     apply_custom_rag_trigger_route,
     matches_custom_rag_trigger,
 )
+from core.assistant_activity import HELP_SEARCH_STATUS, LIBRARY_SEARCH_STATUS
 from core.composer_attachments import (
     attachment_summary,
     build_referenced_conversation_context,
+    composer_tool_searches_web,
     is_web_composer_tool,
     resolve_attachment_routing,
 )
@@ -3663,8 +3665,16 @@ class LLMWorker(QThread):
                 auto_web
                 or (live_web and not hard_web and not force_web and not manual_web)
             )
-            self.web_search_active.emit(True, via_direct, via_hybrid)
-            self.status_update.emit("🌐 Searching the Web...")
+            _search_tool = str(getattr(self, "_composer_knowledge_tool", "") or "").lower()
+            if composer_tool_searches_web(_search_tool):
+                self.web_search_active.emit(True, via_direct, via_hybrid)
+                self.status_update.emit("🌐 Searching the Web...")
+            else:
+                # V85: @library and @help search Qube's own documents; the WEB
+                # indicator stays off and the status names what is searched.
+                self.status_update.emit(
+                    HELP_SEARCH_STATUS if _search_tool == "help" else LIBRARY_SEARCH_STATUS
+                )
 
             search_target = SearchTargetResult(
                 resolved_retrieval.web_text,
@@ -3881,7 +3891,9 @@ class LLMWorker(QThread):
                 and getattr(_web_outcome.bundle, "sufficiency", "") == "insufficient"
             ):
                 self.status_update.emit("🔎 Sources found, none relevant enough")
-                self.web_search_outcome_hint.emit("Sources found, none relevant enough")
+                if composer_tool_searches_web(_search_tool):
+                    # The hint is the WEB indicator's tooltip (V85).
+                    self.web_search_outcome_hint.emit("Sources found, none relevant enough")
             elif (
                 _search_outcome is not None
                 and _search_outcome.fallback_from
@@ -4402,6 +4414,10 @@ class LLMWorker(QThread):
                     canonical_id=canonical_id,
                     session_id=self.session_id,
                 )
+            elif composer_tool == "library":
+                # V85: @library searched the user's documents, not the web; the
+                # system prompt carries D57's line (library_sources_empty).
+                pass
             elif not retrieval_insufficient:
                 tool_context += (
                     "\n[WEB SEARCH: No live results were returned for this query. "
@@ -4410,8 +4426,12 @@ class LLMWorker(QThread):
                     "Do NOT invent facts or emit [W] citations without sources.]\n"
                 )
 
+        _composer_tool_now = str(getattr(self, "_composer_knowledge_tool", "") or "").lower()
+        # V85: an empty @library or @help turn searched Qube's own documents,
+        # so it is not an empty web search (nor one for the next turn to recall).
         explicit_web_empty_results = bool(
             web_search_attempted
+            and composer_tool_searches_web(_composer_tool_now)
             and not retrieval_insufficient
             and not all_ui_sources
             and self.mcp_internet_enabled
@@ -4447,6 +4467,9 @@ class LLMWorker(QThread):
             composer_tool == "finance" and not all_ui_sources and not retrieval_insufficient
         )
         help_sources_empty = composer_tool == "help" and not all_ui_sources
+        library_sources_empty = (
+            composer_tool == "library" and not all_ui_sources and not retrieval_insufficient
+        )
         composer_help_attached = composer_tool == "help"
         _evidence_bundle = getattr(self, "_turn_evidence_bundle", None)
         if _evidence_bundle is not None:
@@ -4946,6 +4969,7 @@ class LLMWorker(QThread):
             retrieval_insufficient=retrieval_insufficient,
             library_insufficient=library_insufficient,
             memory_insufficient=memory_insufficient,
+            library_sources_empty=library_sources_empty,
             prior_web_empty_follow_up=prior_web_empty_follow_up,
             scientific_medical_disclaimer=scientific_medical_disclaimer,
             financial_disclaimer=financial_disclaimer,

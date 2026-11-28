@@ -5,6 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
+# V85: @library and @help search Qube's own documents, not the web.
+LIBRARY_SEARCH_STATUS = "📚 Searching your documents..."
+HELP_SEARCH_STATUS = "📖 Searching Qube help..."
+
 
 class AssistantActivity(str, Enum):
     """Canonical assistant activity for tray + status UI."""
@@ -128,6 +132,8 @@ def _is_assistant_working_message(msg_upper: str) -> bool:
     if msg_upper.startswith(("WORKING", "THINKING", "GENERATING", "SYNTHESIZING")):
         return True
     if msg_upper.startswith("DEEP RESEARCH"):
+        return True
+    if msg_upper in (LIBRARY_SEARCH_STATUS.upper(), HELP_SEARCH_STATUS.upper()):
         return True
     return "SEARCHING" in msg_upper and "WEB" in msg_upper
 
