@@ -1,0 +1,133 @@
+{
+ "corpus": "citation_grounding_v2_shipped_models",
+ "pairs": 497,
+ "counts": {
+  "cited:partial": 80,
+  "cited:supported": 401,
+  "cited:unsupported": 16
+ },
+ "default_mode": "sentence/window",
+ "modes": {
+  "sentence/head": {
+   "auc_supported_vs_unsupported": 0.927,
+   "auc_any_support_vs_unsupported": 0.915,
+   "auc_cited_only": 0.927,
+   "spearman": 0.36,
+   "spearman_cited_only": 0.36,
+   "cited_below_-2": {
+    "flagged": 59,
+    "unsupported": 11,
+    "partial": 14,
+    "supported": 34,
+    "recall_unsupported": 0.688
+   },
+   "cited_below_0": {
+    "flagged": 88,
+    "unsupported": 13,
+    "partial": 23,
+    "supported": 52,
+    "recall_unsupported": 0.812
+   },
+   "cited_below_2": {
+    "flagged": 126,
+    "unsupported": 14,
+    "partial": 32,
+    "supported": 80,
+    "recall_unsupported": 0.875
+   }
+  },
+  "sentence/window": {
+   "auc_supported_vs_unsupported": 0.956,
+   "auc_any_support_vs_unsupported": 0.943,
+   "auc_cited_only": 0.956,
+   "spearman": 0.431,
+   "spearman_cited_only": 0.431,
+   "cited_below_-2": {
+    "flagged": 37,
+    "unsupported": 11,
+    "partial": 9,
+    "supported": 17,
+    "recall_unsupported": 0.688
+   },
+   "cited_below_0": {
+    "flagged": 58,
+    "unsupported": 13,
+    "partial": 20,
+    "supported": 25,
+    "recall_unsupported": 0.812
+   },
+   "cited_below_2": {
+    "flagged": 90,
+    "unsupported": 14,
+    "partial": 28,
+    "supported": 48,
+    "recall_unsupported": 0.875
+   }
+  },
+  "span/head": {
+   "auc_supported_vs_unsupported": 0.857,
+   "auc_any_support_vs_unsupported": 0.841,
+   "auc_cited_only": 0.857,
+   "spearman": 0.322,
+   "spearman_cited_only": 0.322,
+   "cited_below_-2": {
+    "flagged": 48,
+    "unsupported": 7,
+    "partial": 10,
+    "supported": 31,
+    "recall_unsupported": 0.438
+   },
+   "cited_below_0": {
+    "flagged": 74,
+    "unsupported": 9,
+    "partial": 16,
+    "supported": 49,
+    "recall_unsupported": 0.562
+   },
+   "cited_below_2": {
+    "flagged": 117,
+    "unsupported": 11,
+    "partial": 29,
+    "supported": 77,
+    "recall_unsupported": 0.688
+   }
+  },
+  "span/window": {
+   "auc_supported_vs_unsupported": 0.909,
+   "auc_any_support_vs_unsupported": 0.888,
+   "auc_cited_only": 0.909,
+   "spearman": 0.405,
+   "spearman_cited_only": 0.405,
+   "cited_below_-2": {
+    "flagged": 27,
+    "unsupported": 7,
+    "partial": 5,
+    "supported": 15,
+    "recall_unsupported": 0.438
+   },
+   "cited_below_0": {
+    "flagged": 46,
+    "unsupported": 9,
+    "partial": 14,
+    "supported": 23,
+    "recall_unsupported": 0.562
+   },
+   "cited_below_2": {
+    "flagged": 83,
+    "unsupported": 11,
+    "partial": 25,
+    "supported": 47,
+    "recall_unsupported": 0.688
+   }
+  }
+ },
+ "latency_default": {
+  "turns": 151,
+  "p50_ms": 38.7,
+  "p95_ms": 221.9,
+  "max_ms": 381.9,
+  "pairs_p50": 3,
+  "pairs_max": 10,
+  "texts_max": 52
+ }
+}
