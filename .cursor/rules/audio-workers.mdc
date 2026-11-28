@@ -17,6 +17,9 @@ globs: workers/*_worker.py, core/audio_utils.py, core/wakeword_manager.py, core/
 - TTS must support:
   - chunked streaming output
   - frequent interrupt checks between chunks
+  - **Micro-chunking:** `TTSWorker` writes each synthesized PCM block in 4096-byte segments (about 85 ms at 24 kHz, 16-bit mono) and checks `_interrupt_tts` before every segment, so barge-in stops playback without blocking in `stream.write()`.
+
+- **Temporal gate:** every recording (after a wakeword trigger or push-to-talk) starts with a deaf window: `AudioListenerWorker._record_until_silence` ignores the first `DELAY_BUFFER = 0.50` s, so the speaker buffers clear and the assistant does not transcribe its own echo.
 
 - System must support:
   - immediate "barge-in" cancellation
