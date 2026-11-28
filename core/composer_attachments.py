@@ -140,6 +140,16 @@ _WEB_COMPOSER_TOOLS = frozenset(
 )
 
 
+# V85: these tools search Qube's own documents (the library, the help docs) on
+# the WEB route's pipeline, but never the web.
+_LOCAL_CORPUS_COMPOSER_TOOLS = frozenset({"library", "help"})
+
+
+def composer_tool_searches_web(tool_id: str) -> bool:
+    """False for ``@library`` and ``@help``: an empty result there is not an empty web search."""
+    return (tool_id or "").strip().lower() not in _LOCAL_CORPUS_COMPOSER_TOOLS
+
+
 def is_web_composer_tool(tool_id: str) -> bool:
     tool = (tool_id or "").strip().lower()
     if tool in _WEB_COMPOSER_TOOLS:

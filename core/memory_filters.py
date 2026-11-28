@@ -561,6 +561,20 @@ LIBRARY_INSUFFICIENT_SUFFIX: str = (
     "from their documents."
 )
 
+# V85: an @library search that returned nothing at all (no candidate, or no
+# reranker and nothing kept). D57's line, without the claim that passages
+# were found. The web was not searched, so nothing may say it was.
+LIBRARY_EMPTY_SUFFIX: str = (
+    " IMPORTANT: Qube searched the user's documents for this question and found "
+    "nothing that addresses it, so no document sources are provided. Your first "
+    "sentence MUST say that their documents don't cover this (for example: "
+    "\"Your documents don't cover this.\"). Do NOT say the search failed, that you "
+    "cannot access their files, or that you searched the web. Do NOT emit bracket "
+    "citation tokens such as [1], [2], or [W]. You may then answer from general "
+    "knowledge, labelled clearly as general knowledge and not as something from "
+    "their documents."
+)
+
 # Plan S35 (D57): the memory-recall gate found saved memories but kept none.
 MEMORY_INSUFFICIENT_SUFFIX: str = (
     " IMPORTANT: Qube searched the user's saved memories for this question and "
