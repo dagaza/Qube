@@ -1,26 +1,24 @@
 ---
-description: Strict constraints for the RAG engine, memory ingestion, routing, and asynchronous background workers.
-globs: rag/*.py, mcp/*.py, workers/ingestion_worker.py, workers/enrichment_worker.py, workers/memory_*_worker.py, workers/sidecar_llm_worker.py, core/memory_*.py, core/retrieval_fusion.py, core/sidecar_*.py, core/auxiliary_cognition.py, core/cognition_prompt_adapter.py, core/dual_query_retrieval.py, core/source_digest.py
+description: Strict constraints for the RAG engine, knowledge retrieval (reranker, sufficiency gate, no-source wording), memory ingestion, routing, and asynchronous background workers.
+globs: rag/*.py, rag/backends/*.py, mcp/*.py, workers/intent_router.py, workers/llm_worker.py, workers/ingestion_worker.py, workers/enrichment_worker.py, workers/memory_*_worker.py, workers/sidecar_llm_worker.py, workers/deep_research_worker.py, core/memory_*.py, core/retrieval_fusion.py, core/retrieval_budget.py, core/sidecar_*.py, core/auxiliary_cognition.py, core/cognition_prompt_adapter.py, core/dual_query_retrieval.py, core/source_digest.py, core/prompt_blocks.py, core/composer_attachments.py, core/citation_grounding.py, core/discourse_query.py, core/discourse_subject.py, core/answer_type_llm.py, core/query_slots_llm.py, core/embedding_modes.py, core/embedding_models.py, core/router_centroid_install.py, core/knowledge/web_retrieval.py, core/knowledge/ranking/*.py, core/knowledge/library_memory_eval.py
 ---
 
 ### RAG Constraints & Embedder Stability
 - **Disk-Native Priority:** LanceDB is the mandated storage engine. Do not use FAISS or entirely in-memory stores.
 
-- **Vulkan + CPU Fallback Architecture:** The `EmbeddingModel` MUST probe hardware on boot. Attempt `n_gpu_layers=-1` (Vulkan) first for GPU acceleration. If it fails due to missing drivers, automatically fall back to `n_gpu_layers=0` (CPU mode).
+- **Embedder backends:** `rag/embedder.py` `EmbeddingModel` uses fastembed (`rag/backends/fastembed_backend.py`) by default, with the model of the active Settings embedding mode (`core/embedding_modes.py`): Fast `BAAI/bge-small-en-v1.5` (384), Balanced `jinaai/jina-embeddings-v2-small-en` (512), Power `BAAI/bge-large-en-v1.5` (1024). A GGUF embedder runs only as a validated custom override (`core/embedding_models.resolve_active_gguf_path()`).
 
-- **Sequential Embedding (Bug Bypass):** Due to known batching bugs in `llama.cpp` for lists of strings, `embedder.py` must process chunks sequentially. Hard-cap text string lengths (e.g., `[:25000]`) before passing to the engine to prevent `llama_decode returned -1` crashes.
+- **GGUF override (Vulkan + CPU fallback, sequential):** `rag/backends/gguf_backend.py` MUST try `n_gpu_layers=-1` (Vulkan) first and fall back to `n_gpu_layers=0` (CPU) when GPU init fails. Because of llama.cpp's batching bugs for lists of strings, it embeds one text at a time.
 
-- **Conversational Memory (The Amnesia Fix):** To persist context across turns, retrieved RAG data must be injected into the SQLite message history as a system role block labeled --- RAG MEMORY ---
+- **Embed length cap:** every embedded text goes through `rag/embed_utils.truncate_for_embed` (`MAX_EMBED_CHARS = 2400`); the help-corpus seed uses the same cap. Never pass massive raw strings to an embedding backend.
 
-- **Dynamic System Prompts:** The system prompt must be built dynamically. RAG-specific instructions (citations, strict document scope) should only be injected if the RAG engine is actually enabled for that specific turn to prevent "System Prompt Tunnel Vision."
+- **Sources are per message, not injected history:** the sources of a reply are saved on its message row (`messages.sources_json`) for the UI. Retrieved passages are NOT written into the chat history; a follow-up turn retrieves again (see "Follow-ups and history" below).
 
-- **TTS Micro-Chunking:** To ensure instant voice cut-off during barge-in, the TTSWorker must slice audio chunks into microscopic segments (approx. 4096 bytes / 85ms) and check for the _interrupt_tts flag between every segment to prevent thread-blocking during stream.write().
+- **Dynamic System Prompts:** the system prompt is built per turn by `core/prompt_blocks.build_prompt_blocks`. Citation instructions are added only when the turn has sources; each no-source case gets its own suffix from `core/memory_filters.py` (see "No-source wording"). This prevents "System Prompt Tunnel Vision."
 
-- **The Temporal Gate:** Every voice recording session must implement a ~0.75s "Deaf Window" immediately following a wakeword trigger to allow hardware speaker buffers to clear and prevent the AI from transcribing its own echo.
+- **Pure Python Semantic Chunking:** `rag/chunker.py` slices documents with paragraph/sentence overlap (`DEFAULT_CHUNK_SIZE = 1500`, `DEFAULT_OVERLAP = 150`) before embedding.
 
-- **Pure Python Semantic Chunking:** Documents must be sliced using paragraph/sentence overlap logic (max ~1500 chars) before embedding. Never pass massive, multi-page raw strings to the C++ engine.
-
-- **Strict Database Schema & Absolute Paths:** `rag/store.py` must enforce the correct vector dimension for the active embedding mode (384 Fast / 512 Balanced / 1024 Power). It must use absolute `Path(__file__).resolve()` routing to prevent "Ghost Database" relative-path bugs. Include auto-healing logic to `drop_table` if a dimension mismatch is detected.
+- **Store path and dimension:** `rag/store.py` takes its path from `core.paths.default_lancedb_dir()` (never a path relative to the working directory or to `__file__`). It checks the table's vector dimension against the active embedding mode; on a mismatch it only sets `dim_mismatch`. Rebuilding is explicit (`recreate_for_dim(dim)`, followed by re-embedding); never drop the table automatically.
 
 - **Worker Telemetry Contract:**
   - Workers emitting router decisions (LLMWorker, Cognitive Router) must provide telemetry signals with consistent keys.
@@ -32,18 +30,19 @@ globs: rag/*.py, mcp/*.py, workers/ingestion_worker.py, workers/enrichment_worke
 
 ### Memory System Contract (ABSOLUTE)
 
-- Memory is stored in **LanceDB only** and must remain schema-stable.
-- Allowed columns in memory table:
+- Memory is stored in **LanceDB only**, in the same table as documents, and must remain schema-stable.
+- Columns:
   - `text` (JSON-encoded payload string)
   - `vector` (embedding ndarray)
-  - `source` (must be namespaced string: `qube_memory::<category>`)
+  - `source` (namespaced string: `qube_memory::<tier>::<category>`; pre-T3.4 rows are migrated to `qube_memory::legacy::<category>` by `core/memory_source_migration.py`)
   - `chunk_id` (integer, always present, usually `0`)
-- ❌ DO NOT introduce new schema fields (e.g. `type`, `strength`, `cluster`) unless the schema migration is explicitly performed in `rag/store.py`.
+  - `meta_json` (added by `rag/store.py` `_ensure_meta_json_column`)
+- ❌ DO NOT introduce new schema fields (e.g. `type`, `strength`, `cluster`) unless the schema migration is explicitly performed in `rag/store.py`. New memory attributes go in the JSON payload inside `text` (see Memory v7.1).
 
 - Memory entries must be:
   - atomic (single fact per entry)
   - durable (non-transient conversational noise must be excluded)
-  - bounded (max length enforced before insertion)
+  - bounded (`EnrichmentWorker.MAX_FACT_LENGTH = 300`, enforced before insertion)
 
 ---
 
@@ -56,9 +55,9 @@ globs: rag/*.py, mcp/*.py, workers/ingestion_worker.py, workers/enrichment_worke
   - UI thread
 
 - Memory extraction must:
-  - use last N messages from SQLite (bounded context window)
+  - use a bounded window of recent messages from SQLite
   - rely on LLM structured output (JSON array preferred)
-  - tolerate malformed LLM output (robust JSON extraction required)
+  - tolerate malformed LLM output (robust JSON extraction required, `_extract_json_facts`)
 
 - JSON extraction MUST be defensive:
   - LLM output is untrusted
@@ -66,8 +65,8 @@ globs: rag/*.py, mcp/*.py, workers/ingestion_worker.py, workers/enrichment_worke
   - system must never crash on malformed JSON
 
 - Deduplication rules:
-  - vector similarity search is required before insertion
-  - similarity threshold must be strictly enforced
+  - vector similarity search is required before insertion (`DUPLICATE_DISTANCE_THRESHOLD = 0.22`, L2 over normalised vectors; token-set Jaccard is the fast path)
+  - the threshold must be strictly enforced
   - fallback behavior must be "skip on uncertainty" (no blocking writes)
 
 ---
@@ -80,11 +79,11 @@ Memory system supports 3 logical behaviors:
    - if no semantically similar memory exists
 
 2. **Skip Duplicate**
-   - if fact is semantically identical (above similarity threshold)
+   - if fact is semantically identical (within the duplicate distance)
 
 3. **Replace / Reinforce**
    - if contradiction is detected OR repeated fact strengthens confidence
-   - replacement MUST preserve schema integrity (`text`, `vector`, `source`, `chunk_id`)
+   - replacement MUST preserve schema integrity (all columns above)
 
 ❗ IMPORTANT:
 - Memory updates must NEVER silently create duplicate conflicting facts
@@ -95,14 +94,19 @@ Memory system supports 3 logical behaviors:
 
 ### RAG Retrieval Rules
 
-- RAG is scoped strictly to:
-  - document sources
-  - memory sources (`qube_memory::%`)
+- **Scopes are separate:**
+  - `rag_search` (`mcp/rag_tool.py`) searches documents only. It drops memory rows (`_exclude_memory_results`, `MEMORY_SOURCE_PREFIX`) and the help corpus (`_exclude_help_corpus_results`).
+  - `memory_search` (`mcp/memory_tool.py`) searches memories.
+  - The help docs (`qube/documentation/`) are searched only through `@help`.
 
-- Retrieval MUST enforce:
-  - max context character budget (`MAX_MEMORY_CHARS`)
-  - max result cap (`MAX_MEMORY_RESULTS`)
-  - similarity filtering before injection
+- Memory retrieval MUST enforce:
+  - max context character budget (`MAX_MEMORY_CHARS = 2000`)
+  - max result cap (`MAX_MEMORY_RESULTS = 5`)
+  - relevance filtering before injection (next rule)
+
+- **Relevance (D55, D56):** when the cross-encoder is enabled and on disk, unscoped library search (`rag_search`) and memory recall (`memory_search`) keep what `core/knowledge/ranking/library_memory_gate.gate_passages` keeps, at `keep = -6.0` (`LIBRARY_THRESHOLDS`, `MEMORY_RECALL_THRESHOLDS`), in place of the distance floors. `gate_passages` returns `None` when the reranker is unavailable; the caller then falls back to the floors. Scoped searches use the floors (`SOFT_DISTANCE_CUTOFF = 0.85` for memory). A memory is scored in the first person ("The user's" → "My", "The user" → "I"/"me"), in the scored text only; the prompt and the sources show the memory as stored.
+
+- **Search text (S36):** library and memory search use `retrieval_text` from `core/discourse_query.py`: a follow-up resolved to its subject (`retrieval_rewrite_reason`: `subject`, `prior_question` or `none`), never an LLM-written query.
 
 - Retrieved memory MUST:
   - be formatted into UI-safe structure:
@@ -121,9 +125,45 @@ Memory system supports 3 logical behaviors:
 
 ---
 
+### Knowledge Retrieval Pipeline (CRITICAL)
+
+The plan and its findings (V-rows) and decisions (D-rows) live in `docs/knowledge_retrieval_followups.md`. Read the relevant rows before changing any rule below.
+
+- **One pipeline:** `core/knowledge/web_retrieval.run_web_retrieval` serves the web, the composer tools, and `@library` / `@help` (service `internal_corpus`, on the WEB route). It returns the turn's `EvidenceBundle`, with its sufficiency.
+
+- **Cross-encoder reranker (S3):** `core/knowledge/ranking/rerank.py` (`Xenova/ms-marco-MiniLM-L-6-v2`, `DEFAULT_TEXT_CHARS = 800`, `DEFAULT_MAX_ROWS = 40`). It is on by default (`get_knowledge_reranker_enabled()`), but only takes effect when the model is on disk. When it cannot run, it reports a reason (`SKIP_DISABLED`, `SKIP_MODEL_MISSING`, `SKIP_NON_ENGLISH`, …) and the existing order stands. A reranker failure MUST never fail a turn.
+
+- **Sufficiency gate (S4):** `core/knowledge/ranking/sufficiency.assess_sufficiency` sets `sufficient | partial | insufficient | none`. An `insufficient` bundle keeps no sources. The status says "Sources found, none relevant enough", and the prompt gets the insufficient suffix. Never cite a source the gate dropped.
+
+- **No-source wording (D57, D70):** each case has its own suffix in `core/memory_filters.py`, chosen in `build_prompt_blocks`:
+  - library, candidates found but none relevant: `LIBRARY_INSUFFICIENT_SUFFIX` ("Your documents don't cover this.");
+  - library, nothing at all: `LIBRARY_EMPTY_SUFFIX` (the same line, without claiming passages were found);
+  - memory recall, none relevant: `MEMORY_INSUFFICIENT_SUFFIX` ("I don't have that saved."); both at once: `LIBRARY_AND_MEMORY_INSUFFICIENT_SUFFIX`;
+  - other services, sources found but none relevant: `RETRIEVAL_INSUFFICIENT_SUFFIX`;
+  - `@help`, `@legal`, `@finance`, nothing found: `HELP_SOURCES_EMPTY_SUFFIX`, `LEGAL_SOURCES_EMPTY_SUFFIX`, `FINANCE_SOURCES_EMPTY_SUFFIX`;
+  - a real web search, nothing usable: `EXPLICIT_WEB_EMPTY_SUFFIX` / `COMPOSER_WEB_EMPTY_SUFFIX`.
+
+  `@library` and `@help` search Qube's own documents, never the web: `core/composer_attachments.composer_tool_searches_web()` is False for them. So they never get web-empty wording, the "[WEB SEARCH…]" note or the next turn's `CHAT_FOLLOW_UP_WEB_EMPTY_SUFFIX`. Their status is `LIBRARY_SEARCH_STATUS` / `HELP_SEARCH_STATUS` (`core/assistant_activity.py`), and they never light the WEB indicator or set its outcome tooltip. When internet is off and the route wanted the web, the prompt gets `WEB_CAPABILITY_DISABLED_SUFFIX` (`web_capability_blocked`), not a silent chat answer.
+
+- **Observe-only signals (never change what a turn keeps or says):**
+  - `[RerankShadow]` (S34, D48, `core/knowledge/ranking/library_memory_shadow.py`): scores the library and recall candidates on a daemon thread after the reply. It logs scores and counts only, never the question, passage text or file names.
+  - Citation grounding (S11, `core/citation_grounding.py`): logs whether cited claims are supported; it never rewrites or suppresses a reply (D69: no prompt change).
+  - Answer type (S30, `core/answer_type_llm.py`) and follow-up slots (S9, `core/query_slots_llm.py`): shadow mode. The sidecar never writes a search query; code composes it and validates any subject against the conversation.
+
+- **Follow-ups and history:**
+  - Follow-up subjects come from `core/discourse_subject.py` / `core/discourse_query.py` (S27, S28).
+  - The history is fitted to the context window in tokens by `core/retrieval_budget.fit_history_to_token_budget` with `history_token_budget` (S17).
+  - The ids of the messages it drops go to the v7 salvage (D26; off by default).
+
+- **Evaluation:** `core/knowledge/library_memory_eval.py` with `eval/` fixtures. Corpus hashes use LF line endings (V88). Labelled sets and baselines are frozen: never edit a stored result to make a test pass.
+
+- **Privacy in new log lines and fixtures:** a new retrieval log line carries scores, counts and reasons, not the question, passages or file names (as `[RerankShadow]` does). Fixtures use generic text only; adapters send the generic contact `local@qube.app`.
+
+---
+
 ### Memory v7.1 — Exposure Telemetry, Consolidation & Promotion (CRITICAL)
 
-All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB columns. FIFO caps apply (`retrieval_days` max 16). No schema migration in `rag/store.py`.
+All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB columns. FIFO caps apply (`retrieval_days` max 16, `MAX_RETRIEVAL_DAYS`). No schema migration in `rag/store.py`.
 
 #### Usage telemetry drain
 
@@ -132,9 +172,9 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 
 #### Consolidation worker (deterministic, no LLM)
 
-- **`MemoryConsolidationWorker`** (6 h, batch 15, jitter): scores context/knowledge rows via **`core/memory_consolidation.should_stage_for_consolidation`**; writes `consolidation_score`, `consolidation_hints`, `consolidation_staged_at`.
+- **`MemoryConsolidationWorker`** (6 h, batch 15, start jitter 3–9 min): scores context/knowledge rows via **`core/memory_consolidation.should_stage_for_consolidation`**; writes `consolidation_score`, `consolidation_hints`, `consolidation_staged_at`.
 - **NEVER auto-promote, NEVER auto-delete** — same invariant as reflection.
-- Gated by **`get_enable_memory_consolidation()`** (default True). Settings signal: `memory_consolidation_changed`.
+- Gated by **`get_enable_memory_consolidation()`** (**default False**). Settings signal: `memory_consolidation_changed`.
 
 #### Promotion worker (opt-in)
 
@@ -145,8 +185,8 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 
 #### Retrieval polish
 
-- **`apply_mmr`**: normalize scores to `[0, 1]` before MMR; keep near-duplicate skip at similarity ≥ 0.85.
-- **`mcp/memory_tool`**: probe FTS for `_score`/`score`; use **`fuse_weighted_scores`** when present, else **`fuse_ranked_results`**.
+- **`apply_mmr`** (`core/memory_retrieval_policy.py`): normalize scores to `[0, 1]` before MMR; keep near-duplicate skip at similarity ≥ 0.85.
+- **`mcp/memory_tool`**: probe FTS for `_score`/`score` (`_fts_has_score_metadata`); use **`fuse_weighted_scores`** when present, else **`fuse_ranked_results`** (`core/retrieval_fusion.py`).
 
 #### Preference policy (presentation vs factual)
 
@@ -154,7 +194,6 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 - **Inferred** prefs: `~/.qube/user_profile.json` via `core/user_profile.py` (written by enrichment when `preference_kind=presentation`).
 - **Merge**: `core/preference_policy.resolve_preference_policy()` — session > explicit > inferred.
 - **Application**: tool-layer query augmentation + `core/preference_formatters.format_web_snippets`; thin system hint via `PREFERENCE_APPLICATION_SUFFIX`; CHAT semantic injection skips presentation LanceDB rows (`exclude_presentation_preferences`).
-- **Web veto UX**: when router picks WEB but internet disabled, `web_capability_blocked` → `WEB_CAPABILITY_DISABLED_SUFFIX` (not silent NONE chat).
 
 #### Memory Manager explainability
 
@@ -163,41 +202,33 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 
 #### Test surface (must stay green)
 
-`tests/test_memory_usage_drain.py`, `test_memory_promotion.py`, `test_memory_consolidation.py`, `test_memory_insights.py`, `test_memory_mmr_decay.py`, `test_memory_hybrid_search.py`, `test_episode_daily_rollup.py`, `test_preference_policy.py`, `test_preference_inference.py`, `test_preference_formatters.py`, `test_web_veto_fallback.py`, plus existing v7 memory tests.
+- Memory: `tests/test_memory_usage_drain.py`, `test_memory_promotion.py`, `test_memory_consolidation.py`, `test_memory_insights.py`, `test_memory_mmr_decay.py`, `test_memory_hybrid_search.py`, `test_episode_daily_rollup.py`, `test_preference_policy.py`, `test_preference_inference.py`, `test_preference_formatters.py`, `test_web_veto_fallback.py`, plus existing v7 memory tests.
+- Knowledge retrieval: `tests/test_knowledge_sufficiency.py`, `test_prompt_blocks.py`, `test_help_routing.py`, `test_composer_attachments.py`, `test_citation_grounding.py`, and the plan's stage tests (`tests/test_s<N>_*.py` for S8–S41, `test_d26_memory_salvage.py`, `test_v85_library_empty_wording.py`).
 
 ---
 
 ### Intent Routing Rules (CRITICAL FOR LATENCY)
 
-- Semantic Intent Router (`intent_router.py`) must remain:
-  - centroid-based or lightweight scoring system
-  - mathematically deterministic (Cosine Similarity)
-  - fast (<10ms target)
+- **One router on the chat path:** `LLMWorker` routes with `CognitiveRouterV4.route(...)` (`mcp/cognitive_router.py`, `USE_COGNITIVE_ROUTER = True`).
+  - Explicit overrides come first: an explicit file search → `rag`, a narrative recap → `memory`.
+  - With no embedding, the route is `none`.
+  - `mcp/router.py` (`SemanticRetrievalRouter`) is legacy and not imported anywhere. Do not wire it back in.
 
-- Cognitive Router (`cognitive_router.py`) is permitted to be adaptive:
-  - dynamically shifts thresholds based on system load, latency, and intent drift
-  - acts as a higher-level orchestrator above the deterministic semantic baseline
+- **Centroids:** `workers/intent_router.py` provides `EmbeddingCache` and `build_centroid`. `core/router_centroid_install.py` uses them to build the recall and chat centroids, with cosine similarity over L2-normalised vectors. Its `IntentRouter` class is not on the chat path. Centroid scoring must stay deterministic and fast (<10ms target).
 
 - Router MUST NOT:
   - execute tools
   - perform multi-step planning
-  - invoke LLM calls
+  - invoke LLM calls (the sidecar never chooses a route)
   - construct DAGs
 
-- Routing output must be:
-  - single decision (CHAT | RAG | WEB | MEMORY)
-  - with confidence score
+- Routing output: one route of `none | web | hybrid | rag | memory`, with `top_score` and `confidence_margin`, plus the tier keys below.
 
-- If confidence is low OR margin is small:
-  → MUST default to CHAT (safety fallback)
+- Low confidence and small margins:
+  - when the top embedding-sourced score is below `MIN_CONFIDENCE_FLOOR` (under the Tier 2 conditions), the route is downgraded to `none` (chat);
+  - when the runner-up is the other retrieval lane within `AMBIGUITY_MARGIN`, and itself clears the floor, the route is upgraded to `hybrid` (both lanes), not chat.
 
-#### **Cognitive Router Update**
-
-- Cognitive Router Introduction:
-  - A new router layer, "Cognitive Router," has been added to improve multi-strategy prompt handling.
-  - Legacy router remains active for backwards compatibility and fallback.
-  - The Cognitive Router evaluates inputs with multiple scoring dimensions (CHAT, RAG, MEMORY, TOOL) and outputs a routing summary for telemetry purposes.
-  - Must emit routing decisions asynchronously via PyQt signals; UI must only consume these signals.
+- Routing decisions reach the UI asynchronously through PyQt signals (`router_telemetry_updated(summary, tuner_state)`, `routing_debug_record_added`); the UI only consumes them.
 
 #### **CognitiveRouterV4 — Tiered Architecture (CRITICAL)**
 
@@ -267,8 +298,8 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 #### **Router Telemetry Rules**
 
 - Router Telemetry:
-  - All routing decisions, per-worker latency, and tuner states must be exposed to the UI via signals.
-  - Telemetry includes:
+  - All routing decisions, per-worker latency, and tuner states must be exposed to the UI via signals (`router_telemetry_updated(summary, tuner_state)`).
+  - Telemetry (`mcp/router_telemetry.py`) includes:
     - route_distribution (counts per path)
     - total_requests
     - avg_latency_ms
@@ -280,18 +311,17 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 
 #### **Router Dashboard Rules**
 
-- Router Dashboard (Telemetry View): 
-  - Displays both legacy and cognitive router metrics. 
-  - Sections: 
-    1. System Health (CPU, RAM, GPU) 
-    2. Pipeline Latency (STT, TTFT, TTS) 
-    3. Cognitive Router Telemetry: 
-       - Total requests routed 
-       - Distribution per routing path (CHAT, RAG, MEMORY, TOOL) 
-       - Sensitivity tuning metrics 
-  - Must only update via connected PyQt signals. 
-  - UI elements showing "..." indicate missing telemetry signals. 
-  - Labels must dynamically update on signal emission; no polling. 
+- Router Dashboard (`ui/router_dashboard.py`) and Telemetry View (`ui/views/telemetry_view.py`):
+  - Sections:
+    1. System Health (CPU, RAM, GPU)
+    2. Pipeline Latency (STT, TTFT, TTS)
+    3. Cognitive Router Telemetry:
+       - Total requests routed
+       - Distribution per routing path
+       - Sensitivity tuning metrics
+  - Must only update via connected PyQt signals.
+  - UI elements showing "..." indicate missing telemetry signals.
+  - Labels must dynamically update on signal emission; no polling.
   - All new fields must match telemetry dictionary keys exactly to prevent UI failure
 - Keep routing-debug regression pins (including `tests/test_routing_debug.py` and `tests/test_cognitive_router_trace.py`) green when extending telemetry/debug payload shapes.
 
@@ -302,7 +332,6 @@ All v7.1 fields are **JSON payload keys inside `text`** — never new LanceDB co
 When writing or modifying Qube's internal routing, tool use, or agentic logic, you must strictly enforce the following execution tiers to protect hardware constraints:
 
 #### Tier 1 — Instant Response
-...
 - direct LLM response
 - no tools
 - no blocking operations
@@ -321,6 +350,8 @@ When writing or modifying Qube's internal routing, tool use, or agentic logic, y
 - No DAG execution systems
 - No multi-hop tool chains
 - No recursive planners
+
+The one bounded exception is **Deep research** (`@research`, `core/knowledge/deep_research.py`, run by `workers/deep_research_worker.py` off the chat thread). It is started by the user and runs once: decompose → retrieve each sub-query → merge → report. Each profile caps its sub-queries and budget (`core/knowledge/deep_research_profiles.py`: Standard up to 3 sub-queries, Thorough up to 6, each with a `RetrievalBudget`). Do not add recursion, re-planning or tool chaining to it.
 
 ---
 
@@ -342,16 +373,23 @@ When writing or modifying Qube's internal routing, tool use, or agentic logic, y
   - stop audio streams directly
   - call `.close()` on hardware resources
 
-- **Worker interruption MUST be:**
-  - flag-based (`self._interrupt`, `self.is_running`)
-  - not force-killed
+- **Worker interruption MUST be flag-based, never a force-kill.**
+  - `LLMWorker.cancel_generation()` sets `_cancel_requested`, closes the active stream, and asks the native engine to cancel (`request_cancel_generation()`).
+  - `run()` then finishes through its `finally`.
 
-- **Strict LLM Timeouts:** All requests.post() calls to local LLM providers (e.g., LM Studio/Ollama) MUST include a strict timeout parameter. The stream loop MUST be wrapped in a try...except...finally block to guarantee the emission of response_finished and status_update("Idle"), ensuring the UI unlocks even if the local server crashes mid-stream.
+- **Strict LLM Timeouts:**
+  - Every `requests.post()` call to a local LLM provider (e.g. LM Studio/Ollama) MUST pass `timeout=`. Examples in `workers/llm_worker.py`: `(5, 25)`, `120`, and `(self._STREAM_CONNECT_TIMEOUT, self._STREAM_READ_TIMEOUT)` for the stream.
+  - The turn's `finally` always emits `web_search_active(False, …)` and `response_finished`, and emits `status_update("Idle")` when the turn did not finish successfully. This way the UI unlocks even if the local server crashes mid-stream.
 
 ### Sidecar LLM (Qwen3 1.7B CPU) — assistive cognition only
 
-- **`workers/sidecar_llm_worker.py`** owns the bundled GGUF on a dedicated `QThread` (`n_gpu_layers=0`). **`core/sidecar_llm.py`** + **`core/sidecar_prompts.py`** define per-task contracts.
-- **Workload split:** `EnrichmentWorker` uses `extraction_llm` (primary `LLMWorker`) for atomic fact extraction/salvage; `cognition_llm` (`SidecarLlmClient`) for contradiction judge + episode summaries. `MemoryReflectionWorker` labels via sidecar. Chat titling uses sidecar queue (not the primary model).
+- **`workers/sidecar_llm_worker.py`** owns the bundled GGUF on a dedicated `QThread` (`n_gpu_layers=0`, threads from `core/cpu_threads.sidecar_llama_threads()`, S18). **`core/sidecar_llm.py`** + **`core/sidecar_prompts.py`** define per-task contracts.
+- **Workload split:**
+  - `EnrichmentWorker` uses `extraction_llm` (the primary `LLMWorker`) for atomic fact extraction and salvage.
+  - It uses `cognition_llm` (`SidecarLlmClient`) for the contradiction judge and episode summaries.
+  - `MemoryReflectionWorker` labels via the sidecar (`SidecarTask.reflection_label`).
+  - Chat titling uses the sidecar queue (`enqueue_title`), not the primary model.
+- **Think pre-fill is opt-in per task (S19, S20):** `QWEN3_THINK_PREFILL_TASKS` holds only evaluated tasks (`ingest_blurb`, `episode_summary`); `query_slots` and `answer_type` pre-fill in their own builders. Adding a task, or changing the `<think>` handling or thread counts for every task, needs its own evaluation and an owner decision (a D-row).
 - **Never authoritative:** Sidecar must not choose cognitive routes. Query rewrite (`core/sidecar_query_rewrite.py`) is assistive only — keep `original_query` in telemetry, hybrid-merge retrieval (`core/dual_query_retrieval.py`), user-visible utterance unchanged.
 - **Never block chat:** Foreground rewrite/digest honor `qube.sidecar.foreground_timeout_ms`; on timeout/failure fall back to regex expansion / raw sources.
 - **Memory extraction stays on primary** — do not move JSON fact extraction to the sidecar without explicit product approval.
