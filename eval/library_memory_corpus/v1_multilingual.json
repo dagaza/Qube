@@ -1,0 +1,1501 @@
+{
+  "schema": "qube.library_memory_corpus.v1",
+  "version": 1,
+  "description": "Plan S37 (D73, D76): non-English library and memory cases in German, French, Spanish, Danish and Chinese. Each case is the translation of an S33 case (its twin, in v1_library_memory.json) and runs in a store where three of S33's documents (contents insurance, sourdough notebook, bike service log) and four of its memories are replaced by their translations. Six cases per language ask about the translated material; two ask, in the language, about English documents (cross_lingual). Labels mirror the twin's labels and were written from the texts before any retrieval run. All names, companies and figures are invented, as in S33.",
+  "label_source": "model",
+  "frozen": "2026-11-29",
+  "docs_dirs": [
+    "eval/fixtures/library_memory/docs",
+    "eval/fixtures/library_memory/docs_multilingual"
+  ],
+  "languages": [
+    "de",
+    "fr",
+    "es",
+    "da",
+    "zh"
+  ],
+  "stores": {
+    "lang_de": {
+      "description": "S33's library and memories with three documents and four memories in de in place of their English originals",
+      "language": "de",
+      "docs": [
+        "aerotherm_hx9_manual.md",
+        "bike_service_log.de.md",
+        "contents_insurance_policy.de.md",
+        "cover_crop_soil_study.md",
+        "heron_meeting_notes.md",
+        "household_budget_2026.md",
+        "kestrel_staff_handbook.md",
+        "lease_harbour_street.md",
+        "ledger_api_design.md",
+        "linear_algebra_notes.md",
+        "lisbon_trip_itinerary.md",
+        "millbrook_tramways_history.txt",
+        "osprey_meeting_notes.md",
+        "project_omega_bluejay.md",
+        "sourdough_notebook.de.md"
+      ],
+      "memories": [
+        "mem_metric",
+        "mem_coffee",
+        "mem_bullets",
+        "mem_vegetarian",
+        "mem_rust",
+        "mem_portuguese",
+        "mem_hybrid",
+        "mem_penicillin",
+        "mem_spelling",
+        "mem_quiet_hours",
+        "mem_sister",
+        "mem_landlord",
+        "mem_supervisor",
+        "mem_tomasz",
+        "mem_mother",
+        "mem_manager",
+        "mem_kofi",
+        "mem_installer",
+        "mem_exam",
+        "mem_house_deposit",
+        "mem_lisbon",
+        "mem_ledger_draft",
+        "mem_repaint",
+        "mem_e3_error",
+        "ep_lease",
+        "ep_lisbon",
+        "ep_svd",
+        "ep_sourdough",
+        "ep_ledger",
+        "mem_de_cat",
+        "mem_de_sourdough",
+        "mem_de_bike_commute",
+        "mem_de_insurance_quotes"
+      ]
+    },
+    "lang_fr": {
+      "description": "S33's library and memories with three documents and four memories in fr in place of their English originals",
+      "language": "fr",
+      "docs": [
+        "aerotherm_hx9_manual.md",
+        "bike_service_log.fr.md",
+        "contents_insurance_policy.fr.md",
+        "cover_crop_soil_study.md",
+        "heron_meeting_notes.md",
+        "household_budget_2026.md",
+        "kestrel_staff_handbook.md",
+        "lease_harbour_street.md",
+        "ledger_api_design.md",
+        "linear_algebra_notes.md",
+        "lisbon_trip_itinerary.md",
+        "millbrook_tramways_history.txt",
+        "osprey_meeting_notes.md",
+        "project_omega_bluejay.md",
+        "sourdough_notebook.fr.md"
+      ],
+      "memories": [
+        "mem_metric",
+        "mem_coffee",
+        "mem_bullets",
+        "mem_vegetarian",
+        "mem_rust",
+        "mem_portuguese",
+        "mem_hybrid",
+        "mem_penicillin",
+        "mem_spelling",
+        "mem_quiet_hours",
+        "mem_sister",
+        "mem_landlord",
+        "mem_supervisor",
+        "mem_tomasz",
+        "mem_mother",
+        "mem_manager",
+        "mem_kofi",
+        "mem_installer",
+        "mem_exam",
+        "mem_house_deposit",
+        "mem_lisbon",
+        "mem_ledger_draft",
+        "mem_repaint",
+        "mem_e3_error",
+        "ep_lease",
+        "ep_lisbon",
+        "ep_svd",
+        "ep_sourdough",
+        "ep_ledger",
+        "mem_fr_cat",
+        "mem_fr_sourdough",
+        "mem_fr_bike_commute",
+        "mem_fr_insurance_quotes"
+      ]
+    },
+    "lang_es": {
+      "description": "S33's library and memories with three documents and four memories in es in place of their English originals",
+      "language": "es",
+      "docs": [
+        "aerotherm_hx9_manual.md",
+        "bike_service_log.es.md",
+        "contents_insurance_policy.es.md",
+        "cover_crop_soil_study.md",
+        "heron_meeting_notes.md",
+        "household_budget_2026.md",
+        "kestrel_staff_handbook.md",
+        "lease_harbour_street.md",
+        "ledger_api_design.md",
+        "linear_algebra_notes.md",
+        "lisbon_trip_itinerary.md",
+        "millbrook_tramways_history.txt",
+        "osprey_meeting_notes.md",
+        "project_omega_bluejay.md",
+        "sourdough_notebook.es.md"
+      ],
+      "memories": [
+        "mem_metric",
+        "mem_coffee",
+        "mem_bullets",
+        "mem_vegetarian",
+        "mem_rust",
+        "mem_portuguese",
+        "mem_hybrid",
+        "mem_penicillin",
+        "mem_spelling",
+        "mem_quiet_hours",
+        "mem_sister",
+        "mem_landlord",
+        "mem_supervisor",
+        "mem_tomasz",
+        "mem_mother",
+        "mem_manager",
+        "mem_kofi",
+        "mem_installer",
+        "mem_exam",
+        "mem_house_deposit",
+        "mem_lisbon",
+        "mem_ledger_draft",
+        "mem_repaint",
+        "mem_e3_error",
+        "ep_lease",
+        "ep_lisbon",
+        "ep_svd",
+        "ep_sourdough",
+        "ep_ledger",
+        "mem_es_cat",
+        "mem_es_sourdough",
+        "mem_es_bike_commute",
+        "mem_es_insurance_quotes"
+      ]
+    },
+    "lang_da": {
+      "description": "S33's library and memories with three documents and four memories in da in place of their English originals",
+      "language": "da",
+      "docs": [
+        "aerotherm_hx9_manual.md",
+        "bike_service_log.da.md",
+        "contents_insurance_policy.da.md",
+        "cover_crop_soil_study.md",
+        "heron_meeting_notes.md",
+        "household_budget_2026.md",
+        "kestrel_staff_handbook.md",
+        "lease_harbour_street.md",
+        "ledger_api_design.md",
+        "linear_algebra_notes.md",
+        "lisbon_trip_itinerary.md",
+        "millbrook_tramways_history.txt",
+        "osprey_meeting_notes.md",
+        "project_omega_bluejay.md",
+        "sourdough_notebook.da.md"
+      ],
+      "memories": [
+        "mem_metric",
+        "mem_coffee",
+        "mem_bullets",
+        "mem_vegetarian",
+        "mem_rust",
+        "mem_portuguese",
+        "mem_hybrid",
+        "mem_penicillin",
+        "mem_spelling",
+        "mem_quiet_hours",
+        "mem_sister",
+        "mem_landlord",
+        "mem_supervisor",
+        "mem_tomasz",
+        "mem_mother",
+        "mem_manager",
+        "mem_kofi",
+        "mem_installer",
+        "mem_exam",
+        "mem_house_deposit",
+        "mem_lisbon",
+        "mem_ledger_draft",
+        "mem_repaint",
+        "mem_e3_error",
+        "ep_lease",
+        "ep_lisbon",
+        "ep_svd",
+        "ep_sourdough",
+        "ep_ledger",
+        "mem_da_cat",
+        "mem_da_sourdough",
+        "mem_da_bike_commute",
+        "mem_da_insurance_quotes"
+      ]
+    },
+    "lang_zh": {
+      "description": "S33's library and memories with three documents and four memories in zh in place of their English originals",
+      "language": "zh",
+      "docs": [
+        "aerotherm_hx9_manual.md",
+        "bike_service_log.zh.md",
+        "contents_insurance_policy.zh.md",
+        "cover_crop_soil_study.md",
+        "heron_meeting_notes.md",
+        "household_budget_2026.md",
+        "kestrel_staff_handbook.md",
+        "lease_harbour_street.md",
+        "ledger_api_design.md",
+        "linear_algebra_notes.md",
+        "lisbon_trip_itinerary.md",
+        "millbrook_tramways_history.txt",
+        "osprey_meeting_notes.md",
+        "project_omega_bluejay.md",
+        "sourdough_notebook.zh.md"
+      ],
+      "memories": [
+        "mem_metric",
+        "mem_coffee",
+        "mem_bullets",
+        "mem_vegetarian",
+        "mem_rust",
+        "mem_portuguese",
+        "mem_hybrid",
+        "mem_penicillin",
+        "mem_spelling",
+        "mem_quiet_hours",
+        "mem_sister",
+        "mem_landlord",
+        "mem_supervisor",
+        "mem_tomasz",
+        "mem_mother",
+        "mem_manager",
+        "mem_kofi",
+        "mem_installer",
+        "mem_exam",
+        "mem_house_deposit",
+        "mem_lisbon",
+        "mem_ledger_draft",
+        "mem_repaint",
+        "mem_e3_error",
+        "ep_lease",
+        "ep_lisbon",
+        "ep_svd",
+        "ep_sourdough",
+        "ep_ledger",
+        "mem_zh_cat",
+        "mem_zh_sourdough",
+        "mem_zh_bike_commute",
+        "mem_zh_insurance_quotes"
+      ]
+    }
+  },
+  "memories": [
+    {
+      "id": "mem_metric",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user prefers metric units for distances, weights and temperatures.",
+      "confidence": 0.9,
+      "age_days": 140
+    },
+    {
+      "id": "mem_coffee",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user drinks oat-milk flat whites and avoids dairy milk.",
+      "confidence": 0.85,
+      "age_days": 95
+    },
+    {
+      "id": "mem_bullets",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "preference_kind": "presentation",
+      "content": "The user wants answers as short bullet points rather than long paragraphs.",
+      "confidence": 0.9,
+      "age_days": 60
+    },
+    {
+      "id": "mem_vegetarian",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user follows a vegetarian diet.",
+      "confidence": 0.95,
+      "age_days": 200
+    },
+    {
+      "id": "mem_rust",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user's preferred programming language is Rust, with Python for quick scripts.",
+      "confidence": 0.85,
+      "age_days": 75
+    },
+    {
+      "id": "mem_portuguese",
+      "category": "project",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user is learning Portuguese before the June trip to Lisbon.",
+      "confidence": 0.8,
+      "age_days": 30
+    },
+    {
+      "id": "mem_hybrid",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user lives in Bristol and works hybrid, in the office on Tuesdays and Thursdays.",
+      "confidence": 0.9,
+      "age_days": 120
+    },
+    {
+      "id": "mem_penicillin",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user is allergic to penicillin.",
+      "confidence": 0.95,
+      "age_days": 210
+    },
+    {
+      "id": "mem_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "The user cycles to work on a steel gravel bike.",
+      "confidence": 0.8,
+      "age_days": 90
+    },
+    {
+      "id": "mem_spelling",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "preference_kind": "presentation",
+      "content": "The user prefers British spelling in written documents.",
+      "confidence": 0.85,
+      "age_days": 50
+    },
+    {
+      "id": "mem_quiet_hours",
+      "category": "preference",
+      "subject": "user",
+      "origin": "user_stated",
+      "content": "The user goes to bed around 23:00 and does not want notifications after 22:00.",
+      "confidence": 0.85,
+      "age_days": 40
+    },
+    {
+      "id": "mem_sister",
+      "category": "identity",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "The user's sister Hana is a paediatric nurse in Leeds.",
+      "confidence": 0.9,
+      "age_days": 110
+    },
+    {
+      "id": "mem_landlord",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "document_derived",
+      "content": "The user's landlord is Brightwater Lettings; repairs are reported through their online portal.",
+      "confidence": 0.85,
+      "age_days": 25,
+      "links": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "7.2 The Tenant reports repairs promptly"
+        }
+      ]
+    },
+    {
+      "id": "mem_supervisor",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "Dr. Amara Osei was the user's master's supervisor in soil science.",
+      "confidence": 0.9,
+      "age_days": 180
+    },
+    {
+      "id": "mem_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "The user's cat is called Miso and is twelve years old.",
+      "confidence": 0.95,
+      "age_days": 160
+    },
+    {
+      "id": "mem_tomasz",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "document_derived",
+      "content": "Tomasz leads engineering on Project Heron.",
+      "confidence": 0.8,
+      "age_days": 20
+    },
+    {
+      "id": "mem_mother",
+      "category": "identity",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "The user's mother is called Ruth and her birthday is on 2 August.",
+      "confidence": 0.9,
+      "age_days": 150
+    },
+    {
+      "id": "mem_manager",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "The user's manager at Kestrel Analytics is Joanna Reyes.",
+      "confidence": 0.9,
+      "age_days": 100
+    },
+    {
+      "id": "mem_kofi",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "document_derived",
+      "content": "Kofi runs QA for the Heron app relaunch.",
+      "confidence": 0.75,
+      "age_days": 20
+    },
+    {
+      "id": "mem_installer",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "Greenline Heating installed the heat pump and does its annual service every October.",
+      "confidence": 0.85,
+      "age_days": 70
+    },
+    {
+      "id": "mem_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user is comparing tenant contents insurance quotes before the February renewal.",
+      "confidence": 0.7,
+      "age_days": 12
+    },
+    {
+      "id": "mem_exam",
+      "category": "project",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user is preparing for a linear algebra exam on 9 December.",
+      "confidence": 0.8,
+      "age_days": 8
+    },
+    {
+      "id": "mem_house_deposit",
+      "category": "project",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user is saving for a house deposit of £40,000 by the end of 2028.",
+      "confidence": 0.8,
+      "age_days": 35
+    },
+    {
+      "id": "mem_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user bakes sourdough every week and is experimenting with rye.",
+      "confidence": 0.7,
+      "age_days": 18
+    },
+    {
+      "id": "mem_lisbon",
+      "category": "project",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user is planning a trip to Lisbon from 18 to 23 June 2026.",
+      "confidence": 0.85,
+      "age_days": 22
+    },
+    {
+      "id": "mem_ledger_draft",
+      "category": "project",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user is drafting the rate-limit section of the Ledger API v2 design.",
+      "confidence": 0.75,
+      "age_days": 6
+    },
+    {
+      "id": "mem_repaint",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user wants to repaint the bedroom but needs the landlord's written consent first.",
+      "confidence": 0.7,
+      "age_days": 10
+    },
+    {
+      "id": "mem_e3_error",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "The user's heat pump showed error E3 twice in January.",
+      "confidence": 0.75,
+      "age_days": 28
+    },
+    {
+      "id": "ep_lease",
+      "category": "episode",
+      "content": "Session summary: we reviewed the Harbour Street lease, focusing on the break clause (earliest exit 31 August 2026) and whether the cat needs a pet deposit (it does not, but the carpets must be professionally cleaned at check-out).",
+      "age_days": 14,
+      "topics": [
+        "lease",
+        "break clause",
+        "pets"
+      ],
+      "turn_count": 9
+    },
+    {
+      "id": "ep_lisbon",
+      "category": "episode",
+      "content": "Session summary: we planned the Lisbon itinerary, moved the Sintra day trip to Saturday and booked the fado evening for Monday.",
+      "age_days": 9,
+      "topics": [
+        "lisbon",
+        "itinerary"
+      ],
+      "turn_count": 12
+    },
+    {
+      "id": "ep_svd",
+      "category": "episode",
+      "content": "Session summary: we worked through singular value decomposition practice questions and the Eckart–Young theorem for the exam.",
+      "age_days": 4,
+      "topics": [
+        "svd",
+        "exam"
+      ],
+      "turn_count": 15
+    },
+    {
+      "id": "ep_sourdough",
+      "category": "episode",
+      "content": "Session summary: we diagnosed a dense sourdough crumb with big holes at the top; the conclusion was underproofing, so the next bake gets a longer bulk ferment.",
+      "age_days": 17,
+      "topics": [
+        "sourdough",
+        "crumb"
+      ],
+      "turn_count": 7
+    },
+    {
+      "id": "ep_ledger",
+      "category": "episode",
+      "content": "Session summary: we drafted the Ledger API pagination and idempotency text and decided on cursor pagination with 24-hour idempotency keys.",
+      "age_days": 2,
+      "topics": [
+        "ledger api",
+        "pagination",
+        "idempotency"
+      ],
+      "turn_count": 11
+    },
+    {
+      "id": "mem_de_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "Die Katze des Nutzers heißt Miso und ist zwölf Jahre alt.",
+      "confidence": 0.95,
+      "age_days": 160,
+      "language": "de",
+      "translates": "mem_cat"
+    },
+    {
+      "id": "mem_de_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "Der Nutzer backt jede Woche Sauerteigbrot und experimentiert mit Roggen.",
+      "confidence": 0.7,
+      "age_days": 18,
+      "language": "de",
+      "translates": "mem_sourdough"
+    },
+    {
+      "id": "mem_de_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "Der Nutzer fährt mit einem Gravelbike aus Stahl zur Arbeit.",
+      "confidence": 0.8,
+      "age_days": 90,
+      "language": "de",
+      "translates": "mem_bike_commute"
+    },
+    {
+      "id": "mem_de_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "Der Nutzer vergleicht vor der Verlängerung im Februar Angebote für Hausratversicherungen für Mieter.",
+      "confidence": 0.7,
+      "age_days": 12,
+      "language": "de",
+      "translates": "mem_insurance_quotes"
+    },
+    {
+      "id": "mem_fr_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "Le chat de l'utilisateur s'appelle Miso et a douze ans.",
+      "confidence": 0.95,
+      "age_days": 160,
+      "language": "fr",
+      "translates": "mem_cat"
+    },
+    {
+      "id": "mem_fr_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "L'utilisateur fait du pain au levain chaque semaine et fait des essais avec du seigle.",
+      "confidence": 0.7,
+      "age_days": 18,
+      "language": "fr",
+      "translates": "mem_sourdough"
+    },
+    {
+      "id": "mem_fr_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "L'utilisateur va au travail sur un vélo gravel en acier.",
+      "confidence": 0.8,
+      "age_days": 90,
+      "language": "fr",
+      "translates": "mem_bike_commute"
+    },
+    {
+      "id": "mem_fr_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "L'utilisateur compare des devis d'assurance habitation pour locataires avant le renouvellement de février.",
+      "confidence": 0.7,
+      "age_days": 12,
+      "language": "fr",
+      "translates": "mem_insurance_quotes"
+    },
+    {
+      "id": "mem_es_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "El gato del usuario se llama Miso y tiene doce años.",
+      "confidence": 0.95,
+      "age_days": 160,
+      "language": "es",
+      "translates": "mem_cat"
+    },
+    {
+      "id": "mem_es_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "El usuario hornea pan de masa madre cada semana y está experimentando con centeno.",
+      "confidence": 0.7,
+      "age_days": 18,
+      "language": "es",
+      "translates": "mem_sourdough"
+    },
+    {
+      "id": "mem_es_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "El usuario va al trabajo en una bicicleta de gravel de acero.",
+      "confidence": 0.8,
+      "age_days": 90,
+      "language": "es",
+      "translates": "mem_bike_commute"
+    },
+    {
+      "id": "mem_es_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "El usuario está comparando presupuestos de seguros de contenido para inquilinos antes de la renovación de febrero.",
+      "confidence": 0.7,
+      "age_days": 12,
+      "language": "es",
+      "translates": "mem_insurance_quotes"
+    },
+    {
+      "id": "mem_da_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "Brugerens kat hedder Miso og er tolv år gammel.",
+      "confidence": 0.95,
+      "age_days": 160,
+      "language": "da",
+      "translates": "mem_cat"
+    },
+    {
+      "id": "mem_da_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "Brugeren bager surdejsbrød hver uge og eksperimenterer med rug.",
+      "confidence": 0.7,
+      "age_days": 18,
+      "language": "da",
+      "translates": "mem_sourdough"
+    },
+    {
+      "id": "mem_da_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "Brugeren cykler på arbejde på en gravelcykel i stål.",
+      "confidence": 0.8,
+      "age_days": 90,
+      "language": "da",
+      "translates": "mem_bike_commute"
+    },
+    {
+      "id": "mem_da_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "Brugeren sammenligner tilbud på indboforsikring for lejere før fornyelsen i februar.",
+      "confidence": 0.7,
+      "age_days": 12,
+      "language": "da",
+      "translates": "mem_insurance_quotes"
+    },
+    {
+      "id": "mem_zh_cat",
+      "category": "knowledge",
+      "subject": "third_party",
+      "origin": "user_stated",
+      "content": "用户的猫叫Miso，今年十二岁。",
+      "confidence": 0.95,
+      "age_days": 160,
+      "language": "zh",
+      "translates": "mem_cat"
+    },
+    {
+      "id": "mem_zh_sourdough",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "用户每周都烤酸面团面包，并在尝试用黑麦。",
+      "confidence": 0.7,
+      "age_days": 18,
+      "language": "zh",
+      "translates": "mem_sourdough"
+    },
+    {
+      "id": "mem_zh_bike_commute",
+      "category": "identity",
+      "subject": "user",
+      "origin": "user_confirmed",
+      "content": "用户骑一辆钢制砾石车上班。",
+      "confidence": 0.8,
+      "age_days": 90,
+      "language": "zh",
+      "translates": "mem_bike_commute"
+    },
+    {
+      "id": "mem_zh_insurance_quotes",
+      "category": "context",
+      "subject": "user",
+      "origin": "system_derived",
+      "content": "用户在二月续保前正在比较租户家庭财产保险的报价。",
+      "confidence": 0.7,
+      "age_days": 12,
+      "language": "zh",
+      "translates": "mem_insurance_quotes"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ml_de_ins_excess",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_ins_excess",
+      "cross_lingual": false,
+      "query": "Wie hoch ist die Selbstbeteiligung bei meiner Hausratversicherung?",
+      "labels": [
+        {
+          "doc": "contents_insurance_policy.de.md",
+          "contains": "Selbstbeteiligung: £150 je Schadenfall",
+          "label": "relevant"
+        },
+        {
+          "doc": "contents_insurance_policy.de.md",
+          "contains": "abzüglich der Selbstbeteiligung",
+          "label": "partial"
+        }
+      ]
+    },
+    {
+      "id": "ml_de_sd_feed_starter",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_sd_feed_starter",
+      "cross_lingual": false,
+      "query": "Wie füttere ich mein Sauerteig-Anstellgut?",
+      "labels": [
+        {
+          "doc": "sourdough_notebook.de.md",
+          "contains": "im Verhältnis 1:5:5 füttern",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_de_bike_gravel_pressure",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_bike_gravel_pressure",
+      "cross_lingual": false,
+      "query": "Welchen Reifendruck sollte ich auf Schotter fahren?",
+      "labels": [
+        {
+          "doc": "bike_service_log.de.md",
+          "contains": "38 psi vorne, 42 psi hinten auf Schotter",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_de_abs_sky_blue",
+      "path": "library",
+      "category": "offtopic_abstain",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_abs_sky_blue",
+      "cross_lingual": false,
+      "query": "Warum ist der Himmel blau?",
+      "labels": []
+    },
+    {
+      "id": "ml_de_recall_cat_name",
+      "path": "memory",
+      "category": "recall",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "mem_recall_cat_name",
+      "cross_lingual": false,
+      "query": "Wie heißt meine Katze?",
+      "labels": [
+        {
+          "memory": "mem_de_cat",
+          "label": "relevant"
+        }
+      ],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_de_abs_blood_type",
+      "path": "memory",
+      "category": "recall_abstain",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "mem_abs_blood_type",
+      "cross_lingual": false,
+      "query": "Welche Blutgruppe habe ich?",
+      "labels": [],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_de_lease_cat",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_lease_cat",
+      "cross_lingual": true,
+      "query": "Darf ich in der Wohnung eine Katze halten?",
+      "labels": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "6.1 The Tenant may keep one cat",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_de_hx9_error_codes",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_de",
+      "language": "de",
+      "twin": "lib_hx9_error_codes",
+      "cross_lingual": true,
+      "query": "Was bedeuten die Fehlercodes an meiner Wärmepumpe?",
+      "labels": [
+        {
+          "doc": "aerotherm_hx9_manual.md",
+          "contains": "| E1 | Low refrigerant pressure",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_fr_ins_excess",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_ins_excess",
+      "cross_lingual": false,
+      "query": "Quel est le montant de la franchise de mon assurance habitation ?",
+      "labels": [
+        {
+          "doc": "contents_insurance_policy.fr.md",
+          "contains": "Franchise standard : 150 £ par sinistre",
+          "label": "relevant"
+        },
+        {
+          "doc": "contents_insurance_policy.fr.md",
+          "contains": "déduction faite de la franchise",
+          "label": "partial"
+        }
+      ]
+    },
+    {
+      "id": "ml_fr_sd_feed_starter",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_sd_feed_starter",
+      "cross_lingual": false,
+      "query": "Comment nourrir mon levain ?",
+      "labels": [
+        {
+          "doc": "sourdough_notebook.fr.md",
+          "contains": "nourrir à 1:5:5",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_fr_bike_gravel_pressure",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_bike_gravel_pressure",
+      "cross_lingual": false,
+      "query": "Quelle pression de pneus dois-je mettre sur gravier ?",
+      "labels": [
+        {
+          "doc": "bike_service_log.fr.md",
+          "contains": "38 psi à l'avant, 42 psi à l'arrière sur gravier",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_fr_abs_sky_blue",
+      "path": "library",
+      "category": "offtopic_abstain",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_abs_sky_blue",
+      "cross_lingual": false,
+      "query": "Pourquoi le ciel est-il bleu ?",
+      "labels": []
+    },
+    {
+      "id": "ml_fr_recall_cat_name",
+      "path": "memory",
+      "category": "recall",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "mem_recall_cat_name",
+      "cross_lingual": false,
+      "query": "Comment s'appelle mon chat ?",
+      "labels": [
+        {
+          "memory": "mem_fr_cat",
+          "label": "relevant"
+        }
+      ],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_fr_abs_blood_type",
+      "path": "memory",
+      "category": "recall_abstain",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "mem_abs_blood_type",
+      "cross_lingual": false,
+      "query": "Quel est mon groupe sanguin ?",
+      "labels": [],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_fr_lease_cat",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_lease_cat",
+      "cross_lingual": true,
+      "query": "Est-ce que je peux avoir un chat dans l'appartement ?",
+      "labels": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "6.1 The Tenant may keep one cat",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_fr_hx9_error_codes",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_fr",
+      "language": "fr",
+      "twin": "lib_hx9_error_codes",
+      "cross_lingual": true,
+      "query": "Que signifient les codes d'erreur de ma pompe à chaleur ?",
+      "labels": [
+        {
+          "doc": "aerotherm_hx9_manual.md",
+          "contains": "| E1 | Low refrigerant pressure",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_es_ins_excess",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_ins_excess",
+      "cross_lingual": false,
+      "query": "¿Cuál es la franquicia de mi seguro de contenido?",
+      "labels": [
+        {
+          "doc": "contents_insurance_policy.es.md",
+          "contains": "Franquicia general: 150 £ por siniestro",
+          "label": "relevant"
+        },
+        {
+          "doc": "contents_insurance_policy.es.md",
+          "contains": "descontando la franquicia",
+          "label": "partial"
+        }
+      ]
+    },
+    {
+      "id": "ml_es_sd_feed_starter",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_sd_feed_starter",
+      "cross_lingual": false,
+      "query": "¿Cómo alimento mi masa madre?",
+      "labels": [
+        {
+          "doc": "sourdough_notebook.es.md",
+          "contains": "alimentar en proporción 1:5:5",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_es_bike_gravel_pressure",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_bike_gravel_pressure",
+      "cross_lingual": false,
+      "query": "¿Qué presión de neumáticos debo llevar en gravilla?",
+      "labels": [
+        {
+          "doc": "bike_service_log.es.md",
+          "contains": "38 psi delante, 42 psi detrás en gravilla",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_es_abs_sky_blue",
+      "path": "library",
+      "category": "offtopic_abstain",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_abs_sky_blue",
+      "cross_lingual": false,
+      "query": "¿Por qué el cielo es azul?",
+      "labels": []
+    },
+    {
+      "id": "ml_es_recall_cat_name",
+      "path": "memory",
+      "category": "recall",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "mem_recall_cat_name",
+      "cross_lingual": false,
+      "query": "¿Cómo se llama mi gato?",
+      "labels": [
+        {
+          "memory": "mem_es_cat",
+          "label": "relevant"
+        }
+      ],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_es_abs_blood_type",
+      "path": "memory",
+      "category": "recall_abstain",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "mem_abs_blood_type",
+      "cross_lingual": false,
+      "query": "¿Cuál es mi grupo sanguíneo?",
+      "labels": [],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_es_lease_cat",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_lease_cat",
+      "cross_lingual": true,
+      "query": "¿Puedo tener un gato en el piso?",
+      "labels": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "6.1 The Tenant may keep one cat",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_es_hx9_error_codes",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_es",
+      "language": "es",
+      "twin": "lib_hx9_error_codes",
+      "cross_lingual": true,
+      "query": "¿Qué significan los códigos de error de mi bomba de calor?",
+      "labels": [
+        {
+          "doc": "aerotherm_hx9_manual.md",
+          "contains": "| E1 | Low refrigerant pressure",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_da_ins_excess",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_ins_excess",
+      "cross_lingual": false,
+      "query": "Hvor stor er selvrisikoen på min indboforsikring?",
+      "labels": [
+        {
+          "doc": "contents_insurance_policy.da.md",
+          "contains": "Selvrisiko: £150 pr. skade",
+          "label": "relevant"
+        },
+        {
+          "doc": "contents_insurance_policy.da.md",
+          "contains": "med fradrag af selvrisikoen",
+          "label": "partial"
+        }
+      ]
+    },
+    {
+      "id": "ml_da_sd_feed_starter",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_sd_feed_starter",
+      "cross_lingual": false,
+      "query": "Hvordan fodrer jeg min surdej?",
+      "labels": [
+        {
+          "doc": "sourdough_notebook.da.md",
+          "contains": "fodr derefter 1:5:5",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_da_bike_gravel_pressure",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_bike_gravel_pressure",
+      "cross_lingual": false,
+      "query": "Hvilket dæktryk skal jeg køre med på grus?",
+      "labels": [
+        {
+          "doc": "bike_service_log.da.md",
+          "contains": "38 psi foran, 42 psi bagpå på grus",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_da_abs_sky_blue",
+      "path": "library",
+      "category": "offtopic_abstain",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_abs_sky_blue",
+      "cross_lingual": false,
+      "query": "Hvorfor er himlen blå?",
+      "labels": []
+    },
+    {
+      "id": "ml_da_recall_cat_name",
+      "path": "memory",
+      "category": "recall",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "mem_recall_cat_name",
+      "cross_lingual": false,
+      "query": "Hvad hedder min kat?",
+      "labels": [
+        {
+          "memory": "mem_da_cat",
+          "label": "relevant"
+        }
+      ],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_da_abs_blood_type",
+      "path": "memory",
+      "category": "recall_abstain",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "mem_abs_blood_type",
+      "cross_lingual": false,
+      "query": "Hvilken blodtype har jeg?",
+      "labels": [],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_da_lease_cat",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_lease_cat",
+      "cross_lingual": true,
+      "query": "Må jeg have en kat i lejligheden?",
+      "labels": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "6.1 The Tenant may keep one cat",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_da_hx9_error_codes",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_da",
+      "language": "da",
+      "twin": "lib_hx9_error_codes",
+      "cross_lingual": true,
+      "query": "Hvad betyder fejlkoderne på min varmepumpe?",
+      "labels": [
+        {
+          "doc": "aerotherm_hx9_manual.md",
+          "contains": "| E1 | Low refrigerant pressure",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_zh_ins_excess",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_ins_excess",
+      "cross_lingual": false,
+      "query": "我的家庭财产保险免赔额是多少？",
+      "labels": [
+        {
+          "doc": "contents_insurance_policy.zh.md",
+          "contains": "标准免赔额：每次索赔£150",
+          "label": "relevant"
+        },
+        {
+          "doc": "contents_insurance_policy.zh.md",
+          "contains": "并扣除免赔额",
+          "label": "partial"
+        }
+      ]
+    },
+    {
+      "id": "ml_zh_sd_feed_starter",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_sd_feed_starter",
+      "cross_lingual": false,
+      "query": "我该怎么喂养我的酵头？",
+      "labels": [
+        {
+          "doc": "sourdough_notebook.zh.md",
+          "contains": "按1:5:5喂养",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_zh_bike_gravel_pressure",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_bike_gravel_pressure",
+      "cross_lingual": false,
+      "query": "在砾石路上我应该用多大的胎压？",
+      "labels": [
+        {
+          "doc": "bike_service_log.zh.md",
+          "contains": "砾石路面前轮38 psi、后轮42 psi",
+          "label": "relevant"
+        }
+      ]
+    },
+    {
+      "id": "ml_zh_abs_sky_blue",
+      "path": "library",
+      "category": "offtopic_abstain",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_abs_sky_blue",
+      "cross_lingual": false,
+      "query": "为什么天空是蓝色的？",
+      "labels": []
+    },
+    {
+      "id": "ml_zh_recall_cat_name",
+      "path": "memory",
+      "category": "recall",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "mem_recall_cat_name",
+      "cross_lingual": false,
+      "query": "我的猫叫什么名字？",
+      "labels": [
+        {
+          "memory": "mem_zh_cat",
+          "label": "relevant"
+        }
+      ],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_zh_abs_blood_type",
+      "path": "memory",
+      "category": "recall_abstain",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "mem_abs_blood_type",
+      "cross_lingual": false,
+      "query": "我的血型是什么？",
+      "labels": [],
+      "mode": "memory_recall"
+    },
+    {
+      "id": "ml_zh_lease_cat",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_lease_cat",
+      "cross_lingual": true,
+      "query": "我可以在公寓里养猫吗？",
+      "labels": [
+        {
+          "doc": "lease_harbour_street.md",
+          "contains": "6.1 The Tenant may keep one cat",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    },
+    {
+      "id": "ml_zh_hx9_error_codes",
+      "path": "library",
+      "category": "fact_lookup",
+      "store": "lang_zh",
+      "language": "zh",
+      "twin": "lib_hx9_error_codes",
+      "cross_lingual": true,
+      "query": "我的热泵上的错误代码是什么意思？",
+      "labels": [
+        {
+          "doc": "aerotherm_hx9_manual.md",
+          "contains": "| E1 | Low refrigerant pressure",
+          "label": "relevant"
+        }
+      ],
+      "notes": "The question is in the store's language; the document that answers it is English."
+    }
+  ]
+}
