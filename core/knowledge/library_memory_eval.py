@@ -107,12 +107,30 @@ def load_corpus(path: Path | str = DEFAULT_CORPUS) -> dict[str, Any]:
     return corpus
 
 
+def corpus_docs_dirs(corpus: dict[str, Any]) -> list[Path]:
+    """The corpus's document directories: ``docs_dirs`` when given, else ``docs_dir``.
+
+    Plan S37: the multilingual corpus keeps the English documents where S33
+    put them and adds its translations from a second directory.
+    """
+    dirs = corpus.get("docs_dirs")
+    if dirs:
+        return [ROOT / str(d) for d in dirs]
+    return [ROOT / str(corpus.get("docs_dir") or "")]
+
+
 def corpus_docs_dir(corpus: dict[str, Any]) -> Path:
-    return ROOT / str(corpus.get("docs_dir") or "")
+    return corpus_docs_dirs(corpus)[0]
 
 
 def list_doc_paths(corpus: dict[str, Any]) -> list[Path]:
-    return sorted(p for p in corpus_docs_dir(corpus).iterdir() if p.is_file())
+    """Every document file, sorted by path. Names must be unique across directories."""
+    paths = sorted(p for d in corpus_docs_dirs(corpus) for p in d.iterdir() if p.is_file())
+    names = [p.name for p in paths]
+    if len(set(names)) != len(names):
+        dupes = sorted({n for n in names if names.count(n) > 1})
+        raise ValueError(f"document names repeat across docs_dirs: {', '.join(dupes)}")
+    return paths
 
 
 def store_doc_names(corpus: dict[str, Any], store_id: str) -> list[str]:
