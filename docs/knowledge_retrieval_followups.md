@@ -968,6 +968,19 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
   5. Ask before committing, then before pushing and opening the PR (template). Never merge.
 - **Phase 7 (S37–S39) started** (2026-11-29, §8 "Phase 7 | Start"). The prerequisites below were raised with the owner: S37 builds fixtures now in German, French, Spanish, Chinese and Danish, while the owner turns the web search log on for real use (D72, D73); S38 studies the English built-ins plus custom-ONNX multilingual models (D74, V106). Track 0's Phase 4–6 signals have had no real use yet (V107). Danish is recognised as non-English only by accident (V108).
 - **S37 is done** (2026-11-29, As built; V109–V116, D76–D79). Its fixtures, captures and baselines are what S38 measures on: `eval/library_memory_corpus/v1_multilingual.json` with `eval/fixtures/library_memory/multilingual/`, and `eval/retrieval_corpus/v1_multilingual.json`. S39 now fixes the ASCII-only fallbacks and settles Danish whatever S38 picks (D78, D79). **Next: S24** (Phase 3) at the next UTC day's first OpenAlex run, 00:00 UTC (D77), **then S38**.
+- **Starting S24** (Phase 3, D75, D77; its own commits, after S37 and before S38). Its entry is in §6, Phase 3; it closes the predecessor's S8 Partial (S8's scientific rows were never labelled).
+  1. **Branch.** Check S37's PR #86: `gh pr view 86 --json state,mergedAt`. If it is merged, branch `feat/kr-followups-phase3-s24` from `origin/main` with `--no-track`. If it is open, ask the owner whether S24's commits go on #86's branch or on a branch stacked on it (Stacked work).
+  2. **Before changing anything.** Take a Track 0 checkpoint (counts only; Starting a phase, step 2), including whether the web search log is on yet (D72). Run the full suite with the home audit: the reference is S37's 4662 of 4666.
+  3. **Offline, no quota:**
+     - **Cases.** The scientific cases whose gate state is `sufficient` in `kq_s23_ce_production.json`. Use the state, not the labels' `expect` (they differ).
+     - **What "the shipped union" means.** `pipeline_scientific` searches the cleaned raw query, and also the resolved query when it differs (RRF, DOI/title dedupe). It adds a spelling variant when a content word looks misspelt (D6). It sends all of them to the adapters the case routes to, at the profile's `candidate_pool_per_adapter`.
+     - **The capture tool doesn't do that.** `tools/capture_knowledge_fixture.py` sends one query per case variant (`_capture_scientific`) to the union of the routed adapters. Decide how S24 captures the pipeline's own query set; a tool change goes in first, with tests.
+     - **Keep the S2 pools for comparison.** D39's stamped refreshes hold old and new rows in one fixture: `quality_eval.POOL_REFRESHES` and `fixture_pool(fx, as_of=...)`.
+     - **Show the owner the plan before any live call.** That is the case list and the number of OpenAlex searches the capture makes (cases × queries).
+  4. **Live, on the day's first run.**
+     - Probe the budget with one search (Live checks). It must cover the count with a margin, and nothing else should use OpenAlex that day first: the app's own scientific searches from this machine may count too.
+     - After the capture, check each fixture's `http_summary` for 429s and its rows per adapter. An adapter with 0 rows may be an oversized answer recorded as empty (V115).
+  5. **Then:** label the new rows blind (D3), and measure relevant-in-pool recall against the S2 pools: the target is ≥ 15 % relative. Then S38 (D77).
 - **Phase 3 has not run** (S24–S26: no §8 row). It needs live quota sessions (Live checks, below): S24 about 20–35 OpenAlex searches on one UTC day's first run; S25 up to about 10 DuckDuckGo searches, ≥ 5 min apart; S26 decides from Track 0 traces plus S25's session. It runs alongside Phase 7 (D75): sessions between Phase 7's stages, never in the middle of one; S24 before S38 measures; S26 last, once traces exist.
 - **Phase 7 prerequisites** (measured at the end of Phase 5; decided at Phase 7's start, D72–D74):
   - **S37's field data does not exist yet (V105).** Its sizing step counts `non_english` reranker skips in Track 0 traces. Traces need **Settings → Privacy & data → Web search log** (`qube.diagnostics.web_search_audit_log_enabled`, default off), which is unset on the owner's machine: 0 traces, and 0 `non_english` mentions in any log. Raise it with the owner before S37 (as S32's target was raised): turn the log on for real use, or size the gap from fixtures only. S26 needs the same log.
@@ -1067,6 +1080,21 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 - **Real-worker measurement** (V85, V100). For a prompt or status change, run real `LLMWorker.generate_response` turns in a scratch script: a `NativeLlamaEngine` with the model by absolute path, `worker.start = worker.run`, `sidecar_client=None`, outbound network blocked by wrapping `socket.socket.connect`, the engine's `enqueue_generation` wrapped to record the messages, the answer read with `db.get_session_history`, and the worker's signals connected to record the UI. Run `main`'s code from `git worktree add --detach <scratch>/wt-main origin/main` with `sys.path` pointed at it, and remove the worktree afterwards. Replies vary (the product samples at T 0.8), so compare counts over several runs.
 - **Re-scoring.** Before trusting a new analysis of a committed set, check that it reproduces the committed baseline's figures (S32 reproduced V99's two points).
 - **GitHub Pages** (V103). "Found 0 artifact(s)" after a successful upload is GitHub's artifact listing lagging. A re-run fails again (it then finds 2); a fresh run works: the next push to `main` under `docs/`, or `gh workflow run pages.yml --ref main`.
+
+**Working practices (learned in Phase 7, S37).**
+
+- **A base PR can merge mid-push.** #85 merged between the state check and the push of the branch stacked on it. Check the base PR in the same command as the push. If it has merged, rebase first (Stacked work), and update the hashes the docs commit cites (an amend, with the owner's approval) before opening the PR.
+- **Oversized answers are recorded as empty** (V115). An adapter answer over `max_fetch_bytes` (1 MB) yields no rows, both in production and in the capture tool, and the tool does not flag it. Before labelling, list each fixture's rows per adapter and look into any 0.
+- **Blind labelling across fixtures** (S37), in this order:
+  1. Pool the candidates of every fixture on one topic, deduplicated by DOI, URL or title.
+  2. Shuffle them, hiding the adapter, rank and language.
+  3. Label them against the twin's rubric.
+  4. Map the labels back with a script.
+  Keep the sheets and label maps in scratch, and the label source `model` (D3).
+- **Multilingual evals:**
+  - KQ: `tools/evaluate_knowledge_quality.py --corpus eval/retrieval_corpus/v1_multilingual.json --ranker <ce|token> --json`. It exits 1 because that corpus fails the quality gates; compare with `kq_s37_ml_*`.
+  - Library and memory: `tools/evaluate_library_memory.py --corpus eval/library_memory_corpus/v1_multilingual.json --capture eval/fixtures/library_memory/multilingual/captured_<mode>.json [--gate-scores eval/fixtures/library_memory/multilingual/rerank_scores.json]` (`lm_s37_ml_*`, `lm_s37_ml_gated_*`).
+  - Scores for a corpus with non-English questions: `tools/capture_library_memory_rerank.py --corpus … --captures-dir … --record-skipped`. The skip follows today's language check (`rerank.unavailable_reason`).
 
 **Open items from Phases 0–2, 5, 6 and 7.**
 
