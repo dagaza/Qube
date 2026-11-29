@@ -1,0 +1,674 @@
+{
+  "schema_version": 2,
+  "id": "ml_fr_sci_econ_minimum_wage",
+  "path": "scientific_evidence",
+  "category": "physical_econ",
+  "description": "",
+  "query_raw": "@[tool:evidence] Quel est l'effet des hausses du salaire minimum sur l'emploi ?",
+  "query_clean": "Quel est l'effet des hausses du salaire minimum sur l'emploi ?",
+  "retrieval_query": "Quel est l'effet des hausses du salaire minimum sur l'emploi ?",
+  "standalone_question": "Quel est l'effet des hausses du salaire minimum sur l'emploi ?",
+  "gold_subject": "salaire minimum",
+  "gold_facet": "effets sur l'emploi",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:54+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Quel est l'effet des hausses du salaire minimum sur l'emploi",
+      "crossref": "Quel est l'effet des hausses du salaire minimum sur l'emploi",
+      "arxiv": "Quel est l'effet des hausses du salaire minimum sur l'emploi"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Quel est l'impact du commerce extérieur sur la productivité et l'emploi ?",
+      "snippet": "Une analyse comparée des cas de la France, de l'Allemagne et des Etats-Unis _____________",
+      "full_text": "Une analyse comparée des cas de la France, de l'Allemagne et des Etats-Unis _____________",
+      "url": "https://openalex.org/W1584098938",
+      "_adapter": "openalex",
+      "authors": [
+        "Olivier Cortès",
+        "Sébastien Jean"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "1997",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quels effets du salaire minimum sur le chômage ?",
+      "snippet": "Quels effets du salaire minimum sur le chômage ?SéBaStien gRoBon (Rce) La difficulté à expliquer les différences nationales de niveau de chômage peut conduire à s'interroger sur l'effet d'un instrument législatif particulièrement visible et manifestement différent selon les pays : le salaire minimum.Quel lien entre SMIC et emploi ?",
+      "full_text": "Quels effets du salaire minimum sur le chômage ?SéBaStien gRoBon (Rce) La difficulté à expliquer les différences nationales de niveau de chômage peut conduire à s'interroger sur l'effet d'un instrument législatif particulièrement visible et manifestement différent selon les pays : le salaire minimum.Quel lien entre SMIC et emploi ?",
+      "url": "https://openalex.org/W2011889179",
+      "_adapter": "openalex",
+      "authors": [
+        "Sébastien Grobon"
+      ],
+      "venue": "Regards croisés sur l'économie/Regards croisés sur l'économie",
+      "publication_date": "2013",
+      "doi": "10.3917/rce.013.0107",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "L'effet de l'âge sur la distribution des salaires",
+      "snippet": "Résumé La distribution des salaires varie avec l’âge des travailleurs. Dans cet article, nous présentons les principes permettant de construire un modèle en mesure d’expliquer cette évolution. Fondé sur le cadre théorique de Burdett et Mortensen [1998], ce modèle considère deux périodes de vie, celle des juniors et celle des seniors. Il prend en compte trois canaux d’évolution des salaires : la mobilité professionnelle ascendante, l’évolution du rapport de force, et l’accumulation de capital humain. Sur données américaines, nous montrons que ces trois canaux permettent de reproduire en même te",
+      "full_text": "Résumé La distribution des salaires varie avec l’âge des travailleurs. Dans cet article, nous présentons les principes permettant de construire un modèle en mesure d’expliquer cette évolution. Fondé sur le cadre théorique de Burdett et Mortensen [1998], ce modèle considère deux périodes de vie, celle des juniors et celle des seniors. Il prend en compte trois canaux d’évolution des salaires : la mobilité professionnelle ascendante, l’évolution du rapport de force, et l’accumulation de capital humain. Sur données américaines, nous montrons que ces trois canaux permettent de reproduire en même temps la distribution agrégée des salaires ainsi que son évolution au cours du cycle de vie des travailleurs. Les deux premiers canaux permettent d’expliquer la baisse du nombre des bas salaires avec l’âge. L’accumulation de capital humain, elle, explique pourquoi les seniors détiennent la majorité des très hauts salaires.",
+      "url": "https://openalex.org/W2003580600",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah Le Duigou"
+      ],
+      "venue": "Revue française d économie",
+      "publication_date": "2012",
+      "doi": "10.3917/rfe.121.0163",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact des allégements de cotisations patronales des bas salaires sur l'emploi: L'apport des modèles macroéconomiques",
+      "snippet": "Un grand nombre de travaux empiriques ont été réalisés pour tenter d’évaluer l’impact sur l’emploi des exonérations de cotisations sociales patronales sur les bas salaires (dispositif « Fillon »). Comme nous l’observerons dans la première partie de l’article consacrée à une brève revue de la littérature existante sur ce sujet, les modèles macro-économétriques standards ne sont jamais mobilisés dans les évaluations de cette mesure. Or ces modèles peuvent répondre à certaines limites des évaluations réalisées aujourd’hui. Nous consacrerons alors la deuxième partie de ce travail à la réalisation ",
+      "full_text": "Un grand nombre de travaux empiriques ont été réalisés pour tenter d’évaluer l’impact sur l’emploi des exonérations de cotisations sociales patronales sur les bas salaires (dispositif « Fillon »). Comme nous l’observerons dans la première partie de l’article consacrée à une brève revue de la littérature existante sur ce sujet, les modèles macro-économétriques standards ne sont jamais mobilisés dans les évaluations de cette mesure. Or ces modèles peuvent répondre à certaines limites des évaluations réalisées aujourd’hui. Nous consacrerons alors la deuxième partie de ce travail à la réalisation de simulation de ce type de mesure à l’aide du modèle macroéconomique de l’OFCE, emod.fr . Selon notre évaluation, cette mesure permet de créer 50 000 emplois la première année et environ 500 000 au bout de cinq ans. Notre chiffrage se situe dans la fourchette de ceux des études réalisées jusqu’à présent, compris entre 400 000 et 800 000 emplois. La mécanique du modèle macro-économétrique a l’avantage de décomposer les différents effets sur l’emploi d’une baisse de cotisations sociales patronales sur les bas salaires et conduit à relativiser le chiffrage initial de 500 000 emplois créés à terme. En effet, si la mesure est financée ex post , l’impact sur l’emploi du dispositif « Fillon » est réduit par rapport à l’évaluation initiale de 35 % à 50 % selon le mode de financement retenu. Et si cette politique ne se traduit pas par des gains de compétitivité sur l’extérieur, alors l’effet sur l’emploi est divisé par trois, voire par sept dans le cas le plus défavorable par rapport au chiffrage initial.",
+      "url": "https://openalex.org/W1493925617",
+      "_adapter": "openalex",
+      "authors": [
+        "Éric Heyer",
+        "Mathieu Plane"
+      ],
+      "venue": "Revue de l'OFCE/La Revue de l'OFCE",
+      "publication_date": "2012",
+      "doi": "10.3917/reof.126.0123",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "L'activité réduite des demandeurs d'emploi: Quel impact sur la qualité du retour à l'emploi ?",
+      "snippet": "En France, depuis 1998, entre un quart et un tiers des demandeurs d’emploi exercent une activité tout en recherchant activement un autre emploi : ils pratiquent alors une activité dite réduite. Nous évaluons ici l’impact de la pratique d’une activité réduite sur le retour à l’emploi et sa qualité. L’étude est réalisée à partir d’un appariement original entre les données administratives de Pôle emploi et les déclarations annuelles des données sociales. Les techniques de matching dynamique mises en œuvre permettent d’isoler un effet positif de l’activité réduite sur le taux de retour à l’emploi ",
+      "full_text": "En France, depuis 1998, entre un quart et un tiers des demandeurs d’emploi exercent une activité tout en recherchant activement un autre emploi : ils pratiquent alors une activité dite réduite. Nous évaluons ici l’impact de la pratique d’une activité réduite sur le retour à l’emploi et sa qualité. L’étude est réalisée à partir d’un appariement original entre les données administratives de Pôle emploi et les déclarations annuelles des données sociales. Les techniques de matching dynamique mises en œuvre permettent d’isoler un effet positif de l’activité réduite sur le taux de retour à l’emploi à douze mois (de l’ordre de 10 points) et ce quel que soit le timing d’entrée en activité réduite. La qualité de l’emploi retrouvé, mesurée à partir du salaire en emploi et du nombre d’heures travaillées, n’est cependant pas significativement améliorée par la pratique d’une activité réduite.",
+      "url": "https://openalex.org/W2136764685",
+      "_adapter": "openalex",
+      "authors": [
+        "Maëlle Fontaine",
+        "Julie Rochut"
+      ],
+      "venue": "Revue économique",
+      "publication_date": "2014",
+      "doi": "10.3917/reco.654.0621",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Réforme des retraites de 2003 : quel impact sur l'emploi des seniors ?",
+      "snippet": "La loi sur la réforme des retraites d’août 2003 comporte un ensemble de mesures dont le but est de maintenir les seniors en emploi: ces mesures visent à modifier les comportements des assurés (cumul emploi retraite, retraite progressive, surcote, décote, achat de trimestres, retraite anticipée), mais aussi des employeurs (obligations de négocier, notamment en matière d’emploi et de pénibilité, ainsi que tarissement ou renchérissement des possibilités de préretraite). Avec maintenant plus de quatre ans de recul, quel impact la loi de 2003 a-t-elle eu sur l’emploi des seniors? L’article fait d’a",
+      "full_text": "La loi sur la réforme des retraites d’août 2003 comporte un ensemble de mesures dont le but est de maintenir les seniors en emploi: ces mesures visent à modifier les comportements des assurés (cumul emploi retraite, retraite progressive, surcote, décote, achat de trimestres, retraite anticipée), mais aussi des employeurs (obligations de négocier, notamment en matière d’emploi et de pénibilité, ainsi que tarissement ou renchérissement des possibilités de préretraite). Avec maintenant plus de quatre ans de recul, quel impact la loi de 2003 a-t-elle eu sur l’emploi des seniors? L’article fait d’abord le point sur les mesures mises en place, leurs éventuels ajustements et leur degré d’utilisation. Il analyse ensuite l’état de la négociation collective sur les thèmes fixés par la loi de 2003 (emploi, formation et pénibilité). Enfin, la faible progression réelle du taux d’emploi des 55-64 ans amène à s’interroger sur les modalités d’évaluation des effets sur l’emploi des seniors et sur le degré de cohérence, de maturité et de pertinence des diverses mesures.",
+      "url": "https://openalex.org/W1660699470",
+      "_adapter": "openalex",
+      "authors": [
+        "Annie Jolivet"
+      ],
+      "venue": "Retraite et société",
+      "publication_date": "2008",
+      "doi": "10.3917/rs.054.0009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diversité des parcours éducatifs : quel impact sur le chômage et les salaires ?",
+      "snippet": "La question de l'impact des parcours d'études sur les conditions d'accès au marché du travail des jeunes est peu abordée. Pourtant, ces parcours, saisis ici via les successions de diplômes, ont une influence déterminante sur le salaire et la probabilité de chômage. On étudie ici les diplômés des filières professionnelles, âgés de trente ans et moins en 2003. Par exemple, les détenteurs de CAP-BEP (certificat d’aptitude professionnelle et brevet d’études professionnelles) comme diplôme final n’ont pas la même probabilité d’être au chômage selon qu’ils possèdent ou non le diplôme national du bre",
+      "full_text": "La question de l'impact des parcours d'études sur les conditions d'accès au marché du travail des jeunes est peu abordée. Pourtant, ces parcours, saisis ici via les successions de diplômes, ont une influence déterminante sur le salaire et la probabilité de chômage. On étudie ici les diplômés des filières professionnelles, âgés de trente ans et moins en 2003. Par exemple, les détenteurs de CAP-BEP (certificat d’aptitude professionnelle et brevet d’études professionnelles) comme diplôme final n’ont pas la même probabilité d’être au chômage selon qu’ils possèdent ou non le diplôme national du brevet. Ou encore, les diplômés professionnels de niveau bac et bac + 2 n’ont pas le même salaire selon qu’ils sont ou non titulaires d’un CAP et/ou BEP. Ainsi, le parcours révèle des capacités d’adaptation plus ou moins fortes à différents emplois. Un tel résultat s’inscrit bien dans la théorie de l’Assignement (Assignment theory) et dans la logique même des parcours au sein du système éducatif français.",
+      "url": "https://openalex.org/W1983751861",
+      "_adapter": "openalex",
+      "authors": [
+        "Françoise Dauty",
+        "Philippe Lemistre"
+      ],
+      "venue": "Formation emploi",
+      "publication_date": "2010",
+      "doi": "10.4000/formationemploi.3070",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bas salaires et qualité de l'emploi : L'exception française ?",
+      "snippet": "Les pays industrialisés avancés ont connu de profondes mutations économiques au cours des vingt-cinq dernières années : globalisation croissante, dérèglementation de nombreux secteurs, diffusion de nouvelles techniques de production et formes d'organisation du travail.... Ces mutations se sont traduites par une pression concurrentielle accrue sur les entreprises, qui ont été amenées à modifier en profondeur leurs modes de gestion, et notamment de la main d'œuvre. Quelles ont été les conséquences pour les travailleurs peu qualifiés et peu rémunérés ? Si beaucoup de travaux se sont intéressés au",
+      "full_text": "Les pays industrialisés avancés ont connu de profondes mutations économiques au cours des vingt-cinq dernières années : globalisation croissante, dérèglementation de nombreux secteurs, diffusion de nouvelles techniques de production et formes d'organisation du travail.... Ces mutations se sont traduites par une pression concurrentielle accrue sur les entreprises, qui ont été amenées à modifier en profondeur leurs modes de gestion, et notamment de la main d'œuvre. Quelles ont été les conséquences pour les travailleurs peu qualifiés et peu rémunérés ? Si beaucoup de travaux se sont intéressés aux répercussions en termes de niveau d'emploi, c'est à la qualité de l'emploi que s'intéresse cet ouvrage. Celle-ci renvoie, au-delà de la seule rémunération, à l'ensemble des conditions de travail et d'emploi. La recherche présentée resitue la France par rapport à d'autres pays européens (l'Allemagne, le Danemark, les Pays-Bas et le Royaume-Uni), et repose sur des enquêtes de terrain approfondies dans six secteurs : l'industrie agroalimentaire, les hôpitaux, les hôtels, la grande distribution, les centres d'appel et l'interim. Il en ressort que si en France la part des travailleurs à bas salaires (sur la base du salaire horaire) est relativement faible, les conditions de travail des travailleurs au bas de la hiérarchie des qualifications et rémunérations sont particulièrement dures. Cette spécificité française découle notamment des particularités de notre modèle de régulation du marché du travail : si les règles juridiques sont nombreuses (du SMIC à l'encadrement des contrats de travail temporaires), les contrepouvoirs effectifs sur lieux de travail sont faibles dans de nombreux secteurs, du fait de la faiblesse et de la division des syndicats, et d'un chômage élevé qui contribue à saper le pouvoir de négociation des travailleurs les plus vulnérables.",
+      "url": "https://openalex.org/W1571579016",
+      "_adapter": "openalex",
+      "authors": [
+        "Ève Caroli",
+        "Jérôme Gautié"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Salaire minimum en proportion du salaire médian",
+      "snippet": "Salaire minimum en proportion du salaire médian",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/data-00313-fr",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Statistiques de l'OCDE sur l'emploi et le marché du travail",
+      "publication_date": "2009",
+      "doi": "10.1787/data-00313-fr",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Gains",
+      "snippet": "Gains",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/lfs-ear-data-fr",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Statistiques de l'OCDE sur l'emploi et le marché du travail",
+      "publication_date": "2009",
+      "doi": "10.1787/lfs-ear-data-fr",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Salaire minimum en termes réels",
+      "snippet": "Salaire minimum en termes réels",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/data-00656-fr",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Statistiques de l'OCDE sur l'emploi et le marché du travail",
+      "publication_date": "2013",
+      "doi": "10.1787/data-00656-fr",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Figure 6.4. Hausses du salaire minimum dans les villes chinoises, 1996-2010",
+      "snippet": "Figure 6.4. Hausses du salaire minimum dans les villes chinoises, 1996-2010",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932586010",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.1787/888932586010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Table 5.3 : Quel est l'effet de l'innovation de produit sur la productivité du travail ?",
+      "snippet": "Table 5.3 : Quel est l'effet de l'innovation de produit sur la productivité du travail ?",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/466714882375",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/466714882375",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Les effets du salaire minimum sur l'emploi des jeunes au Québec",
+      "snippet": "L'estimation des effets du salaire minimum sur les taux d'emploi est effectuée à l'aide de l'analyse de régression et couvre la période entre 1966 et 1981.",
+      "full_text": "L'estimation des effets du salaire minimum sur les taux d'emploi est effectuée à l'aide de l'analyse de régression et couvre la période entre 1966 et 1981.",
+      "url": "https://doi.org/10.7202/050154ar",
+      "_adapter": "crossref",
+      "authors": [
+        "Jacques Mercier"
+      ],
+      "venue": "Relations industrielles",
+      "publication_date": "2005",
+      "doi": "10.7202/050154ar",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Une évaluation de l'effet de la politique québécoise du salaire minimum sur la production, l'emploi, les prix et la répartition des revenus",
+      "snippet": "Une évaluation de l'effet de la politique québécoise du salaire minimum sur la production, l'emploi, les prix et la répartition des revenus",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/3549693",
+      "_adapter": "crossref",
+      "authors": [
+        "Jean-Michel Cousineau",
+        "Pierre Fortin"
+      ],
+      "venue": "Canadian Public Policy / Analyse de Politiques",
+      "publication_date": "1979",
+      "doi": "10.2307/3549693",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effet du salaire minimum sur l'emploi: résultats des études économétriques canadiennes et québécoises",
+      "snippet": "L'auteur passe en revue certaines caractéristiques générales des études économétriques des effets du salaire minimum sur l'emploi et présente un bilan des résultats des études canadiennes et québécoises sur le sujet tout en référant à l'occasion à la littérature empirique américaine.",
+      "full_text": "L'auteur passe en revue certaines caractéristiques générales des études économétriques des effets du salaire minimum sur l'emploi et présente un bilan des résultats des études canadiennes et québécoises sur le sujet tout en référant à l'occasion à la littérature empirique américaine.",
+      "url": "https://doi.org/10.7202/050365ar",
+      "_adapter": "crossref",
+      "authors": [
+        "Jacques Mercier"
+      ],
+      "venue": "Relations industrielles",
+      "publication_date": "2005",
+      "doi": "10.7202/050365ar",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sur les integrales de mouvement du systeme de sinus-Gordon sur reseau",
+      "snippet": "Cet artice donne des formules explicites pour des densites d'integrales de mouvement du systeme de sinus-Gordon sur reseau.",
+      "full_text": "Cet artice donne des formules explicites pour des densites d'integrales de mouvement du systeme de sinus-Gordon sur reseau.",
+      "url": "https://arxiv.org/abs/math/9907176v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. Grunspan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1999-07-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/9907176v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sur l'effectivite du theoreme de Siegel et la conjecture abc",
+      "snippet": "Nous montrons qu'un raffinement du théorème de Siegel sur les points entiers de courbes algébriques impliquerait la conjecture abc de Masser-Oesterlé. Nous formulons une hypothèse \"Siegel uniforme\" qui est une majoration de la hauteur des points S-entiers de la courbe, en termes du corps de rationalité et de l'ensemble de places S. La validité de l'hypothèse pour une quelconque courbe algébrique de caractéristique d'Euler-Poincaré strictement négative, impliquerait une version de la conjecture abc. Ceci étend aux points S-entiers des résultats précédents de L. Moret-Bailly, et est en quelque s",
+      "full_text": "Nous montrons qu'un raffinement du théorème de Siegel sur les points entiers de courbes algébriques impliquerait la conjecture abc de Masser-Oesterlé. Nous formulons une hypothèse \"Siegel uniforme\" qui est une majoration de la hauteur des points S-entiers de la courbe, en termes du corps de rationalité et de l'ensemble de places S. La validité de l'hypothèse pour une quelconque courbe algébrique de caractéristique d'Euler-Poincaré strictement négative, impliquerait une version de la conjecture abc. Ceci étend aux points S-entiers des résultats précédents de L. Moret-Bailly, et est en quelque sorte, un énoncé réciproque de ce que nous avons montré dans math.NT/0408168, en suivant les idées proposées par N. Elkies. Le principal outil géométrique employé est un théorème de G.V. Belyi. Nous montrons aussi quelques versions inconditionnelles de ces énoncés : un résultat allant dans le sens de la conjecture abc, valable sur tout corps de nombres, ainsi que des bornes pour la hauteur des solutions en S-entiers de certaines équations diophantiennes classiques.",
+      "url": "https://arxiv.org/abs/math/0501285v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrea Surroca"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-01-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0501285v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Une grammaire formelle du créole martiniquais pour la génération automatique",
+      "snippet": "In this article, some first elements of a computational modelling of the grammar of the Martiniquese French Creole dialect are presented. The sources of inspiration for the modelling is the functional description given by Damoiseau (1984), and Pinalie's & Bernabe's (1999) grammar manual. Based on earlier works in text generation (Vaillant, 1997), a unification grammar formalism, namely Tree Adjoining Grammars (TAG), and a modelling of lexical functional categories based on syntactic and semantic properties, are used to implement a grammar of Martiniquese Creole which is used in a prototype of ",
+      "full_text": "In this article, some first elements of a computational modelling of the grammar of the Martiniquese French Creole dialect are presented. The sources of inspiration for the modelling is the functional description given by Damoiseau (1984), and Pinalie's & Bernabe's (1999) grammar manual. Based on earlier works in text generation (Vaillant, 1997), a unification grammar formalism, namely Tree Adjoining Grammars (TAG), and a modelling of lexical functional categories based on syntactic and semantic properties, are used to implement a grammar of Martiniquese Creole which is used in a prototype of text generation system. One of the main applications of the system could be its use as a tool software supporting the task of learning Creole as a second language. -- Nous présenterons dans cette communication les premiers travaux de modélisation informatique d'une grammaire de la langue créole martiniquaise, en nous inspirant des descriptions fonctionnelles de Damoiseau (1984) ainsi que du manuel de Pinalie & Bernabé (1999). Prenant appui sur des travaux antérieurs en génération de texte (Vaillant, 1997), nous utilisons un formalisme de grammaires d'unification, les grammaires d'adjonction d'arbres (TAG d'après l'acronyme anglais), ainsi qu'une modélisation de catégories lexicales fonctionnelles à base syntaxico-sémantique, pour mettre en oeuvre une grammaire du créole martiniquais utilisable dans une maquette de système de génération automatique. L'un des intérêts principaux de ce système pourrait être son utilisation comme logiciel outil pour l'aide à l'apprentissage du créole en tant que langue seconde.",
+      "url": "https://arxiv.org/abs/0810.1199v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pascal Vaillant"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-10-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0810.1199v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sur la dimension de l'ensemble des points base du fibre determinant sur l'espace des modules des fibres vectoriels semi stables sur une courbe",
+      "snippet": "Resume Soit SU_C(r) l'espace des modules des fibrés vectoriels semi-stables de déterminant trivial sur une courbe lisse $C$ de genre $g \\geq 2$ sur $\\mathbb{C}$. On étudie dans cet article, un exemple de fibré introduit par Raynaud dans ~\\cite{R}, ne possédant pas de diviseur thêta. On construit ensuite des extensions stables de ce fibré ce qui conduit à une majoration de la codimension du lieu de base du fibré déterminant sur $\\mathcal{SU}_{C}(r)$. Abstract Let $\\mathcal{SU}_{C}(r)$ be the moduli space of semi stable bundles with trivial determinant on a smooth curve $C$ of genus $g\\geq 2$ on",
+      "full_text": "Resume Soit SU_C(r) l'espace des modules des fibrés vectoriels semi-stables de déterminant trivial sur une courbe lisse $C$ de genre $g \\geq 2$ sur $\\mathbb{C}$. On étudie dans cet article, un exemple de fibré introduit par Raynaud dans ~\\cite{R}, ne possédant pas de diviseur thêta. On construit ensuite des extensions stables de ce fibré ce qui conduit à une majoration de la codimension du lieu de base du fibré déterminant sur $\\mathcal{SU}_{C}(r)$. Abstract Let $\\mathcal{SU}_{C}(r)$ be the moduli space of semi stable bundles with trivial determinant on a smooth curve $C$ of genus $g\\geq 2$ on $\\mathbb{C}$. In this article, we are studiying a vector bundle introduced by Raynaud in ~\\cite{R}, with no theta divisor. Then we build some stable extension of this bundle wich gives us an upper bound of the codimension of the base locus of the determinant bundle on $\\mathcal{SU}_{C}(r)$.",
+      "url": "https://arxiv.org/abs/math/0501320v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Olivier Schneider"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-01-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/0501320v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gestion du deploiement de composants sur reseau P2P",
+      "snippet": "The deployment of component-based applications relies on a centralized directory to store the components. This paper describes an approach to distribute software components to be deployed on a set of peers of a peer to peer network in order to exploit some associated characteristics (load balancing, fault-tolerance, self-organisation). The proposed architecture is situated in the context of OSGI application deployment management. The software components (bundles) are distributed among a set of nodes participating in the execution of services. When a node wants to install a component which is n",
+      "full_text": "The deployment of component-based applications relies on a centralized directory to store the components. This paper describes an approach to distribute software components to be deployed on a set of peers of a peer to peer network in order to exploit some associated characteristics (load balancing, fault-tolerance, self-organisation). The proposed architecture is situated in the context of OSGI application deployment management. The software components (bundles) are distributed among a set of nodes participating in the execution of services. When a node wants to install a component which is not deployed locally, the component is looked for and installed using a p2p network. ----- Le deploiement d'applications a composants repose sur une approche d'annuaire centralise de stockage des composants. Cet article decrit une approche pour distribuer les composants logiciels a deployer sur un ensemble de noeuds d'un reseau pair-a-pair afin de pouvoir exploiter certaines caracteristiques associees (equilibrage de charge, tolerance de panne, auto-organisation). L'architecture proposee entre dans le cadre de la gestion du deploiement d'applications sur le modele OSGi. Les composants logiciels (ou bundles) sont repartis a travers un ensemble de noeuds participant a l'execution de services. Lorsqu'un noeud veut installer un composant et si celui-ci n'est pas encore deploye localement, il est recherche et installe en utilisant un reseau p2p",
+      "url": "https://arxiv.org/abs/cs/0411060v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stephane Frenot"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-11-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cs/0411060v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Combinaison d'information visuelle, conceptuelle, et contextuelle pour la construction automatique de hierarchies semantiques adaptees a l'annotation d'images",
+      "snippet": "This paper proposes a new methodology to automatically build semantic hierarchies suitable for image annotation and classification. The building of the hierarchy is based on a new measure of semantic similarity. The proposed measure incorporates several sources of information: visual, conceptual and contextual as we defined in this paper. The aim is to provide a measure that best represents image semantics. We then propose rules based on this measure, for the building of the final hierarchy, and which explicitly encode hierarchical relationships between different concepts. Therefore, the built",
+      "full_text": "This paper proposes a new methodology to automatically build semantic hierarchies suitable for image annotation and classification. The building of the hierarchy is based on a new measure of semantic similarity. The proposed measure incorporates several sources of information: visual, conceptual and contextual as we defined in this paper. The aim is to provide a measure that best represents image semantics. We then propose rules based on this measure, for the building of the final hierarchy, and which explicitly encode hierarchical relationships between different concepts. Therefore, the built hierarchy is used in a semantic hierarchical classification framework for image annotation. Our experiments and results show that the hierarchy built improves classification results. Ce papier propose une nouvelle methode pour la construction automatique de hierarchies semantiques adaptees a la classification et a l'annotation d'images. La construction de la hierarchie est basee sur une nouvelle mesure de similarite semantique qui integre plusieurs sources d'informations: visuelle, conceptuelle et contextuelle que nous definissons dans ce papier. L'objectif est de fournir une mesure qui est plus proche de la semantique des images. Nous proposons ensuite des regles, basees sur cette mesure, pour la construction de la hierarchie finale qui encode explicitement les relations hierarchiques entre les differents concepts. La hierarchie construite est ensuite utilisee dans un cadre de classification semantique hierarchique d'images en concepts visuels. Nos experiences et resultats montrent que la hierarchie construite permet d'ameliorer les resultats de la classification.",
+      "url": "https://arxiv.org/abs/1304.5063v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hichem Bannour",
+        "Céline Hudelot"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-04-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1304.5063v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sur les espaces de modules des fibres vectoriels de rang deux sur des hypersurfaces de P^3",
+      "snippet": "Soit $X$ une hypersurface lisse de degré $δ\\geq 4$ dans $\\pp ^3$ telle que $Pic(X)=Z$. On désigne par $M_X(c_2)$ l'espace de modules des fibrés vectoriels sur $X$ de classes de Chern $c_1 = 0$ et $c_2$, semi-stables par rapport au diviseur hyperplan. Nous contribuons ici à la recherche de différentes composantes irréductibles pour $c_2$ petit. On prouve que pour tout entier $c_2 \\geq δ^3/4 - δ^2/2$ l'espace des modules $M_X(c_2)$ contient une composante irréductible réduite de dimension attendue. En utilisant un résultat de O'Grady, on en déduit que pour tout entier $c_2$ tel que $$ {1/4}(δ^3-",
+      "full_text": "Soit $X$ une hypersurface lisse de degré $δ\\geq 4$ dans $\\pp ^3$ telle que $Pic(X)=Z$. On désigne par $M_X(c_2)$ l'espace de modules des fibrés vectoriels sur $X$ de classes de Chern $c_1 = 0$ et $c_2$, semi-stables par rapport au diviseur hyperplan. Nous contribuons ici à la recherche de différentes composantes irréductibles pour $c_2$ petit. On prouve que pour tout entier $c_2 \\geq δ^3/4 - δ^2/2$ l'espace des modules $M_X(c_2)$ contient une composante irréductible réduite de dimension attendue. En utilisant un résultat de O'Grady, on en déduit que pour tout entier $c_2$ tel que $$ {1/4}(δ^3-2δ^2) \\leq c_2 \\leq {1/3}(δ^3 - 9 δ^2 + 26 δ- 3) $$ l'espace $M_X(c_2)$ possède au moins deux composantes irréductibles de dimensions distinctes. Pour $δ\\geq 27$, de tels entiers existent! D'autre part, on prouve que pour $c_2 > {1/12}(13 δ^3 - 24 δ^2 + 8 δ)$, le fibré général de la bonne composante de $M_X(c_2)$ que nous construisons a cohomologie naturelle. Plus généralement, on démontre que pour toute surface projective lisse $X$ telle que le fibré canonique soit de la forme $K_X = \\Oo_X(k)$ où $\\Oo_X(1)$ est un fibré ample, alors si $c_2$ est suffisamment grand, le fibré général de l'unique composante de $M_X(c_2)$ a la cohomologie naturelle.",
+      "url": "https://arxiv.org/abs/alg-geom/9601007v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nicole Mestrano"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1996-01-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "alg-geom/9601007v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Points de hauteur bornée sur les hypersurfaces lisses des variétés toriques",
+      "snippet": "We demonstrate the Batyrev-Manin Conjecture for the number of points of bounded height on hypersurfaces of some toric varieties whose rank of the Picard group is 2. The method used is inspired by the one developed by Schindler for the study the case of hypersurfaces of biprojective spaces. This method is based on the Hardy-Littlewood circle method. The constant obtained in the final asymptotic formula is the one conjectured by Peyre. ----- Nous démontrons la conjecture de Batyrev-Manin pour le nombre de points de hauteur bornée sur les hypersurfaces de certaines variétés toriques dont le rang ",
+      "full_text": "We demonstrate the Batyrev-Manin Conjecture for the number of points of bounded height on hypersurfaces of some toric varieties whose rank of the Picard group is 2. The method used is inspired by the one developed by Schindler for the study the case of hypersurfaces of biprojective spaces. This method is based on the Hardy-Littlewood circle method. The constant obtained in the final asymptotic formula is the one conjectured by Peyre. ----- Nous démontrons la conjecture de Batyrev-Manin pour le nombre de points de hauteur bornée sur les hypersurfaces de certaines variétés toriques dont le rang du groupe de Picard est 2. La méthode utilisée est inspirée de celle développée par Schindler pour l'étude du cas des hypersurfaces des espaces biprojectifs. Cette méthode est basée sur la méthode du cercle de Hardy-Littlewood. La constante obtenue dans la formule asymptotique finale est celle conjecturée par Peyre.",
+      "url": "https://arxiv.org/abs/1411.7249v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Teddy Mignot"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-11-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1411.7249v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

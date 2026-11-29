@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_da_web_def_heat_pump",
+  "path": "general_web",
+  "category": "definition",
+  "description": "",
+  "query_raw": "@[tool:internet] Hvordan virker en varmepumpe?",
+  "query_clean": "Hvordan virker en varmepumpe?",
+  "retrieval_query": "Hvordan virker en varmepumpe?",
+  "standalone_question": "Hvordan virker en varmepumpe?",
+  "gold_subject": "varmepumpe",
+  "gold_facet": "hvordan den virker",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:29:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Hvordan virker en varmepumpe?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Sådan virker en varmepumpe - Energi Fyn",
+      "snippet": "Varmepumpen fungerer efter samme princip som et omvendt køleskab. Den optager energi fra omgivelserne, hæver temperaturen ved hjælp af en kompressor og fordeler derefter varmen i boligen. Høj energieffektivitet: En varmepumpe kan typisk levere 3-4 kWh varme for hver 1 kWh el, den bruger.",
+      "url": "https://www.energifyn.dk/privat/varmepumper/sadan-fungerer-en-varmepumpe/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sådan virker en varmepumpe: Læs mere om varmepumper her.",
+      "snippet": "Skal du investere i en varmepumpe? Her kan du blive klogere på, hvordan forskellige varmepumper fungerer, og hvad en COP-værdi er.",
+      "url": "https://varmepumpe.dk/s%C3%A5dan-virker-en-varmepumpe",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe? - Viessmann DK",
+      "snippet": "En varmepumpe omdanner energi til varme gennem en bestemt proces. Vi fortæller dig, hvordan varmepumper og luft til vand varmepumpe fungerer!",
+      "url": "https://www.viessmann.dk/da/viden/teknologi-og-systemer/varmepumpe/hvordan-virker-det.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe | Se processen her | NRGi",
+      "snippet": "Hvordan virker en varmepumpe? Overvejer du at investere i en varmepumpe, og er du nysgerrig på, hvad en varmepumpe er? Og ikke mindst hvordan den virker? Det kan du blive klogere på her på siden.",
+      "url": "https://nrgi.dk/privat/varmepumper/vidensunivers/hvordan-virker-en-varmepumpe/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe? Sådan fungerer den | OK",
+      "snippet": "Hvordan virker en varmepumpe? En varmepumpe udnytter den eksisterende varmeenergi, der blandt andet findes i luften og jorden. Varmepumpen fungerer ved at flytte energien fra et sted til et andet ved hjælp af et kølemiddel og en kompressor.",
+      "url": "https://www.ok.dk/privat/produkter/varmepumper/viden/saadan-virker-en-varmepumpe",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe? → Få svaret her - Elberegner.dk",
+      "snippet": "En varmepumpe består af to dele: en udvendig og en indvendig del. Den udvendige del sørger for, at varmen fra jorden eller varmen fra luften bliver ledt videre ind i selve varmepumpens system. Hvorvidt varmepumpen arbejder med varmen fra jorden eller luften afhænger af typen af varmepumpen.",
+      "url": "https://elberegner.dk/guides/hvordan-virker-en-varmepumpe/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe? - Virkemåde, COP og SCOP",
+      "snippet": "En varmepumpe udnytter to energikilder for at danne varme: elektrisk energi til at drive kompressoren og omgivelsernes varme — selv ved lave udetemperaturer. Det er kombinationen af disse to der gør varmepumpen så energieffektiv.",
+      "url": "https://elbogen.dk/varmepumpe-virkemaade/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvordan virker en varmepumpe? | METRO THERM",
+      "snippet": "Læs med her og få indblik i, hvordan en varmepumpe virker. En varmepumpe består som udgangspunkt af to dele - én enhed, der er placeret udendørs, og én enhed, der er placeret indendørs. Enheden, der er stillet udendørs, sørger for at lede varme fra fx jorden eller luften ind i din bolig.",
+      "url": "https://www.metrotherm.dk/videnscenter/varmepumper/hvordan-virker-en-varmepumpe-",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

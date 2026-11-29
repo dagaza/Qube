@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_da_web_howto_descale_kettle",
+  "path": "general_web",
+  "category": "how_to",
+  "description": "",
+  "query_raw": "@[tool:internet] Hvordan afkalker jeg en elkedel med eddike?",
+  "query_clean": "Hvordan afkalker jeg en elkedel med eddike?",
+  "retrieval_query": "Hvordan afkalker jeg en elkedel med eddike?",
+  "standalone_question": "Hvordan afkalker jeg en elkedel med eddike?",
+  "gold_subject": "elkedel",
+  "gold_facet": "afkalkning",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:54:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Hvordan afkalker jeg en elkedel med eddike?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Afkalkning af elkedel: eddike, citronsyre og dosering",
+      "snippet": "Med klar husholdningseddike eller citronsyre er afkalkning af elkedel klaret på under en halv time. Herunder får du dosering, virketid og de typiske fejl, og til sidst, hvordan du forebygger, at kalken vender tilbage.",
+      "url": "https://kalkeksperten.dk/kalk-i-hjemmet/elkedel-og-afkalkning-tips-til-nem-og-effektiv-fjernelse-af-kalk/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Læs om afkalkning af elkedel hos Imerco | Imerco",
+      "snippet": "Afkalkning af elkedel - Her får du den nemmeste måde at gøre det på. Det er både nemt, hurtigt og effektivt at afkalke sin elkedel med eddike. Få guiden her.",
+      "url": "https://www.imerco.dk/inspiration/rengoering-og-vedligehold/afkalkning-af-elkedel",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalkning af elkedel: 3 effektive (og nemme) metoder | idenyt",
+      "snippet": "Fyld elkedlen op med én del vand og én del eddike. Bring vandet i kog og lad derefter elkedlen stå i 15-30 min, før du hælder vandet ud. Gentag, hvis der stadig er kalk tilbage. Hæld derefter rent vand i kedlen og lad det koge igen for at fjerne eddikerester. Tip: Du kan også bruge lagereddike. Læs også: Sådan afkalker du let opvaskemaskinen. 2.",
+      "url": "https://idenyt.dk/rengoring/afkalkning-af-elkedel/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalkning af elkedel - 3 nemme metoder! | goerdetselv.dk",
+      "snippet": "Eddike er et effektivt middel mod kalk, som de fleste har stående i køkkenskabet. Fyld elkedlen op med én del vand og én del eddike. Bring vandet i kog og lad derefter elkedlen stå i 15-30 min, før du hælder vandet ud. Gentag, hvis der stadig er kalk tilbage. Hæld derefter rent vand i kedlen og lad det koge igen for at fjerne eddikerester.",
+      "url": "https://goerdetselv.dk/dagligdag/rengoering/saadan-afkalker-du-din-elkedel",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalk elkedlen med eddike eller citronsyre: Guide",
+      "snippet": "Lær hvordan du afkalker din elkedel effektivt med eddike eller citronsyre. Trin-for-trin guide til fjernelse af kalk og forebyggelse i hårdt vand.",
+      "url": "https://www.fcomputer.dk/blog/afkalk-elkedlen-med-eddike-eller-citronsyre-guide-til-rengoering",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalkning af elkedel - sådan afkalker du den korrekt",
+      "snippet": "Lær hvordan du effektivt afkalker din elkedel med simple metoder som eddike og citronsyre. Forebyg kalkopbygning og forlæng levetiden på din elkedel.",
+      "url": "https://www.forbrugsprisen.dk/artikler/afkalkning-af-elkedel",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalkning med eddike: vandhane, elkedel og bruser",
+      "snippet": "Fjern kalk med eddike på vandhane, elkedel og brusehoved. Se korrekt blanding, virketid - og de overflader hvor eddike ødelægger mere end det gavner.",
+      "url": "https://kalkeksperten.dk/kalk-i-hjemmet/kalk-viden-om-vand-hjem-og-sundhed/fjern-kalk-med-eddike/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Afkalkning af elkedel: citronsyre eller eddike | North Swan",
+      "snippet": "En kalket elkedel er langsommere og giver flager i koppen. Her er to enkle metoder med citronsyre og eddike, og hvor ofte du bør afkalke. Kort svar: Fyld elkedlen halvt op med vand, tilsæt 1-2 spiseskefulde citronsyre eller en del eddike til to dele vand, kog op, og lad det virke 15-30 minutter.",
+      "url": "https://northswan.dk/blogs/guides/afkalk-elkedel",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

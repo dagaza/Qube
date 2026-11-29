@@ -1,0 +1,715 @@
+{
+  "schema_version": 2,
+  "id": "ml_es_sci_econ_minimum_wage",
+  "path": "scientific_evidence",
+  "category": "physical_econ",
+  "description": "",
+  "query_raw": "@[tool:evidence] ¿Qué efecto tienen las subidas del salario mínimo en el empleo?",
+  "query_clean": "¿Qué efecto tienen las subidas del salario mínimo en el empleo?",
+  "retrieval_query": "¿Qué efecto tienen las subidas del salario mínimo en el empleo?",
+  "standalone_question": "¿Qué efecto tienen las subidas del salario mínimo en el empleo?",
+  "gold_subject": "salario mínimo",
+  "gold_facet": "efectos en el empleo",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:58+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "¿Qué efecto tienen las subidas del salario mínimo en el empleo",
+      "crossref": "¿Qué efecto tienen las subidas del salario mínimo en el empleo",
+      "arxiv": "¿Qué efecto tienen las subidas del salario mínimo en el empleo"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Una estimación del impacto de las variaciones del salario mínimo sobre el empleo",
+      "snippet": "6,6 % del SMI y del 4,8 % a principios de 2005, lo que supuso un incremento acumulado en un único año del 11,4 %.Posteriormente, el SMI continuó incrementándose por encima de la variación anual del IPC.En conjunto, el SMI subió desde los 460,5 euros mensuales en 2004 hasta los 633,3 del año 2010, lo que supuso una subida acumulada del 37,5 % en ese período.Desde entonces, el SMI se incrementó un 1,3 % en 2011 y quedó congelado en 2012, en un nivel de 641,4 euros por mes.",
+      "full_text": "6,6 % del SMI y del 4,8 % a principios de 2005, lo que supuso un incremento acumulado en un único año del 11,4 %.Posteriormente, el SMI continuó incrementándose por encima de la variación anual del IPC.En conjunto, el SMI subió desde los 460,5 euros mensuales en 2004 hasta los 633,3 del año 2010, lo que supuso una subida acumulada del 37,5 % en ese período.Desde entonces, el SMI se incrementó un 1,3 % en 2011 y quedó congelado en 2012, en un nivel de 641,4 euros por mes.",
+      "url": "https://openalex.org/W2491327826",
+      "_adapter": "openalex",
+      "authors": [
+        "Sofía Galán",
+        "Sergio Puente"
+      ],
+      "venue": "Boletín económico - Banco de España",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Análisis de los efectos del aumento del salario mínimo sobre el empleo de la economía española",
+      "snippet": "El objetivo del artículo consiste en estimar el efecto de los aumentos en el salario mínimo interprofesional sobre el empleo de los trabajadores españoles.Utilizando datos agregados de la Encuesta de Población Activa, se tratará de calcular la elasticidad de respuesta de la tasa de empleo con respecto a los cambios del índice de Kaitz para diversos colectivos.Además, también se tratará de analizar el efecto de los cambios en el índice de Kaitz sobre el nivel empleo de las empresas españolas a partir de los microdatos de la Encuesta de Coyuntura Laboral.Los resultados muestran la existencia de ",
+      "full_text": "El objetivo del artículo consiste en estimar el efecto de los aumentos en el salario mínimo interprofesional sobre el empleo de los trabajadores españoles.Utilizando datos agregados de la Encuesta de Población Activa, se tratará de calcular la elasticidad de respuesta de la tasa de empleo con respecto a los cambios del índice de Kaitz para diversos colectivos.Además, también se tratará de analizar el efecto de los cambios en el índice de Kaitz sobre el nivel empleo de las empresas españolas a partir de los microdatos de la Encuesta de Coyuntura Laboral.Los resultados muestran la existencia de un efecto negativo muy pequeño del índice de Kaitz sobre los niveles de empleo de las empresas y de un efecto nulo sobre la tasa de empleo, incluso en el caso de los adolescentes.",
+      "url": "https://openalex.org/W67596983",
+      "_adapter": "openalex",
+      "authors": [
+        "Inmaculada Cebrián",
+        "Joaquín Pitarch Higuera",
+        "César Rodríguez",
+        "Luis Toharia"
+      ],
+      "venue": "Revista de Economía Laboral",
+      "publication_date": "2010",
+      "doi": "10.21114/rel.2010.01.01",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "El Efecto de Aumentos en el Salario Mínimo sobre el Empleo y los Salarios en América Latina",
+      "snippet": "Existe muy poca evidencia empírica acerca de los efectos de los salarios mínimos en América Latina. La mayoría de la literatura existente que abarca las políticas de salarios mínimos se focaliza en Estados Unidos y en países desarrollados. Latinoamérica presenta particularidades en su mercado laboral que la hacen un interesante caso de estudio, dada la gran presencia de un mercado informal y los altos niveles de incumplimiento de las políticas salariales. Esta tesis examina para ciertos países de Latinoamérica, el efecto de un aumento del salario mínimo en los niveles de empleo generales, en e",
+      "full_text": "Existe muy poca evidencia empírica acerca de los efectos de los salarios mínimos en América Latina. La mayoría de la literatura existente que abarca las políticas de salarios mínimos se focaliza en Estados Unidos y en países desarrollados. Latinoamérica presenta particularidades en su mercado laboral que la hacen un interesante caso de estudio, dada la gran presencia de un mercado informal y los altos niveles de incumplimiento de las políticas salariales. Esta tesis examina para ciertos países de Latinoamérica, el efecto de un aumento del salario mínimo en los niveles de empleo generales, en el empleo de los jóvenes (15-24 años), en el empleo informal, y en los salarios promedio y de los jóvenes. Siguiendo los pasos de Dube y Zipperer (2015), utilizamos la metodología de control sintético para llegar a estas estimaciones, aplicándola por primera vez al estudio de políticas de salarios mínimos en Latinoamérica. Para las dos variables salariales, se encontraron efectos positivos, consistente con los resultados de la literatura existente. No se encuentran respuestas significativas por parte del empleo, para ningún sector.",
+      "url": "https://openalex.org/W7204354145",
+      "_adapter": "openalex",
+      "authors": [
+        "Enzo Budasoff",
+        "Nicolás Fischer",
+        "Belén Herrera",
+        "Clara Huberman",
+        "Camila Piazzo Ulanowicz"
+      ],
+      "venue": "Repositorio Digital Universidad Torcuato Di Tella",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Incidencia del salario mínimo sobre el empleo de los jóvenes en el Ecuador",
+      "snippet": "El desempleo puede darse por varios motivos. Una de ellas es por los incrementos del salario mínimo real en el mercado laboral, afectando principalmente a las personas que tienen ingresos iguales e inferiores a éste. De esta forma, el grupo de personas con ingresos bajos son los jóvenes. Para determinarla relación, se ha construido un modelo econométrico competitivo, en el cual se ha corriendo la siguiente regresión: tasa de desempleo en función del salario mínimo realpara toda la población entre 15 y 24 años. La metodología es la misma para los demás grupos de la población económicamente acti",
+      "full_text": "El desempleo puede darse por varios motivos. Una de ellas es por los incrementos del salario mínimo real en el mercado laboral, afectando principalmente a las personas que tienen ingresos iguales e inferiores a éste. De esta forma, el grupo de personas con ingresos bajos son los jóvenes. Para determinarla relación, se ha construido un modelo econométrico competitivo, en el cual se ha corriendo la siguiente regresión: tasa de desempleo en función del salario mínimo realpara toda la población entre 15 y 24 años. La metodología es la misma para los demás grupos de la población económicamente activa. Tomando la totalidad de las encuestas del 2012, sobre el empleo, desempleo y subempleo realizado por el INEC, los resultados de este trabajo indican que los incrementos del salario real si afecta a la tasa de desempleo de una manera directa, el efecto se agudiza más en los jóvenes, y, de este grupo mencionado, el efecto mayor lo reciben los jóvenes que no tienen un título de tercer nivel o algún otro superior, por otro lado, para los jóvenes con cierto título los cambios del salario real no es tan importante para explicar su desempleo. Para el caso de los adultos, las variaciones del salario real no afecta tanto como en los demás grupos de la población. Para el último grupo estudiado el de los adultos mayores se llegó a concluir que los incrementos del salario mínimo no son causa para estar desempleado.",
+      "url": "https://openalex.org/W2273663907",
+      "_adapter": "openalex",
+      "authors": [
+        "Walter Armando Largo Largo",
+        "Diego Bolívar Rodas Avilés"
+      ],
+      "venue": "Repositorio Institucional (Universidad de Cuenca)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Análisis de los efectos del aumento del salario mínimo en España en 2019",
+      "snippet": "Desde la puesta en marcha en varios países desarrollados del Salario Mínimo Garantizado (SMG) esta institución ha sido foco de continua controversia académica entre los economistas, en el ámbito del sempiterno debate “eficiencia” versus “equidad”. Este artículo revisa de forma somera los perfiles del debate teórico sobre los efectos del salario mínimo sobre el empleo y otras variables macroeconómicas para introducirse en la literatura empírica llevada a cabo con tal objetivo. Los estudios empíricos se han caracterizado más por su ambigüedad que por arrojar resultados concluyentes que concuerde",
+      "full_text": "Desde la puesta en marcha en varios países desarrollados del Salario Mínimo Garantizado (SMG) esta institución ha sido foco de continua controversia académica entre los economistas, en el ámbito del sempiterno debate “eficiencia” versus “equidad”. Este artículo revisa de forma somera los perfiles del debate teórico sobre los efectos del salario mínimo sobre el empleo y otras variables macroeconómicas para introducirse en la literatura empírica llevada a cabo con tal objetivo. Los estudios empíricos se han caracterizado más por su ambigüedad que por arrojar resultados concluyentes que concuerden con las predicciones realizadas a partir de la teoría económica convencional. No es de extrañar, por tanto, que diversas políticas laborales desplacen ahora el foco de su atención hacia el aumento del SMG con el fin de reducir las crecientes desigualdades en la distribución de ingresos y disminuir, a su vez, los niveles de pobreza alcanzados. Esto es lo que ha ocurrido en España recientemente. El Real Decreto 1462/2018 ha legislado una subida del SMG del 22 por ciento para situarlo en un nivel de 900 euros mensuales en el año 2019. En este artículo se realizan varias reflexiones en torno a tal medida y sus posibles efectos laborales y económicos, al calor de las reflexiones teóricas y empíricas presentadas en los párrafos precedentes",
+      "url": "https://openalex.org/W2995168816",
+      "_adapter": "openalex",
+      "authors": [
+        "Santos Miguel Ruesga Benito",
+        "Javier Baquero Pérez"
+      ],
+      "venue": "Temas laborales: Revista andaluza de trabajo y bienestar social",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Los efectos del salario mínimo en la adquisición de educación en el Brasil",
+      "snippet": "Resumen A partir de datos administrativos del sector formal brasileño de 2006‐2013, se investiga el impacto del salario mínimo absoluto y relativo sobre la prima de la calificación y las inversiones en educación compaginada con el empleo, teniendo en cuenta las variaciones de precios entre estados y en el tiempo. El salario mínimo absoluto reduce la prima de la calificación y, en promedio, afecta negativamente a la adquisición de estudios, sobre todo en la parte inferior de la distribución salarial. El salario mínimo relativo aumenta la prima en los niveles educativos superiores y, en promedio",
+      "full_text": "Resumen A partir de datos administrativos del sector formal brasileño de 2006‐2013, se investiga el impacto del salario mínimo absoluto y relativo sobre la prima de la calificación y las inversiones en educación compaginada con el empleo, teniendo en cuenta las variaciones de precios entre estados y en el tiempo. El salario mínimo absoluto reduce la prima de la calificación y, en promedio, afecta negativamente a la adquisición de estudios, sobre todo en la parte inferior de la distribución salarial. El salario mínimo relativo aumenta la prima en los niveles educativos superiores y, en promedio, no incide significativamente en las inversiones en educación, pero sus efectos son heterogéneos a lo largo de la distribución.",
+      "url": "https://openalex.org/W4404365861",
+      "_adapter": "openalex",
+      "authors": [
+        "Larissa da Silva Marioni"
+      ],
+      "venue": "Revista Internacional del Trabajo",
+      "publication_date": "2024",
+      "doi": "10.1111/ilrs.12335",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "El impacto del salario mínimo interprofesional en las ganancias de las empresas",
+      "snippet": "Treball de l'assignatura Seminar Paper. Grau en Economia i Administració i Direcció d'Empreses. Curs 2023-2024",
+      "full_text": "Treball de l'assignatura Seminar Paper. Grau en Economia i Administració i Direcció d'Empreses. Curs 2023-2024",
+      "url": "https://openalex.org/W7110501100",
+      "_adapter": "openalex",
+      "authors": [
+        "Natàlia Abril Folch",
+        "Maria-Rosa Duran Ribalta",
+        "Marc Fleta García",
+        "Ana Sierra Vicente",
+        "Sara Triay Beltrán"
+      ],
+      "venue": "RECERCAT (Consorci de Serveis Universitaris de Catalunya)",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efectos y Naturaleza del Salario Mínimo",
+      "snippet": "In this work, we present an evolutionary (historical) perspective, and a theoretical one, on the minimum wage, contextualizing the issue of the legislative establishment of remuneration of labor in a more general one, which is the forced pricing. We present and refute the most common theories to defend the minimum wage, and then present the nature of it, i.e., its simplest legal expression. Finally, we conclude that the legislative intervention is unable to alter the economic laws that govern the formation of prices, and that only makes things worse for the situation of workers, in addition to",
+      "full_text": "In this work, we present an evolutionary (historical) perspective, and a theoretical one, on the minimum wage, contextualizing the issue of the legislative establishment of remuneration of labor in a more general one, which is the forced pricing. We present and refute the most common theories to defend the minimum wage, and then present the nature of it, i.e., its simplest legal expression. Finally, we conclude that the legislative intervention is unable to alter the economic laws that govern the formation of prices, and that only makes things worse for the situation of workers, in addition to be incompatible with the principles of the Rule of law, because it promotes inequality.",
+      "url": "https://openalex.org/W4256018825",
+      "_adapter": "openalex",
+      "authors": [
+        "Jorge Martínez Rivera"
+      ],
+      "venue": "Revista Chilena de Derecho del Trabajo y de la Seguridad Social",
+      "publication_date": "2016",
+      "doi": "10.5354/0719-7551.2013.42737",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efecto del salario mínimo en el empleo en México (2018-2024)",
+      "snippet": "Este estudio tiene por objetivo evaluar los efectos del incremento acumulado del salario mínimo desde 2018 sobre el empleo en México tratando al país como una unidad. Para ello se emplearon las siguientes metodologías: primero, el método de control sintético comparando a México con países similares de América Latina, que no tuvieron un incremento sostenido en el salario mínimo. Segundo, información agregada de ciudades autorrepresentadas de la Encuesta Nacional de Ocupación y Empleo (ENOE) en México aprovechando la heterogeneidad en la que el salario mínimo debería afectar a cada una de las ci",
+      "full_text": "Este estudio tiene por objetivo evaluar los efectos del incremento acumulado del salario mínimo desde 2018 sobre el empleo en México tratando al país como una unidad. Para ello se emplearon las siguientes metodologías: primero, el método de control sintético comparando a México con países similares de América Latina, que no tuvieron un incremento sostenido en el salario mínimo. Segundo, información agregada de ciudades autorrepresentadas de la Encuesta Nacional de Ocupación y Empleo (ENOE) en México aprovechando la heterogeneidad en la que el salario mínimo debería afectar a cada una de las ciudades. Los resultados apuntan a que no han existido efectos negativos sobre el empleo.",
+      "url": "https://doi.org/10.22201/iiec.20078951e.2025.223.70415",
+      "_adapter": "crossref",
+      "authors": [
+        "Raymundo M. Campos-Vazquez",
+        "Francisco Atzin Chiguil Rojas"
+      ],
+      "venue": "Problemas del Desarrollo. Revista Latinoamericana de Economía",
+      "publication_date": "2025",
+      "doi": "10.22201/iiec.20078951e.2025.223.70415",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impacto del salario mínimo sobre el ingreso, empleo y formalidad en Bolivia",
+      "snippet": "En los últimos años, el gobierno de Bolivia ha implementado una serie de políticas y reformas que han tenido impacto en la reducción de la pobreza y promoción de la equidad. Una de las políticas más controversiales y que ha afectado al mercado laboral urbano ha sido el incremento del salario mínimo, mismo que pasó de Bs440 (USD63) en 2005 a Bs2.060 (USD298) en 2018. El presente documento estudia el impacto del incremento del salario mínimo sobre el ingreso, empleo y formalidad en Bolivia. Utilizando un análisis gráfico y una estrategia empírica a través de la construcción de un pseudo panel se",
+      "full_text": "En los últimos años, el gobierno de Bolivia ha implementado una serie de políticas y reformas que han tenido impacto en la reducción de la pobreza y promoción de la equidad. Una de las políticas más controversiales y que ha afectado al mercado laboral urbano ha sido el incremento del salario mínimo, mismo que pasó de Bs440 (USD63) en 2005 a Bs2.060 (USD298) en 2018. El presente documento estudia el impacto del incremento del salario mínimo sobre el ingreso, empleo y formalidad en Bolivia. Utilizando un análisis gráfico y una estrategia empírica a través de la construcción de un pseudo panel se evidencia un impacto significativo y positivo del incremento del salario mínimo sobre el ingreso laboral tanto en el sector formal y en el informal, fenómeno conocido como efecto farol. Asimismo, el documento encuentra evidencia de un impacto significativo y negativo sobre el empleo y formalidad como consecuencia del incremento del salario mínimo.",
+      "url": "https://doi.org/10.18235/0002772",
+      "_adapter": "crossref",
+      "authors": [
+        "Manuel Urquidi",
+        "Horacio Valencia",
+        "Guillaume Durand"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.18235/0002772",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efecto del cambio del salario mínimo en el precio de las comidas fuera del hogar en Colombia",
+      "snippet": "Efecto del cambio del salario mínimo en el precio de las comidas fuera del hogar en Colombia",
+      "full_text": null,
+      "url": "https://doi.org/10.32468/be.584",
+      "_adapter": "crossref",
+      "authors": [
+        "Luis Eduardo Arango-Thomas",
+        "Luz Karine Ardila",
+        "Miguel Ignacio Gómez"
+      ],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.32468/be.584",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "El efecto de duplicar el salario mínimo en la brecha de género en empleo y salarios en México",
+      "snippet": "Este estudio analiza el incremento de 100% en el salario mínimo en la zona fronteriza norte de México en 2019 y sus efectos totales, por género y por sector sobre el empleo y los salarios. Con base en datos de la Encuesta Nacional de Ocupación y Empleo, se estiman modelos de diferencias en diferencias y de diseño de estudio de eventos para calcular los efectos promedio y dinámicos de dicha política. Los resultados muestran que el incremento del salario mínimo no afectó de manera estadísticamente significativa la probabilidad de pertenecer a la fuerza de trabajo o de estar ocupado; sin embargo,",
+      "full_text": "Este estudio analiza el incremento de 100% en el salario mínimo en la zona fronteriza norte de México en 2019 y sus efectos totales, por género y por sector sobre el empleo y los salarios. Con base en datos de la Encuesta Nacional de Ocupación y Empleo, se estiman modelos de diferencias en diferencias y de diseño de estudio de eventos para calcular los efectos promedio y dinámicos de dicha política. Los resultados muestran que el incremento del salario mínimo no afectó de manera estadísticamente significativa la probabilidad de pertenecer a la fuerza de trabajo o de estar ocupado; sin embargo, entre los asalariados incrementó en 1.38 puntos porcentuales la probabilidad de laborar en el sector formal, cuyo efecto asciende a 2.34 puntos porcentuales en las mujeres y no es significativo entre los hombres. También se observa un aumento de 3.27% en el salario por hora medio de los asalariados formales y de 3.56% entre las mujeres, mientras que en los asalariados informales y los hombres no se encuentran efectos significativos. A lo largo de la distribución salarial se observan efectos promedio positivos para los formales hasta el cuantil 50 y entre los informales hasta el cuantil 25. El incremento del salario mínimo afectó en mayor medida y de manera positiva a las mujeres y a los trabajadores de bajos ingresos. Asimismo, puesto que el aumento salarial estuvo acompañado por otras políticas económicas que parecen haber reducido la inflación, los resultados pueden ser interpretados como un límite superior de los efectos positivos del incremento del salario mínimo, y en ausencia de las otras políticas o contextos donde sólo se hubiera presentado el aumento salarial, sus efectos sobre el salario podrían haber sido menores.",
+      "url": "https://doi.org/10.20430/ete.v90i360.1777",
+      "_adapter": "crossref",
+      "authors": [
+        "René Alvarado Pérez",
+        "Pedro Paulo Orraca Romano",
+        "Francisco Cabrera-Hernández"
+      ],
+      "venue": "El Trimestre Económico",
+      "publication_date": "2023",
+      "doi": "10.20430/ete.v90i360.1777",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Los efectos del incremento del salario mínimo interprofesional en el empleo de los trabajadores inmigrantes en España",
+      "snippet": "En este artículo se realiza una estimación de los efectos del incremento del salario mínimo interprofesional en el empleo de los trabajadores inmigrantes en España. Se trata de una investigación novedosa en ese país que aprovecha, por una parte, el espectacular aumento de la población inmigrante acontecido en España durante el pasado decenio y, por otra, el aumento extraordinario del salario mínimo interprofesional que se inició desde 2004. Entre los principales resultados se ha detectado una sensibilidad negativa del empleo de los inmigrantes a los cambios en diferentes índices de salarios mí",
+      "full_text": "En este artículo se realiza una estimación de los efectos del incremento del salario mínimo interprofesional en el empleo de los trabajadores inmigrantes en España. Se trata de una investigación novedosa en ese país que aprovecha, por una parte, el espectacular aumento de la población inmigrante acontecido en España durante el pasado decenio y, por otra, el aumento extraordinario del salario mínimo interprofesional que se inició desde 2004. Entre los principales resultados se ha detectado una sensibilidad negativa del empleo de los inmigrantes a los cambios en diferentes índices de salarios mínimos. No obstante, los efectos difieren según el género del trabajador y su lugar de porcedencia.",
+      "url": "https://doi.org/10.20430/ete.v79i314.64",
+      "_adapter": "crossref",
+      "authors": [
+        "Inmaculada González Güemes",
+        "Carlos Pérez Domínguez",
+        "Juan Carlos Rodríguez Caballero"
+      ],
+      "venue": "El Trimestre Económico",
+      "publication_date": "2012",
+      "doi": "10.20430/ete.v79i314.64",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SALARIO MÍNIMO Y DESIGUALDAD SALARIAL EN EL SALVADOR 2003-2014",
+      "snippet": "SALARIO MÍNIMO Y DESIGUALDAD SALARIAL EN EL SALVADOR 2003-2014",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctvn96fsm.5",
+      "_adapter": "crossref",
+      "authors": [
+        "Saira Barrera"
+      ],
+      "venue": "Empleo y desigualdad en Centroamérica",
+      "publication_date": "2018",
+      "doi": "10.2307/j.ctvn96fsm.5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Ajustes del mercado laboral peruano ante cambios en el salario mínimo : la experiencia de la década del 2000",
+      "snippet": "La investigación sobre los salarios mínimos en el Perú es limitada. Los estudios sobre los efectos de los salarios mínimos son pocos. En las últimas dos décadas se han estudiado apenas dos eventos de alzas del salario mínimo: el de setiembre de 2003 y el de enero de 2006.",
+      "full_text": "La investigación sobre los salarios mínimos en el Perú es limitada. Los estudios sobre los efectos de los salarios mínimos son pocos. En las últimas dos décadas se han estudiado apenas dos eventos de alzas del salario mínimo: el de setiembre de 2003 y el de enero de 2006.",
+      "url": "https://doi.org/10.18800/978-612-4146-17-6.011",
+      "_adapter": "crossref",
+      "authors": [
+        "Miguel Jaramillo Baanante"
+      ],
+      "venue": "Empleo y protección social",
+      "publication_date": "2012",
+      "doi": "10.18800/978-612-4146-17-6.011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "El impacto del salario mínimo en los ingresos y el empleo en México",
+      "snippet": "El impacto del salario mínimo en los ingresos y el empleo en México",
+      "full_text": null,
+      "url": "https://doi.org/10.18356/413e4aea-es",
+      "_adapter": "crossref",
+      "authors": [
+        "Raymundo M. Campos Vázquez",
+        "Gerardo Esquivel",
+        "Alma S. Santillán Hernández"
+      ],
+      "venue": "Revista de la CEPAL",
+      "publication_date": "2017",
+      "doi": "10.18356/413e4aea-es",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Peculiaridades de la Economia islandesa en los albores del siglo XXI",
+      "snippet": "Se repasa brevemente la historia y las finanzas islandesas de manera diacrónica. Se presenta a Islandia como bastión del estallido de la crisis financiera internacional que comienza a gestarse a principios del siglo XXI y cuyo origen se hace evidente en la fecha simbólica del año 2008. Se analizan las razones fundamentales de esta crisis, centrandonos en las particularidades de la estructura económica islandesa. Se consideran las diferencias y parecidos de esta situación en relación a algunos otros países en similares circunstancias. Se estudia el caso del banco Icesave. Se considera la reperc",
+      "full_text": "Se repasa brevemente la historia y las finanzas islandesas de manera diacrónica. Se presenta a Islandia como bastión del estallido de la crisis financiera internacional que comienza a gestarse a principios del siglo XXI y cuyo origen se hace evidente en la fecha simbólica del año 2008. Se analizan las razones fundamentales de esta crisis, centrandonos en las particularidades de la estructura económica islandesa. Se consideran las diferencias y parecidos de esta situación en relación a algunos otros países en similares circunstancias. Se estudia el caso del banco Icesave. Se considera la repercusión que la crisis experimentada por Islandia tiene en el ámbito internacional, especialmente en los inversores extranjeros y en los conflictos jurídicos surgidos a raíz de las medidas adoptadas por el gobierno islandés para sacar al país de la bancarrota. -- Icelandic history and diachronically finances are briefly reviewed. Iceland is presented as a bastion of the outbreak of the global financial crisis begins to take shape in the early twenty-first century and whose origin is evident in the symbolic date of 2008. The main reasons for this crisis are analyzed, focusing on the particularities of Iceland's economic structure. The differences and similarities of this in relation to some other countries in similar circumstances are considered. Bank Icesave case is studied. The impact of the crises experienced by Iceland has in the international arena, especially foreign investors and legal disputes arising out of actions taken by the Icelandic government to pull the country out of bankruptcy is considered.",
+      "url": "https://arxiv.org/abs/2208.08442v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "I. Martin-de-Santos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-08-17",
+      "doi": "10.5281/zenodo.4501211",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2208.08442v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acceso abierto en Argentina: una propuesta para el monitoreo de las publicaciones científicas con OpenAlex",
+      "snippet": "This study proposes a methodology using OpenAlex (OA) for tracking Open Access publications in the case of Argentina, a country where a self-archiving mandate has been in effect since 2013 ( Law 26.899, 2013). A sample of 167,240 papers by researchers from the National Council for Scientific and Technical Research (CONICET) was created and analyzed using statistical techniques. We estimate that OA is able to capture between 85-93% of authors for all disciplines, with the exception of Social Sciences and Humanities, where it only reaches an estimated 47%. The availability of papers in Open Acce",
+      "full_text": "This study proposes a methodology using OpenAlex (OA) for tracking Open Access publications in the case of Argentina, a country where a self-archiving mandate has been in effect since 2013 ( Law 26.899, 2013). A sample of 167,240 papers by researchers from the National Council for Scientific and Technical Research (CONICET) was created and analyzed using statistical techniques. We estimate that OA is able to capture between 85-93% of authors for all disciplines, with the exception of Social Sciences and Humanities, where it only reaches an estimated 47%. The availability of papers in Open Access was calculated to be 41% for the period 1953-2021 and 46% when considering exclusively the post-law period (2014-2021). In both periods, gold Open Access made up the most common route. When comparing equal periods post and pre-law, we observed that the upward trend of gold Open Access was pre-existing to the legislation and the availability of closed articles in repositories increased by 5% to what is estimated based on existing trends. However, while the green route has had a positive evolution, it has been the publication in gold journals that has boosted access to Argentine production more rapidly. We concluded that the OA-based methodology, piloted here for the first time, is viable for tracking Open Access in Argentina since it yields percentages similar to other national and international studies. En este estudio se propone una metodología utilizando OpenAlex (OA) para monitorear el acceso abierto (AA) a las publicaciones científicas para el caso de Argentina, país donde rige el mandato de autoarchivo -Ley 26.899 (2013)-. Se conformó una muestra con 167.240 artículos de investigadores del Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET) que se analizaron con técnicas estadísticas. Se estimó que OA puede representar entre 85-93% de los autores para todas las disciplinas, excepto Ciencias Sociales y Humanidades, donde solo alcanza al 47%. Se calculó que 41% de los artículos publicados entre 1953-2021 incluidos en la fuente están en AA, porcentaje que sube a 46% al considerar exclusivamente el periodo post ley (2014-2021). En ambos periodos es la vía dorada la que representa mayor proporción. Al comparar periodos iguales post y pre ley, se observó que la tendencia en alza de la vía dorada era preexistente a la legislación y la disponibilidad de artículos cerrados en repositorios aumentó un 5% a lo que se estima en base a tendencias existentes. Se concluye que si bien la vía verde ha tenido una evolución positiva, ha sido la publicación en revistas doradas lo que ha impulsado más rápidamente el acceso a la producción argentina. Asimismo, que la metodología basada en OA, piloteada aquí por primera vez, es viable para monitorear el AA en Argentina ya que arroja porcentajes similares a otros estudios nacionales e internacionales.",
+      "url": "https://arxiv.org/abs/2404.19627v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carolina Unzurrunzaga",
+        "Carolina Monti",
+        "Gastón Zalba",
+        "Juan Pablo Alperin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.19627v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tres lecciones en combinatoria algebraica. II. Las funciones simétricas y la teoría de representaciones",
+      "snippet": "En esta serie de tres articulos, damos una exposicion de varios resultados y problemas abiertos en tres areas de la combinatoria algebraica y geometrica: las matrices totalmente no negativas, las representaciones del grupo simetrico, y los arreglos de hiperplanos. Esta segunda parte trata la coneccion entre las funciones simetricas y la teoria de representaciones. In this series of three articles, we give an exposition of various results and open problems in three areas of algebraic and geometric combinatorics: totally non-negative matrices, representations of the symmetric group, and hyperpla",
+      "full_text": "En esta serie de tres articulos, damos una exposicion de varios resultados y problemas abiertos en tres areas de la combinatoria algebraica y geometrica: las matrices totalmente no negativas, las representaciones del grupo simetrico, y los arreglos de hiperplanos. Esta segunda parte trata la coneccion entre las funciones simetricas y la teoria de representaciones. In this series of three articles, we give an exposition of various results and open problems in three areas of algebraic and geometric combinatorics: totally non-negative matrices, representations of the symmetric group, and hyperplane arrangements. This second part treats the connection between symmetric functions and representation theory.",
+      "url": "https://arxiv.org/abs/1301.3988v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Federico Ardila",
+        "Emerson Leon",
+        "Mercedes Rosas",
+        "Mark Skandera"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-01-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1301.3988v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Análisis de distancias temporales y espaciales entre el Lugar de La Mancha y cuatro puntos de referencia",
+      "snippet": "The identity of the famous place of La Mancha appearing at the Quijote is an unknown with a history almost as long as that of the famous book by Miguel de Cervantes. This work analyzes data obtained from a Geographic Information System and compares the results with those of the previous works. Three different variables with two possible values each are considered: time or space data, 3 or 4 reference points, and the commonly used distances to the place of La Mancha or a set of recently proposed ones. The village in the Campo de Montiel which is closest to be the place of La Mancha happens to b",
+      "full_text": "The identity of the famous place of La Mancha appearing at the Quijote is an unknown with a history almost as long as that of the famous book by Miguel de Cervantes. This work analyzes data obtained from a Geographic Information System and compares the results with those of the previous works. Three different variables with two possible values each are considered: time or space data, 3 or 4 reference points, and the commonly used distances to the place of La Mancha or a set of recently proposed ones. The village in the Campo de Montiel which is closest to be the place of La Mancha happens to be Carrizosa or Villanueva de los Infantes, depending on the configuration, with the latter being the solution for the configuration in which the relative errors are the smallest and the second candidate village is furthest from the first. ----- La identidad del famoso lugar de la Mancha que aparece en El Quijote es una incógnita con una historia casi tan larga como la publicación de la famosa obra de Miguel de Cervantes. Este trabajo analiza datos obtenidos mediante un Sistema de Información Geográfica y compara los resultados con los de los trabajos anteriores. Se consideran tres variables diferentes con dos posibles valores cada una: datos temporales o espaciales, 3 ó 4 puntos de referencia y las distancias al lugar de La Mancha usadas habitualmente o unas recientemente introducidas. La localidad del Campo de Montiel más cercana a ser el lugar de La Mancha resulta ser Carrizosa o Villanueva de los Infantes, dependiendo de la configuración, siendo ésta última la solución para la configuración en que los errores relativos son los más pequeños y la segunda localidad candidata está más lejos de la primera.",
+      "url": "https://arxiv.org/abs/0807.3661v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "David Orden",
+        "Raquel Viaña"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-07-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0807.3661v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impacto del desorden en los estados cuánticos de dos fotones generados en arreglos de guías de onda no lineales",
+      "snippet": "In an array of nonlinear waveguides, quantum states can be generated from classical states through spontaneous parametric down-conversion of photons. This work simulates and analyzes the effect of disorder on light propagation and its quantum correlations, implementing disorder in three system parameters: coupling, injection amplitude, and injection phase. It is determined that when light is injected into only one waveguide, disorder in the coupling increases localization and reduces dispersion. Moreover, in this case, propagation tends to remain ballistic, a characteristic feature of waveguid",
+      "full_text": "In an array of nonlinear waveguides, quantum states can be generated from classical states through spontaneous parametric down-conversion of photons. This work simulates and analyzes the effect of disorder on light propagation and its quantum correlations, implementing disorder in three system parameters: coupling, injection amplitude, and injection phase. It is determined that when light is injected into only one waveguide, disorder in the coupling increases localization and reduces dispersion. Moreover, in this case, propagation tends to remain ballistic, a characteristic feature of waveguide arrays. Conversely, disorder in the injection amplitude and phase tends to delocalize the wave function, with the latter having a more pronounced effect. Finally, it is observed that quantum correlations, obtained from the correlation matrix, are robust in the presence of disorder, particularly the null elements. -- En un arreglo de guías de onda no lineales se pueden generar estados cuánticos a partir de estados clásicos mediante la conversión paramétrica descendente espontánea de fotones. En este trabajo se simula y analiza el efecto del desorden en la propagación de la luz y sus correlaciones cuánticas, implementando desorden en tres perfiles del sistema: acoplamiento, amplitud de inyección y fase de inyección. Se determina que, cuando se inyecta solamente una guía de onda, el desorden en el acoplamiento aumenta la localización y disminuye la dispersión. Además, en este caso se preserva la propagación con tendencia a ser balística, lo cual es característico de arreglos de guías de onda. Contrariamente, el desorden en la amplitud y fase de inyección tienden a deslocalizar la función de onda, siendo el efecto mayor en el último caso. Finalmente, se observa que las correlaciones cuánticas, obtenidas a partir de la matriz de correlación, son robustas ante la presencia de desorden, en particular los elementos nulos.",
+      "url": "https://arxiv.org/abs/2506.00213v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jefferson Delgado-Quesada",
+        "Edgar A. Rojas-González"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.00213v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Redes sociales, participación ciudadana y la hipótesis del slacktivismo: lecciones del caso de \"El Bronco\" / Social Media, Civic Engagement, and the Slacktivism Hypothesis: Lessons from Mexico's \"El Bronco\"",
+      "snippet": "El uso de las redes sociales tiene consecuencias positivas o negativas en la participación ciudadana? La gran parte de los intentos por responder a esta pregunta incluyen datos de la opinión pública de los Estados Unidos, por lo que nosotros ofrecemos un estudio sobre un caso significativo de México, donde un candidato independiente utilizó las redes sociales para comunicarse con el público y rehuyó de los medios de comunicación tradicionales. Dicho candidato, conocido como \"El Bronco\", ganó la carrera por la gubernatura del estado al derrotar a los candidatos de los partidos tradicionales. Ad",
+      "full_text": "El uso de las redes sociales tiene consecuencias positivas o negativas en la participación ciudadana? La gran parte de los intentos por responder a esta pregunta incluyen datos de la opinión pública de los Estados Unidos, por lo que nosotros ofrecemos un estudio sobre un caso significativo de México, donde un candidato independiente utilizó las redes sociales para comunicarse con el público y rehuyó de los medios de comunicación tradicionales. Dicho candidato, conocido como \"El Bronco\", ganó la carrera por la gubernatura del estado al derrotar a los candidatos de los partidos tradicionales. Además, generó una participación ciudadana que se ha mantenido más allá del día de las elecciones. En nuestra investigación analizamos más de 750 mil mensajes, comentarios y respuestas durante más de tres años de interacciones en la página pública de Facebook de \"El Bronco\". Examinamos y demostramos que las redes sociales pueden utilizarse para dar cabida a una gran cantidad de interacciones ciudadanas sobre la vida pública más allá de un acontecimiento político. Does social media use have a positive or negative impact on civic engagement? The \"slacktivism hypothesis\" holds that if citizens use social media for political conversation, those conversations will be fleeting and vapid. Most attempts to answer this question involve public opinion data from the United States, so we offer an examination of an important case from Mexico, where an independent candidate used social media to communicate with the public and eschewed traditional media outlets. He won the race for state governor, defeating candidates from traditional parties and triggering sustained public engagement beyond election day. In our investigation, we analyze over 750,000 posts, comments, and replies over three years of conversations on the Facebook page of \"El Bronco\".",
+      "url": "https://arxiv.org/abs/1710.03330v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Philip N. Howard",
+        "Saiph Savage",
+        "Claudia Flores-Saviaga",
+        "Carlos Toxtli",
+        "Andres Monroy-Hernández"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.03330v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "El elixir de la energía eterna",
+      "snippet": "The recent announcement of a purported breakthrough result in inertial nuclear fusion at NIF (Lawrence Livermore Laboratory, USA) has aroused a tide of media and public interest. The excitement has been generalized to the whole field of research in fusion energy with, in its wake, announcements of an imminent advent of the cure for the energetic crisis and the aggravating influence in the climate change associated to the fossil fuels. This opinion article is intended to show that such expectations are not founded on sound scientific bases and that there is a long way until the practical produc",
+      "full_text": "The recent announcement of a purported breakthrough result in inertial nuclear fusion at NIF (Lawrence Livermore Laboratory, USA) has aroused a tide of media and public interest. The excitement has been generalized to the whole field of research in fusion energy with, in its wake, announcements of an imminent advent of the cure for the energetic crisis and the aggravating influence in the climate change associated to the fossil fuels. This opinion article is intended to show that such expectations are not founded on sound scientific bases and that there is a long way until the practical production of electricity from nuclear fusion is achieved, if ever. -- El reciente anuncio de un supuestamente trascendental resultado en fusión nuclear inercial en NIF (Lawrence Livermore Laboratory, EEUU de Norteamérica) ha desatado un enorme interés en el público y los medios de comunicación. El entusiasmo se ha trasladado a todo el campo de la investigación en fusión para la producción de energía con, a su estela, anuncios de la llegada inminente de la solución a la crisis energética y al efecto agravante del cambio climático asociado a los combustibles fósiles. Este artículo de opinión pretende poner de manifiesto que tales expectativas no están fundadas en bases científicas sólidas y que hay un largo camino por recorrer hasta que se logre, a niveles prácticos, la producción de electricidad a partir de la fusión nuclear, si se consigue alguna vez.",
+      "url": "https://arxiv.org/abs/2301.01238v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "José Manuel Quesada Molina"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.01238v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Puntajes máximos en el juego de dominó",
+      "snippet": "In this work, we study the maximum scores that can be achieved in a team-based domino game. Specifically, we show that if the game ends because it is blocked, then the maximum score that can be obtained under this assumption is 107. -- En este trabajo estudiamos los puntajes máximos que se pueden obtener en una partida, por equipos, en el juego del dominó. Concretamente; nosotros mostramos que, si la partida termina porque el juego esta trancado, entonces el puntaje máximo que se puede obtener bajo este supuesto es de 107.",
+      "full_text": "In this work, we study the maximum scores that can be achieved in a team-based domino game. Specifically, we show that if the game ends because it is blocked, then the maximum score that can be obtained under this assumption is 107. -- En este trabajo estudiamos los puntajes máximos que se pueden obtener en una partida, por equipos, en el juego del dominó. Concretamente; nosotros mostramos que, si la partida termina porque el juego esta trancado, entonces el puntaje máximo que se puede obtener bajo este supuesto es de 107.",
+      "url": "https://arxiv.org/abs/2502.06790v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carlos E. Parra",
+        "Eugenio Trucco"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.06790v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

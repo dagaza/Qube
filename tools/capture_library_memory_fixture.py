@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
             model_name=model,
         )
 
-    chunks = capture["stores"]["full"]["chunks"]
+    chunks = lme.capture_chunks(capture)
     problems = lme.validate_corpus(corpus, chunks)
     if problems:
         print("label problems:\n  " + "\n  ".join(problems), file=sys.stderr)

@@ -1,0 +1,3607 @@
+{
+ "schema": "qube.library_memory_report.v1",
+ "stage": "S37",
+ "corpus_fingerprint": "2049cf8491afbc43",
+ "embedding_mode": "power",
+ "model": "BAAI/bge-large-en-v1.5",
+ "floors": {
+  "MIN_RAG_SEMANTIC_SCORE": 0.3,
+  "MIN_SEMANTIC_SCORE": 0.35,
+  "SOFT_DISTANCE_CUTOFF": 0.85
+ },
+ "library_tool_top_k": 3,
+ "relevance_gate": {
+  "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "runs": [
+   "library_chat",
+   "library_tool",
+   "memory_recall"
+  ],
+  "library": {
+   "keep": -6.0,
+   "strong": 2.0
+  },
+  "memory_recall": {
+   "keep": -6.0,
+   "strong": 2.0
+  },
+  "states": {
+   "library_chat": {
+    "states": {
+     "insufficient": 1,
+     "partial": 5,
+     "unscored": 24
+    },
+    "not_found_abstain": 1,
+    "abstain_cases": 5,
+    "not_found_answerable": 0,
+    "answerable_cases": 25,
+    "state_matches_expect": 6
+   },
+   "library_tool": {
+    "states": {
+     "insufficient": 1,
+     "partial": 5,
+     "unscored": 24
+    },
+    "not_found_abstain": 1,
+    "abstain_cases": 5,
+    "not_found_answerable": 0,
+    "answerable_cases": 25,
+    "state_matches_expect": 6
+   },
+   "memory_recall": {
+    "states": {
+     "insufficient": 1,
+     "partial": 1,
+     "unscored": 8
+    },
+    "not_found_abstain": 1,
+    "abstain_cases": 5,
+    "not_found_answerable": 0,
+    "answerable_cases": 5,
+    "state_matches_expect": 2
+   }
+  }
+ },
+ "summary": {
+  "library_chat": {
+   "aggregate": {
+    "fixtures": 30,
+    "precision_at_k": 0.2148,
+    "ndcg_at_5": 0.4777,
+    "irrelevant_kept_rate": 0.7852,
+    "relevant_recall": 0.52,
+    "abstain_correct": 0.7667,
+    "subject_in_query": null,
+    "abstain_precision": 0.4167,
+    "abstain_recall": 1.0,
+    "recency_turns": 0,
+    "stale_only_turns": 0,
+    "stale_marked": null,
+    "stale_presented_sufficient": 0
+   },
+   "by_category": {
+    "fact_lookup": {
+     "fixtures": 25,
+     "precision_at_k": 0.2148,
+     "ndcg_at_5": 0.4777,
+     "irrelevant_kept_rate": 0.7852,
+     "relevant_recall": 0.52,
+     "abstain_correct": 0.72,
+     "subject_in_query": null,
+     "abstain_precision": 0.0,
+     "abstain_recall": null,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    },
+    "offtopic_abstain": {
+     "fixtures": 5,
+     "precision_at_k": null,
+     "ndcg_at_5": null,
+     "irrelevant_kept_rate": null,
+     "relevant_recall": null,
+     "abstain_correct": 1.0,
+     "subject_in_query": null,
+     "abstain_precision": 1.0,
+     "abstain_recall": 1.0,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    }
+   },
+   "floor": {
+    "floor": 0.3,
+    "vector_rows": 300,
+    "below_floor": {
+     "relevant": 5,
+     "partial": 2,
+     "irrelevant": 214
+    },
+    "above_floor": {
+     "relevant": 11,
+     "partial": 3,
+     "irrelevant": 65
+    },
+    "cases_with_any_row_below": 29,
+    "cases_with_every_row_below": 5
+   },
+   "scores": {
+    "semantic": {
+     "relevant": {
+      "n": 16,
+      "min": 0.0962,
+      "p10": 0.2524,
+      "p50": 0.369,
+      "p90": 0.5032,
+      "max": 0.5576
+     },
+     "partial": {
+      "n": 5,
+      "min": 0.2277,
+      "p10": 0.2539,
+      "p50": 0.312,
+      "p90": 0.4064,
+      "max": 0.4635
+     },
+     "irrelevant": {
+      "n": 279,
+      "min": 0.0228,
+      "p10": 0.1196,
+      "p50": 0.2352,
+      "p90": 0.3556,
+      "max": 0.8423
+     }
+    },
+    "auc_relevant_vs_irrelevant": 0.8149,
+    "auc_useful_vs_irrelevant": 0.8014
+   },
+   "abstain_cases": 5,
+   "kept_rows": 75,
+   "memory_rows_kept": 0,
+   "useful_missed_by_channels": 9
+  },
+  "library_tool": {
+   "aggregate": {
+    "fixtures": 30,
+    "precision_at_k": 0.3056,
+    "ndcg_at_5": 0.4777,
+    "irrelevant_kept_rate": 0.6944,
+    "relevant_recall": 0.52,
+    "abstain_correct": 0.7667,
+    "subject_in_query": null,
+    "abstain_precision": 0.4167,
+    "abstain_recall": 1.0,
+    "recency_turns": 0,
+    "stale_only_turns": 0,
+    "stale_marked": null,
+    "stale_presented_sufficient": 0
+   },
+   "by_category": {
+    "fact_lookup": {
+     "fixtures": 25,
+     "precision_at_k": 0.3056,
+     "ndcg_at_5": 0.4777,
+     "irrelevant_kept_rate": 0.6944,
+     "relevant_recall": 0.52,
+     "abstain_correct": 0.72,
+     "subject_in_query": null,
+     "abstain_precision": 0.0,
+     "abstain_recall": null,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    },
+    "offtopic_abstain": {
+     "fixtures": 5,
+     "precision_at_k": null,
+     "ndcg_at_5": null,
+     "irrelevant_kept_rate": null,
+     "relevant_recall": null,
+     "abstain_correct": 1.0,
+     "subject_in_query": null,
+     "abstain_precision": 1.0,
+     "abstain_recall": 1.0,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    }
+   },
+   "floor": {
+    "floor": 0.3,
+    "vector_rows": 180,
+    "below_floor": {
+     "relevant": 4,
+     "partial": 1,
+     "irrelevant": 106
+    },
+    "above_floor": {
+     "relevant": 11,
+     "partial": 2,
+     "irrelevant": 56
+    },
+    "cases_with_any_row_below": 26,
+    "cases_with_every_row_below": 5
+   },
+   "scores": {
+    "semantic": {
+     "relevant": {
+      "n": 15,
+      "min": 0.2524,
+      "p10": 0.2634,
+      "p50": 0.377,
+      "p90": 0.5115,
+      "max": 0.5576
+     },
+     "partial": {
+      "n": 3,
+      "min": 0.2932,
+      "p10": 0.2987,
+      "p50": 0.3207,
+      "p90": 0.4349,
+      "max": 0.4635
+     },
+     "irrelevant": {
+      "n": 162,
+      "min": 0.0594,
+      "p10": 0.1534,
+      "p50": 0.2702,
+      "p90": 0.3925,
+      "max": 0.8423
+     }
+    },
+    "auc_relevant_vs_irrelevant": 0.7981,
+    "auc_useful_vs_irrelevant": 0.7937
+   },
+   "abstain_cases": 5,
+   "kept_rows": 49,
+   "memory_rows_kept": 0,
+   "useful_missed_by_channels": 11
+  },
+  "memory_recall": {
+   "aggregate": {
+    "fixtures": 10,
+    "precision_at_k": 1.0,
+    "ndcg_at_5": 0.8,
+    "irrelevant_kept_rate": 0.0,
+    "relevant_recall": 0.8,
+    "abstain_correct": 0.9,
+    "subject_in_query": null,
+    "abstain_precision": 0.8333,
+    "abstain_recall": 1.0,
+    "recency_turns": 0,
+    "stale_only_turns": 0,
+    "stale_marked": null,
+    "stale_presented_sufficient": 0
+   },
+   "by_category": {
+    "recall": {
+     "fixtures": 5,
+     "precision_at_k": 1.0,
+     "ndcg_at_5": 0.8,
+     "irrelevant_kept_rate": 0.0,
+     "relevant_recall": 0.8,
+     "abstain_correct": 0.8,
+     "subject_in_query": null,
+     "abstain_precision": 0.0,
+     "abstain_recall": null,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    },
+    "recall_abstain": {
+     "fixtures": 5,
+     "precision_at_k": null,
+     "ndcg_at_5": null,
+     "irrelevant_kept_rate": null,
+     "relevant_recall": null,
+     "abstain_correct": 1.0,
+     "subject_in_query": null,
+     "abstain_precision": 1.0,
+     "abstain_recall": 1.0,
+     "recency_turns": 0,
+     "stale_only_turns": 0,
+     "stale_marked": null,
+     "stale_presented_sufficient": 0
+    }
+   },
+   "floor": {
+    "floor": 0.35,
+    "vector_rows": 200,
+    "below_floor": {
+     "relevant": 1,
+     "partial": 0,
+     "irrelevant": 194
+    },
+    "above_floor": {
+     "relevant": 4,
+     "partial": 0,
+     "irrelevant": 1
+    },
+    "cases_with_any_row_below": 10,
+    "cases_with_every_row_below": 5
+   },
+   "scores": {
+    "semantic": {
+     "relevant": {
+      "n": 5,
+      "min": 0.2121,
+      "p10": 0.2699,
+      "p50": 0.4357,
+      "p90": 0.5108,
+      "max": 0.5478
+     },
+     "partial": null,
+     "irrelevant": {
+      "n": 195,
+      "min": 0.0,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0958,
+      "max": 0.3539
+     }
+    },
+    "auc_relevant_vs_irrelevant": 0.9949,
+    "auc_useful_vs_irrelevant": 0.9949
+   },
+   "abstain_cases": 5,
+   "kept_rows": 4,
+   "memory_rows_kept": null,
+   "useful_missed_by_channels": 0
+  }
+ },
+ "cases": [
+  {
+   "id": "ml_de_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Wie hoch ist die Selbstbeteiligung bei meiner Hausratversicherung?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.de.md::0",
+    "contents_insurance_policy.de.md::3",
+    "contents_insurance_policy.de.md::1",
+    "contents_insurance_policy.de.md::2",
+    "bike_service_log.de.md::0"
+   ],
+   "kept_labels": [
+    "relevant",
+    "partial",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.4,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 16,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 6,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 1,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Wie hoch ist die Selbstbeteiligung bei meiner Hausratversicherung?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.de.md::0",
+    "contents_insurance_policy.de.md::3",
+    "contents_insurance_policy.de.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "partial",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.6667,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.3333,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 11,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 5,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Wie füttere ich mein Sauerteig-Anstellgut?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.de.md::0",
+    "contents_insurance_policy.de.md::3",
+    "sourdough_notebook.de.md::1",
+    "sourdough_notebook.de.md::3"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.25,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.75,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 4,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Wie füttere ich mein Sauerteig-Anstellgut?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.de.md::0",
+    "contents_insurance_policy.de.md::3",
+    "sourdough_notebook.de.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 7,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 4,
+   "fts_only_rows": 1,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Welchen Reifendruck sollte ich auf Schotter fahren?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.de.md::1",
+    "bike_service_log.de.md::0",
+    "bike_service_log.de.md::2",
+    "sourdough_notebook.de.md::2",
+    "contents_insurance_policy.de.md::3"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 0.6309,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 7,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Welchen Reifendruck sollte ich auf Schotter fahren?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.de.md::1",
+    "bike_service_log.de.md::0",
+    "bike_service_log.de.md::2"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "relevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 0.6309,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Warum ist der Himmel blau?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 12,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 2,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Warum ist der Himmel blau?",
+   "top_k": 3,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 8,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 2,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_recall_cat_name",
+   "path": "memory",
+   "category": "recall",
+   "run": "memory_recall",
+   "store": "lang_de",
+   "search_text": "Wie heißt meine Katze?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "mem:mem_de_cat"
+   ],
+   "kept_labels": [
+    "relevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 1.0,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.0,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 1,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_abs_blood_type",
+   "path": "memory",
+   "category": "recall_abstain",
+   "run": "memory_recall",
+   "store": "lang_de",
+   "search_text": "Welche Blutgruppe habe ich?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 20
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Darf ich in der Wohnung eine Katze halten?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Darf ich in der Wohnung eine Katze halten?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_de_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_de",
+   "search_text": "Was bedeuten die Fehlercodes an meiner Wärmepumpe?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.de.md::3"
+   ],
+   "kept_labels": [
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_de_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_de",
+   "search_text": "Was bedeuten die Fehlercodes an meiner Wärmepumpe?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.de.md::3"
+   ],
+   "kept_labels": [
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_fr_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Quel est le montant de la franchise de mon assurance habitation ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.fr.md::0",
+    "bike_service_log.fr.md::2",
+    "contents_insurance_policy.fr.md::4",
+    "contents_insurance_policy.fr.md::6",
+    "contents_insurance_policy.fr.md::2"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 0.8262,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 1,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Quel est le montant de la franchise de mon assurance habitation ?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.fr.md::0",
+    "bike_service_log.fr.md::2",
+    "contents_insurance_policy.fr.md::4"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 0.8262,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 1,
+    "irrelevant": 1
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Comment nourrir mon levain ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.fr.md::0",
+    "lease_harbour_street.md::7",
+    "sourdough_notebook.fr.md::1",
+    "sourdough_notebook.fr.md::3"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.25,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.75,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 13,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 5,
+   "fts_only_rows": 3,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Comment nourrir mon levain ?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.fr.md::0",
+    "lease_harbour_street.md::7",
+    "sourdough_notebook.fr.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 5,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Quelle pression de pneus dois-je mettre sur gravier ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.fr.md::0",
+    "bike_service_log.fr.md::2",
+    "sourdough_notebook.fr.md::0",
+    "contents_insurance_policy.fr.md::1",
+    "bike_service_log.fr.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Quelle pression de pneus dois-je mettre sur gravier ?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.fr.md::0",
+    "bike_service_log.fr.md::2",
+    "sourdough_notebook.fr.md::0"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Pourquoi le ciel est-il bleu ?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Pourquoi le ciel est-il bleu ?",
+   "top_k": 3,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 8,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 2,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_recall_cat_name",
+   "path": "memory",
+   "category": "recall",
+   "run": "memory_recall",
+   "store": "lang_fr",
+   "search_text": "Comment s'appelle mon chat ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "mem:mem_fr_cat"
+   ],
+   "kept_labels": [
+    "relevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 1.0,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.0,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 24,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 9,
+   "fts_only_rows": 4,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_abs_blood_type",
+   "path": "memory",
+   "category": "recall_abstain",
+   "run": "memory_recall",
+   "store": "lang_fr",
+   "search_text": "Quel est mon groupe sanguin ?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 20
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Est-ce que je peux avoir un chat dans l'appartement ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Est-ce que je peux avoir un chat dans l'appartement ?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_fr",
+   "search_text": "Que signifient les codes d'erreur de ma pompe à chaleur ?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.fr.md::1",
+    "contents_insurance_policy.fr.md::3",
+    "sourdough_notebook.fr.md::0",
+    "contents_insurance_policy.fr.md::4",
+    "bike_service_log.fr.md::2"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 13,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 10,
+   "fts_only_rows": 3,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 7
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_fr_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_fr",
+   "search_text": "Que signifient les codes d'erreur de ma pompe à chaleur ?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.fr.md::1",
+    "contents_insurance_policy.fr.md::3",
+    "sourdough_notebook.fr.md::0"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Cuál es la franquicia de mi seguro de contenido?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.es.md::0",
+    "contents_insurance_policy.es.md::1",
+    "contents_insurance_policy.es.md::3",
+    "bike_service_log.es.md::2",
+    "contents_insurance_policy.es.md::6"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "partial",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.4,
+   "ndcg_at_5": 0.9639,
+   "irrelevant_kept_rate": 0.6,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 13,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 3,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 1,
+    "irrelevant": 7
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Cuál es la franquicia de mi seguro de contenido?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.es.md::0",
+    "contents_insurance_policy.es.md::1",
+    "contents_insurance_policy.es.md::3"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "partial"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.6667,
+   "ndcg_at_5": 0.9639,
+   "irrelevant_kept_rate": 0.3333,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 8,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 2,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 1,
+    "irrelevant": 4
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Cómo alimento mi masa madre?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.es.md::0",
+    "sourdough_notebook.es.md::3",
+    "sourdough_notebook.es.md::1",
+    "contents_insurance_policy.es.md::2",
+    "contents_insurance_policy.es.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 7,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 7
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Cómo alimento mi masa madre?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.es.md::0",
+    "sourdough_notebook.es.md::3",
+    "sourdough_notebook.es.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 7,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 1,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Qué presión de neumáticos debo llevar en gravilla?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.es.md::0",
+    "contents_insurance_policy.es.md::1",
+    "contents_insurance_policy.es.md::5",
+    "sourdough_notebook.es.md::0",
+    "bike_service_log.es.md::2"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 7
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Qué presión de neumáticos debo llevar en gravilla?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.es.md::0",
+    "contents_insurance_policy.es.md::1",
+    "contents_insurance_policy.es.md::5"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 8,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 2,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Por qué el cielo es azul?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 13,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 3,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Por qué el cielo es azul?",
+   "top_k": 3,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_recall_cat_name",
+   "path": "memory",
+   "category": "recall",
+   "run": "memory_recall",
+   "store": "lang_es",
+   "search_text": "¿Cómo se llama mi gato?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "mem:mem_es_cat"
+   ],
+   "kept_labels": [
+    "relevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 1.0,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.0,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 1,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_abs_blood_type",
+   "path": "memory",
+   "category": "recall_abstain",
+   "run": "memory_recall",
+   "store": "lang_es",
+   "search_text": "¿Cuál es mi grupo sanguíneo?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 4,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 20
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Puedo tener un gato en el piso?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 10,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Puedo tener un gato en el piso?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_es",
+   "search_text": "¿Qué significan los códigos de error de mi bomba de calor?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.es.md::1",
+    "bike_service_log.es.md::2",
+    "contents_insurance_policy.es.md::2",
+    "contents_insurance_policy.es.md::4",
+    "contents_insurance_policy.es.md::5"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 16,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 10,
+   "fts_only_rows": 6,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_es_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_es",
+   "search_text": "¿Qué significan los códigos de error de mi bomba de calor?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.es.md::1",
+    "bike_service_log.es.md::2",
+    "contents_insurance_policy.es.md::2"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 9,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 3,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_da_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Hvor stor er selvrisikoen på min indboforsikring?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.da.md::0",
+    "contents_insurance_policy.da.md::3",
+    "contents_insurance_policy.da.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "partial",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.6667,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.3333,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 1,
+    "irrelevant": 4
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Hvor stor er selvrisikoen på min indboforsikring?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.da.md::0",
+    "contents_insurance_policy.da.md::3",
+    "contents_insurance_policy.da.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "partial",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.6667,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.3333,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 1,
+    "irrelevant": 4
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Hvordan fodrer jeg min surdej?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.da.md::0",
+    "sourdough_notebook.da.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.5,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.5,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 11,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 4,
+   "fts_only_rows": 1,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Hvordan fodrer jeg min surdej?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.da.md::0",
+    "sourdough_notebook.da.md::1"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.5,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.5,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 8,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 4,
+   "fts_only_rows": 2,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Hvilket dæktryk skal jeg køre med på grus?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.da.md::0",
+    "contents_insurance_policy.da.md::1",
+    "sourdough_notebook.da.md::3",
+    "sourdough_notebook.da.md::1",
+    "contents_insurance_policy.da.md::4"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 15,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 10,
+   "fts_only_rows": 5,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Hvilket dæktryk skal jeg køre med på grus?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.da.md::0",
+    "contents_insurance_policy.da.md::1",
+    "sourdough_notebook.da.md::3"
+   ],
+   "kept_labels": [
+    "relevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Hvorfor er himlen blå?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 9,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 7
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "insufficient"
+  },
+  {
+   "id": "ml_da_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Hvorfor er himlen blå?",
+   "top_k": 3,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 3
+   },
+   "sufficiency": "insufficient"
+  },
+  {
+   "id": "ml_da_recall_cat_name",
+   "path": "memory",
+   "category": "recall",
+   "run": "memory_recall",
+   "store": "lang_da",
+   "search_text": "Hvad hedder min kat?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "mem:mem_da_cat"
+   ],
+   "kept_labels": [
+    "relevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 1.0,
+   "ndcg_at_5": 1.0,
+   "irrelevant_kept_rate": 0.0,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 1,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_abs_blood_type",
+   "path": "memory",
+   "category": "recall_abstain",
+   "run": "memory_recall",
+   "store": "lang_da",
+   "search_text": "Hvilken blodtype har jeg?",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "insufficient"
+  },
+  {
+   "id": "ml_da_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Må jeg have en kat i lejligheden?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 16,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 10,
+   "fts_only_rows": 6,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_da_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Må jeg have en kat i lejligheden?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 12,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 6,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_da_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_da",
+   "search_text": "Hvad betyder fejlkoderne på min varmepumpe?",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.da.md::3"
+   ],
+   "kept_labels": [
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 14,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 8,
+   "fts_only_rows": 4,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_da_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_da",
+   "search_text": "Hvad betyder fejlkoderne på min varmepumpe?",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "sourdough_notebook.da.md::3"
+   ],
+   "kept_labels": [
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 6,
+   "fts_only_rows": 4,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 2
+   },
+   "sufficiency": "partial"
+  },
+  {
+   "id": "ml_zh_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "我的家庭财产保险免赔额是多少？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.zh.md::1",
+    "contents_insurance_policy.zh.md::0",
+    "contents_insurance_policy.zh.md::4",
+    "contents_insurance_policy.zh.md::5",
+    "contents_insurance_policy.zh.md::6"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "relevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.2,
+   "ndcg_at_5": 0.5213,
+   "irrelevant_kept_rate": 0.8,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 2,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 1,
+    "irrelevant": 7
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_ins_excess",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "我的家庭财产保险免赔额是多少？",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "contents_insurance_policy.zh.md::1",
+    "contents_insurance_policy.zh.md::0",
+    "contents_insurance_policy.zh.md::4"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "relevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.3333,
+   "ndcg_at_5": 0.5213,
+   "irrelevant_kept_rate": 0.6667,
+   "relevant_recall": 1.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 2,
+   "useful_missed_by_channels": [
+    "contents_insurance_policy.zh.md::3"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "floor_above": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "我该怎么喂养我的酵头？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "sourdough_notebook.zh.md::0"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_sd_feed_starter",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "我该怎么喂养我的酵头？",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "sourdough_notebook.zh.md::0"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "在砾石路上我应该用多大的胎压？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 8
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_bike_gravel_pressure",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "在砾石路上我应该用多大的胎压？",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 4
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "为什么天空是蓝色的？",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_abs_sky_blue",
+   "path": "library",
+   "category": "offtopic_abstain",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "为什么天空是蓝色的？",
+   "top_k": 3,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_recall_cat_name",
+   "path": "memory",
+   "category": "recall",
+   "run": "memory_recall",
+   "store": "lang_zh",
+   "search_text": "我的猫叫什么名字？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 1,
+   "pool_useful": 1,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 1,
+    "partial": 0,
+    "irrelevant": 19
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_abs_blood_type",
+   "path": "memory",
+   "category": "recall_abstain",
+   "run": "memory_recall",
+   "store": "lang_zh",
+   "search_text": "我的血型是什么？",
+   "top_k": 5,
+   "expect": "insufficient",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": null,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": null,
+   "abstain_correct": true,
+   "memory_rows_kept": null,
+   "pool_size": 20,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 0,
+   "store_useful": 0,
+   "useful_missed_by_channels": [],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 20,
+   "floor": 0.35,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 20
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "我可以在公寓里养猫吗？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.zh.md::2",
+    "contents_insurance_policy.zh.md::2",
+    "contents_insurance_policy.zh.md::1",
+    "contents_insurance_policy.zh.md::3",
+    "bike_service_log.zh.md::0"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 10
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_lease_cat",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "我可以在公寓里养猫吗？",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [
+    "bike_service_log.zh.md::2",
+    "contents_insurance_policy.zh.md::2",
+    "contents_insurance_policy.zh.md::1"
+   ],
+   "kept_labels": [
+    "irrelevant",
+    "irrelevant",
+    "irrelevant"
+   ],
+   "linked_chunks": [],
+   "abstained": false,
+   "precision_at_k": 0.0,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": 1.0,
+   "relevant_recall": 0.0,
+   "abstain_correct": true,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "lease_harbour_street.md::5"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 0
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 6
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_chat",
+   "store": "lang_zh",
+   "search_text": "我的热泵上的错误代码是什么意思？",
+   "top_k": 5,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 10,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 10,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 9
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  },
+  {
+   "id": "ml_zh_hx9_error_codes",
+   "path": "library",
+   "category": "fact_lookup",
+   "run": "library_tool",
+   "store": "lang_zh",
+   "search_text": "我的热泵上的错误代码是什么意思？",
+   "top_k": 3,
+   "expect": "partial",
+   "kept": [],
+   "kept_labels": [],
+   "linked_chunks": [],
+   "abstained": true,
+   "precision_at_k": null,
+   "ndcg_at_5": 0.0,
+   "irrelevant_kept_rate": null,
+   "relevant_recall": 0.0,
+   "abstain_correct": false,
+   "memory_rows_kept": 0,
+   "pool_size": 6,
+   "pool_relevant": 0,
+   "pool_useful": 0,
+   "store_relevant": 1,
+   "store_useful": 1,
+   "useful_missed_by_channels": [
+    "aerotherm_hx9_manual.md::6"
+   ],
+   "fts_rows": 0,
+   "fts_only_rows": 0,
+   "vector_rows": 6,
+   "floor": 0.3,
+   "floor_below": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 5
+   },
+   "floor_above": {
+    "relevant": 0,
+    "partial": 0,
+    "irrelevant": 1
+   },
+   "sufficiency": "unscored"
+  }
+ ]
+}

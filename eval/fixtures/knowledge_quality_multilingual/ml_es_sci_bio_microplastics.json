@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "id": "ml_es_sci_bio_microplastics",
+  "path": "scientific_evidence",
+  "category": "biomedical",
+  "description": "",
+  "query_raw": "@[tool:evidence] ¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana?",
+  "query_clean": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana?",
+  "retrieval_query": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana?",
+  "standalone_question": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana?",
+  "gold_subject": "microplásticos",
+  "gold_facet": "efectos en la salud",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:41+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana",
+      "crossref": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana",
+      "arxiv": "¿Cuáles son los efectos a largo plazo de los microplásticos en la salud humana"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Efectos en la salud de los microplásticos",
+      "snippet": "El uso de plásticos se ha multiplicado durante los últimos años debido a su facilidad para poder comercializar muchos productos utilizándolos. Su principal inconveniente radica en las tasas de reciclaje y en que su degradación en el medio ambiente es muy lenta. Al descomponerse, se forman los microplásticos, cuyo principal problema se encuentra en la contaminación de la atmósfera y de los océanos, pasando a los animales que reciben su daño de manera directa y esto tiene una repercusión muy seria en la salud pública debido a su consumo. El objetivo principal de este TFG es estudiar los problema",
+      "full_text": "El uso de plásticos se ha multiplicado durante los últimos años debido a su facilidad para poder comercializar muchos productos utilizándolos. Su principal inconveniente radica en las tasas de reciclaje y en que su degradación en el medio ambiente es muy lenta. Al descomponerse, se forman los microplásticos, cuyo principal problema se encuentra en la contaminación de la atmósfera y de los océanos, pasando a los animales que reciben su daño de manera directa y esto tiene una repercusión muy seria en la salud pública debido a su consumo. El objetivo principal de este TFG es estudiar los problemas que causan los microplásticos en la salud del ser humano debido a su consumo, exposición y su toxicidad. Como objetivos específicos del TFG, se revisará la literatura existente sobre microplásticos presentes en el agua, en el aire y en la dieta para, de esta manera, saber cómo afecta a la salud del ser humano. Para llevar a cabo este objetivo, se ha realizado una metodología de revisión sistemática. Se han encontrado estudios en los que se evidencia que los microplásticos producen alteraciones en los seres vivos. Son capaces de introducirse en tejidos y órganos, causando daño celular, inflamaciones, estrés oxidativo e incluso respuestas inmunes localizadas a estas sustancias e incluso el deterioro de funciones vitales debido a su presencia en alimentos y bebidas. Es necesario establecer un control más estricto para este tipo de contaminante, además de implementar medidas para reducir su presencia medioambiental y realizar más estudios para analizar sus daños en la salud.",
+      "url": "https://openalex.org/W7132392144",
+      "_adapter": "openalex",
+      "authors": [
+        "Jesús Briones Román"
+      ],
+      "venue": "e_Buah",
+      "publication_date": "2022",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Revisión de la contaminación por microplásticos: una descripción del impacto en la salud humana",
+      "snippet": "La producción de plástico en la actualidad es desmesurada, hecho que suscita un desafío medioambiental y de salud pública, dada la formación de pequeñas partículas de plástico como resultado de procesos de desintegración mecánica y térmica. Estas partículas, denominadas micro y nanoplásticos, han sido encontradas casi de manera ubicua en el suelo y el agua, y, en consecuencia, también en humanos. El presente artículo tiene como objetivo revisar los efectos nocivos de los micro y nanoplásticos en la salud humana, por lo cual se realizó una revisión de literatura siguiendo los pasos de una scopi",
+      "full_text": "La producción de plástico en la actualidad es desmesurada, hecho que suscita un desafío medioambiental y de salud pública, dada la formación de pequeñas partículas de plástico como resultado de procesos de desintegración mecánica y térmica. Estas partículas, denominadas micro y nanoplásticos, han sido encontradas casi de manera ubicua en el suelo y el agua, y, en consecuencia, también en humanos. El presente artículo tiene como objetivo revisar los efectos nocivos de los micro y nanoplásticos en la salud humana, por lo cual se realizó una revisión de literatura siguiendo los pasos de una scoping review, mediante la búsqueda de artículos científicos en las bases de datos Web of Science, Nature, PubMed y Scopus. Se recolectaron 75 documentos que cumplen con los criterios de inclusión y exclusión propuestos. De esta revisión se constata la presencia de microplásticos en el cuerpo humano, los cuales ingresan mediante la ingestión y la inhalación. Su presencia genera efectos adversos, incluyendo inflamación, estrés oxidativo y acumulación en tejidos, que conllevan implicaciones para la salud. Aunque se han identificado riesgos para la salud humana, existen vacíos en el análisis de los efectos a largo plazo, en el estudio de la exposición a estas partículas de acuerdo con el sitio geográfico y en la estandarización de los métodos. Por tanto, es relevante investigar acerca del impacto de los micro y nanoplásticos, con el fin de profundizar en el análisis y aplicación de medidas preventivas.",
+      "url": "https://openalex.org/W4415286141",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniela Santamaria-Villalobos",
+        "Karol Jineth Sanchez-Matallana",
+        "Jovanna Acero-Godoy"
+      ],
+      "venue": "Revista Tecnología en Marcha",
+      "publication_date": "2025",
+      "doi": "10.18845/tm.v38i4.7600",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplásticos: una amenaza emergente en la salud pública",
+      "snippet": "ResumenLos microplásticos (MP) se han convertido en un desafío importante para las ciencias ambientales y toxicología ambiental en los últimos años.Estos han atraído la atención mundial en su categoría de contaminantes emergentes debido a sus interacciones y persistencia en el medioambiente, así mismo están interactuando con la salud a corto y largo plazo, los grupos más vulnerables son los niños, ancianos, mujeres embarazadas y personas con infecciones respiratorias/cardiovasculares, en las cuales, a mayor tiempo de exposición, su cuadro de salud tiende a ser más crítico.Los MP actualmente es",
+      "full_text": "ResumenLos microplásticos (MP) se han convertido en un desafío importante para las ciencias ambientales y toxicología ambiental en los últimos años.Estos han atraído la atención mundial en su categoría de contaminantes emergentes debido a sus interacciones y persistencia en el medioambiente, así mismo están interactuando con la salud a corto y largo plazo, los grupos más vulnerables son los niños, ancianos, mujeres embarazadas y personas con infecciones respiratorias/cardiovasculares, en las cuales, a mayor tiempo de exposición, su cuadro de salud tiende a ser más crítico.Los MP actualmente están dispersos por todas partes del planeta: océanos, ríos, sedimentos, suelo, aire, organismos vivos e incluso en los recursos alimenticios.",
+      "url": "https://openalex.org/W7147166974",
+      "_adapter": "openalex",
+      "authors": [
+        "Iván Renato Zúñiga-Carrasco"
+      ],
+      "venue": "Hospital medicine and clinical management",
+      "publication_date": "2026",
+      "doi": "10.24875/hmcm.25000017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Los microplásticos en el entorno acuático: Un vistazo a la cinética, mecanismo de degradación, impacto ambiental y en la salud humana",
+      "snippet": "Desde su origen en la década de los años 50’s, los plásticos se han convertido en un material omnipresente en la vida diaria de nuestras sociedades. A pesar de su amplia gama de usos, la lenta degradación de estos materiales en el ambiente ha ocasionado un problema de contaminación emergente de consecuencias aún desconocidas. El objetivo de esta revisión es el de evaluar el impacto que ha tenido la introducción de los microplásticos en nuestros ecosistemas. Reportes recientes indican que la presencia de microplásticos se ha extendido hasta ambientes prístinos como los polos del planeta. La deg",
+      "full_text": "Desde su origen en la década de los años 50’s, los plásticos se han convertido en un material omnipresente en la vida diaria de nuestras sociedades. A pesar de su amplia gama de usos, la lenta degradación de estos materiales en el ambiente ha ocasionado un problema de contaminación emergente de consecuencias aún desconocidas. El objetivo de esta revisión es el de evaluar el impacto que ha tenido la introducción de los microplásticos en nuestros ecosistemas. Reportes recientes indican que la presencia de microplásticos se ha extendido hasta ambientes prístinos como los polos del planeta. La degradación de los materiales plásticos, en partículas de menor tamaño llamados microplásticos cuando su diámetro es menor a 5 mm y su ingesta por organismos diversos plantea la pregunta de cuál es el efecto a largo plazo en la salud de los ecosistemas. Efectos adversos en el metabolismo de microorganismos, peces y en el ser humano han sido ampliamente documentados. Igualmente, se ha reportado la capacidad de estas partículas de movilizar contaminantes ambientales como metales pesados, hidrocarburos, e incluso virus. Entre estos efectos adversos se incluyen alteraciones metabólicas, formación de especies reactivas de oxígeno y modificación de procesos inflamatorios. Podemos concluir que la presencia de las partículas de microplásticos están presentes en diversos nichos de los ecosistemas terrestres y que su degradación introduce compuestos químicos potencialmente disruptivos en ellos. Por lo que entender el origen, transformación, rol en el transporte y liberación de contaminantes en el ambiente nos permitirá diseñar estrategias para minimizarlos.",
+      "url": "https://openalex.org/W4382937335",
+      "_adapter": "openalex",
+      "authors": [
+        "Víctor Cuadra",
+        "Ritzela E. Lezcano",
+        "Carmelo Bayard",
+        "José Villarreal",
+        "José Robinson‐Duggon",
+        "Mario L. Miranda"
+      ],
+      "venue": "Vida Natural",
+      "publication_date": "2023",
+      "doi": "10.59722/vn.v1i1.612",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplásticos, un problema de salud pública emergente",
+      "snippet": "Introducción: los productos plásticos han transformado la era moderna de tal manera que la vida sin plásticos sería irreconocible, a la par de este desarrollo la contaminación plástica es omnipresente convirtiéndose en uno de los problemas ambientales modernos más importantes. Objetivo: compilar la información publicada en los últimos 5 años sobre la contaminación ambiental por microplásticos en Ecuador para reforzar el interés local sobre estos contaminantes. Desarrollo: se realizó una revisión no estructurada de la literatura. Se utilizaron como bases de datos PubMed y Google Scholar. Los cr",
+      "full_text": "Introducción: los productos plásticos han transformado la era moderna de tal manera que la vida sin plásticos sería irreconocible, a la par de este desarrollo la contaminación plástica es omnipresente convirtiéndose en uno de los problemas ambientales modernos más importantes. Objetivo: compilar la información publicada en los últimos 5 años sobre la contaminación ambiental por microplásticos en Ecuador para reforzar el interés local sobre estos contaminantes. Desarrollo: se realizó una revisión no estructurada de la literatura. Se utilizaron como bases de datos PubMed y Google Scholar. Los criterios de inclusión fueron: artículos publicados en los últimos 5 años, en idiomas inglés y español, se excluyeron otros idiomas; la selección de estudios fue de tipo a conveniencia. Se organizó y analizó cronológicamente la evidencia publicada en PubMed y Google Scholar en los últimos 5 años sobre microplásticos en Ecuador. Consideraciones finales: la información recopilada muestra cronológicamente el avance de la contaminación por microplásticos tanto a nivel mundial como en Ecuador, además, se evidencia la presencia de microplásticos en océanos, agua dulce, ecosistemas terrestres, aire, alimentos y dentro del cuerpo humano. Por lo cual la contaminación por microplásticos es un tema de gran relevancia actual, que requiere acciones de control inmediatas.",
+      "url": "https://openalex.org/W4383180684",
+      "_adapter": "openalex",
+      "authors": [
+        "Stalin Santiago Celi Simbaña",
+        "Diego Sebastián Andrade Mora",
+        "Sebastián Javier Loza-Pavón",
+        "Teddy Israel Bermeo-Sierra"
+      ],
+      "venue": "Dialnet (Universidad de la Rioja)",
+      "publication_date": "2023",
+      "doi": "10.5281/zenodo.8105110",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "El impacto de los desechos plásticos y los microplásticos en la costa bonaerense",
+      "snippet": "La investigación en torno a la basura plástica y los microplásticos (MPs) en zonas costeras/marinas ha generado un gran interés por parte de la comunidad científica y los organismos tomadores de decisiones, debido a los alcances globales que presenta este tipo de contaminación y al aumento casi constante la presencia en el medio ambiente. Los MPs están presentes en diferentes matrices abióticas (marinas y costeras) y accesibles para la ingestión por una gran variedad de organismos. La provincia de Buenos Aires extiende su línea costera de más de 1200 Km desde el Río de la Plata hasta la desemb",
+      "full_text": "La investigación en torno a la basura plástica y los microplásticos (MPs) en zonas costeras/marinas ha generado un gran interés por parte de la comunidad científica y los organismos tomadores de decisiones, debido a los alcances globales que presenta este tipo de contaminación y al aumento casi constante la presencia en el medio ambiente. Los MPs están presentes en diferentes matrices abióticas (marinas y costeras) y accesibles para la ingestión por una gran variedad de organismos. La provincia de Buenos Aires extiende su línea costera de más de 1200 Km desde el Río de la Plata hasta la desembocadura del Río Negro, constituyéndose en un área de gran importancia para el sector productivo costero (pesca y turismo) que incluye regiones prioritarias en cuanto a su conservación, playas turísticas, cinco puertos comerciales y un puerto militar que no escapan a la problemática de los desechos plásticos y MPs. En este contexto, el presente capítulo propone revisar el estado de esta problemática para las costas de la provincia (ocurrencia, distribución, dinámica y transferencia al componente biótico) identificando sus potenciales vulnerabilidades y oportunidades que enfrenta la región.",
+      "url": "https://openalex.org/W3158162812",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrés  Hugo Arias",
+        "Ana C. Ronda",
+        "Nora Gómez",
+        "Rocío S. Pazos",
+        "Javier I. Amalvy",
+        "Rosana Dimauro",
+        "Paola M. Ondarza",
+        "Karina S.B. Miglioranza",
+        "Jorge Eduardo Marcovecchio"
+      ],
+      "venue": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplásticos y nanoplásticos: una amenaza para la salud humana y el medio ambiente",
+      "snippet": "Los microplásticos y nanoplásticos representan una amenaza para la salud humana y el medio ambiente. Estos fragmentos a escala nanométrica y micrométrica provienen de diversas fuentes de generación, todas ellas resultado de actividades humanas y productos fabricados por el hombre. Las repercusiones para la salud humana y el medio ambiente son preocupantes y debido a su naturaleza química, estos presentan desafíos significativos para su detección y eliminación debido a poder actuar como vectores para la transferencia de contaminantes químicos y biológicos. En cuanto a los métodos de identificac",
+      "full_text": "Los microplásticos y nanoplásticos representan una amenaza para la salud humana y el medio ambiente. Estos fragmentos a escala nanométrica y micrométrica provienen de diversas fuentes de generación, todas ellas resultado de actividades humanas y productos fabricados por el hombre. Las repercusiones para la salud humana y el medio ambiente son preocupantes y debido a su naturaleza química, estos presentan desafíos significativos para su detección y eliminación debido a poder actuar como vectores para la transferencia de contaminantes químicos y biológicos. En cuanto a los métodos de identificación y eliminación, actualmente se exploran enfoques físicos, químicos y biotecnológicos. Sin embargo, aún se necesita investigar a profundidad, para mejorar la eficacia y la viabilidad de estas técnicas en la escala necesaria para abordar el problema. La gestión de los microplásticos y nanoplásticos representa un desafío multifacético, el cual requiere una acción coordinada para mitigar sus impactos negativos. En la presente revisión se aborda el daño potencial causado por los micro y nanoplásticos a la salud humana y al equilibrio medioambiental, las fuentes de generación, los métodos fisicoquímicos para su identificación y las posibles rutas de eliminación.",
+      "url": "https://openalex.org/W4402786456",
+      "_adapter": "openalex",
+      "authors": [
+        "Víctor Ruiz Santoyo",
+        "Jorge Alejandro Cruz-Mérida",
+        "S. García-Carvajal",
+        "Ma. Concepción Arenas Arrocena"
+      ],
+      "venue": "Mundo Nano Revista Interdisciplinaria en Nanociencia y Nanotecnología",
+      "publication_date": "2025",
+      "doi": "10.22201/ceiich.24485691e.2025.34.69832",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplásticos y su incidencia en la salud materna y fetal",
+      "snippet": "Los microplásticos (MP) se han convertido en una fuente de contaminación importante para el ambiente y consecuentemente para el ser humano. Estos polímeros están presentes en el día a día de todos, desde el agua que bebemos hasta los alimentos que ingerimos. Sin embargo, la información sobre los posibles efectos de los MP en la salud humana es limitada, sobre todo en relación a poblaciones consideradas vulnerable como lo son las mujeres embarazadas, lo que supondría un alto riesgo para el feto. El objetivo de este estudio se centró en investigar la incidencia de los MP en la salud materna y fe",
+      "full_text": "Los microplásticos (MP) se han convertido en una fuente de contaminación importante para el ambiente y consecuentemente para el ser humano. Estos polímeros están presentes en el día a día de todos, desde el agua que bebemos hasta los alimentos que ingerimos. Sin embargo, la información sobre los posibles efectos de los MP en la salud humana es limitada, sobre todo en relación a poblaciones consideradas vulnerable como lo son las mujeres embarazadas, lo que supondría un alto riesgo para el feto. El objetivo de este estudio se centró en investigar la incidencia de los MP en la salud materna y fetal. Se realizó una revisión bibliográfica de artículos científicos en Google Scholar. Los resultados se enfocaron en el impacto que tienen los MP en la salud fetal y en la salud materna por separado, complementariamente se tomó en cuenta ensayos realizados en animales de laboratorio. La información obtenida muestra la presencia de MP en componentes humanos maternos como líquido amniótico, endometrio y placenta. La exposición a MP puso en evidencia un riesgo tanto para las gestantes, las cuales desarrollaron alteraciones a nivel metabólico, celular, endocrino y cardiovascular, como para los fetos. En estos, se determinó que los MP hallados en el hígado, riñones, corazón y cerebro, desencadenan en trastornos metabólicos, toxicidad sistémica, restricción del crecimiento fetal y alteraciones a nivel neurológico.",
+      "url": "https://openalex.org/W4411545810",
+      "_adapter": "openalex",
+      "authors": [
+        "Enrique Richard",
+        "Cristhian Vinces Vergara",
+        "Karol Gutiérrez Pino"
+      ],
+      "venue": "Revista Vive",
+      "publication_date": "2025",
+      "doi": "10.33996/revistavive.v8i23.407",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inflación de corto y largo plazo, los efectos de la inmigración",
+      "snippet": "Columna de opinión. Inflación de corto y largo plazo, los efectos de la inmigración.",
+      "full_text": "Columna de opinión. Inflación de corto y largo plazo, los efectos de la inmigración.",
+      "url": "https://doi.org/10.32457/2050012728/9803201971",
+      "_adapter": "crossref",
+      "authors": [
+        "Humberto Salas"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.32457/2050012728/9803201971",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Beneficios no monetarios de la educación sobre la salud de los hijos",
+      "snippet": "Este trabajo analiza la relación que existe entre la escolaridad de los padres y el estado de salud de los hijos a largo plazo, para lograrlo se partió de la información contenida en la EMOVI 2017 del CEEY con datos sobre la autopercepción del estado de salud de adultos y la escolaridad de sus padres. Se construyó un modelo de regresión logística binomial para predecir la probabilidad de las encuestadas(os) de autopercibirse como saludables y la influencia que tiene la escolaridad de los padres en la autopercepción del estado de salud, tomando en consideración variables de control como edad, s",
+      "full_text": "Este trabajo analiza la relación que existe entre la escolaridad de los padres y el estado de salud de los hijos a largo plazo, para lograrlo se partió de la información contenida en la EMOVI 2017 del CEEY con datos sobre la autopercepción del estado de salud de adultos y la escolaridad de sus padres. Se construyó un modelo de regresión logística binomial para predecir la probabilidad de las encuestadas(os) de autopercibirse como saludables y la influencia que tiene la escolaridad de los padres en la autopercepción del estado de salud, tomando en consideración variables de control como edad, sexo, ingreso del hogar, padres hablantes de lengua indígena y localidad urbana o rural. Se encontró que la escolaridad de la madre genera efectos de largo plazo más fuertes de la del padre y que los ingresos en el hogar tienen un efecto significativo en la salud autopercibida de los encuestados.",
+      "url": "https://doi.org/10.25009/is.v0i19.2907",
+      "_adapter": "crossref",
+      "authors": [
+        "Tania Karina Álvarez-Mendoza"
+      ],
+      "venue": "Interconectando Saberes",
+      "publication_date": "2025",
+      "doi": "10.25009/is.v0i19.2907",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gráfico 2.9. Efectos de choques en el crecimiento de Estados Unidos, en la tasa de interés de largo plazo de Estados Unidos y en los términos de intercambio. Funciones impulso-respuesta",
+      "snippet": "Gráfico 2.9. Efectos de choques en el crecimiento de Estados Unidos, en la tasa de interés de largo plazo de Estados Unidos y en los términos de intercambio. Funciones impulso-respuesta",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933162555",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.1787/888933162555",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "¿Cuáles son los efectos de la OMC en las corrientes de capital? ¿Qué puede hacer la OMC en relación con los requisitos sobre contenido nacional que impiden a los fabricantes obtener sus materias primas de los proveedores más competitivos?",
+      "snippet": "¿Cuáles son los efectos de la OMC en las corrientes de capital? ¿Qué puede hacer la OMC en relación con los requisitos sobre contenido nacional que impiden a los fabricantes obtener sus materias primas de los proveedores más competitivos?",
+      "full_text": null,
+      "url": "https://doi.org/10.18356/c246c6dc-es",
+      "_adapter": "crossref",
+      "authors": [
+        "International Trade Centre"
+      ],
+      "venue": null,
+      "publication_date": "2003",
+      "doi": "10.18356/c246c6dc-es",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efectos de una intervención nutricional personalizada a largo plazo sobre los hábitos alimentarios de jugadores profesionales de baloncesto y su influencia en la percepción del esfuerzo y la fatiga",
+      "snippet": "Efectos de una intervención nutricional personalizada a largo plazo sobre los hábitos alimentarios de jugadores profesionales de baloncesto y su influencia en la percepción del esfuerzo y la fatiga",
+      "full_text": null,
+      "url": "https://doi.org/10.20868/upm.thesis.37878",
+      "_adapter": "crossref",
+      "authors": [
+        "Noelia Bonfanti"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.20868/upm.thesis.37878",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efectos de la pandemia de COVID-19 en la salud mental de la población infanto-juvenil y su evolución a largo plazo",
+      "snippet": "Efectos de la pandemia de COVID-19 en la salud mental de la población infanto-juvenil y su evolución a largo plazo",
+      "full_text": null,
+      "url": "https://doi.org/10.36443/10259/10293",
+      "_adapter": "crossref",
+      "authors": [
+        "Arancha Bernal Jiménez"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.36443/10259/10293",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efectos a largo plazo de infecciones virales: estudio de las secuelas a largo plazo de infecciones virales como el covid-19 y el virus del ébola en la salud humana",
+      "snippet": "Las infecciones virales, como el COVID-19 y el virus del Ébola, han demostrado tener efectos prolongados en la salud humana, que van más allá de la fase aguda de la enfermedad. Este estudio tuvo como objetivo evaluar y comparar las secuelas a largo plazo de estas dos infecciones virales, enfocándose en su impacto en diferentes sistemas corporales y la calidad de vida de los sobrevivientes. La metodología incluyó una revisión de la literatura existente y el análisis de datos sobre complicaciones prolongadas asociadas con cada virus. Los resultados mostraron que el COVID-19 presenta secuelas sig",
+      "full_text": "Las infecciones virales, como el COVID-19 y el virus del Ébola, han demostrado tener efectos prolongados en la salud humana, que van más allá de la fase aguda de la enfermedad. Este estudio tuvo como objetivo evaluar y comparar las secuelas a largo plazo de estas dos infecciones virales, enfocándose en su impacto en diferentes sistemas corporales y la calidad de vida de los sobrevivientes. La metodología incluyó una revisión de la literatura existente y el análisis de datos sobre complicaciones prolongadas asociadas con cada virus. Los resultados mostraron que el COVID-19 presenta secuelas significativas en los sistemas respiratorio, cardiovascular, neurológico y musculoesquelético, con una alta prevalencia de problemas psicológicos como ansiedad y depresión. En contraste, el virus del Ébola impacta principalmente al hígado y los riñones, con complicaciones menos frecuentes pero graves, como hepatitis crónica e insuficiencia renal. Aunque los problemas neurológicos y psicológicos son menos comunes, aún son relevantes. La conclusión principal es que el COVID-19 requiere un enfoque más amplio para el manejo de sus secuelas debido a la variedad de sistemas afectados y la necesidad de un apoyo psicológico continuo. Por otro lado, el virus del Ébola demanda un seguimiento específico centrado en el hígado y los riñones. Estos hallazgos subrayan la necesidad de estrategias adaptadas para cada tipo de infección para mejorar la calidad de vida de los pacientes a largo plazo.",
+      "url": "https://doi.org/10.56048/mqr20225.8.3.2024.4851-4868",
+      "_adapter": "crossref",
+      "authors": [
+        "Jairo Geovanny Cañarte-Quimis",
+        "Iveth Anahí Chinga-Cevallos",
+        "Vinicio Josué Molina-Pincay"
+      ],
+      "venue": "MQRInvestigar",
+      "publication_date": "2024",
+      "doi": "10.56048/mqr20225.8.3.2024.4851-4868",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "¿Cuáles son los factores que condicionan el buen aprendizaje a lo largo de la vida?",
+      "snippet": "¿Cuáles son los factores que condicionan el buen aprendizaje a lo largo de la vida?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aao.v56aasvh6",
+      "_adapter": "crossref",
+      "authors": [
+        "Mar Señorán"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aao.v56aasvh6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

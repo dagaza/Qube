@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_zh_web_def_heat_pump",
+  "path": "general_web",
+  "category": "definition",
+  "description": "",
+  "query_raw": "@[tool:internet] 热泵是如何工作的？",
+  "query_clean": "热泵是如何工作的？",
+  "retrieval_query": "热泵是如何工作的？",
+  "standalone_question": "热泵是如何工作的？",
+  "gold_subject": "热泵",
+  "gold_facet": "工作原理",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:34:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "热泵是如何工作的？"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "热泵 - 百度百科",
+      "snippet": "热泵是一种充分利用低品位热能的高效节能装置。 热量 可以自发地从高温物体传递到低温物体中去，但不能自发地沿相反方向进行。热泵的工作原理就是以逆循环方式迫使热量从低温物体流向高温物体的机械装置，它仅消耗少量的逆循环净功，就可以得到较大的供热量，可以有效地把难以应用的低 ...",
+      "url": "https://baike.baidu.com/item/%E7%83%AD%E6%B3%B5/6911691",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "热泵 - 维基百科，自由的百科全书 - zh.wikipedia.org",
+      "snippet": "住宅空气源热泵的室外组件 热泵 （英语： heat pump）是将 热量 从较低温下的物质或空间传递到更高温度下的另一种物质或空间的装置，也就是使热能沿自发热传递的相反方向移动，使得热的地方更热、冷的地方更冷。热泵为完成将能量从热源传递到散热器这一非自发过程，须要来自外部的能量。 [1 ...",
+      "url": "https://zh.wikipedia.org/zh-hans/%E7%86%B1%E6%B3%B5",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "热泵是如何工作的？附三种主流热泵技术对比 - 技术分享 - Process流程工业",
+      "snippet": "2. 地源热泵：稳定高效的\"大地之子\" 工作原理：通过埋设在地下的管道，从温度常年稳定（约10-16℃）的土壤或地下水中吸取热量。 优势：能效最高，运行最稳定，不受外界气候变化影响。 运行安静，使用寿命长（地下管道可达50年），是真正的可再生能源 ...",
+      "url": "https://chem.jgvogel.cn/c1560617.shtml",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "热泵原理_百度百科",
+      "snippet": "热泵(Heat Pump)是一种将低温热源的热能转移到高温热源的装置。来实现制冷和供暖。通常用于热泵装置的低温热源是我们周围的介质——空气、河水、海水，城市污水，地表水，地下水，中水，消防水池，或者是从工业生产设备中排出的工质，这些工质常与周围介质具有相接近的温度。",
+      "url": "https://baike.baidu.com/item/%E7%83%AD%E6%B3%B5%E5%8E%9F%E7%90%86/4740406",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "我们的热泵的工作原理 | Armstrong International - Americas",
+      "snippet": "回收余热，把它用在您最需要的地方 — 作为购买燃料的替代品。 工业过程产生的余热通常会释放到环境中。阿姆斯壮 热泵使您能够回收余热，以便在您的制造过程中最需要的地方使用，从而帮助您提高效率并减少碳排放量。 阿姆斯壮 热泵产册",
+      "url": "https://armstronginternational.com/zh-hans/%E4%BA%A7%E5%93%81/%E7%83%AD%E6%B3%B5%E6%9C%BA%E7%BB%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/%E6%88%91%E4%BB%AC%E7%9A%84%E7%83%AD%E6%B3%B5%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "我用人话把\"热泵原理\"给你彻底讲透!",
+      "snippet": "大家好，我是大东，一个在暖通行业摸爬滚打了12年的老兵。从最早的氟机安装，到后来啃下地源热泵、空气源高温热泵、工业烘干，这十几年我拆过的压缩机、加过的冷媒、处理过的化霜故障，少说也有上千台了。 客户问…",
+      "url": "https://zhuanlan.zhihu.com/p/2040727526595613441",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "热泵的概念、工作原理及应用 - 知乎",
+      "snippet": "热泵原理图 03 热泵在汽车领域的应用 电动汽车热泵空调是指应用在电动车型上的空调系统。热泵空调系统以电动空调压缩机，利用制冷循环可逆转的特点，集制冷与制热为一体，具有通用性好、结构紧凑、高效节能、环保等优点，已成为车载空调新趋势。在冬季制热工况下COP可达2-4，能效多倍于 ...",
+      "url": "https://zhuanlan.zhihu.com/p/639133851",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "热泵如何工作？ | Danfoss",
+      "snippet": "热泵利用传统的制冷循环从环境中吸收热量，并将其提高到适宜的供暖量，期间产生的能量大于消耗的能量。 盐水在集热盘管内循环，吸收来自基岩、土壤、空气或水的热能。 在热交换器（蒸发器）中，集热盘管中的微温盐水与热泵中的制冷剂相遇，使热泵中的制冷剂加热几度后蒸发。 然后压缩机 ...",
+      "url": "https://www.danfoss.com/zh-cn/about-danfoss/our-businesses/heating/knowledge-center/heating-school/how-does-a-heat-pump-work/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

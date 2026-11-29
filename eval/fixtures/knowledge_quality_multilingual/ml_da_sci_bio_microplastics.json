@@ -1,0 +1,513 @@
+{
+  "schema_version": 2,
+  "id": "ml_da_sci_bio_microplastics",
+  "path": "scientific_evidence",
+  "category": "biomedical",
+  "description": "",
+  "query_raw": "@[tool:evidence] Hvilke langsigtede virkninger har mikroplast på menneskers helbred?",
+  "query_clean": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred?",
+  "retrieval_query": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred?",
+  "standalone_question": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred?",
+  "gold_subject": "mikroplast",
+  "gold_facet": "virkninger på helbredet",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:43+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred",
+      "crossref": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred",
+      "arxiv": "Hvilke langsigtede virkninger har mikroplast på menneskers helbred"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Kemikalier i et globalt perspektiv",
+      "snippet": "Kemikalier i et globalt perspektiv",
+      "full_text": null,
+      "url": "https://openalex.org/W4412317809",
+      "_adapter": "openalex",
+      "authors": [
+        "Katrin Vorkamp",
+        "Frank F. Rigét"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvilke virkninger har samfunnshensyni offentlige anskaffelser?",
+      "snippet": "Hvilke virkninger har samfunnshensyni offentlige anskaffelser?",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/issn0809-750x-2019-01-16",
+      "_adapter": "crossref",
+      "authors": [
+        "Christine Marcussen"
+      ],
+      "venue": "Stat &amp; Styring",
+      "publication_date": "2019",
+      "doi": "10.18261/issn0809-750x-2019-01-16",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "VIRKNINGER",
+      "snippet": "VIRKNINGER",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/jj.608216.11",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Kampen med kroppen",
+      "publication_date": "2012",
+      "doi": "10.2307/jj.608216.11",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "De politiske spil omkring OL i Beijing 2008 - hvorfor blev de så dagsordensættende, og hvilke virkninger fik de?",
+      "snippet": "Artiklen tager udgangspunkt i to problemstillinger i forhold til OL I Kina 2008, Hvordan kunne de mange spredte aktører især ngo'er, få så stor indflydelse på dagsordenen, som tilfældet blev? og Hvilke formål lå bag de mange forskellige aktiviteter, og hvordan kan man forklare variationerne i opnåelsen af disse mål? The political debate on the Beijing-gamesWhat did participation in the Olympic Games in Beijing, and the preceding debates, mean for the desire to advance human rights in China? An analysis of the question needs to be set in the larger context of the many national and international",
+      "full_text": "Artiklen tager udgangspunkt i to problemstillinger i forhold til OL I Kina 2008, Hvordan kunne de mange spredte aktører især ngo'er, få så stor indflydelse på dagsordenen, som tilfældet blev? og Hvilke formål lå bag de mange forskellige aktiviteter, og hvordan kan man forklare variationerne i opnåelsen af disse mål? The political debate on the Beijing-gamesWhat did participation in the Olympic Games in Beijing, and the preceding debates, mean for the desire to advance human rights in China? An analysis of the question needs to be set in the larger context of the many national and international political games played out. Two main problems are analysed: how could the many dispersed actors, particularly NGOs, set the agenda so decisively? What goals were pursued, andhow can we account for the variations in goalattainment? The answer to the first problem relies on the concept of (negative) »framing«, with the ever more concentrated international mass-media amplifying the agenda-setting capacity of the NGOs. A new element is that »boundary spanners« enable the Chinese population to discern the bias inherent in negative framing, thus affecting internal responses.The second question is answered by arguing that there were several categories of goals ranging from idealistic/religious, over purely organizational to political or foreign policy goals. Goal attainment was affected by whether the goals of actors were related to change in China or outside, whether media-bias was observed, and whether questions affecting nationalism and sovereignty were touched on.The analysis also discusses the influence of concepts like »group politics« and »soft power«. The analysis is based on media, on surveys and on interviews. It finds that human rights goals of NGOs were not furthered, whereas there may be a positive long-term effect of the successful games themselves. On organizational goals, it may also be too early to conclude. Concrete political goals, regarding for instance Darfur, Tibet or Xinjiang, registered no progress, on the contrary, but the likely US aim of reducing China’s growing »soft power« did have some success, at least in Western countries. A number of conclusions are drawn from the paradox of strong agendas- setting but little effect in China.",
+      "url": "https://doi.org/10.7146/ffi.v25i1.31578",
+      "_adapter": "crossref",
+      "authors": [
+        "Clemens Stubbe Østergaard"
+      ],
+      "venue": "Forum for Idræt",
+      "publication_date": "2009",
+      "doi": "10.7146/ffi.v25i1.31578",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Handlingsplan for eldreomsorgen",
+      "snippet": "Handlingsplan for eldreomsorgen",
+      "full_text": null,
+      "url": "https://doi.org/10.7577/nibr/rapport/2003/11",
+      "_adapter": "crossref",
+      "authors": [
+        "Jøran Toresen"
+      ],
+      "venue": "NIBR-rapport",
+      "publication_date": "2003",
+      "doi": "10.7577/nibr/rapport/2003/11",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Boligpris, kredittvekst og virkninger på realøkonomien",
+      "snippet": "Boligpris, kredittvekst og virkninger på realøkonomien",
+      "full_text": null,
+      "url": "https://doi.org/10.23865/magma.v12.588",
+      "_adapter": "crossref",
+      "authors": [
+        "Trond-Arne Borgersen",
+        "Håvard Hungnes",
+        "Eilev S. Jansen"
+      ],
+      "venue": "Magma",
+      "publication_date": "2009",
+      "doi": "10.23865/magma.v12.588",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Integrering av pleie- og omsorgstjenestene",
+      "snippet": "Integrering av pleie- og omsorgstjenestene",
+      "full_text": null,
+      "url": "https://doi.org/10.7577/nova/rapporter/1998/22",
+      "_adapter": "crossref",
+      "authors": [
+        "Grete Kristoffersen",
+        "Per Erik Solem"
+      ],
+      "venue": "NOVA Rapport",
+      "publication_date": "1998",
+      "doi": "10.7577/nova/rapporter/1998/22",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvilke oppfatninger har barnehagelærerstudenter om omsorg?",
+      "snippet": "The purpose of this study is to examine student’s thoughts, perceptions and understandings about care in kindergarten in the beginning at the kindergarten teacher education. The research question is: What discourses of care can we identify in kindergarten students' texts? Care is a basic value in kindergarten teacher education and a key word in The Norwegian Kindergarten Act (Ministry of Education, 2005). The study was carried out by collecting texts from 65 students. Methodological perspectives was linked to discourse and conventional content analysis. The theoretical perspectives in the stud",
+      "full_text": "The purpose of this study is to examine student’s thoughts, perceptions and understandings about care in kindergarten in the beginning at the kindergarten teacher education. The research question is: What discourses of care can we identify in kindergarten students' texts? Care is a basic value in kindergarten teacher education and a key word in The Norwegian Kindergarten Act (Ministry of Education, 2005). The study was carried out by collecting texts from 65 students. Methodological perspectives was linked to discourse and conventional content analysis. The theoretical perspectives in the study builds on Fisher and Tronto (1990) and Noddings (2013). Analysis provides insight into following result; execute-, need-, recipient- and love discourses. The article discuss implication for teaching in kindergarten teacher education.",
+      "url": "https://doi.org/10.24834/educare.2019.3.1",
+      "_adapter": "crossref",
+      "authors": [
+        "Kristin Rydjord Tholin"
+      ],
+      "venue": "Educare",
+      "publication_date": "2019",
+      "doi": "10.24834/educare.2019.3.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Digitaliseringens virkninger på de nordiske arbeidsmarkedene",
+      "snippet": "Digitaliseringens virkninger på de nordiske arbeidsmarkedene",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/nost.8.6.6",
+      "_adapter": "crossref",
+      "authors": [
+        "Kristin Alsos"
+      ],
+      "venue": "Norsk sosiologisk tidsskrift",
+      "publication_date": "2024",
+      "doi": "10.18261/nost.8.6.6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "B-HAR: an open-source baseline framework for in depth study of human activity recognition datasets and workflows",
+      "snippet": "Human Activity Recognition (HAR), based on machine and deep learning algorithms is considered one of the most promising technologies to monitor professional and daily life activities for different categories of people (e.g., athletes, elderly, kids, employers) in order to provide a variety of services related, for example to well-being, empowering of technical performances, prevention of risky situation, and educational purposes. However, the analysis of the effectiveness and the efficiency of HAR methodologies suffers from the lack of a standard workflow, which might represent the baseline fo",
+      "full_text": "Human Activity Recognition (HAR), based on machine and deep learning algorithms is considered one of the most promising technologies to monitor professional and daily life activities for different categories of people (e.g., athletes, elderly, kids, employers) in order to provide a variety of services related, for example to well-being, empowering of technical performances, prevention of risky situation, and educational purposes. However, the analysis of the effectiveness and the efficiency of HAR methodologies suffers from the lack of a standard workflow, which might represent the baseline for the estimation of the quality of the developed pattern recognition models. This makes the comparison among different approaches a challenging task. In addition, researchers can make mistakes that, when not detected, definitely affect the achieved results. To mitigate such issues, this paper proposes an open-source automatic and highly configurable framework, named B-HAR, for the definition, standardization, and development of a baseline framework in order to evaluate and compare HAR methodologies. It implements the most popular data processing methods for data preparation and the most commonly used machine and deep learning pattern recognition models.",
+      "url": "https://arxiv.org/abs/2101.10870v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Florenc Demrozi",
+        "Cristian Turetta",
+        "Graziano Pravadelli"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-23",
+      "doi": "10.1109/ACCESS.2024.3496497",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.10870v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "RAG-HAR+: Towards Cost-Efficient LLM-Based Human Activity Recognition for Edge Deployment",
+      "snippet": "Human Activity Recognition (HAR) from wearable sensors supports applications in healthcare, rehabilitation, fitness tracking, and smart environments. Yet, existing deep learning approaches require dataset-specific training, large labeled corpora, and repeated adaptation to new sensor settings or activity taxonomies. Retrieval-Augmented Generation for Human Activity Recognition (RAG-HAR) addresses this by framing HAR as a training-free, retrieval-augmented task, in which statistical descriptions of sensor windows are used to retrieve similar labeled examples that guide LLM-based classification.",
+      "full_text": "Human Activity Recognition (HAR) from wearable sensors supports applications in healthcare, rehabilitation, fitness tracking, and smart environments. Yet, existing deep learning approaches require dataset-specific training, large labeled corpora, and repeated adaptation to new sensor settings or activity taxonomies. Retrieval-Augmented Generation for Human Activity Recognition (RAG-HAR) addresses this by framing HAR as a training-free, retrieval-augmented task, in which statistical descriptions of sensor windows are used to retrieve similar labeled examples that guide LLM-based classification. We introduce RAG-HAR+, a retrieval-first and cost-optimized extension that strengthens retrieval while reducing dependence on LLM-based inference. RAG-HAR+ uses an offline Retrieval Designer Agent to design dataset-specific feature groups from a diverse pool of motion descriptors, enabling sensor windows to be compared using features better aligned with dataset-specific activity patterns. During inference, RAG-HAR+ uses majority voting over retrieved neighbors for samples with strong retrieval evidence and defers only uncertain cases to an LLM-based Ambiguity Resolver Agent. Across six HAR benchmarks, RAG-HAR+ maintains competitive or improved performance while reducing LLM usage, token consumption, and inference time. We further extend the RAG-HAR mobile prototype to demonstrate the practical feasibility of retrieval-first, LLM-assisted HAR in mobile sensing scenarios.",
+      "url": "https://arxiv.org/abs/2607.26631v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hansi Karunarathna",
+        "Nirhoshan Sivaroopan",
+        "Chamara Madarasingha",
+        "Anura Jayasumana",
+        "Kanchana Thilakarathna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.26631v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Interplay of Shifted Square and Maximal Function Estimates in the Context of Multilinear Fourier Multipliers",
+      "snippet": "Following their appearance in 2014, so-called shifted square and maximal functions have seen an eruption of use in the study of singular integral operators. In this paper, we will generalize a recent theorem of G. Dosidis, B. Park, and L. Slavíková, which gave a sharp boundedness criterion for certain bilinear Fourier multipliers, to the general multilinear setting. In so doing, we will witness how the combined use of shifted square and maximal functions causes a loss of sharpness; we, then, repair this through a trick, which allows us to remove the shift from the square functions, placing it ",
+      "full_text": "Following their appearance in 2014, so-called shifted square and maximal functions have seen an eruption of use in the study of singular integral operators. In this paper, we will generalize a recent theorem of G. Dosidis, B. Park, and L. Slavíková, which gave a sharp boundedness criterion for certain bilinear Fourier multipliers, to the general multilinear setting. In so doing, we will witness how the combined use of shifted square and maximal functions causes a loss of sharpness; we, then, repair this through a trick, which allows us to remove the shift from the square functions, placing it purely on the maximal functions. As an application to our main theorem, we establish the boundedness of certain singular integrals with rough homogeneous kernels lying in the Orlicz space $L(\\log L)^α$ when restricted to the unit sphere. This represents an edge case to what was previously known in the literature.",
+      "url": "https://arxiv.org/abs/2512.01599v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew Haar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.01599v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "HAR-Ito models and high-dimensional HAR modeling for high-frequency data",
+      "snippet": "It is an important task to model realized volatilities for high-frequency data in finance and economics and, as arguably the most popular model, the heterogeneous autoregressive (HAR) model has dominated the applications in this area. However, this model suffers from three drawbacks: (i.) its heterogeneous volatility components are linear combinations of daily realized volatilities with fixed weights, which limit its flexibility for different types of assets, (ii.) it is still unknown what is the high-frequency probabilistic structure for this model, as well as many other HAR-type models in th",
+      "full_text": "It is an important task to model realized volatilities for high-frequency data in finance and economics and, as arguably the most popular model, the heterogeneous autoregressive (HAR) model has dominated the applications in this area. However, this model suffers from three drawbacks: (i.) its heterogeneous volatility components are linear combinations of daily realized volatilities with fixed weights, which limit its flexibility for different types of assets, (ii.) it is still unknown what is the high-frequency probabilistic structure for this model, as well as many other HAR-type models in the literature, and (iii.) there is no high-dimensional inference tool for HAR modeling although it is common to encounter many assets in real applications. To overcome these drawbacks, this paper proposes a multilinear low-rank HAR model by using tensor techniques, where a data-driven method is adopted to automatically select the heterogeneous components. In addition, HAR-Itô models are introduced to interpret the corresponding high-frequency dynamics, as well as those of other HAR-type models. Moreover, non-asymptotic properties of the high-dimensional HAR modeling are established, and a projected gradient descent algorithm with theoretical justifications is suggested to search for estimates. Theoretical and computational properties of the proposed method are verified by simulation studies, and the necessity of using the data-driven method for heterogeneous components is illustrated in real data analysis.",
+      "url": "https://arxiv.org/abs/2303.02896v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Huiling Yuan",
+        "Kexin Lu",
+        "Yifeng Guo",
+        "Guodong Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.02896v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Battle-Lemarié Frame Characterization of Besov and Triebel-Lizorkin Spaces",
+      "snippet": "In this paper, we investigate a spline frame generated by oversampling against the well-known Battle-Lemarié wavelet system of nonnegative integer order, $n$. We establish a characterization of the Besov and Triebel-Lizorkin (quasi-) norms for the smoothness parameter up to $s < n+1$, which includes values of $s$ where the Battle-Lemarié system no longer provides an unconditional basis; we, additionally, prove a result for the endpoint case $s=n+1$. This builds off of earlier work by G. Garrigós, A. Seeger, and T. Ullrich, where they proved the case $n=0$, i.e. that of the Haar wavelet, and wo",
+      "full_text": "In this paper, we investigate a spline frame generated by oversampling against the well-known Battle-Lemarié wavelet system of nonnegative integer order, $n$. We establish a characterization of the Besov and Triebel-Lizorkin (quasi-) norms for the smoothness parameter up to $s < n+1$, which includes values of $s$ where the Battle-Lemarié system no longer provides an unconditional basis; we, additionally, prove a result for the endpoint case $s=n+1$. This builds off of earlier work by G. Garrigós, A. Seeger, and T. Ullrich, where they proved the case $n=0$, i.e. that of the Haar wavelet, and work of R. Srivastava, where she gave a necessary range for the Battle-Lemarié system to give an unconditional basis of the Triebel-Lizorkin spaces.",
+      "url": "https://arxiv.org/abs/2504.12783v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew Haar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.12783v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Energy-Efficient Infrastructure Sensor Network for Ad Hoc Cognitive Radio Network",
+      "snippet": "We propose an energy-efficient network architecture that consists of ad hoc (mobile) cognitive radios (CRs) and infrastructure wireless sensor nodes. The sensor nodes within communications range of each CR are grouped into a cluster and the clusters of CRs are regularly updated according to the random mobility of the CRs. We reduce the energy consumption and the end-to-end delay of the sensor network by dividing each cluster into disjoint subsets with overlapped sensing coverage of primary user (PU) activity. Respective subset of a CR provides target detection and false alarm probabilities. Su",
+      "full_text": "We propose an energy-efficient network architecture that consists of ad hoc (mobile) cognitive radios (CRs) and infrastructure wireless sensor nodes. The sensor nodes within communications range of each CR are grouped into a cluster and the clusters of CRs are regularly updated according to the random mobility of the CRs. We reduce the energy consumption and the end-to-end delay of the sensor network by dividing each cluster into disjoint subsets with overlapped sensing coverage of primary user (PU) activity. Respective subset of a CR provides target detection and false alarm probabilities. Substantial energy efficiency is achieved by activating only one subset of the cluster, while putting the rest of the subsets in the cluster into sleep mode.",
+      "url": "https://arxiv.org/abs/1510.02614v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Muhammad Usman",
+        "Dongsoo Har",
+        "Insoo Koo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-10-09",
+      "doi": "10.1109/JSEN.2016.2516018",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1510.02614v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data Transmission with Reduced Delay for Distributed Acoustic Sensors",
+      "snippet": "This paper proposes a channel access control scheme fit to dense acoustic sensor nodes in a sensor network. In the considered scenario, multiple acoustic sensor nodes within communication range of a cluster head are grouped into clusters. Acoustic sensor nodes in a cluster detect acoustic signals and convert them into electric signals (packets). Detection by acoustic sensors can be executed periodically or randomly and random detection by acoustic sensors is event driven. As a result, each acoustic sensor generates their packets (50bytes each) periodically or randomly over short time intervals",
+      "full_text": "This paper proposes a channel access control scheme fit to dense acoustic sensor nodes in a sensor network. In the considered scenario, multiple acoustic sensor nodes within communication range of a cluster head are grouped into clusters. Acoustic sensor nodes in a cluster detect acoustic signals and convert them into electric signals (packets). Detection by acoustic sensors can be executed periodically or randomly and random detection by acoustic sensors is event driven. As a result, each acoustic sensor generates their packets (50bytes each) periodically or randomly over short time intervals (400ms~4seconds) and transmits directly to a cluster head (coordinator node). Our approach proposes to use a slotted carrier sense multiple access. All acoustic sensor nodes in a cluster are allocated to time slots and the number of allocated sensor nodes to each time slot is uniform. All sensor nodes allocated to a time slot listen for packet transmission from the beginning of the time slot for a duration proportional to their priority. The first node that detect the channel to be free for its whole window is allowed to transmit. The order of packet transmissions with the acoustic sensor nodes in the time slot is autonomously adjusted according to the history of packet transmissions in the time slot. In simulations, performances of the proposed scheme are demonstrated by the comparisons with other low rate wireless channel access schemes.",
+      "url": "https://arxiv.org/abs/1510.02259v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hyun-Gyu Ryu",
+        "Sang-Keum Lee",
+        "Dongsoo Har"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-10-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1510.02259v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Improving Polynomial-filtered Hybrid Monte Carlo With Hasenbusch",
+      "snippet": "The predominant method for generating Lattice QCD configurations is Hybrid Monte Carlo (HMC). In order to speed up this generation, a wide range of preconditioning techniques that modify the lattice action have been devised. This work compares the performance of the well-known Hasenbusch preconditioning technique with the polynomial filtering technique on a small $16^3 \\times 32$ lattice with two flavours of Wilson fermions at a pion mass $M_π \\sim 400~\\mathrm{MeV}$. We explore a novel method of combining polynomial and Hasenbusch filters, revealing a speedup when compared to the standard two ",
+      "full_text": "The predominant method for generating Lattice QCD configurations is Hybrid Monte Carlo (HMC). In order to speed up this generation, a wide range of preconditioning techniques that modify the lattice action have been devised. This work compares the performance of the well-known Hasenbusch preconditioning technique with the polynomial filtering technique on a small $16^3 \\times 32$ lattice with two flavours of Wilson fermions at a pion mass $M_π \\sim 400~\\mathrm{MeV}$. We explore a novel method of combining polynomial and Hasenbusch filters, revealing a speedup when compared to the standard two Hasenbusch filters. This comes with the added advantage of simplified tuning.",
+      "url": "https://arxiv.org/abs/1702.00124v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Taylor Haar",
+        "Waseem Kamleh",
+        "James Zanotti",
+        "Yoshfumi Nakamura"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-02-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1702.00124v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

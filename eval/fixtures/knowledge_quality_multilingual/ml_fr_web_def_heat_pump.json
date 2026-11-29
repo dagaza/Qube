@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_fr_web_def_heat_pump",
+  "path": "general_web",
+  "category": "definition",
+  "description": "",
+  "query_raw": "@[tool:internet] Comment fonctionne une pompe à chaleur ?",
+  "query_clean": "Comment fonctionne une pompe à chaleur ?",
+  "retrieval_query": "Comment fonctionne une pompe à chaleur ?",
+  "standalone_question": "Comment fonctionne une pompe à chaleur ?",
+  "gold_subject": "pompe à chaleur",
+  "gold_facet": "fonctionnement",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:19:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Comment fonctionne une pompe à chaleur ?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Comment fonctionne une pompe à chaleur ? Tout comprendre | ENGIE",
+      "snippet": "Fonctionnement, avantages, économies et différents modèles, découvrez tout ce qu'il faut savoir sur les pompes à chaleur air-air, réversible et air-eau.",
+      "url": "https://particuliers.engie.fr/economies-energie/conseils-equipements-chauffage/conseils-pompe-a-chaleur/pompe-a-chaleur-comment-ca-marche.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Guide : comprendre le fonctionnement d'une pompe à chaleur",
+      "snippet": "Les pompes à chaleur fonctionnent sur le principe d' échange de chaleur. Elles puisent des calories dans une source d'énergie renouvelable (l'air, l'eau ou le sol), qu'elles distribuent à l'intéreur su logement. Elles ont aussi recours à l'électricité, mais leur consommation électrique est faible.",
+      "url": "https://www.hellowatt.fr/pompe-a-chaleur/installation-pompe-chaleur/fonctionnement",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fonctionnement pompe à chaleur : comment ça marche - Daikin",
+      "snippet": "La pompe à chaleur est un appareil thermodynamique capable de capter les calories naturellement présentes dans l'air extérieur, le sol ou l'eau, puis de les transférer vers votre système de chauffage ou de production d'eau chaude sanitaire.",
+      "url": "https://www.daikin.fr/fr_fr/residentiel/conseils/choisir-produit/fonctionnement-pompe-chaleur.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment fonctionne une pompe à chaleur : cycle et types",
+      "snippet": "Une pompe à chaleur capte les calories présentes dans l'air, le sol ou l'eau pour les transférer à l'intérieur du logement via un cycle thermodynamique en quatre étapes : évaporation, compression, condensation et détente.",
+      "url": "https://choisir-son-chauffage.fr/pompe-a-chaleur/comment-fonctionne-pompe-a-chaleur/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment fonctionne une pompe à chaleur air-eau ? | ENGIE",
+      "snippet": "De manière simplifiée, une pompe à chaleur (PAC) air-eau fonctionne ainsi : en hiver, elle capte la chaleur contenue naturellement dans l'air extérieur et la retransmet à l'eau du système de chauffage central de l'habitation.",
+      "url": "https://particuliers.engie.fr/economies-energie/conseils-equipements-chauffage/conseils-pompe-a-chaleur/fonctionnement-pompe-chaleur-air-eau.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment fonctionne une pompe à chaleur - vaillant.fr",
+      "snippet": "Le principe de fonctionnement d'une pompe à chaleur est similaire à celui d'un réfrigérateur, mais en sens inverse. Au lieu d'évacuer la chaleur et de la rejeter dans votre cuisine, une pompe à chaleur puise la chaleur dans l'environnement et la transfère dans votre maison.",
+      "url": "https://www.vaillant.fr/conseils/comprendre-la-technologie/pompes-a-chaleur/comment-fonctionne-une-pompe-a-chaleur/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Le fonctionnement d'une pompe à chaleur expliqué simplement",
+      "snippet": "Le principe de base du fonctionnement d'une pompe à chaleur repose sur le cycle de la thermodynamique. Ce processus consiste à absorber de l'énergie sous forme de chaleur à une température relativement basse, puis à la libérer à une température plus élevée.",
+      "url": "https://www.lamaisonsaintgobain.fr/guides-travaux/tout-savoir-sur-le-chauffage-et-la-ventilation/comment-fonctionne-une-pompe-chaleur",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment fonctionne une pompe à chaleur : cycle, COP, gel",
+      "snippet": "Comment fonctionne une pompe à chaleur, en deux phrases ? Un fluide très froid capte la chaleur de l'air extérieur et s'évapore, un compresseur électrique le fait monter en température, puis il cède cette chaleur à l'eau du chauffage avant d'être détendu.",
+      "url": "https://ecoprimechauffage.fr/articles/comment-fonctionne-une-pompe-a-chaleur-guide-simple/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

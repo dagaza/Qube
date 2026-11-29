@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_de_web_howto_descale_kettle",
+  "path": "general_web",
+  "category": "how_to",
+  "description": "",
+  "query_raw": "@[tool:internet] Wie entkalke ich einen Wasserkocher mit Essig?",
+  "query_clean": "Wie entkalke ich einen Wasserkocher mit Essig?",
+  "retrieval_query": "Wie entkalke ich einen Wasserkocher mit Essig?",
+  "standalone_question": "Wie entkalke ich einen Wasserkocher mit Essig?",
+  "gold_subject": "Wasserkocher",
+  "gold_facet": "Entkalken",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:39:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Wie entkalke ich einen Wasserkocher mit Essig?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Wasserkocher mit Essig entkalken: So geht's! - FOCUS Online",
+      "snippet": "Befüllen Sie Ihren Wasserkocher bis zum Kalkrand mit kaltem Wasser und vermischen Sie es mit Essig bzw. Essigessenz. Je nach Kochergröße und Verkalkungsgrad geben Sie ca. 1 - 2 Esslöffel Essig...",
+      "url": "https://www.focus.de/immobilien/wohnen/wasserkocher-mit-essig-entkalken-anleitung-so-geht-s_8c8607e4-3136-4320-af12-d3d73a28dd50.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken - Anleitung Essig & Zitronensäure",
+      "snippet": "Wasserkocher entkalken » Anleitung für die effektive Entkalkung mit Essig, Zitronensäure, Backpulver oder Natron.",
+      "url": "https://www.gute-haushaltstipps.de/entkalken/wasserkocher.php",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken — mit Zitronensäure und Essig richtig gemacht",
+      "snippet": "Weiße Krusten und träges Heizen? So entkalkst du deinen Wasserkocher schonend mit Zitronensäure oder Essigessenz — Schritt für Schritt und ohne das Gerät zu beschädigen.",
+      "url": "https://einfachpraktisch24.com/haushaltsgeraete/kleingeraete/wasserkocher-verkalkt-entkalken/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken: sichere Methoden, Hausmittel & Vorbeugung",
+      "snippet": "Wasserkocher entkalken leicht gemacht: Hausmittel, richtige Anwendung, Einwirkzeit, Sicherheitstipps und Vorbeugung gegen neue Kalkablagerungen.",
+      "url": "https://www.wasserkocherblog.de/haushaltstipps/wasserkocher-entkalken/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken: So geht's! | EnBW",
+      "snippet": "Kalk im Wasserkocher? Ganz einfach entfernen mit Essig oder Zitronensäure. Inklusive Schritt-für-Schritt-Anleitung und Tipps zur Vorbeugung.",
+      "url": "https://www.enbw.com/blog/wohnen/energie-sparen/wasserkocher-entkalken-so-gehts-schritt-fuer-schritt/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken mit Essig - Tipps & Anleitung",
+      "snippet": "Essig ist ein bewährtes Hausmittel, um Kalkablagerungen im Wasserkocher effektiv zu entfernen. Die in Essig enthaltene Essigsäure löst den Kalk auf und sorgt dafür, dass das Gerät wieder einwandfrei funktioniert. Mit dieser einfachen Anleitung gelingt die Entkalkung schnell und zuverlässig:",
+      "url": "https://sanquell.de/wasserkocher-entkalken-essig/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken: Die 3 wirksamsten Methoden",
+      "snippet": "Verkalkung schadet dem Wasserkocher und kostet unnötig Energie. Wie Sie effektiv Ihren Wasserkocher entkalken zeigt unsere Anleitung.",
+      "url": "https://www.heimwerker.de/wasserkocher-entkalken/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Wasserkocher entkalken: So geht's richtig! - Kaufland.de",
+      "snippet": "Befülle den Wasserkocher mit ca. 500 ml Wasser und gib 2 EL Essigessenz hinzu. Lasse das Gemisch einmal aufkochen und gieße es anschließend ab. Achte hierbei darauf, nicht in direkten Kontakt mit dem Dampf zu kommen, da dieser die Schleimhäute reizen kann.",
+      "url": "https://www.kaufland.de/i/beratung/wasserkocher-entkalken/~21WW9BXeo8YPJEJnfpalA6/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

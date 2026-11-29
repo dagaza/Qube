@@ -74,6 +74,21 @@ class TestDocsDirs(unittest.TestCase):
         (self.b / "three.md").write_text("# Three\n\nChanged.\n", encoding="utf-8")
         self.assertNotEqual(lme.corpus_fingerprint(corpus_path), before)
 
+    def test_capture_chunks_merges_every_store(self) -> None:
+        capture = {
+            "stores": {
+                "lang_a": {"chunks": {"x.md::0": {"text": "a"}, "shared.md::0": {"text": "s"}}},
+                "lang_b": {"chunks": {"y.md::0": {"text": "b"}, "shared.md::0": {"text": "s"}}},
+            }
+        }
+        self.assertEqual(sorted(lme.capture_chunks(capture)), ["shared.md::0", "x.md::0", "y.md::0"])
+
+    def test_capture_chunks_of_s33_are_its_full_store(self) -> None:
+        for mode in ("balanced", "fast", "power"):
+            capture = lme.load_json(ROOT / "eval" / "fixtures" / "library_memory" / f"captured_{mode}.json")
+            with self.subTest(mode=mode):
+                self.assertEqual(lme.capture_chunks(capture), capture["stores"]["full"]["chunks"])
+
     def test_s33_corpus_is_unchanged(self) -> None:
         corpus = lme.load_corpus()
         self.assertNotIn("docs_dirs", corpus)
