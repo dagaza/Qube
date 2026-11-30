@@ -310,3 +310,123 @@ def download_reranker_no_progress() -> None:
         return None
 
     download_reranker(_noop)
+
+
+# ---------------------------------------------------------------------------
+# Multilingual cross-encoder (plan S39, decisions D84, D85)
+# ---------------------------------------------------------------------------
+#
+# ``cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`` (Apache-2.0) scores questions the
+# language check calls non-English; MiniLM-L-6 keeps English. Downloaded on
+# demand, the first time such a question reaches a gate (D85). The repo holds
+# 15 ONNX exports, so only the tokenizer files and the int8 export for this
+# machine are fetched: arm64 on Apple Silicon and other ARM machines, AVX2
+# elsewhere (S39 V-rows: both exports give the same scores within quantisation
+# noise). The revision is pinned: S39's calibration maps were measured on it.
+
+MULTILINGUAL_RERANKER_REPO = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+MULTILINGUAL_RERANKER_REVISION = "1427fd652930e4ba29e8149678df786c240d8825"
+MULTILINGUAL_RERANKER_SUBDIR = "reranker-multilingual"
+MULTILINGUAL_RERANKER_LABEL = "Multilingual relevance reranker"
+_MULTILINGUAL_ONNX_ARM64 = "onnx/model_qint8_arm64.onnx"
+_MULTILINGUAL_ONNX_X86 = "onnx/model_quint8_avx2.onnx"
+
+
+def multilingual_reranker_onnx_file(machine: str | None = None) -> str:
+    """The int8 export for this machine (``platform.machine()`` unless given)."""
+    import platform
+
+    arch = (machine if machine is not None else platform.machine()).strip().lower()
+    return _MULTILINGUAL_ONNX_ARM64 if arch in ("arm64", "aarch64", "armv8", "armv8l") else _MULTILINGUAL_ONNX_X86
+
+
+def multilingual_reranker_download_spec(machine: str | None = None) -> FastembedPresetDownloadSpec:
+    onnx_file = multilingual_reranker_onnx_file(machine)
+    return FastembedPresetDownloadSpec(
+        hf_repo=MULTILINGUAL_RERANKER_REPO,
+        files=_STANDARD_TOKENIZER_FILES + (onnx_file,),
+        model_marker=onnx_file,
+    )
+
+
+def multilingual_reranker_dir() -> Path:
+    """``~/.qube/models/search/reranker-multilingual`` (streamed download target)."""
+    configure_user_model_paths()
+    return search_models_cache_dir() / MULTILINGUAL_RERANKER_SUBDIR
+
+
+def multilingual_reranker_complete() -> bool:
+    base = multilingual_reranker_dir()
+    spec = multilingual_reranker_download_spec()
+    if not (base / spec.model_marker).is_file():
+        return False
+    return all((base / rel_path).is_file() for rel_path in spec.files)
+
+
+def resolve_multilingual_reranker_path() -> str | None:
+    """On-disk multilingual reranker directory when complete, else ``None``."""
+    return str(multilingual_reranker_dir()) if multilingual_reranker_complete() else None
+
+
+def download_multilingual_reranker(
+    on_progress: DownloadProgressCallback,
+    *,
+    step_label: str | None = None,
+    source_display: str = "Hugging Face",
+) -> None:
+    """Download the multilingual cross-encoder (tokenizer + this machine's int8 export).
+
+    Same transport and completeness rule as ``download_reranker``.
+    """
+    from core.bootstrap_download import _download_hf_hub_file
+    from core.bootstrap_trace import record_bootstrap_trace
+
+    spec = multilingual_reranker_download_spec()
+    label = step_label or f"Downloading {MULTILINGUAL_RERANKER_LABEL.lower()}"
+    if multilingual_reranker_complete():
+        on_progress(label, MULTILINGUAL_RERANKER_REPO, 100, source_display)
+        return
+    base = multilingual_reranker_dir()
+    base.mkdir(parents=True, exist_ok=True)
+    logger.info(
+        "Downloading multilingual reranker repo=%s file=%s into %s",
+        spec.hf_repo,
+        spec.model_marker,
+        base,
+    )
+    on_progress(label, MULTILINGUAL_RERANKER_REPO, 0, source_display)
+
+    def _report(_step: str, _file: str, percent: int, src: str) -> None:
+        on_progress(label, MULTILINGUAL_RERANKER_REPO, percent, src)
+
+    try:
+        for repo_file in spec.files:
+            dest = base / repo_file
+            if dest.is_file():
+                continue
+            _download_hf_hub_file(
+                repo_id=spec.hf_repo,
+                filename=repo_file,
+                dest_path=dest,
+                on_progress=_report,
+                step_label=label,
+                source_display=source_display,
+                progress_label=Path(repo_file).name,
+                revision=MULTILINGUAL_RERANKER_REVISION,
+            )
+    except Exception as exc:
+        record_bootstrap_trace("multilingual_reranker_download_failed", repo=spec.hf_repo, error=str(exc))
+        raise RuntimeError(
+            f"{MULTILINGUAL_RERANKER_LABEL} download failed. Questions in other languages "
+            "keep the standard ranking; retry from Settings → Knowledge."
+        ) from exc
+    if not multilingual_reranker_complete():
+        raise RuntimeError(f"{MULTILINGUAL_RERANKER_LABEL} download incomplete.")
+    on_progress(label, MULTILINGUAL_RERANKER_REPO, 100, source_display)
+
+
+def download_multilingual_reranker_no_progress() -> None:
+    def _noop(*_args: object) -> None:
+        return None
+
+    download_multilingual_reranker(_noop)

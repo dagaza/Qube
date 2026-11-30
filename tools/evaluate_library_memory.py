@@ -17,6 +17,9 @@ With ``--gate-scores eval/fixtures/library_memory/rerank_scores.json`` the
 gated runs (plain-chat library, ``@library``, memory recall) replay through
 the cross-encoder gate on those recorded scores, as production runs with the
 reranker (plan S35). Without it, every run replays today's floors.
+``--multilingual-scores`` adds the multilingual model's recording for the
+questions it takes (plan S39); without it the gate replays production before
+that model is downloaded.
 """
 
 from __future__ import annotations
@@ -128,7 +131,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--gate-scores", default=None, help="recorded cross-encoder scores: replay the gated runs through the gate (S35)"
     )
+    parser.add_argument(
+        "--multilingual-scores",
+        default=None,
+        help="the multilingual model's recorded scores, with --gate-scores (S39)",
+    )
     args = parser.parse_args(argv)
+    if args.multilingual_scores and not args.gate_scores:
+        parser.error("--multilingual-scores needs --gate-scores")
 
     corpus = lme.load_corpus(args.corpus)
     capture = lme.load_json(args.capture)
@@ -143,7 +153,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=1, ensure_ascii=False) if args.json else format_rerank_text(report))
         return 0
     gate_scores = lme.load_json(args.gate_scores) if args.gate_scores else None
-    report = lme.build_report(capture, corpus, stage=args.stage, rerank_scores=gate_scores)
+    multilingual_scores = lme.load_json(args.multilingual_scores) if args.multilingual_scores else None
+    report = lme.build_report(
+        capture, corpus, stage=args.stage, rerank_scores=gate_scores, multilingual_scores=multilingual_scores
+    )
 
     if args.out:
         Path(args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

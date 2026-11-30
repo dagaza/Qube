@@ -119,14 +119,21 @@ def _hide_installed_reranker(request):
     (plan S4). Without this, the same test would run the CE gate on a developer
     machine and the legacy ranker on CI. Tests opt in to the real model with
     ``@pytest.mark.real_reranker``; injected fake scorers are unaffected.
+
+    Plan S39: the multilingual reranker is hidden likewise, and no test starts
+    its on-demand download (D85), ``real_reranker`` tests included: a
+    non-English question there would otherwise fetch ~136 MB from the Hub.
     """
-    if request.node.get_closest_marker("real_reranker"):
-        yield
-        return
     from unittest.mock import patch
 
-    with patch("core.knowledge.ranking.rerank._model_path", return_value=None):
-        yield
+    with patch("core.knowledge.ranking.rerank._request_multilingual_download"):
+        if request.node.get_closest_marker("real_reranker"):
+            yield
+            return
+        with patch("core.knowledge.ranking.rerank._model_path", return_value=None), patch(
+            "core.knowledge.ranking.rerank._multilingual_model_path", return_value=None
+        ):
+            yield
 
 
 @pytest.fixture

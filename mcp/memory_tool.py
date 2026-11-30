@@ -710,7 +710,9 @@ def _memory_search(
             )
 
             gate_keys = list(gate_pool)
-            gate = gate_passages(query, [gate_pool[k][0] for k in gate_keys], MEMORY_RECALL_THRESHOLDS)
+            gate = gate_passages(
+                query, [gate_pool[k][0] for k in gate_keys], MEMORY_RECALL_THRESHOLDS, calibration="memory"
+            )
             if gate is None:
                 gate_note.update(skipped_diag(query))
             else:

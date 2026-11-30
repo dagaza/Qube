@@ -16,6 +16,7 @@ from core.knowledge.bundle_builder import build_empty_bundle, build_finance_know
 from core.knowledge.finance_query_planner import plan_finance_query
 from core.knowledge.source_preferences import resolve_service_adapters
 from core.knowledge.types import EvidenceBundle, RetrievalContext, SERVICE_FINANCE_KNOWLEDGE
+from core.knowledge.ranking.rerank_calibration import CALIBRATION_TRUSTED_FINANCE
 from core.knowledge.ranking.web_gate import FINANCE_THRESHOLDS, dropped_for_diag, gate_rows
 from core.retrieval_relevance import filter_web_results
 
@@ -125,6 +126,7 @@ class FinanceEvidencePipeline:
             kept,
             budget=budget,
             thresholds=FINANCE_THRESHOLDS,
+            calibration=CALIBRATION_TRUSTED_FINANCE,
         ) if kept else None
         sufficiency, sufficiency_rationale, gate_warnings = "unscored", "", ()
         if gate is not None:

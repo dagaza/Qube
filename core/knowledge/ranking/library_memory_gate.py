@@ -76,10 +76,14 @@ def gate_passages(
     question: str,
     passages: Sequence[str],
     thresholds: SufficiencyThresholds,
+    *,
+    calibration: str = "library",
 ) -> GateResult | None:
     """Score ``passages`` against ``question`` (see module doc); ``None`` = fall back to the floors.
 
     An empty pool is ``none``, not ``insufficient``: nothing was found to judge.
+    ``calibration`` (S39, D86): ``library`` or ``memory``, the map that puts the
+    multilingual model's scores on MiniLM-L-6's scale.
     """
     from core.knowledge.ranking import rerank
 
@@ -92,7 +96,7 @@ def gate_passages(
         return GateResult((), (), empty, thresholds, 0.0, diag=_diag(empty, thresholds, (), 0.0, 0))
     cap = rerank.DEFAULT_MAX_ROWS
     to_score, unscored = docs[:cap], len(docs) - min(len(docs), cap)
-    result = rerank.rerank_texts(q, to_score)
+    result = rerank.rerank_texts(q, to_score, calibration=calibration)
     if result is None:
         return None
     scores = tuple(float(s) for s in result.scores)
@@ -104,7 +108,7 @@ def gate_passages(
         thresholds=thresholds,
         latency_ms=float(result.latency_ms),
         unscored=unscored,
-        diag=_diag(suff, thresholds, scores, float(result.latency_ms), unscored),
+        diag=_diag(suff, thresholds, scores, float(result.latency_ms), unscored, model_id=result.model_id),
     )
 
 
@@ -114,13 +118,15 @@ def _diag(
     scores: Sequence[float],
     latency_ms: float,
     unscored: int,
+    *,
+    model_id: str | None = None,
 ) -> dict[str, Any]:
     """Counts and scores for telemetry and the inspector; no question or passage text."""
     from core.knowledge.ranking import rerank
 
     ranked = sorted((float(s) for s in scores), reverse=True)
     return {
-        "model": rerank.RERANKER_MODEL_ID,
+        "model": model_id or rerank.RERANKER_MODEL_ID,
         "mode": "gate",
         "state": suff.state.value,
         "threshold_keep": thresholds.keep,

@@ -230,10 +230,17 @@ def score_job(job: ShadowJob) -> dict:
                 record["skipped_reason"] = reason
                 return record
             started = time.perf_counter()
-            result = rerank.rerank_texts(job.question, [c.passage for c in job.candidates])
+            result = rerank.rerank_texts(
+                job.question,
+                [c.passage for c in job.candidates],
+                calibration=(
+                    rerank.CALIBRATION_MEMORY if job.path == PATH_MEMORY_RECALL else rerank.CALIBRATION_LIBRARY
+                ),
+            )
             if result is None:
                 record["skipped_reason"] = rerank.SKIP_ERROR
                 return record
+            record["model"] = result.model_id
             scores = result.scores
             latency_ms = (time.perf_counter() - started) * 1000.0
         kept_scores = [s for s, c in zip(scores, job.candidates) if c.kept]

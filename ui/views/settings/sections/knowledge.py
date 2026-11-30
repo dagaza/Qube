@@ -121,9 +121,11 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     _reranker_tip = (
         "Scores web and knowledge sources, Library passages and saved memories "
         "against your question with a small local cross-encoder (~87 MB, "
-        "Xenova/ms-marco-MiniLM-L-6-v2) so off-topic results can be dropped. Runs on "
-        "your device; nothing leaves it. Turning this off uses the keyword/embedding "
-        "ranking only."
+        "Xenova/ms-marco-MiniLM-L-6-v2) so off-topic results can be dropped. Questions "
+        "in other languages use a multilingual model (~136 MB, "
+        "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1), downloaded the first time one is "
+        "asked. Runs on your device; nothing leaves it. Turning this off uses the "
+        "keyword/embedding ranking only."
     )
     host.knowledge_reranker_toggle = PrestigeToggle()
     host.knowledge_reranker_label = QLabel("Relevance reranker for knowledge sources")
@@ -154,6 +156,21 @@ def build_section(host, *, is_dark: bool) -> QWidget:
                 "use the standard ranking until it is ready."
             ),
             button_text="Download relevance reranker",
+        ),
+    )
+    add_settings_full_width_row(search_form, make_bootstrap_download_row(
+            host,
+            row_attr="multilingual_reranker_bootstrap_download_row",
+            label_attr="multilingual_reranker_bootstrap_missing_lbl",
+            button_attr="download_multilingual_reranker_btn",
+            handler_name="_download_multilingual_reranker",
+            label_text=(
+                "The multilingual relevance reranker is not downloaded yet (~136 MB, ONNX "
+                "under ~/.qube/models/search/reranker-multilingual/). It scores questions "
+                "in languages other than English and downloads by itself the first time "
+                "one is asked; until then those questions use the standard ranking."
+            ),
+            button_text="Download multilingual reranker",
         ),
     )
     search_card_layout.addWidget(search_form_host)

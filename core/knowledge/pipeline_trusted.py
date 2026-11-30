@@ -12,6 +12,7 @@ from core.knowledge.bundle_builder import build_empty_bundle, build_trusted_know
 from core.knowledge.discovery import discover_full_with_fallback
 from core.knowledge.discovery.types import CandidateUrl
 from core.knowledge.ranking.authority import is_allowlisted_url
+from core.knowledge.ranking.rerank_calibration import CALIBRATION_TRUSTED_FINANCE
 from core.knowledge.ranking.web_gate import (
     TRUSTED_THRESHOLDS,
     drop_search_ads,
@@ -80,7 +81,13 @@ class TrustedEvidencePipeline:
         # S7: Wikipedia rows pass the relevance gate like every other row (V13);
         # ``None`` means the reranker cannot run and the legacy path applies.
         wiki_copies = [dict(r) for r in wiki_rows]
-        gate = gate_rows(semantic, wiki_copies, budget=budget, thresholds=TRUSTED_THRESHOLDS)
+        gate = gate_rows(
+            semantic,
+            wiki_copies,
+            budget=budget,
+            thresholds=TRUSTED_THRESHOLDS,
+            calibration=CALIBRATION_TRUSTED_FINANCE,
+        )
         kept: list[dict[str, Any]] = list(gate.kept) if gate is not None else [dict(r) for r in wiki_rows]
 
         if len(kept) < budget:
@@ -114,6 +121,7 @@ class TrustedEvidencePipeline:
                         [*wiki_copies, *allowlisted],
                         budget=budget,
                         thresholds=TRUSTED_THRESHOLDS,
+                        calibration=CALIBRATION_TRUSTED_FINANCE,
                     )
                     if merged is not None:
                         gate = merged

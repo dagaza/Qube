@@ -2,19 +2,22 @@
 
 from __future__ import annotations
 
-import re
 from typing import Any, Callable
 
 import numpy as np
 
-_TOKEN_RE = re.compile(r"[a-z0-9]{3,}")
+from core.retrieval_relevance import lexical_tokens
+
+# Words of at least 3 characters (2 for the web filter); CJK runs as character
+# pairs (plan S39, D79: a Chinese question used to have no tokens at all).
+_MIN_TOKEN_LEN = 3
 
 
 def token_overlap_score(query: str, text: str) -> float:
-    q_tokens = set(_TOKEN_RE.findall((query or "").lower()))
+    q_tokens = lexical_tokens(query, _MIN_TOKEN_LEN)
     if not q_tokens:
         return 0.0
-    t_tokens = set(_TOKEN_RE.findall((text or "").lower()))
+    t_tokens = lexical_tokens(text, _MIN_TOKEN_LEN)
     if not t_tokens:
         return 0.0
     return len(q_tokens & t_tokens) / len(q_tokens)

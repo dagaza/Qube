@@ -210,8 +210,13 @@ def gate_rows(
     need: RecencyNeed | None | str = "auto",
     max_rows: int | None = None,
     rank_prior: float = 0.0,
+    calibration: str | None = None,
 ) -> WebGateResult | None:
     """Score ``rows`` against ``question`` and select up to ``budget`` (see module doc).
+
+    ``calibration`` (S39, D86) names the map that puts the multilingual model's
+    scores on MiniLM-L-6's scale: ``web`` (the default) for general web results,
+    ``trusted_finance`` for the trusted-knowledge and finance gates.
 
     Rows are annotated in place with ``_rerank_score`` (and freshness fields on
     recency turns). ``need="auto"`` detects the recency need from ``question``.
@@ -232,7 +237,9 @@ def gate_rows(
         return WebGateResult(kept=[], survivors=[], dropped=[], sufficiency=empty, recency=recency)
     cap = int(max_rows) if max_rows else rerank.DEFAULT_MAX_ROWS
     to_score, unscored = pool[:cap], pool[cap:]
-    result = rerank.rerank_rows(q, to_score, max_rows=cap)
+    result = rerank.rerank_rows(
+        q, to_score, max_rows=cap, calibration=calibration or rerank.CALIBRATION_WEB
+    )
     if result is None:
         return None
     for row, score in zip(to_score, result.scores):
@@ -261,7 +268,7 @@ def gate_rows(
     final = final_sufficiency(kept, pool_result, thresholds, recency)
     ranked = sorted((float(s) for s in result.scores), reverse=True)
     diag: dict[str, Any] = {
-        "model": rerank.RERANKER_MODEL_ID,
+        "model": result.model_id,
         "mode": "gate",
         "question": q[:300],
         "pool_size": len(pool),

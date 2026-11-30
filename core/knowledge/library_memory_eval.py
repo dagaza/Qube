@@ -1066,31 +1066,44 @@ def gated_replay(
     captures: Sequence[dict[str, Any]],
     corpus: dict[str, Any],
     recorded: dict[str, Any],
+    multilingual: dict[str, Any] | None = None,
 ) -> Iterator[list[str]]:
     """Install the recorded cross-encoder scores for gated replays (plan S35).
 
     ``rerank_texts`` turns a scorer error into "unscored", which would make an
     unrecorded passage fall back to the floors silently; the yielded list
     collects every such miss so the caller can refuse the replay.
+
+    ``multilingual`` (plan S39) holds the multilingual model's own scores for
+    the questions it takes; they are mapped as production maps them. Without
+    it the replay is production before that model is downloaded (D88).
     """
     from core.knowledge.ranking import rerank
 
-    replay = recorded_rerank_scorer(captures, corpus, recorded)
     misses: list[str] = []
 
-    def scorer(question: str, docs: list[str]) -> list[float]:
-        try:
-            return replay(question, docs)
-        except ReplayMismatch as exc:
-            misses.append(str(exc))
-            raise
+    def _catching(replay: Callable[[str, list[str]], list[float]]) -> Callable[[str, list[str]], list[float]]:
+        def scorer(question: str, docs: list[str]) -> list[float]:
+            try:
+                return replay(question, docs)
+            except ReplayMismatch as exc:
+                misses.append(str(exc))
+                raise
+
+        return scorer
 
     previous = rerank._test_scorer
-    rerank.set_reranker_scorer_for_tests(scorer)
+    previous_multilingual = rerank._test_scorer_multilingual
+    rerank.set_reranker_scorer_for_tests(_catching(recorded_rerank_scorer(captures, corpus, recorded)))
+    if multilingual is not None:
+        rerank.set_multilingual_scorer_for_tests(
+            _catching(recorded_rerank_scorer(captures, corpus, multilingual))
+        )
     try:
         yield misses
     finally:
         rerank.set_reranker_scorer_for_tests(previous)
+        rerank.set_multilingual_scorer_for_tests(previous_multilingual)
 
 
 # ---------------------------------------------------------------------------
@@ -1206,6 +1219,7 @@ def evaluate_capture(
     corpus: dict[str, Any],
     *,
     rerank_scores: dict[str, Any] | None = None,
+    multilingual_scores: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Replay every case and run; one report per (case, run).
 
@@ -1213,6 +1227,7 @@ def evaluate_capture(
     cross-encoder gate on the recorded scores, as production runs with the
     reranker; each of their reports also carries the gate's ``sufficiency``.
     Without, every run replays today's floors (production without the reranker).
+    ``multilingual_scores`` (plan S39) adds the multilingual model's recording.
     """
     if rerank_scores is None:
         reports = []
@@ -1222,7 +1237,7 @@ def evaluate_capture(
                 reports.append(score_run(capture, case, run, kept))
         return reports
     reports = []
-    with gated_replay([capture], corpus, rerank_scores) as misses:
+    with gated_replay([capture], corpus, rerank_scores, multilingual_scores) as misses:
         for case in corpus.get("cases") or []:
             for run in case_runs(case):
                 kept, state = replay_run_state(capture, case, run, relevance_gate=True)
@@ -1368,8 +1383,11 @@ def build_report(
     *,
     stage: str = "",
     rerank_scores: dict[str, Any] | None = None,
+    multilingual_scores: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    reports = evaluate_capture(capture, corpus, rerank_scores=rerank_scores)
+    reports = evaluate_capture(
+        capture, corpus, rerank_scores=rerank_scores, multilingual_scores=multilingual_scores
+    )
     report: dict[str, Any] = {
         "schema": REPORT_SCHEMA,
         "stage": stage,
@@ -1389,6 +1407,8 @@ def build_report(
             "memory_recall": {"keep": MEMORY_RECALL_THRESHOLDS.keep, "strong": MEMORY_RECALL_THRESHOLDS.strong},
             "states": gate_summary(reports),
         }
+        if multilingual_scores is not None:
+            report["relevance_gate"]["multilingual_model"] = multilingual_scores.get("model")
     report["summary"] = summarize(reports)
     report["cases"] = [{k: v for k, v in r.items() if k != "scores"} for r in reports]
     return _round_metrics(report)
