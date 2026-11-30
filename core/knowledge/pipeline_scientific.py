@@ -346,6 +346,75 @@ def _adapter_tasks(
     return tasks
 
 
+@dataclasses.dataclass(frozen=True)
+class ScientificSearchPlan:
+    """What one scientific turn searches: adapters, wordings and depth (plan S24).
+
+    ``ScientificEvidencePipeline.run`` builds it with ``scientific_search_plan``,
+    and so does ``tools/capture_knowledge_fixture.py --recapture-stage``, so a
+    capture sends exactly the searches production sends.
+    """
+
+    plan: Any
+    profile: Any
+    adapter_ids: tuple[str, ...]  # runnable, in the profile's order
+    adapter_skips: tuple[dict[str, str], ...]  # key-required adapters without a key (D35)
+    per_adapter: int
+    gate_ready: bool
+    variants: tuple[tuple[str, Any], ...]  # extra wordings (S8): spelling (D6), raw (D8)
+    spelling_diag: tuple[dict[str, Any], ...]
+
+    def tasks(self) -> list[AdapterTask]:
+        return _adapter_tasks(self.adapter_ids, plan=self.plan, variants=list(self.variants))
+
+
+def scientific_search_plan(ctx: RetrievalContext) -> ScientificSearchPlan:
+    """The adapters, query wordings and depth ``run`` searches for ``ctx``."""
+    from core.knowledge.ranking.rerank import unavailable_reason
+
+    plan = plan_scientific_query(
+        ctx.query,
+        semantic_query=ctx.semantic_query or ctx.query,
+    )
+    adapter_ids = resolve_service_adapters(
+        SERVICE_SCIENTIFIC_EVIDENCE,
+        query=ctx.query,
+        composer_adapter_filter=ctx.adapter_filter,
+        stored_preferences=get_knowledge_source_preferences(),
+    )
+    profile = get_profile_spec(normalize_profile_id(ctx.retrieval_profile))
+    # Plan S22 (D35): key-required adapters without a key are left out and
+    # named in the pool diagnostics, not run to return nothing.
+    runnable, adapter_skips = split_keyless(order_adapter_ids(tuple(adapter_ids), profile=profile))
+
+    # Plan S8: the user's own wording next to a rewrite, only when the
+    # relevance gate can sort the union. Depth stays ``max(2, budget)``: a
+    # deeper pool (8 per adapter) was measured and rejected — it kept a few
+    # more relevant rows but presented proportionally more noise (S8
+    # progress log, "S8 scholarly depth").
+    gate_ready = unavailable_reason(plan.semantic_query) is None
+    variants: list[tuple[str, Any]] = []
+    spelling_diag: list[dict[str, Any]] = []
+    if gate_ready:
+        spelled = _spelling_variant_plan(ctx, plan)
+        if spelled is not None:
+            variants.append((VARIANT_SPELLING, spelled[0]))
+            spelling_diag = spelled[1].diag()
+        raw_plan = _raw_variant_plan(ctx, plan)
+        if raw_plan is not None:
+            variants.append((VARIANT_RAW, raw_plan))
+    return ScientificSearchPlan(
+        plan=plan,
+        profile=profile,
+        adapter_ids=tuple(runnable),
+        adapter_skips=tuple(adapter_skips),
+        per_adapter=max(2, ctx.budget.max_results),
+        gate_ready=gate_ready,
+        variants=tuple(variants),
+        spelling_diag=tuple(spelling_diag),
+    )
+
+
 def _collect_adapter_rows(
     adapter_ids: tuple[str, ...],
     *,
@@ -402,24 +471,15 @@ class ScientificEvidencePipeline:
     ) -> tuple[EvidenceBundle, dict[str, Any] | None, list[dict[str, Any]]]:
         t0 = time.time()
         begin_turn_http_metrics()
-        plan = plan_scientific_query(
-            ctx.query,
-            semantic_query=ctx.semantic_query or ctx.query,
-        )
+        # Plan S24: the adapters, wordings and depth, shared with the capture tool.
+        search = scientific_search_plan(ctx)
+        plan = search.plan
         query = plan.semantic_query
         semantic = plan.semantic_query
         budget = ctx.budget.max_results
-        adapter_ids = resolve_service_adapters(
-            SERVICE_SCIENTIFIC_EVIDENCE,
-            query=ctx.query,
-            composer_adapter_filter=ctx.adapter_filter,
-            stored_preferences=get_knowledge_source_preferences(),
-        )
-        profile = get_profile_spec(normalize_profile_id(ctx.retrieval_profile))
-        # Plan S22 (D35): key-required adapters without a key are left out and
-        # named in the pool diagnostics, not run to return nothing.
-        runnable, adapter_skips = split_keyless(order_adapter_ids(tuple(adapter_ids), profile=profile))
-        adapter_ids = list(runnable)
+        profile = search.profile
+        adapter_skips = list(search.adapter_skips)
+        adapter_ids = list(search.adapter_ids)
         discipline_match = detect_scientific_discipline(ctx.query)
         adapter_calls: list[str] = []
         raw_audit: list[dict[str, Any]] = []
@@ -431,25 +491,10 @@ class ScientificEvidencePipeline:
         phase2_invoked = False
         candidates_after_phase1 = 0
 
-        # Plan S8: the user's own wording next to a rewrite, only when the
-        # relevance gate can sort the union. Depth stays ``max(2, budget)``: a
-        # deeper pool (8 per adapter) was measured and rejected — it kept a few
-        # more relevant rows but presented proportionally more noise (S8
-        # progress log, "S8 scholarly depth").
-        from core.knowledge.ranking.rerank import unavailable_reason
-
-        gate_ready = unavailable_reason(semantic or query) is None
-        per_adapter = max(2, budget)
-        variants: list[tuple[str, Any]] = []
-        spelling_diag: list[dict[str, Any]] = []
-        if gate_ready:
-            spelled = _spelling_variant_plan(ctx, plan)
-            if spelled is not None:
-                variants.append((VARIANT_SPELLING, spelled[0]))
-                spelling_diag = spelled[1].diag()
-            raw_plan = _raw_variant_plan(ctx, plan)
-            if raw_plan is not None:
-                variants.append((VARIANT_RAW, raw_plan))
+        gate_ready = search.gate_ready
+        per_adapter = search.per_adapter
+        variants: list[tuple[str, Any]] = list(search.variants)
+        spelling_diag = list(search.spelling_diag)
         collect_kwargs: dict[str, Any] = {
             "per_adapter": per_adapter,
             "variants": variants,

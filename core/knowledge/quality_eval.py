@@ -117,7 +117,13 @@ POOL_MODES: tuple[str, ...] = ("production", "widened", "full")
 # ``{"refresh": <stage>, "moved": "out" | "in"}`` in ``pool_moves``. Reports
 # record the latest refresh as ``pool_refresh``, so a stored run's pool can be
 # rebuilt as it was: ``as_of=None`` is before every stamped refresh.
-POOL_REFRESHES: tuple[str, ...] = ("S22", "S23")
+#
+# A stage can also re-capture a fixture's pool live (``--recapture-stage``,
+# S24): the fixture keeps its first capture and records the new one under
+# ``recaptures[<stage>]``; each new hit carries ``"recapture": <stage>``. From
+# that refresh on, the variant's pool is the recapture's (``active_recapture``);
+# before it, and in the S13 arm replays, it is the first capture's.
+POOL_REFRESHES: tuple[str, ...] = ("S22", "S23", "S24")
 CURRENT_POOL_REFRESH: str = POOL_REFRESHES[-1]
 
 
@@ -144,6 +150,43 @@ def route_added_as_of(hit: dict[str, Any], as_of: str | None = CURRENT_POOL_REFR
     if done:
         return done[-1].get("moved") == "out"
     return moves[0].get("moved") == "in"
+
+
+def active_recapture(
+    fixture: dict[str, Any],
+    variant: str = "production",
+    as_of: str | None = CURRENT_POOL_REFRESH,
+    route_arm: str | None = None,
+) -> str | None:
+    """The recapture whose hits form ``variant``'s pool after refresh ``as_of`` (S24).
+
+    The latest recapture of that variant at or before ``as_of``; ``None`` means
+    the first capture. S13 arm replays (``route_arm``) always read the first
+    capture: its ``routes`` describe it, and a recapture searches production's
+    route only.
+    """
+    if route_arm:
+        return None
+    seen = _refresh_rank(as_of)
+    best: str | None = None
+    for stage, capture in (fixture.get("recaptures") or {}).items():
+        if not isinstance(capture, dict) or str(capture.get("variant") or "production") != variant:
+            continue
+        rank = _refresh_rank(stage)
+        if rank <= seen and (best is None or rank > _refresh_rank(best)):
+            best = stage
+    return best
+
+
+def _recapture_task_order(fixture: dict[str, Any], stage: str) -> dict[tuple[str, str], int]:
+    """(adapter, wording) -> position in the recapture's task list (production's order)."""
+    tasks = ((fixture.get("recaptures") or {}).get(stage) or {}).get("tasks") or []
+    order: dict[tuple[str, str], int] = {}
+    for task in tasks:
+        if isinstance(task, dict):
+            key = (str(task.get("adapter") or ""), str(task.get("variant") or "primary"))
+            order.setdefault(key, len(order))
+    return order
 
 
 def widened_depth(fixture: dict[str, Any]) -> dict[str, int]:
@@ -233,7 +276,9 @@ def fixture_pool(
 
     ``as_of`` (S22, D39): the default pool as it stood after that route
     refresh (``POOL_REFRESHES``); ``None`` rebuilds the pool of a run stored
-    before S22.
+    before S22. A recapture (S24) at or before ``as_of`` replaces the first
+    capture's hits with its own, in its task order; rows of searches the
+    collector gave up on (``late``) are left out except in ``"full"``.
     """
     candidates = fixture.get("candidates") or []
     return [
@@ -270,8 +315,14 @@ def _pool_indices(
         else dict(fixture.get("production_depth") or {})
     )
     route = fixture_route(fixture, variant, route_arm)
-    adapter_order = {name: i for i, name in enumerate(route if route is not None else depth)}
-    picked: list[tuple[int, int, int]] = []  # (adapter position, rank, candidate index)
+    recapture = active_recapture(fixture, variant, as_of, route_arm)
+    if recapture is not None:
+        task_order = _recapture_task_order(fixture, recapture)
+    else:
+        task_order = {
+            (name, "primary"): i for i, name in enumerate(route if route is not None else depth)
+        }
+    picked: list[tuple[int, int, int]] = []  # (task position, rank, candidate index)
     for idx, row in enumerate(fixture.get("candidates") or []):
         if not isinstance(row, dict):
             continue
@@ -286,6 +337,10 @@ def _pool_indices(
         for hit in hits:
             if not isinstance(hit, dict) or hit.get("query") != variant:
                 continue
+            if hit.get("recapture") != recapture:
+                continue
+            if hit.get("late") and pool_mode != "full":
+                continue
             adapter = str(hit.get("adapter") or "")
             if route is None:
                 if route_added_as_of(hit, as_of):
@@ -295,7 +350,8 @@ def _pool_indices(
             rank = int(hit.get("rank") or 0)
             if pool_mode != "full" and adapter in depth and rank >= int(depth[adapter]):
                 continue
-            key = (adapter_order.get(adapter, len(adapter_order)), rank, idx)
+            wording = str(hit.get("wording") or "primary")
+            key = (task_order.get((adapter, wording), len(task_order)), rank, idx)
             if best is None or key < best:
                 best = key
         if best is not None:
@@ -386,12 +442,20 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
             f"capture incomplete: adapters deferred {deferred}; fill them with "
             "tools/capture_knowledge_fixture.py --add-routes before using as a baseline"
         )
+    recaptures = fixture.get("recaptures") or {}
+    for stage in recaptures:
+        if stage not in POOL_REFRESHES:
+            errors.append(f"recapture {stage!r} is not one of POOL_REFRESHES {POOL_REFRESHES}")
     seen: set[str] = set()
     for idx, row in enumerate(candidates):
         where = f"candidates[{idx}]"
         if not isinstance(row, dict):
             errors.append(f"{where} is not an object")
             continue
+        for hit in row.get("retrieved") or ():
+            stage = hit.get("recapture") if isinstance(hit, dict) else None
+            if stage is not None and stage not in recaptures:
+                errors.append(f"{where} hit names recapture {stage!r}, which the fixture does not record")
         title = str(row.get("title") or "").strip()
         if not title:
             errors.append(f"{where} missing title")
@@ -535,9 +599,22 @@ def _scientific_trial_signals(query: str) -> frozenset[str]:
     return extract_trial_signal(query)
 
 
-def fixture_today(fixture: dict[str, Any], *, shift_days: int = 0) -> date | None:
-    """Capture date of ``fixture`` (plus ``shift_days``), or ``None`` if unknown."""
+def fixture_today(
+    fixture: dict[str, Any],
+    *,
+    shift_days: int = 0,
+    query_mode: str = "production",
+    as_of: str | None = CURRENT_POOL_REFRESH,
+    route_arm: str | None = None,
+) -> date | None:
+    """Capture date of the pool being replayed (plus ``shift_days``), or ``None``.
+
+    A recapture's pool (S24) is dated by the recapture, not the first capture.
+    """
     raw = str(fixture.get("captured_at") or "").strip()
+    stage = active_recapture(fixture, pool_variant(fixture, query_mode), as_of, route_arm)
+    if stage is not None:
+        raw = str((fixture["recaptures"][stage] or {}).get("captured_at") or raw).strip()
     if not raw:
         return None
     try:
@@ -970,7 +1047,10 @@ def evaluate_fixture(
         as_of=as_of,
     )
     query = fixture_ranking_query(fixture, query_mode=query_mode)
-    token = _EVAL_TODAY.set(fixture_today(fixture, shift_days=recency_shift_days))
+    today = fixture_today(
+        fixture, shift_days=recency_shift_days, query_mode=query_mode, as_of=as_of, route_arm=route_arm
+    )
+    token = _EVAL_TODAY.set(today)
     ablate_token = _EVAL_ABLATE.set(frozenset(ablate))
     try:
         output = rank_fn(query, [dict(r) for r in pool], budget, _normalize_path(fixture.get("path")))
@@ -978,7 +1058,7 @@ def evaluate_fixture(
         _EVAL_ABLATE.reset(ablate_token)
         _EVAL_TODAY.reset(token)
     kept = output.kept
-    recency = _recency_report(query, kept, output, fixture, recency_shift_days)
+    recency = _recency_report(query, kept, output, today, recency_shift_days)
     did_abstain = abstained(kept, output.state)
     expect, expect_source = pool_expect(fixture, pool)
 
@@ -1029,7 +1109,7 @@ def _recency_report(
     query: str,
     kept: Sequence[dict[str, Any]],
     output: RankerOutput,
-    fixture: dict[str, Any],
+    today: date | None,
     shift_days: int,
 ) -> dict[str, Any]:
     """S7 acceptance fields for turns that ask for current information.
@@ -1041,7 +1121,7 @@ def _recency_report(
     """
     from core.retrieval_query_cleanup import recency_need
 
-    need = recency_need(query, today=fixture_today(fixture, shift_days=shift_days))
+    need = recency_need(query, today=today)
     if need is None:
         return {"recency_need": None}
     statuses = [r.get("_freshness") for r in kept]
