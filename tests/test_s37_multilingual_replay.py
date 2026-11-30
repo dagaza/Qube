@@ -186,11 +186,16 @@ class TestKnowledgeFixtures(unittest.TestCase):
                 self.assertEqual(fx["discovery_provider"], {"production": "duckduckgo"})
                 self.assertNotIn("capture_degraded", fx)
 
-    def test_token_baseline_is_todays_replay(self) -> None:
+    def test_token_baseline_is_todays_replay_outside_chinese(self) -> None:
+        # S39 (D79) gave Chinese questions lexical tokens; every other case
+        # replays as S37 recorded it (tests/test_s39_multilingual_gate.py
+        # checks the S39 baseline, Chinese included).
         base = json.loads((KQ_BASELINES / "kq_s37_ml_token_production.json").read_text(encoding="utf-8"))
         stored = {r["id"]: r for r in base["results"]}
         self.assertEqual(set(stored), set(self.fixtures))
         for entry in self.entries:
+            if entry["language"] == "zh":
+                continue
             with self.subTest(case=entry["id"]):
                 rep = self.qe.evaluate_fixture(self.fixtures[entry["id"]], ranker="token", query_mode="production")
                 want = stored[entry["id"]]
@@ -198,15 +203,17 @@ class TestKnowledgeFixtures(unittest.TestCase):
                 self.assertEqual(rep["pool_size"], want["pool_size"])
                 self.assertEqual(rep["relevant_in_pool"], want["relevant_in_pool"])
 
-    def test_chinese_questions_keep_nothing(self) -> None:
-        # The fallback rankings score ASCII word overlap; a Chinese question has none.
+    def test_chinese_questions_kept_nothing(self) -> None:
+        # S37's finding, as recorded: the fallback rankings scored ASCII word
+        # overlap, and a Chinese question had none (V114; fixed in S39, D79).
+        base = json.loads((KQ_BASELINES / "kq_s37_ml_token_production.json").read_text(encoding="utf-8"))
+        stored = {r["id"]: r for r in base["results"]}
         for entry in self.entries:
             if entry["language"] != "zh":
                 continue
             with self.subTest(case=entry["id"]):
-                rep = self.qe.evaluate_fixture(self.fixtures[entry["id"]], ranker="token", query_mode="production")
-                self.assertEqual(rep["kept_count"], 0)
-                self.assertGreater(rep["pool_size"], 0)
+                self.assertEqual(stored[entry["id"]]["kept_count"], 0)
+                self.assertGreater(stored[entry["id"]]["pool_size"], 0)
 
 
 if __name__ == "__main__":

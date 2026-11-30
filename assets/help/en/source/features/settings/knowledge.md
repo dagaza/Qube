@@ -47,6 +47,10 @@ It controls **how hard and how fast** Qube searches when any knowledge path runs
 
 Open **Settings → Knowledge → Retrieval profile**. The Conversations tools panel does not include this control.
 
+## Relevance reranker
+
+**Relevance reranker for knowledge sources** (on the **Search quality** card) scores web and knowledge sources, Library passages and saved memories against your question with a small local model, so off-topic results can be dropped. English questions use one model (~87 MB). Questions in other languages use a multilingual model (~136 MB), which downloads by itself the first time such a question is asked, or from **Download multilingual reranker**; until it is ready, those questions are ranked as before. Both run on your device; nothing leaves it.
+
 ## Library Pro depth (Pro license)
 
 **Library Pro depth** adds optional accuracy modes for serious Library collections. Both require a **Qube Pro** (or Team) license imported under **Settings → License**.
@@ -54,7 +58,7 @@ Open **Settings → Knowledge → Retrieval profile**. The Conversations tools p
 | Toggle | Effect |
 |--------|--------|
 | **Default precision ingest on import** | Pre-selects **Precision indexing** in the Library import dialog (you still choose per upload). Semantic re-segmentation at indexing time. **Re-import documents** to change their mode. |
-| **Precision retrieval** | Second bi-encoder rerank after hybrid search + MMR. When the **relevance reranker** is installed and on, it orders Library search instead, so this pass runs only on searches limited to one document, on questions the reranker skips (such as non-English ones) and when the reranker is off. |
+| **Precision retrieval** | Second bi-encoder rerank after hybrid search + MMR. When the **relevance reranker** is installed and on, it orders Library search instead, so this pass runs only on searches limited to one document, on questions the reranker skips (such as questions in other languages before the multilingual reranker has downloaded) and when the reranker is off. |
 
 Standard structural chunking, hybrid search, MMR, and **Search quality** presets remain **free**. See [Library Pro depth FAQ](../../faq/library-pro-depth.md) and [Enable Library Pro depth workflow](../../workflows/enable-library-pro-depth.md).
 

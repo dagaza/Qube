@@ -105,6 +105,29 @@ class RerankerDownloadWorker(QThread):
             )
 
 
+class MultilingualRerankerDownloadWorker(QThread):
+    """Download the multilingual relevance reranker (plan S39, D85)."""
+
+    finished_ok = pyqtSignal()
+    failed = pyqtSignal(str)
+
+    def run(self) -> None:
+        try:
+            from core.bootstrap_search_download import download_multilingual_reranker_no_progress
+
+            download_multilingual_reranker_no_progress()
+            from core.bootstrap_download import _clear_multilingual_reranker_download_failed
+
+            _clear_multilingual_reranker_download_failed()
+            self.finished_ok.emit()
+        except Exception as exc:
+            logger.exception("Multilingual relevance reranker download failed")
+            self.failed.emit(
+                "Could not download the multilingual relevance reranker. Check your "
+                f"internet connection and try again.\n\n{exc}"
+            )
+
+
 def make_bootstrap_download_row(
     host,
     *,
@@ -491,12 +514,64 @@ class BootstrapDownloadsHandlersMixin:
         worker.failed.connect(_on_failed)
         worker.start()
 
+    def _download_multilingual_reranker(self) -> None:
+        from core.bootstrap_download import multilingual_reranker_downloading
+
+        is_dark = getattr(self.window(), "_is_dark_theme", True)
+        if getattr(self, "_multilingual_reranker_download_worker", None) is not None or (
+            multilingual_reranker_downloading()
+        ):
+            PrestigeDialog(
+                self.window(),
+                "Download in progress",
+                "The multilingual relevance reranker is already downloading.",
+                is_dark=is_dark,
+            ).exec()
+            return
+        worker = MultilingualRerankerDownloadWorker()
+        self._multilingual_reranker_download_worker = worker
+        self._multilingual_reranker_download_dialog = PrestigeDialog(
+            self.window(),
+            "Downloading multilingual reranker",
+            "Downloading the multilingual relevance reranker (~136 MB)…",
+            is_dark=is_dark,
+            show_cancel=False,
+        )
+        self._multilingual_reranker_download_dialog.show()
+
+        def _close_dialog(accept: bool) -> None:
+            try:
+                dlg = getattr(self, "_multilingual_reranker_download_dialog", None)
+                if dlg is not None:
+                    dlg.accept() if accept else dlg.reject()
+            except Exception:
+                pass
+            self._multilingual_reranker_download_worker = None
+
+        def _on_ok() -> None:
+            _close_dialog(True)
+            self._sync_bootstrap_download_visibility()
+
+        def _on_failed(err: str) -> None:
+            _close_dialog(False)
+            PrestigeDialog(
+                self.window(),
+                "Download failed",
+                str(err or "Multilingual relevance reranker download failed."),
+                is_dark=is_dark,
+                tone="danger",
+            ).exec()
+
+        worker.finished_ok.connect(_on_ok)
+        worker.failed.connect(_on_failed)
+        worker.start()
+
     def _sync_bootstrap_download_visibility(self) -> None:
         from core.bootstrap_search_models import (
             active_search_preset_satisfied,
             all_search_presets_satisfied,
         )
-        from core.bootstrap_download import search_reranker_missing
+        from core.bootstrap_download import multilingual_reranker_missing, search_reranker_missing
 
         rows = (
             ("stt_bootstrap_download_row", stt_model_available),
@@ -507,6 +582,10 @@ class BootstrapDownloadsHandlersMixin:
             ),
             ("embedding_all_presets_download_row", all_search_presets_satisfied),
             ("reranker_bootstrap_download_row", lambda: not search_reranker_missing()),
+            (
+                "multilingual_reranker_bootstrap_download_row",
+                lambda: not multilingual_reranker_missing(),
+            ),
             ("cognition_bootstrap_download_row", cognition_model_present),
         )
         tour = getattr(self, "_tour_knowledge_bootstrap_preview_active", False)

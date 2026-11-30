@@ -6,6 +6,8 @@ Pure functions; no Qt, no LanceDB, no network I/O.
 from __future__ import annotations
 
 import re
+import unicodedata
+from functools import lru_cache
 from typing import Any, Callable, Optional
 
 import numpy as np
@@ -13,11 +15,77 @@ import numpy as np
 DEFAULT_WEB_MIN_TOKEN_OVERLAP = 0.15
 DEFAULT_WEB_MIN_SEMANTIC_SCORE = 0.30
 
-_TOKEN_RE = re.compile(r"[a-z0-9]{2,}")
+_WORD_RE = re.compile(r"[^\W_]+")
+
+
+def _is_cjk(ch: str) -> bool:
+    o = ord(ch)
+    return (
+        0x3040 <= o <= 0x30FF  # hiragana, katakana
+        or 0x3400 <= o <= 0x4DBF  # CJK extension A
+        or 0x4E00 <= o <= 0x9FFF  # CJK unified ideographs
+        or 0xF900 <= o <= 0xFAFF  # CJK compatibility ideographs
+        or 0xAC00 <= o <= 0xD7AF  # Hangul syllables
+        or 0x20000 <= o <= 0x2FA1F  # CJK extensions B and later
+    )
+
+
+@lru_cache(maxsize=4096)
+def _char_class(ch: str) -> str:
+    if ch.isascii():
+        return "ascii"
+    if _is_cjk(ch):
+        return "cjk"
+    if "LATIN" in unicodedata.name(ch, ""):
+        return "latin"
+    # Letters of other scripts; anything else (sub- and superscript digits,
+    # symbols) separates words, as it did before S39.
+    return "other" if ch.isalpha() else "separator"
+
+
+def lexical_tokens(text: str, min_len: int) -> set[str]:
+    """Lower-cased word tokens for the lexical relevance checks (plan S39, D79).
+
+    * ASCII letters and digits: words of at least ``min_len`` characters, as the
+      former ``[a-z0-9]{n,}`` pattern found them. Accented Latin letters still
+      split a word (``"Mindestlohnerhöhungen"`` → ``"mindestlohnerh"``,
+      ``"hungen"``), so Latin-script questions score exactly as before.
+    * Chinese, Japanese and Korean runs, which carry no spaces between words:
+      overlapping character pairs (a single character stays as it is).
+    * Letters of any other script (Cyrillic, Greek, Arabic, …): words of at
+      least ``min_len`` characters. Other characters (``"₁₀"``, ``"²"``)
+      separate words.
+
+    Before S39 a question without ASCII letters or digits had no tokens, so the
+    web filter and the scholarly fallback rejected every row (V114, V116).
+    """
+    out: set[str] = set()
+    for word in _WORD_RE.findall((text or "").lower()):
+        if word.isascii():
+            if len(word) >= min_len:
+                out.add(word)
+            continue
+        run = ""
+        cls: str | None = None
+        for ch in word + "\0":
+            c = _char_class(ch) if ch != "\0" else None
+            if c == cls and ch != "\0":
+                run += ch
+                continue
+            if run:
+                if cls == "cjk":
+                    if len(run) > 1:
+                        out.update(run[i : i + 2] for i in range(len(run) - 1))
+                    else:
+                        out.add(run)
+                elif cls in ("ascii", "other") and len(run) >= min_len:
+                    out.add(run)
+            run, cls = ch, c
+    return out
 
 
 def _token_set(text: str) -> set[str]:
-    return {t.lower() for t in _TOKEN_RE.findall((text or "").lower())}
+    return lexical_tokens(text, 2)
 
 
 _WEB_META_STOPWORDS: frozenset[str] = frozenset(

@@ -189,9 +189,10 @@ def _rank_candidates_gated(
     ordered = [*token_kept, *token_rejected]
     cap = _gate_max_rows()
     to_score, unscored = ordered[:cap], ordered[cap:]
-    result = rerank.rerank_rows(q, to_score, max_rows=cap)
+    result = rerank.rerank_rows(q, to_score, max_rows=cap, calibration=rerank.CALIBRATION_SCIENTIFIC)
     if result is None:
         return _legacy(rerank.SKIP_ERROR)
+    diag["model"] = result.model_id
 
     for row, score in zip(to_score, result.scores):
         row["_token_relevance"] = row.get("_scientific_relevance")

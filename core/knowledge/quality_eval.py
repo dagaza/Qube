@@ -818,6 +818,7 @@ def _ce_rank_non_scientific(
 ) -> RankerOutput | None:
     """Replay the S7 gates of ``pipeline_general_web`` / ``pipeline_trusted`` /
     ``pipeline_finance`` (``None`` when the reranker cannot run → legacy)."""
+    from core.knowledge.ranking.rerank_calibration import CALIBRATION_TRUSTED_FINANCE
     from core.knowledge.ranking.web_gate import (
         FINANCE_THRESHOLDS,
         SERP_RANK_PRIOR,
@@ -842,7 +843,9 @@ def _ce_rank_non_scientific(
         wiki = [r for r in rows if str(r.get("_adapter") or "") == WIKI_ADAPTER][: min(2, budget)]
         for r in wiki:
             r.setdefault("_wiki_source", True)
-        gate = gate_rows(query, wiki, budget=budget, thresholds=TRUSTED_THRESHOLDS, today=today)
+        gate = gate_rows(
+            query, wiki, budget=budget, thresholds=TRUSTED_THRESHOLDS, today=today, calibration=CALIBRATION_TRUSTED_FINANCE
+        )
         if gate is not None and len(gate.kept) < budget:
             wiki_urls = {str(r.get("url") or "").strip().lower() for r in wiki if r.get("url")}
             allowlisted, _ads = drop_search_ads(
@@ -856,14 +859,24 @@ def _ce_rank_non_scientific(
             )
             if allowlisted:
                 gate = gate_rows(
-                    query, [*wiki, *allowlisted], budget=budget, thresholds=TRUSTED_THRESHOLDS, today=today
+                    query,
+                    [*wiki, *allowlisted],
+                    budget=budget,
+                    thresholds=TRUSTED_THRESHOLDS,
+                    today=today,
+                    calibration=CALIBRATION_TRUSTED_FINANCE,
                 )
     elif path == PATH_FINANCE:
         from core.knowledge.finance_query_planner import plan_finance_query
 
         plan = plan_finance_query(query, semantic_query=query)
         gate = gate_rows(
-            plan.semantic_query or query, rows, budget=budget, thresholds=FINANCE_THRESHOLDS, today=today
+            plan.semantic_query or query,
+            rows,
+            budget=budget,
+            thresholds=FINANCE_THRESHOLDS,
+            today=today,
+            calibration=CALIBRATION_TRUSTED_FINANCE,
         )
     else:
         return None

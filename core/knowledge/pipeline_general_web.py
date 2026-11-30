@@ -278,7 +278,8 @@ def _gate_fetched_sections(
         f"{s.title}. {(s.full_text or s.excerpt or '').strip()}"[: rerank.DEFAULT_TEXT_CHARS]
         for s in sections
     ]
-    result = rerank.rerank_texts(question, texts)
+    # S39: fetched sections of web pages share the general-web map (D86).
+    result = rerank.rerank_texts(question, texts, calibration=rerank.CALIBRATION_WEB)
     if result is None:
         return None
     thresholds = SECTION_THRESHOLDS

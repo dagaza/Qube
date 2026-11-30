@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -310,8 +311,12 @@ def _download_hf_hub_file(
     step_label: str,
     source_display: str,
     progress_label: str | None = None,
+    revision: str | None = None,
 ) -> None:
-    """Stream one file from a Hugging Face model repo into ``dest_path``."""
+    """Stream one file from a Hugging Face model repo into ``dest_path``.
+
+    ``revision`` pins a commit (``None``: the default branch, as before).
+    """
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     display_name = progress_label or dest_path.name
     if dest_path.is_file():
@@ -321,7 +326,7 @@ def _download_hf_hub_file(
     repo = _sanitize_repo_id(repo_id)
     fname = _sanitize_hub_repo_file_path(filename)
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
-    url = hf_hub_url(repo_id=repo, filename=fname, repo_type="model")
+    url = hf_hub_url(repo_id=repo, filename=fname, repo_type="model", revision=revision)
     on_progress(step_label, display_name, 0, source_display)
 
     with requests.get(url, stream=True, timeout=(30, 300)) as resp:
@@ -523,6 +528,107 @@ def search_reranker_missing() -> bool:
     from core.bootstrap_search_download import reranker_complete
 
     return _search_reranker_wanted() and not reranker_complete()
+
+
+# ---------------------------------------------------------------------------
+# Multilingual reranker, downloaded on demand (plan S39, D85)
+# ---------------------------------------------------------------------------
+
+
+def _multilingual_reranker_fail_marker() -> Path:
+    from core.bootstrap_search_download import multilingual_reranker_dir
+
+    return multilingual_reranker_dir().parent / "reranker-multilingual.download_failed"
+
+
+def _mark_multilingual_reranker_download_failed() -> None:
+    try:
+        marker = _multilingual_reranker_fail_marker()
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(str(int(time.time())), encoding="utf-8")
+    except Exception:
+        logger.debug("Could not write multilingual reranker failure marker", exc_info=True)
+
+
+def _clear_multilingual_reranker_download_failed() -> None:
+    try:
+        _multilingual_reranker_fail_marker().unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def _multilingual_reranker_download_backing_off() -> bool:
+    try:
+        marker = _multilingual_reranker_fail_marker()
+        if not marker.is_file():
+            return False
+        return time.time() - marker.stat().st_mtime < _RERANKER_RETRY_BACKOFF_S
+    except Exception:
+        return False
+
+
+def multilingual_reranker_missing() -> bool:
+    """True when the reranker is wanted (setting on) but the multilingual model is not on disk."""
+    from core.bootstrap_search_download import multilingual_reranker_complete
+
+    return _search_reranker_wanted() and not multilingual_reranker_complete()
+
+
+_multilingual_download_lock = threading.Lock()
+_multilingual_download_thread: threading.Thread | None = None
+
+
+def _hub_offline() -> bool:
+    return str(os.environ.get("HF_HUB_OFFLINE") or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _multilingual_download_job() -> None:
+    from core.bootstrap_search_download import download_multilingual_reranker_no_progress
+
+    try:
+        download_multilingual_reranker_no_progress()
+    except Exception as exc:
+        _mark_multilingual_reranker_download_failed()
+        logger.warning("Multilingual reranker download failed (%s); retrying after 24 h or from Settings", exc)
+        return
+    _clear_multilingual_reranker_download_failed()
+    logger.info("Multilingual reranker downloaded")
+
+
+def request_multilingual_reranker_download() -> bool:
+    """Start the on-demand background download (D85). Never raises.
+
+    Called when a question the language check calls non-English reaches a
+    relevance gate and the multilingual model is not on disk. Does nothing when
+    the reranker is turned off, the model is complete, ``HF_HUB_OFFLINE`` is set,
+    or an automatic attempt failed less than 24 h ago (the same back-off as the
+    English reranker; Settings → Knowledge can still download it). Returns True
+    when a download was started or is already running.
+    """
+    global _multilingual_download_thread
+    try:
+        if not multilingual_reranker_missing() or _hub_offline():
+            return False
+        with _multilingual_download_lock:
+            if _multilingual_download_thread is not None and _multilingual_download_thread.is_alive():
+                return True
+            if _multilingual_reranker_download_backing_off():
+                return False
+            _multilingual_download_thread = threading.Thread(
+                target=_multilingual_download_job, name="qube-multilingual-reranker-download", daemon=True
+            )
+            _multilingual_download_thread.start()
+            logger.info("Started the multilingual reranker download (a non-English question reached a gate)")
+            return True
+    except Exception:
+        logger.debug("Could not start the multilingual reranker download", exc_info=True)
+        return False
+
+
+def multilingual_reranker_downloading() -> bool:
+    """True while the on-demand download thread runs."""
+    thread = _multilingual_download_thread
+    return thread is not None and thread.is_alive()
 
 
 def download_bootstrap_models(
