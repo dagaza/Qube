@@ -88,6 +88,13 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -134,6 +141,13 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -191,6 +205,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -215,6 +236,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -442,6 +470,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -497,6 +532,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -540,6 +582,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -612,7 +661,298 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "SGLT2 inhibitors for heart failure outcomes across baseline glycemic status: a systematic review and stratified meta-analysis of independent parent trial populations.",
+      "snippet": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors improve heart failure outcomes, but whether relative effects are consistent across normoglycemia, prediabetes, and diabetes/type 2 diabetes remains uncertain. Linked publications from the same randomized populations may also be double counted in publication-based syntheses. We conducted a PROSPERO-registered systematic review and stratified meta-analysis. PubMed, Embase, Web of Science Core Collection, Cochrane CENTRAL, ClinicalTrials.gov, and supplementary sources were searched from inception to June 1, 2026. Independent parent trial populatio",
+      "full_text": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors improve heart failure outcomes, but whether relative effects are consistent across normoglycemia, prediabetes, and diabetes/type 2 diabetes remains uncertain. Linked publications from the same randomized populations may also be double counted in publication-based syntheses. We conducted a PROSPERO-registered systematic review and stratified meta-analysis. PubMed, Embase, Web of Science Core Collection, Cochrane CENTRAL, ClinicalTrials.gov, and supplementary sources were searched from inception to June 1, 2026. Independent parent trial populations were the quantitative analysis units. Trial-reported hazard ratios were pooled with random-effects REML models, and source-defined glycemic strata were analyzed separately. Source-reported interaction tests were interpreted without estimating a new cross-trial interaction. Modified Knapp-Hartung sensitivity analysis assessed the five Wald-type models with only three or four contributing trials. Seventeen eligible reports were mapped to four independent chronic heart failure trials-DAPA-HF, EMPEROR-Reduced, EMPEROR-Preserved, and DELIVER-with 20,725 randomized participants. Dapagliflozin or empagliflozin reduced the trial-defined primary composite outcome (HR, 0.78; 95% CI, 0.73 to 0.83); the small-k sensitivity remained conclusive (95% CI, 0.70 to 0.86). Pooled estimates were HR, 0.72 (95% CI, 0.57 to 0.90) for normoglycemia or normal HbA1c, HR, 0.81 (95% CI, 0.70 to 0.95) for prediabetes, and HR, 0.77 (95% CI, 0.71 to 0.84) for diabetes/type 2 diabetes. Source-reported interaction tests showed no clear effect modification but did not establish equivalence. Strict hospitalization for heart failure was reduced (HR, 0.72; 95% CI, 0.66 to 0.78). Small-k sensitivities for cardiovascular death, all-cause death, and volume depletion were less conclusive; the renal outcome remained exploratory. Across four parent trials of dapagliflozin or empagliflozin, the primary composite and strict hospitalization for heart failure improved, with directionally consistent relative effects across source-defined glycemic strata. These subgroup findings do not prove equivalent efficacy or exclude treatment-effect modification. Small-k sensitivity supported the primary finding while increasing uncertainty for selected secondary and safety outcomes. PROSPERO CRD420261418805. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104316/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zhou, Yangfan",
+        "Wu, Mei",
+        "Wang, Yidong",
+        "Liu, Danyi",
+        "Zhou, Guangju"
+      ],
+      "venue": "BMC cardiovascular disorders",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s12872-026-06585-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43104316",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review",
+        "Meta-Analysis"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Heart Failure",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Diabetes Mellitus, Type 2",
+        "Treatment Outcome",
+        "Blood Glucose",
+        "Biomarkers",
+        "Female",
+        "Randomized Controlled Trials as Topic",
+        "Male",
+        "Treatment Effect Heterogeneity",
+        "Aged",
+        "Middle Aged",
+        "Prediabetic State",
+        "Risk Assessment",
+        "Time Factors",
+        "Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A systematic review of the quality of homeopathic clinical trials",
+      "snippet": "Background\n          While a number of reviews of homeopathic clinical trials have been done, all have used methods dependent on allopathic diagnostic classifications foreign to homeopathic practice. In addition, no review has used established and validated quality criteria allowing direct comparison of the allopathic and homeopathic literature.\n        \n        \n          Methods\n          In a systematic review, we compared the quality of clinical-trial research in homeopathy to a sample of research on conventional therapies using a validated and system-neutral approach. All clinical trials ",
+      "full_text": "Background\n          While a number of reviews of homeopathic clinical trials have been done, all have used methods dependent on allopathic diagnostic classifications foreign to homeopathic practice. In addition, no review has used established and validated quality criteria allowing direct comparison of the allopathic and homeopathic literature.\n        \n        \n          Methods\n          In a systematic review, we compared the quality of clinical-trial research in homeopathy to a sample of research on conventional therapies using a validated and system-neutral approach. All clinical trials on homeopathic treatments with parallel treatment groups published between 1945–1995 in English were selected. All were evaluated with an established set of 33 validity criteria previously validated on a broad range of health interventions across differing medical systems. Criteria covered statistical conclusion, internal, construct and external validity. Reliability of criteria application is greater than 0.95.\n        \n        \n          Results\n          59 studies met the inclusion criteria. Of these, 79% were from peer-reviewed journals, 29% used a placebo control, 51% used random assignment, and 86% failed to consider potentially confounding variables. The main validity problems were in measurement where 96% did not report the proportion of subjects screened, and 64% did not report attrition rate. 17% of subjects dropped out in studies where this was reported. There was practically no replication of or overlap in the conditions studied and most studies were relatively small and done at a single-site. Compared to research on conventional therapies the overall quality of studies in homeopathy was worse and only slightly improved in more recent years.\n        \n        \n          Conclusions\n          Clinical homeopathic research is clearly in its infancy with most studies using poor sampling and measurement techniques, few subjects, single sites and no replication. Many of these problems are correctable even within a \"holistic\" paradigm given sufficient research expertise, support and methods.",
+      "url": "https://data.cdc.gov/d/6u28-vp5h",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "6u28-vp5h",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:20+0100"
+  "routes_added_at": "2026-11-25T01:02:20+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:47:07+0100",
+      "capture_profile": "balanced",
+      "query": "What were the main results of the DAPA-HF trial?",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "DAPA-HF",
+          "ms": 843.0,
+          "rows": 3
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "What were the main results of the DAPA-HF trial",
+          "ms": 1068.1,
+          "rows": 3
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "What were the main results of the DAPA-HF trial",
+          "ms": 281.8,
+          "rows": 0
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "What were the main results of the DAPA-HF trial",
+          "ms": 881.7,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What were the main results of the DAPA-HF trial",
+          "ms": 750.7,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "What were the main results of the DAPA-HF trial",
+          "ms": 12158.5,
+          "rows": 0,
+          "late": true
+        }
+      ],
+      "adapter_timeouts": [
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "reason": "adapter_timeout",
+          "elapsed_ms": 5000.2,
+          "started": true
+        }
+      ],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 9,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 878.2,
+            "last_request_at": 1796032028.582781,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 462.5,
+            "rate_limit_remaining": 830.0,
+            "last_request_at": 1796032028.1687376,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 279.0,
+            "last_request_at": 1796032027.9831364,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 543.8,
+            "last_request_at": 1796032028.7688668,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 333.5,
+            "rate_limit_remaining": 1.0,
+            "last_request_at": 1796032028.4367924,
+            "ok": 2
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 264.7,
+            "last_request_at": 1796032028.2193775,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 12154.4,
+            "last_request_at": 1796032039.8638144,
+            "ok": 0,
+            "failures": {
+              "network_error": 1
+            }
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

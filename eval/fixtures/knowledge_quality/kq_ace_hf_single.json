@@ -454,6 +454,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -483,6 +490,13 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -512,6 +526,13 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -927,6 +948,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -953,6 +981,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -989,6 +1024,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -2203,6 +2245,237 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Global variability in cardiovascular care of pediatric cancer patients and survivors: survey results from the International Cardio Oncology Society (ICOS).",
+      "snippet": "Childhood cancer survivors (CCS) are at elevated risk for cardiovascular disease due to cardiotoxic cancer therapies. Different international guidelines and recommendations for follow-up were published. However, global practices surrounding cardiovascular risk assessment, screening, and management in CCS remain variable and incompletely characterized. A 20-question survey was created by the Pediatric Working Group of the International Cardio-Oncology Society (ICOS) for medical practitioners involved in the care of CCS to assess current practices in cardiovascular risk evaluation, preventive st",
+      "full_text": "Childhood cancer survivors (CCS) are at elevated risk for cardiovascular disease due to cardiotoxic cancer therapies. Different international guidelines and recommendations for follow-up were published. However, global practices surrounding cardiovascular risk assessment, screening, and management in CCS remain variable and incompletely characterized. A 20-question survey was created by the Pediatric Working Group of the International Cardio-Oncology Society (ICOS) for medical practitioners involved in the care of CCS to assess current practices in cardiovascular risk evaluation, preventive strategies, screening modalities, cardiology referral, and heart failure (HF) management. The survey distribution was a collaborative effort by ICOS pediatric work group leaders. Descriptive statistics were used to summarize responses. A total of 123 unique practitioners responded, with 75% identifying as pediatric specialists. Most respondents worked in cardiology (72%). Respondents represented both low- and middle-income countries (LMICs, 63%) and high-income countries (HICs, 36%). The majority routinely discussed cardiovascular test results (89%) and addressed hypertension (74%) and obesity (68%) with patients, but lipid discussions were less common (57%). Oncologists were more likely than cardiologists to emphasize cardiotoxicity risks like anthracycline dose and thoracic radiation. Cardioprotective strategies included lifestyle modifications (56%) and dexrazoxane use (45%), with lower uptake of preemptive beta blockers (16%) or ACE inhibitors (18%), particularly in LMICs. Cardiac screening practices included EKG (85%), 2D echocardiography (62%), and myocardial strain imaging (54%). Advanced imaging (e.g., cardiac MRI, 18%) was more common in HIC. Referral to cardiology was most frequently triggered by asymptomatic left ventricular (LV) dysfunction (33%), with exclusively radiation-related referrals being rare. HF management predominantly included angiotensin-converting enzyme inhibitors (ACEi) (76%) and beta blockers (59%), with limited use of mineralocorticoid receptor antagonists (MRAs) (9%) or angiotensin receptor/neprilysin inhibitors (ARNIs) (7%). Statin use was infrequent (10% routinely), with most prescribing based on abnormal lipid panels (35%). This global survey highlights an urgent need for standardized cohesive, global, standardized approaches to cardiovascular management in CCS. This study reveals significant variability in cardiovascular risk discussions, screening, and HF management for CCS, with differences by specialty and resource setting. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104573/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Bansal, Neha",
+        "Khanna, Naomi",
+        "Kapusta, Livia",
+        "Ryan, Thomas D",
+        "Leger, Kasey J",
+        "Bender, Jonathan D",
+        "Miller, Elyse K",
+        "Dos Santos, Maria Veronica Camara",
+        "Mavinkurve-Groothuis, Annelies Mc",
+        "Martinez, Hugo R"
+      ],
+      "venue": "Cardio-oncology (London, England)",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s40959-026-00558-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43104573",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Application of guideline-directed medical therapy in women with chronic heart failure.",
+      "snippet": "To analyze the implementation status of guideline-directed medical therapy (GDMT) in women with chronic heart failure (HF). This cross-sectional study included women with chronic HF admitted to Lanzhou University Second Hospital from January 2022 to December 2025. Patients were categorized into three groups according to left ventricular ejection fraction (LVEF): heart failure with reduced ejection fraction (HFrEF, LVEF ≤ 40%), heart failure with mildly reduced ejection fraction (HFmrEF, LVEF 41-49%), and heart failure with preserved ejection fraction (HFpEF, LVEF ≥ 50%). Age stratification was",
+      "full_text": "To analyze the implementation status of guideline-directed medical therapy (GDMT) in women with chronic heart failure (HF). This cross-sectional study included women with chronic HF admitted to Lanzhou University Second Hospital from January 2022 to December 2025. Patients were categorized into three groups according to left ventricular ejection fraction (LVEF): heart failure with reduced ejection fraction (HFrEF, LVEF ≤ 40%), heart failure with mildly reduced ejection fraction (HFmrEF, LVEF 41-49%), and heart failure with preserved ejection fraction (HFpEF, LVEF ≥ 50%). Age stratification was performed into age groups (< 65 years, 65-79 years, and ≥ 80 years). Demographic data, laboratory examinations, echocardiographic findings, and medication use were collected. A total of 731 patients were enrolled, including 209 (28.6%) in the HFrEF group, 101 (13.8%) in the HFmrEF group, and 421 (57.6%) in the HFpEF group. In the HFrEF group, 55.0% of patients received quadruple therapy, the utilization rates of beta-blocker, angiotensin-converting enzyme inhibitors(ACEI)/angiotensin II receptor blockers(ARB), angiotensin receptor-neprilysin inhibitor (ARNI), mineralocorticoid receptor antagonist (MRA), and sodium-glucose cotransporter-2 inhibitor (SGLT2i) were 82.3%, 1.4%, 81.3%, 86.1%, and 86.1%, respectively; 100% target-dose achievement rates were 0%, 0%, 1.2%, 98.9%, and 100%. In HFmrEF patients, 38.6% received quadruple therapy; utilization rates of the above agents were 72.3%, 2.0%, 74.3%, 75.2%, and 77.2%, respectively, with 100% target-dose achievement rates of 2.7%, 0%, 4.0%, 97.4%, and 100%. In the HFpEF group, 46.6% of patients received SGLT2i therapy; among these treated patients, 99.0% achieved the guideline-recommended treatment dose. The utilization rate of SGLT2i was lower in patients aged ≥ 80 years (35.3%). Among patients with HFrEF discharged from this center, the proportion of quadruple prescriptions is 55%; the doses of ARNI and beta-blocker were predominantly within the low range. The utilization rate of SGLT2i among HFpEF patients was limited. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104332/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gao, Yanwen",
+        "Huang, Yu",
+        "Wang, Ke",
+        "Shao, Jiming",
+        "Wu, Haibin",
+        "Yu, Jing"
+      ],
+      "venue": "BMC cardiovascular disorders",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s12872-026-06584-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43104332",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Heart Failure",
+        "Cross-Sectional Studies",
+        "Aged",
+        "Guideline Adherence",
+        "Stroke Volume",
+        "Ventricular Function, Left",
+        "Practice Guidelines as Topic",
+        "Cardiovascular Agents",
+        "Aged, 80 and over",
+        "Chronic Disease",
+        "Treatment Outcome",
+        "Practice Patterns, Physicians'",
+        "Middle Aged",
+        "China",
+        "Undertreatment",
+        "Drug Therapy, Combination"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SGLT2i Use and Safety in Congenital Heart Disease: An Analysis of the ACTION Heart Failure Registry.",
+      "snippet": "Based on favorable data in the adult population, sodium-glucose cotransport-2 inhibitors (SGLT2i) have been introduced in children with heart failure (HF) including those with congenital heart disease (CHD). We sought to determine the pattern and safety of SGLT2i in children with HF due to CHD (CHD-HF) using the ACTION HF registry. We queried the ACTION HF registry for patients ≤ 18 years with CHD who were started on an SGLT2i between (7/6/2020-1/15/2025). Demographics, clinical characteristics, adverse events (AEs), and discontinuation rates were collected and analyzed. Of 365 patients starte",
+      "full_text": "Based on favorable data in the adult population, sodium-glucose cotransport-2 inhibitors (SGLT2i) have been introduced in children with heart failure (HF) including those with congenital heart disease (CHD). We sought to determine the pattern and safety of SGLT2i in children with HF due to CHD (CHD-HF) using the ACTION HF registry. We queried the ACTION HF registry for patients ≤ 18 years with CHD who were started on an SGLT2i between (7/6/2020-1/15/2025). Demographics, clinical characteristics, adverse events (AEs), and discontinuation rates were collected and analyzed. Of 365 patients started on SGLT2i, 28.5% (n = 104/365) had CHD [61.5%, (n = 64/104) univentricular and 38.5% (n = 40/104) biventricular]. The median age was 11.1 years (IQR 6.2-14.4). At the time of initiation, 49% (51/104) had at least moderate-to-severely depressed systolic function and 26% (27/104) had HF with preserved ejection fraction (HFpEF). Follow-up data were available for 75 patients at a median of 163 days (IQR 76.0 -325.5). In follow-up, 6% (n = 5/75) had discontinued the SGLT2i due to AEs. In total, 14.7% (n = 11/75) had an AE, the most common being urinary tract infection (UTI); 5% and acute kidney injury (AKI); 5% while 1 patient developed ketosis (1.3%). Most patients were alive and remained on treatment (72%, n = 54/75) with 8 patients having ≥ 1 admission for HF management, 2 progressing to ventricular assisted device (VAD), 9 transplanted and 1 death. SGLT2i appear to be well tolerated in children with CHD-HF with low discontinuation and AE rates. Further follow-up is needed to evaluate long-term outcomes. © 2026. The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43097111/",
+      "_adapter": "pubmed",
+      "authors": [
+        "AlSaleh, M",
+        "Miyamoto, S D",
+        "Albers, E",
+        "Butts, R",
+        "Kroslowitz, B",
+        "Duganiero, T",
+        "Lorts, A",
+        "Rosenthal, D N",
+        "Ahmed, H",
+        "Wright, L K",
+        "Spinner, J A",
+        "Conway, J"
+      ],
+      "venue": "Pediatric cardiology",
+      "publication_date": "2026-Nov",
+      "doi": "10.1007/s00246-026-04555-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43097111",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04505007 — Guideline-Directed Medical Therapy in Patients After Implantation of Implantable Cardioverter Defibrillators to Improve Long-Term Outcomes",
+      "snippet": "COMPLETED. Heart Failure, ICD. Guideline-directed medical therapy (GDMT) and the mortality benefit it provides in the heart failure with reduced ejection fraction (HFrEF) population are well-established by multiple professional society guidelines. GDMT refers to initial medical therapy with angiotensin-converting enzyme inhibitors (ACEi) or angiotensin-receptor blockers (ARB), beta-blockers (BB), and mineralocorticoid receptor ",
+      "full_text": "Guideline-directed medical therapy (GDMT) and the mortality benefit it provides in the heart failure with reduced ejection fraction (HFrEF) population are well-established by multiple professional society guidelines. GDMT refers to initial medical therapy with angiotensin-converting enzyme inhibitors (ACEi) or angiotensin-receptor blockers (ARB), beta-blockers (BB), and mineralocorticoid receptor antagonists (MRA) titrating to maximally tolerated doses for patients with HFrEF. Cardiac implantable electronic devices (CIEDs) such as the implantable cardioverter defibrillator (ICD) and cardiac resynchronization therapy (CRT) have also become a mainstay in the management of HFrEF after implementation of GDMT. ICD therapy is an effective and established treatment for HFrEF patients for both primary and secondary prevention of SCD.\n\nRegarding the use, adherence and results of GDMT after ICD/CRT implantation, there is very limited data available in the literature. There are a few retrospective trials that show this, however very limited randomized controlled data.\n\nThis proposed study would randomize patients with primary prevention ICDs and CRT into a specialized clinic with a heart failure nurse practitioner vs usual clinical care, with the goal of determining outcomes such as change in LVEFs, heart failure hospitalizations, and visits to the ER for heart failure. Consequently, this would determine whether targeted clinics are needed for ICD/CRT patients with HFrEF to optimize GDMT, improve patient outcomes and thus implement new guidelines/recommendations for this specific patient population.",
+      "url": "https://clinicaltrials.gov/study/NCT04505007",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04505007",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure",
+        "ICD"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04191330 — Artificial Intelligence Mobile Health Trial Of A Digital Platform To Optimize GDMT Using Wearable Sensors",
+      "snippet": "UNKNOWN. Heart Failure. The goal of this real-world, multi-center, randomized, outpatient study is to assess the effectiveness of the Biofourmis cloud based BiovitalsHF platform to recommend optimal titration of Guideline-Directed Medical Therapy (GDMT) for heart failure with reduced ejection fraction (HFrEF) subjects.",
+      "full_text": "The goal of this real-world, multi-center, randomized, outpatient study is to assess the effectiveness of the Biofourmis cloud based BiovitalsHF platform to recommend optimal titration of Guideline-Directed Medical Therapy (GDMT) for heart failure with reduced ejection fraction (HFrEF) subjects.",
+      "url": "https://clinicaltrials.gov/study/NCT04191330",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04191330",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04829617 — Promoting Well-being and Health in Heart Failure",
+      "snippet": "RECRUITING. Heart Failure, Heart Failure NYHA Class I, Heart Failure NYHA Class II. The focus of this study is to test the efficacy of a 12-week, phone-delivered Positive Psychology-Motivational Interviewing (PP-MI) intervention, with additional twice weekly PP and health behavior text messages for a total of 24 weeks (with interactive, algorithm-driven, goal-focused text messages in the final 12 weeks), compared to an attention-matched MI-based educational condition, in a random",
+      "full_text": "The focus of this study is to test the efficacy of a 12-week, phone-delivered Positive Psychology-Motivational Interviewing (PP-MI) intervention, with additional twice weekly PP and health behavior text messages for a total of 24 weeks (with interactive, algorithm-driven, goal-focused text messages in the final 12 weeks), compared to an attention-matched MI-based educational condition, in a randomized trial (NIH Stage II) of 280 patients with New York Heart Association class I-III Heart Failure (HF).",
+      "url": "https://clinicaltrials.gov/study/NCT04829617",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04829617",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Heart Failure",
+        "Heart Failure NYHA Class I",
+        "Heart Failure NYHA Class II",
+        "Heart Failure NYHA Class III"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
@@ -2239,5 +2512,189 @@
       ]
     }
   },
-  "routes_added_at": "2026-11-24T16:11:06+0100"
+  "routes_added_at": "2026-11-24T16:11:06+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:43:58+0100",
+      "capture_profile": "balanced",
+      "query": "ACE inhibitors heart failure outcomes randomized trials",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure",
+          "ms": 1391.4,
+          "rows": 3
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure outcomes randomized trials",
+          "ms": 1675.7,
+          "rows": 3
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure outcomes randomized trials",
+          "ms": 389.5,
+          "rows": 3
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure outcomes randomized trials",
+          "ms": 1123.8,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure outcomes randomized trials",
+          "ms": 781.5,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "ACE inhibitors heart failure outcomes randomized trials",
+          "ms": 12275.0,
+          "rows": 0,
+          "late": true
+        }
+      ],
+      "adapter_timeouts": [
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "reason": "adapter_timeout",
+          "elapsed_ms": 5000.6,
+          "started": true
+        }
+      ],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 9,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 890.2,
+            "last_request_at": 1796031839.775654,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 594.0,
+            "rate_limit_remaining": 980.0,
+            "last_request_at": 1796031839.2485044,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 256.4,
+            "last_request_at": 1796031839.0120285,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 516.2,
+            "last_request_at": 1796031840.3274348,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 520.7,
+            "rate_limit_remaining": 1.0,
+            "last_request_at": 1796031839.9390037,
+            "ok": 2
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 286.1,
+            "last_request_at": 1796031839.606216,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 12135.6,
+            "last_request_at": 1796031850.9288292,
+            "ok": 0,
+            "failures": {
+              "network_error": 1
+            }
+          }
+        },
+        "host_health": {
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

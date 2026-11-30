@@ -16,7 +16,8 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
@@ -54,6 +55,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -81,6 +89,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -262,6 +277,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -294,6 +316,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -330,6 +359,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -439,6 +475,256 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Extrinsic ion migration in perovskite solar cells",
+      "snippet": "Extrinsic ions (e.g., Li +) migrate across perovskite solar cells and modify the TiO 2 layer, affecting device performance and hysteresis.",
+      "full_text": "Extrinsic ions (e.g., Li +) migrate across perovskite solar cells and modify the TiO 2 layer, affecting device performance and hysteresis.",
+      "url": "https://openalex.org/W2607206514",
+      "_adapter": "openalex",
+      "authors": [
+        "Zhen Li",
+        "Chuanxiao Xiao",
+        "Ye Yang",
+        "Steven P. Harvey",
+        "Dong Hoe Kim",
+        "Jeffrey A. Christians",
+        "Mengjin Yang",
+        "Philip Schulz",
+        "Sanjini U. Nanayakkara",
+        "Chun‐Sheng Jiang",
+        "Joseph M. Luther",
+        "Joseph J. Berry",
+        "Matthew C. Beard",
+        "Mowafak M. Al-Jassim",
+        "Kai Zhu"
+      ],
+      "venue": "Energy & Environmental Science",
+      "publication_date": "2017",
+      "doi": "10.1039/c7ee00358g",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "snippet": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d6ee01631f/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d6ee01631f/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "snippet": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d6ee01631f/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d6ee01631f/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "snippet": "Review for \"Why More Junctions Do Not Yet Deliver: Interconnection Challenges in Perovskite Multijunction Solar Cells\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d6ee01631f/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d6ee01631f/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
-  ]
+  ],
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:46:16+0100",
+      "capture_profile": "balanced",
+      "query": "Why do perovskite solar cells degrade?",
+      "route": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "Why do perovskite solar cells degrade",
+          "ms": 686.6,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "Why do perovskite solar cells degrade",
+          "ms": 1089.3,
+          "rows": 3
+        },
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "Why do perovskite solar cells degrade",
+          "ms": 604.4,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1074.7,
+            "last_request_at": 1796031977.2191498,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 500.6,
+            "rate_limit_remaining": 870.0,
+            "last_request_at": 1796031976.6326168,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 590.6,
+            "last_request_at": 1796031976.7342143,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

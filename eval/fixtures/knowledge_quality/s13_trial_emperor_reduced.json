@@ -94,6 +94,13 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -132,6 +139,13 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -195,6 +209,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -219,6 +240,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -244,6 +272,14 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary",
+          "late": true
         }
       ],
       "label": "irrelevant",
@@ -272,6 +308,14 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary",
+          "late": true
         }
       ],
       "label": "irrelevant",
@@ -535,6 +579,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -580,6 +631,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -624,11 +682,315 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "SGLT2 inhibitors for heart failure outcomes across baseline glycemic status: a systematic review and stratified meta-analysis of independent parent trial populations.",
+      "snippet": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors improve heart failure outcomes, but whether relative effects are consistent across normoglycemia, prediabetes, and diabetes/type 2 diabetes remains uncertain. Linked publications from the same randomized populations may also be double counted in publication-based syntheses. We conducted a PROSPERO-registered systematic review and stratified meta-analysis. PubMed, Embase, Web of Science Core Collection, Cochrane CENTRAL, ClinicalTrials.gov, and supplementary sources were searched from inception to June 1, 2026. Independent parent trial populatio",
+      "full_text": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors improve heart failure outcomes, but whether relative effects are consistent across normoglycemia, prediabetes, and diabetes/type 2 diabetes remains uncertain. Linked publications from the same randomized populations may also be double counted in publication-based syntheses. We conducted a PROSPERO-registered systematic review and stratified meta-analysis. PubMed, Embase, Web of Science Core Collection, Cochrane CENTRAL, ClinicalTrials.gov, and supplementary sources were searched from inception to June 1, 2026. Independent parent trial populations were the quantitative analysis units. Trial-reported hazard ratios were pooled with random-effects REML models, and source-defined glycemic strata were analyzed separately. Source-reported interaction tests were interpreted without estimating a new cross-trial interaction. Modified Knapp-Hartung sensitivity analysis assessed the five Wald-type models with only three or four contributing trials. Seventeen eligible reports were mapped to four independent chronic heart failure trials-DAPA-HF, EMPEROR-Reduced, EMPEROR-Preserved, and DELIVER-with 20,725 randomized participants. Dapagliflozin or empagliflozin reduced the trial-defined primary composite outcome (HR, 0.78; 95% CI, 0.73 to 0.83); the small-k sensitivity remained conclusive (95% CI, 0.70 to 0.86). Pooled estimates were HR, 0.72 (95% CI, 0.57 to 0.90) for normoglycemia or normal HbA1c, HR, 0.81 (95% CI, 0.70 to 0.95) for prediabetes, and HR, 0.77 (95% CI, 0.71 to 0.84) for diabetes/type 2 diabetes. Source-reported interaction tests showed no clear effect modification but did not establish equivalence. Strict hospitalization for heart failure was reduced (HR, 0.72; 95% CI, 0.66 to 0.78). Small-k sensitivities for cardiovascular death, all-cause death, and volume depletion were less conclusive; the renal outcome remained exploratory. Across four parent trials of dapagliflozin or empagliflozin, the primary composite and strict hospitalization for heart failure improved, with directionally consistent relative effects across source-defined glycemic strata. These subgroup findings do not prove equivalent efficacy or exclude treatment-effect modification. Small-k sensitivity supported the primary finding while increasing uncertainty for selected secondary and safety outcomes. PROSPERO CRD420261418805. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104316/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zhou, Yangfan",
+        "Wu, Mei",
+        "Wang, Yidong",
+        "Liu, Danyi",
+        "Zhou, Guangju"
+      ],
+      "venue": "BMC cardiovascular disorders",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s12872-026-06585-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43104316",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review",
+        "Meta-Analysis"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Heart Failure",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Diabetes Mellitus, Type 2",
+        "Treatment Outcome",
+        "Blood Glucose",
+        "Biomarkers",
+        "Female",
+        "Randomized Controlled Trials as Topic",
+        "Male",
+        "Treatment Effect Heterogeneity",
+        "Aged",
+        "Middle Aged",
+        "Prediabetic State",
+        "Risk Assessment",
+        "Time Factors",
+        "Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Mitochondrial and inflammatory mechanisms linking SGLT2 inhibition to cardiac aging: a narrative review of mitohormesis, NLRP3 suppression, and cellular senescence",
+      "snippet": "Mitochondrial and inflammatory mechanisms linking SGLT2 inhibition to cardiac aging: a narrative review of mitohormesis, NLRP3 suppression, and cellular senescence",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13814727",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Jodati A",
+        "Safaie N",
+        "Aref Rajabi M",
+        "Afrasiabirad A",
+        "Khiali S",
+        "Majidi Z",
+        "Faridvand Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-29",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary",
+          "late": true
+        }
+      ],
+      "label": null
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:13+0100"
+  "routes_added_at": "2026-11-25T01:02:13+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:46:50+0100",
+      "capture_profile": "balanced",
+      "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure?",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "EMPEROR-Reduced empagliflozin heart failure",
+          "ms": 1055.9,
+          "rows": 3
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
+          "ms": 1388.7,
+          "rows": 2
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
+          "ms": 271.4,
+          "rows": 0
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
+          "ms": 1024.5,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
+          "ms": 774.1,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
+          "ms": 7436.2,
+          "rows": 3,
+          "late": true
+        }
+      ],
+      "adapter_timeouts": [
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "reason": "adapter_timeout",
+          "elapsed_ms": 5000.2,
+          "started": true
+        }
+      ],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 9,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 862.7,
+            "last_request_at": 1796032011.28197,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 488.0,
+            "rate_limit_remaining": 840.0,
+            "last_request_at": 1796032010.7485971,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 267.4,
+            "last_request_at": 1796032010.5271122,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 530.3,
+            "last_request_at": 1796032011.640736,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 536.3,
+            "rate_limit_remaining": 1.0,
+            "last_request_at": 1796032011.205195,
+            "ok": 2
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 264.2,
+            "last_request_at": 1796032011.0702968,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 7363.9,
+            "last_request_at": 1796032017.6950011,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 0
+          }
+        }
+      }
+    }
+  }
 }

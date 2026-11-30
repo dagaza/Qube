@@ -78,6 +78,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -102,6 +109,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -126,6 +140,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -550,6 +571,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -649,6 +677,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -691,7 +726,293 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Single-Dose Psilocybin Treatment for Major Depressive Disorder: A Randomized Clinical Trial",
+      "snippet": "Importance: Psilocybin shows promise as a treatment for major depressive disorder (MDD). Objective: To evaluate the magnitude, timing, and durability of antidepressant effects and safety of a single dose of psilocybin in patients with MDD. Design, Setting, and Participants: In this phase 2 trial conducted between December 2019 and June 2022 at 11 research sites in the US, participants were randomized in a 1:1 ratio to receive a single dose of psilocybin vs niacin placebo administered with psychological support. Participants were adults aged 21 to 65 years with a Diagnostic and Statistical Manu",
+      "full_text": "Importance: Psilocybin shows promise as a treatment for major depressive disorder (MDD). Objective: To evaluate the magnitude, timing, and durability of antidepressant effects and safety of a single dose of psilocybin in patients with MDD. Design, Setting, and Participants: In this phase 2 trial conducted between December 2019 and June 2022 at 11 research sites in the US, participants were randomized in a 1:1 ratio to receive a single dose of psilocybin vs niacin placebo administered with psychological support. Participants were adults aged 21 to 65 years with a Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition diagnosis of MDD of at least 60 days' duration and moderate or greater symptom severity. Exclusion criteria included history of psychosis or mania, active substance use disorder, and active suicidal ideation with intent. Participants taking psychotropic agents who otherwise met inclusion/exclusion criteria were eligible following medication taper. Primary and secondary outcomes and adverse events (AEs) were assessed at baseline (conducted within 7 days before dosing) and at 2, 8, 15, 29, and 43 days after dosing. Interventions: Interventions were a 25-mg dose of synthetic psilocybin or a 100-mg dose of niacin in identical-appearing capsules, each administered with psychological support. Main Outcomes and Measures: The primary outcome was change in central rater-assessed Montgomery-Asberg Depression Rating Scale (MADRS) score (range, 0-60; higher scores indicate more severe depression) from baseline to day 43. The key secondary outcome measure was change in MADRS score from baseline to day 8. Other secondary outcomes were change in Sheehan Disability Scale score from baseline to day 43 and MADRS-defined sustained response and remission. Participants, study site personnel, study sponsor, outcome assessors (raters), and statisticians were blinded to treatment assignment. Results: A total of 104 participants (mean [SD] age, 41.1 [11.3] years; 52 [50%] women) were randomized (51 to the psilocybin group and 53 to the niacin group). Psilocybin treatment was associated with significantly reduced MADRS scores compared with niacin from baseline to day 43 (mean difference,-12.3 [95% CI, -17.5 to -7.2]; P <.001) and from baseline to day 8 (mean difference, -12.0 [95% CI, -16.6 to -7.4]; P < .001). Psilocybin treatment was also associated with significantly reduced Sheehan Disability Scale scores compared with niacin (mean difference, -2.31 [95% CI, 3.50-1.11]; P < .001) from baseline to day 43. More participants receiving psilocybin had sustained response (but not remission) than those receiving niacin. There were no serious treatment-emergent AEs; however, psilocybin treatment was associated with a higher rate of overall AEs and a higher rate of severe AEs. Conclusions and Relevance: Psilocybin treatment was associated with a clinically significant sustained reduction in depressive symptoms and functional disability, without serious adverse events. These findings add to increasing evidence that psilocybin-when administered with psychological support-may hold promise as a novel intervention for MDD. Trial Registration: ClinicalTrials.gov Identifier: NCT03866174.",
+      "url": "https://openalex.org/W4386305655",
+      "_adapter": "openalex",
+      "authors": [
+        "Charles L. Raison",
+        "Gerard Sanacora",
+        "Joshua D. Woolley",
+        "Keith G. Heinzerling",
+        "Boadie Waid Dunlop",
+        "Randall Brown",
+        "Rishi Kakar",
+        "Michael Hassman",
+        "Rupal Trivedi",
+        "Reid J. Robison",
+        "Natalie Gukasyan",
+        "Sandeep Manel Nayak",
+        "Xiaojue Hu",
+        "Kelley C. O’Donnell",
+        "Benjamin Kelmendi",
+        "Jordan Sloshower",
+        "Andrew Penn",
+        "Ellen Bradley",
+        "Daniel F. Kelly",
+        "Tanja Mletzko",
+        "Christopher R. N. Nicholas",
+        "Paul R. Hutson",
+        "Gary Tarpley",
+        "Malynn L. Utzinger-Wheeler",
+        "Kelsey Lenoch",
+        "Kasia Warchol",
+        "Theraysa Gapasin",
+        "Mike C. Davis",
+        "Courtney Nelson-Douthit",
+        "Steffanie H Wilson",
+        "Carrie A. Brown",
+        "William Linton",
+        "Matthew W. Johnson",
+        "Stephen Ross",
+        "Roland R. Griffiths"
+      ],
+      "venue": "JAMA",
+      "publication_date": "2023",
+      "doi": "10.1001/jama.2023.14530",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:43+0100"
+  "routes_added_at": "2026-11-25T01:02:43+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:49:43+0100",
+      "capture_profile": "balanced",
+      "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients?",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 566.0,
+          "rows": 0
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 1592.5,
+          "rows": 3
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 275.0,
+          "rows": 0
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 1137.9,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 846.1,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
+          "ms": 12214.9,
+          "rows": 0,
+          "late": true
+        }
+      ],
+      "adapter_timeouts": [
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "reason": "adapter_timeout",
+          "elapsed_ms": 5000.2,
+          "started": true
+        }
+      ],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 8,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 928.3,
+            "last_request_at": 1796032184.4856029,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 465.1,
+            "rate_limit_remaining": 720.0,
+            "last_request_at": 1796032183.8179786,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 271.9,
+            "last_request_at": 1796032183.6224527,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 512.1,
+            "last_request_at": 1796032184.9393773,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 563.1,
+            "rate_limit_remaining": 2.0,
+            "last_request_at": 1796032183.9124134,
+            "ok": 1
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 279.4,
+            "last_request_at": 1796032184.2703152,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 12129.3,
+            "last_request_at": 1796032195.5671656,
+            "ok": 0,
+            "failures": {
+              "network_error": 1
+            }
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.econbiz.de": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.worldbank.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "inspirehep.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "sdmx.oecd.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

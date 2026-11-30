@@ -50,6 +50,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -82,6 +89,20 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        },
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -108,6 +129,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -380,6 +408,13 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -407,6 +442,13 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -432,5 +474,123 @@
     "production": [
       "socarxiv"
     ]
+  },
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:45:16+0100",
+      "capture_profile": "balanced",
+      "query": "What is the social construction of technology (SCOT) approach?",
+      "route": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What is the social construction of technology (SCOT) approach",
+          "ms": 617.7,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "What is the social construction of technology (SCOT) approach",
+          "ms": 1383.0,
+          "rows": 3
+        },
+        {
+          "adapter": "socarxiv",
+          "variant": "primary",
+          "query": "What is the social construction of technology (SCOT) approach",
+          "ms": 471.2,
+          "rows": 0
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1377.3,
+            "last_request_at": 1796031918.267596,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 428.1,
+            "rate_limit_remaining": 920.0,
+            "last_request_at": 1796031917.3153877,
+            "ok": 1
+          },
+          "api.osf.io": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 377.9,
+            "last_request_at": 1796031917.3579123,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
   }
 }

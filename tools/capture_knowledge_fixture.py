@@ -38,6 +38,15 @@ and every new hit is marked ``route_added`` so the first-captured pool stays
 the default replay. ``--refresh-routes`` (offline) re-derives the routes after
 an adapter-policy change: hits of adapters production stopped querying leave
 the default pool (``route_added``); rows and labels are kept.
+
+``--recapture-stage S24`` (live, scientific only) re-captures a fixture's
+production pool with production's own searches: the adapters, query wordings
+and depth of ``pipeline_scientific.scientific_search_plan``, run through the
+production collector under the Balanced deadlines. The first capture stays in
+the fixture as the pool before that stage (``quality_eval.active_recapture``)::
+
+    HOME=<scratch> HF_HUB_OFFLINE=1 .venv/bin/python tools/capture_knowledge_fixture.py \\
+        --recapture-stage S24 --case sci_bio_microplastics
 """
 
 from __future__ import annotations
@@ -268,9 +277,14 @@ def add_routes(fixture: dict[str, Any], *, depth: int) -> int:
     depths = fixture.setdefault("production_depth", {})
     routes_out = fixture.setdefault("routes", {})
     per_adapter = _per_adapter_production()
+    recaptured = _latest_recaptures(fixture)
     added = 0
     for variant, query in queries.items():
         if not query:
+            continue
+        if variant in recaptured:
+            # S24: the pool is the recapture's; its first capture stays as it is.
+            print(f"  [{variant}] recaptured at {recaptured[variant]}: first capture left as it is")
             continue
         deferred = set((fixture.get("deferred_adapters") or {}).get(variant) or ())
         stored = (fixture.get("routes") or {}).get(variant)
@@ -334,8 +348,14 @@ def refresh_routes(fixture: dict[str, Any], *, stage: str | None = None) -> dict
     stored before it can rebuild the pool it ranked
     (``quality_eval.route_added_as_of``).
     """
-    if fixture.get("path") != "scientific_evidence" or not fixture.get("routes"):
+    if fixture.get("path") != "scientific_evidence":
         return {"left_pool": 0, "joined_pool": 0}
+    # S24: a recaptured variant's pool is its latest recapture's; the first
+    # capture of that variant is a record and stays as it is.
+    latest = _latest_recaptures(fixture)
+    counts = _refresh_recaptures(fixture, latest, stage=stage)
+    if not fixture.get("routes"):
+        return counts
     if fixture.get("deferred_adapters"):
         raise SystemExit(f"{fixture.get('id')}: deferred capture; run --add-routes first")
     queries = {
@@ -347,6 +367,9 @@ def refresh_routes(fixture: dict[str, Any], *, stage: str | None = None) -> dict
     new_routes: dict[str, dict[str, list[str]]] = {}
     moved: dict[str, tuple[set[str], set[str]]] = {}
     for variant, old in fixture["routes"].items():
+        if variant in latest:
+            new_routes[variant] = old
+            continue
         routes = _scientific_routes(queries[variant])
         have = set(captured.get(variant) or ()) | set(failed.get(variant) or ())
         missing = sorted({a for ids in routes.values() for a in ids} - have)
@@ -355,9 +378,10 @@ def refresh_routes(fixture: dict[str, Any], *, stage: str | None = None) -> dict
         old_prod, new_prod = set(old.get("production") or ()), set(routes["production"])
         moved[variant] = (old_prod - new_prod, new_prod - old_prod)
         new_routes[variant] = routes
-    counts = {"left_pool": 0, "joined_pool": 0}
     for cand in fixture.get("candidates") or []:
         for hit in cand.get("retrieved") or []:
+            if hit.get("recapture"):
+                continue  # refreshed above, with its recapture's route
             dropped, added = moved.get(str(hit.get("query")), (set(), set()))
             adapter = hit.get("adapter")
             if adapter in dropped and not hit.get("route_added"):
@@ -372,9 +396,283 @@ def refresh_routes(fixture: dict[str, Any], *, stage: str | None = None) -> dict
     return counts
 
 
+def _latest_recaptures(fixture: dict[str, Any]) -> dict[str, str]:
+    """variant -> its latest recapture stage (S24)."""
+    from core.knowledge.quality_eval import POOL_REFRESHES
+
+    latest: dict[str, str] = {}
+    for stage, capture in (fixture.get("recaptures") or {}).items():
+        variant = str((capture or {}).get("variant") or "production")
+        if variant not in latest or POOL_REFRESHES.index(stage) > POOL_REFRESHES.index(latest[variant]):
+            latest[variant] = stage
+    return latest
+
+
+def _refresh_recaptures(fixture: dict[str, Any], latest: dict[str, str], *, stage: str | None) -> dict[str, int]:
+    """Re-derive each latest recapture's production route (offline, in place; S24).
+
+    Hits of an adapter production no longer searches leave the pool (stamped
+    ``out``, as route refreshes do). An adapter production now searches was
+    never searched by the recapture: refused, since only a new recapture can
+    fill it.
+    """
+    from core.knowledge.pipeline_scientific import scientific_search_plan
+
+    counts = {"left_pool": 0, "joined_pool": 0}
+    for variant, rstage in latest.items():
+        capture = fixture["recaptures"][rstage]
+        ctx = scientific_search_context(
+            str(fixture.get("query_clean") or ""), fixture.get("history"), _fixture_tool(fixture)
+        )
+        new_route = list(scientific_search_plan(ctx).adapter_ids)
+        old_route = list(capture.get("route") or ())
+        added = sorted(set(new_route) - set(old_route))
+        if added:
+            raise SystemExit(
+                f"{fixture.get('id')} [{variant}]: {added} never searched by the {rstage} recapture; "
+                "recapture at a new stage"
+            )
+        dropped = set(old_route) - set(new_route)
+        for cand in fixture.get("candidates") or []:
+            for hit in cand.get("retrieved") or []:
+                if hit.get("query") != variant or hit.get("recapture") != rstage:
+                    continue
+                if hit.get("adapter") in dropped and not hit.get("route_added"):
+                    hit["route_added"] = True
+                    _stamp_move(hit, stage, "out")
+                    counts["left_pool"] += 1
+        capture["route"] = new_route
+    return counts
+
+
 def _stamp_move(hit: dict[str, Any], stage: str | None, moved: str) -> None:
     if stage:
         hit.setdefault("pool_moves", []).append({"refresh": stage, "moved": moved})
+
+
+# --- live recapture with production's own searches (S24) -------------------
+
+# How long a recapture waits, after the collector's deadline, for searches it
+# gave up on, so their rows can be recorded as ``late`` (outside the pool).
+_LATE_WAIT_S = 60.0
+OPENALEX_HOST = "api.openalex.org"
+
+
+def scientific_search_context(query: str, history: list[dict[str, Any]] | None = None, tool: str | None = None):
+    """The ``RetrievalContext`` the worker builds for an Evidence turn (S24).
+
+    Mirrors ``LLMWorker``: discourse resolution gives the web text (searched
+    and scored), the user's wording travels as ``query_raw`` only when it was
+    rewritten, the assistant's recent words protect against spelling
+    "corrections" (D6), and the budget is the Balanced profile's, as the
+    capture profile has always been.
+    """
+    from core.knowledge.registry import adapter_filter_for_composer_tool, get_knowledge_service
+    from core.knowledge.retrieval_profiles import get_profile_spec, normalize_profile_id
+    from core.knowledge.spelling import conversation_terms
+    from core.knowledge.types import SERVICE_SCIENTIFIC_EVIDENCE, RetrievalContext
+    from core.prompt_history import strip_composer_tokens_from_history
+    from core.query_resolution_evaluation import build_discourse_resolution
+
+    raw = str(query or "").strip()
+    cleaned = strip_composer_tokens_from_history([{"role": "user", "content": raw}])
+    turn = str(cleaned[0].get("content") or raw).strip()
+    hist = list(history or [])
+    _, _, resolved = build_discourse_resolution(turn, hist)
+    web_text = (resolved.web_text or turn).strip()
+    rewritten = str(resolved.web_rewrite_reason or "none") != "none"
+    profile = get_profile_spec(normalize_profile_id("balanced"))
+    budget = profile.materialize_budget(get_knowledge_service(SERVICE_SCIENTIFIC_EVIDENCE).default_budget())
+    return RetrievalContext(
+        query=web_text,
+        semantic_query=web_text,
+        knowledge_service=SERVICE_SCIENTIFIC_EVIDENCE,
+        budget=budget,
+        adapter_filter=adapter_filter_for_composer_tool(tool),
+        retrieval_profile="balanced",
+        query_raw=resolved.raw_text if rewritten else None,
+        conversation_terms=conversation_terms(hist),
+    )
+
+
+class _SearchRecorder:
+    """Wraps adapter search functions so every search's rows are kept (S24).
+
+    The collector discards the rows of a search it stopped waiting for, as
+    production does; the recorder keeps them, so the fixture can hold them
+    as ``late`` hits outside the pool.
+    """
+
+    def __init__(self, lookup) -> None:
+        import threading
+
+        self._lookup = lookup
+        self._cond = threading.Condition()
+        self.results: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def search_fn_for(self, adapter_id: str):
+        fn = self._lookup(adapter_id)
+        if fn is None:
+            return None
+
+        def recorded(query: str, **kwargs: Any):
+            t0 = time.monotonic()
+            out: dict[str, Any] = {"rows": []}
+            try:
+                rows = fn(query, **kwargs)
+                out["rows"] = [dict(r) for r in (rows or []) if isinstance(r, dict)]
+                return rows
+            except Exception as exc:
+                out["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+                raise
+            finally:
+                out["ms"] = round((time.monotonic() - t0) * 1000.0, 1)
+                with self._cond:
+                    self.results[(adapter_id, query)] = out
+                    self._cond.notify_all()
+
+        return recorded
+
+    def wait_for(self, keys: set[tuple[str, str]], timeout_s: float) -> bool:
+        with self._cond:
+            return self._cond.wait_for(lambda: keys <= set(self.results), timeout=timeout_s)
+
+
+def recapture_scientific(
+    fixture: dict[str, Any],
+    *,
+    stage: str,
+    ctx=None,
+    search_fn_for=None,
+    late_wait_s: float = _LATE_WAIT_S,
+) -> dict[str, int]:
+    """Re-capture a scientific fixture's production pool live, as production searches (S24, D80).
+
+    The searches are ``pipeline_scientific.scientific_search_plan``'s tasks
+    (production's route, wordings and depth), run through production's
+    collector under the Balanced deadlines. The first capture stays in the
+    fixture; the new hits carry ``recapture: stage`` and their ``wording``,
+    and rows of searches the collector gave up on are kept as ``late``.
+    ``fixture["recaptures"][stage]`` records the searches, timings, timeouts,
+    errors and the HTTP summary. Rows already in the fixture (same DOI, URL
+    or title) keep their candidate and label. Returns counts (in place).
+    """
+    from core.knowledge.adapter_collection import collect_adapter_rows
+    from core.knowledge.adapters.registry import get_search_function
+    from core.knowledge.http_metrics import begin_turn_http_metrics, snapshot_turn_http_summary
+    from core.knowledge.pipeline_scientific import _COLLECT_MAX_WORKERS, scientific_search_plan
+    from core.knowledge.quality_eval import POOL_REFRESHES
+
+    if fixture.get("path") != "scientific_evidence":
+        raise SystemExit(f"{fixture.get('id')}: --recapture-stage is for scientific fixtures only")
+    if stage not in POOL_REFRESHES:
+        raise SystemExit(f"{fixture.get('id')}: recapture stage {stage!r} is not one of {POOL_REFRESHES}")
+    if stage in (fixture.get("recaptures") or {}):
+        raise SystemExit(f"{fixture.get('id')}: already recaptured at {stage}")
+    if ctx is None:
+        ctx = scientific_search_context(
+            str(fixture.get("query_clean") or ""), fixture.get("history"), _fixture_tool(fixture)
+        )
+    search = scientific_search_plan(ctx)
+    if not search.gate_ready:
+        raise SystemExit(
+            f"{fixture.get('id')}: the reranker is unavailable, so production would search without its "
+            "wording variants; run with the search models in HOME"
+        )
+    tasks = search.tasks()
+    recorder = _SearchRecorder(search_fn_for or get_search_function)
+    captured_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    begin_turn_http_metrics()
+    result = collect_adapter_rows(
+        tasks,
+        per_adapter=search.per_adapter,
+        adapter_timeout_s=search.profile.adapter_timeout_s,
+        deadline_s=search.profile.collection_deadline_s,
+        search_fn_for=recorder.search_fn_for,
+        max_workers=_COLLECT_MAX_WORKERS,
+    )
+    query_of = {(t.adapter_id, t.variant): t.query for t in tasks}
+    late = {(t["adapter"], t["variant"]) for t in result.timeouts}
+    started = {(t["adapter"], query_of[(t["adapter"], t["variant"])]) for t in result.timings}
+    started |= {
+        (t["adapter"], query_of[(t["adapter"], t["variant"])]) for t in result.timeouts if t.get("started")
+    }
+    finished = recorder.wait_for(started, late_wait_s)
+    http_summary = snapshot_turn_http_summary()
+
+    by_key = {_row_key(c): c for c in fixture.get("candidates") or [] if isinstance(c, dict)}
+    depths = fixture.setdefault("production_depth", {})
+    task_log: list[dict[str, Any]] = []
+    counts = {"tasks": len(tasks), "hits": 0, "late_hits": 0, "new_candidates": 0}
+    for task in tasks:
+        rec = recorder.results.get((task.adapter_id, task.query))
+        is_late = (task.adapter_id, task.variant) in late
+        entry: dict[str, Any] = {"adapter": task.adapter_id, "variant": task.variant, "query": task.query}
+        if rec is None:
+            entry["started"] = False
+        else:
+            entry.update(ms=rec["ms"], rows=len(rec["rows"]))
+            if rec.get("error"):
+                entry["error"] = rec["error"]
+        if is_late:
+            entry["late"] = True
+        task_log.append(entry)
+        if rec is None:
+            continue
+        depths.setdefault(task.adapter_id, search.per_adapter)
+        for rank, row in enumerate(rec["rows"]):
+            clean = _clean_row(row, task.adapter_id)
+            key = _row_key(clean)
+            cand = by_key.get(key)
+            if cand is None:
+                cand = dict(clean)
+                cand["retrieved"] = []
+                cand["label"] = None
+                by_key[key] = cand
+                fixture["candidates"].append(cand)
+                counts["new_candidates"] += 1
+            hit: dict[str, Any] = {
+                "query": "production",
+                "adapter": task.adapter_id,
+                "rank": rank,
+                "recapture": stage,
+                "wording": task.variant,
+            }
+            if is_late:
+                hit["late"] = True
+                counts["late_hits"] += 1
+            cand.setdefault("retrieved", []).append(hit)
+            counts["hits"] += 1
+    fixture.setdefault("recaptures", {})[stage] = {
+        "variant": "production",
+        "captured_at": captured_at,
+        "capture_profile": "balanced",
+        "query": ctx.semantic_query,
+        "route": list(search.adapter_ids),
+        "adapter_skips": [dict(s) for s in search.adapter_skips],
+        "per_adapter": search.per_adapter,
+        "spelling_corrections": list(search.spelling_diag),
+        "tasks": task_log,
+        "adapter_timeouts": list(result.timeouts),
+        "adapter_errors": list(result.errors),
+        "late_searches_finished": bool(finished),
+        "http_summary": http_summary,
+    }
+    return counts
+
+
+def _fixture_tool(fixture: dict[str, Any]) -> str | None:
+    raw = str(fixture.get("query_raw") or "")
+    if raw.startswith("@[tool:") and "]" in raw:
+        return raw[len("@[tool:") : raw.index("]")]
+    return None
+
+
+def openalex_429s(fixture: dict[str, Any], stage: str) -> int:
+    """429 answers from OpenAlex during the fixture's recapture at ``stage``."""
+    capture = (fixture.get("recaptures") or {}).get(stage) or {}
+    host = ((capture.get("http_summary") or {}).get("by_host") or {}).get(OPENALEX_HOST) or {}
+    return int(host.get("429") or 0)
 
 
 def _discovery_rows(discovery) -> list[dict[str, Any]]:
@@ -639,6 +937,18 @@ def main() -> int:
         "moves (one of quality_eval.POOL_REFRESHES; S22, D39)",
     )
     parser.add_argument(
+        "--recapture-stage", default=None,
+        help="Live: re-capture scientific fixtures' production pools with production's own searches "
+        "(route, wordings, depth, deadlines), kept beside the first capture under this plan stage "
+        "(one of quality_eval.POOL_REFRESHES; S24). Stops at the first OpenAlex 429",
+    )
+    parser.add_argument(
+        "--recapture-pause", type=float, default=10.0,
+        help="Seconds between recaptured cases, so each starts with every host idle, as one turn "
+        "would (production spaces arXiv requests 3.5 s apart; a queued request counts against "
+        "the adapter timeout)",
+    )
+    parser.add_argument(
         "--redo-degraded", action="store_true",
         help="Select web/trusted cases whose fixture is missing, degraded, or predates provider tracking",
     )
@@ -678,6 +988,49 @@ def main() -> int:
     if not selected:
         print("nothing to capture", file=sys.stderr)
         return 2
+
+    if args.recapture_stage is not None:
+        from core.knowledge.quality_eval import POOL_REFRESHES
+
+        if args.recapture_stage not in POOL_REFRESHES:
+            parser.error(
+                f"--recapture-stage must be one of {POOL_REFRESHES} "
+                "(add a new stage to quality_eval.POOL_REFRESHES first)"
+            )
+        first = True
+        for entry in selected:
+            out = ROOT / str(entry.get("fixture") or "")
+            if entry.get("path") != "scientific_evidence" or not out.is_file():
+                print(f"skip {entry['id']}: not a captured scientific fixture", file=sys.stderr)
+                continue
+            if not first:
+                time.sleep(max(0.0, args.recapture_pause))
+            first = False
+            fixture = json.loads(out.read_text(encoding="utf-8"))
+            ctx = scientific_search_context(
+                str(entry.get("query") or fixture.get("query_clean") or ""),
+                entry.get("history") or fixture.get("history"),
+                entry.get("tool") or _fixture_tool(fixture),
+            )
+            print(f"recapture {entry['id']} at {args.recapture_stage}: {ctx.semantic_query!r}")
+            counts = recapture_scientific(fixture, stage=args.recapture_stage, ctx=ctx)
+            capture = fixture["recaptures"][args.recapture_stage]
+            for task in capture["tasks"]:
+                flags = " late" if task.get("late") else ""
+                flags += " not started" if task.get("started") is False else ""
+                flags += f" error={task['error']}" if task.get("error") else ""
+                print(f"    {task['adapter']} [{task['variant']}]: {task.get('rows', 0)} rows, "
+                      f"{task.get('ms', 0):.0f} ms{flags}")
+            blocked = openalex_429s(fixture, args.recapture_stage)
+            if blocked:
+                # Nothing is written: a pool OpenAlex refused is not production's pool.
+                print(f"  OpenAlex answered 429 ({blocked}x); stopping without writing "
+                      f"{entry['id']}", file=sys.stderr)
+                return 3
+            out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"  wrote {out.relative_to(ROOT)}: {counts['hits']} hits ({counts['late_hits']} late), "
+                  f"{counts['new_candidates']} new candidates")
+        return 0
 
     if args.refresh_routes:
         from core.knowledge.quality_eval import POOL_REFRESHES

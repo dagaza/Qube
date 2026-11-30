@@ -16,7 +16,8 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
@@ -65,6 +66,13 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -92,6 +100,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -149,6 +164,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -380,6 +402,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -413,6 +442,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -444,6 +480,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -534,6 +577,200 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "What Does FINRA Say about Social Media?",
+      "snippet": "What Does FINRA Say about Social Media?",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9781118959091.ch08",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Socially Savvy Advisor",
+      "publication_date": "2014",
+      "doi": "10.1002/9781118959091.ch08",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What Does the SEC Say about Social Media?",
+      "snippet": "What Does the SEC Say about Social Media?",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9781118959091.ch09",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Socially Savvy Advisor",
+      "publication_date": "2014",
+      "doi": "10.1002/9781118959091.ch09",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What Does Your Online Presence Say About You?",
+      "snippet": "What Does Your Online Presence Say About You?",
+      "full_text": null,
+      "url": "https://doi.org/10.4018/978-1-4666-9830-7.les3",
+      "_adapter": "crossref",
+      "authors": [
+        "Vladlena Benson"
+      ],
+      "venue": "Impacts of Social Media on Modern Workplace Interactions and Productivity",
+      "publication_date": "2015",
+      "doi": "10.4018/978-1-4666-9830-7.les3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
-  ]
+  ],
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:44:43+0100",
+      "capture_profile": "balanced",
+      "query": "What does research say about social media use and adolescent depression?",
+      "route": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What does research say about social media use and adolescent depression",
+          "ms": 1258.2,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "What does research say about social media use and adolescent depression",
+          "ms": 996.4,
+          "rows": 3
+        },
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "What does research say about social media use and adolescent depression",
+          "ms": 1202.1,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 991.7,
+            "last_request_at": 1796031884.6360083,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1067.0,
+            "rate_limit_remaining": 950.0,
+            "last_request_at": 1796031884.7087958,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1196.3,
+            "last_request_at": 1796031884.8412852,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

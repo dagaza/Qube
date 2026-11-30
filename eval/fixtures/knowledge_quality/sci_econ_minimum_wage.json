@@ -16,7 +16,8 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
@@ -78,6 +79,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -215,6 +223,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -249,6 +264,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -283,6 +305,13 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -553,6 +582,279 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "The effect of minimum wage increase on employment in Canada",
+      "snippet": "This research investigates the effect of minimum wage increases on employment in Canada, focusing on three age groups: 15-19, 20-24, and 15-24. The study utilizes provincial data from 1983 to 2022 and employs Neumark's (2001) pre-specified design to analyze the ratio format of the explanatory variables. Additionally, this study slightly modifies Neumark’s design to analyze the explanatory variables in a non-ratio format. The model results indicate no statistically significant relationship between minimum wage and employment for all age groups for Neumark’s (2001) pre-specified model and the mo",
+      "full_text": "This research investigates the effect of minimum wage increases on employment in Canada, focusing on three age groups: 15-19, 20-24, and 15-24. The study utilizes provincial data from 1983 to 2022 and employs Neumark's (2001) pre-specified design to analyze the ratio format of the explanatory variables. Additionally, this study slightly modifies Neumark’s design to analyze the explanatory variables in a non-ratio format. The model results indicate no statistically significant relationship between minimum wage and employment for all age groups for Neumark’s (2001) pre-specified model and the modified form. The overall results suggest that firms may respond to minimum wage increases by adjusting other variables such as non-wage benefits, prices, profits, etc.",
+      "url": "https://openalex.org/W7239917755",
+      "_adapter": "openalex",
+      "authors": [
+        "Isaac Sarfo Quarmson",
+        "University of Lethbridge. Faculty of Arts and Science"
+      ],
+      "venue": "Open ULeth Scholarship (OPUS) (University of Lethbridge)",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of minimum wage increases on employment and firm profits",
+      "snippet": "The effect of minimum wage increases on employment and firm profits",
+      "full_text": "The effect of minimum wage increases on employment and firm profits",
+      "url": "https://openalex.org/W7216565460",
+      "_adapter": "openalex",
+      "authors": [
+        "Ashok Kumar"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Minimum wage increases, wage growth and employment adjustments",
+      "snippet": "<title>Abstract</title>\n                <p>This study examines the effects of minimum wage increases on wages and working time  by analyzing the largest single increase to date in the German minimum wage. Using data from the German Socio-Economic Panel (SOEP), the analysis applies an individual-level difference-in-difference-in-differences design comparing wage growth of affected workers before and after the October 2022 reform relative to a control group.The results show that the reform significantly increased wages at the lower end of the wage distribution. Hourly wages of directly affected ",
+      "full_text": "<title>Abstract</title>\n                <p>This study examines the effects of minimum wage increases on wages and working time  by analyzing the largest single increase to date in the German minimum wage. Using data from the German Socio-Economic Panel (SOEP), the analysis applies an individual-level difference-in-difference-in-differences design comparing wage growth of affected workers before and after the October 2022 reform relative to a control group.The results show that the reform significantly increased wages at the lower end of the wage distribution. Hourly wages of directly affected workers increased by around 12 percent, while monthly wages rose by approximately 10 percent. While there is no evidence of negative short-run effects on employment retention, the findings suggest a slight reduction in working hours for part-time employees. In addition, the reform is associated with an increase in political interest among low-wage workers.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-11584999/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Tom Noth"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.21203/rs.3.rs-11584999/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of State Minimum Wage Increases on Restaurant Employment in Washington, Oregon, and Idaho from 2014 to 2024",
+      "snippet": "The Effect of State Minimum Wage Increases on Restaurant Employment in Washington, Oregon, and Idaho from 2014 to 2024",
+      "full_text": null,
+      "url": "https://doi.org/10.5220/0015031400005056",
+      "_adapter": "crossref",
+      "authors": [
+        "Houzhengwu Shi"
+      ],
+      "venue": "Proceedings of the 1st International Conference on Applied Mathematics, Physics and Digital Simulation",
+      "publication_date": "2026",
+      "doi": "10.5220/0015031400005056",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Do Wage Floors Increase Employment Risk for Workers with Disabilities? Evidence from Minimum Wage Increases and Subminimum Wage Repeal",
+      "snippet": "Do Wage Floors Increase Employment Risk for Workers with Disabilities? Evidence from Minimum Wage Increases and Subminimum Wage Repeal",
+      "full_text": null,
+      "url": "https://doi.org/10.3386/w35368",
+      "_adapter": "crossref",
+      "authors": [
+        "Roisin O'Neill",
+        "Shailee Manandhar",
+        "Douglas Kruse"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.3386/w35368",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
     }
-  ]
+  ],
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:46:27+0100",
+      "capture_profile": "balanced",
+      "query": "Effect of minimum wage increases on employment",
+      "route": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "Effect of minimum wage increases on employment",
+          "ms": 655.0,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "Effect of minimum wage increases on employment",
+          "ms": 1626.0,
+          "rows": 3
+        },
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "Effect of minimum wage increases on employment",
+          "ms": 565.0,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1602.8,
+            "last_request_at": 1796031988.8510656,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 560.4,
+            "rate_limit_remaining": 860.0,
+            "last_request_at": 1796031987.7878773,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 544.7,
+            "last_request_at": 1796031987.7916186,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

@@ -73,6 +73,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -97,6 +104,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -121,6 +135,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -145,6 +166,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -169,6 +197,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -193,6 +228,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -221,6 +263,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -249,6 +298,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -279,6 +335,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -539,6 +602,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -566,6 +636,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -596,7 +673,201 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "A Basic Unemployment Insurance Scheme for the Euro Area",
+      "snippet": "According to this view a key issue was that some EMU member states lost access to private capital markets or were not far off losing it, so that their ability to let national stabilizers play their part was limited. [...]we consider a contingent version of the basic scheme, which is activated if the unemployment rate in a given member state is one percentage point higher than in one of the previous three years.",
+      "full_text": "According to this view a key issue was that some EMU member states lost access to private capital markets or were not far off losing it, so that their ability to let national stabilizers play their part was limited. [...]we consider a contingent version of the basic scheme, which is activated if the unemployment rate in a given member state is one percentage point higher than in one of the previous three years.",
+      "url": "https://openalex.org/W2461964962",
+      "_adapter": "openalex",
+      "authors": [
+        "Mathias Dolls",
+        "Clemens Fuest",
+        "Dirk Neumann",
+        "Andreas Peichl"
+      ],
+      "venue": "CESifo DICE report",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:39+0100"
+  "routes_added_at": "2026-11-25T01:02:39+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:49:10+0100",
+      "capture_profile": "balanced",
+      "query": "What is the current unemployment rate in the euro area?",
+      "route": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "repec",
+          "variant": "primary",
+          "query": "What is the current unemployment rate in the euro area",
+          "ms": 275.7,
+          "rows": 3
+        },
+        {
+          "adapter": "world_bank",
+          "variant": "primary",
+          "query": "What is the current unemployment rate in the euro area",
+          "ms": 140.4,
+          "rows": 3
+        },
+        {
+          "adapter": "oecd",
+          "variant": "primary",
+          "query": "What is the current unemployment rate in the euro area",
+          "ms": 131.7,
+          "rows": 3
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What is the current unemployment rate in the euro area",
+          "ms": 974.6,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 4,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.econbiz.de": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 249.0,
+            "last_request_at": 1796032150.5086365,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 782.1,
+            "rate_limit_remaining": 750.0,
+            "last_request_at": 1796032151.0194957,
+            "ok": 1
+          },
+          "api.worldbank.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 131.6,
+            "last_request_at": 1796032150.3682494,
+            "ok": 1
+          },
+          "sdmx.oecd.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 112.0,
+            "last_request_at": 1796032150.3499897,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.econbiz.de": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.worldbank.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "inspirehep.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "sdmx.oecd.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }
