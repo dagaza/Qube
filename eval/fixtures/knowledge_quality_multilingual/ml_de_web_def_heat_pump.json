@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_de_web_def_heat_pump",
+  "path": "general_web",
+  "category": "definition",
+  "description": "",
+  "query_raw": "@[tool:internet] Wie funktioniert eine Wärmepumpe?",
+  "query_clean": "Wie funktioniert eine Wärmepumpe?",
+  "retrieval_query": "Wie funktioniert eine Wärmepumpe?",
+  "standalone_question": "Wie funktioniert eine Wärmepumpe?",
+  "gold_subject": "Wärmepumpe",
+  "gold_facet": "Funktionsweise",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:14:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Wie funktioniert eine Wärmepumpe?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Wie funktioniert eine Wärmepumpe? Einfach erklärt | Bosch",
+      "snippet": "Wie funktioniert eine Wärmepumpenheizung? Eine Wärmepumpe zieht Energie aus der Umgebungsluft, dem Erdreich oder dem Grundwasser, macht die gewonnene Wärme nutzbar für Heizung und Warmwasser und transportiert diese in die Wohnräume.",
+      "url": "https://www.bosch-homecomfort.com/de/de/wohngebaeude/wissen/heizungsratgeber/waermepumpe/waermepumpe-funktion/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wärmepumpe - Funktion einfach erklärt - Viessmann",
+      "snippet": "Die Funktion einer Wärmepumpe ermöglicht das Heizen mit Umweltwärme. Wie genau das funktioniert, erklären wir in einfachen Schritten - mit Video.",
+      "url": "https://www.viessmann.de/de/wissen/technik-und-systeme/waermepumpe/funktion.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie funktioniert eine Wärmepumpe? | Buderus",
+      "snippet": "Die Wärmepumpe ist ein Heizsystem, das Energie aus der Umgebung, wie Luft, Erde oder Grundwasser, nutzt, um Wärme für Wohnräume bereitzustellen. Sie funktioniert ähnlich wie ein Kühlschrank, jedoch umgekehrt: Sie entzieht der Umgebung Wärme und transportiert diese ins Innere.",
+      "url": "https://www.buderus.de/de/waermepumpe/funktionsweise",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wärmepumpe - Wikipedia",
+      "snippet": "Den Kreisprozess der Wärmepumpe verwendet man auch zum Kühlen (so beim Kühlschrank oder der Klimaanlage). Im Gegensatz zur Wärmepumpe ist beim Kälteprozess die aus dem zu kühlenden Raum abgeführte Wärme die Nutzenergie, die zusammen mit der Antriebsenergie als Abwärme an die Umgebung abgeführt wird.",
+      "url": "https://de.wikipedia.org/wiki/W%C3%A4rmepumpe",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie funktioniert eine Wärmepumpe? Einfach erklärt",
+      "snippet": "Eine Wärmepumpe nutzt ein einfaches physikalisches Prinzip: Ein Kältemittel nimmt Wärme aus der Umwelt auf, wird verdichtet und gibt die Wärme auf einem höheren Temperaturniveau an ein Heizsystem ab. Dafür durchläuft das Kältemittel vier Schritte: Verdampfen, Verdichten, Verflüssigen und Entspannen in einem geschlossenen Kreislauf.",
+      "url": "https://www.haustechnikverstehen.de/wie-funktioniert-eine-waermepumpe/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Funktionsweise einer Wärmepumpe: Einfach erklärt | Vaillant",
+      "snippet": "Die Funktion der Wärmepumpe basiert auf einem einfachen Prinzip: Sie nutzt die Wärme, die in der Umwelt gespeichert ist. Diese wird ursprünglich von der Sonne erzeugt und von der Umgebungsluft, der Erde und dem Grundwasser aufgenommen.",
+      "url": "https://www.vaillant.de/ratgeber/technologie-verstehen/waermepumpe/funktionsweise/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Luft-Wasser-Wärmepumpe: Funktion erklärt - Viessmann",
+      "snippet": "Wie eine Luft-Wasser-Wärmepumpe genau funktioniert und wofür Strom benötigt wird, erklären wir Schritt für Schritt. Hier informieren!",
+      "url": "https://www.viessmann.de/de/wissen/technik-und-systeme/luft-wasser-waermepumpe/funktion.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Welche Arten von Wärmepumpen gibt es und wie funktionieren sie?",
+      "snippet": "Wärmepumpen nutzen Umweltenergie zum Heizen - doch je nach Wärmequelle unterscheiden sich Aufwand, Effizienz und Einsatzmöglichkeiten deutlich. Dieser Überblick der Verbraucherzentralen erklärt die wichtigsten Systeme und zeigt, welche Lösung für welches Gebäude geeignet ist.",
+      "url": "https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/welche-arten-von-waermepumpen-gibt-es-und-wie-funktionieren-sie-114625",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

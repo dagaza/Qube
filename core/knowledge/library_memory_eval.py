@@ -107,12 +107,30 @@ def load_corpus(path: Path | str = DEFAULT_CORPUS) -> dict[str, Any]:
     return corpus
 
 
+def corpus_docs_dirs(corpus: dict[str, Any]) -> list[Path]:
+    """The corpus's document directories: ``docs_dirs`` when given, else ``docs_dir``.
+
+    Plan S37: the multilingual corpus keeps the English documents where S33
+    put them and adds its translations from a second directory.
+    """
+    dirs = corpus.get("docs_dirs")
+    if dirs:
+        return [ROOT / str(d) for d in dirs]
+    return [ROOT / str(corpus.get("docs_dir") or "")]
+
+
 def corpus_docs_dir(corpus: dict[str, Any]) -> Path:
-    return ROOT / str(corpus.get("docs_dir") or "")
+    return corpus_docs_dirs(corpus)[0]
 
 
 def list_doc_paths(corpus: dict[str, Any]) -> list[Path]:
-    return sorted(p for p in corpus_docs_dir(corpus).iterdir() if p.is_file())
+    """Every document file, sorted by path. Names must be unique across directories."""
+    paths = sorted(p for d in corpus_docs_dirs(corpus) for p in d.iterdir() if p.is_file())
+    names = [p.name for p in paths]
+    if len(set(names)) != len(names):
+        dupes = sorted({n for n in names if names.count(n) > 1})
+        raise ValueError(f"document names repeat across docs_dirs: {', '.join(dupes)}")
+    return paths
 
 
 def store_doc_names(corpus: dict[str, Any], store_id: str) -> list[str]:
@@ -923,6 +941,19 @@ def capture_corpus(
     return capture
 
 
+def capture_chunks(capture: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Every store's chunks in one mapping, for label checks.
+
+    Plan S37: a corpus need not have a ``full`` store (the multilingual corpus
+    has one store per language). A document's chunk keys and texts are the
+    same in every store that holds it.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for store in (capture.get("stores") or {}).values():
+        out.update(store.get("chunks") or {})
+    return out
+
+
 def source_ref(src: dict[str, Any], chunks: dict[str, dict], mems: dict[str, dict]) -> str:
     """Row key of a returned source (rag_search source or memory_search source)."""
     typ = src.get("type")
@@ -1440,8 +1471,17 @@ def record_rerank_scores(
     *,
     model: str,
     text_chars: int,
+    corpus_path: Path | str = DEFAULT_CORPUS,
+    skip: Callable[[str], str | None] | None = None,
 ) -> dict[str, Any]:
-    """Score every pool pair once (``score_fn`` per question) for a committed fixture."""
+    """Score every pool pair once (``score_fn`` per question) for a committed fixture.
+
+    ``skip`` (plan S37) returns the reason the reranker declines a question
+    (``rerank.unavailable_reason``), or ``None``. A declined question is
+    recorded under ``skipped`` with its reason and not scored: production
+    keeps the floors for it, and so does a gated replay. Without ``skip``,
+    a question with no scores is an error, as before.
+    """
     by_question: dict[str, dict[str, str]] = {}
     for question, ref, passage in _rerank_pairs(captures, corpus):
         seen = by_question.setdefault(question, {})
@@ -1450,7 +1490,12 @@ def record_rerank_scores(
         seen[ref] = passage
     scores: dict[str, dict[str, float]] = {}
     passages: dict[str, str] = {}
+    skipped: dict[str, str] = {}
     for question in sorted(by_question):
+        reason = skip(question) if skip is not None else None
+        if reason is not None:
+            skipped[question] = str(reason)
+            continue
         refs = sorted(by_question[question])
         out = score_fn(question, [by_question[question][r] for r in refs])
         if out is None:
@@ -1458,14 +1503,17 @@ def record_rerank_scores(
         scores[question] = {r: round(float(s), 4) for r, s in zip(refs, out)}
         for r in refs:
             passages.setdefault(r, _passage_hash(by_question[question][r]))
-    return {
+    recorded: dict[str, Any] = {
         "schema": RERANK_SCHEMA,
         "model": model,
         "text_chars": int(text_chars),
-        "corpus_fingerprint": corpus_fingerprint(),
+        "corpus_fingerprint": corpus_fingerprint(corpus_path),
         "passages": dict(sorted(passages.items())),
         "scores": scores,
     }
+    if skip is not None:
+        recorded["skipped"] = dict(sorted(skipped.items()))
+    return recorded
 
 
 def recorded_rerank_scorer(

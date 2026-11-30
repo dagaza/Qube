@@ -1,0 +1,552 @@
+{
+  "schema_version": 2,
+  "id": "ml_de_sci_bio_microplastics",
+  "path": "scientific_evidence",
+  "category": "biomedical",
+  "description": "",
+  "query_raw": "@[tool:evidence] Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit?",
+  "query_clean": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit?",
+  "retrieval_query": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit?",
+  "standalone_question": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit?",
+  "gold_subject": "Mikroplastik",
+  "gold_facet": "Auswirkungen auf die Gesundheit",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:25+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit",
+      "crossref": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit",
+      "arxiv": "Welche Langzeitwirkungen hat Mikroplastik auf die menschliche Gesundheit"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Die Luft, die wir alle atmen: Zur Arbeit der Kommission Innenraumlufthygiene (IRK)",
+      "snippet": "Die Luft, die wir alle atmen: Zur Arbeit der Kommission Innenraumlufthygiene (IRK)",
+      "full_text": null,
+      "url": "https://openalex.org/W4390783616",
+      "_adapter": "openalex",
+      "authors": [
+        "W. Birmili",
+        "Anja Daniels",
+        "Ana Maria Scutaru",
+        "Frank Kuebart"
+      ],
+      "venue": "Bundesgesundheitsblatt - Gesundheitsforschung - Gesundheitsschutz",
+      "publication_date": "2024",
+      "doi": "10.1007/s00103-023-03815-z",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "6 Mikroplastik und der mögliche Einfluss auf die menschliche Gesundheit",
+      "snippet": "6 Mikroplastik und der mögliche Einfluss auf die menschliche Gesundheit",
+      "full_text": null,
+      "url": "https://doi.org/10.5771/9783943001860-131",
+      "_adapter": "crossref",
+      "authors": [
+        "Christian Laforsch",
+        "Anja F. R. M. Ramsperger",
+        "Sven Ritschar"
+      ],
+      "venue": "Klima- und Gesundheitsschutz: Planetary-Health-Lösungsansätze",
+      "publication_date": "2023",
+      "doi": "10.5771/9783943001860-131",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Der Beschluss der Europäischen Chemikalienagentur, Melamin als Stoff einzustufen, der wahrscheinlich schwerwiegende Wirkungen auf die menschliche Gesundheit und auf die Umwelt hat, wird bestätigt",
+      "snippet": "Der Beschluss der Europäischen Chemikalienagentur, Melamin als Stoff einzustufen, der wahrscheinlich schwerwiegende Wirkungen auf die menschliche Gesundheit und auf die Umwelt hat, wird bestätigt",
+      "full_text": null,
+      "url": "https://doi.org/10.5771/2078-1059-2025-4-170-1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "ZfRV",
+      "publication_date": "2025",
+      "doi": "10.5771/2078-1059-2025-4-170-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Welche Auswirkungen hat eine Nierenlebendspende auf die Gesundheit des Spenders?",
+      "snippet": "Welche Auswirkungen hat eine Nierenlebendspende auf die Gesundheit des Spenders?",
+      "full_text": null,
+      "url": "https://doi.org/10.5414/nhx02409",
+      "_adapter": "crossref",
+      "authors": [
+        "C. Sommerer",
+        "Z. Bougioukou",
+        "A. Mehrabi",
+        "M. Zeier"
+      ],
+      "venue": "Nieren- und Hochdruckkrankheiten",
+      "publication_date": "2024",
+      "doi": "10.5414/nhx02409",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Umweltbelastungen und ihre Auswirkungen auf die menschliche Gesundheit",
+      "snippet": "Umweltbelastungen und ihre Auswirkungen auf die menschliche Gesundheit",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-662-36373-7_3",
+      "_adapter": "crossref",
+      "authors": [
+        "D. Schrenk"
+      ],
+      "venue": "Praktische Umweltmedizin",
+      "publication_date": "2004",
+      "doi": "10.1007/978-3-662-36373-7_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trinkwasserinhaltsstoffe",
+      "snippet": "Trinkwasserinhaltsstoffe",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-642-83142-3_5",
+      "_adapter": "crossref",
+      "authors": [
+        "Johannes Tritschler"
+      ],
+      "venue": "Gesundheitssystemforschung",
+      "publication_date": "1981",
+      "doi": "10.1007/978-3-642-83142-3_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ionisierende Strahlung",
+      "snippet": "Ionisierende Strahlung",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-642-83142-3_7",
+      "_adapter": "crossref",
+      "authors": [
+        "Karl König"
+      ],
+      "venue": "Gesundheitssystemforschung",
+      "publication_date": "1981",
+      "doi": "10.1007/978-3-642-83142-3_7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Die Revolution in der Maschinenwartung: Welche Auswirkungen hat sie auf die Arbeitssicherheit?",
+      "snippet": "Die Revolution in der Maschinenwartung: Welche Auswirkungen hat sie auf die Arbeitssicherheit?",
+      "full_text": null,
+      "url": "https://doi.org/10.37307/j.2365-7634.2024.10.04",
+      "_adapter": "crossref",
+      "authors": [
+        "Joerg Hensiek"
+      ],
+      "venue": "Betriebliche Prävention",
+      "publication_date": "2024",
+      "doi": "10.37307/j.2365-7634.2024.10.04",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schädliche Umwelteinwirkungen auf die menschliche Gesundheit",
+      "snippet": "Schädliche Umwelteinwirkungen auf die menschliche Gesundheit",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-662-08215-7_34",
+      "_adapter": "crossref",
+      "authors": [
+        "U. Krämer",
+        "H. E. Wichmann"
+      ],
+      "venue": "Krankheitsverhütung und Früherkennung",
+      "publication_date": "1993",
+      "doi": "10.1007/978-3-662-08215-7_34",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Asymmetric Hat Game with three players and three colors",
+      "snippet": "Winning probabilities of The Hat Game (Ebert's Hat Problem) with three players and three colors are only known in the symmetric case: all probabilities of the colors are equal. This paper solves the asymmetric case: probabilities may be different. We find winning probabilies and optimal strategies in all cases.",
+      "full_text": "Winning probabilities of The Hat Game (Ebert's Hat Problem) with three players and three colors are only known in the symmetric case: all probabilities of the colors are equal. This paper solves the asymmetric case: probabilities may be different. We find winning probabilies and optimal strategies in all cases.",
+      "url": "https://arxiv.org/abs/1612.05924v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Theo van Uem"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-12-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1612.05924v5",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Generalized four person hat game",
+      "snippet": "This paper studies Ebert's hat problem with four players and two colors, where the probabilities of the colors may be different for each player. Our goal is to maximize the probability of winning the game and to describe winning strategies We use the new concept of an adequate set. The construction of adequate sets is independent of underlying probabilities and we can use this fact in the analysis of our general case.",
+      "full_text": "This paper studies Ebert's hat problem with four players and two colors, where the probabilities of the colors may be different for each player. Our goal is to maximize the probability of winning the game and to describe winning strategies We use the new concept of an adequate set. The construction of adequate sets is independent of underlying probabilities and we can use this fact in the analysis of our general case.",
+      "url": "https://arxiv.org/abs/2306.05440v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Theo van Uem"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-06-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2306.05440v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "HAT: Hybrid Attention Transformer for Image Restoration",
+      "snippet": "Transformer-based methods have shown impressive performance in image restoration tasks, such as image super-resolution and denoising. However, we find that these networks can only utilize a limited spatial range of input information through attribution analysis. This implies that the potential of Transformer is still not fully exploited in existing networks. In order to activate more input pixels for better restoration, we propose a new Hybrid Attention Transformer (HAT). It combines both channel attention and window-based self-attention schemes, thus making use of their complementary advantag",
+      "full_text": "Transformer-based methods have shown impressive performance in image restoration tasks, such as image super-resolution and denoising. However, we find that these networks can only utilize a limited spatial range of input information through attribution analysis. This implies that the potential of Transformer is still not fully exploited in existing networks. In order to activate more input pixels for better restoration, we propose a new Hybrid Attention Transformer (HAT). It combines both channel attention and window-based self-attention schemes, thus making use of their complementary advantages. Moreover, to better aggregate the cross-window information, we introduce an overlapping cross-attention module to enhance the interaction between neighboring window features. In the training stage, we additionally adopt a same-task pre-training strategy to further exploit the potential of the model for further improvement. Extensive experiments have demonstrated the effectiveness of the proposed modules. We further scale up the model to show that the performance of the SR task can be greatly improved. Besides, we extend HAT to more image restoration applications, including real-world image super-resolution, Gaussian image denoising and image compression artifacts reduction. Experiments on benchmark and real-world datasets demonstrate that our HAT achieves state-of-the-art performance both quantitatively and qualitatively. Codes and models are publicly available at https://github.com/XPixelGroup/HAT.",
+      "url": "https://arxiv.org/abs/2309.05239v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xiangyu Chen",
+        "Xintao Wang",
+        "Wenlong Zhang",
+        "Xiangtao Kong",
+        "Yu Qiao",
+        "Jiantao Zhou",
+        "Chao Dong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05239v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cyber-Physical Systems -- eine Herausforderung an die Automatisierungstechnik?",
+      "snippet": "We discuss challenges to control systems engineering arising from the advent of cyber-physical systems (CPS). After discussing the terminology, general, IT-related issues are treated which need cooperation with computer science, in particular software engineering. Then we study those challenges that require specific core competencies from control systems engineering. We sketch solution approaches for the exemplary problem of dealing with changes in the physical environment of a CPS. ---- Der Beitrag befasst sich mit den methodischen Herausforderungen, die durch die Verbreitung der Cyber-Physic",
+      "full_text": "We discuss challenges to control systems engineering arising from the advent of cyber-physical systems (CPS). After discussing the terminology, general, IT-related issues are treated which need cooperation with computer science, in particular software engineering. Then we study those challenges that require specific core competencies from control systems engineering. We sketch solution approaches for the exemplary problem of dealing with changes in the physical environment of a CPS. ---- Der Beitrag befasst sich mit den methodischen Herausforderungen, die durch die Verbreitung der Cyber-Physical Systems (CPS) in der Automatisierungstechnik entstehen, und stellt Lösungsansätze vor. Nach einer Behandlung des Begriffs CPS werden zunächst die allgemeinen, IT-bezogenen Fragestellungen angesprochen, die gemeinsam mit der Informatik gelöst werden müssen. Danach gehen wir auf die Herausforderungen ein, deren Behandlung spezifisch automatisierungstechnische Kernkompetenzen erfordern und skizzieren für eine beispielhafte Problemstellung, den Umgang mit Änderungen in der physikalischen Umgebung, wie entsprechende Lösungen aussehen können.",
+      "url": "https://arxiv.org/abs/1409.0385v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stefan Kowalewski",
+        "Bernhard Rumpe",
+        "Andre Stollenwerk"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.0385v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hat guessing with proper colorings",
+      "snippet": "We initiate the study of the hat guessing number of a graph where the adversary is only allowed to provide a proper coloring of the graph. This is the largest number $q$ for which there is a guessing strategy on each vertex that only depends on its neighborhood, such that for every proper coloring of the graph with $q$ colors at least one vertex guesses its color correctly. In this variation, we prove that the hat guessing number of the complete graphs on $n$ vertices is $2n - 1$, which is roughly twice the classical hat guessing number of the complete graph. Our winning strategy is related to",
+      "full_text": "We initiate the study of the hat guessing number of a graph where the adversary is only allowed to provide a proper coloring of the graph. This is the largest number $q$ for which there is a guessing strategy on each vertex that only depends on its neighborhood, such that for every proper coloring of the graph with $q$ colors at least one vertex guesses its color correctly. In this variation, we prove that the hat guessing number of the complete graphs on $n$ vertices is $2n - 1$, which is roughly twice the classical hat guessing number of the complete graph. Our winning strategy is related to finding perfect matchings between the middle layers of the boolean poset of dimension $2n - 1$. We prove that the hat guessing number of all trees on $n \\geq 3$ vertices is equal to $4$. We derive general upper bounds in terms of the number of vertices, chromatic number, and maximum degree, and obtain improved bounds for book graphs. Using our results and an ILP formulation of the problem, we determine the exact hat guessing number for all graphs on at most $4$ vertices, give bounds on graphs on $5$ vertices, and suggest some open problems.",
+      "url": "https://arxiv.org/abs/2603.04909v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sam Adriaensen",
+        "Peter Bentley",
+        "Anurag Bishnoi",
+        "Wouter Cames van Batenburg",
+        "Michael Kreiger",
+        "Lars van der Kuil",
+        "Saptarshi Mandal",
+        "Anurag Ramachandran",
+        "James Tuite"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.04909v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weiche Landung auf dem Mars",
+      "snippet": "In the distant future, humans will surely fly to Mars. Even today, probes and vehicles are carrying out measurements on the surface of Mars. However, most landings on Mars cannot be carried out with parachutes alone. Instead, landing modules are deployed that use engines to reduce the speed to acceptable values. Compared to Earth, Mars exerts a lower force of attraction on the probes. However, its atmosphere is much thinner than that of Earth. With simple calculations and some simplifying assumptions, students calculate the speed of a Mars probe with a parachute. This allows them to realise th",
+      "full_text": "In the distant future, humans will surely fly to Mars. Even today, probes and vehicles are carrying out measurements on the surface of Mars. However, most landings on Mars cannot be carried out with parachutes alone. Instead, landing modules are deployed that use engines to reduce the speed to acceptable values. Compared to Earth, Mars exerts a lower force of attraction on the probes. However, its atmosphere is much thinner than that of Earth. With simple calculations and some simplifying assumptions, students calculate the speed of a Mars probe with a parachute. This allows them to realise that, due to the thin Mars atmosphere, the final speed does not permit a soft landing. Additional materials at: https://www.haus-der-astronomie.de/raum-fuer-bildung ----- In ferner Zukunft werden sicher Menschen zum Mars fliegen. Schon heute führen Sonden und Fahrzeuge auf der Marsoberfläche Messungen durch. Landungen können auf dem Mars jedoch meistens nicht alleine mit Fallschirmen durchgeführt werden. Stattdessen verwendet man Landemodule, die mit Triebwerken die Geschwindigkeit auf akzeptable Werte verringern. Im Vergleich zur Erde übt der Mars zwar eine geringere Anziehungskraft auf die Sonden aus. Jedoch ist seine Atmosphäre sehr viel dünner als die der Erde. Mit simplen Rechnungen und einigen vereinfachenden Annahmen berechnen Schülerinnen und Schüler die Geschwindigkeit einer Marssonde mit Fallschirm. Dadurch erkennen sie, dass aufgrund der dünnen Marsatmosphäre die Endgeschwindigkeit keine weiche Landung zulässt. Weitere Materialien unter: https://www.haus-der-astronomie.de/raum-fuer-bildung",
+      "url": "https://arxiv.org/abs/1912.05456v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.05456v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Simultaneous multicolour transit photometry of hot Jupiters HAT-P-19b, HAT-P-51b, HAT-P-55b, and HAT-P-65b",
+      "snippet": "Accurate physical parameters of exoplanet systems are essential for further exploration of planetary internal structure, atmospheres, and formation history. We aim to use simultaneous multicolour transit photometry to improve the estimation of transit parameters, to search for transit timing variations (TTVs), and to establish which of our targets should be prioritised for follow-up transmission spectroscopy. We performed time series photometric observations of 12 transits for the hot Jupiters HAT-P-19b, HAT-P-51b, HAT-P-55b, and HAT-P-65b using the simultaneous four-colour camera MuSCAT2 on t",
+      "full_text": "Accurate physical parameters of exoplanet systems are essential for further exploration of planetary internal structure, atmospheres, and formation history. We aim to use simultaneous multicolour transit photometry to improve the estimation of transit parameters, to search for transit timing variations (TTVs), and to establish which of our targets should be prioritised for follow-up transmission spectroscopy. We performed time series photometric observations of 12 transits for the hot Jupiters HAT-P-19b, HAT-P-51b, HAT-P-55b, and HAT-P-65b using the simultaneous four-colour camera MuSCAT2 on the Telescopio Carlos Sánchez. We collected 56 additional transit light curves from TESS photometry. To derive transit parameters, we modelled the MuSCAT2 light curves with Gaussian processes to account for correlated noise. To derive physical parameters, we performed EXOFASTv2 global fits to the available transit and radial velocity data sets, together with the Gaia DR3 parallax, isochrones, and spectral energy distributions. To assess the potential for atmospheric characterisation, we compared the multicolour transit depths with a flat line and a clear atmosphere model. We consistently refined the transit and physical parameters. We improved the orbital period and ephemeris estimates, and found no evidence for TTVs or orbital decay. The MuSCAT2 broadband transmission spectra of HAT-P-19b and HAT-P-65b are consistent with previously published low-resolution transmission spectra. We also found that, except for HAT-P-65b, the assumption of a planetary atmosphere can improve the fit to the MuSCAT2 data. In particular, we identified HAT-P-55b as a priority target among these four planets for further atmospheric studies using transmission spectroscopy.",
+      "url": "https://arxiv.org/abs/2401.03715v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Huiyi Kang",
+        "Guo Chen",
+        "Enric Palle",
+        "Felipe Murgas",
+        "Nestor Abreu Garcia",
+        "Jerome de Leon",
+        "Gareb Enoc",
+        "Emma Esparza-Borges",
+        "Izuru Fukuda",
+        "Akihiko Fukui",
+        "Daniel Galan",
+        "Yuya Hayashi",
+        "Keisuke Isogai",
+        "Taiki Kagetani",
+        "Kiyoe Kawauchi",
+        "Judith Korth",
+        "John Livingston",
+        "Rafael Luque",
+        "Yuehua Ma",
+        "Alberto Madrigal Aguado",
+        "Pedro Meni",
+        "Pilar Montañés-Rodríguez",
+        "Mori Mayuko",
+        "Sara Muñoz Torres",
+        "Norio Narita",
+        "Jaume Orell Miquel",
+        "Hannu Parviainen",
+        "Alberto Pelaez-Torres",
+        "Monika Stangret",
+        "Motohide Tamura",
+        "Noriharu Watanabe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-08",
+      "doi": "10.1093/mnras/stae072",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.03715v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "System description and first light-curves of HAT, an autonomous observatory for variability search",
+      "snippet": "Having been operational at Kitt Peak for more than a year, the prototype of the Hungarian Automated Telescope (HAT-1) has been used for all-sky variability search of the northern hemisphere. The small autonomous observatory is recording brightness of stars in the range of I~6--13m with a telephoto lens and its 9x9 degree field of view, yielding a data rate of ~10^6 photometric measurements per night. We give brief hardware and software description of the system, controlled by a single PC running RealTime Linux operating system. We overview site-specific details, and quantify the astrometric an",
+      "full_text": "Having been operational at Kitt Peak for more than a year, the prototype of the Hungarian Automated Telescope (HAT-1) has been used for all-sky variability search of the northern hemisphere. The small autonomous observatory is recording brightness of stars in the range of I~6--13m with a telephoto lens and its 9x9 degree field of view, yielding a data rate of ~10^6 photometric measurements per night. We give brief hardware and software description of the system, controlled by a single PC running RealTime Linux operating system. We overview site-specific details, and quantify the astrometric and photometric capabilities of HAT. As a demonstration of system performance we give a sample of 60 short period variables in a single selected field, all bright, with I < 13m, of which only 14 were known before. Depending on the observing strategy, search for extrasolar planet transits is also a feasible observing program. We conclude with a short discussion on future directions. Further information can be found at the HAT homepage: http://www-cfa.harvard.edu/~gbakos/HAT/",
+      "url": "https://arxiv.org/abs/astro-ph/0206001v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gaspar A. Bakos",
+        "Jozsef Lazar",
+        "Istvan Papp",
+        "Pal Sari",
+        "Elizabeth M. Green"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-05-31",
+      "doi": "10.1086/342382",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0206001v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

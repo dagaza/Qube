@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_es_web_def_heat_pump",
+  "path": "general_web",
+  "category": "definition",
+  "description": "",
+  "query_raw": "@[tool:internet] ¿Cómo funciona una bomba de calor?",
+  "query_clean": "¿Cómo funciona una bomba de calor?",
+  "retrieval_query": "¿Cómo funciona una bomba de calor?",
+  "standalone_question": "¿Cómo funciona una bomba de calor?",
+  "gold_subject": "bomba de calor",
+  "gold_facet": "funcionamiento",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:24:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "¿Cómo funciona una bomba de calor?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Bomba de calor: qué es, cómo funciona y beneficios | Endesa",
+      "snippet": "Descubre qué es una bomba de calor, cómo funciona, cuánto consume y cuáles son sus beneficios para ahorrar energía en calefacción y climatización.",
+      "url": "https://www.endesa.com/es/blog/blog-de-endesa/climatizacion/bombas-de-calor",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Qué es una bomba de calor y cómo funciona | Junkers Bosch",
+      "snippet": "Qué es, cómo funciona y por qué ahorrarás en tu factura ¿Te interesa instalar una bomba de calor pero aún tienes dudas sobre su funcionamiento? En Junkers Bosch, te proporcionamos respuestas a las preguntas más frecuentes, guías detalladas y pasos a seguir para comprender todos los aspectos esenciales de los sistemas de bomba de calor.",
+      "url": "https://www.bosch-homecomfort.com/es/es/conocimiento/aerotermia/bomba-de-calor/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bomba de calor: qué es, cómo funciona, tipos y rendimiento",
+      "snippet": "Bomba de calor: descubre cómo funciona, qué tipos existen, sus componentes, rendimiento y aplicaciones en calefacción, refrigeración y ACS.",
+      "url": "https://www.caloryfrio.com/calefaccion/bomba-de-calor/bomba-de-calor.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Funcionamiento de una bomba de calor | Junkers Bosch",
+      "snippet": "Descubre cómo funciona el sistema de climatización con bomba de calor. ¡Accede a nuestro artículo!",
+      "url": "https://www.bosch-homecomfort.com/es/es/conocimiento/aerotermia/como-funciona-una-bomba-de-calor/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "¿Qué es una Bomba de Calor y cómo funciona?",
+      "snippet": "Te explicamos de forma sencilla cómo funciona una bomba de calor, sus ventajas y cómo se utiliza para calefacción y refrigeración en casa.",
+      "url": "https://www.mitsubishielectric.es/aire-acondicionado/blog/aire-acondicionado-y-bomba-de-calor/que-es-una-bomba-de-calor-y-como-funciona/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Qué son y cómo funcionan las bombas de calor - WIRED",
+      "snippet": "Pero, ¿qué demonios es una bomba de calor y cómo funciona? Si te digo que transfiere el calor del exterior en un día helado de invierno para mantener un ambiente cálido, probablemente te surjan aún más preguntas: ¿cómo aprovecha el frío del exterior para elevar la temperatura del interior? No te preocupes, te lo explicaré.",
+      "url": "https://es.wired.com/articulos/que-son-y-como-funcionan-las-bombas-de-calor",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Funcionamiento de la bomba de calor: por qué y cuándo conviene - WOLF",
+      "snippet": "La bomba de calor es una solución energética cada vez más popular para la climatización doméstica, es decir, para calefacción y aire acondicionado. Pero ¿cómo funciona exactamente? En este artículo te explicamos el funcionamiento de la bomba de calor y por qué puede ser una solución eficiente y rentable con grandes ventajas.",
+      "url": "https://www.wolf.eu/es-es/guia/funcionamiento-bomba-de-calor",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bomba de calor - Wikipedia, la enciclopedia libre",
+      "snippet": "Al igual que en la máquina frigorífica, en la bomba de calor el ciclo más empleado es el Ciclo Rankine, ver también compresión de vapor, que funciona de idéntica forma que en aquella, utilizando los mismos refrigerantes, los mismos elementos y las mismas etapas de funcionamiento. Teniendo en cuenta que la misma máquina puede enfriar y calentar, parece coherente utilizar un solo aparato ...",
+      "url": "https://es.wikipedia.org/wiki/Bomba_de_calor",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

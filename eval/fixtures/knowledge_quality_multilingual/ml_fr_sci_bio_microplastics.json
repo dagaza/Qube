@@ -1,0 +1,481 @@
+{
+  "schema_version": 2,
+  "id": "ml_fr_sci_bio_microplastics",
+  "path": "scientific_evidence",
+  "category": "biomedical",
+  "description": "",
+  "query_raw": "@[tool:evidence] Quels sont les effets à long terme des microplastiques sur la santé humaine ?",
+  "query_clean": "Quels sont les effets à long terme des microplastiques sur la santé humaine ?",
+  "retrieval_query": "Quels sont les effets à long terme des microplastiques sur la santé humaine ?",
+  "standalone_question": "Quels sont les effets à long terme des microplastiques sur la santé humaine ?",
+  "gold_subject": "microplastiques",
+  "gold_facet": "effets sur la santé",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:38+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Quels sont les effets à long terme des microplastiques sur la santé humaine",
+      "crossref": "Quels sont les effets à long terme des microplastiques sur la santé humaine",
+      "arxiv": "Quels sont les effets à long terme des microplastiques sur la santé humaine"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Pollution des océans par les plastiques et les microplastiques",
+      "snippet": "Les comportements humains et l’utilisation intensive du plastique associés à une faible performance des systèmes de gestion ont engendré une accumulation massive de déchets plastiques dans le milieu marin où ils représentent 50 à 80 % de l’ensemble des déchets. Leur distribution, leurs comportements en mer, leur dégradation et leurs impacts découlent directement de leur composition et propriétés d’usage. Le présent article fait un bilan des connaissances et décrit les principaux enjeux scientifiques, environnementaux et socio-économiques, ainsi que les possibles solutions nécessaires à la gest",
+      "full_text": "Les comportements humains et l’utilisation intensive du plastique associés à une faible performance des systèmes de gestion ont engendré une accumulation massive de déchets plastiques dans le milieu marin où ils représentent 50 à 80 % de l’ensemble des déchets. Leur distribution, leurs comportements en mer, leur dégradation et leurs impacts découlent directement de leur composition et propriétés d’usage. Le présent article fait un bilan des connaissances et décrit les principaux enjeux scientifiques, environnementaux et socio-économiques, ainsi que les possibles solutions nécessaires à la gestion d’un problème environnemental devenu global.",
+      "url": "https://openalex.org/W2999329235",
+      "_adapter": "openalex",
+      "authors": [
+        "François Galgani",
+        "Stéphane Bruzaud",
+        "Guillaume Duflos",
+        "Pascale Fabre",
+        "Emmanuelle Gastaldi",
+        "Jeff Ghiglione",
+        "Régis Grimaud",
+        "Matthieu George",
+        "Arnaud Huvet",
+        "Fabienne Lagarde",
+        "Ika Paul-Pont",
+        "Alexandra ter Halle"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.51257/a-v1-bio9300",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplastiques et santé environnementale: identification des dangers environnementaux en Haïti",
+      "snippet": "Les microplastiques (MP) désignent toutes les particules de plastique d'une taille inférieure à 5 mm.Au cours des dernières décennies, plusieurs études ont mis en évidence l'impact des microplastiques (MP) sur les organismes vivants.En plus d'être eux-mêmes polluants, ces polymères synthétiques agissent également comme vecteurs pour le transport de divers types de produits chimiques dans les écosystèmes naturels.Les MP ont été détectés partout dans un large éventail de formes, de polymères, de tailles et de concentrations dans l'eau de mer, l'eau douce, les agroécosystèmes, les environnements ",
+      "full_text": "Les microplastiques (MP) désignent toutes les particules de plastique d'une taille inférieure à 5 mm.Au cours des dernières décennies, plusieurs études ont mis en évidence l'impact des microplastiques (MP) sur les organismes vivants.En plus d'être eux-mêmes polluants, ces polymères synthétiques agissent également comme vecteurs pour le transport de divers types de produits chimiques dans les écosystèmes naturels.Les MP ont été détectés partout dans un large éventail de formes, de polymères, de tailles et de concentrations dans l'eau de mer, l'eau douce, les agroécosystèmes, les environnements atmosphériques, alimentaires et aquatiques, eau potable, biote et autres endroits éloignés.Selon la Banque mondiale, plus de 80% des déchets marins dans le monde sont en plastique et la concentration de déchets sur les plages des Caraïbes est souvent élevée, avec une forte présence de plastiques à usage unique et de contenants alimentaires.Dans ses travaux, l'Organisation mondiale de la santé (OMS) propose une évaluation approfondie des microplastiques présents dans l'environnement et de leurs conséquences potentielles sur la santé humaine, suite à la publication d'une analyse de l'état de la recherche sur les microplastiques dans l'eau potable.Il appelle également à réduire la pollution plastique pour protéger l'environnement et réduire l'exposition humaine.En Haïti, la baie de Port-au-Prince est le réceptacle naturel de tous les effluents urbains générés par les activités humaines dans la zone métropolitaine.Ces eaux usées urbaines transportent les ordures ménagères, les boues des latrines à fosse et les eaux usées, les eaux usées industrielles qui contribuent largement à la pollution de la baie.Par ailleurs, 1 673 750 tonnes par an de déchets ménagers, dont 93 730 tonnes de déchets plastiques, ne sont pas collectées.Quels sont les dangers environnementaux représentés par les MP contenus dans ces déchets pour les organismes vivants dans les écosystèmes tropicaux exposés?Le but de cet article est: (i) de faire une revue bibliographique des propriétés physiques et chimiques, ainsi que du profil toxicologique des MP, (ii) d'identifier les dangers environnementaux associés aux MP contenus dans les déchets urbains dans la zone métropolitaine de Port-au-Prince.",
+      "url": "https://openalex.org/W4213409550",
+      "_adapter": "openalex",
+      "authors": [
+        "Daphenide ST-LOUIS",
+        "Ammcise Apply",
+        "Daphnée Michel",
+        "Évens Emmanuel"
+      ],
+      "venue": "HAL",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplastiques de l’aliment et au-delà : Quels besoins analytiques ?",
+      "snippet": "La recherche sur les microplastiques s’est largement développée sur la dernière décennie. Si la majorité des travaux s’est tout d’abord focalisée sur l’étude de l’impact sur l’environnement marin, c’est par le prisme de la sécurité sanitaire des produits de la pêche que j’ai étudié cette suite de contaminants. Le concept One Health - une seule santé, nous rappelle que santé de l’animal, de l’environnement et de l’être humain sont liées. Dans ce cadre, j’ai ainsi travaillé au-delà de mon domaine habituel de recherche avec des chercheurs spécialisés de l’environnement marin ainsi que de la santé",
+      "full_text": "La recherche sur les microplastiques s’est largement développée sur la dernière décennie. Si la majorité des travaux s’est tout d’abord focalisée sur l’étude de l’impact sur l’environnement marin, c’est par le prisme de la sécurité sanitaire des produits de la pêche que j’ai étudié cette suite de contaminants. Le concept One Health - une seule santé, nous rappelle que santé de l’animal, de l’environnement et de l’être humain sont liées. Dans ce cadre, j’ai ainsi travaillé au-delà de mon domaine habituel de recherche avec des chercheurs spécialisés de l’environnement marin ainsi que de la santé humaine, tant les questions posées en matière de contaminations par les microplastiques nécessitent une approche pluridisciplinaire. Ainsi, j’ai orienté mon travail de recherche principalement vers les méthodes d’extraction et d’identification des microplastiques dans un contexte d’harmonisation des pratiques afin d’estimer les niveaux d’exposition dans différentes matrices. En parallèle, j’ai également mené des travaux pour caractériser les additifs plastiques organiques présents dans les matières plastiques et participé à l’évaluation de l’impact des microplastiques et additifs chez l’être humain et l’animal. L’ensemble de ces thèmes est développé dans le cadre de ce travail en vue de l’obtention de mon habilitation à diriger des recherches.",
+      "url": "https://openalex.org/W4392636928",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexandre Dehaut"
+      ],
+      "venue": "HAL",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Exposition à la pollution plastique chez les oiseaux marins : des macroplastiques aux microplastiques",
+      "snippet": "Parmi les différents types de pollution, les débris anthropiques tels que les plastiques sont devenus une source majeure de préoccupation pour le fonctionnement des écosystèmes et la santé des organismes qui y vivent. L'objectif principal de cette thèse était de quantifier et de caractériser l'exposition aux débris anthropiques, dont le plastique, chez le goéland leucophée Larus michahellis dans le bassin méditerranéen occidental, afin de mieux comprendre son impact sur la santé, le succès reproducteur et la dynamique des populations de cesoiseaux marins. Nous avons examiné cette question à tr",
+      "full_text": "Parmi les différents types de pollution, les débris anthropiques tels que les plastiques sont devenus une source majeure de préoccupation pour le fonctionnement des écosystèmes et la santé des organismes qui y vivent. L'objectif principal de cette thèse était de quantifier et de caractériser l'exposition aux débris anthropiques, dont le plastique, chez le goéland leucophée Larus michahellis dans le bassin méditerranéen occidental, afin de mieux comprendre son impact sur la santé, le succès reproducteur et la dynamique des populations de cesoiseaux marins. Nous avons examiné cette question à travers trois approches : 1) l'étude de la variation de l'exposition au sein d'une colonie pendant la période de reproduction ; 2) l'étude de la variabilité spatiale et temporelle de l'exposition entre différentes colonies à l'échelle du bassin méditerranéen occidental ; 3) et enfin, la quantification des plastiques dans le tube digestif des goélands. Cette dernière approche a nécessité le développement d'un nouveau protocole de quantification des microplastiques (10μm à 1mm) au sein des tissus des vertébrés. Si la dépendance générale des goélands aux déchets anthropiques a été soulignée par nos résultats, une variation de l'exposition a été observée à la fois pendant la saison de reproduction et selon les colonies étudiées. Cette variation semble être principalement due au nombre de décharges et au pourcentage de couverture agricole autour des colonies. Si seuls quelques individus ont conservé des plastiques de plus de 1 mm dans leur tube digestif au moment de leur mort, la quasi-totalité d’entre eux présentait des microplastiques de petite taille. Une moyenne totale de 39,25 (± 30,60) mg de plastique a été trouvée dans le tube digestif des goélands, dont 8,45 (± 5,24) mg de petits microplastiques. Le travail exposé dans cette thèse représente un des premiers efforts pour quantifier et qualifier l'exposition des oiseaux méditerranéens aux plastiques et autres déchets. Il reste à présent beaucoup à faire pour comprendre l'impact de cette pollution sur la santé des individus, son lien avec d'autres facteurs de stress tels que les parasites, et le rôle des goélands dans la dissémination à plus grande échelle de ces polluants.",
+      "url": "https://openalex.org/W7151811234",
+      "_adapter": "openalex",
+      "authors": [
+        "Florence Droguet"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2023",
+      "doi": "10.70675/6968fe00zfd71z4e93za9d4zfe4a82435482",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Retour au sol des produits résiduaires organiques : des effets à la parcelle à la gestion territoriale",
+      "snippet": "Résumé : Le recyclage des produits résiduaires organiques (PRO) en agriculture est un des piliers de la bioéconomie et de l’agroécologie. Ce recyclage est une pratique ancienne et de nombreuses recherches ont documenté ses effets. Dans ce cadre, mes recherches ont visé à combler des manques de connaissance, comme sur les effets de PRO plus récents, digestats de méthanisation ou urinofertilisants, ainsi que sur les effets à long terme (>20 ans) de PRO plus classiques. Je m’intéresse plus particulièrement aux effets sur la dynamique du carbone et des nutriments (N notamment). Je m’appuie pour ce",
+      "full_text": "Résumé : Le recyclage des produits résiduaires organiques (PRO) en agriculture est un des piliers de la bioéconomie et de l’agroécologie. Ce recyclage est une pratique ancienne et de nombreuses recherches ont documenté ses effets. Dans ce cadre, mes recherches ont visé à combler des manques de connaissance, comme sur les effets de PRO plus récents, digestats de méthanisation ou urinofertilisants, ainsi que sur les effets à long terme (>20 ans) de PRO plus classiques. Je m’intéresse plus particulièrement aux effets sur la dynamique du carbone et des nutriments (N notamment). Je m’appuie pour cela sur les essais au champ, particulièrement ceux de longue durée du réseau SOERE-PRO. Mes recherches sont aussi axées sur la prédiction de ces effets par modélisation, à la fois pour aider au conseil agronomique et à la réalisation du bilan environnemental de la pratique. Dans la mesure du possible, j’essaie de considérer les impacts à l’amont du champ et d’adopter un cadre d’évaluation multicritère pour l’évaluation, au-delà des seuls effets sur le C et le N. Enfin, de nombreux enjeux liés à la gestion des PRO doivent être traités à l’échelle territoriale. Je tâche d’évaluer la pratique à cette échelle en considérant les logiques d’acteurs, la variabilité spatiale des gisements, des contextes pédoclimatiques et des systèmes de culture.Mon projet de recherche pour les années à venir s’inscrit dans la continuité. Je souhaite approfondir l’étude des effets des PRO en m’appuyant sur les essais au champ de longue durée, par exemple sur la dynamique du C et des nutriments en profondeur. Je souhaiterais également monter en généricité en systématisant l’étude conjointe de plusieurs sites. En parallèle, je souhaiterais développer deux axes dans ce projet de recherche, l’évaluation comparée de différentes bioénergies ou usages de la biomasse et l’insertion de la pratique du recyclage dans des systèmes de culture agroécologiques.",
+      "url": "https://openalex.org/W4406123803",
+      "_adapter": "openalex",
+      "authors": [
+        "Florent Levavasseur"
+      ],
+      "venue": "HAL",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "(Sur) Vivre en milieu agricole : approche systémique des effets sublétaux des pesticides sur l'état de santé de la perdrix grise (Perdix Perdix)",
+      "snippet": "Depuis plusieurs décennies, le déclin des oiseaux spécialistes des milieux agricoles anime le monde scientifique à travers une large documentation sur les causes et les conséquences de ce phénomène. Une des questions clefs porte sur la part de responsabilité des pesticides dans cette tendance, car les études menées jusqu’ici indiquent des relations de cause à effet sans pour autant identifier clairement les mécanismes sous-jacents. L'un des défis majeurs est donc de fournir des faits pertinents sur le plan biologique pour une meilleure évaluation des risques liés aux pesticides pour les oiseau",
+      "full_text": "Depuis plusieurs décennies, le déclin des oiseaux spécialistes des milieux agricoles anime le monde scientifique à travers une large documentation sur les causes et les conséquences de ce phénomène. Une des questions clefs porte sur la part de responsabilité des pesticides dans cette tendance, car les études menées jusqu’ici indiquent des relations de cause à effet sans pour autant identifier clairement les mécanismes sous-jacents. L'un des défis majeurs est donc de fournir des faits pertinents sur le plan biologique pour une meilleure évaluation des risques liés aux pesticides pour les oiseaux des champs. Ainsi, le but de cette thèse était d’appréhender les effet sublétaux des pesticides sur les traits d’histoire de vie de la perdrix grise (Perdix perdix) à la fois à l’aide d’expérimentations en conditions contrôlées mais aussi de suivi d’individus sauvages. Associée à la survie et à la reproduction, l’approche multi-trait réalisée ici a permis d’appréhender (1) les effets négatifs des pesticides sur plusieurs traits d’histoire de vie des perdrix, à la fois en captivité mais aussi in natura, (2) l’omniprésence de cocktails de pesticides dans le sang des oiseaux et leurs liens avec les effets sublétaux, (3) l’importance de prendre en compte les processus évolutifs dans les effets à long terme des pesticides en considérant les effets parentaux et la plasticité phénotypique des individus et enfin (4) la nécessité d’utiliser le biomonitoring des espèces sentinelles pour un meilleur suivi de la contamination des agroécosystèmes à l’échelle locale mais aussi comme outil de développement et de mise en place de zones refuges à l’exposition aux pesticides.",
+      "url": "https://openalex.org/W7151623000",
+      "_adapter": "openalex",
+      "authors": [
+        "Agathe Gaffard"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2023",
+      "doi": "10.70675/4ec1a3c5z1eadz4c8bzbc28z9d3b1ee1da45",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Source, transfert et devenir des microplastiques (MPs) en mer Méditerranée Nord-Occidentale",
+      "snippet": "Les déchets plastiques et les produits issus de leurs fragmentations (microplastiques ou « MP », <5mm) représentent une menace globale et persistante pour l'ensemble des écosystèmes marins, du fait de leur facilité d'ingestion par une grande diversité d'espèces marines. La mer Méditerranée, de part sa nature semi-fermée et son littoral anthropisé, est très impactée par cette pollution. Cette thèse a pour objectif de mieux comprendre l'origine et le devenir des MP en mer, et ce, par la mise en place d'une stratégie d’échantillonnage le long du continuum terre-mer, i.e. des sources continentales",
+      "full_text": "Les déchets plastiques et les produits issus de leurs fragmentations (microplastiques ou « MP », <5mm) représentent une menace globale et persistante pour l'ensemble des écosystèmes marins, du fait de leur facilité d'ingestion par une grande diversité d'espèces marines. La mer Méditerranée, de part sa nature semi-fermée et son littoral anthropisé, est très impactée par cette pollution. Cette thèse a pour objectif de mieux comprendre l'origine et le devenir des MP en mer, et ce, par la mise en place d'une stratégie d’échantillonnage le long du continuum terre-mer, i.e. des sources continentales aux récepteurs marins finaux. Cette approche holistique a été appliquée à l'échelle locale du golfe du Lion (Nord-Ouest de la Méditerranée) à l’ensemble des compartiments côtiers. Les MP ont été retrouvés dans toutes les matrices étudiées (eau, sédiment, dépôtatmosphérique et tissus biologiques) dans des quantités très variables à la fois dans les compartiments et entre les compartiments. Aucune sélection qualitative (forme, taille, polymère et couleur) majeure ne semble s'opérer lors du transfert des MP d'un compartiment à l'autre, et la majorité des MP sont des fibres. Quantitativement, la concentration des MP varie à des échelles temporelles et spatiales très courtes (<1 heure et <1 kilomètre). Si aucune relation claire entre les concentrations en MP et les forçages environnementaux (e.g. précipitation, débit des fleuves, vents, etc.) n'a été observée, les événements de précipitation semblent influencer grandement les quantités de MP transférées entre les compartiments. En extrapolant nos résultats aux bassins-versants du golfe du Lion, 30 ± 20 tonnes de MP se déposeraient via l'atmosphère sur les zones urbainescôtières et 7 ± 10 tonnes de MP seraient transportées par les fleuves vers la Méditerranée, chaque année. L'extrapolation des quantités de MP dans les compartiments marins, semble indiquer que la surface de la mer et les plages ne sont que des compartiments transitoires (< 1 tonne), tandis que les sédiments et la colonne d'eau sont potentiellement plus impactés (jusqu'à 350 tonnes pour les sédiments). De nouvelles données sont nécessaires pour la colonne d'eau et les sédiments pourconfirmer cette hypothèse, mais les résultats laissent penser qu'ils pourraient avoir un rôle majeur dans le stockage des MP.",
+      "url": "https://openalex.org/W7148963924",
+      "_adapter": "openalex",
+      "authors": [
+        "Mel Constant"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2018",
+      "doi": "10.70675/6f77fcdcza28cz43a9z99a7z7886fa3bfc39",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact des micro-plastiques sur la santé humaine en Républiques Démocratique du Congo: cas de la Ville de Kinshasa",
+      "snippet": "This article provides a synthesis of current knowledge on the impact of microplastics on human health in the city of Kinshasa, with particular emphasis on available data from the Democratic Republic of the Congo (DRC). The study is based on a critical review of existing scientific literature on microplastic contamination in Africa, and more specifically in the DRC, as well as on the formulation of recommendations aimed at guiding future research and public health policies. The results indicate that microplastics, defined as plastic particles smaller than 5 mm, represent an emerging threat to h",
+      "full_text": "This article provides a synthesis of current knowledge on the impact of microplastics on human health in the city of Kinshasa, with particular emphasis on available data from the Democratic Republic of the Congo (DRC). The study is based on a critical review of existing scientific literature on microplastic contamination in Africa, and more specifically in the DRC, as well as on the formulation of recommendations aimed at guiding future research and public health policies. The results indicate that microplastics, defined as plastic particles smaller than 5 mm, represent an emerging threat to human health. In Kinshasa, their increasing presence in the environment, particularly in urban rivers, is a major concern. Ingestion through food and beverages, as well as inhalation of airborne particles, constitute the main exposure pathways for the population. In this context, strengthening plastic waste management systems and improving environmental and public health policies are urgent and essential measures in the DRC.",
+      "url": "https://openalex.org/W7128525503",
+      "_adapter": "openalex",
+      "authors": [
+        "MAYUWA KABENGELE Didine",
+        "Kambale Itanda R.",
+        "Kanku Jean Marie",
+        "Bibomba Hortense",
+        "Wembo Said L."
+      ],
+      "venue": "Revue Internationale de la Recherche Scientifique (Revue-IRS)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.18596323",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplastiques, nanoplastiques : quels effets sur la santé ?",
+      "snippet": "Microplastiques, nanoplastiques : quels effets sur la santé ?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aak.gtuyah34a",
+      "_adapter": "crossref",
+      "authors": [
+        "Mathilde Body-Malapel"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aak.gtuyah34a",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quels sont les effets du bruit des avions sur notre santé ?",
+      "snippet": "Quels sont les effets du bruit des avions sur notre santé ?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aak.j54dj5ym9",
+      "_adapter": "crossref",
+      "authors": [
+        "Anne-Sophie Evrard",
+        "Bernard Laumon"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aak.j54dj5ym9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "[b]Sucrose,[/b] glucose, fructose : quels sont les effets des sucres sur la santé métabolique ?",
+      "snippet": "[b]Sucrose,[/b] glucose, fructose : quels sont les effets des sucres sur la santé métabolique ?",
+      "full_text": null,
+      "url": "https://doi.org/10.53738/revmed.2012.8.331.0513",
+      "_adapter": "crossref",
+      "authors": [
+        "Christel Tran",
+        "Luc Tappy"
+      ],
+      "venue": "Revue Médicale Suisse",
+      "publication_date": "2012",
+      "doi": "10.53738/revmed.2012.8.331.0513",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implantation de la rotation : quels sont les enjeux ? Quelles sont les balises ?",
+      "snippet": "Implantation de la rotation : quels sont les enjeux ? Quelles sont les balises ?",
+      "full_text": null,
+      "url": "https://doi.org/10.4000/pistes.3318",
+      "_adapter": "crossref",
+      "authors": [
+        "Nicole Vézina"
+      ],
+      "venue": "Perspectives interdisciplinaires sur le travail et la santé",
+      "publication_date": "2003",
+      "doi": "10.4000/pistes.3318",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Les effets à long terme des conditions de travail sur la santé",
+      "snippet": "Les effets à long terme des conditions de travail sur la santé",
+      "full_text": null,
+      "url": "https://doi.org/10.3917/gs.045.0071",
+      "_adapter": "crossref",
+      "authors": [
+        "Jean-Jacques Bled"
+      ],
+      "venue": "Gérontologie et société",
+      "publication_date": "1988",
+      "doi": "10.3917/gs.045.0071",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Chapitre 10. Quels sont les effets, positifs et négatifs, d’une antibiothérapie distribuée de façon extensive, sur les autres pathologies et sur l’état de santé des populations qui y sont soumises ?",
+      "snippet": "Chapitre 10. Quels sont les effets, positifs et négatifs, d’une antibiothérapie distribuée de façon extensive, sur les autres pathologies et sur l’état de santé des populations qui y sont soumises ?",
+      "full_text": null,
+      "url": "https://doi.org/10.4000/books.irdeditions.5107",
+      "_adapter": "crossref",
+      "authors": [
+        "Jeanne Orfila"
+      ],
+      "venue": "Lutte contre le trachome en Afrique subsaharienne",
+      "publication_date": "2006",
+      "doi": "10.4000/books.irdeditions.5107",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quels sont les effets de l’hétérogénéité sociale sur la qualité des institutions et des politiques publiques ?",
+      "snippet": "Quels sont les effets de l’hétérogénéité sociale sur la qualité des institutions et des politiques publiques ?",
+      "full_text": null,
+      "url": "https://doi.org/10.3917/rce.018.0199",
+      "_adapter": "crossref",
+      "authors": [
+        "Antoine Imberti"
+      ],
+      "venue": "Regards croisés sur l'économie",
+      "publication_date": "2016",
+      "doi": "10.3917/rce.018.0199",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Résumé des considérations du rapport des groupes d'experts de l'OCDE sur la toxicologie à court et à long terme",
+      "snippet": "Résumé des considérations du rapport des groupes d'experts de l'OCDE sur la toxicologie à court et à long terme",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/9789264040106-fr",
+      "_adapter": "crossref",
+      "authors": [
+        "OCDE"
+      ],
+      "venue": "Lignes directrices de l'OCDE pour les essais de produits chimiques, Section 4",
+      "publication_date": "2006",
+      "doi": "10.1787/9789264040106-fr",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

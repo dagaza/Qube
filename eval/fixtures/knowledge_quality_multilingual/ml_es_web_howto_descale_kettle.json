@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_es_web_howto_descale_kettle",
+  "path": "general_web",
+  "category": "how_to",
+  "description": "",
+  "query_raw": "@[tool:internet] ¿Cómo descalcifico un hervidor eléctrico con vinagre?",
+  "query_clean": "¿Cómo descalcifico un hervidor eléctrico con vinagre?",
+  "retrieval_query": "¿Cómo descalcifico un hervidor eléctrico con vinagre?",
+  "standalone_question": "¿Cómo descalcifico un hervidor eléctrico con vinagre?",
+  "gold_subject": "hervidor eléctrico",
+  "gold_facet": "descalcificación",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:49:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "¿Cómo descalcifico un hervidor eléctrico con vinagre?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Cómo limpiar y descalcificar el hervidor de agua en 4 pasos - Mejor con ...",
+      "snippet": "¿Sientes un sabor metálico en tu café o demora más en hervir el agua? La responsable puede ser la acumulación de cal. Despídete de ella con el uso de vinagre blanco. ¿Te levantaste a preparar el café matutino y notaste una capa blanca en el interior de tu hervidor de agua eléctrico?",
+      "url": "https://mejorconsalud.as.com/lifestyle/consejos-hogar/como-limpiar-un-hervidor-de-agua-electrico/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo Limpiar un Hervidor de Agua: Guía de Descalcificación",
+      "snippet": "Descubre cómo limpiar un hervidor de agua con vinagre, limón, bicarbonato o ácido cítrico. Guía completa para descalcificar y mantenimiento.",
+      "url": "https://www.moulinex.es/Hervidores/limpiar-hervidor-de-agua",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo descalcificar un hervidor eléctrico paso a paso",
+      "snippet": "Aprende a descalcificar un hervidor eléctrico con vinagre o ácido cítrico, además de sencillos consejos de mantenimiento que eliminan la cal y alargan la vida de tu hervidor.",
+      "url": "https://kitchenaidshops.com/es-ES/blog/how-to-descale-electric-kettle-step-by-step",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo limpiar un hervidor de agua eléctrico con vinagre",
+      "snippet": "Aquí puede aprender cómo descalcificar y limpiar un hervidor de agua eléctrico con vinagre y las mejores prácticas.",
+      "url": "https://sweetvidahome.com/es/como-limpiar-un-hervidor-de-agua/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo descalcificar un hervidor eléctrico de forma segura | Yozcoffee",
+      "snippet": "Cómo descalcificar un hervidor eléctrico con ácido cítrico o vinagre: proporciones habituales, una lista de comprobación de 8 pasos, pasos de enjuague y soluciones que protegen la base y el interior.",
+      "url": "https://yozcoffee.com/es-es/blogs/coffee-journal/how-to-descale-electric-kettle",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Descalcifica tu hervidor con vinagre blanco: guía rápida y efectiva",
+      "snippet": "Cómo Descalcificar Tu Hervidor con Vinagre Blanco Mantener limpio tu hervidor eléctrico es clave para que funcione bien y dure más tiempo. Si tienes un hervidor Kulz, como el modelo KUWK12GLASS, seguro que has notado que con el tiempo se acumulan depósitos minerales por el tipo de agua que usas.",
+      "url": "https://normaldeticul.com/descalcifica-tu-hervidor-con-vinagre-blanco-guia-rapida-y-efectiva/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo descalcificar un hervidor - howmigo.com",
+      "snippet": "Descalcifica el hervidor de forma segura con un producto aprobado, la dilución correcta y un buen aclarado. Vinagre solo si está permitido.",
+      "url": "https://howmigo.com/es/guides/descalcificar-hervidor",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cómo limpiar y descalcificar un hervidor eléctrico para",
+      "snippet": "Respuesta rápida Para limpiar y descalcificar su hervidor eléctrico, use una solución simple de vinagre o ácido cítrico para disolver la cal, luego enjuague bien. Un mantenimiento regular mantiene el agua con un sabor fresco y su hervidor funcionando de manera eficiente. Por qué es importante descalcificar para el sabor Los depósitos minerales del agua dura, comúnmente llamados cal, se ...",
+      "url": "https://kitchenaidshops.com/es-ES/blog/how-to-clean-and-descale-an-electric-kettle-for-better-taste",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

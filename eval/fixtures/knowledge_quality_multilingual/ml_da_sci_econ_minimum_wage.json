@@ -1,0 +1,366 @@
+{
+  "schema_version": 2,
+  "id": "ml_da_sci_econ_minimum_wage",
+  "path": "scientific_evidence",
+  "category": "physical_econ",
+  "description": "",
+  "query_raw": "@[tool:evidence] Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen?",
+  "query_clean": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen?",
+  "retrieval_query": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen?",
+  "standalone_question": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen?",
+  "gold_subject": "mindsteløn",
+  "gold_facet": "effekter på beskæftigelsen",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:13:01+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen",
+      "crossref": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen",
+      "arxiv": "Hvilken effekt har stigninger i mindstelønnen på beskæftigelsen"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Snævre forligsmuligheder på et presset arbejdsmarked:Der er nok en gang udsigt til historisk lave lønstigninger. Men hvis ikke løn, hvad kan de faglige organisationer så få i forhandlingerne?",
+      "snippet": "Der er ligesom ved overenskomstfornyelsen på det private arbejdsmarked i 2010 udsigt til nok en runde med historisk lave lønstigninger. Store jobtab på det private arbejdsmarked og beskedne forventninger til de kommende års vækst, har skabt et stramt fokus på en fortsat forbedring af konkurrenceevnen. På lønmodtagersiden anerkender man den økonomiske og konkurrencemæssige udfordring, men understreger samtidig at målet er at sikre reallønnen. Dette notat gennemgår optakten til de overenskomstforhandlinger på det private arbejdsmarked, der formelt går i gang umiddelbart efter nytår. Ud over kris",
+      "full_text": "Der er ligesom ved overenskomstfornyelsen på det private arbejdsmarked i 2010 udsigt til nok en runde med historisk lave lønstigninger. Store jobtab på det private arbejdsmarked og beskedne forventninger til de kommende års vækst, har skabt et stramt fokus på en fortsat forbedring af konkurrenceevnen. På lønmodtagersiden anerkender man den økonomiske og konkurrencemæssige udfordring, men understreger samtidig at målet er at sikre reallønnen. Dette notat gennemgår optakten til de overenskomstforhandlinger på det private arbejdsmarked, der formelt går i gang umiddelbart efter nytår. Ud over krisen har optakten til de kommende forhandlinger været præget af udmeldinger og diskussion om trepartsforhandlinger; om hvornår de skal igangsættes, og hvad der skal forhandles om. Yderligere kom den nye S-SF-R-regerings finanslov også til at inddrage emner, som ellers har været nævnt i forbindelse med kommende trepartsforhandlinger. Dette gennemgås i notatet. Herefter er fokus i notatet rettet mod de temaer, som ud over lønudviklingen er blevet fremført særligt af de faglige organisationer op til forhandlingsstarten. Endvidere beskrives væsentlige forhold i relationerne mellem de forhandlende organisationer, og de forholdsvis snævre forligsmuligheder, som tegner sig i den aktuelle situation, bliver afslutningsvis opridset.",
+      "url": "https://openalex.org/W4412266560",
+      "_adapter": "openalex",
+      "authors": [
+        "Søren Kaj Andersen"
+      ],
+      "venue": "Research at the University of Copenhagen (University of Copenhagen)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Den statslige arbejdsmarkedspolitik i krisen",
+      "snippet": "Bo Elling Nielsen: STAT OG ARBEJDSMARKED.En analyse af den statslige arbejdsmarkedspolitik i Danmark 1950-1974.Kurasje 1977.Ligesom denne bog er den følgende fremstilling på flere punkter mangelfuld og præsenteres ikke som nogen egentlig analyse, men snarere som en fremstilling af den faktisk førte statslige arbejdsmarkedspolitik siden krisens gennemslag i 1974.Den er således ikke baseret på en empirisk analyse, totalkapitalistisk og branchemæssigt, af kapitalens akkumulationsproces i krisen og dermed ej heller af kampbetingelserne og de faktisk førte kampe, som har fundet sted under det hidti",
+      "full_text": "Bo Elling Nielsen: STAT OG ARBEJDSMARKED.En analyse af den statslige arbejdsmarkedspolitik i Danmark 1950-1974.Kurasje 1977.Ligesom denne bog er den følgende fremstilling på flere punkter mangelfuld og præsenteres ikke som nogen egentlig analyse, men snarere som en fremstilling af den faktisk førte statslige arbejdsmarkedspolitik siden krisens gennemslag i 1974.Den er således ikke baseret på en empirisk analyse, totalkapitalistisk og branchemæssigt, af kapitalens akkumulationsproces i krisen og dermed ej heller af kampbetingelserne og de faktisk førte kampe, som har fundet sted under det hidtidige kriseforløb, og som har været afgørende for den statslige politiks udformning og gennemsættelsesmuligheder. Artiklen er skrevet i januar 1978.",
+      "url": "https://openalex.org/W2235251318",
+      "_adapter": "openalex",
+      "authors": [
+        "Bo Elling Nielsen"
+      ],
+      "venue": "Kurasje",
+      "publication_date": "1978",
+      "doi": "10.22439/kur1819783715",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Produktivitet 2021:Rapport fra Produktivitetsrådet",
+      "snippet": "ProduktivitetsrådFormandskabet for De Økonomiske Råd er udpeget til at være produktivitetsråd fra 1. januar 2017.Produktivitetsrådet skal årligt overvåge produktivitetsudviklingen i dansk økonomi, analysere faktorer bag udviklingen i produktivitet og konkurrenceevne, komme med konkrete anbefalinger, der kan styrke den danske produktivitetsudvikling, og foretage effektvurderinger af produktivitetsfremmende tiltag. De Økonomiske RådDe Økonomiske Råd ledes af et formandskab, der består af fire uafhængige økonomer.Det Økonomiske Råd blev oprettet i 1962 og har til opgave \"at følge landets økonomis",
+      "full_text": "ProduktivitetsrådFormandskabet for De Økonomiske Råd er udpeget til at være produktivitetsråd fra 1. januar 2017.Produktivitetsrådet skal årligt overvåge produktivitetsudviklingen i dansk økonomi, analysere faktorer bag udviklingen i produktivitet og konkurrenceevne, komme med konkrete anbefalinger, der kan styrke den danske produktivitetsudvikling, og foretage effektvurderinger af produktivitetsfremmende tiltag. De Økonomiske RådDe Økonomiske Råd ledes af et formandskab, der består af fire uafhængige økonomer.Det Økonomiske Råd blev oprettet i 1962 og har til opgave \"at følge landets økonomiske udvikling og belyse de langsigtede udviklingsperspektiver samt at bidrage til at samordne de forskellige økonomiske interesser\".Det Miljøøkonomiske Råd blev oprettet i 2007 og har til opgave \"at belyse samspillet mellem økonomi og miljø samt effektiviteten i miljøindsatsen\".Formandskabet skal derudover årligt vurdere holdbarheden af de offentlige finanser, vurdere om de vedtagne udgiftslofter er afstemt med de finanspolitiske målsætninger samt vurdere om udgiftslofterne overholdes.Formandskabet skal endvidere årligt overvåge produktivitetsudviklingen med analyser og komme med konkrete anbefalinger.Loven om De Økonomiske Råd er senest revideret i forbindelse med vedtagelse af lovforslag L 118 den 2. marts 2021.Den seneste lovændring indebærer, at De Økonomiske Råds formandskab skal efterse de regneprincipper og -metoder, som anvendes af ministerierne.Loven kan ses på De Økonomiske Råds hjemmeside",
+      "url": "https://openalex.org/W7209940060",
+      "_adapter": "openalex",
+      "authors": [
+        "Carl‐Johan Dalgaard",
+        "Nabanita Datta-Gupta",
+        "Lars Gårn Hansen",
+        "Jakob Roland Munch"
+      ],
+      "venue": "Research at the University of Copenhagen (University of Copenhagen)",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nordiske erfaringer med løndannelse",
+      "snippet": "Nordiske erfaringer med løndannelse",
+      "full_text": null,
+      "url": "https://openalex.org/W7113355085",
+      "_adapter": "openalex",
+      "authors": [
+        "Laust Høgedahl",
+        "Jonker-Hoffrén, Paul",
+        "Kjellström, Christian",
+        "Nergaard, Kristine"
+      ],
+      "venue": "VBN Forskningsportal (Aalborg Universitet)",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvilken nytte har vi av modell?",
+      "snippet": "Hvilken nytte har vi av modell?",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/fokus.51.4.2",
+      "_adapter": "crossref",
+      "authors": [
+        "Terje Tilden"
+      ],
+      "venue": "Fokus på familien",
+      "publication_date": "2023",
+      "doi": "10.18261/fokus.51.4.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hvilken innvirkning har barnehagens fysiske utemiljø på barns lek og de ansattes pedagogiske praksis i uterommet.",
+      "snippet": "English abstract: The main objective of this study was to explore children’s activities on preschool playgrounds, and how different playground features (topography, equipment, size, location etc.) affected children's play. The study aimed to contribute with knowledge on how outdoor environments encourage different kinds of play and learning for preschool children. The data collection was based on the methodology of \"mosaic approach\", which is a multi-method focusing on children’s perspectives (Clark &amp; Moss, 2001; Clark &amp; Moss, 2005; Clark, 2010), using observations, guided tours, child",
+      "full_text": "English abstract: The main objective of this study was to explore children’s activities on preschool playgrounds, and how different playground features (topography, equipment, size, location etc.) affected children's play. The study aimed to contribute with knowledge on how outdoor environments encourage different kinds of play and learning for preschool children. The data collection was based on the methodology of \"mosaic approach\", which is a multi-method focusing on children’s perspectives (Clark &amp; Moss, 2001; Clark &amp; Moss, 2005; Clark, 2010), using observations, guided tours, children’s drawings and interviews. The results show that pre-defined play equipment is of less meaning for the preschool children in this study. They preferred varied and unpredictable environments with possibilities to create their own play based on undefined elements such as sticks, stones and branche.English abstract: The main objective of this study was to explore children’s activities on preschool playgrounds, and how different playground features (topography, equipment, size, location etc.) affected children's play. The study aimed to contribute with knowledge on how outdoor environments encourage different kinds of play and learning for preschool children. The data collection was based on the methodology of \"mosaic approach\", which is a multi-method focusing on children’s perspectives (Clark &amp; Moss, 2001; Clark &amp; Moss, 2005; Clark, 2010), using observations, guided tours, children’s drawings and interviews. The results show that pre-defined play equipment is of less meaning for the preschool children in this study. They preferred varied and unpredictable environments with possibilities to create their own play based on undefined elements such as sticks, stones and branches",
+      "url": "https://doi.org/10.7577/nbf.1430",
+      "_adapter": "crossref",
+      "authors": [
+        "Trond Løge Hagen"
+      ],
+      "venue": "Nordisk barnehageforskning",
+      "publication_date": "2015",
+      "doi": "10.7577/nbf.1430",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Utviklingen på arbeidsmarkedet: Hvilken betydning har konjunkturer for Nav?",
+      "snippet": "Utviklingen på arbeidsmarkedet: Hvilken betydning har konjunkturer for Nav?",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/9788294167272-26-03",
+      "_adapter": "crossref",
+      "authors": [
+        "Johannes Sørbø",
+        "Audun Gjerde"
+      ],
+      "venue": "Velferdsstaten og 20 år med Nav",
+      "publication_date": "2026",
+      "doi": "10.18261/9788294167272-26-03",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Interfolierat och blockindelat lärande har olika effekt på hur väl elever minns begrepp",
+      "snippet": "Vid undervisning om begrepp kan lärare strukturera innehållet på olika sätt. Till exempel kan interfolierat lärande lyfta fram hur en egenskap skiljer sig åt mellan olika begrepp. Blockindelat lärande kan istället visa olika egenskaper hos ett begrepp i taget. En studie visar vissa skillnader mellan de två sätten att strukturera materialet, men resultaten tyder också på att effekten kan variera beroende på elevernas förmåga att skifta uppmärksamhet.",
+      "full_text": "Vid undervisning om begrepp kan lärare strukturera innehållet på olika sätt. Till exempel kan interfolierat lärande lyfta fram hur en egenskap skiljer sig åt mellan olika begrepp. Blockindelat lärande kan istället visa olika egenskaper hos ett begrepp i taget. En studie visar vissa skillnader mellan de två sätten att strukturera materialet, men resultaten tyder också på att effekten kan variera beroende på elevernas förmåga att skifta uppmärksamhet.",
+      "url": "https://doi.org/10.3384/atena.2026.6550",
+      "_adapter": "crossref",
+      "authors": [
+        "Paul Clucas"
+      ],
+      "venue": "ATENA Didaktik",
+      "publication_date": "2026",
+      "doi": "10.3384/atena.2026.6550",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Samtaler med fedre – Hvilken betydning har kjønn for fedres møte med psykisk helsevern for barn og unge?",
+      "snippet": "Samtaler med fedre – Hvilken betydning har kjønn for fedres møte med psykisk helsevern for barn og unge?",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/issn0807-7487-2005-02-02",
+      "_adapter": "crossref",
+      "authors": [
+        "Tor Fjeldstad"
+      ],
+      "venue": "Fokus på familien",
+      "publication_date": "2005",
+      "doi": "10.18261/issn0807-7487-2005-02-02",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Utholdenhetstrening har effekt på mange organer",
+      "snippet": "Utholdenhetstrening har effekt på mange organer",
+      "full_text": null,
+      "url": "https://doi.org/10.4045/tidsskr.24.0293",
+      "_adapter": "crossref",
+      "authors": [
+        "Haakon B. Benestad"
+      ],
+      "venue": "Tidsskrift for Den norske legeforening",
+      "publication_date": "2024",
+      "doi": "10.4045/tidsskr.24.0293",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Innføring av studentaktive arbeidsformer i seminarundervisningen. Hvilken betydning har dette på læringsutbyttet og klassemiljøet?",
+      "snippet": "I denne studien ønsket vi å undersøke hvordan innføring av studentaktive læringsformer i seminarundervisningen påvirket det faglige læringsutbyttet og klassemiljøet i STEM-fag (science, technology, engineering and mathematics). Et randomisert kontrollert studie ble gjennomført i seminarundervisningen i to innføringsemner i fysikk og kjemi ved xxx. I emnene fulgte halvparten av studentene seminarundervisning med studentaktive arbeidsformer, og resterende studenter fulgte seminarer med lærersentrert undervisning. Studentene ble gitt kunnskapstester og spørreundersøkelser både ved semesterstart o",
+      "full_text": "I denne studien ønsket vi å undersøke hvordan innføring av studentaktive læringsformer i seminarundervisningen påvirket det faglige læringsutbyttet og klassemiljøet i STEM-fag (science, technology, engineering and mathematics). Et randomisert kontrollert studie ble gjennomført i seminarundervisningen i to innføringsemner i fysikk og kjemi ved xxx. I emnene fulgte halvparten av studentene seminarundervisning med studentaktive arbeidsformer, og resterende studenter fulgte seminarer med lærersentrert undervisning. Studentene ble gitt kunnskapstester og spørreundersøkelser både ved semesterstart og før eksamen, i tillegg til at eksamensresultatet ble innhentet. Det ble også gjennomført et fokusgruppeintervju av seminarlærerne som underviste på studentaktive seminar.Våre funn viser at både studenter og seminarlærere var fornøyde med omlegging til studentaktiv undervisning. Fra både student- og lærerperspektiv ble det begrunnet med at læringsaktivitetene la til rette for en god faglig diskusjon og skapte engasjement. Studentene var veldig positive til gruppediskusjon rundt grunnleggende faglige begreper, og uttrykte et høyt selvopplevd læringsutbytte fra slike aktiviteter. Vi fant at i fysikk fikk studentene som fulgte studentaktive seminarer en gjennomsnittlig 0,36 bedre karakter på eksamen enn kontrollgruppen, med samme observerte tendens på kunnskapstestene. I kjemi var både eksamenskarakter og resultat fra kunnskapstestene omtrent like mellom studentgruppene. Datamateriale viser at både studenter og lærere mente omlegging til studentaktive seminarer førte til et bedre klassemiljø for studentene. For å bedre kvaliteten på seminarundervisning i høyere utdanning, ser vi fra vårt materiale betydningen av opplæring og oppfølging av undervisere.",
+      "url": "https://doi.org/10.5324/njsteme.v2i1.2346",
+      "_adapter": "crossref",
+      "authors": [
+        "Kjell Øystein Netland",
+        "Annfrid Sivertsen",
+        "Magne Olufsen"
+      ],
+      "venue": "Nordic Journal of STEM Education",
+      "publication_date": "2019",
+      "doi": "10.5324/njsteme.v2i1.2346",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Har vegetarisk kosthold en effekt på blodtrykk?",
+      "snippet": "Har vegetarisk kosthold en effekt på blodtrykk?",
+      "full_text": null,
+      "url": "https://doi.org/10.18261/ntfe.13.4.2",
+      "_adapter": "crossref",
+      "authors": [
+        "Ine Schillinger"
+      ],
+      "venue": "Norsk tidsskrift for ernæring",
+      "publication_date": "2015",
+      "doi": "10.18261/ntfe.13.4.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

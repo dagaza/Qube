@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_zh_web_howto_descale_kettle",
+  "path": "general_web",
+  "category": "how_to",
+  "description": "",
+  "query_raw": "@[tool:internet] 如何用醋给电热水壶除垢？",
+  "query_clean": "如何用醋给电热水壶除垢？",
+  "retrieval_query": "如何用醋给电热水壶除垢？",
+  "standalone_question": "如何用醋给电热水壶除垢？",
+  "gold_subject": "电热水壶",
+  "gold_facet": "除垢",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:59:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "如何用醋给电热水壶除垢？"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "白醋除电水壶水垢的正确方法 - 今日头条",
+      "snippet": "几乎每个家庭的厨房，都会常备一把电热水壶。早上烧开水泡茶、冲奶粉，日常喝水、做饭都离不开它。用的时间久了，水壶内壁、壶底加热盘上，会慢慢长出一层白白厚厚的水垢，轻的是薄薄一层白膜，严重的会结成硬块，用手抠都很难抠下来。 很多人都知道白醋能除水垢，随手往水壶里倒点 ...",
+      "url": "https://www.toutiao.com/article/7663174251540726291/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "恒温壶水垢如何快速去除?用白醋泡多久合适?白醋去水垢的正确方法 - 今日头条",
+      "snippet": "热水浸泡法 （性价比最高，多数人推荐） 先把白醋+水混合，倒入壶里，再用热水冲入或直接加热到60-80℃左右，关机静置。 3. 煮沸+静置法 （速度最快，但操作需谨慎） 把白醋水直接加热到沸腾，然后断电静置。 三、用白醋泡多久合适？ 不同情况下的浸泡 ...",
+      "url": "https://www.toutiao.com/article/7605029632022217222/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "怎样用白醋去电水壶里的水垢？ - 知乎",
+      "snippet": "对于已积满了水垢的旧水壶，用以上方法煮一二次后，不仅原来的水垢会逐渐脱落，并能起到防止再积水垢的作用。 小苏打除水垢 一般电水壶加热盘都是铝制的，在电热水壶烧水时，很容易形成水垢，一般我们可以放1小匙小苏打，烧沸几分钟，水垢即除。",
+      "url": "https://www.zhihu.com/question/52517946",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3种方法来清洁电热水壶 - zh.wikihow.com",
+      "snippet": "水壶内部的顽固污垢可以用醋或柠檬汁与水的溶液，或者小苏打去除，而水壶外壳也要擦拭干净。 配制醋水溶液。 醋能够去除电热水壶里堆积的水垢和硬水里的其它杂质。 把等量的醋和水混合后倒入电热水壶。 溶液的体积要占到水壶容积的一半或3/4。",
+      "url": "https://zh.wikihow.com/%E6%B8%85%E6%B4%81%E7%94%B5%E7%83%AD%E6%B0%B4%E5%A3%B6",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "电水壶水垢怎么清洗？白醋、柠檬酸等5种方法全解析，3分钟学会",
+      "snippet": "操作步骤： 局部擦拭：每升温水加入约50克小苏打制成溶液，用软布或海绵蘸取后用力擦拭内壁和加热棒上的水垢。 预处理：对于厚水垢，可先在水壶中加入小苏打溶液煮沸5分钟，软化水垢结构，为后续酸性溶解做准备。 优缺点：优点是性质温和，不伤手。",
+      "url": "https://wenku.baidu.com/view/9301c6446adb6f1aff00bed5b9f3f90f76c64ddb.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "电热水壶里的水垢如何去除？ - 知乎",
+      "snippet": "电热水壶里的水垢主要成分是钙镁离子，使用 酸 可以有效去除水垢。 一般家庭里的米醋、白醋都可以去除水垢，用醋浸泡电热水壶就可以把水垢消解，大块的水垢可能会脱落下来。 如果水壶比较多，也可以在网上采购点柠檬酸来处理，和醋处理道理是一样的。",
+      "url": "https://www.zhihu.com/question/637301373",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "电热水壶用久了结水垢别发愁，正确除垢的小方法很实用_白醋_柠檬_效果",
+      "snippet": "方法很简单：第一，把电热水壶里的水倒掉，加入白醋和水，比例大约是一比二（一份白醋加两份水），水量加到水壶的一半到三分之二，不要超过水位线。小苏打除垢适合水垢比较薄的情况，水垢厚的话建议用白醋或柠檬。 方法五：…",
+      "url": "https://www.sohu.com/a/1086969303_123023960",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "如何用醋去除热水壶里的水垢？ - 百度经验",
+      "snippet": "如何用醋去除热水壶里的水垢,家里的热水壶使用一段时间就会有水垢，然而很少有人知道经常饮用带水垢的水很有可能造成消化功能紊乱、便秘、结石等等疾病。下面小编告诉你一种小方法--用醋去轻松水垢!",
+      "url": "https://jingyan.baidu.com/article/cbcede07081ca002f40b4d00.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ]
+}

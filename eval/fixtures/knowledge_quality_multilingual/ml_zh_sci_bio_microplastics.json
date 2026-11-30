@@ -1,0 +1,469 @@
+{
+  "schema_version": 2,
+  "id": "ml_zh_sci_bio_microplastics",
+  "path": "scientific_evidence",
+  "category": "biomedical",
+  "description": "",
+  "query_raw": "@[tool:evidence] 微塑料对人体健康有哪些长期影响？",
+  "query_clean": "微塑料对人体健康有哪些长期影响？",
+  "retrieval_query": "微塑料对人体健康有哪些长期影响？",
+  "standalone_question": "微塑料对人体健康有哪些长期影响？",
+  "gold_subject": "微塑料",
+  "gold_facet": "对健康的影响",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:47+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "微塑料对人体健康有哪些长期影响？",
+      "crossref": "微塑料对人体健康有哪些长期影响？",
+      "arxiv": "微塑料对人体健康有哪些长期影响？"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "聚焦农村，关注留守儿童心理健康",
+      "snippet": "中国广大农村地区存有众多留守儿童，数量达数千万之多，这些孩子长时间同在外务工的父母分开。在正常的成长进程里，父母长期缺少对他们的教育及关爱，这给留守儿童的成长造成诸多负面效应，特别在心理健康层面显现出明显的不适症状，就整体心理健康状态而言，过半农村留守儿童处在正常范围之内，没有到必须予以特别干预的地步，但仍然有一部分留守儿童心理问题比较严重，还有一些儿童在某些心理指标或者要素上体现出中度前述的不正常情况。具体来说，这些问题重点表现在学习焦虑，社交及人际关系阻碍，抑郁与孤独感，低自我评价以及身体症状与适应不良这几个方面，同非留守儿童比起来，留守儿童的心理健康状况总体上并不乐观，文章要想解决留守儿童的心理健康问题，主要从加强政府引领作用，改善区域经济架构，推动城乡一体化变革；形成完备的素质教育体系，坚守素质教育革新目的；充实留守儿童的群居生活，营造多种互动的群居关系网络；改进留守儿童父母的教育理论水平和技能素养这四个方面入手展开探讨。",
+      "full_text": "中国广大农村地区存有众多留守儿童，数量达数千万之多，这些孩子长时间同在外务工的父母分开。在正常的成长进程里，父母长期缺少对他们的教育及关爱，这给留守儿童的成长造成诸多负面效应，特别在心理健康层面显现出明显的不适症状，就整体心理健康状态而言，过半农村留守儿童处在正常范围之内，没有到必须予以特别干预的地步，但仍然有一部分留守儿童心理问题比较严重，还有一些儿童在某些心理指标或者要素上体现出中度前述的不正常情况。具体来说，这些问题重点表现在学习焦虑，社交及人际关系阻碍，抑郁与孤独感，低自我评价以及身体症状与适应不良这几个方面，同非留守儿童比起来，留守儿童的心理健康状况总体上并不乐观，文章要想解决留守儿童的心理健康问题，主要从加强政府引领作用，改善区域经济架构，推动城乡一体化变革；形成完备的素质教育体系，坚守素质教育革新目的；充实留守儿童的群居生活，营造多种互动的群居关系网络；改进留守儿童父母的教育理论水平和技能素养这四个方面入手展开探讨。",
+      "url": "https://openalex.org/W4413795463",
+      "_adapter": "openalex",
+      "authors": [
+        "柯贤飞"
+      ],
+      "venue": "当代教育思想研究",
+      "publication_date": "2025",
+      "doi": "10.64572/jcet.issn3105-4358.202501026",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "建筑施工管理的影响因素与对策分析",
+      "snippet": "近些年，我们国家的建筑行业获得了比较大造就。在工程项目施工过程里的管理工作一直都是一项重点 工作，针对工程项目的整体基本建设拥有至关重要的危害，只有把工程项目施工过程里的管理工作都做好了，才能保 证工程项目施工的圆满完成。但在工程项目施工过程里的管理工作会因各种因素危害，导致管理工作的开展艰难，不 益于工程项目的施工基本建设。鉴于此，文中就建设工程施工管理方法影响因素及防范措施进行相应的的分析，供您 参考。",
+      "full_text": "近些年，我们国家的建筑行业获得了比较大造就。在工程项目施工过程里的管理工作一直都是一项重点 工作，针对工程项目的整体基本建设拥有至关重要的危害，只有把工程项目施工过程里的管理工作都做好了，才能保 证工程项目施工的圆满完成。但在工程项目施工过程里的管理工作会因各种因素危害，导致管理工作的开展艰难，不 益于工程项目的施工基本建设。鉴于此，文中就建设工程施工管理方法影响因素及防范措施进行相应的的分析，供您 参考。",
+      "url": "https://openalex.org/W4384913357",
+      "_adapter": "openalex",
+      "authors": [
+        "余贤良"
+      ],
+      "venue": "工程学研究与实用",
+      "publication_date": "2023",
+      "doi": "10.37155/2717-5316-0407-70",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "美丽假象：社交媒体审美观对女性形象塑造的误导及反思",
+      "snippet": "人的审美趋向根植在社会物质文化与精神文化中，并且随着社会发展不断变化的。当下随着互联网技术的不断发展，女性在各种社交平台上塑造着迎合“主流审美观”的个人媒介形象。同时，这些审美观也在不断影响女性现实生活中个人形象的塑造。在男性凝视和消费主义影响的“白、幼、瘦”审美下，逐渐引发了女性容貌焦虑。社交媒体平台上“完美”的女性形象与层出不穷的消费主义思潮将女性桎梏在现有的单一审美观中。本研究以社交媒体为背景，分析现代社交媒体环境下形成的审美新趋向及归因，揭示社交媒体背景下女性形象塑造的现实困境，探讨社交媒体视阈下美好女性形象塑造的路径。",
+      "full_text": "人的审美趋向根植在社会物质文化与精神文化中，并且随着社会发展不断变化的。当下随着互联网技术的不断发展，女性在各种社交平台上塑造着迎合“主流审美观”的个人媒介形象。同时，这些审美观也在不断影响女性现实生活中个人形象的塑造。在男性凝视和消费主义影响的“白、幼、瘦”审美下，逐渐引发了女性容貌焦虑。社交媒体平台上“完美”的女性形象与层出不穷的消费主义思潮将女性桎梏在现有的单一审美观中。本研究以社交媒体为背景，分析现代社交媒体环境下形成的审美新趋向及归因，揭示社交媒体背景下女性形象塑造的现实困境，探讨社交媒体视阈下美好女性形象塑造的路径。",
+      "url": "https://openalex.org/W4408969964",
+      "_adapter": "openalex",
+      "authors": [
+        "袁雨欣"
+      ],
+      "venue": "人文与社会科学学刊",
+      "publication_date": "2025",
+      "doi": "10.70693/rwsk.v1i2.516",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "人工智能赋能旅游发展：重塑体验、重构产业与重思价值",
+      "snippet": "人工智能正深度赋能旅游业变革，推动行业由标准化供给向数智化、个性化服务转型。本文围绕人工智能在旅游业中的应用展开讨论，从游客体验、产业发展和社会价值三个方面分析其对旅游业发展的影响，并结合当前实践探讨人工智能赋能旅游业发展的思路；同时以三大维度为分析框架，系统探究 AI 对旅游业发展的影响机理与实践表现。研究表明：AI 通过动态行程规划、AR 智慧向导、全流程无感服务，打破传统旅游标准化局限，实现沉浸式个性化体验；通过智慧供需匹配、精准算法营销、精细化可持续运营，重构旅游产业链条，破解资源错配、营销低效、粗放开发等痛点。同时，AI 应用也带来数据隐私、算法霸权、数字鸿沟、旅行真实性消解等伦理挑战。立足实践需求，本文从治理、产业、公众视角，提出划定数据伦理底线、推行人机协同、培育游客数字素养与人文自觉的发展思路。研究认为，AI 是旅游高质量发展的重要动能，唯有坚守以人为本、统筹技术效率与人文温度，才能规避技术异化，构建智能便捷且兼具人文内涵的旅游发展新范式，为文旅数字化转型提供参考。",
+      "full_text": "人工智能正深度赋能旅游业变革，推动行业由标准化供给向数智化、个性化服务转型。本文围绕人工智能在旅游业中的应用展开讨论，从游客体验、产业发展和社会价值三个方面分析其对旅游业发展的影响，并结合当前实践探讨人工智能赋能旅游业发展的思路；同时以三大维度为分析框架，系统探究 AI 对旅游业发展的影响机理与实践表现。研究表明：AI 通过动态行程规划、AR 智慧向导、全流程无感服务，打破传统旅游标准化局限，实现沉浸式个性化体验；通过智慧供需匹配、精准算法营销、精细化可持续运营，重构旅游产业链条，破解资源错配、营销低效、粗放开发等痛点。同时，AI 应用也带来数据隐私、算法霸权、数字鸿沟、旅行真实性消解等伦理挑战。立足实践需求，本文从治理、产业、公众视角，提出划定数据伦理底线、推行人机协同、培育游客数字素养与人文自觉的发展思路。研究认为，AI 是旅游高质量发展的重要动能，唯有坚守以人为本、统筹技术效率与人文温度，才能规避技术异化，构建智能便捷且兼具人文内涵的旅游发展新范式，为文旅数字化转型提供参考。",
+      "url": "https://openalex.org/W7220162539",
+      "_adapter": "openalex",
+      "authors": [
+        "刘亮",
+        "樊昊",
+        "Yihan Liu",
+        "吴雨曦",
+        "苏馨妍",
+        "邓章洪",
+        "杨华夏",
+        "杜斌"
+      ],
+      "venue": "現代人文社科前沿",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "跨界营销与品牌人格再塑造以某跨境电商为例",
+      "snippet": "随着紧张而剧烈的社会时代变迁，不同领域、不同品牌之间的跨界融合成为企业应对市场变化的重要对策，品牌所象征的社会阶级、人文特征、身份地位以及个性特征将作为其消费决策重要影响因素，企业究竟该如何通过跨界营销塑造品牌人格以及如何管理品牌人格？本文对跨界营销与品牌人格的相关理论及文献进行系统的梳理与研究，以跨境业务为主的A综合型电商这一行业领导者作为研究对象，通过以品牌个性维度为核心的问卷调查法，测量消费者对于该跨境电商跨界营销前后的品牌人格认知的变化情况，验证跨界营销对于品牌人格的再塑造是有影响的；通过个案分析法剖析如何有效的跨界营销，对品牌人格的管理和再塑造起到积极意义，从而为其他企业及后来研究者提供建议与启示。",
+      "full_text": "随着紧张而剧烈的社会时代变迁，不同领域、不同品牌之间的跨界融合成为企业应对市场变化的重要对策，品牌所象征的社会阶级、人文特征、身份地位以及个性特征将作为其消费决策重要影响因素，企业究竟该如何通过跨界营销塑造品牌人格以及如何管理品牌人格？本文对跨界营销与品牌人格的相关理论及文献进行系统的梳理与研究，以跨境业务为主的A综合型电商这一行业领导者作为研究对象，通过以品牌个性维度为核心的问卷调查法，测量消费者对于该跨境电商跨界营销前后的品牌人格认知的变化情况，验证跨界营销对于品牌人格的再塑造是有影响的；通过个案分析法剖析如何有效的跨界营销，对品牌人格的管理和再塑造起到积极意义，从而为其他企业及后来研究者提供建议与启示。",
+      "url": "https://openalex.org/W4253073464",
+      "_adapter": "openalex",
+      "authors": [
+        "全成 吴",
+        "菲菲 刘"
+      ],
+      "venue": "商业创新期刊",
+      "publication_date": "2020",
+      "doi": "10.52288/jbi.26636204.2020.04.02",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "人工智能时代AI配音对配音行业的影响分析",
+      "snippet": "当前，AI技术为人类服务的现象在人类社会的方方面面得到体现，而当下的人工智能语音配音，对传统的配音行业产生了很大的影响。AI配音以方便、快捷、成本低廉等优势，在配音行业里都得到了使用者的青睐。本文从播音与主持艺术专业的视角，采用文献资料法与对比分析法，讲述AI 配音在配音行业中兴盛的现象、对传统配音行业的影响以及未来发展的趋向。本文认为配音员应结合自身独特优势，把 AI 配音作为辅助工具，合理利用AI 配音技术的便利对自己创作的配音作品进行优化。本文旨在为配音行业的配音员们如何应对AI配音兴起的挑战，构建人与AI合作发展的模式提供理论参考，希望能为作为配音行业持续地注入活力。",
+      "full_text": "当前，AI技术为人类服务的现象在人类社会的方方面面得到体现，而当下的人工智能语音配音，对传统的配音行业产生了很大的影响。AI配音以方便、快捷、成本低廉等优势，在配音行业里都得到了使用者的青睐。本文从播音与主持艺术专业的视角，采用文献资料法与对比分析法，讲述AI 配音在配音行业中兴盛的现象、对传统配音行业的影响以及未来发展的趋向。本文认为配音员应结合自身独特优势，把 AI 配音作为辅助工具，合理利用AI 配音技术的便利对自己创作的配音作品进行优化。本文旨在为配音行业的配音员们如何应对AI配音兴起的挑战，构建人与AI合作发展的模式提供理论参考，希望能为作为配音行业持续地注入活力。",
+      "url": "https://openalex.org/W7154939301",
+      "_adapter": "openalex",
+      "authors": [
+        "胡邦睿"
+      ],
+      "venue": "亚太艺术与设计前沿",
+      "publication_date": "2026",
+      "doi": "10.62177/fapad.v2i2.1230",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "60-79岁老年人近期记忆功能的相关因素",
+      "snippet": "目的：分析中国60-79岁老年人近期记忆功能的相关因素，为人口老龄化背景下有效预防认知衰退及制定干预策略提供科学依据。方法：基于中国家庭追踪调查（China Family Panel Studies, CFPS）2022年数据，选取4116名60-79岁老年人作为研究对象。以近期记忆功能（0-4分）为因变量，以人口学、行为方式、心理社会等方面变量为自变量，采用有序 Logistic 回归模型分析关联。结果：46.67%的受访者存在近期记忆功能受损，多因素有序 Logistic分析显示，人口学特征方面，年龄较大（OR=1.020，95%CI：1.008-1.032）、学历较高（OR=1.244，95%CI：1.175-1.317）与自评健康情况较好（OR=1.119，95%CI：1.064-1.177）可能是近期记忆功能的保护因素，而乡村居住（OR=0.807，95%CI：0.716-0.910）则可能是近期记忆功能的风险因素；生活方式方面，锻炼频率较高（OR=1.042，95%CI：1.021-1.064）、肉类摄入（OR=1.508，95%CI：1.250-1.819）、保持阅读习惯（OR=1.426，95%CI：1.196-1.699）及上网行为（OR=1.289，95%CI：1.133-1.468）可能是近期记忆功能的保护因素，吸烟行为（OR=1.174,95%CI: 1.0",
+      "full_text": "目的：分析中国60-79岁老年人近期记忆功能的相关因素，为人口老龄化背景下有效预防认知衰退及制定干预策略提供科学依据。方法：基于中国家庭追踪调查（China Family Panel Studies, CFPS）2022年数据，选取4116名60-79岁老年人作为研究对象。以近期记忆功能（0-4分）为因变量，以人口学、行为方式、心理社会等方面变量为自变量，采用有序 Logistic 回归模型分析关联。结果：46.67%的受访者存在近期记忆功能受损，多因素有序 Logistic分析显示，人口学特征方面，年龄较大（OR=1.020，95%CI：1.008-1.032）、学历较高（OR=1.244，95%CI：1.175-1.317）与自评健康情况较好（OR=1.119，95%CI：1.064-1.177）可能是近期记忆功能的保护因素，而乡村居住（OR=0.807，95%CI：0.716-0.910）则可能是近期记忆功能的风险因素；生活方式方面，锻炼频率较高（OR=1.042，95%CI：1.021-1.064）、肉类摄入（OR=1.508，95%CI：1.250-1.819）、保持阅读习惯（OR=1.426，95%CI：1.196-1.699）及上网行为（OR=1.289，95%CI：1.133-1.468）可能是近期记忆功能的保护因素，吸烟行为（OR=1.174,95%CI: 1.014 - 1.358）与近期记忆功能呈正相关。晚间睡眠时长过长（>9小时）（OR=0.760，95%CI：0.606-0.952）可能是近期记忆功能的风险因素；心理健康与社会关系方面，抑郁评分较高（OR=0.944，95%CI：0.930-0.958）可能是近期记忆功能的风险因素，而生活意义感较高（OR=1.042，95%CI：1.004-1.081）和人际关系较好（OR=1.046，95%CI：1.012-1.081）则可能是近期记忆功能的保护因素。结论：近一半（46.67%）的受访者存在近期记忆功能受损，规律锻炼、适度睡眠（6-9小时）及阅读、上网、肉类摄入、良好人缘关系与高生活意义感等因素可能有助于改善老年人近期记忆功能，抑郁症状、晚间睡眠时长过长（>9小时）及农村居住、低学历则可能使老年人近期记忆功能受损。吸烟与近期记忆功能的关联需进一步验证。未来需通过纵向追踪与客观认知测量，深入解析行为-心理-社会机制，为老年人记忆健康促进策略提供精准依据。",
+      "url": "https://openalex.org/W4413008441",
+      "_adapter": "openalex",
+      "authors": [
+        "家乐 张",
+        "勖 唐",
+        "蒲 葛",
+        "天乐 夏",
+        "艺 王",
+        "文怡 杨"
+      ],
+      "venue": "中国医学科学研究",
+      "publication_date": "2025",
+      "doi": "10.70693/cjmsr.v1i2.1245",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "基督教自由派神学对清末民初中国宪政走向之影响",
+      "snippet": "Academic and intellectual circles have produced numerous specialized works on the contributions of Christianity—particularly Protestantism following the Reformation—to the cause of constitutional government. From the perspective of Christian faith and culture, all political issues can ultimately be traced back to theological questions. This is because differing theological confessions inevitably lead to divergent values and political stances, which in turn shape the distinct political behaviors and practices of individuals and groups. Such differences profoundly influence the choice of a natio",
+      "full_text": "Academic and intellectual circles have produced numerous specialized works on the contributions of Christianity—particularly Protestantism following the Reformation—to the cause of constitutional government. From the perspective of Christian faith and culture, all political issues can ultimately be traced back to theological questions. This is because differing theological confessions inevitably lead to divergent values and political stances, which in turn shape the distinct political behaviors and practices of individuals and groups. Such differences profoundly influence the choice of a nation's entire political path. Although Christian denominations are numerous (due to complex socio-historical, cultural, and political factors), theologians can be broadly categorized into two main camps based on their degree of adherence to the Bible's comprehensive doctrine and the gospel of salvation: fundamentalist theology and liberal theology. It is widely acknowledged that fundamentalist theology, exemplified by Calvinism, profoundly influenced the establishment of Anglo-American constitutional systems. This paper aims to analyze the impact of liberal Christian theological thought on the trajectory of constitutionalism in late Qing and early Republican China.",
+      "url": "https://openalex.org/W7220055732",
+      "_adapter": "openalex",
+      "authors": [
+        "Jiale LI",
+        "李迦勒"
+      ],
+      "venue": "Journal of Research for Christianity in China (JRCC)",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "兽药残留对肠道微生物组和人体健康的影响",
+      "snippet": "兽药残留对肠道微生物组和人体健康的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.4060/cc5301zh",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.4060/cc5301zh",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "农药残留对肠道微生物组和人体健康的影响",
+      "snippet": "农药残留对肠道微生物组和人体健康的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.4060/cc5306zh",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.4060/cc5306zh",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "探讨健康管理对改善体检人群不良生活方式的影响",
+      "snippet": "探讨健康管理对改善体检人群不良生活方式的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.67328/bt1718",
+      "_adapter": "crossref",
+      "authors": [
+        "徐倩"
+      ],
+      "venue": "数据期刊",
+      "publication_date": "2026",
+      "doi": "10.67328/bt1718",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "探讨健康管理对改善体检人群不良生活方式的影响",
+      "snippet": "探讨健康管理对改善体检人群不良生活方式的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.70693/fw199",
+      "_adapter": "crossref",
+      "authors": [
+        "徐倩"
+      ],
+      "venue": "数据期刊",
+      "publication_date": "2026",
+      "doi": "10.70693/fw199",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "语料: （递进式对话）地球表面的变化会受到哪些因素的影响？",
+      "snippet": "语料: （递进式对话）地球表面的变化会受到哪些因素的影响？",
+      "full_text": null,
+      "url": "https://doi.org/10.58911/bdic.co.202601.05",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.58911/bdic.co.202601.05",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "基于人文关怀理念的心理护理干预对体检中心健康体检抽血人群心理弹性的影响",
+      "snippet": "基于人文关怀理念的心理护理干预对体检中心健康体检抽血人群心理弹性的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.67328/wslwpp3151",
+      "_adapter": "crossref",
+      "authors": [
+        "祁相娥"
+      ],
+      "venue": "数据期刊",
+      "publication_date": "2026",
+      "doi": "10.67328/wslwpp3151",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "“复合运动”对老年人健康体适能影响的研究",
+      "snippet": "本研究旨在调查复合运动对老年人健康体适能的影响，并通过文献综合分析方法对相关研究进行了综合评估。研究结果显示，复合运动对心血管健康、骨骼健康、肌肉力量和平衡能力等方面有积极的影响。复合运动是一种多样化的健身方式，包括有氧运动、力量训练和灵活性练习，能够综合提高老年人的各项体适能指标。在心血管健康方面，复合运动可增强心肺功能、降低血压和改善血液循环。在骨骼健康方面，复合运动中的重力加载和抗阻训练有助于增加骨密度和预防骨质疏松。此外，复合运动中的力量训练可以提高肌肉力量，改善身体机能；灵活性练习则有助于提升平衡能力和降低跌倒风险。综合分析表明，复合运动对老年人的健康体适能具有综合性的促进作用，可提高其生活质量和保持独立生活能力。因此，复合运动应成为老年人常规健身活动的重要部分，为他们的健康和福祉作出贡献。",
+      "full_text": "本研究旨在调查复合运动对老年人健康体适能的影响，并通过文献综合分析方法对相关研究进行了综合评估。研究结果显示，复合运动对心血管健康、骨骼健康、肌肉力量和平衡能力等方面有积极的影响。复合运动是一种多样化的健身方式，包括有氧运动、力量训练和灵活性练习，能够综合提高老年人的各项体适能指标。在心血管健康方面，复合运动可增强心肺功能、降低血压和改善血液循环。在骨骼健康方面，复合运动中的重力加载和抗阻训练有助于增加骨密度和预防骨质疏松。此外，复合运动中的力量训练可以提高肌肉力量，改善身体机能；灵活性练习则有助于提升平衡能力和降低跌倒风险。综合分析表明，复合运动对老年人的健康体适能具有综合性的促进作用，可提高其生活质量和保持独立生活能力。因此，复合运动应成为老年人常规健身活动的重要部分，为他们的健康和福祉作出贡献。",
+      "url": "https://doi.org/10.33142/jscs.v5i1.15477",
+      "_adapter": "crossref",
+      "authors": [
+        "祥彬 丰"
+      ],
+      "venue": "体能科学",
+      "publication_date": "2025",
+      "doi": "10.33142/jscs.v5i1.15477",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "色彩的奥妙:蓝光对人体健康的影响",
+      "snippet": "色彩的奥妙:蓝光对人体健康的影响",
+      "full_text": null,
+      "url": "https://doi.org/10.1289/ehp.1183c4",
+      "_adapter": "crossref",
+      "authors": [
+        "David C. Holzman"
+      ],
+      "venue": "Environmental Health Perspectives",
+      "publication_date": "2010",
+      "doi": "10.1289/ehp.1183c4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}

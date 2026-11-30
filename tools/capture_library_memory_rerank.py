@@ -33,6 +33,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--corpus", default=str(lme.DEFAULT_CORPUS))
     parser.add_argument("--captures-dir", default=str(_ROOT / "eval" / "fixtures" / "library_memory"))
     parser.add_argument("--out", default=str(lme.DEFAULT_RERANK_SCORES))
+    parser.add_argument(
+        "--record-skipped",
+        action="store_true",
+        help=(
+            "record the questions the reranker declines (non-English, no retrieval content) "
+            "with their reason instead of refusing them (S37's multilingual corpus)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     reason = rerank.unavailable_reason()
@@ -47,11 +55,18 @@ def main(argv: list[str] | None = None) -> int:
         return None if result is None else result.scores
 
     recorded = lme.record_rerank_scores(
-        captures, corpus, score, model=rerank.RERANKER_MODEL_ID, text_chars=rerank.DEFAULT_TEXT_CHARS
+        captures,
+        corpus,
+        score,
+        model=rerank.RERANKER_MODEL_ID,
+        text_chars=rerank.DEFAULT_TEXT_CHARS,
+        corpus_path=args.corpus,
+        skip=rerank.unavailable_reason if args.record_skipped else None,
     )
     Path(args.out).write_text(json.dumps(recorded, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     pairs = sum(len(v) for v in recorded["scores"].values())
-    print(f"recorded {pairs} scores for {len(recorded['scores'])} questions -> {args.out}")
+    skipped = f", {len(recorded['skipped'])} questions skipped" if "skipped" in recorded else ""
+    print(f"recorded {pairs} scores for {len(recorded['scores'])} questions{skipped} -> {args.out}")
     return 0
 
 

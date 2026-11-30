@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "id": "ml_fr_web_howto_descale_kettle",
+  "path": "general_web",
+  "category": "how_to",
+  "description": "",
+  "query_raw": "@[tool:internet] Comment détartrer une bouilloire électrique avec du vinaigre ?",
+  "query_clean": "Comment détartrer une bouilloire électrique avec du vinaigre ?",
+  "retrieval_query": "Comment détartrer une bouilloire électrique avec du vinaigre ?",
+  "standalone_question": "Comment détartrer une bouilloire électrique avec du vinaigre ?",
+  "gold_subject": "bouilloire électrique",
+  "gold_facet": "détartrage",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:44:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Comment détartrer une bouilloire électrique avec du vinaigre ?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo"
+  },
+  "candidates": [
+    {
+      "title": "Comment nettoyer et détartrer une bouilloire avec du vinaigre blanc ...",
+      "snippet": "Pour ce faire, remplissez votre récipient d'eau jusqu'à sa contenance minimale et rajoutez la même quantité de vinaigre blanc. Mettez en route votre bouilloire et portez à ébullition. Puis,...",
+      "url": "https://www.femmeactuelle.fr/deco/maison-pratique/comment-nettoyer-et-detartrer-une-bouilloire-avec-du-vinaigre-blanc-2155074",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Détartrer sa bouilloire : 5 méthodes naturelles et faciles",
+      "snippet": "Dans cet article, on partage avec vous nos 5 meilleures astuces pour détartrer sa bouilloire et lui offrir une seconde jeunesse. Simples et rapides à réaliser, sans avoir besoin de gratter le fond de votre appareil, ces méthodes vous simplifieront la vie !",
+      "url": "https://blog.lafourche.fr/comment-detartrer-sa-bouilloire-naturellement",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment nettoyer une bouilloire pour éliminer le calcaire ? Les astuces ...",
+      "snippet": "Comment détartrer une bouilloire avec du vinaigre blanc ou de l'acide citrique, sans l'abîmer. Nos astuces pour éliminer le calcaire !",
+      "url": "https://odelices.ouest-france.fr/actualites/astuces-cuisine/comment-nettoyer-bouilloire-pour-eliminer-calcaire-61795/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment détartrer une bouilloire au vinaigre — Espalier",
+      "snippet": "Versez un mélange à parts égales de vinaigre blanc et d'eau, en remplissant la bouilloire juste assez pour couvrir les dépôts ; la mi-hauteur suffit presque toujours, inutile de traiter des parois propres.",
+      "url": "https://espalier.fr/articles/comment-detartrer-une-bouilloire/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Détartrer la bouilloire avec du vinaigre - dunst.fr",
+      "snippet": "Remplissez votre bouilloire d'eau froide et ajoutez une bonne dose de vinaigre. Remuez une fois pour que l'eau se mélange bien avec le vinaigre. Allumez la bouilloire et portez le mélange d'eau et de vinaigre à ébullition. Ouvrez la fenêtre et ne vous penchez pas sur la bouilloire pour ne pas inhaler les vapeurs.",
+      "url": "https://www.dunst.fr/conseils-maison/detartrer-bouilloire-vinaigre.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tuto : Détartrer une bouilloire électrique avec du vinaigre",
+      "snippet": "Étapes : 1. Remplissez la bouilloire avec un mélange moitié eau, moitié vinaigre blanc. 2. Portez le mélange à ébullition. 3. Laissez reposer et agir pendant 1 heure. 4. Videz le contenu et rincez abondamment 2 à 3 fois à l'eau claire. Une résistance propre, une chauffe plus rapide et une eau pure pour toutes vos boissons !",
+      "url": "https://www.cetruc.com/tuto-detartrer-une-bouilloire-electrique-avec-du-vinaigre-64.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Détartrer bouilloire électrique : vinaigre blanc & entretien efficace !",
+      "snippet": "Commencez par remplir la bouilloire à moitié, en mélangeant à parts égales eau et vinaigre blanc. Faites chauffer jusqu'à ébullition, puis laissez reposer une trentaine de minutes, couvercle fermé. Pendant ce temps, le vinaigre blanc attaque le tartre, même dans les zones difficiles à atteindre.",
+      "url": "https://www.madamegertrude.com/detartrer-bouilloire-electrique-vinaigre-blanc-entretien-efficace/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comment détartrer une bouilloire sans l'abîmer : méthodes efficaces et ...",
+      "snippet": "Comment détartrer une bouilloire électrique avec du vinaigre blanc, de l'acide citrique ou du bicarbonate de soude. Étapes détaillées, astuces anti-calcaire, fréquence de détartrage et conseils pour prolonger la durée de vie de votre bouilloire.",
+      "url": "https://www.appareils-de-cuisine.com/comment-detartrer-une-bouilloire-sans-labimer-methodes-efficaces-et-gestes-quotidiens",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ]
+}

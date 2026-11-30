@@ -1,0 +1,691 @@
+{
+  "schema_version": 2,
+  "id": "ml_de_sci_econ_minimum_wage",
+  "path": "scientific_evidence",
+  "category": "physical_econ",
+  "description": "",
+  "query_raw": "@[tool:evidence] Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus?",
+  "query_clean": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus?",
+  "retrieval_query": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus?",
+  "standalone_question": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus?",
+  "gold_subject": "Mindestlohn",
+  "gold_facet": "Beschäftigungseffekte",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-11-29T10:12:51+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus",
+      "crossref": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus",
+      "arxiv": "Wie wirken sich Mindestlohnerhöhungen auf die Beschäftigung aus"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "title": "Der Einfluss von Mindestlohnerhöhungen auf die Einkommensarmut",
+      "snippet": "Der Einfluss von Mindestlohnerhöhungen auf die Einkommensarmut",
+      "full_text": null,
+      "url": "https://openalex.org/W3171346204",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Kestermann",
+        "Christoph Schröder"
+      ],
+      "venue": "Wirtschaftsdienst",
+      "publication_date": "2021",
+      "doi": "10.1007/s10273-021-2946-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Auswirkungen des gesetzlichen Mindestlohns auf Beschäftigung und Arbeitslosigkeit",
+      "snippet": "Studie im Auftrag der Mindestlohnkommission, Bonn 2020 (102 Seiten)",
+      "full_text": "Studie im Auftrag der Mindestlohnkommission, Bonn 2020 (102 Seiten)",
+      "url": "https://openalex.org/W3102565556",
+      "_adapter": "openalex",
+      "authors": [
+        "Nico Pestel",
+        "Holger Bonin",
+        "Ingo E. Isphording",
+        "Terry Gregory",
+        "Marco Caliendo"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gut gemachte Mindestlöhne schaden der Beschäftigung nicht",
+      "snippet": "Auf den Punkt ... Die Wirkungen eines Mindestlohnes sind in theoretischen Modellen unbestimmt. Bei zu hoher Arbeitgebermacht erhöht ein Mindestlohn sogar die Beschäftigung. Die neuere Forschung zu Mindestlöhnen kommt überwiegend zu dem Ergebnis, dass Mindestlöhne der Beschäftigung nicht schaden. Ältere Studien, die eher negative Wirkungen festgestellt haben, sind durch Schätzung mit zuverlässigeren Kontrollgruppen entkräftet worden. Die These der Mehrheit des Sachverständigenrates, dass die Wirkungen eines Mindestlohns tendenziell negativ sind, gibt den Stand der Forschung nicht angemessen wie",
+      "full_text": "Auf den Punkt ... Die Wirkungen eines Mindestlohnes sind in theoretischen Modellen unbestimmt. Bei zu hoher Arbeitgebermacht erhöht ein Mindestlohn sogar die Beschäftigung. Die neuere Forschung zu Mindestlöhnen kommt überwiegend zu dem Ergebnis, dass Mindestlöhne der Beschäftigung nicht schaden. Ältere Studien, die eher negative Wirkungen festgestellt haben, sind durch Schätzung mit zuverlässigeren Kontrollgruppen entkräftet worden. Die These der Mehrheit des Sachverständigenrates, dass die Wirkungen eines Mindestlohns tendenziell negativ sind, gibt den Stand der Forschung nicht angemessen wieder. In einem innovativen Umfeld mit guter Ausbildung und effizienter Arbeitsorganisation sind höhere Mindestlöhne möglich als in einem innovationschwachen Umfeld. In Verbindung mit einer Stärkung innovativer Geschäftsmodelle und Investitionen in Aus- und Weiterbildung kann die Einführung eines gesetzlichen Mindestlohnes zum Erfolgsmodell werden.",
+      "url": "https://openalex.org/W2796998284",
+      "_adapter": "openalex",
+      "authors": [
+        "Gerhard Bösch",
+        "Claudia Weinkopf"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2018",
+      "doi": "10.17185/duepublico/45692",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Soziale Grundsicherung und Beschäftigung",
+      "snippet": "Für umfangreiche Forschungsassistenz und wertvolle Anregungen bedanke ich mich bei",
+      "full_text": "Für umfangreiche Forschungsassistenz und wertvolle Anregungen bedanke ich mich bei",
+      "url": "https://openalex.org/W2082592927",
+      "_adapter": "openalex",
+      "authors": [
+        "Ronnie Schöb"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2007",
+      "doi": "10.17169/fudocs_document_000000000201",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mindestlöhne und Beschäftigung: Eine Fallstudie der Fast-Food Branche in New Jersey und Pennsylvania",
+      "snippet": "Am 1. April 1992 stieg der Mindestlohn in New Jersey von $4,25 auf $5,05 pro Stunde. Um die Auswirkungen dieser Änderung zu evaluieren, haben wir 10 Fast Food Restaurants in New Jersey und im östlichen Pennsylvania vor und nach der Erhöhung befragt. Vergleiche der Beschäftigtenzahlen in New Jersey und Pennsylvania (wo der Mindestlohn unverändert blieb) können eine einfache Abschätzung der Auswirkung von höheren Mindestlöhnen leisten. Wir vergleichen auch die Veränderungen der Beschäftigtenzahlen an Standorten in New Jersey, die schon zuvor höhere Gehälter bezahlten (über 5 Dollar) mit Veränder",
+      "full_text": "Am 1. April 1992 stieg der Mindestlohn in New Jersey von $4,25 auf $5,05 pro Stunde. Um die Auswirkungen dieser Änderung zu evaluieren, haben wir 10 Fast Food Restaurants in New Jersey und im östlichen Pennsylvania vor und nach der Erhöhung befragt. Vergleiche der Beschäftigtenzahlen in New Jersey und Pennsylvania (wo der Mindestlohn unverändert blieb) können eine einfache Abschätzung der Auswirkung von höheren Mindestlöhnen leisten. Wir vergleichen auch die Veränderungen der Beschäftigtenzahlen an Standorten in New Jersey, die schon zuvor höhere Gehälter bezahlten (über 5 Dollar) mit Veränderungen an Standorten mit niedrigeren Löhnen. Wir finden keinen Hinweis darauf, dass ein gestiegener Mindestlohn Beschäftigtenzahlen senken würde. Dieser Artikel ist eine Übersetzung von Card, D./Krueger, A. B. (1994), Minimum Wages and Employment: A Case Study of the Fast Food Industry in New Jersey and Pennsylvania, American Economic Review 84/4, 772-793. Die Redaktion der Wirtschaft und Gesellschaft dankt dem Autor und der AER für die freundliche Genehmigung zur Übersetzung.",
+      "url": "https://openalex.org/W4388456873",
+      "_adapter": "openalex",
+      "authors": [
+        "David Card",
+        "Alan B. Krueger"
+      ],
+      "venue": "Wirtschaft und Gesellschaft",
+      "publication_date": "2022",
+      "doi": "10.59288/wug483.138",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Konzeptionelle Lehren aus der ersten Evaluationsrunde der Branchenmindestlöhne in Deutschland",
+      "snippet": "This paper provides a summary and a critical assessment of the evaluation studies on sectoral minimum wages in Germany, which were commissioned by the Federal Ministry of Labour and Social Affairs (BMAS). The evaluation of sectoral minimum wages is an important and successful example for the move towards evidence-based economic policy. All evaluation studies share the difficulty to identify the employees in the sectors which were actually covered by the sector specific minimum wage. We provide a critical discussion of the identifying assumptions, of the implementation of the difference-in-diff",
+      "full_text": "This paper provides a summary and a critical assessment of the evaluation studies on sectoral minimum wages in Germany, which were commissioned by the Federal Ministry of Labour and Social Affairs (BMAS). The evaluation of sectoral minimum wages is an important and successful example for the move towards evidence-based economic policy. All evaluation studies share the difficulty to identify the employees in the sectors which were actually covered by the sector specific minimum wage. We provide a critical discussion of the identifying assumptions, of the implementation of the difference-in-differences estimator, and of the choice of control groups. We discuss some alternative methodological approaches. We think that it would have been useful to analyze further the heterogeneity of the effect estimates and the choice of appropriate control groups. Furthermore, it would have been useful to assess the likely bias of the estimated effects.",
+      "url": "https://openalex.org/W1889832844",
+      "_adapter": "openalex",
+      "authors": [
+        "Bernd Fitzenberger",
+        "Annabelle Doerr"
+      ],
+      "venue": "Journal for Labour Market Research",
+      "publication_date": "2016",
+      "doi": "10.1007/s12651-016-0214-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Der institutionelle Rahmen auf dem Arbeitsmarkt: Vier Beispiele einer erfolgreichen Beschäftigungspolitik",
+      "snippet": "Mittels einer institutionenabhängigen Inzidenzanalyse wird in der vorliegenden Arbeit der Beschäftigungserfolg in vier Vergleichsstaaten (Dänemark, Schweden, die Niederlande, Deutschland) ausgewertet. Diese Länder bieten ein geeignetes Feld für eine komparative Analyse, da ihre Beschäftigungspolitik in der jüngeren Vergangenheit von signifikanten Reformen gekennzeichnet war. Aufbauend auf dem aktuellen wissenschaftlichen Forschungsstand zeigt die Inzidenzanalyse, wie schwierig es ist, einer einzelnen Arbeitsmarktinstitution einen konkreten Anteil am jeweiligen Arbeitsmarkterfolg zuzuordnen. De",
+      "full_text": "Mittels einer institutionenabhängigen Inzidenzanalyse wird in der vorliegenden Arbeit der Beschäftigungserfolg in vier Vergleichsstaaten (Dänemark, Schweden, die Niederlande, Deutschland) ausgewertet. Diese Länder bieten ein geeignetes Feld für eine komparative Analyse, da ihre Beschäftigungspolitik in der jüngeren Vergangenheit von signifikanten Reformen gekennzeichnet war. Aufbauend auf dem aktuellen wissenschaftlichen Forschungsstand zeigt die Inzidenzanalyse, wie schwierig es ist, einer einzelnen Arbeitsmarktinstitution einen konkreten Anteil am jeweiligen Arbeitsmarkterfolg zuzuordnen. Denn neben den institutionellen Interaktionseffekten ist auch zu berücksichtigen, dass die ökonomischen Anreizwirkungen im Verlauf des Konjunkturzyklus schwanken. Dennoch lassen sich – sowohl theoretisch als auch empirisch fundiert – Reformmuster identifizieren, die den Beschäftigungserfolg in den Vergleichsstaaten unterstützt haben. Neben einer zurückhaltenden Lohnpolitik der Sozialpartner, zumeist in Sozialpakten auf nationaler Ebene festgeschrieben, ist die wirksame Beschränkung des „Moral Hazard“ in der Arbeitslosenversicherung zu nennen. Die Eingrenzung der Wege in die Frühverrentung haben die Erwerbsanreize für Ältere signifikant erhöht. Eine Koordination der Lohnverhandlungen kann dazu beitragen, dass die Sozialpartner die gesamtwirtschaftlichen Auswirkungen ihrer Tarifabschlüsse dauerhaft internalisieren.",
+      "url": "https://openalex.org/W1848068699",
+      "_adapter": "openalex",
+      "authors": [
+        "Christoph Muhle"
+      ],
+      "venue": "Universitätsbibliothek der FU Berlin Hochschulschriftenstelle u. Dokumentenserver",
+      "publication_date": "2014",
+      "doi": "10.17169/refubium-4759",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WSI-Mindestlohnbericht 2021: Ist Europa auf dem Weg zu angemessenen Mindestlöhnen?",
+      "snippet": "Ende 2020 hat die Europäische Kommission einen ersten Entwurf für eine Richtlinie über angemessene Mindestlöhne vorgelegt. Ausgangspunkt ist die Überlegung, dass die Mindestlöhne in fast allen Mitgliedsstaaten unter der international üblichen Schwelle von 60 % des Medianlohns bzw. 50 % des Durchschnittslohns liegen und damit für ein menschenwürdiges Leben nicht ausreichen. Der diesjährige WSI-Mindestlohnbericht dokumentiert, dass zum Erreichen dieser Richtwerte in den meisten Ländern deutliche Anhebungen der Mindestlöhne notwendig sind. Auch wenn das Wachstum der Mindestlöhne in der EU in dies",
+      "full_text": "Ende 2020 hat die Europäische Kommission einen ersten Entwurf für eine Richtlinie über angemessene Mindestlöhne vorgelegt. Ausgangspunkt ist die Überlegung, dass die Mindestlöhne in fast allen Mitgliedsstaaten unter der international üblichen Schwelle von 60 % des Medianlohns bzw. 50 % des Durchschnittslohns liegen und damit für ein menschenwürdiges Leben nicht ausreichen. Der diesjährige WSI-Mindestlohnbericht dokumentiert, dass zum Erreichen dieser Richtwerte in den meisten Ländern deutliche Anhebungen der Mindestlöhne notwendig sind. Auch wenn das Wachstum der Mindestlöhne in der EU in diesem Jahr – bedingt durch die Corona-Pandemie – mit nur 3,1 % (nominal) bzw. 1,6 % (real) deutlich geringer ausfällt als in den Vorjahren, so zeigen internationale Erfahrungswerte, dass Mindestlohnsteigerungen in der erforderlichen Größenordnung mittelfristig ein realistisches Ziel sind. Von einer entsprechenden Anhebung der Mindestlöhne würden in der EU 25,3 Mio. Beschäftigten profitieren, davon 6,8 Mio. in Deutschland. Die Initiative der Europäischen Kommission verdeutlicht damit auch den politischen Handlungsbedarf in Deutschland, wo 60 % des Medianlohns einem Mindestlohn von ca. 12 € entsprechen.",
+      "url": "https://openalex.org/W3136962930",
+      "_adapter": "openalex",
+      "authors": [
+        "Malte Lübker",
+        "Thorsten Schulten"
+      ],
+      "venue": "WSI-Mitteilungen",
+      "publication_date": "2021",
+      "doi": "10.5771/0342-300x-2021-2-127",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie wirken sich Umweltfaktoren auf die sportliche Belastbarkeit aus?",
+      "snippet": "Wie wirken sich Umweltfaktoren auf die sportliche Belastbarkeit aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-642-78745-4_5",
+      "_adapter": "crossref",
+      "authors": [
+        "Richard Rost"
+      ],
+      "venue": "Sport und Gesundheit",
+      "publication_date": "1994",
+      "doi": "10.1007/978-3-642-78745-4_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie wirkt sich befristete Beschäftigung auf die Institutionalisierung von Partnerschaften aus?",
+      "snippet": "Wie wirkt sich befristete Beschäftigung auf die Institutionalisierung von Partnerschaften aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-658-18736-1_8",
+      "_adapter": "crossref",
+      "authors": [
+        "Daniel Baron",
+        "Ingmar Rapp"
+      ],
+      "venue": "Atypische Beschäftigung und ihre sozialen Konsequenzen",
+      "publication_date": "2018",
+      "doi": "10.1007/978-3-658-18736-1_8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unterrichtliche Determinanten der Schreibkompetenz in der Primarstufe : wie wirken sich Aufgabenstellung und individuelle Lernunterstützung auf die Textqualität im Anfangsunterricht aus?",
+      "snippet": "Den Ausgangspunkt der vorliegenden Dissertation bildet die Frage, welche unterrichtlichen Bedingungsfaktoren als Erklärung für die individuelle Schreibperformanz in der Primarstufe herangezogen werden können. Vor dem Hintergrund eines elementaren Forschungsdesiderats werden im Rahmen von fünf Einzelbeiträgen Schreibfähigkeiten in Klasse 1 auf breiter Basis empirisch-quantitativ analysiert und mit der Prozessqualität von Schreibunterricht in Verbindung gebracht. Durch die Integration theoriebasierter, schreibdidaktischer Überlegungen mit der empirischen, videogestützten Unterrichtsforschung läs",
+      "full_text": "Den Ausgangspunkt der vorliegenden Dissertation bildet die Frage, welche unterrichtlichen Bedingungsfaktoren als Erklärung für die individuelle Schreibperformanz in der Primarstufe herangezogen werden können. Vor dem Hintergrund eines elementaren Forschungsdesiderats werden im Rahmen von fünf Einzelbeiträgen Schreibfähigkeiten in Klasse 1 auf breiter Basis empirisch-quantitativ analysiert und mit der Prozessqualität von Schreibunterricht in Verbindung gebracht. Durch die Integration theoriebasierter, schreibdidaktischer Überlegungen mit der empirischen, videogestützten Unterrichtsforschung lässt sich das Forschungsvorhaben interdisziplinär verorten. So erfolgt die Modellierung der Konstrukte auf Basis fachdidaktischer Grundlagen, die mit psychometrischen Anforderungen an die Operationalisierung verbunden werden. Dabei greift die Arbeit, die in das DFG-Projekt NaSch1 (Narrative Schreibkompetenz in Klasse 1) eingebettet ist, auf 49 Unterrichtsvideos und 540 Texte aus der ersten Jahrgangsstufe der PERLE-Studie (Persönlichkeits- und Lernentwicklung von Grundschulkindern) zurück. Die Befunde zeigen, dass sich bereits im Anfangsunterricht komplexere, funktional-pragmatische Schreibfähigkeiten entwickeln, die sich in zwei Subdimensionen (semantisch-pragmatischer und sprachsystematischer Faktor) von Schreibkompetenz differenzieren lassen. Unter Kontrolle des Geschlechts der Lernenden sowie ihrer schriftsprachbezogenen Vorläuferfähigkeit (Buchstabenkenntnis) wirken sich vor allem präzise, verständliche Aufgabenstellungen und evaluative sowie lösungsorientierte Lernunterstützungen auf die Qualität der individuellen Schreibleistungen aus. Neben diesen Wirkungsanalysen liegen auch detaillierte deskriptive Ergebnisse zur unterrichtlichen Sicht- und Tiefenstruktur vor, die Einblicke in das Lehrerhandeln und die Praxis des Schreibunterrichts in Klasse 1 ermöglichen. Diese Befunde werden in dem vorliegenden Rahmentext unter Berücksichtigung der methodischen Vorgehensweise kritisch diskutiert und um Implikationen für die Schreibdidaktik und Schreib- bzw. Unterrichtsforschung erweitert.",
+      "url": "https://doi.org/10.20378/irbo-48822",
+      "_adapter": "crossref",
+      "authors": [
+        "Anja Kürzinger"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20378/irbo-48822",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie wirken sich die offene und die endovaskuläre Aneurysmatherapie auf die Nierenfunktion aus?",
+      "snippet": "Wie wirken sich die offene und die endovaskuläre Aneurysmatherapie auf die Nierenfunktion aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1055/s-0034-1391536",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Gefäßmedizin Scan",
+      "publication_date": "2015",
+      "doi": "10.1055/s-0034-1391536",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Handball: Wie wirken sich Verletzungen auf die Körperhaltung aus?",
+      "snippet": "Handball: Wie wirken sich Verletzungen auf die Körperhaltung aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1055/a-1243-8914",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Sportverletzung · Sportschaden",
+      "publication_date": "2020",
+      "doi": "10.1055/a-1243-8914",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4. Wie wirken sich frühe Gewalterfahrungen auf die Bindungsfähigkeit aus?",
+      "snippet": "4. Wie wirken sich frühe Gewalterfahrungen auf die Bindungsfähigkeit aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.5771/9783749501427-113",
+      "_adapter": "crossref",
+      "authors": [
+        "Michaela Huber"
+      ],
+      "venue": "Trauma und die Folgen",
+      "publication_date": "2020",
+      "doi": "10.5771/9783749501427-113",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie wirken sich jugendtypische Bewältigungsprobleme der Entwicklungsaufgaben auf die Gesundheit aus?",
+      "snippet": "Wie wirken sich jugendtypische Bewältigungsprobleme der Entwicklungsaufgaben auf die Gesundheit aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1055/s-0035-1563210",
+      "_adapter": "crossref",
+      "authors": [
+        "G Quenzel"
+      ],
+      "venue": "Das Gesundheitswesen",
+      "publication_date": "2015",
+      "doi": "10.1055/s-0035-1563210",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie wirken sich Steuersysteme auf die Wettbewerbsfähigkeit von Volkswirtschaften aus?",
+      "snippet": "Wie wirken sich Steuersysteme auf die Wettbewerbsfähigkeit von Volkswirtschaften aus?",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s10273-010-1090-9",
+      "_adapter": "crossref",
+      "authors": [
+        "Jessica Ölschläger"
+      ],
+      "venue": "Wirtschaftsdienst",
+      "publication_date": "2010",
+      "doi": "10.1007/s10273-010-1090-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cyber-Physical Systems -- eine Herausforderung an die Automatisierungstechnik?",
+      "snippet": "We discuss challenges to control systems engineering arising from the advent of cyber-physical systems (CPS). After discussing the terminology, general, IT-related issues are treated which need cooperation with computer science, in particular software engineering. Then we study those challenges that require specific core competencies from control systems engineering. We sketch solution approaches for the exemplary problem of dealing with changes in the physical environment of a CPS. ---- Der Beitrag befasst sich mit den methodischen Herausforderungen, die durch die Verbreitung der Cyber-Physic",
+      "full_text": "We discuss challenges to control systems engineering arising from the advent of cyber-physical systems (CPS). After discussing the terminology, general, IT-related issues are treated which need cooperation with computer science, in particular software engineering. Then we study those challenges that require specific core competencies from control systems engineering. We sketch solution approaches for the exemplary problem of dealing with changes in the physical environment of a CPS. ---- Der Beitrag befasst sich mit den methodischen Herausforderungen, die durch die Verbreitung der Cyber-Physical Systems (CPS) in der Automatisierungstechnik entstehen, und stellt Lösungsansätze vor. Nach einer Behandlung des Begriffs CPS werden zunächst die allgemeinen, IT-bezogenen Fragestellungen angesprochen, die gemeinsam mit der Informatik gelöst werden müssen. Danach gehen wir auf die Herausforderungen ein, deren Behandlung spezifisch automatisierungstechnische Kernkompetenzen erfordern und skizzieren für eine beispielhafte Problemstellung, den Umgang mit Änderungen in der physikalischen Umgebung, wie entsprechende Lösungen aussehen können.",
+      "url": "https://arxiv.org/abs/1409.0385v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stefan Kowalewski",
+        "Bernhard Rumpe",
+        "Andre Stollenwerk"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.0385v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie brachte die Saturn V-Rakete die Astronauten von Apollo 11 zum Mond?",
+      "snippet": "This activity was created within the framework of the \"Space for Education\" project, which ams at experiencing physical principles on the basis of topics related to space travel. This teaching unit follows the material \"How do astronauts fly to the ISS with a rocket?\", but is aimed at higher grades because of the mathematical skills required. Based on the rocket equation, the students calculate various parameters of the three-stage moon rocket Saturn V under the influence of gravity. In order to be able to perform the calculation analytically, some simplifying assumptions are made. For motivat",
+      "full_text": "This activity was created within the framework of the \"Space for Education\" project, which ams at experiencing physical principles on the basis of topics related to space travel. This teaching unit follows the material \"How do astronauts fly to the ISS with a rocket?\", but is aimed at higher grades because of the mathematical skills required. Based on the rocket equation, the students calculate various parameters of the three-stage moon rocket Saturn V under the influence of gravity. In order to be able to perform the calculation analytically, some simplifying assumptions are made. For motivation videos and texts about the Apollo program are provided. Additional materials at: https://www.haus-der-astronomie.de/raum-fuer-bildung ----- Diese Aktivität wurde im Rahmen des Projekts \"Raum für Bildung\" erstellt, welches physikalische Prinzipien anhand der Raumfahrt erlebbar macht. Diese Lehreinheit schließt sich an das Material \"Wie fliegen Astronauten mit einer Rakete zur ISS?\" an, richtet sich aber wegen des benötigten mathematischen Rüstzeugs an höhere Klassenstufen. Die Schülerinnen und Schüler berechnen ausgehend von der Raketengleichung verschiedene Parameter der dreistufigen Mondrakete Saturn V unter dem Einfluss der Schwerkraft. Um die Berechnung analytisch durchführen zu können, werden einige vereinfachende Annahmen gemacht. Zur Motivation werden Videos und Texte zum Apollo-Programm zur Verfügung gestellt. Weitere Materialien unter: https://www.haus-der-astronomie.de/raum-fuer-bildung",
+      "url": "https://arxiv.org/abs/1912.05973v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.05973v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wie fliegen Astronauten mit einer Rakete zur ISS?",
+      "snippet": "This activity was created within the framework of the \"Space for Education\" project, which aims at experiencing physical principles on the basis of topics related to space travel. This work enables the students to understand how a rocket brings crews into the orbit of the International Space Station. Since the way from the simpler basics to a real representation of a rocket flight is quite complex and requires knowledge from several class levels, the current paper limits itself to the introduction of basic concepts and simple, idealized applications. The rocket equation is of central importanc",
+      "full_text": "This activity was created within the framework of the \"Space for Education\" project, which aims at experiencing physical principles on the basis of topics related to space travel. This work enables the students to understand how a rocket brings crews into the orbit of the International Space Station. Since the way from the simpler basics to a real representation of a rocket flight is quite complex and requires knowledge from several class levels, the current paper limits itself to the introduction of basic concepts and simple, idealized applications. The rocket equation is of central importance. Further derivations, which deal with multi-stage rockets, are dealt with in a separate work. To introduce the principle of recoil, a few examples are briefly presented. Additional materials at: https://www.haus-der-astronomie.de/raum-fuer-bildung ----- Diese Aktivität wurde im Rahmen des Projekts \"Raum für Bildung\" erstellt, welches physikalische Prinzipien anhand der Raumfahrt erlebbar macht. Diese Ausarbeitung ermöglicht den Schülerinnen und Schülern nachzuempfinden, wie eine Rakete Besatzungen auf den Orbit der Internationalen Raumstation bringt. Da der Weg von den einfacheren Grundlagen hin zu einer realen Darstellung eines Raketenflugs recht komplex ist und Kenntnisse aus mehreren Klassenstufen benötigt, beschränkt sich die aktuelle Ausarbeitung auf die Einführung der Grundbegriffe und einfachen, idealisierten Anwendungen. Zentrale Bedeutung hat dabei die Raketengleichung. Weiterführende Ableitungen, die mehrstufige Raketen thematisieren, werden in einer gesonderten Ausarbeitung behandelt. Zur Einleitung in das Prinzip des Rückstoßes werden kurz einige Beispiele vorgestellt. Weitere Materialien unter: https://www.haus-der-astronomie.de/raum-fuer-bildung",
+      "url": "https://arxiv.org/abs/1912.07514v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.07514v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weiche Landung auf dem Mars",
+      "snippet": "In the distant future, humans will surely fly to Mars. Even today, probes and vehicles are carrying out measurements on the surface of Mars. However, most landings on Mars cannot be carried out with parachutes alone. Instead, landing modules are deployed that use engines to reduce the speed to acceptable values. Compared to Earth, Mars exerts a lower force of attraction on the probes. However, its atmosphere is much thinner than that of Earth. With simple calculations and some simplifying assumptions, students calculate the speed of a Mars probe with a parachute. This allows them to realise th",
+      "full_text": "In the distant future, humans will surely fly to Mars. Even today, probes and vehicles are carrying out measurements on the surface of Mars. However, most landings on Mars cannot be carried out with parachutes alone. Instead, landing modules are deployed that use engines to reduce the speed to acceptable values. Compared to Earth, Mars exerts a lower force of attraction on the probes. However, its atmosphere is much thinner than that of Earth. With simple calculations and some simplifying assumptions, students calculate the speed of a Mars probe with a parachute. This allows them to realise that, due to the thin Mars atmosphere, the final speed does not permit a soft landing. Additional materials at: https://www.haus-der-astronomie.de/raum-fuer-bildung ----- In ferner Zukunft werden sicher Menschen zum Mars fliegen. Schon heute führen Sonden und Fahrzeuge auf der Marsoberfläche Messungen durch. Landungen können auf dem Mars jedoch meistens nicht alleine mit Fallschirmen durchgeführt werden. Stattdessen verwendet man Landemodule, die mit Triebwerken die Geschwindigkeit auf akzeptable Werte verringern. Im Vergleich zur Erde übt der Mars zwar eine geringere Anziehungskraft auf die Sonden aus. Jedoch ist seine Atmosphäre sehr viel dünner als die der Erde. Mit simplen Rechnungen und einigen vereinfachenden Annahmen berechnen Schülerinnen und Schüler die Geschwindigkeit einer Marssonde mit Fallschirm. Dadurch erkennen sie, dass aufgrund der dünnen Marsatmosphäre die Endgeschwindigkeit keine weiche Landung zulässt. Weitere Materialien unter: https://www.haus-der-astronomie.de/raum-fuer-bildung",
+      "url": "https://arxiv.org/abs/1912.05456v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.05456v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Die Bahnen der ISS und anderer Satelliten",
+      "snippet": "This activity was created within the framework of the \"Space for Education\" project, which ams at experiencing physical principles on the basis of topics related to space travel. Artificial satellites are suitable as application-oriented examples to explain the effect of gravity on their orbits. This working material deals with the orbit of the International Space Station (ISS) around the Earth. In simple calculations and representations, the students learn how the orbits of artificial satellites are created and which characteristic velocities occur. They compare their ISS results with those o",
+      "full_text": "This activity was created within the framework of the \"Space for Education\" project, which ams at experiencing physical principles on the basis of topics related to space travel. Artificial satellites are suitable as application-oriented examples to explain the effect of gravity on their orbits. This working material deals with the orbit of the International Space Station (ISS) around the Earth. In simple calculations and representations, the students learn how the orbits of artificial satellites are created and which characteristic velocities occur. They compare their ISS results with those of geostationary satellites and discover applications of this particular orbit. Additional materials at: https://www.haus-der-astronomie.de/raum-fuer-bildung ----- Diese Aktivität wurde im Rahmen des Projekts \"Raum für Bildung\" erstellt, welches physikalische Prinzipien anhand der Raumfahrt erlebbar macht. Künstliche Satelliten eignen sich als anwendungsnahe Beispiele, um die Wirkung der Gravitation auf ihre Bahn näher zu erläutern. Dieses Arbeitsmaterial behandelt dazu exemplarisch den Orbit der Internationalen Raumstation (ISS) um die Erde. In einfachen Rechnungen und Darstellungen erfahren die Schülerinnen und Schüler, wie Bahnen künstlicher Satelliten zustande kommen und welche charakteristischen Geschwindigkeiten dabei auftreten. Sie vergleichen ihre Ergebnisse zur ISS mit denen von geostationären Satelliten und entdecken Anwendungen dieses besonderen Orbits. Weitere Materialien unter: https://www.haus-der-astronomie.de/raum-fuer-bildung",
+      "url": "https://arxiv.org/abs/1912.05975v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.05975v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Objektorientierte Graphendarstellung von Simulink-Modellen zur einfachen Analyse und Transformation",
+      "snippet": "In software and hardware development MATLAB and Simulink are used to model cyber physical systems for many years, , especially in automation technology and the automotive industry. Compliance with the required product quality and project efficiency is facilitated by analyzing and transforming Simulink models. The existing API, provided by MATLAB is only suitable for programmatic changing of Simulink models. We show using our own tool which is used in industry, how such as a Simulink model can be edited more easily. For this purpose the model, is converted to an object-oriented class structure ",
+      "full_text": "In software and hardware development MATLAB and Simulink are used to model cyber physical systems for many years, , especially in automation technology and the automotive industry. Compliance with the required product quality and project efficiency is facilitated by analyzing and transforming Simulink models. The existing API, provided by MATLAB is only suitable for programmatic changing of Simulink models. We show using our own tool which is used in industry, how such as a Simulink model can be edited more easily. For this purpose the model, is converted to an object-oriented class structure that provides convenient access and editing APIs and allows applying well-known algorithms and analyses from graph theory directly. It is also designed as a bi-directional tool, so it transforms a Simulink model into a graph representation and vice versa. ----- In der Software- und Hardwareentwicklung wird seit Jahren verstärkt MATLAB und Simulink für die Modellierung von cyberphysikalischen Systemen, insbesondere in der Automatisierungstechnik und der Automobilindustrie eingesetzt. Die Einhaltung der notwendigen Produktqualität und Projekteffizienz wird durch Analysen und Transformationen auf Simulink-Modellen erleichtert. Die bestehende, von MATLAB bereitgestellte, API ist für die programmatische Veränderung von Simulink-Modellen nur bedingt geeignet. Wir zeigen deshalb anhand eines eigenen, im industriellen Einsatz befindlichen Werkzeugs, wie ein Simulink-Modell leichter bearbeitet werden kann. Dazu wird es in eine objektorientierte Klassenstruktur überführt, die einen komfortablen Zugang und Bearbeitungs-APIs bietet und es erlaubt bekannte Algorithmen und Analysen aus der Graphentheorie direkt anzuwenden. Das Werkzeug ist bidirektional entworfen, es transformiert also ein Simulink-Modell in eine Graphenrepresentation und umgekehrt.",
+      "url": "https://arxiv.org/abs/1408.4986v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carsten Kolassa",
+        "David Dieckow",
+        "Michael Hirsch",
+        "Uwe Creutzburg",
+        "Christian Siemers",
+        "Bernhard Rumpe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-08-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1408.4986v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Über die Klassifizierung von Knoten in dynamischen Netzwerken mit Inhalt",
+      "snippet": "This paper explains the DYCOS-Algorithm as it was introduced in by Aggarwal and Li in 2011. It operates on graphs whichs nodes are partially labeled and automatically adds missing labels to nodes. To do so, the DYCOS algorithm makes use of the structure of the graph as well as content which is assigned to the node. Aggarwal and Li measured in an experimental analysis that DYCOS adds the missing labels to a Graph with 19396 nodes of which 14814 are labeled and another Graph with 806635 nodes of which 18999 are labeld on one core of an Intel Xeon 2.5 GHz CPU with 32 G RAM within less than a minu",
+      "full_text": "This paper explains the DYCOS-Algorithm as it was introduced in by Aggarwal and Li in 2011. It operates on graphs whichs nodes are partially labeled and automatically adds missing labels to nodes. To do so, the DYCOS algorithm makes use of the structure of the graph as well as content which is assigned to the node. Aggarwal and Li measured in an experimental analysis that DYCOS adds the missing labels to a Graph with 19396 nodes of which 14814 are labeled and another Graph with 806635 nodes of which 18999 are labeld on one core of an Intel Xeon 2.5 GHz CPU with 32 G RAM within less than a minute. Additionally, extensions of the DYCOS algorithm are proposed. ----- In dieser Arbeit wird der DYCOS-Algorithmus, wie er 2011 von Aggarwal und Li vorgestellt wurde, erklärt. Er arbeitet auf Graphen, deren Knoten teilweise mit Beschriftungen versehen sind und ergänzt automatisch Beschriftungen für Knoten, die bisher noch keine Beschriftung haben. Dieser Vorgang wird \"Klassifizierung\" genannt. Dazu verwendet er die Struktur des Graphen sowie textuelle Informationen, die den Knoten zugeordnet sind. Die von Aggarwal und Li beschriebene experimentelle Analyse ergab, dass er auch auf dynamischen Graphen mit 19396 bzw. 806635 Knoten, von denen nur 14814 bzw. 18999 beschriftet waren, innerhalb von weniger als einer Minute auf einem Kern einer Intel Xeon 2.5 GHz CPU mit 32 G RAM ausgeführt werden kann. Zusätzlich wird die Veröffentlichung von Aggarwal und Li kritisch erörtert und und es werden mögliche Erweiterungen des DYCOS-Algorithmus vorgeschlagen.",
+      "url": "https://arxiv.org/abs/1512.04469v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Thoma"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-11-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1512.04469v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nichtverbales Verhalten sozialer Roboter: Bewegungen, deren Bedeutung und die Technik dahinter",
+      "snippet": "Nichtverbale Signale sind ein elementarer Bestandteil der menschlichen Kommunikation. Sie erfüllen eine Vielzahl von Funktionen bei der Klärung von Mehrdeutigkeiten, der subtilen Aushandlung von Rollen oder dem Ausdruck dessen, was im Inneren der Gesprächspartner vorgeht. Viele Studien mit sozial-interaktiven Robotern zeigen, dass vom Menschen inspirierte Bewegungsmuster ähnlich interpretiert werden wie die von realen Personen. Dieses Kapitel erläutert daher die wichtigsten Funktionen, welche die jeweiligen Bewegungsmuster in der Kommunikation erfüllen, und gibt einen Überblick darüber, wie si",
+      "full_text": "Nichtverbale Signale sind ein elementarer Bestandteil der menschlichen Kommunikation. Sie erfüllen eine Vielzahl von Funktionen bei der Klärung von Mehrdeutigkeiten, der subtilen Aushandlung von Rollen oder dem Ausdruck dessen, was im Inneren der Gesprächspartner vorgeht. Viele Studien mit sozial-interaktiven Robotern zeigen, dass vom Menschen inspirierte Bewegungsmuster ähnlich interpretiert werden wie die von realen Personen. Dieses Kapitel erläutert daher die wichtigsten Funktionen, welche die jeweiligen Bewegungsmuster in der Kommunikation erfüllen, und gibt einen Überblick darüber, wie sie auf Roboter übertragen werden können. -- Non-verbal signals are a fundamental part of human communication. They serve a variety of functions in clarifying ambiguities, subtly negotiating roles, or expressing what is going on inside the interlocutors. Many studies with socially-interactive robots show that human-inspired movement patterns are interpreted similarly to those of real people. This chapter therefore explains the most important functions that the respective movement patterns fulfill in communication and gives an overview of how they can be transferred to robots.",
+      "url": "https://arxiv.org/abs/2301.09025v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kathrin Janowski",
+        "Elisabeth André"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-21",
+      "doi": "10.1007/978-3-658-31114-8_15",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.09025v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ]
+}
