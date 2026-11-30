@@ -135,11 +135,14 @@ class RefreshStampTests(unittest.TestCase):
                 self.assertIn("needs --refresh-stage", proc.stderr)
 
 
+def _corpus_entries(corpus: str) -> list[dict]:
+    return [e for e in qe.load_json(corpus)["queries"] if e.get("fixture")]
+
+
 class CorpusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        corpus = qe.load_json(CORPUS)
-        cls.entries = [e for e in corpus["queries"] if e.get("fixture")]
+        cls.entries = _corpus_entries(CORPUS)
         cls.fixtures = {e["id"]: qe.load_json(e["fixture"]) for e in cls.entries}
 
     def test_the_s22_refresh_moved_the_17_who_hits_out(self) -> None:
@@ -157,12 +160,21 @@ class CorpusTests(unittest.TestCase):
         )
 
     def test_every_committed_baseline_rescores_on_its_own_pool(self) -> None:
+        # Each baseline names the corpus it ran on (S37's ``kq_s37_ml_*`` ran on
+        # v1_multilingual.json); its fixtures come from that corpus.
         files = sorted(BASELINES.glob("kq_*.json"))
         self.assertGreaterEqual(len(files), 64)
+        fixtures_by_corpus = {CORPUS: self.fixtures}
         for path in files:
             with self.subTest(baseline=path.name):
                 run = json.loads(path.read_text(encoding="utf-8"))
-                (again, _), skipped = qe.shared_pool_reports(self.fixtures, [run, run])
+                corpus = run["corpus"]
+                if corpus not in fixtures_by_corpus:
+                    fixtures_by_corpus[corpus] = {
+                        e["id"]: qe.load_json(e["fixture"]) for e in _corpus_entries(corpus)
+                    }
+                fixtures = fixtures_by_corpus[corpus]
+                (again, _), skipped = qe.shared_pool_reports(fixtures, [run, run])
                 self.assertEqual(skipped, [])
                 self.assertEqual(len(again), run["evaluated"])
                 stored = {r["id"]: r for r in run["results"]}
