@@ -81,13 +81,17 @@ class CorpusTests(unittest.TestCase):
                 self.assertNotIn("crossref", before)
                 self.assertEqual(after - before, {"crossref"})
 
-    def test_s23_token_baselines_are_todays_replay(self) -> None:
+    def test_s23_token_baselines_are_the_replay_as_of_s23(self) -> None:
+        # S24's recapture (D80, D81) changed today's pools of 27 fixtures;
+        # ``as_of="S23"`` replays them as S23 left them.
         for mode in ("production", "standalone"):
             with self.subTest(mode=mode):
                 base = json.loads((BASELINES / f"kq_s23_token_{mode}.json").read_text(encoding="utf-8"))
                 stored = {r["id"]: r for r in base["results"]}
                 for entry in self.entries:
-                    rep = qe.evaluate_fixture(self.fixtures[entry["id"]], ranker="token", query_mode=mode)
+                    rep = qe.evaluate_fixture(
+                        self.fixtures[entry["id"]], ranker="token", query_mode=mode, as_of="S23"
+                    )
                     want = stored[entry["id"]]
                     self.assertEqual(rep["kept_titles"], want["kept_titles"], entry["id"])
                     self.assertEqual(rep["pool_size"], want["pool_size"], entry["id"])

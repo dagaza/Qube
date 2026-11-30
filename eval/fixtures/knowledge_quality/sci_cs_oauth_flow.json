@@ -16,7 +16,8 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
@@ -50,6 +51,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -77,6 +85,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -103,6 +118,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -216,6 +238,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -247,6 +276,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -275,6 +311,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -366,6 +409,209 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "The OAuth 2.0 Authorization Framework",
+      "snippet": "The OAuth 2.0 Authorization Framework",
+      "full_text": null,
+      "url": "https://doi.org/10.17487/rfc6749",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.17487/rfc6749",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)",
+      "snippet": "The OAuth 2.0 Authorization Framework: JWT-Secured Authorization Request (JAR)",
+      "full_text": null,
+      "url": "https://doi.org/10.17487/rfc9101",
+      "_adapter": "crossref",
+      "authors": [
+        "N. Sakimura",
+        "J. Bradley",
+        "M. Jones"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.17487/rfc9101",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "OAuth 2.0 Authorization Server Issuer Identification",
+      "snippet": "OAuth 2.0 Authorization Server Issuer Identification",
+      "full_text": null,
+      "url": "https://doi.org/10.17487/rfc9207",
+      "_adapter": "crossref",
+      "authors": [
+        "K. Meyer zu Selhausen",
+        "D. Fett"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.17487/rfc9207",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
-  ]
+  ],
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:45:28+0100",
+      "capture_profile": "balanced",
+      "query": "How does the OAuth 2.0 authorization code flow work?",
+      "route": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "How does the OAuth 2.0 authorization code flow work",
+          "ms": 597.0,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "How does the OAuth 2.0 authorization code flow work",
+          "ms": 1310.1,
+          "rows": 3
+        },
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "How does the OAuth 2.0 authorization code flow work",
+          "ms": 812.9,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1275.4,
+            "last_request_at": 1796031929.5836973,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 415.9,
+            "rate_limit_remaining": 910.0,
+            "last_request_at": 1796031928.6934144,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 698.3,
+            "last_request_at": 1796031929.086724,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

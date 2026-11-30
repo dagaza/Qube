@@ -75,6 +75,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -105,6 +112,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -134,6 +148,13 @@
           "query": "production",
           "adapter": "repec",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -158,6 +179,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -182,6 +210,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -206,6 +241,13 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -230,6 +272,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -254,6 +303,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -278,6 +334,13 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -500,6 +563,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -526,11 +596,208 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Macroeconomic Consequences of Tariffs",
+      "snippet": "We study the macroeconomic consequences of tariffs. We estimate impulse response functions from local projections using a panel of annual data that spans 151 countries over 1963-2014. We find that tariff increases lead, in the medium term, to economically and statistically significant declines in domestic output and productivity. Tariff increases also result in more unemployment, higher inequality, and real exchange rate appreciation, but only small effects on the trade balance. The effects on output and productivity tend to be magnified when tariffs rise during expansions, for advanced econom",
+      "full_text": "We study the macroeconomic consequences of tariffs. We estimate impulse response functions from local projections using a panel of annual data that spans 151 countries over 1963-2014. We find that tariff increases lead, in the medium term, to economically and statistically significant declines in domestic output and productivity. Tariff increases also result in more unemployment, higher inequality, and real exchange rate appreciation, but only small effects on the trade balance. The effects on output and productivity tend to be magnified when tariffs rise during expansions, for advanced economies, and when tariffs go up, not down. Our results are robust to a large number of perturbations to our methodology, and we complement our analysis with industry-level data.",
+      "url": "https://openalex.org/W2904056770",
+      "_adapter": "openalex",
+      "authors": [
+        "Davide Furceri",
+        "Swarnali Ahmed Hannan",
+        "Jonathan David Ostry",
+        "Andrew Kenan Rose"
+      ],
+      "venue": "National Bureau of Economic Research",
+      "publication_date": "2018",
+      "doi": "10.3386/w25402",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
       "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:34+0100"
+  "routes_added_at": "2026-11-25T01:02:34+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:48:37+0100",
+      "capture_profile": "balanced",
+      "query": "What is the effect of tariffs on GDP growth?",
+      "route": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "repec",
+          "variant": "primary",
+          "query": "What is the effect of tariffs on GDP growth",
+          "ms": 214.9,
+          "rows": 3
+        },
+        {
+          "adapter": "world_bank",
+          "variant": "primary",
+          "query": "What is the effect of tariffs on GDP growth",
+          "ms": 115.5,
+          "rows": 3
+        },
+        {
+          "adapter": "oecd",
+          "variant": "primary",
+          "query": "What is the effect of tariffs on GDP growth",
+          "ms": 108.0,
+          "rows": 3
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What is the effect of tariffs on GDP growth",
+          "ms": 765.1,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 4,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.econbiz.de": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 209.6,
+            "last_request_at": 1796032117.570295,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 573.8,
+            "rate_limit_remaining": 780.0,
+            "last_request_at": 1796032117.9339137,
+            "ok": 1
+          },
+          "api.worldbank.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 108.2,
+            "last_request_at": 1796032117.4669256,
+            "ok": 1
+          },
+          "sdmx.oecd.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 89.6,
+            "last_request_at": 1796032117.4490695,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.econbiz.de": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.worldbank.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "sdmx.oecd.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

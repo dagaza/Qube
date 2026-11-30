@@ -112,8 +112,8 @@ class CorpusTests(unittest.TestCase):
         )
 
     def test_token_ranking_of_the_two_reranked_fixtures_improved(self) -> None:
-        # Their pools are the same as in S22, so the stored S22 scores compare
-        # like for like.
+        # As of S23 their pools are the same as in S22, so the stored S22 scores
+        # compare like for like. (S24's recapture, D81, changed both pools.)
         for mode in ("production", "standalone"):
             stored = {
                 r["id"]: r
@@ -121,7 +121,7 @@ class CorpusTests(unittest.TestCase):
             }
             for fid in ("s13_trial_emperor_reduced", "s13_trial_false_consensus"):
                 with self.subTest(mode=mode, fixture=fid):
-                    rep = qe.evaluate_fixture(self.fixtures[fid], ranker="token", query_mode=mode)
+                    rep = qe.evaluate_fixture(self.fixtures[fid], ranker="token", query_mode=mode, as_of="S23")
                     self.assertEqual(rep["pool_size"], stored[fid]["pool_size"])
                     self.assertGreater(rep["ndcg_at_5"], stored[fid]["ndcg_at_5"] + 0.15)
 

@@ -16,7 +16,8 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
@@ -47,6 +48,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -74,6 +82,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -130,6 +145,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -210,6 +232,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -241,6 +270,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -270,6 +306,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -368,6 +411,202 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Predicting The Employee Productivity In Remote Work Environments",
+      "snippet": "Predicting The Employee Productivity In Remote Work Environments",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5678087",
+      "_adapter": "crossref",
+      "authors": [
+        "Vaishnavi Sanil"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5678087",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Discipline and Work Environment Affect Employee Productivity: Evidence From Indonesia",
+      "snippet": "Objective: This paper aims to test and evaluate the Effect of Discipline And Work Environment on Employee Productivity of state-owned public bodies.Design/methodology/approach: This paper uses a quantitative approach using a survey approach. The survey is a study conducted on the employee population of state-owned public agency companies, samples taken from the employee population of state-owned public agency companies to find events related to discipline variables and work environments that can affect employee productivity variables, to analise the influence between discipline variables and t",
+      "full_text": "Objective: This paper aims to test and evaluate the Effect of Discipline And Work Environment on Employee Productivity of state-owned public bodies.Design/methodology/approach: This paper uses a quantitative approach using a survey approach. The survey is a study conducted on the employee population of state-owned public agency companies, samples taken from the employee population of state-owned public agency companies to find events related to discipline variables and work environments that can affect employee productivity variables, to analise the influence between discipline variables and the work environment on employee productivity variables using a statistic regression approach. This method is used to explain the influence of discipline variables and work environment on employee productivity variables. This approach is simply to provide a description and test the influence between discipline variables and the work environment on employee productivity variables that can be known how much the influence of discipline variables and work environment on employee productivity variables.Findings: The findings of this study explain that discipline has an influence on the productivity of employees of publicly owned companies, the work environment has an influence on the productivity of employees of publicly owned companies, while together discipline and work environment have an influence on the productivity of employees of publicly owned companies.Practical Implications: The results of the study are recommended for employees to improve the effectiveness and efficiency of the performance of state-owned public bodies.Originality: Previous research conducted to test the influence of discipline and work environment on the productivity of employees of manufacturing companies listed on the Indonesia Stock Exchange, the findings concluded that discipline and work environment have an influence on the work productivity of employees of manufacturing companies listed on the Indonesia Stock Exchange. This research object of research on publicly owned companies owned by the state.",
+      "url": "https://doi.org/10.20944/preprints202105.0112.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Rusdiyanto Rusdiyanto"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.20944/preprints202105.0112.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "\"The Impact of Remote Work on Employee Productivity and Work-Life Balance\"",
+      "snippet": "\"The Impact of Remote Work on Employee Productivity and Work-Life Balance\"",
+      "full_text": null,
+      "url": "https://doi.org/10.52783/eel.v15i1.2781",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "European Economic Letters",
+      "publication_date": "2025",
+      "doi": "10.52783/eel.v15i1.2781",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
     }
-  ]
+  ],
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:44:54+0100",
+      "capture_profile": "balanced",
+      "query": "Does remote work affect employee productivity?",
+      "route": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "Does remote work affect employee productivity",
+          "ms": 807.0,
+          "rows": 3
+        },
+        {
+          "adapter": "crossref",
+          "variant": "primary",
+          "query": "Does remote work affect employee productivity",
+          "ms": 685.4,
+          "rows": 3
+        },
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "Does remote work affect employee productivity",
+          "ms": 657.3,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 3,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.crossref.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 679.8,
+            "last_request_at": 1796031895.58764,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 617.5,
+            "rate_limit_remaining": 940.0,
+            "last_request_at": 1796031895.5230055,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 630.8,
+            "last_request_at": 1796031895.559044,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

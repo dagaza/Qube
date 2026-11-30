@@ -176,6 +176,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -200,6 +207,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -224,6 +238,13 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -429,6 +450,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -468,6 +496,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -495,6 +530,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -525,6 +567,13 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -552,6 +601,13 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -581,11 +637,214 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
       "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:32+0100"
+  "routes_added_at": "2026-11-25T01:02:32+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:47:52+0100",
+      "capture_profile": "balanced",
+      "query": "What is the scientific consensus on the safety of glyphosate?",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 542.4,
+          "rows": 0
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 1485.4,
+          "rows": 3
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 270.4,
+          "rows": 0
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 1054.6,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 686.9,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "What is the scientific consensus on the safety of glyphosate",
+          "ms": 2123.3,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 8,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 870.0,
+            "last_request_at": 1796032073.0658176,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 399.8,
+            "rate_limit_remaining": 810.0,
+            "last_request_at": 1796032072.415235,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 267.6,
+            "last_request_at": 1796032072.2807465,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 515.7,
+            "last_request_at": 1796032073.4941423,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 539.8,
+            "rate_limit_remaining": 2.0,
+            "last_request_at": 1796032072.5517967,
+            "ok": 1
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 260.4,
+            "last_request_at": 1796032072.9342153,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 2029.7,
+            "last_request_at": 1796032074.1367176,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 0
+          }
+        }
+      }
+    }
+  }
 }

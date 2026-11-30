@@ -280,8 +280,9 @@ class CliTests(unittest.TestCase):
     def test_compare_on_shared_pools(self) -> None:
         # The newest token baseline is today's token run, so shared scoring finds
         # no regression and scores every fixture. (Until S23's trial matching,
-        # D41, re-ranked two fixtures, that was the S21 baseline.)
-        proc = self._run("--json", "--compare", str(BASELINES / "kq_s23_token_production.json"),
+        # D41, re-ranked two fixtures, that was the S21 baseline; until S24's
+        # recapture, D81, changed 27 pools, the S23 baseline.)
+        proc = self._run("--json", "--compare", str(BASELINES / "kq_s24_token_production.json"),
                          "--pool-scoring", "shared")
         self.assertEqual(proc.returncode, 0, proc.stdout[-2000:] + proc.stderr)
         summary = json.loads(proc.stdout)

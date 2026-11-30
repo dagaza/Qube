@@ -56,6 +56,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -83,6 +90,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -113,6 +127,13 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -237,6 +258,13 @@
           "query": "production",
           "adapter": "openreview",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -268,6 +296,13 @@
           "query": "production",
           "adapter": "openreview",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -299,6 +334,13 @@
           "query": "production",
           "adapter": "openreview",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -422,6 +464,13 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -455,6 +504,13 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -485,6 +541,13 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -599,6 +662,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -627,6 +697,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -654,6 +731,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "relevant",
@@ -836,5 +920,170 @@
       ]
     }
   },
-  "routes_added_at": "2026-11-24T16:11:35+0100"
+  "routes_added_at": "2026-11-24T16:11:35+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:45:39+0100",
+      "capture_profile": "balanced",
+      "query": "How does self-attention work in transformer models?",
+      "route": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ],
+      "adapter_skips": [],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "arxiv",
+          "variant": "primary",
+          "query": "How does self-attention work in transformer models",
+          "ms": 894.9,
+          "rows": 3
+        },
+        {
+          "adapter": "dblp",
+          "variant": "primary",
+          "query": "How does self-attention work in transformer models",
+          "ms": 332.9,
+          "rows": 0
+        },
+        {
+          "adapter": "openreview",
+          "variant": "primary",
+          "query": "How does self-attention work in transformer models",
+          "ms": 3763.9,
+          "rows": 3
+        },
+        {
+          "adapter": "acl_anthology",
+          "variant": "primary",
+          "query": "How does self-attention work in transformer models",
+          "ms": 2449.0,
+          "rows": 3
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "How does self-attention work in transformer models",
+          "ms": 1264.4,
+          "rows": 3
+        }
+      ],
+      "adapter_timeouts": [],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 5,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 1078.6,
+            "rate_limit_remaining": 900.0,
+            "last_request_at": 1796031940.6697466,
+            "ok": 1
+          },
+          "api2.openreview.net": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 3705.4,
+            "rate_limit_remaining": 19.0,
+            "last_request_at": 1796031943.3519857,
+            "ok": 1
+          },
+          "dblp.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 143.0,
+            "last_request_at": 1796031939.9210668,
+            "ok": 1
+          },
+          "export.arxiv.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 888.7,
+            "last_request_at": 1796031940.4822414,
+            "ok": 1
+          },
+          "verbatim.krlabs.eu": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 2269.0,
+            "last_request_at": 1796031942.038004,
+            "ok": 1
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 1
+          }
+        }
+      }
+    }
+  }
 }

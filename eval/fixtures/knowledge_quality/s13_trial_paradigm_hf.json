@@ -86,6 +86,13 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -127,6 +134,13 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -475,6 +489,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
@@ -506,6 +527,13 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "irrelevant",
@@ -534,11 +562,263 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2,
+          "recapture": "S24",
+          "wording": "primary"
         }
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Phenomapping-derived tool to individualize the effect of sacubitril-valsartan in heart failure with preserved ejection fraction.",
+      "snippet": "Sacubitril/valsartan may exert heterogeneous treatment effect in heart failure with preserved ejection fraction (HFpEF). We aimed to develop a machine learning (ML)-based model to individualize the cardiovascular benefits of sacubitril/valsartan. Using data from 4161 patients in the PARAGON-HF trial, we constructed a phenomap based on 53 baseline characteristics, utilizing the Gower distance metric. A semiparametric proportional rates method was applied within each patient's 20% phenotypic neighborhood to calculate individualized rate ratios (RRs) for treatment effects of sacubitril/valsartan ",
+      "full_text": "Sacubitril/valsartan may exert heterogeneous treatment effect in heart failure with preserved ejection fraction (HFpEF). We aimed to develop a machine learning (ML)-based model to individualize the cardiovascular benefits of sacubitril/valsartan. Using data from 4161 patients in the PARAGON-HF trial, we constructed a phenomap based on 53 baseline characteristics, utilizing the Gower distance metric. A semiparametric proportional rates method was applied within each patient's 20% phenotypic neighborhood to calculate individualized rate ratios (RRs) for treatment effects of sacubitril/valsartan versus valsartan on the composite outcome of cardiovascular death or total hospitalizations for heart failure. This metric, the phenotype-specific response score (PRS), quantifies treatment benefit, with negative PRS values indicating greater benefit. The median PRS was -0.62 (interquartile range: -1.21 to 0.05), without significant overall treatment benefit observed in the whole population (RR, 0.90; 95% CI, 0.77-1.06). However, 70.8% of patients had a PRS ≤ 0, showing an 18% risk reduction with sacubitril/valsartan (RR, 0.82; 95% CI, 0.69-0.98). Notably, 57.6% of men and 70.2% of patients with LVEF > 57% had a PRS ≤ 0, suggesting benefit in subgroups typically considered less responsive. To aid clinical use, we developed the PARAGUIDE precision tool using 16 readily available variables. The model was internally validated via repeated 4-fold cross-validation and externally validated in patients from the PARADIGM-HF trial. We developed an ML-driven model to predict the individualized treatment effects of sacubitril/valsartan compared with valsartan in patients with HFpEF. By identifying potential responders, the PARAGUIDE precision tool advances precision medicine beyond traditional subgroup analyses. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43086309/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Yoon, Minjae",
+        "Kim, Wonse",
+        "Park, Jin Joo",
+        "Kook, Woong",
+        "Greenberg, Barry"
+      ],
+      "venue": "NPJ digital medicine",
+      "publication_date": "2026-Aug",
+      "doi": "10.1038/s41746-026-03138-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43086309",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 0,
+          "recapture": "S24",
+          "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:21+0100"
+  "routes_added_at": "2026-11-25T01:02:21+0100",
+  "recaptures": {
+    "S24": {
+      "variant": "production",
+      "captured_at": "2026-11-30T10:47:29+0100",
+      "capture_profile": "balanced",
+      "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan?",
+      "route": [
+        "pubmed",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "adapter_skips": [
+        {
+          "adapter": "nice",
+          "reason": "no_key"
+        }
+      ],
+      "per_adapter": 3,
+      "spelling_corrections": [],
+      "tasks": [
+        {
+          "adapter": "pubmed",
+          "variant": "primary",
+          "query": "PARADIGM-HF",
+          "ms": 903.1,
+          "rows": 3
+        },
+        {
+          "adapter": "cdc",
+          "variant": "primary",
+          "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
+          "ms": 1363.9,
+          "rows": 0
+        },
+        {
+          "adapter": "clinicaltrials_gov",
+          "variant": "primary",
+          "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
+          "ms": 473.5,
+          "rows": 0
+        },
+        {
+          "adapter": "openfda",
+          "variant": "primary",
+          "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
+          "ms": 905.0,
+          "rows": 0
+        },
+        {
+          "adapter": "openalex",
+          "variant": "primary",
+          "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
+          "ms": 825.1,
+          "rows": 3
+        },
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "query": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
+          "ms": 12132.5,
+          "rows": 0,
+          "late": true
+        }
+      ],
+      "adapter_timeouts": [
+        {
+          "adapter": "europe_pmc",
+          "variant": "primary",
+          "reason": "adapter_timeout",
+          "elapsed_ms": 5000.2,
+          "started": true
+        }
+      ],
+      "adapter_errors": [],
+      "late_searches_finished": true,
+      "http_summary": {
+        "requests_total": 9,
+        "cache_hits_evidence": 0,
+        "by_host": {
+          "api.fda.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 901.6,
+            "last_request_at": 1796032050.7731457,
+            "ok": 1
+          },
+          "api.openalex.org": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 540.0,
+            "rate_limit_remaining": 820.0,
+            "last_request_at": 1796032050.4136968,
+            "ok": 1
+          },
+          "clinicaltrials.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 470.1,
+            "last_request_at": 1796032050.3422184,
+            "ok": 1
+          },
+          "data.cdc.gov": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 503.2,
+            "last_request_at": 1796032051.2315247,
+            "ok": 1
+          },
+          "ncbi": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 390.5,
+            "rate_limit_remaining": 1.0,
+            "last_request_at": 1796032050.6651542,
+            "ok": 2
+          },
+          "tools.cdc.gov": {
+            "requests": 2,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 272.7,
+            "last_request_at": 1796032050.7216392,
+            "ok": 2
+          },
+          "www.ebi.ac.uk": {
+            "requests": 1,
+            "429": 0,
+            "503": 0,
+            "retries": 0,
+            "latency_ms_p95": 12129.8,
+            "last_request_at": 1796032062.005731,
+            "ok": 0,
+            "failures": {
+              "network_error": 1
+            }
+          }
+        },
+        "host_health": {
+          "api.crossref.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.fda.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.openalex.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api.osf.io": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "api2.openreview.net": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "clinicaltrials.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "data.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "dblp.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "export.arxiv.org": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "ncbi": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "tools.cdc.gov": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "verbatim.krlabs.eu": {
+            "state": "closed",
+            "consecutive_failures": 0
+          },
+          "www.ebi.ac.uk": {
+            "state": "closed",
+            "consecutive_failures": 2
+          }
+        }
+      }
+    }
+  }
 }
