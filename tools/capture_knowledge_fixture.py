@@ -52,7 +52,8 @@ the fixture as the pool before that stage (``quality_eval.active_recapture``)::
 ``@trusted`` turn into one fixture: ``scoped`` (production's ``site:`` list,
 ``pipeline_trusted.trusted_search_plan``) and ``unscoped``. The Wikipedia API
 rows are searched once for both; each DuckDuckGo hit names its ``arm``, and
-``quality_eval.fixture_pool(discovery_arm=…)`` picks one. Searches are at least
+``quality_eval.fixture_pool(discovery_arm=…)`` picks one, or ``fallback`` both
+in production's order (D98). Searches are at least
 ``TRUSTED_ARMS_MIN_PAUSE_S`` apart; the run stops at the first failed search,
 and the same command resumes it::
 
@@ -802,12 +803,14 @@ def new_trusted_arms_fixture(entry: dict[str, Any], plan) -> dict[str, Any]:
 
     Wikipedia is searched once for both arms (production searches it before
     DuckDuckGo, whatever the scope), at the depth the Wikipedia discovery
-    fallback asks for, so the rows also show what that fallback finds for the
-    plain text (V144). Production keeps ``plan.wiki_max_results`` of them.
+    fallback asks for, so the rows are also what that fallback returns: it
+    searches the question too (V144, D99). Production keeps
+    ``plan.wiki_max_results`` of them. The replay's default is production's
+    order, scoped and then the unscoped fallback (``TRUSTED_FALLBACK_ARM``, D98).
     """
     from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG
     from core.knowledge.adapters.wikipedia_api import ADAPTER_ID as WIKI, search_wikipedia
-    from core.knowledge.quality_eval import DISCOVERY_ARMS
+    from core.knowledge.quality_eval import TRUSTED_FALLBACK_ARM
 
     _pace(WIKI)
     searched_at = _utc_now()
@@ -842,7 +845,7 @@ def new_trusted_arms_fixture(entry: dict[str, Any], plan) -> dict[str, Any]:
         "adapter_queries": {"production": {WIKI: plan.search_query, DDG: plan.search_query}},
         "wikipedia_search": {"searched_at": searched_at, "rows": len(wiki),
                              "max_results": plan.discovery_max_results},
-        "default_arm": DISCOVERY_ARMS[0],
+        "default_arm": TRUSTED_FALLBACK_ARM,
         "discovery_arms": {},
         "discovery_attempts": [],
         "candidates": candidates,

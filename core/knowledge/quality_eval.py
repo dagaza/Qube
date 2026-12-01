@@ -133,20 +133,29 @@ CURRENT_POOL_REFRESH: str = POOL_REFRESHES[-1]
 # arm's search and ``default_arm`` the one a replay ranks unless told
 # otherwise. Fixtures without ``discovery_arms`` have one pool, as before.
 DISCOVERY_ARMS: tuple[str, ...] = ("scoped", "unscoped")
+# Plan S25 (D98): production searches scoped, then once unscoped when the
+# reranker found the scoped rows not sufficient (``pipeline_trusted``). The
+# ``fallback`` replay does the same: it ranks the scoped pool, and when that
+# scored ``partial``, ``insufficient`` or ``none`` it ranks the pool of both arms
+# (Wikipedia, scoped, then the unscoped arm's new rows). Its result reports
+# the pool it ranked last and ``trusted_fallback``.
+TRUSTED_FALLBACK_ARM = "fallback"
+REPLAY_ARMS: tuple[str, ...] = (*DISCOVERY_ARMS, TRUSTED_FALLBACK_ARM)
 
 
 def fixture_discovery_arm(fixture: dict[str, Any], arm: str | None = None) -> str | None:
     """The DuckDuckGo arm whose hits form the pool (S25), ``None`` for a one-arm fixture.
 
-    ``arm`` picks one; ``None`` takes the fixture's ``default_arm``. A fixture
-    without ``discovery_arms`` keeps its only pool whatever ``arm`` asks for.
+    ``arm`` picks one of ``REPLAY_ARMS``; ``None`` takes the fixture's
+    ``default_arm``. A fixture without ``discovery_arms`` keeps its only pool
+    whatever ``arm`` asks for.
     """
     if not fixture.get("discovery_arms"):
         return None
     if arm is None:
         arm = str(fixture.get("default_arm") or DISCOVERY_ARMS[0])
-    if arm not in DISCOVERY_ARMS:
-        raise ValueError(f"discovery arm must be one of {DISCOVERY_ARMS}, not {arm!r}")
+    if arm not in REPLAY_ARMS:
+        raise ValueError(f"discovery arm must be one of {REPLAY_ARMS}, not {arm!r}")
     return arm
 
 
@@ -307,7 +316,8 @@ def fixture_pool(
 
     ``discovery_arm`` (S25, D92): on a fixture that holds both DuckDuckGo
     arms, the arm whose hits join the Wikipedia rows (``None``: the fixture's
-    ``default_arm``; see ``fixture_discovery_arm``).
+    ``default_arm``; see ``fixture_discovery_arm``). ``"fallback"`` (D98)
+    takes both arms: the scoped rows, then the unscoped arm's other rows.
 
     ``adapter_by_hit`` (S25, V146, D97): on the trusted path each copy's
     ``_adapter`` is the adapter of the hit that put the row in the pool. The
@@ -396,7 +406,9 @@ def _pool_picks(
         task_order = {
             (name, "primary"): i for i, name in enumerate(route if route is not None else depth)
         }
-    picked: list[tuple[int, int, int]] = []  # (task position, rank, candidate index)
+    # S25 (D98): the fallback pool lists the scoped rows before the unscoped ones.
+    arm_order = {None: 0, "scoped": 0, "unscoped": 1} if arm == TRUSTED_FALLBACK_ARM else {}
+    picked: list[tuple[int, int, int, int]] = []  # (task position, arm, rank, candidate index)
     picked_adapter: dict[int, str] = {}
     for idx, row in enumerate(fixture.get("candidates") or []):
         if not isinstance(row, dict):
@@ -406,16 +418,16 @@ def _pool_picks(
         hits = row.get("retrieved")
         if not hits:
             # Hand-built / v1 rows (no capture metadata) come first, in file order.
-            picked.append((-1, 0, idx))
+            picked.append((-1, 0, 0, idx))
             continue
-        best: tuple[int, int, int] | None = None
+        best: tuple[int, int, int, int] | None = None
         best_adapter = ""
         for hit in hits:
             if not isinstance(hit, dict) or hit.get("query") != variant:
                 continue
             if hit.get("recapture") != recapture:
                 continue
-            if hit.get("arm") is not None and hit.get("arm") != arm:
+            if hit.get("arm") is not None and hit.get("arm") != arm and hit.get("arm") not in arm_order:
                 continue
             if hit.get("late") and pool_mode != "full":
                 continue
@@ -429,7 +441,8 @@ def _pool_picks(
             if pool_mode != "full" and adapter in depth and rank >= int(depth[adapter]):
                 continue
             wording = str(hit.get("wording") or "primary")
-            key = (task_order.get((adapter, wording), len(task_order)), rank, idx)
+            position = task_order.get((adapter, wording), len(task_order))
+            key = (position, arm_order.get(hit.get("arm"), 0), rank, idx)
             if best is None or key < best:
                 best = key
                 best_adapter = adapter
@@ -437,7 +450,7 @@ def _pool_picks(
             picked.append(best)
             picked_adapter[idx] = best_adapter
     picked.sort()
-    order = [idx for _, _, idx in picked]
+    order = [idx for *_, idx in picked]
     if merge:
         order = _merged_indices(fixture, order)
     return [(idx, picked_adapter.get(idx) or None) for idx in order]
@@ -540,8 +553,8 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
                 "tools/capture_knowledge_fixture.py --trusted-arms before using as a baseline"
             )
         default_arm = fixture.get("default_arm")
-        if default_arm not in DISCOVERY_ARMS:
-            errors.append(f"default_arm {default_arm!r} is not one of {DISCOVERY_ARMS}")
+        if default_arm not in REPLAY_ARMS:
+            errors.append(f"default_arm {default_arm!r} is not one of {REPLAY_ARMS}")
     seen: set[str] = set()
     for idx, row in enumerate(candidates):
         where = f"candidates[{idx}]"
@@ -1122,6 +1135,25 @@ def subject_in_query(fixture: dict[str, Any], query: str) -> bool | None:
     return subject in (query or "").lower()
 
 
+def _trusted_fallback_fires(output: RankerOutput, budget: int) -> bool:
+    """True when production would send the unscoped search after this scoped ranking (D98).
+
+    The reranker scored the rows (``unscored`` is the legacy path) and found
+    them not sufficient, and the scoped search ran: production searches
+    DuckDuckGo when Wikipedia's gated rows are fewer than the budget, which
+    shows as a kept DuckDuckGo row or fewer kept rows than the budget.
+    """
+    from core.knowledge.adapters.wikipedia_api import ADAPTER_ID as WIKI_ADAPTER
+    from core.knowledge.pipeline_trusted import TRUSTED_FALLBACK_STATES
+
+    if output.state not in TRUSTED_FALLBACK_STATES:
+        return False
+    searched = len(output.kept) < budget or any(
+        str(r.get("_adapter") or "") != WIKI_ADAPTER for r in output.kept
+    )
+    return searched
+
+
 def evaluate_fixture(
     fixture: dict[str, Any],
     *,
@@ -1142,8 +1174,10 @@ def evaluate_fixture(
     ``ablate`` switches ranking heuristics off (``RANKING_ABLATIONS``);
     ``route_arm`` picks the pool of one S13 routing arm (``fixture_pool``);
     ``as_of`` the route refresh the default pool reflects (S22, D39);
-    ``discovery_arm`` the DuckDuckGo arm of a two-arm trusted fixture (S25);
-    ``adapter_by_hit`` ``False`` rebuilds a run stored before S25 (V146).
+    ``discovery_arm`` the DuckDuckGo arm of a two-arm trusted fixture (S25;
+    ``"fallback"`` ranks as production does since D98, see
+    ``TRUSTED_FALLBACK_ARM``); ``adapter_by_hit`` ``False`` rebuilds a run
+    stored before S25 (V146).
 
     ``recency_shift_days`` replays the pool as if it were that many days older
     (S7: a fresh capture becomes a stale one without a new capture).
@@ -1154,28 +1188,46 @@ def evaluate_fixture(
     ranker_name = ranker if isinstance(ranker, str) else getattr(ranker, "__name__", "custom")
 
     budget = int(fixture.get("budget") or DEFAULT_FIXTURE_BUDGET)
-    pool = fixture_pool(
-        fixture,
-        include_synthetic=include_synthetic,
-        query_mode=query_mode,
-        pool_mode=pool_mode,
-        route_arm=route_arm,
-        as_of=as_of,
-        discovery_arm=discovery_arm,
-        adapter_by_hit=adapter_by_hit,
-    )
     arm = fixture_discovery_arm(fixture, discovery_arm)
+
+    def pool_of(which: str | None) -> list[dict[str, Any]]:
+        return fixture_pool(
+            fixture,
+            include_synthetic=include_synthetic,
+            query_mode=query_mode,
+            pool_mode=pool_mode,
+            route_arm=route_arm,
+            as_of=as_of,
+            discovery_arm=which,
+            adapter_by_hit=adapter_by_hit,
+        )
+
     query = fixture_ranking_query(fixture, query_mode=query_mode)
     today = fixture_today(
         fixture, shift_days=recency_shift_days, query_mode=query_mode, as_of=as_of, route_arm=route_arm
     )
-    token = _EVAL_TODAY.set(today)
-    ablate_token = _EVAL_ABLATE.set(frozenset(ablate))
-    try:
-        output = rank_fn(query, [dict(r) for r in pool], budget, _normalize_path(fixture.get("path")))
-    finally:
-        _EVAL_ABLATE.reset(ablate_token)
-        _EVAL_TODAY.reset(token)
+
+    def rank(rows: list[dict[str, Any]]) -> RankerOutput:
+        token = _EVAL_TODAY.set(today)
+        ablate_token = _EVAL_ABLATE.set(frozenset(ablate))
+        try:
+            return rank_fn(query, [dict(r) for r in rows], budget, _normalize_path(fixture.get("path")))
+        finally:
+            _EVAL_ABLATE.reset(ablate_token)
+            _EVAL_TODAY.reset(token)
+
+    fallback_field: dict[str, Any] = {}
+    if arm == TRUSTED_FALLBACK_ARM:
+        pool = pool_of(DISCOVERY_ARMS[0])
+        output = rank(pool)
+        fired = _trusted_fallback_fires(output, budget)
+        if fired:
+            pool = pool_of(TRUSTED_FALLBACK_ARM)
+            output = rank(pool)
+        fallback_field = {"trusted_fallback": fired}
+    else:
+        pool = pool_of(discovery_arm)
+        output = rank(pool)
     kept = output.kept
     recency = _recency_report(query, kept, output, today, recency_shift_days)
     did_abstain = abstained(kept, output.state)
@@ -1185,6 +1237,7 @@ def evaluate_fixture(
 
     return {
         **arm_field,
+        **fallback_field,
         "fixture_id": fixture.get("id"),
         "path": fixture.get("path") or "unspecified",
         "category": fixture.get("category") or "uncategorized",
@@ -1383,8 +1436,12 @@ def run_pool_spec(run: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]
 
     Results stored before S21 carry no ``replay_merge``: their pools were not
     merged (D34). Results stored before S22 carry no ``pool_refresh``: their
-    pools predate every stamped route refresh (D39).
+    pools predate every stamped route refresh (D39). A ``fallback`` result
+    whose fallback did not fire ranked the scoped pool (D98).
     """
+    arm = result.get("discovery_arm")
+    if arm == TRUSTED_FALLBACK_ARM and not result.get("trusted_fallback"):
+        arm = DISCOVERY_ARMS[0]
     return {
         "include_synthetic": bool(run.get("include_synthetic", False)),
         "query_mode": result.get("query_mode") or run.get("query_mode") or "production",
@@ -1392,7 +1449,7 @@ def run_pool_spec(run: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]
         "route_arm": result.get("route_arm"),
         "merge": bool(result.get("replay_merge", False)),
         "as_of": result.get("pool_refresh"),
-        "discovery_arm": result.get("discovery_arm"),
+        "discovery_arm": arm,
     }
 
 

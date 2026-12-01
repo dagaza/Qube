@@ -7,8 +7,10 @@ official pages (gov.uk, nhs.uk, europa.eu, ...) cannot come from DuckDuckGo on
 ``tools/capture_knowledge_fixture.py --trusted-arms`` sends production's own
 searches (``trusted_search_plan``) for both arms into one fixture: the
 Wikipedia API rows once, each DuckDuckGo hit tagged with its ``arm``.
-``quality_eval`` replays the ``default_arm`` (scoped, as production) unless
-``discovery_arm`` picks the other. No test here makes a live call.
+``quality_eval`` replays the ``default_arm`` unless ``discovery_arm`` picks
+another: new captures default to ``fallback``, production's order since D98
+(scoped, then unscoped when the reranker found the scoped rows not
+sufficient). No test here makes a live call.
 """
 
 from __future__ import annotations
@@ -222,7 +224,8 @@ class CaptureTrustedArmsTests(unittest.TestCase):
             [(QUESTION, 8, TRUSTED_DISCOVERY_SITE_SCOPE), (QUESTION, 8, None)],  # scoped first on case 0
         )
         self.assertEqual(set(fx["discovery_arms"]), {"scoped", "unscoped"})
-        self.assertEqual(fx["default_arm"], "scoped")
+        # Production's order since D98: scoped, then the unscoped fallback.
+        self.assertEqual(fx["default_arm"], "fallback")
         self.assertEqual(fx["discovery_arms"]["scoped"]["search_text"], SCOPED_PREFIX + QUESTION)
         self.assertEqual(fx["discovery_arms"]["unscoped"]["search_text"], QUESTION)
         self.assertEqual(fx["discovery_arms"]["scoped"]["site_scope"], list(TRUSTED_DISCOVERY_SITE_SCOPE))

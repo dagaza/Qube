@@ -23,7 +23,7 @@ Examples::
     # S21: compare runs with different pools (depth, routing arm) on the same rows
     .venv/bin/python tools/evaluate_knowledge_quality.py --ranker ce --pool-mode widened \
         --compare eval/retrieval_corpus/baselines/kq_s7_ce_production.json --pool-scoring shared
-    # S25: the unscoped DuckDuckGo arm of the two-arm trusted fixtures
+    # S25: the unscoped DuckDuckGo arm of the two-arm trusted fixtures (default: fallback, D98)
     .venv/bin/python tools/evaluate_knowledge_quality.py --corpus eval/retrieval_corpus/v1_trusted_non_us.json \
         --ranker ce --pool-mode widened --trusted-arm unscoped
 """
@@ -41,12 +41,12 @@ if str(ROOT) not in sys.path:
 
 from core.knowledge.quality_eval import (  # noqa: E402
     CONTRACT_FLAGS,
-    DISCOVERY_ARMS,
     POOL_MODES,
     POOL_SCORINGS,
     QUERY_MODES,
     RANKER_NAMES,
     RANKING_ABLATIONS,
+    REPLAY_ARMS,
     RankerUnavailable,
     aggregate_reports,
     compare_to_baseline,
@@ -186,10 +186,11 @@ def main() -> int:
     parser.add_argument(
         "--trusted-arm",
         default=None,
-        choices=DISCOVERY_ARMS,
+        choices=REPLAY_ARMS,
         help="Rank one DuckDuckGo arm of the two-arm trusted fixtures (S25): scoped = "
-        "production's site: list, unscoped = no scope. Default: each fixture's default_arm "
-        "(scoped); fixtures with one arm keep their only pool",
+        "production's site: list, unscoped = no scope, fallback = scoped, then both arms "
+        "when the reranker found the scoped rows not sufficient (production since D98). "
+        "Default: each fixture's default_arm; fixtures with one arm keep their only pool",
     )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON summary")
     args = parser.parse_args()
@@ -346,6 +347,8 @@ def main() -> int:
                 print(f"  SKIP {r.get('id')}: {r.get('reason')}")
                 continue
             arm = f" arm={r['discovery_arm']}" if r.get("discovery_arm") else ""
+            if "trusted_fallback" in r:
+                arm += " fallback=" + ("fired" if r["trusted_fallback"] else "no")
             print(
                 f"  {r['id']} [{r['path']}/{r['category']}]{arm} expect={r.get('expect') or '—'} "
                 f"pool={r['pool_size']} kept={r['kept_count']} "
