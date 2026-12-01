@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-01
+
 ### Added
 - **Release tooling:** `Qube --self-check-bundle <result.json>` checks, offline and before Qt or any model loads, that a packaged build can import the relevance reranker and correct a misspelled word; the Linux, Windows and macOS smoke scripts run it, so a build missing either part fails its smoke job.
 - **Developer docs:** Knowledge-retrieval follow-up plan (`docs/knowledge_retrieval_followups.md`, stages S14+); `docs/knowledge_retrieval_quality_assessment.md` is closed.
@@ -28,6 +30,7 @@
 - **Memory:** Knowledge-tier memories (facts about other people, facts you asked Qube to remember, and facts taken from documents) no longer fade with age, so a recent note no longer outranks an older fact. Context notes still fade over 30 days and conversation summaries over 14.
 - **Follow-ups:** Web and knowledge searches keep the conversation's subject in more kinds of follow-up. An ordinal ("Is the second one stable?") picks that item from the list in the previous answer; "there", "he" or "it" after a where-, who- or which-question means the place, person or thing the answer named; an earlier statement ("My father has type 2 diabetes.") gives its subject to the next question ("Which foods should he avoid?"); and a facet question ("What's the contribution limit this year?") stays on the subject. On a new set of 22 follow-ups the search now carries the subject on 14 (3 before), and none of its 7 topic switches picks up the old one.
 - **Follow-ups:** Routing and the "[Continuing our discussion of …]" hint use the conversation's subject, and only when the turn continues it. The hint no longer names the turn's own words ("I reset my wifi router") or a facet ("the security risks") in place of the subject.
+- **Settings (Privacy & data):** **Open logs folder** on the Data & egress overview opens `~/.qube/logs/` in your file manager (also on **Settings → Diagnostics**).
 - **Trusted knowledge:** `@trusted` can now find official pages outside the US. Its DuckDuckGo search is limited to Wikipedia, `.gov`, `.int` and `.edu` sites, which leaves out sites such as gov.uk, nhs.uk, europa.eu and canada.ca. With the relevance reranker on, when the pages it finds are not enough to answer, Qube sends one more search without that limit and keeps the trusted pages that answer. On five UK, EU, Australian and Canadian questions, the pages kept that answer the question went from 4 to 8. The extra search waits Qube's usual pause between searches, about 4 s.
 
 ### Fixed
