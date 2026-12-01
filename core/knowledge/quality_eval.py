@@ -278,6 +278,7 @@ def fixture_pool(
     merge: bool = True,
     as_of: str | None = CURRENT_POOL_REFRESH,
     discovery_arm: str | None = None,
+    adapter_by_hit: bool = True,
 ) -> list[dict[str, Any]]:
     """Candidate rows to rank (copies), in the order the adapters returned them.
 
@@ -307,21 +308,33 @@ def fixture_pool(
     ``discovery_arm`` (S25, D92): on a fixture that holds both DuckDuckGo
     arms, the arm whose hits join the Wikipedia rows (``None``: the fixture's
     ``default_arm``; see ``fixture_discovery_arm``).
+
+    ``adapter_by_hit`` (S25, V146, D97): on the trusted path each copy's
+    ``_adapter`` is the adapter of the hit that put the row in the pool. The
+    capture stores the first search that returned a URL, but production
+    splits the trusted pool by search: a page the Wikipedia API returned
+    below its depth and DuckDuckGo within its depth is a DuckDuckGo row
+    there. ``False`` keeps the stored ``_adapter``, as every run stored
+    before S25 ranked. Which rows are in the pool does not depend on it.
     """
     candidates = fixture.get("candidates") or []
-    return [
-        dict(candidates[i])
-        for i in _pool_indices(
-            fixture,
-            include_synthetic=include_synthetic,
-            query_mode=query_mode,
-            pool_mode=pool_mode,
-            route_arm=route_arm,
-            merge=merge,
-            as_of=as_of,
-            discovery_arm=discovery_arm,
-        )
-    ]
+    by_hit = adapter_by_hit and _normalize_path(fixture.get("path")) == PATH_TRUSTED
+    rows: list[dict[str, Any]] = []
+    for i, adapter in _pool_picks(
+        fixture,
+        include_synthetic=include_synthetic,
+        query_mode=query_mode,
+        pool_mode=pool_mode,
+        route_arm=route_arm,
+        merge=merge,
+        as_of=as_of,
+        discovery_arm=discovery_arm,
+    ):
+        row = dict(candidates[i])
+        if by_hit and adapter:
+            row["_adapter"] = adapter
+        rows.append(row)
+    return rows
 
 
 def _pool_indices(
@@ -336,6 +349,36 @@ def _pool_indices(
     discovery_arm: str | None = None,
 ) -> list[int]:
     """Indices into ``fixture["candidates"]`` of ``fixture_pool``'s rows, in pool order."""
+    return [
+        idx
+        for idx, _adapter in _pool_picks(
+            fixture,
+            include_synthetic=include_synthetic,
+            query_mode=query_mode,
+            pool_mode=pool_mode,
+            route_arm=route_arm,
+            merge=merge,
+            as_of=as_of,
+            discovery_arm=discovery_arm,
+        )
+    ]
+
+
+def _pool_picks(
+    fixture: dict[str, Any],
+    *,
+    include_synthetic: bool,
+    query_mode: str,
+    pool_mode: str,
+    route_arm: str | None,
+    merge: bool = True,
+    as_of: str | None = CURRENT_POOL_REFRESH,
+    discovery_arm: str | None = None,
+) -> list[tuple[int, str | None]]:
+    """``(candidate index, adapter of the hit that put it in the pool)`` in pool order.
+
+    The adapter is ``None`` for rows without capture metadata.
+    """
     if pool_mode not in POOL_MODES:
         raise ValueError(f"pool_mode must be one of {POOL_MODES}")
     arm = fixture_discovery_arm(fixture, discovery_arm)
@@ -354,6 +397,7 @@ def _pool_indices(
             (name, "primary"): i for i, name in enumerate(route if route is not None else depth)
         }
     picked: list[tuple[int, int, int]] = []  # (task position, rank, candidate index)
+    picked_adapter: dict[int, str] = {}
     for idx, row in enumerate(fixture.get("candidates") or []):
         if not isinstance(row, dict):
             continue
@@ -365,6 +409,7 @@ def _pool_indices(
             picked.append((-1, 0, idx))
             continue
         best: tuple[int, int, int] | None = None
+        best_adapter = ""
         for hit in hits:
             if not isinstance(hit, dict) or hit.get("query") != variant:
                 continue
@@ -387,11 +432,15 @@ def _pool_indices(
             key = (task_order.get((adapter, wording), len(task_order)), rank, idx)
             if best is None or key < best:
                 best = key
+                best_adapter = adapter
         if best is not None:
             picked.append(best)
+            picked_adapter[idx] = best_adapter
     picked.sort()
     order = [idx for _, _, idx in picked]
-    return _merged_indices(fixture, order) if merge else order
+    if merge:
+        order = _merged_indices(fixture, order)
+    return [(idx, picked_adapter.get(idx) or None) for idx in order]
 
 
 def _merged_indices(fixture: dict[str, Any], order: list[int]) -> list[int]:
@@ -1086,13 +1135,15 @@ def evaluate_fixture(
     route_arm: str | None = None,
     as_of: str | None = CURRENT_POOL_REFRESH,
     discovery_arm: str | None = None,
+    adapter_by_hit: bool = True,
 ) -> dict[str, Any]:
     """Rank a fixture's pool and report graded ranking + abstention metrics.
 
     ``ablate`` switches ranking heuristics off (``RANKING_ABLATIONS``);
     ``route_arm`` picks the pool of one S13 routing arm (``fixture_pool``);
     ``as_of`` the route refresh the default pool reflects (S22, D39);
-    ``discovery_arm`` the DuckDuckGo arm of a two-arm trusted fixture (S25).
+    ``discovery_arm`` the DuckDuckGo arm of a two-arm trusted fixture (S25);
+    ``adapter_by_hit`` ``False`` rebuilds a run stored before S25 (V146).
 
     ``recency_shift_days`` replays the pool as if it were that many days older
     (S7: a fresh capture becomes a stale one without a new capture).
@@ -1111,6 +1162,7 @@ def evaluate_fixture(
         route_arm=route_arm,
         as_of=as_of,
         discovery_arm=discovery_arm,
+        adapter_by_hit=adapter_by_hit,
     )
     arm = fixture_discovery_arm(fixture, discovery_arm)
     query = fixture_ranking_query(fixture, query_mode=query_mode)
@@ -1161,6 +1213,8 @@ def evaluate_fixture(
         "replay_merge": True,
         # S22 (D39): the last route refresh the default pool reflects.
         "pool_refresh": as_of,
+        # S25 (V146, D97): trusted rows split by the hit that put them in the pool.
+        "replay_adapter_by_hit": bool(adapter_by_hit),
         "state": output.state,
         "abstained": did_abstain,
         "precision_at_k": precision_at_k(kept, k),
