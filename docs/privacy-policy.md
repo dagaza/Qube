@@ -7,9 +7,9 @@ This policy describes how the **Qube application** handles information. It does 
 
 ## Summary
 
-Qube is a **local-first** desktop assistant. Conversation history, your Library, long-term memory, models you install, and most diagnostics are stored **on your device**. Qube does not operate a hosted cloud service that stores your chats for dagaza to read.
+Qube is a **local-first** desktop assistant. Conversation history, your Library, long-term memory, models you install, and most diagnostics are stored **on your device**. Qube does not operate a hosted cloud service that stores your chats for anyone to read.
 
-Network access is **optional** and **user-controlled** (software updates, optional license validation, optional web discovery, downloading models or help assets, and integrations you configure). Nothing in Qube requires sending your chat content to dagaza.
+Network access is **optional** and **user-controlled** (software updates, optional license validation, optional web discovery, downloading models or help assets, and integrations you configure). Nothing in Qube requires sending your chat content to an external storage or service.
 
 ## Information processed on your device
 
@@ -36,7 +36,7 @@ Qube may connect to the internet only in situations such as the following (not a
 | **Web discovery & research** | When you enable Hybrid Internet Mode, use `@internet`, or similar features, queries and necessary request metadata are sent to **search or API providers you configure** (privacy tier and provider settings are in **Settings → Privacy & data**). |
 | **Live Sources** | Retrieve public documents or metadata from sources you request (e.g. arXiv, filings, case law adapters). |
 | **License validation** | If you use a Pro license, validate entitlement with the licensing endpoint (no chat content). |
-| **Third-party inference endpoints** | Only if **you** configure local or remote LM Studio, Ollama, or other integrations — traffic goes to **your** endpoints, not dagaza’s servers. |
+| **Third-party inference endpoints** | Only if **you** configure local or remote LM Studio, Ollama, or other integrations — traffic goes to **your** endpoints, not our servers. |
 
 Outbound behavior for web discovery is summarized in-app under **What leaves your device** for your chosen privacy tier.
 
@@ -48,7 +48,7 @@ Outbound behavior for web discovery is summarized in-app under **What leaves you
 
 ## Data location and uninstall
 
-Application data lives in your user profile on the machine where Qube is installed. Uninstalling Qube does not automatically delete that folder; you may remove remaining files manually if you want all local data gone.
+Application data lives in your user profile on the machine where Qube is installed. Uninstalling Qube does not automatically delete that folder; you may choose to remove the data files during the uninstalling process if you want all local data gone.
 
 ## Security
 
