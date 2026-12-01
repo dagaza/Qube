@@ -52,6 +52,21 @@ if not _spelling_datas:
     raise SystemExit("qube.spec: pyspellchecker resources/en.json.gz not found (plan S15)")
 datas += _spelling_datas
 
+# trafilatura extracts every fetched web page that is not a recipe, and reads its
+# defaults from settings.cfg beside its modules. Without that file each extraction
+# raises configparser.NoOptionError and the web turn fails ("Sorry, my brain
+# encountered an error."): every release up to 1.4.0 shipped that way. justext's
+# stoplists feed trafilatura's fallback extractor; without them it raises
+# FileNotFoundError on pages whose main text is short (tables, short paragraphs,
+# link lists). Fail the build rather than ship without either.
+_trafilatura_datas = collect_data_files("trafilatura", includes=["settings.cfg"])
+if not _trafilatura_datas:
+    raise SystemExit("qube.spec: trafilatura settings.cfg not found")
+_justext_datas = collect_data_files("justext", includes=["stoplists/*.txt"])
+if not _justext_datas:
+    raise SystemExit("qube.spec: justext stoplists not found")
+datas += _trafilatura_datas + _justext_datas
+
 binaries = []
 for package in ("PyAudio", "onnxruntime", "ctranslate2", "llama_cpp", "espeakng_loader"):
     try:

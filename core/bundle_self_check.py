@@ -6,7 +6,10 @@ Several retrieval features fail closed by design: the relevance reranker
 (``core.knowledge.spelling``) switches itself off when pyspellchecker's word list
 is missing. That is right for users, but it means a frozen build that misses a
 module or a data file ships with no error anywhere. 1.3.60 shipped without
-pyspellchecker's ``resources/en.json.gz`` this way.
+pyspellchecker's ``resources/en.json.gz`` this way. Page extraction fails loudly
+instead: every release up to 1.4.0 shipped without trafilatura's
+``settings.cfg``, so each web turn that fetched a page failed. Its check runs a
+small extraction, and justext's stoplists are checked beside it.
 
 ``Qube --self-check-bundle <result.json>`` runs these checks inside the frozen
 binary, before Qt or any model loads, writes a JSON result and exits 0 when every
@@ -43,9 +46,39 @@ def _check_spelling() -> dict[str, Any]:
     return {"ok": corrected == "Intelligence", "corrected": corrected}
 
 
+_EXTRACTION_SENTENCE = "The bundle self-check reads this paragraph from a small test page."
+
+
+def _check_page_extraction() -> dict[str, Any]:
+    # trafilatura reads settings.cfg when it extracts. A bundle without the file
+    # raises configparser.NoOptionError on every fetched page (1.4.0 and earlier).
+    from core.knowledge.extractors.trafilatura_extractor import TrafilaturaExtractor
+
+    html = (
+        "<html><head><title>Self-check</title></head><body><article>"
+        + f"<p>{_EXTRACTION_SENTENCE}</p>" * 8
+        + "</article></body></html>"
+    )
+    document = TrafilaturaExtractor().extract(html, "https://example.org/qube-self-check")
+    text = " ".join(section.text or "" for section in document.sections)
+    return {"ok": _EXTRACTION_SENTENCE in text, "chars": len(text)}
+
+
+def _check_justext_stoplists() -> dict[str, Any]:
+    # trafilatura's fallback extractor joins all of justext's stoplists. A bundle
+    # without them raises FileNotFoundError on pages whose main text is short
+    # (tables, short paragraphs, link lists), which the extraction check's page is not.
+    from justext.utils import get_stoplists
+
+    languages = get_stoplists()
+    return {"ok": "English" in languages, "languages": len(languages)}
+
+
 CHECKS: tuple[tuple[str, CheckFn], ...] = (
     ("reranker_module", _check_reranker_module),
     ("spelling_en", _check_spelling),
+    ("page_extraction", _check_page_extraction),
+    ("justext_stoplists", _check_justext_stoplists),
 )
 
 

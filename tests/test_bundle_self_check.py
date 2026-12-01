@@ -17,8 +17,10 @@ _REPO = Path(__file__).resolve().parent.parent
 def test_checks_pass_in_dev_environment() -> None:
     result = bsc.run_bundle_self_check()
     assert result["ok"] is True, result
-    assert set(result["checks"]) == {"reranker_module", "spelling_en"}
+    assert set(result["checks"]) == {"reranker_module", "spelling_en", "page_extraction", "justext_stoplists"}
     assert result["checks"]["spelling_en"]["corrected"] == "Intelligence"
+    assert result["checks"]["page_extraction"]["ok"] is True
+    assert result["checks"]["justext_stoplists"]["languages"] > 50
     assert result["frozen"] is False
 
 
@@ -41,6 +43,42 @@ def test_missing_word_list_fails_the_spelling_check() -> None:
         out = bsc._check_spelling()
     assert out["ok"] is False
     assert "unavailable" in out["error"]
+
+
+def _extract_without_settings_cfg():
+    # What trafilatura does in a bundle without settings.cfg: its config is an empty
+    # ConfigParser (configparser.read skips a missing file), as in 1.4.0 and earlier.
+    import configparser
+    import functools
+
+    import trafilatura
+
+    return functools.partial(trafilatura.bare_extraction, config=configparser.ConfigParser())
+
+
+def test_missing_trafilatura_settings_fails_the_extraction_check() -> None:
+    with patch(
+        "core.knowledge.extractors.trafilatura_extractor.bare_extraction",
+        _extract_without_settings_cfg(),
+    ):
+        result = bsc.run_bundle_self_check([("page_extraction", bsc._check_page_extraction)])
+    assert result["ok"] is False
+    error = result["checks"]["page_extraction"]["error"]
+    assert error.startswith("NoOptionError:"), error
+    assert "min_extracted_size" in error
+
+
+def test_missing_justext_stoplists_fail_their_check() -> None:
+    # justext lists its stoplists from the package directory. A bundle without the
+    # directory raises FileNotFoundError (every release up to 1.4.0); an empty one lists none.
+    missing = FileNotFoundError(2, "No such file or directory", "_internal/justext/stoplists")
+    with patch("justext.utils.get_stoplists", side_effect=missing):
+        result = bsc.run_bundle_self_check([("justext_stoplists", bsc._check_justext_stoplists)])
+    assert result["ok"] is False
+    assert result["checks"]["justext_stoplists"]["error"].startswith("FileNotFoundError:")
+    with patch("justext.utils.get_stoplists", return_value=frozenset()):
+        out = bsc._check_justext_stoplists()
+    assert out == {"ok": False, "languages": 0}
 
 
 def test_wrong_correction_fails_the_spelling_check() -> None:
@@ -98,6 +136,22 @@ def test_spec_bundles_spelling_word_list_and_reranker_module() -> None:
     spec = (_REPO / "qube.spec").read_text(encoding="utf-8")
     assert 'collect_data_files("spellchecker", includes=["resources/en.json.gz"])' in spec
     assert '"fastembed.rerank.cross_encoder"' in spec
+
+
+def test_spec_bundles_page_extraction_data() -> None:
+    spec = (_REPO / "qube.spec").read_text(encoding="utf-8")
+    assert 'collect_data_files("trafilatura", includes=["settings.cfg"])' in spec
+    assert 'collect_data_files("justext", includes=["stoplists/*.txt"])' in spec
+
+
+def test_spec_patterns_collect_the_files() -> None:
+    # The spec's patterns must match the installed packages, or the build stops.
+    hooks = pytest.importorskip("PyInstaller.utils.hooks")
+    trafilatura = hooks.collect_data_files("trafilatura", includes=["settings.cfg"])
+    assert [(Path(src).name, dest) for src, dest in trafilatura] == [("settings.cfg", "trafilatura")]
+    justext = hooks.collect_data_files("justext", includes=["stoplists/*.txt"])
+    assert any(Path(src).name == "English.txt" for src, _ in justext)
+    assert {Path(dest).as_posix() for _, dest in justext} == {"justext/stoplists"}
 
 
 @pytest.mark.parametrize(
