@@ -252,6 +252,7 @@ SETTINGS_TOUR_WIDGET_ATTRS: dict[str, tuple[str, ...]] = {
     "settings.contact_feedback": ("report_bug_btn", "request_feature_btn"),
     "settings.privacy_data": (
         "privacy_data_overview_hint",
+        "privacy_data_open_logs_folder_btn",
         "privacy_data_session_audit_hint",
         "privacy_data_privacy_tier_selector",
         "privacy_data_internet_hybrid_toggle",

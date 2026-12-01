@@ -4,6 +4,7 @@ Controls listed top-to-bottom for **Settings → Diagnostics**.
 
 ### Diagnostic logs
 
+- **Open logs folder**
 - **Clear log**
 
 ### Application log

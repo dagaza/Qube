@@ -55,12 +55,29 @@ def build_section(host, *, is_dark: bool) -> QWidget:
     overview_form = add_settings_card_form(overview_layout)
     add_subsection_to_form(overview_form, "Data & egress overview", anchor="overview")
 
+    logs_path = logs_dir()
     host.privacy_data_overview_hint = make_settings_hint(
         "Review what Qube stores locally and what may leave your device during web "
         "discovery or integrations. Session summaries appear on Telemetry; audit logs "
-        f"below can record queries and prompts under {logs_dir()}."
+        "below can record queries, prompts, and retrieval traces on disk."
     )
     add_settings_full_width_row(overview_form, host.privacy_data_overview_hint)
+
+    host.privacy_data_open_logs_folder_btn = QPushButton("Open logs folder")
+    apply_brand_primary(
+        host.privacy_data_open_logs_folder_btn,
+        icon_name="fa5s.folder-open",
+    )
+    host.privacy_data_open_logs_folder_btn.setToolTip(
+        f"Reveal {logs_path} in your file manager."
+    )
+    host.privacy_data_open_logs_folder_btn.clicked.connect(
+        host._on_open_logs_folder_clicked
+    )
+    add_settings_full_width_row(
+        overview_form,
+        make_settings_action_row(host.privacy_data_open_logs_folder_btn),
+    )
     layout.addWidget(overview_card)
 
     session_card, session_layout = begin_settings_section_card(host, is_dark=is_dark)

@@ -41,9 +41,10 @@ def build_settings_privacy_data_tour(host) -> OnboardingTour:
             title="Data & egress overview",
             body=(
                 "Summary of what Qube stores locally and where to audit integrations "
-                "and Telemetry session summaries."
+                "and Telemetry session summaries. Open the logs folder when you need "
+                "audit files on disk."
             ),
-            target_getter=lambda h: _sv(h).privacy_data_overview_hint,
+            target_getter=lambda h: _sv(h).privacy_data_open_logs_folder_btn,
             on_enter=_open,
         ),
         OnboardingStep(
