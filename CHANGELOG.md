@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-01
+
+### Changed
+- **Privacy policy:** The desktop privacy policy uses neutral wording about where chats are stored, what can leave the device on the network, and optional removal of local data during uninstall (`docs/privacy-policy.md`).
+
 ### Fixed
 - **Web search:** In installed builds, a web question that made Qube open a result page (for example, to read a match result) failed with "Sorry, my brain encountered an error." The page reader's settings file and word lists were missing from the package, in every release up to 1.4.0. They are now bundled, the build stops if they are missing, and `--self-check-bundle` reads a test page. A page that still cannot be read is now skipped, and the answer uses the other pages and the search snippets.
 
