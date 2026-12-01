@@ -1,6 +1,6 @@
 # Qube Knowledge Retrieval — Follow-up Plan (S14+)
 
-**Status:** Plan of record for the work after S1–S13 · created 2026-11-25 · Phases 0, 1, 2, 6, 4 and 5 merged, with Phase 5's close-out (PRs #75–#85); Phase 7 merged (S37–S39, PRs #86, #88 and #89), with its close-out (PR #90); Phase 3's S24 and S25 merged (PRs #87 and #91), S26 waiting for traces (D100); the packaged-build fix (V149) in review
+**Status:** Plan of record for the work after S1–S13 · created 2026-11-25 · Phases 0, 1, 2, 6, 4 and 5 merged, with Phase 5's close-out (PRs #75–#85); Phase 7 merged (S37–S39, PRs #86, #88 and #89), with its close-out (PR #90); Phase 3's S24 and S25 merged (PRs #87 and #91), S26 waiting for traces (D100); the packaged-build fix (V149) merged as PR #93 and released in 1.4.1; Phase 8 (long questions on the general web path) planned on 2026-12-01 (D102)
 **Predecessor:** `docs/knowledge_retrieval_quality_assessment.md` (the assessment, the S1–S13 plan in its §12, and its progress log). That document is now the closed record of S1–S13; this one carries everything after it.
 **Audience:** Engineering, and any new session resuming this work. Start with §7 "Resuming work in a new session".
 
@@ -73,6 +73,7 @@ Several decisions need data only real use produces. Collection starts now and ru
 | 5 | Citation faithfulness | S31–S32 | Yes | Prompt change; human labelling; enforcement | M |
 | 6 | Library and memory retrieval | S33, S41, S34, S36, S35 | Yes | Scope; each V67 memory fix (D42); "not found in your documents" wording | L |
 | 7 | Reranker study and multilingual | S37–S39 | Yes | Model choice and download size | L |
+| 8 | Long questions on the general web path | S42–S48 | Yes | Gate rule and thresholds; page reads on a near miss; the second search; whether Tier 2 ships | L |
 
 **Execution order (agreed 2026-11-25):** Phase 0 → 1 → 2 → 6 → 4 → 5 → 7, with Phase 3's live sessions run whenever the API quotas allow (first run of a UTC day for OpenAlex; DuckDuckGo searches ≥ 5 min apart).
 
@@ -80,6 +81,7 @@ Several decisions need data only real use produces. Collection starts now and ru
 - Phase 2 fixes live defects in scholarly routing (§6 S22).
 - Phase 6 comes before 4 and 5 for two reasons. Library has had the most recent product work (#67, #68, #71), and its relevance floors are the kind V4 found dead on the web path. Its long run also gives Track 0 time to collect the data that Phases 4 and 5 decide on.
 - Stage numbers follow phase numbers, not execution order. S40 was added after the plan was numbered (D25) and runs first in Phase 1. S41 was added in Phase 6 (D42) and runs between S33 and S34. S36 runs before S35 (D50), so the gate is measured on resolved follow-ups.
+- **Phase 8** was added on 2026-12-01 (D102) and runs next, on `feat/kr-followups-phase8`: S42 → S43 → S44 → S45 → S46 → S47 → S48. It does not depend on S26, which waits for traces (D100).
 
 ```mermaid
 flowchart LR
@@ -100,6 +102,7 @@ flowchart LR
   S25[S25 non-US trusted]
   S26[S26 burst budget]
   S35 --> S37[S37 non-English fixtures] --> S38[S38 reranker study] --> S39[S39 multilingual gate]
+  S42[S42 long-question set] --> S43[S43 claim frames] --> S44[S44 gate variants] --> S45[S45 near-miss page reads] --> S46[S46 second search] --> S47[S47 main-model queries] --> S48[S48 tier selection]
 ```
 
 ## 6. Stage details
@@ -1216,17 +1219,249 @@ Runs before S35 (D50). Its starting point is V74.
     - arm64 latency was not measured (x86 machine only).
   - **Not changed:** MiniLM-L-6, its thresholds and the English route; `is_probably_english` (still pinned by S37's test); the floors; S5's frames; the full-text index (V112); adapter queries (V115).
 
+### Phase 8 — Long questions on the general web path (D102)
+
+Added on 2026-12-01 after the investigation of one owner turn (V150–V156). This section is self-contained: a new session can work from it, §3 and §7 ("Starting Phase 8") alone.
+
+**Field data for this phase (Track 0).** At each stage's start, count the general-web traces by `relevance_diag.search_outcome.kind`, by the best rerank score's band (≥ 3, 1.5–3, < 1.5) and by question length (< 15, 15–30, > 30 words). Use `read_retrieval_traces`, counts only (§3 Privacy). The web search log has been on since 2026-12-01.
+
+#### Background: the 2026-12-01 turn
+
+- **The turn.** A plain web turn: web toggle on (`trigger: force_toggle`), no `@` tool, Balanced, the third turn of its conversation but a cold question, so no discourse rewrite. The trace is in the owner's `~/.qube/logs/web_search.log` (2026-12-01, 17:07 local). The question is 42 words, quoted with the owner's permission (D103):
+  > I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?
+- **The answer** began "The available sources did not address this specific question … However, from general knowledge …". That is the `insufficient` path (predecessor V11, S4) working as designed, with no source. On a pricing question, a 9B model's general knowledge is likely out of date.
+- **What the pipeline did** (`core/knowledge/pipeline_general_web.run_general_web_evidence_pipeline`):
+  1. No discourse rewrite: `query_resolved` = `query_raw`.
+  2. `strip_request_frames` (`core/retrieval_query_cleanup.py`, S5; called at `pipeline_general_web.py:398`) removes only request frames ("Yes, please tell me …", "… for example"). It left the question unchanged.
+  3. One DuckDuckGo HTML search with the whole question, at `GATED_WEB_POOL` = 8 rows.
+  4. `gate_rows` (`core/knowledge/ranking/web_gate.py`, called at `pipeline_general_web.py:445`) scores each row's `title + ". " + snippet` (first 800 characters) against the whole question with MiniLM-L-6 (110 ms for the 8 rows). It keeps the rows ≥ `WEB_THRESHOLDS.keep` = 3.0 (S8, `web_gate.py:72`).
+  5. Nothing was kept, so the turn took the early return at `pipeline_general_web.py:504` (`relevance_filtered`, `insufficient`). Pages are read only from `gate.survivors` (`:579`). No page was read, although Balanced reads up to 2 (D17).
+- **The results and their scores** (from the trace). All 8 are on topic, and one is Anthropic's own pricing page.
+
+  | DuckDuckGo rank | Title | Host | Score |
+  |---|---|---|---|
+  | 8 | Claude Code API vs Subscription: Which Model Works Better for Your ... | usagebar.com | 2.52 |
+  | 1 | Stop Paying Twice for Claude: Use Your Subscription Like an API | shankulkarni.com | 2.24 |
+  | 5 | Claude Code Pro vs Max 2026: Limits, Fable and API Credits | danilchenko.dev | 1.95 |
+  | 7 | Claude Usage Limits: How They Work \| Tokenade | tokenade.net | 1.86 |
+  | 6 | Claude Code Billing & Usage Limits Explained (Oct 2026) | codersera.com | 1.59 |
+  | 4 | Claude Code Limits Explained (2026 Edition) | truefoundry.com | 1.30 |
+  | 2 | Claude Plan vs API Pricing: Which Should You Use in 2026? | usagebar.com | −0.15 |
+  | 3 | Plans & pricing \| Claude by Anthropic | claude.com | −1.59 |
+
+- **The other web traces** (7 traces on 2026-12-01, counts only). The two other general-web turns asked 7-word questions and kept 3 rows each, with scores of 3.1–7.4. Only the 42-word turn failed. The 4 `@trusted` traces were all sufficient.
+- **A review of the first diagnosis.** An agent in another IDE diagnosed the turn first. Its claims, checked against the code and the trace:
+
+  | Its claim | Verdict |
+  |---|---|
+  | The whole question goes to DuckDuckGo | Correct (steps 1–3) |
+  | The gate scores the whole question against a 3.0 bar | Correct (step 4) |
+  | 3.0 was calibrated on shorter questions | Correct, and the main cause (V150) |
+  | The snippets were "often empty" | Wrong: the log redacts them (V152) |
+  | A weak search from the long question is a co-cause | Not on this turn: the search was good (V151) |
+  | Balanced reads up to 2 pages | True, but only pages the snippet gate kept (V154) |
+  | Send long comparative questions to `@research` | Does not fit as built (V156) |
+  | Add "a small, bounded sidecar step" | Not small on the CPU (V155) |
+  | Hosted assistants compress, fan out and iterate | Broadly accurate, but not verified here and not needed: the trace and the re-scoring below make the case |
+
+- **Offline re-scoring** (2026-12-01, V153). **Method,** so it can be rebuilt (the scripts were scratch and are not committed):
+  - Load `fastembed.rerank.cross_encoder.TextCrossEncoder(model_name="Xenova/ms-marco-MiniLM-L-6-v2", specific_model_path=<home>/.qube/models/search/reranker)` and call `rerank(question, titles)` on the 8 titles above.
+  - The titles are scored **without snippets**, because the log redacts them (V152). Every score is a lower bound.
+
+  | Question given to the reranker | Words | Best | Rows ≥ 3.0 | claude.com/pricing |
+  |---|---|---|---|---|
+  | The whole question (as production) | 42 | 1.44 | 0 | −4.64 |
+  | Without "I've heard rumors that" | 38 | 2.33 | 0 | −4.52 |
+  | "Is using Claude Code through the API much more expensive than a Pro or Max subscription?" | 16 | 4.21 | 1 | −7.70 |
+  | "Claude Code API vs Pro Max subscription cost" | 8 | 4.18 | 1 | −6.09 |
+  | "Claude Code API pricing vs subscription" | 6 | 6.66 | 4 | −1.67 |
+  | `plan_query(planner="keyword_extract")` on the whole question (`core/knowledge/query_planners.py`; first 12 words left after stopwords) | 12 | −0.19 | 0 | — |
+  | The same, without "I've heard rumors that" and "Is that true?" | 12 | 4.39 | 2 | — |
+  | `plan_query(planner="entity_centric")`: "Claude Code API Pro Max Is" | 6 | 6.33 | 1 | — |
+  | S6's subject alone (`core/discourse_subject.extract_turn_subject`): "Claude Code" | 2 | 6.36 | 4 | — |
+
+  What the table shows:
+  - **The snippets were there.** Production's scores with snippets (best 2.52) are 0.5–6 points above the titles alone (best 1.44; Tokenade −4.05 → 1.86).
+  - **Shorter questions score higher, but the wording decides by how much.** The 6- and 8-word versions differ by 3 rows. One rewritten question against a fixed bar is still fragile.
+  - **The claim frame costs about 0.9 on the top row** and uses up a naive keyword extractor's word budget.
+  - **The subject alone passes 4 rows but carries no facet** (pricing). In general it would keep right-subject, wrong-facet rows (V126, V127).
+  - **The spread of scores grows as the question shortens:** about 6 points for the whole question, about 14 for the short ones. A fixed bar tuned on short questions is harsher on long ones.
+  - **The official pricing page scores negative under every wording.** On a pricing question, only reading pages finds it.
+- **Hardware constraints.** Qube runs local models. Users range from a 9B main model with the 1.7B sidecar, to 30–70B with a 9B sidecar, to enterprise setups of 200–500B with a 30–70B sidecar.
+  - **The sidecar runs on the CPU only** (`workers/sidecar_llm_worker.py:297`, `n_gpu_layers=0`). On Qwen3-1.7B, a two-line slot answer takes 3–8 s; a full JSON plan takes 11–21 s and is worse (predecessor V6).
+  - `propose_query_expansion` is off by default because it never finished inside its 1.5 s timeout (D10, V7).
+  - A larger sidecar on the CPU is slower still. A sidecar on the GPU is not supported today.
+  - **The main model** is already loaded and may run on the GPU. But an extra call before the answer may cost the conversation's prompt cache, which is unmeasured. The `cache_prompt` handling is in `workers/llm_worker.py`, around lines 481–602 and 2212.
+  - **DuckDuckGo:** Qube allows 6 searches per 600 s (`core/knowledge/discovery/session_budget.py`). S12 and S25 were challenged inside that budget (V27, V145), and each extra search per turn spends it. A fan-out of 3 searches per turn is therefore ruled out by default. D98's single extra search on `@trusted` is the precedent.
+
+#### Design: three tiers
+
+The retrieval profile (Fast, Balanced or Thorough; `core/knowledge/retrieval_profiles.py`) decides how much extra time a turn may spend. Measured capability decides which model spends it. There is no new setting unless the owner asks for one (S48).
+
+| Tier | For whom | What | Extra cost | Stages |
+|---|---|---|---|---|
+| 0 | Every user, no LLM | Strip claim-check frames. Score each row against more than one wording of the question and keep the higher score. On a near miss, read the top pages and judge their sections | About 100 ms of local scoring. A page read (median 0.4–0.8 s for 1–2 pages, D17) on near misses only | S43–S45 |
+| 1 | Users whose sidecar answers in time | Only when Tier 0 ends `insufficient`: one second search with a short query, rule-built or from the sidecar's slots (code composes the query); pools merged, then gated | 3–8 s on the 1.7B sidecar on the CPU, on failing turns only; 1 DuckDuckGo search | S46 |
+| 2 | Strong main model (about 30B+, on a GPU), Thorough | The main model, or a strong GPU sidecar, writes 1–3 short queries; optionally one read-then-refine round | Measured in S47 | S47 |
+
+**Principles kept from S1–S13:**
+- Deterministic first.
+- The LLM emits slots and code composes the queries (V6, S9).
+- Telemetry before enforcement.
+- Every query actually sent is logged as that search's resolved query (redacted per the log setting), so the retrieval inspector shows it.
+- DuckDuckGo still receives the whole (stripped) question first. It worked here (V151), and S42 measures whether that holds.
+
+**Not in Phase 8:**
+- Routing long questions to `@research` (V156).
+- Sidecar GPU offload.
+- A changed answer prompt for claim-check questions. The idea: the "Is that true?" signal could ask the answer to say what the sources support and what they don't. It is in Open items.
+
+#### S42 — Long-question web set and the baseline (measurement only)
+
+- **Why:** S8's bar was fitted on 20 short questions (V150). Without a set of long questions, every later stage repeats that blind spot.
+- **Changes:**
+  - **The set first, before any run.** A held-out set of general-web cases, frozen in the repo with its creation date. Working name: `eval/retrieval_corpus/v1_web_long.json`. About 20–30 cases:
+    - long single-turn questions (≥ 25 words) with background or hedging;
+    - claim-check questions ("I've heard …, is that true?");
+    - comparisons ("X vs Y for Z");
+    - a few messages that ask several questions at once;
+    - at least 3 abstain cases (a fictional product or event, written long), so a looser gate is caught over-keeping;
+    - the 2026-12-01 turn (D103).
+  - Each case gets a `standalone_question` (the short gold wording), a `gold_subject` and a `gold_facet`, as the S2 fixtures have.
+  - **Capture live** with `tools/capture_knowledge_fixture.py`:
+    - both arms (`production` and `standalone`), at `--depth 8`, under a scratch HOME;
+    - DuckDuckGo searches ≥ 600 s apart, stopping at the first block (V145, D96). The production and standalone arms are about 50–60 searches in all, at least 8–10 hours of spacing. Plan the sessions over several days, and ask the owner first. A smaller option is the standalone arm on a subset of about 10 cases;
+    - check each fixture's `capture_profile`, `production_depth` and `discovery_provider`: it must be `duckduckgo`, not a fallback provider (predecessor V15).
+  - **Page text for S45.** S12 read pages live and committed none, so S45 has nothing to replay today. For each case, capture the extracted sections of the top 3 rows with the pipeline's own fetch and extractor, so S45 can replay offline. The owner decides the storage: extracted text inside the fixture, or HTML files like `eval/fixtures/web/*.html`. Report the size.
+  - **Label blind** (D3): rows shuffled, without adapter, rank or score. Use S2's rubric (relevant / partial / irrelevant), with D94 for wrong-entity rows.
+  - **Baseline:** `tools/evaluate_knowledge_quality.py --corpus <new corpus> --ranker ce --pool-mode widened`, and `--ranker token`, in both query modes, saved as `kq_s42_web_long_*`. The S8 set keeps its numbers (`kq_s24_*`).
+  - **Harness check.** The web gate's replay is `quality_eval._ce_rank_non_scientific` (`WEB_THRESHOLDS`, `SERP_RANK_PRIOR`). Check that it reproduces production on the 2026-12-01 case: a best score near 2.52 with the captured snippets, if DuckDuckGo returns the same rows. Otherwise record the drift.
+- **Report per case:** best score, rows ≥ keep, state; relevant recall; irrelevant kept; abstain correct. Report production and standalone separately: the gap between them is what S43–S45 can win.
+- **Acceptance:** the set is frozen before any run; every case is labelled blind; the production–standalone gap is measured; the 2026-12-01 case is included.
+- **Decisions:** the set's size, the capture sessions, and the storage of page text (owner).
+
+#### S43 — Claim-check frames (Tier 0a)
+
+- **Why:** "I've heard rumors that … Is that true?" cost about 0.9 on the top row (V153), and S5 does not know it as a frame.
+- **Changes:**
+  - **Extend `strip_request_frames`** (or add a sibling that the gate and the search both call) with:
+    - leading claim frames: "I've heard (rumors) that", "I('ve) read (somewhere) that", "someone told me (that)", "people say (that)", "is it true that", "apparently,";
+    - trailing verification questions: "Is that true?", "Is this true?", "Is that right/correct?", "Am I right?", "True or false?".
+  - **Keep S5's guarantees:** strip at phrase boundaries only, and return the original when nothing would remain.
+  - **Mind the other callers.** `strip_request_frames` also feeds the scientific planner, `@trusted` and S6's subject (`core/discourse_subject.py`). Follow "Query-text changes" (§7, Working practices learned in Phase 6): dump every case's texts before and after on every fixture set, and measure every case whose text changes.
+  - **Optional:** a `claim_check` flag in the diagnostics. No prompt change in this phase.
+- **Acceptance:**
+  - no category regresses (rule 7) on the KQ corpus;
+  - the `kq_s24_*` replay is unchanged except for measured changes;
+  - S42's set improves or holds.
+
+#### S44 — Gate question variants (Tier 0b)
+
+- **Why:** one wording against a fixed bar is fragile (V153). Scoring costs about 110 ms for 8 rows, so scoring each row against 2–3 wordings costs no network.
+- **Changes:**
+  - **Build a short gate question by rules:** S6's subject (`extract_turn_subject`) plus the facet's content words from the stripped question (product names, numbers, nouns; stopwords and hedges removed), capped at about 6–10 words. The subject alone is not enough, because it carries no facet (V153).
+  - **Score and keep the higher score.** Each row is scored against both the whole stripped question and the short one, and keeps the higher score. The precedent is `@research`'s merged gate, which keeps the higher of the main-question and sub-question scores (predecessor S12, R10).
+  - **Re-fit `keep` / `strong`** for the max-of-variants scores, by S8's sweep (keep 0–4, strong 2–5, min 1 or 2), on S8's 20 fixtures and S42's set, in both query modes.
+  - **Compare two alternatives before choosing:** (a) a length-aware `keep`, lower for long questions; (b) a relative rule, keeping rows within X of the best when the best clears a floor. Report all three to the owner, who chooses (D-row).
+  - **Test a length condition.** Only questions above a length (for example ≥ 15 words) may need the short variant: measure whether short questions change at all.
+  - **Diagnostics:** `rerank.variants`, holding each variant's kind and best score. No text beyond what `rerank.question` already logs.
+- **Acceptance:**
+  - S8's set holds: P@3 1.00, irrelevant kept 0.00, 0 missed and 0 false abstentions, `web_abstain_fictional_product` included;
+  - S42's relevant recall goes up;
+  - S42's abstain cases still abstain.
+- **Decisions:** the rule and its thresholds (owner, D-row).
+
+#### S45 — Read pages on a near miss (Tier 0c)
+
+- **Why:** the snippet gate also decides which pages are read (V154). On a near miss Qube reads nothing, although the page usually answers. On this turn, the official pricing page scored negative on its snippet under every wording.
+- **Changes:**
+  - **Where:** in `run_general_web_evidence_pipeline`, before the early return at `if not filtered:` (`:504`).
+  - **When:** the gate kept nothing and the best score is ≥ a floor F.
+  - **What:**
+    - read up to the profile's `fetch_url_count` pages from the top of `gate.dropped`, ordered as survivors are (`SERP_RANK_PRIOR`);
+    - judge their sections with `_gate_fetched_sections` (`SECTION_THRESHOLDS`: keep 0, strong 2);
+    - sections kept → a fetched bundle, whose state comes from the sections;
+    - none kept → today's `insufficient`, plus a `near_miss_pages_irrelevant` warning.
+  - **Unchanged:** a turn with kept rows but not `sufficient` already reads its survivors.
+  - **Fit** F (try 1.0–2.5), and possibly a stricter section bar for near-miss pages, on S42's captured pages and S8's set.
+  - **Fast** reads no page today (`fetch_url_count` 0). Whether it reads 1 page on a near miss is the owner's call.
+  - **Diagnostics:** `near_miss_fetch` (the floor, the rows read, the sections kept), and the trace's `stop_reason`.
+- **Risk, to test first:** `web_abstain_fictional_product` ("Zorblax 9000 smart toaster firmware update instructions"). S8 chose 3.0 partly because a "DiamondClean 9000 firmware" row scored 2.33 there. After its page is read, the case must still end in abstention.
+- **Acceptance:**
+  - S8's set is unchanged, or every change is measured (it has few near misses);
+  - more S42 cases reach `sufficient` or `partial`;
+  - the abstain cases still abstain;
+  - the median added latency is reported, for near-miss turns only.
+- **Decisions:** F, the section bar for near-miss pages, and Fast's behaviour (owner).
+
+#### S46 — A second search on failure (Tier 1)
+
+- **Why:** some long questions will still fail after Tier 0. A second search with a short query finds different rows; S42 measures how often that helps.
+- **Changes** (shadow first, as S9 was):
+  - **Trigger:**
+    - the turn is still `insufficient` (or `none`) after S43–S45;
+    - DuckDuckGo answered the first search (not blocked, and not a fallback provider);
+    - Qube's search budget allows one more search.
+
+    These are the same conditions as D98.
+  - **Three arms, measured offline on S42 before anything runs live:**
+    - (a) no second search (today's behaviour);
+    - (b) S44's rule-built short query;
+    - (c) the sidecar's slots (`core/query_slots_llm.py`, S9: SUBJECT / FACET with the Qwen3 think pre-fill; code composes the query).
+
+    Arm (c) earns its 3–8 s only if it beats (b). Record real sidecar completions on S42's questions through the production worker path, then replay them offline (§7, "Sidecar and model behaviour: record, then replay").
+  - **Live behaviour:**
+    - merge the second pool with the first (dedupe by URL), gate it as in S44, and read pages as in S45;
+    - if the sidecar is busy or slower than a time budget (a setting, default from measurement), use arm (b) or nothing;
+    - the status line says Qube is searching again (the owner chooses the wording).
+  - **Telemetry:** `second_search` (the arm, the query kind, the outcome). The query sent is logged as that search's resolved query, redacted per the log setting.
+- **Acceptance:**
+  - on S42, more cases reach `sufficient` than after S45, with no new irrelevant keeps;
+  - the abstain cases still abstain;
+  - at most 2 DuckDuckGo searches per turn;
+  - latency reported per arm.
+- **Decisions:** which arm ships, whether it is on by default, and the sidecar's time budget (owner).
+
+#### S47 — The main model writes the searches (Tier 2: measure, then decide)
+
+- **Why:** strong models write good search queries and can refine them after reading results, as hosted assistants do. Small models do this badly, and the cost on local hardware is unknown.
+- **Changes:**
+  - **A new task.** Add a `PrimaryEngineTask` (for example `web_query_plan`), on the pattern of `deep_research_decompose` (`core/llm_execution_contract.py`; `_decompose_generate` in `workers/deep_research_worker.py`; `core/knowledge/deep_research_decompose_llm.py`).
+    - It needs a general-web prompt: the deep-research prompt is PubMed-style.
+    - It returns 1–3 short queries, which code validates: length, overlap with the question's subject, no new entities.
+  - **Optional:** one read-then-refine round (a second query after seeing the first results' titles), capped by the DuckDuckGo budget.
+  - **Measure first, on S42:**
+    - query quality per model size (the owner's 9B, and any larger model available);
+    - latency on the CPU and on a GPU;
+    - the prompt-cache cost to the answer that follows.
+  - **The query writer is a role.** In setups with a strong sidecar on a GPU, the sidecar could take it. Sidecar GPU offload is out of scope here (V155).
+- **Acceptance:** a measured comparison against S46's best arm on S42, with latencies. The owner decides whether Tier 2 ships, and for which profiles and models.
+- **Decisions:** ship or not; the capability test (owner).
+- **Needs:** hardware beyond the CPU-only measurement machine (§7, "Measurement machine"). Ask the owner what is available.
+
+#### S48 — Tier selection by profile and capability
+
+- **By profile:**
+  - **Fast:** Tier 0 without page reads, unless S45's decision says otherwise.
+  - **Balanced:** Tier 0 with near-miss reads, plus Tier 1 when the sidecar's measured time fits.
+  - **Thorough:** also Tier 2, when the main model passes S47's capability test.
+- **Capability is measured, not inferred from parameter counts.** Check first which existing measurement to use. `core/model_performance_store.py` tracks the main model's average latency; the sidecar's task timings are in its telemetry.
+- **No new setting** unless the owner asks (D-row).
+- **Text to update:** the profiles' short descriptions in `retrieval_profiles.py`; the help pages in `assets/help/en/source/` and their shipped copies; the Settings tooltip; CHANGELOG `[Unreleased]`.
+- Then the phase close-out, by the steps under "Phase 5's close-out" (§7).
+
 ## 7. Resuming work in a new session
 
 A new session has no memory of earlier ones. Read this section, then §3–§6, then the open stage's entry and the progress log.
 
 **State.** Phase 0 (S14–S16) is merged to `main` as PR #75 (`267f042`, squash). Phase 1 (S40, S17–S20) is merged as PR #76 (`7997755`, squash); its stage commits (S17 `e2136dd`, S40 `57545a8`, S18 `4f88385`, S19 `b05a67c`, S20 `6695542`, CHANGELOG `da76bee`) live on `feat/kr-followups-phase1`. Phase 2 is in progress on `feat/kr-followups-phase2`, branched from `7997755`: S21 is done in three commits, shared-pool scoring `359306e`, the replay merge `7dca68c` (V54, D34) and the section-number title key `962f5d5`. S22 is done in four: the key gate `1c9a85f` (D35), stamped route refreshes `78f2585` (D39), the retirements and pack changes `0e2f58b` (D36–D38) and the IETF RFC fix `0ac14f2` (D38). S23 is done in two: Crossref in the physics pack `018ad6c` (D40) and whole-name trial matching `db5a0ee` (D41). Its CHANGELOG commit follows them. Phase 2 is merged as PR #77 (`aa3f817`, squash, 2026-11-25; its CI passed). Phase 6 is in progress on `feat/kr-followups-phase6`, branched from `aa3f817`. S33 is done in `bb85c2a` (fixtures, harness and baselines on all three embedders; V63–V68, D42, D43). S41 is done in four code commits: V66 `0da9ce3` (D44), V65 `4062248`, D45 `e5fc8f4` and D46 `4bb3a58`; D47 kept the core-memory margin; V69, V70; docs `e8e64a1`. S34 is done in `2e30b28` (shadow pass after the reply, D48, D49) and `94edc21` (recorded cross-encoder scores, V71–V73), with V74, V75 and the order change D50; docs `4d3e061`. S36 is done in `b70f0df` (library and memory follow-ups resolved, D51–D54, V76–V79). S35 is done in `3acdce2` (the cross-encoder gate on library search and memory recall, with the "not found" wording; D55–D59, V80–V85). Docs `14c5597`. D26 is done in `99ddc14` (memory v7 salvage receives the messages both history windows drop, each once; D60, V86). Docs `f57eddb`. The close-out is the Precision retrieval text `a5f5e64` (V87, D61) and the CHANGELOG `247db4c`. Phase 6 is merged as PR #78 (`62ed380`, squash, 2026-11-27), before its Windows CI run finished. That run and `main`'s failed on the corpus fingerprint (V88); the fix is `e1685e9` on `fix/kr-phase6-windows-fingerprint`. The fix is merged as PR #79 (`6f8cf5c`). Phase 4 is merged as PR #80 (`86522a7`, squash, 2026-11-28; its CI passed). Phase 5 is in progress on `feat/kr-followups-phase5`, branched from `86522a7`. S31 is done in `f0127b0` (no prompt change; the labelled set; D69, V97–V99), with its docs; merged as PR #81 (`edb0af4`, squash, 2026-11-28; its CI passed). The V85 fix (`42c3d74` and its docs, on `fix/kr-v85-library-empty-wording`; V100, D70) is merged as PR #82 (`f6a2b40`, squash, 2026-11-28; its CI passed), after the `rag-engine.mdc` review as PR #83 (`d588a0b`). S32 (D71, V101–V103) is merged as PR #84 (`b099445`, squash, 2026-11-28; its Pages deploy passed). Phase 3 (S24–S26) had not run yet. Phase 5's close-out (docs only: the Track 0 checkpoint, the help and CHANGELOG checks, the §8 rows) is `e29ae8b` on `feat/kr-followups-phase5-closeout`, after the handoff `ddb54e3`, open as PR #85. Phase 7 is in progress on `feat/kr-followups-phase7`, branched from `e29ae8b` (D72–D75), with Phase 3's live sessions alongside it (D75). S37 is merged as PR #86 (`8f01123`, squash, 2026-11-30; its CI passed). S24 (Phase 3's first stage) was done on `feat/kr-followups-phase3-s24`, branched from `8f01123`: the pipeline function, eval and capture tool `4b9b3c0`, the recapture, baselines and test updates `be4b2f8` (D80–D83, V118–V124). S24 is merged as PR #87 (`24ae390`, squash, 2026-11-30; its CI passed). S38 is done on `feat/kr-followups-phase7-s38`, branched from `24ae390`: a study, docs only (D84, D85, V125–V132). S38 is merged as PR #88 (`0e41b87`, squash, 2026-11-30; its CI passed). S39 is done on `feat/kr-followups-phase7-s39`, branched from `0e41b87`: the code, fixtures, baselines and tests in `68d06a2` (D86–D89, V133–V142), then its docs, then the CHANGELOG. S39 is merged as PR #89 (`58dcfd6`, squash, 2026-11-30; its CI passed). Phase 7's close-out (the Track 0 checkpoint, the help and CHANGELOG checks, the `rag-engine.mdc` reranker rule, the §8 rows; D90, D91, V143) is merged as PR #90 (`bf35c9b`, squash, 2026-12-01; its CI passed). S25 is done on `feat/kr-followups-phase3-s25`, stacked on PR #90's head and rebased onto `bf35c9b` after its squash: the search plan, two-arm fixtures and capture tool `5d87cea` (D92–D94), the replay split `695b7cf` (V146, D97), the unscoped fallback and the Wikipedia fallback's text `56c4e93` (D98, D99, V144), the fixtures and baselines `7427a8b` (V145, V147, D95, D96), then its docs and the CHANGELOG; merged as PR #91 (`95abf27`, squash, 2026-12-01; its CI passed). 1.4.0 was tagged the same day (`2a645ee`). The packaged-build fix (V149, D101) is on `fix/bundle-trafilatura-data`, branched from `2a645ee`: the code `6f4d4d2`, then its docs and the CHANGELOG; open as PR #93. **Next:** S26, once traces exist (D100).
 
-**Resume point (2026-12-01: S25 merged as PR #91, `95abf27`; 1.4.0 tagged; the packaged-build fix (V149) in review as PR #93; S26 waits for traces, D100).**
+**Resume point (2026-12-01, evening: Phase 8 planned on `feat/kr-followups-phase8`, next S42; the packaged-build fix (V149) merged as PR #93, `1a1d0d5`, and released in 1.4.1, `7ba4422`; S26 waits for traces, D100).**
 
-- **Branch.** S25 is merged as PR #91 (`95abf27`, squash; its commits are on `feat/kr-followups-phase3-s25`). The packaged-build fix is on `fix/bundle-trafilatura-data`: created with `--no-track` from `2a645ee` (1.4.0), and open as PR #93. Before S26 starts, check that PR's state (`gh pr view 93 --json state`): if it is merged, branch from `origin/main`; if not, ask the owner whether to wait or to stack on it (Working practices, Phase 5: "Stacked work"). The only other change in the working tree is the owner's own edit to `docs/privacy-policy.md`, which stays out of every commit. `git stash list` holds an entry of the owner's (`On cross-platform-app-updating: …`): leave it. The owner also works in this clone from another terminal: on 2026-12-01 a reset there cleared the privacy-policy edit, which was restored from a backup. Back the edit up before any long run, and never switch branches while a suite or build reads the tree.
+- **Next: Phase 8 (D102), from S42.** Its entry is §6, "Phase 8 — Long questions on the general web path". Read its Background first: it records the investigation the phase comes from (the 2026-12-01 turn, its trace, the offline re-scoring, a review of a first diagnosis) and the three-tier design. Then follow "Starting Phase 8" below.
+- **Branch.** S25 is merged as PR #91 (`95abf27`, squash; its commits are on `feat/kr-followups-phase3-s25`). The packaged-build fix is merged as PR #93 (`1a1d0d5`) and released in 1.4.1 (`7ba4422`). The owner's privacy-policy edit is merged as PR #94 (`e220a05`). Phase 8's plan is on `feat/kr-followups-phase8`, created with `--no-track` from `origin/main` at `7ba4422`. On 2026-12-01 the working tree was otherwise clean. S26, when it runs, branches from `origin/main`. `git stash list` holds an entry of the owner's (`On cross-platform-app-updating: …`): leave it. The owner also works in this clone from another terminal: on 2026-12-01 a reset there cleared the privacy-policy edit, which was restored from a backup. Back the edit up before any long run, and never switch branches while a suite or build reads the tree.
 - **Check first.** Run `git status --porcelain` and `git log --oneline -3`. Then run `.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_v85_library_empty_wording.py tests/test_s31_citation_shipped_models.py tests/test_citation_grounding.py tests/test_s33_library_memory.py tests/test_s34_rerank_scores.py tests/test_s36_library_memory_query.py tests/test_s35_library_memory_gate.py tests/test_d26_memory_salvage.py tests/test_s27_followup_subjects.py tests/test_s28_subject_routing.py tests/test_s30_answer_type.py tests/test_s24_recapture.py tests/test_s24_fixtures.py tests/test_s22_pool_refresh.py tests/test_s39_multilingual_gate.py tests/test_s37_multilingual_replay.py tests/test_s25_trusted_arms.py tests/test_s25_replay_split.py tests/test_s25_trusted_fallback.py tests/test_s25_non_us_fixtures.py`. All of them pass, with no `SUBFAILED` (336, 2026-12-01). The full-suite reference is S25's (Commands, below).
-- **Next free numbers.** V150 and D102.
+- **Next free numbers.** V157 and D104.
 - **Models.** A new session starts with an empty scratch home, because `/tmp` is emptied at boot.
   - Replays and the tests need no models. A re-capture and live measurement do. Before the first such run, set the scratch home up:
     1. Copy `~/.qube/models/search` (Balanced and the reranker, 212 MB) to `<scratch home>/.qube/models/search`.
@@ -1261,10 +1496,17 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 - **S25 is done** (2026-12-01, As built; V144–V148, D92–D99). On five non-US cases, D19's `site:` scope returned 30 allowlisted DuckDuckGo rows and none from the expected official sources, against 12 of 30 without it (V147). `@trusted` keeps the scoped search and, when the reranker finds its rows partial, insufficient or none, sends one unscoped search and gates both together (D98): sufficient 2/5 → 4/5 on these cases, kept 4 / 4 / 2 → 8 / 5 / 1 (relevant / partial / irrelevant). The Wikipedia fallback searches the question, not the `site:` clause (V144, D99). The trusted replay classifies each pool row by the search that put it there (V146, D97). Merged as PR #91 (`95abf27`).
 - **S25 left** (see Open items, Phase 3): the two over-claims (V147); the English trusted fixtures hold one arm (V148); the scientific row D97 did not split; Brave's and SearXNG's doubled clause; the fallback's cost in the app; S26 must count the second search.
 - **Phase 3: S24 and S25 are done; S26 has not run.** It decides from Track 0 traces plus S25's session (V145), and needs the web search log on (D72; still unset on 2026-12-01). The owner chose to wait for traces (D100): the log goes on for some days of normal use. Installed builds up to 1.4.0 fail every web turn that opens a result page (V149), so until a build with the fix (D101) the owner runs Qube from source for those days, or waits for it. **Next: S26**, on its own branch from `origin/main`.
-- **V149 is fixed** on `fix/bundle-trafilatura-data` (`6f4d4d2`; PR #93): the packaged build bundles trafilatura's `settings.cfg` and justext's stoplists and stops without them; `--self-check-bundle` reads a test page and lists the stoplists; the web pipeline skips a page it cannot read. 1.4.0 ships without it (D101).
+- **V149 is fixed** (`6f4d4d2`; merged as PR #93, `1a1d0d5`; released in 1.4.1, `7ba4422`): the packaged build bundles trafilatura's `settings.cfg` and justext's stoplists and stops without them; `--self-check-bundle` reads a test page and lists the stoplists; the web pipeline skips a page it cannot read. 1.4.0 ships without it (D101).
 - **Starting S26** (Phase 3, last; D75). Its entry is in §6, Phase 3: keep, lower or make adaptive Qube's DuckDuckGo budget (`core/knowledge/discovery/session_budget.py`: `DEFAULT_DDG_BURST_BUDGET = 6` per `DEFAULT_DDG_BURST_WINDOW_SEC = 600`, and 30 an hour; the 1800 s bot backoff in `backoff.py`).
   - **Inputs.** Track 0 traces from real use, plus S25's session (V145; its searches are in S25's As built). Each trace's `relevance_diag.search_outcome.block_cause` is `qube_limit` (Qube's own budget or pacing), `provider_rate_limit` (HTTP 429) or `provider_challenge` (an anomaly page, HTTP 403, or the pause after one) (`core/knowledge/search_outcome.py`). Count them per day with `read_retrieval_traces(limit=100000)` (`core/knowledge/retrieval_trace_reader.py`), reading only `ts` and `search_outcome`: a trace also holds the question and the sources, which stay unread (counts only). Since S25 a `@trusted` turn can send a second search (D98): read `relevance_diag.unscoped_fallback.search_outcome` too.
-  - **Precondition.** The web search log on (**Settings → Privacy & data → Web search log**, `qube.diagnostics.web_search_audit_log_enabled`) through some days of real use. At Phase 7's close-out and at S25 (2026-12-01) it was still unset: 0 traces. If there are still none when S26 comes up, ask the owner: wait for traces, or decide from S25's session and V27 alone. On 2026-12-01 the owner chose to wait (D100).
+  - **Precondition.** The web search log on (**Settings → Privacy & data → Web search log**, `qube.diagnostics.web_search_audit_log_enabled`) through some days of real use. At Phase 7's close-out and at S25 (2026-12-01) it was still unset: 0 traces. The owner turned it on later that day: 7 traces by the evening (Track 0, "Phase 8 planning"). If there are still none when S26 comes up, ask the owner: wait for traces, or decide from S25's session and V27 alone. On 2026-12-01 the owner chose to wait (D100).
+- **Starting Phase 8** (D102). Its entry is §6, Phase 8.
+  1. **Branch.** `feat/kr-followups-phase8` exists locally. It was created with `--no-track` from `origin/main` at `7ba4422`, and its first commit is this plan. Run `git status --porcelain`, `git branch --show-current` and `git log --oneline -3`. If `origin/main` has moved, rebase onto it before any code. The owner also works in this clone from another terminal, so check the branch before every long run.
+  2. **Track 0.** Record a checkpoint row (§4, §8), plus the phase's own counts (§6 Phase 8, "Field data"). Counts only.
+  3. **Full suite** with the home audit (Commands). The latest reference is V149's: **4776 passed** of 4782 collected, with Qube running (§8, "V149 | Tests"). Confirm the count; don't assume it.
+  4. **S42 is measurement only, and needs live DuckDuckGo searches** ≥ 600 s apart (Live checks, V145). Before capturing, agree the case list, the number of searches and the session days with the owner. Write and commit the frozen set before any run on it.
+  5. **Re-scoring** the 2026-12-01 titles (Background) needs only the reranker at `~/.qube/models/search/reranker/`. Under a scratch HOME, copy `~/.qube/models/search` first (Commands).
+  6. **Each stage ends with an owner decision:** present measured options with a recommendation (Each stage). Tier 1 and Tier 2 ship only on the owner's D-row.
 - **Phase 7 prerequisites** (measured at the end of Phase 5; decided at Phase 7's start, D72–D74):
   - **S37's field data does not exist yet (V105).** Its sizing step counts `non_english` reranker skips in Track 0 traces. Traces need **Settings → Privacy & data → Web search log** (`qube.diagnostics.web_search_audit_log_enabled`, default off), which is unset on the owner's machine: 0 traces, and 0 `non_english` mentions in any log. Raise it with the owner before S37 (as S32's target was raised): turn the log on for real use, or size the gap from fixtures only. S26 needs the same log.
   - **S38's candidates (V104).** fastembed 0.8.0's built-in cross-encoders: `Xenova/ms-marco-MiniLM-L-6-v2` (shipped, 0.08 GB, Apache-2.0), `Xenova/ms-marco-MiniLM-L-12-v2` (0.12 GB, Apache-2.0), `BAAI/bge-reranker-base` (1.04 GB, MIT), `jinaai/jina-reranker-v1-tiny-en` and `-turbo-en` (0.13 / 0.15 GB, Apache-2.0, English), and `jinaai/jina-reranker-v2-base-multilingual` (1.11 GB, CC-BY-NC, ruled out). So no built-in model is both permissive and multilingual; check each model card's languages before relying on it. A model outside the list needs an ONNX export registered with `TextCrossEncoder.add_custom_model(model, sources, model_file="onnx/model.onnx", …)`; its licence and export are to be verified. Download candidates into the scratch home only, and measure against S3's bar (p95 ≤ 1.0 s for 40 × 800-character rows at 2 and 4 threads).
@@ -1398,8 +1640,11 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 - **Blind labelling with a check** (S24, D83). The sheet holds the new pool rows plus a seeded sample of already-labelled rows, without adapter, rank, DOI or old / new. The key stays in scratch; the old labels stand, and agreement is reported.
 - **Late rows.** A recapture keeps late answers, flagged outside the pool. Before measuring, count each case's late and zero-row searches (the recapture's `tasks`), and check whether any old relevant row came only from an adapter that was late.
 
-**Open items from Phases 0–3, 5, 6 and 7.**
+**Open items from Phases 0–3, 5, 6, 7 and 8.**
 
+- **Phase 8 (planning).**
+  - Claim-check questions ("I've heard …, is that true?") could change the answer prompt: say what the sources support and what they don't. Not planned (§6 Phase 8, "Not in Phase 8").
+  - Sidecar GPU offload, which would make Tier 1 cheap and let a strong sidecar take Tier 2's role (V155). Not planned.
 - **Phase 3 (S24).**
   - The query variants' recall is unmeasured: none of the 27 cases has a spelling correction, and keyless runs send no raw wording (V118). A measurement needs misspelt or multi-turn scientific cases, or an OpenAlex key.
   - Europe PMC missed the 5 s timeout in 5 of 6 searches, 4 of them read timeouts at 12 s (V122). Its rows are lost to production on those questions; none of its earlier pool rows on them was relevant.
@@ -1480,7 +1725,7 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 
 ## 8. Progress log
 
-> **Last reviewed:** 2026-12-01. Phase 5's stages are merged: S31 as PR #81 (`edb0af4`; no prompt change, D69) and S32 as PR #84 (`b099445`; enforcement stays off, D71), with the V85 fix as PR #82 (`f6a2b40`; V100, D70) and the `rag-engine.mdc` review as PR #83 (`d588a0b`). Phase 5's close-out is merged as PR #85 (`41dfe86`; docs only: no help, tooltip or CHANGELOG change was needed; full suite 4629 of 4633). Phase 7 has started on `feat/kr-followups-phase7`: S37 builds fixtures in German, French, Spanish, Chinese and Danish while the owner turns the web search log on (D72, D73; V105, V107, V108); S38 studies the built-ins and custom-ONNX multilingual models (D74; V104, V106); Phase 3 runs alongside, with S24 before S38 measures (D75). S37 is done (`b9ed139`, `3438781`, `1eb98d3`): the non-English gap is sized against English twins on the library, memory, web and scholarly paths (V109–V116); Danish detection and the ASCII-only fallbacks go to S39 whatever S38 picks (D78, D79); full suite 4662 of 4666. PR #86's CI failure was a test that rescored S37's multilingual baselines on the English corpus; the local count missed it because a failing subtest still prints `PASSED` (V117). S37 is merged as PR #86 (`8f01123`). S24 is done on `feat/kr-followups-phase3-s24` (`4b9b3c0`, `be4b2f8`; D80–D83, V118–V124): the shipped scientific search finds 44 % more relevant rows than the S2 captures (27 → 39 on the 14 cases captured before S8), 14 of the 16 new ones through Crossref; its pools are the default replay and `kq_s24_*` the baselines (D81); full suite 4685 of 4689. S24 is merged as PR #87 (`24ae390`). S38 is done on `feat/kr-followups-phase7-s38` (docs only; V125–V132): no candidate beats MiniLM-L-6 on English or removes the wrong-facet rows, and the multilingual mmarco int8 separates S37's non-English rows within S3's latency bar; MiniLM-L-6 stays for English and mmarco int8 scores non-English questions, downloaded on demand (D84, D85). S38 is merged as PR #88 (`0e41b87`). S39 is done on `feat/kr-followups-phase7-s39` (`68d06a2`; D86–D89, V133–V142): questions in other languages are scored by mmarco int8, downloaded on demand, capped at 256 tokens and mapped onto MiniLM-L-6's scale per path; Danish joins the language check and keeps MiniLM-L-6 until the download; the web filter and the scholarly fallback read Chinese; English is unchanged; on S37's fixtures scientific irrelevant kept goes 0.542 → 0.000 and plain-chat library 0.827 → 0.465; full suite 4713 of 4719. S39 is merged as PR #89 (`58dcfd6`). Phase 7's close-out is done on `feat/kr-followups-phase7-closeout` (D90, D91, V143): Track 0 unchanged and still without traces; no help text describes Phase 7's change wrongly, and the stale generated controls lists wait for V142's fix; `rag-engine.mdc` names both rerankers; the CHANGELOG gains S37's and S24's developer-tools lines. Phase 7 is done, and its close-out is merged as PR #90 (`bf35c9b`). S25 is done on `feat/kr-followups-phase3-s25` (`5d87cea`, `695b7cf`, `56c4e93`, `7427a8b`; D92–D99, V144–V148): on five non-US cases D19's `site:` scope returns no page from the expected official sources, so `@trusted` now follows a scoped search the reranker finds not sufficient with one unscoped search (sufficient 2/5 → 4/5, relevant rows kept 4 → 8; the two over-claims stay); the Wikipedia fallback searches the question; the trusted replay classifies each row by the search that found it; full suite 4771 of 4776. S25 is merged as PR #91 (`95abf27`), and 1.4.0 is tagged (`2a645ee`). Installed builds never had trafilatura's `settings.cfg` or justext's stoplists, so every web turn that opened a result page failed (V149); the fix (`6f4d4d2`) bundles both, adds them to the bundle self-check and makes an unreadable page one failed fetch, and goes into the next release, not 1.4.0 (D101). S26 is the plan's last open stage, and waits for traces (D100).
+> **Last reviewed:** 2026-12-01, evening: Phase 8 planned on `feat/kr-followups-phase8` (§6 Phase 8; V150–V156; D102, D103); next S42. 2026-12-01. Phase 5's stages are merged: S31 as PR #81 (`edb0af4`; no prompt change, D69) and S32 as PR #84 (`b099445`; enforcement stays off, D71), with the V85 fix as PR #82 (`f6a2b40`; V100, D70) and the `rag-engine.mdc` review as PR #83 (`d588a0b`). Phase 5's close-out is merged as PR #85 (`41dfe86`; docs only: no help, tooltip or CHANGELOG change was needed; full suite 4629 of 4633). Phase 7 has started on `feat/kr-followups-phase7`: S37 builds fixtures in German, French, Spanish, Chinese and Danish while the owner turns the web search log on (D72, D73; V105, V107, V108); S38 studies the built-ins and custom-ONNX multilingual models (D74; V104, V106); Phase 3 runs alongside, with S24 before S38 measures (D75). S37 is done (`b9ed139`, `3438781`, `1eb98d3`): the non-English gap is sized against English twins on the library, memory, web and scholarly paths (V109–V116); Danish detection and the ASCII-only fallbacks go to S39 whatever S38 picks (D78, D79); full suite 4662 of 4666. PR #86's CI failure was a test that rescored S37's multilingual baselines on the English corpus; the local count missed it because a failing subtest still prints `PASSED` (V117). S37 is merged as PR #86 (`8f01123`). S24 is done on `feat/kr-followups-phase3-s24` (`4b9b3c0`, `be4b2f8`; D80–D83, V118–V124): the shipped scientific search finds 44 % more relevant rows than the S2 captures (27 → 39 on the 14 cases captured before S8), 14 of the 16 new ones through Crossref; its pools are the default replay and `kq_s24_*` the baselines (D81); full suite 4685 of 4689. S24 is merged as PR #87 (`24ae390`). S38 is done on `feat/kr-followups-phase7-s38` (docs only; V125–V132): no candidate beats MiniLM-L-6 on English or removes the wrong-facet rows, and the multilingual mmarco int8 separates S37's non-English rows within S3's latency bar; MiniLM-L-6 stays for English and mmarco int8 scores non-English questions, downloaded on demand (D84, D85). S38 is merged as PR #88 (`0e41b87`). S39 is done on `feat/kr-followups-phase7-s39` (`68d06a2`; D86–D89, V133–V142): questions in other languages are scored by mmarco int8, downloaded on demand, capped at 256 tokens and mapped onto MiniLM-L-6's scale per path; Danish joins the language check and keeps MiniLM-L-6 until the download; the web filter and the scholarly fallback read Chinese; English is unchanged; on S37's fixtures scientific irrelevant kept goes 0.542 → 0.000 and plain-chat library 0.827 → 0.465; full suite 4713 of 4719. S39 is merged as PR #89 (`58dcfd6`). Phase 7's close-out is done on `feat/kr-followups-phase7-closeout` (D90, D91, V143): Track 0 unchanged and still without traces; no help text describes Phase 7's change wrongly, and the stale generated controls lists wait for V142's fix; `rag-engine.mdc` names both rerankers; the CHANGELOG gains S37's and S24's developer-tools lines. Phase 7 is done, and its close-out is merged as PR #90 (`bf35c9b`). S25 is done on `feat/kr-followups-phase3-s25` (`5d87cea`, `695b7cf`, `56c4e93`, `7427a8b`; D92–D99, V144–V148): on five non-US cases D19's `site:` scope returns no page from the expected official sources, so `@trusted` now follows a scoped search the reranker finds not sufficient with one unscoped search (sufficient 2/5 → 4/5, relevant rows kept 4 → 8; the two over-claims stay); the Wikipedia fallback searches the question; the trusted replay classifies each row by the search that found it; full suite 4771 of 4776. S25 is merged as PR #91 (`95abf27`), and 1.4.0 is tagged (`2a645ee`). Installed builds never had trafilatura's `settings.cfg` or justext's stoplists, so every web turn that opened a result page failed (V149); the fix (`6f4d4d2`) bundles both, adds them to the bundle self-check and makes an unreadable page one failed fetch, and goes into the next release, not 1.4.0 (D101). S26 is the plan's last open stage, and waits for traces (D100).
 
 ### Deliverables
 
@@ -1675,6 +1920,8 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 | 2026-12-01 | V149 | Diagnosis | Done | The owner's first `@internet` turn on the installed 1.3.60 that opened a result page ended with "Sorry, my brain encountered an error.": `NoOptionError: No option 'min_extracted_size'` from trafilatura (read in `qube.log`, the traceback only). `/opt/qube` has no `trafilatura/settings.cfg` and no `justext/stoplists`; `qube.spec` collects neither. Reproduced from source with copies of the packages stripped of their data files: the same `NoOptionError`; with `settings.cfg` back, `FileNotFoundError` from justext on short pages. The 1.4.0 release build, running at the time, shipped the same spec (D101) | — |
 | 2026-12-01 | V149 | Fix (D101) | Done | `6f4d4d2` on `fix/bundle-trafilatura-data` from `2a645ee`: `qube.spec` collects both and stops without them; `--self-check-bundle` gains `page_extraction` and `justext_stoplists`; `_fetch_and_extract` treats any extractor error as one failed page (`error_type` in the fetch diagnostics, a warning in `qube.log`). A PyInstaller build of the tree, pruned as for release: the self-check passes (exit 0); with the two files moved aside it fails with the same `NoOptionError` and `FileNotFoundError` (exit 1). All three smoke scripts stop on that exit code | Open items (V149) |
 | 2026-12-01 | V149 | Tests | Done | `tests/test_bundle_self_check.py`: the dev check set gains the two checks (an assertion changed with the check list), plus 4 new tests; `tests/test_general_web_fetch_pipeline.py`: 2 new tests. The 6 fail on `2a645ee`'s code. The 12 test files that read the web pipeline, the extractors or the self-check: 195 passed, 151 subtests. Full suite with the home audit at `6f4d4d2`: **4776 passed** of 4782 collected, 0 audit records: the 4 known failures, the V38 flake (a setup ERROR on `test_bundled_wallpaper_assets_exist`) and `test_single_instance.py`, because the owner's Qube was running (as at S39). That is S25's 4771 plus the 6 new tests, less the single-instance test | — |
+| 2026-12-01 | Phase 8 | Investigation | Done | The 2026-12-01 general-web turn: its trace, the code path, and the offline re-scoring of its 8 titles under 9 wordings (§6 Phase 8, Background). A first diagnosis from another agent was reviewed claim by claim | — |
+| 2026-12-01 | Phase 8 | Plan | Done | §5 row and order; §6 Phase 8 (S42–S48); §7 "Starting Phase 8"; V150–V156; D102, D103; a Track 0 checkpoint | S42 next |
 
 ### Validated findings (V33+)
 
@@ -1797,6 +2044,13 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 | **V147** | D19's `site:` scope keeps `@trusted`'s DuckDuckGo rows official outside the US too (S12 measured US and WHO cases; V28) | **No: it finds no non-US official page.** DuckDuckGo's top 6 on 5 non-US cases: scoped, 30 of 30 allowlisted, 0 from the expected sources (13 Wikipedia, 12 US `.gov`, 5 `.int`; no `gov.uk`, `nhs.uk`, `europa.eu`, `abs.gov.au` or `canada.ca` page), 4 relevant / 12 partial / 14 irrelevant; unscoped, 16 allowlisted, 12 from the expected sources, 26 / 4 / 0. Through the gate (ce): scoped sufficient 2/5, both over-claims, kept 4 / 4 / 2; unscoped 4/5, none, kept 9 / 3 / 0 | D98: the unscoped fallback |
 | **V148** | The English corpus's trusted fixtures replay what `@trusted` searches today | **No: they hold the unscoped arm.** All five were captured on 2026-11-23, before S12's scope merged (2026-11-25), by `_capture_trusted`, which searches without `site_bias` and with the question unstripped: `mt_acronym_ms_treatment` searched "Yes, tell me how MS is treated", which production strips to "how MS is treated" | Open item (Phase 3): one-arm fixtures cannot show the fallback |
 | **V149** | Installed builds can extract fetched web pages (since the page fetch, `c757329`, 2026-07-16) | **No.** `qube.spec` never bundled trafilatura's `settings.cfg`, which trafilatura reads at each extraction, or justext's stoplists, which its fallback extractor reads. In every release up to 1.4.0, every web turn that opened a page that is not a recipe failed with `configparser.NoOptionError` ("Sorry, my brain encountered an error."); turns answered from snippets alone worked. With `settings.cfg` alone, pages whose main text is short (tables, short paragraphs, link lists) still fail, with justext's `FileNotFoundError`. The tests run from source, and the bundle self-check (S15) did not cover extraction | D101; the fix `6f4d4d2` |
+| **V150** | S8's general-web bar (keep 3.0) keeps on-topic results whatever the question's length | **No, not for long questions.** The 2026-12-01 turn (42 words) had 8 of 8 rows on topic. The best scored 2.52, and all were dropped. S8's 20 web fixtures have a median of 7.5 words and at most 13, counting the `@[tool:internet]` token. The same day's two 7-word web turns kept rows scoring 3.1–7.4 | Phase 8 (D102): S42's long-question set, then S43–S45 |
+| **V151** | A long question makes DuckDuckGo return poor results (the first diagnosis) | **Not on this turn.** The whole 42-word question returned 8 on-topic rows, including claude.com/pricing. The search worked; the scoring failed | Tier 0 keeps the whole (stripped) question for the search. S42 measures discovery in both arms |
+| **V152** | The web search log's `snippet_preview` shows the snippets the gate scored | **No: it is blank when the log redacts** (`core/web_search_audit.py:247`). The titles alone re-score to a best of 1.44, against the logged 2.52, so the snippets were there and helped | Read snippets from a capture (S42), not from the log |
+| **V153** | A shorter gate question fixes the gate | **Partly, and fragile.** Titles only: the whole question scores a best of 1.44 with 0 rows ≥ 3; without the claim frame, 2.33 and 0 rows; 16-, 8- and 6-word rewrites pass 1, 1 and 4 rows. S6's subject alone passes 4 rows but carries no facet. The spread of scores grows from about 6 to about 14 points as the question shortens (§6 Phase 8, Background) | S43 (claim frames); S44 (several wordings, the higher score, a re-fit) |
+| **V154** | The snippet gate only decides which rows are shown, and Balanced's page reads (D17) find what snippets miss | **No: it also decides which pages are read.** Pages come only from `gate.survivors` (`pipeline_general_web.py:579`). A turn with no survivor returns at `:504`, before any read. The official pricing page scored −1.59 with its snippet, and negative under every wording re-scored | S45 (read pages on a near miss) |
+| **V155** | A sidecar query step adds little latency (the first diagnosis: "a small, bounded sidecar step") | **No, on the CPU.** The sidecar loads with `n_gpu_layers=0` (`workers/sidecar_llm_worker.py:297`). A two-line slot answer takes 3–8 s on Qwen3-1.7B (predecessor V6), and `propose_query_expansion` never finished inside 1.5 s (D10) | S46 runs it only on failing turns, and only if it beats the rule-built query. S47 measures the main model |
+| **V156** | `@research` can serve long comparative web questions (the first diagnosis) | **Not as built.** Deep research searches `scientific_evidence` (`core/knowledge/deep_research.py:118`), with `trusted_knowledge` as each sub-question's fallback (`:556–565`). Its LLM decomposition prompt asks for PubMed-style queries | Its pattern (decompose, merge, gate on the higher score) is reused in S44 and S47. Routing to it is not part of Phase 8 |
 
 ### Owner decisions (D23+)
 
@@ -1881,6 +2135,8 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 | D99 | S25 (V144): fix the Wikipedia fallback's text now? | **Now:** the Wikipedia fallback searches the question. Brave's and SearXNG's doubled clause stays an Open item (unmeasured). Chosen over recording it as an Open item only. (Recorded 2026-12-01.) | `discovery/registry.py` (`56c4e93`) |
 | D100 | S26: the web search log is still unset, so there are no traces. Wait for them, or decide from S25's session and V27 alone? | **Wait for traces.** The owner turns the web search log on and uses `@trusted`, `@internet`, research sessions and deep research normally for some days; S26 then counts block causes per day, the second `@trusted` search (D98) included. Chosen over deciding from the two capture sessions, which cannot separate Qube's budget from DuckDuckGo's own checks, and over parking S26. (Recorded 2026-12-01.) | S26 |
 | D101 | V149 was found while the 1.4.0 release build ran with the same spec. Hold the release, or ship it and fix after? | **Ship 1.4.0; fix in the next release.** The fix bundles trafilatura's and justext's data and stops the build without them, adds both to the bundle self-check, and makes an unreadable page one failed fetch rather than a failed turn. Chosen over cancelling the release run and over a packaging-only fix. (Recorded 2026-12-01.) | `fix/bundle-trafilatura-data` |
+| D102 | The owner's 2026-12-01 web turn failed on a 42-word question (V150–V156). How is it addressed? | **A new Phase 8, "Long questions on the general web path" (S42–S48), in three tiers.** Tier 0 is for every user, without an LLM: claim-check frames, gate question variants, and page reads on a near miss. Tier 1 is a second search on failure, rule-built or from the sidecar's slots. In Tier 2 the main model writes the searches; it is measured before it ships. The retrieval profile sets the time budget, and measured capability picks the model; there is no new setting by default. One branch, `feat/kr-followups-phase8`, from `origin/main` (`7ba4422`). The phase does not wait for S26, which waits for traces (D100). Chosen after a review of a first diagnosis from another agent (§6 Phase 8, Background). (Recorded 2026-12-01.) | Phase 8 |
+| D103 | §3 keeps real conversation text out of this document and its corpora. May the 2026-12-01 turn's question, and its public search results (titles, hosts, URLs, scores), appear here and as a fixture case? | **Yes, for this turn only.** The owner shared the turn in session and asked for an accurate record of the investigation. Other real-use logs stay counts only. (Recorded 2026-12-01.) | §6 Phase 8; S42 |
 
 ### Track 0 checkpoints
 
@@ -1902,3 +2158,4 @@ A new session has no memory of earlier ones. Read this section, then §3–§6, 
 | 2026-11-30 | 4 | 21 | 1 | 0 | S39 (Phase 7): `qube.log`, `llm_debug.log` and `routing_debug.log` written again on 2026-11-30 (a Qube app ran during S39), with 2 more slot gate records than at S38; 0 `[AnswerType] shadow`, 0 `[RerankShadow]` and 0 `non_english` lines; `web_search.log` 2026-11-26 and empty; the web search log is still unset (D72) |
 | 2026-11-30 | 4 | 21 | 1 | 0 | Phase 7's close-out: no new records since S39. `qube.log` and `llm_debug.log` last written 2026-11-30 17:45, `routing_debug.log` 16:15 (a Qube app ran after S39's checkpoint); 0 `[AnswerType] shadow`, 0 `[RerankShadow]` and 0 `non_english` lines; `web_search.log` 2026-11-26 and empty; 0 traces; the web search log is still unset, in Qube's settings file too (D72) |
 | 2026-12-01 | 4 | 21 | 1 | 0 | S25 (Phase 3), at its start and again at its close-out: nothing new since Phase 7's close-out (`qube.log` and `llm_debug.log` last written 2026-11-30 17:45, `routing_debug.log` 16:15, `web_search.log` 2026-11-26 and empty); 0 `[AnswerType] shadow`, 0 `[RerankShadow]` and 0 `non_english` lines; 0 traces; the web search log is still unset, in Qube's settings file too (D72) |
+| 2026-12-01 | 6 | 33 | 8 | 7 | Phase 8 planning. The web search log has been on since 2026-12-01: 7 traces (general web 3: 2 sufficient, 1 `relevance_filtered`; `@trusted` 4, all sufficient). 4 `[AnswerType] shadow` and 0 `[RerankShadow]` lines. The logs were last written on 2026-12-01, between 17:07 and 17:23 |
