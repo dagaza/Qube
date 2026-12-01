@@ -1,0 +1,429 @@
+{
+  "schema_version": 2,
+  "id": "tnu_abs_population",
+  "path": "trusted_knowledge",
+  "category": "official_statistics",
+  "description": "The non-US twin of trusted_census_texas_population. abs.gov.au is in the gov.au zone: whether site:gov reaches it is measured, not assumed.",
+  "query_raw": "@[tool:trusted] What is the population of Australia according to the Australian Bureau of Statistics?",
+  "query_clean": "What is the population of Australia according to the Australian Bureau of Statistics?",
+  "retrieval_query": "What is the population of Australia according to the Australian Bureau of Statistics?",
+  "standalone_question": "What is the population of Australia according to the Australian Bureau of Statistics?",
+  "gold_subject": "Australia's population",
+  "gold_facet": "Australian Bureau of Statistics figure",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-01T10:25:02+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "wikipedia_api": 2,
+    "duckduckgo": 6
+  },
+  "adapter_queries": {
+    "production": {
+      "wikipedia_api": "What is the population of Australia according to the Australian Bureau of Statistics?",
+      "duckduckgo": "What is the population of Australia according to the Australian Bureau of Statistics?"
+    }
+  },
+  "wikipedia_search": {
+    "searched_at": "2026-12-01T09:25:01Z",
+    "rows": 5,
+    "max_results": 6
+  },
+  "default_arm": "fallback",
+  "discovery_arms": {
+    "unscoped": {
+      "searched_at": "2026-12-01T09:35:00Z",
+      "search_text": "What is the population of Australia according to the Australian Bureau of Statistics?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "scoped": {
+      "searched_at": "2026-12-01T09:45:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the population of Australia according to the Australian Bureau of Statistics?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T09:35:00Z",
+      "search_text": "What is the population of Australia according to the Australian Bureau of Statistics?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "scoped",
+      "searched_at": "2026-12-01T09:45:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the population of Australia according to the Australian Bureau of Statistics?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "2026 Australian census",
+      "snippet": "The 2026 Australian census was the nineteenth national Census of Population and Housing in Australia. The 2026 census took place on 11 August 2026, and was conducted by the Australian Bureau of Statistics (ABS).\nResults from the 2026 census are scheduled to be released in three stages, with the first release containing the majority of the data taking place in June 2027, and the second and third releases to happen in October 2027 and \"early to mid-2028\" respectively.",
+      "full_text": "The 2026 Australian census was the nineteenth national Census of Population and Housing in Australia. The 2026 census took place on 11 August 2026, and was conducted by the Australian Bureau of Statistics (ABS).\nResults from the 2026 census are scheduled to be released in three stages, with the first release containing the majority of the data taking place in June 2027, and the second and third releases to happen in October 2027 and \"early to mid-2028\" respectively.",
+      "url": "https://en.wikipedia.org/wiki/2026_Australian_census",
+      "pageid": 75649951,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Aboriginal Australians",
+      "snippet": "Aboriginal Australians are the various indigenous peoples of the Australian mainland and many of its islands, excluding the ethnically distinct people of the Torres Strait Islands.\nHumans first migrated to Australia 50,000 to 65,000 years ago, and over time formed as many as 500 linguistic and territorial groups. Aboriginal people once lived across large areas of the continental shelf that were later inundated by postglacial sea-level rise at the start of the Holocene inter-glacial period, reshaping coastal landscapes and separating Tasmania from the mainland. Aboriginal people maintained exte",
+      "full_text": "Aboriginal Australians are the various indigenous peoples of the Australian mainland and many of its islands, excluding the ethnically distinct people of the Torres Strait Islands.\nHumans first migrated to Australia 50,000 to 65,000 years ago, and over time formed as many as 500 linguistic and territorial groups. Aboriginal people once lived across large areas of the continental shelf that were later inundated by postglacial sea-level rise at the start of the Holocene inter-glacial period, reshaping coastal landscapes and separating Tasmania from the mainland. Aboriginal people maintained extensive networks within the continent and certain groups maintained relationships with Torres Strait Islanders and the Makassar people of modern-day Indonesia.\nOver the millennia, Aboriginal people developed complex trade networks, inter-cultural relationships, law and religions, which make up some of the oldest continuous cultures in the world. At the time of European colonisation of Australia, the Aboriginal people spoke more than 250 different languages, possessed varying degrees of technology, and lived in various types of settlements. Languages (or dialects) and language-associated groups of people are connected with stretches of territory known as \"Country\", with which they have a profound spiritual connection.\nContemporary Aboriginal beliefs are shaped by traditional beliefs, the disruption of colonisation, religions brought to the continent by later migrants, and contemporary issues. Just over half hold secular or other spiritual beliefs or no religious affiliation; about 40% are Christian; and about 1% adhere to a traditional Aboriginal religion. Traditional cultural beliefs are passed down and shared through dancing, stories, songlines, and art that collectively weave an ontology of modern daily life and ancient creation known as the Dreaming.\nStudies of Aboriginal groups' genetic makeup are ongoing, but evidence suggests that they have genetic inheritance from ancient Asian peoples. Aboriginal Australians and Papuans shared the same paleocontinent Sahul, although they became genetically distinct about 37,000 years ago. Aboriginal Australians have a broadly shared, complex genetic history, but only in the last 200 years have they been defined by others as, and started to self-identify as, a single group. Aboriginal identity has changed over time and place, with family lineage, self-identification, and community acceptance all of varying importance.\nThe 2021 census shows that there were 944,171 Aboriginal people, comprising 3.7% of Australia's population. Over 80% of Aboriginal people today speak English at home, and about 77,000 speak an Indigenous language at home. Aboriginal people, along with Torres Strait Islander people, suffer a number of severe health and economic deprivations in comparison with the wider Australian community.",
+      "url": "https://en.wikipedia.org/wiki/Aboriginal_Australians",
+      "pageid": 2912594,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia",
+      "snippet": "Australia, officially the Commonwealth of Australia, is a country comprising the mainland of the Australian continent, the island of Tasmania and numerous smaller islands. It has a land area of 7,688,287 km2 (2,968,464 sq mi), making it the sixth-largest country in the world, and is the world's flattest and driest inhabited continent. It is a megadiverse country, and its size gives it a wide variety of landscapes and climates, including large deserts centrally and tropical rainforests along the coast. \nThe ancestors of Aboriginal Australians began arriving from Southeast Asia 50,000 to 65,000 ",
+      "full_text": "Australia, officially the Commonwealth of Australia, is a country comprising the mainland of the Australian continent, the island of Tasmania and numerous smaller islands. It has a land area of 7,688,287 km2 (2,968,464 sq mi), making it the sixth-largest country in the world, and is the world's flattest and driest inhabited continent. It is a megadiverse country, and its size gives it a wide variety of landscapes and climates, including large deserts centrally and tropical rainforests along the coast. \nThe ancestors of Aboriginal Australians began arriving from Southeast Asia 50,000 to 65,000 years ago, during the Last Glacial Period. By the time of British settlement, Aboriginal Australians spoke more than 250 distinct languages and had one of the oldest living cultures in the world. Australia's written history commenced with Dutch exploration of most of the coastline in the 17th century. British colonisation began in 1788 with the establishment of the penal colony of New South Wales. By the mid-19th century, most of the continent had been explored by European settlers and five additional self-governing British colonies were established, each gaining responsible government by 1890. The colonies federated in 1901, forming the Commonwealth of Australia. This continued a process of increasing autonomy from the United Kingdom, highlighted by the Statute of Westminster Adoption Act 1942, and culminating in the Australia Act 1986.\nAustralia is a parliamentary democracy with a constitutional monarchy, and a federation comprising six states and ten territories. Its population of almost 29 million is highly urbanised and heavily concentrated on the eastern seaboard. Canberra is the nation's capital, while its most populous cities are Sydney and Melbourne, each with a population of more than five million. Australia's culture is diverse, and the country has one of the highest foreign-born populations in the world. It has a highly developed economy and one of the highest per capita incomes globally. Its abundant natural resources and well-developed international trade relations are crucial to the country's economy. It ranks highly for quality of life, health, education, economic freedom, civil liberties and political rights.\nAustralia is a middle power, and has the world's fourteenth-highest military expenditure. It is a member of international groups including: the United Nations, the G20, the OECD, the World Trade Organization, Asia-Pacific Economic Cooperation, the Pacific Islands Forum, the Pacific Community and the Commonwealth of Nations. Australia also participates in the defence, intelligence and security alliances ANZUS, AUKUS and Five Eyes. It is a major non-NATO ally of the United States.",
+      "url": "https://en.wikipedia.org/wiki/Australia",
+      "pageid": 4689264,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Demographics of Australia",
+      "snippet": "The population of Australia is estimated to be 27,994,736 as of 26 June 2026. It is the 54th most populous country in the world and the most populous Oceanian country. Its population is concentrated mainly in urban areas, particularly on the Eastern, South Eastern and Southern seaboards, and is expected to exceed 30 million by 2031.\nAustralia's population has grown from an estimated population of between 300,000 and 2,400,000 Indigenous Australians at the time of British colonisation in 1788 due to numerous waves of immigration during the period since. Also due to immigration, the European com",
+      "full_text": "The population of Australia is estimated to be 27,994,736 as of 26 June 2026. It is the 54th most populous country in the world and the most populous Oceanian country. Its population is concentrated mainly in urban areas, particularly on the Eastern, South Eastern and Southern seaboards, and is expected to exceed 30 million by 2031.\nAustralia's population has grown from an estimated population of between 300,000 and 2,400,000 Indigenous Australians at the time of British colonisation in 1788 due to numerous waves of immigration during the period since. Also due to immigration, the European component's share of the population rose sharply in the late 18th and 19th centuries, but is now declining as a percentage.\nAustralia has an average population density of 3.7 persons per square kilometre of total land area, which makes it one of the most sparsely populated countries in the world. This is generally attributed to the semi-arid and desert geography of much of the interior of the country. Another factor is urbanisation—with 89% of its population living in a handful of urban areas, Australia is one of the world's most urbanised countries. The life expectancy of Australia in 2015–2017 was 83.2 years, among the highest in the world.",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Australia",
+      "pageid": 67630,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "unscoped"
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "scoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Economy of Australia",
+      "snippet": "Australia has a highly developed mixed economy. As of 2026, Australia was the 14th-largest national economy by nominal GDP (gross domestic product), the 22nd-largest by PPP-adjusted GDP, and was the 21st-largest goods exporter and 24th-largest goods importer. Australia took the record for the longest run of uninterrupted GDP growth in the developed world with the March 2017 financial quarter. It was the 103rd quarter and the 26th year since the country had a technical recession. As of June 2021, the country's GDP was estimated at $1.98 trillion.\nThe Australian economy is dominated by its servi",
+      "full_text": "Australia has a highly developed mixed economy. As of 2026, Australia was the 14th-largest national economy by nominal GDP (gross domestic product), the 22nd-largest by PPP-adjusted GDP, and was the 21st-largest goods exporter and 24th-largest goods importer. Australia took the record for the longest run of uninterrupted GDP growth in the developed world with the March 2017 financial quarter. It was the 103rd quarter and the 26th year since the country had a technical recession. As of June 2021, the country's GDP was estimated at $1.98 trillion.\nThe Australian economy is dominated by its service sector, which in 2017 comprised 62.7% of the GDP and employed 78.8% of the labour force. At the height of the mining boom in 2009–10, the total value-added of the mining industry was 8.4% of GDP. Despite the recent decline in the mining sector, the Australian economy has remained resilient and stable and did not experience a recession from 1991 until 2020. Among OECD members, Australia has a highly efficient and strong social security system, which comprises roughly 25% of GDP. Also among OECD members, Australia has had the most severe increases in cost of living relative to wage growth since the COVID-19 pandemic, along with Finland and New Zealand.\nThe Australian Securities Exchange in Sydney is the 16th-largest stock exchange in the world in terms of domestic market capitalisation and has one of the largest interest rate derivatives markets in the Asia-Pacific region. Some of Australia's largest companies include Commonwealth Bank, BHP, CSL, Westpac, National Australia Bank, ANZ, Fortescue, Wesfarmers, Macquarie Group, Woolworths Group, Rio Tinto, Telstra, Woodside Energy and Transurban. The currency of Australia and its territories is the Australian dollar, which it shares with several Pacific nation states. \nAustralia's economy is strongly intertwined with the countries of East and Southeast Asia, also known as ASEAN Plus Three (APT), accounting for about 64% of exports in 2016. China in particular is Australia's main export and import partner by a wide margin. Australia is a member of the APEC, G20, OECD and WTO. The country has also entered into free trade agreements with ASEAN, Canada, Chile, China, South Korea, Malaysia, New Zealand, Peru, Japan, Singapore, Thailand and the United States. The ANZCERTA agreement with New Zealand has greatly increased integration with the economy of New Zealand.",
+      "url": "https://en.wikipedia.org/wiki/Economy_of_Australia",
+      "pageid": 67533,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Population - Australian Bureau of Statistics",
+      "snippet": "At 30 June 2025, Australia's population included 8.8 million people who were born overseas. The proportion of Australia's population born outside Australia was 32.0%. India, England, China, and New Zealand were the countries of birth with the largest populations. Those born in India recorded the largest increase since 2015.",
+      "url": "https://www.abs.gov.au/statistics/people/population",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Australian Bureau of Statistics",
+      "snippet": "Australia's national statistical agency providing trusted official statistics on a wide range of economic, social, population and environmental matters.",
+      "url": "https://www.abs.gov.au/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "National, state and territory population, March 2025",
+      "snippet": "Centre for Population analysis of the National, state and territory population publication from the Australian Bureau of Statistics (ABS).",
+      "url": "https://population.gov.au/data-and-forecasts/key-data-releases/national-state-and-territory-population-march-2025",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimated Resident Population (ERP) | Australia | Community profile",
+      "snippet": "The most comprehensive population count available in Australia is derived from the Census of Population and Housing conducted by the Australian Bureau of Statistics every five years. However the Census count is generally an under-estimate of the actual population, due to people missed in the Census and people overseas on Census night.",
+      "url": "https://profile.id.com.au/australia/population-estimate",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia's population grows 1.4 per cent in one year, ABS says",
+      "snippet": "Australia's population has grown by more than 392,000 people in 12 months, according to the Australia Bureau of Statistics (ABS).",
+      "url": "https://www.abc.net.au/news/2026-09-17/abs-population-data-march-2026/107163982",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia's population has hit 28 million. These are the places ... - SBS",
+      "snippet": "The latest estimate comes amid concern over Australia's birth rate. Australia's population has reached 28 million, according to Australian Bureau of Statistics (ABS) estimates.",
+      "url": "https://www.sbs.com.au/news/article/australia-population-hit-28-million-milestone/zn2gaiifg",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia news: Australia's population hits 28 million. | Nine.com.au",
+      "snippet": "Australia's population has now reached over 28 million people, according to estimates from the Australian Bureau of Statistics. The milestone was reached at around 6am, with the official calculations from the bureau estimating that Australia gains a new citizen every 75 seconds. Australia's population could hit 30 million in around five years.",
+      "url": "https://www.nine.com.au/australia-news/australia-population-hits-28-million-migration-20260602-p60308.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Census in Australia - Wikipedia",
+      "snippet": "The Census in Australia, officially the Census of Population and Housing, is the national census in Australia that occurs every five years. [1] The census collects key demographic, social and economic data from all people in Australia on census night, including overseas visitors and residents of Australian external territories, only excluding ...",
+      "url": "https://en.wikipedia.org/wiki/Census_in_Australia",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia - datadot",
+      "snippet": "Health data overview for Australia, containing the latest population, life expectancy and mortality data from WHO.",
+      "url": "https://data.who.int/countries/036",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Population Clock: World - Census.gov",
+      "snippet": "Source and Notes Source: U.S. Census Bureau, International Database (demographic data) and USA Trade Online (trade data); Central Intelligence Agency, The World Fact Book (country reference maps). This application presents data for 227 countries (including US) and areas of the world with a 2026 population of 5,000 or more.",
+      "url": "https://www.census.gov/popclock/world/as",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia - World Health Organization (WHO)",
+      "snippet": "Country profiles present selected data, statistics and information to provide national health profiles at given points in time.",
+      "url": "https://www.who.int/countries/aus/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "International Database (IDB) - Census.gov",
+      "snippet": "Explore detailed population estimates and projections (1950-2100) via tables, population pyramids, maps, and graphs for more than 200 countries and subnational areas.",
+      "url": "https://www.census.gov/data-tools/demo/idb/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Australia - Wikipedia",
+      "snippet": "Retrieved 19 March 2023. \"The Beach\". Australian Government: Culture Portal. Department of the Environment, Water, Heritage and the Arts, Commonwealth of Australia. 17 March 2008. Archived from the original on 26 February 2010. \"Regional population, 2022-23 financial year\". Australian Bureau of Statistics. 26 March 2024.",
+      "url": "https://gpe.wikipedia.org/wiki/Australia",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Demografía de Australia - Wikipedia, la enciclopedia libre",
+      "snippet": "Australia tiene una densidad media de población de 3,4 personas por kilómetro cuadrado de superficie total, lo que la convierte en uno de los países más escasamente poblados del mundo. Esto se atribuye generalmente a la geografía semiárida y desértica de gran parte del interior del país.",
+      "url": "https://es.wikipedia.org/wiki/Demograf%C3%ADa_de_Australia",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "discovery_provider": {
+    "production": "duckduckgo"
+  }
+}

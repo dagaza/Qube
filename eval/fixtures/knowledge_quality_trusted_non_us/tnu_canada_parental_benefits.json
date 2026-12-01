@@ -1,0 +1,439 @@
+{
+  "schema_version": 2,
+  "id": "tnu_canada_parental_benefits",
+  "path": "trusted_knowledge",
+  "category": "official_rules",
+  "description": "canada.ca is a national portal on a generic domain, outside every site: in the scope.",
+  "query_raw": "@[tool:trusted] How many weeks of parental benefits can you get in Canada?",
+  "query_clean": "How many weeks of parental benefits can you get in Canada?",
+  "retrieval_query": "How many weeks of parental benefits can you get in Canada?",
+  "standalone_question": "How many weeks of parental benefits can you get in Canada?",
+  "gold_subject": "Canada's Employment Insurance parental benefits",
+  "gold_facet": "number of weeks",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-01T10:45:02+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "wikipedia_api": 2,
+    "duckduckgo": 6
+  },
+  "adapter_queries": {
+    "production": {
+      "wikipedia_api": "How many weeks of parental benefits can you get in Canada?",
+      "duckduckgo": "How many weeks of parental benefits can you get in Canada?"
+    }
+  },
+  "wikipedia_search": {
+    "searched_at": "2026-12-01T09:45:01Z",
+    "rows": 5,
+    "max_results": 6
+  },
+  "default_arm": "fallback",
+  "discovery_arms": {
+    "scoped": {
+      "searched_at": "2026-12-01T09:55:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu How many weeks of parental benefits can you get in Canada?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "unscoped": {
+      "searched_at": "2026-12-01T10:05:00Z",
+      "search_text": "How many weeks of parental benefits can you get in Canada?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "scoped",
+      "searched_at": "2026-12-01T09:55:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu How many weeks of parental benefits can you get in Canada?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T10:05:00Z",
+      "search_text": "How many weeks of parental benefits can you get in Canada?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Child care",
+      "snippet": "Child care, also known as day care, is the care and supervision of one or more children, typically ranging from three months to 10–12 years old. Although most parents spend a significant amount of time caring for their child(ren), childcare typically refers to the care provided by caregivers who are not the child's parents. Childcare is a broad topic that covers a wide spectrum of professionals, institutions, contexts, activities, and social and cultural conventions. Early childcare is an essential and often overlooked component of child development.\nA variety of people and organizations can c",
+      "full_text": "Child care, also known as day care, is the care and supervision of one or more children, typically ranging from three months to 10–12 years old. Although most parents spend a significant amount of time caring for their child(ren), childcare typically refers to the care provided by caregivers who are not the child's parents. Childcare is a broad topic that covers a wide spectrum of professionals, institutions, contexts, activities, and social and cultural conventions. Early childcare is an essential and often overlooked component of child development.\nA variety of people and organizations can care for children. The child's extended family may also take on this caregiving role. Another form of childcare is center-based childcare. In lieu of familial caregiving, these responsibilities may be given to paid caretakers, orphanages, or foster homes to provide care, housing, and schooling.\nProfessional caregivers work within the context of center-based care (including crèches, daycare, preschools and schools) or a home-based care (nannies or family daycare). The majority of child care institutions available require child care providers to have extensive training in first aid and be CPR certified. In addition, background checks, drug testing at all centers, and reference verifications are normally a requirement. Child care can consist of advanced learning environments that include early childhood education or elementary education. The objective of the program of daily activities at a child care facility should be to foster age-appropriate learning and social development. In many cases the appropriate child care provider is a teacher or person with educational background in child development, which requires a more focused training aside from the common core skills typical of a child caregiver.\nAs well as these licensed options, parents may also choose to find their own caregiver or arrange childcare exchanges/swaps with another family.\nAccess to and quality of childcare have a variety of implications for children, parents and guardians, and families. Child care can have long-term impacts on educational attainment for children. Parents, particularly mothers, see increased labor force attachment when child care is more accessible and affordable. In particular, increased affordable child care opportunities have economic benefits for immigrant communities and communities of color.",
+      "url": "https://en.wikipedia.org/wiki/Child_care",
+      "pageid": 389615,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Minors and abortion",
+      "snippet": "Many jurisdictions have laws applying to minors and abortion. These parental involvement laws require that one or more parents consent or be informed before their minor daughter may legally have an abortion.",
+      "full_text": "Many jurisdictions have laws applying to minors and abortion. These parental involvement laws require that one or more parents consent or be informed before their minor daughter may legally have an abortion.",
+      "url": "https://en.wikipedia.org/wiki/Minors_and_abortion",
+      "pageid": 3504857,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parental leave",
+      "snippet": "Parental leave, or family leave, is an employee benefit available in almost all countries. The term \"parental leave\" may include maternity, paternity, and adoption leave; or may be used distinctly from \"maternity leave\" and \"paternity leave\" to describe separate family leave available to either parent to care for their own children. In some countries and jurisdictions, \"family leave\" also includes leave provided to care for ill family members. Often, the minimum benefits and eligibility requirements are stipulated by law.\nUnpaid parental or family leave is provided when an employer is required",
+      "full_text": "Parental leave, or family leave, is an employee benefit available in almost all countries. The term \"parental leave\" may include maternity, paternity, and adoption leave; or may be used distinctly from \"maternity leave\" and \"paternity leave\" to describe separate family leave available to either parent to care for their own children. In some countries and jurisdictions, \"family leave\" also includes leave provided to care for ill family members. Often, the minimum benefits and eligibility requirements are stipulated by law.\nUnpaid parental or family leave is provided when an employer is required to hold an employee's job while that employee is taking leave. Paid parental or family leave provides paid time off work to care for or make arrangements for the welfare of a child or dependent family member. The three most common models of funding are government-mandated social insurance/social security (where employees, employers, or taxpayers in general contribute to a specific public fund), employer liability (where the employer must pay the employee for the length of leave), and mixed policies that combine both social security and employer liability.\nParental leave has been available as a legal right or governmental program for many years in one form or another. In 2014, the International Labour Organization reviewed parental leave policies in 185 countries and territories, and found that all countries except Papua New Guinea have laws mandating some form of parental leave. A different study showed that of 186 countries examined, 96% offered some pay to mothers during leave, but only 44% of those countries offered the same for fathers. The Marshall Islands, Micronesia, Nauru, Palau, Papua New Guinea, Tonga, and the United States are the only seven countries in the United Nations that do not require employers to provide paid time off for new parents. Private employers sometimes provide either or both unpaid and paid parental leave outside of or in addition to any legal mandate.\nResearch has linked paid parental leave to better health outcomes for children, as well as mothers.",
+      "url": "https://en.wikipedia.org/wiki/Parental_leave",
+      "pageid": 665986,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Parenting",
+      "snippet": "Parenting or child rearing promotes and supports the physical, cognitive, social, emotional, and educational development from infancy to adulthood. Parenting refers to the intricacies of raising a child and not exclusively for a biological relationship.\nThe most common care providers in parenting are the biological parents of the child in question. However, a care provider may be an older sibling, step-parent, grandparent, legal guardian, aunt, uncle, other family members, or a family friend. Governments and society may also have a role in child-rearing or upbringing. In many cases, orphaned o",
+      "full_text": "Parenting or child rearing promotes and supports the physical, cognitive, social, emotional, and educational development from infancy to adulthood. Parenting refers to the intricacies of raising a child and not exclusively for a biological relationship.\nThe most common care providers in parenting are the biological parents of the child in question. However, a care provider may be an older sibling, step-parent, grandparent, legal guardian, aunt, uncle, other family members, or a family friend. Governments and society may also have a role in child-rearing or upbringing. In many cases, orphaned or abandoned children receive parental care from non-parent or non-blood relations. Others may be adopted, raised in foster care, or placed in an orphanage.\nParenting styles vary by historical period, culture, social class, personal preferences, and other social factors. There is not necessarily a single 'correct' parenting style for raising a child, since parenting styles can affect children differently depending on their circumstances and temperament. Additionally, research supports that parental history, both in terms of their own attachments and parental psychopathology, particularly in the wake of adverse experiences, can strongly influence parental sensitivity and child outcomes. Parenting may have long-term impacts on adoptive children as well, as recent research has shown that warm adoptive parenting is associated with reduced internalizing and externalizing problems of the adoptive children over time.",
+      "url": "https://en.wikipedia.org/wiki/Parenting",
+      "pageid": 55697,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment benefits",
+      "snippet": "Unemployment benefits, also called unemployment insurance, unemployment payment, unemployment compensation, or simply unemployment, are payments made by governmental bodies to unemployed people. Depending on the country and the status of the person, those sums may be small, covering only basic needs, or may compensate the lost time proportionally to the previous earned salary.\nUnemployment benefits are generally given only to those registering as becoming unemployed through no fault of their own, and often on conditions ensuring that they seek work.\nIn British English, unemployment benefits ar",
+      "full_text": "Unemployment benefits, also called unemployment insurance, unemployment payment, unemployment compensation, or simply unemployment, are payments made by governmental bodies to unemployed people. Depending on the country and the status of the person, those sums may be small, covering only basic needs, or may compensate the lost time proportionally to the previous earned salary.\nUnemployment benefits are generally given only to those registering as becoming unemployed through no fault of their own, and often on conditions ensuring that they seek work.\nIn British English, unemployment benefits are also colloquially referred to as \"the dole\", or simply \"benefits\"; receiving benefits is informally called \"being on the dole\". \"Dole\" here is an archaic expression meaning \"one's allotted portion\", from the synonymous Old English word dāl.\nIn Australia and New Zealand, a \"dole bludger\" is someone on unemployment benefits who makes no effort to find work. In the United Kingdom, the equivalent word used to describe the same thing is \"layabout\" and in the United States, \"slacker\" is most commonly used to describe someone who chooses not to work for a living.",
+      "url": "https://en.wikipedia.org/wiki/Unemployment_benefits",
+      "pageid": 378430,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wikipedia",
+      "snippet": "Wikipedia is a free online encyclopedia, created and edited by volunteers around the world and hosted by the Wikimedia Foundation.",
+      "url": "https://www.wikipedia.org/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reconceptualizing Parental Leave Benefits in COVID-19 Canada: From ...",
+      "snippet": "The first was in 2001, when parental benefits were extended from 10 weeks to 35 weeks, and these weeks were also made available to adoptive and same-sex couples, signalling an attempt to recognise diverse families.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8229861/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Congé parental au Québec — Wikipédia",
+      "snippet": "Le congé parental au Québec est offert aux nouveaux parents qui quittent le monde du travail un certain temps pour prendre du temps auprès de leur nouveau-né. Le Régime québécois d'assurance parentale (RQAP) leur offre une compensation monétaire pour la perte de revenu associée à l' arrêt de travail. La condition pour recevoir ces prestations est d'avoir fait au minimum 2000$ de ...",
+      "url": "https://fr.wikipedia.org/wiki/Cong%C3%A9_parental_au_Qu%C3%A9bec",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social programs in Canada - Wikipedia",
+      "snippet": "Social programs in Canada (French: programmes sociaux) include all Canadian government programs designed to give assistance to citizens outside of what the market provides. The Canadian social safety net includes a broad spectrum of programs, many of which are run by the provinces and territories.",
+      "url": "https://en.wikipedia.org/wiki/Social_programs_in_Canada",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Paid Parental Leave - U.S. Office of Personnel Management",
+      "snippet": "The 12-week work obligation is statutorily fixed and applies regardless of the actual amount of leave used (that is, an employee who uses less than 12 weeks of paid parental leave would still be obligated to work 12 weeks).",
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/leave-administration/fact-sheets/paid-parental-leave/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PDF Research Summary: Paid Parental Leave",
+      "snippet": "Key takeaways: Offering paid parental leave can yield economic benefits that include increased workforce participation among first-time mothers, social benefits that outweigh the cost of leave, and positive or neutral effects on business operations.",
+      "url": "https://files.eric.ed.gov/fulltext/ED680400.pdf",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PubMed",
+      "snippet": "PubMed® comprises more than 40 million citations for biomedical literature from MEDLINE, life science journals, and online books. Citations may include links to full text content from PubMed Central and publisher web sites.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EI maternity and parental benefits: What these benefits offer - Canada",
+      "snippet": "What these benefits offer Employment Insurance maternity and parental benefits provide financial assistance to: people who are away from work because they're pregnant or have recently given birth parents who are away from work to care for their newborn or newly adopted child You could receive 55% of your earnings, up to a maximum of $729 a week. Residents of Quebec The Province of Quebec is ...",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EI maternity and parental benefits: Eligibility - Canada.ca",
+      "snippet": "Maternity benefits and gender identity Maternity benefits are available to eligible individuals, regardless of gender identity. Eligibility period Maternity benefits You can start receiving maternity benefits as early as 12 weeks before your due date or the date you give birth.",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/eligibility.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Parental Leave in Canada: Guide to Maternity and Paternity Benefits",
+      "snippet": "Having a baby or adopting a child in Canada comes with access to Employment Insurance (EI) maternity and parental benefits, income support designed to help you take time off work without losing your paycheque entirely.",
+      "url": "https://www.savvynewcanadians.com/parental-leave-maternity-and-paternity-benefits-canada/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EI Maternity & Parental Benefits Canada: 2026-2027 - Samfiru Tumarkin LLP",
+      "snippet": "EI Maternity and Parental Benefits in Canada EI maternity and standard parental benefits in Canada pay 55% of your average insurable weekly earnings, up to $729 per week in 2026. Extended parental benefits pay 33%, up to $437 per week. For new claims beginning December 27, 2026, those maximums increase to $749 and $449, respectively.",
+      "url": "https://stlawyers.ca/labour-employment-law-employees/ei-maternity-parental-benefits/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How does parental leave work? - Canada Life",
+      "snippet": "Key takeaways The government provides parental leave and maternity benefits to help new parents cover the cost of time off work. Benefits are available to biological parents, as well as parents of a newly adopted child. You need to apply for maternity and/or parental leave, and could receive up to $729 a week.",
+      "url": "https://www.canadalife.com/blog/starting-a-family/family-benefits/how-does-parental-maternity-leave-work.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Maternity and Parental Benefits in Canada: A Guide",
+      "snippet": "The extended option provides 61 weeks of parental benefits at 33% of earnings, up to a maximum of $401 per week. If both parents share extended parental benefits, the combined total can be up to 69 weeks.",
+      "url": "https://welcomeaide.com/en/blog/maternity-paternity-parental-benefits-canada",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parental Leave Canada: Length, Pay & Employee Rights - Samfiru Tumarkin LLP",
+      "snippet": "Parental leave in Canada generally gives eligible new parents about 61 to 63 weeks of unpaid, job-protected time away from work after the birth or adoption of a child. EI parental benefits are separate. Parents can receive up to 40 shared weeks of standard benefits or up to 69 shared weeks of ...",
+      "url": "https://stlawyers.ca/labour-employment-law-employees/parental-leave/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parental benefits in Canada: the complete guide",
+      "snippet": "Canada offers a wide range of parental benefits to support parents, whether they are on maternity, paternity or parental leave. These benefits are intended to provide financial support to parents to help them balance their professional and personal lives after the birth or adoption of a child. In this guide, we'll explain everything you need to know about parental benefits in Canada: types ...",
+      "url": "https://boavista.ca/language/en/2026/05/06/complete-guide-parental-benefits-canada/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "discovery_provider": {
+    "production": "duckduckgo"
+  }
+}
