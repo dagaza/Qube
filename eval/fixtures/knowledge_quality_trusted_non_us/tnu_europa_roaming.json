@@ -1,0 +1,419 @@
+{
+  "schema_version": 2,
+  "id": "tnu_europa_roaming",
+  "path": "trusted_knowledge",
+  "category": "official_rules",
+  "description": "Your Europe and the Commission's pages (europa.eu and its subdomains) are on the allowlist, outside site:int.",
+  "query_raw": "@[tool:trusted] Do I pay roaming charges when travelling in another EU country?",
+  "query_clean": "Do I pay roaming charges when travelling in another EU country?",
+  "retrieval_query": "Do I pay roaming charges when travelling in another EU country?",
+  "standalone_question": "Do I pay roaming charges when travelling in another EU country?",
+  "gold_subject": "EU mobile roaming rules",
+  "gold_facet": "extra charges in another EU country",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-01T10:05:02+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "wikipedia_api": 2,
+    "duckduckgo": 6
+  },
+  "adapter_queries": {
+    "production": {
+      "wikipedia_api": "Do I pay roaming charges when travelling in another EU country?",
+      "duckduckgo": "Do I pay roaming charges when travelling in another EU country?"
+    }
+  },
+  "wikipedia_search": {
+    "searched_at": "2026-12-01T09:05:01Z",
+    "rows": 5,
+    "max_results": 6
+  },
+  "default_arm": "fallback",
+  "discovery_arms": {
+    "scoped": {
+      "searched_at": "2026-12-01T09:15:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu Do I pay roaming charges when travelling in another EU country?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "unscoped": {
+      "searched_at": "2026-12-01T09:25:00Z",
+      "search_text": "Do I pay roaming charges when travelling in another EU country?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "scoped",
+      "searched_at": "2026-12-01T09:15:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu Do I pay roaming charges when travelling in another EU country?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T09:25:00Z",
+      "search_text": "Do I pay roaming charges when travelling in another EU country?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "European Union Emissions Trading System",
+      "snippet": "The European Union Emissions Trading System (EU ETS) is a carbon emission trading scheme (or cap and trade scheme) that began in 2005 and is intended to lower greenhouse gas emissions in the EU. Cap and trade schemes limit emissions of specified pollutants over an area and make polluters pay for their pollution, requiring them to buy allowances to emit enough to cover their emissions, from the EU or from other companies. The money is channeled to environmental and social goals. As of 2026 the ETS covers around 40% of the EU's greenhouse gas emissions. The cap decline gradually and should reach",
+      "full_text": "The European Union Emissions Trading System (EU ETS) is a carbon emission trading scheme (or cap and trade scheme) that began in 2005 and is intended to lower greenhouse gas emissions in the EU. Cap and trade schemes limit emissions of specified pollutants over an area and make polluters pay for their pollution, requiring them to buy allowances to emit enough to cover their emissions, from the EU or from other companies. The money is channeled to environmental and social goals. As of 2026 the ETS covers around 40% of the EU's greenhouse gas emissions. The cap decline gradually and should reach zero by 2039. After this year no more allowances will be distributed and when the unused allowances will end, no more emissions will be permitted.\nAs from 2027 road transport, buildings and industrial installation that fell out of EU ETS will be covered by a new EU ETS2. The \"old\" ETS and the new EU ETS2 allowances will be traded independently. A major difference to the ETS is that ETS2 will cover the CO2 emissions upstream - fuel suppliers rather than consumers will be obliged to cover emissions with ETS2 emission allowances. The 2 systems will cover 75% of the GHG emissions of the European Union.\nCompared to 2005, when the EU ETS was first implemented, the proposed caps for 2020 represent a 21% reduction in greenhouse gases. This target was achieved six years early as emissions in the ETS fell to 1.812 billion (109) tonnes in 2014.\nDuring the years 2005–2025, GHG emissions in the sectors covered by the ETS declined by around 50%, declining only by 20% in the not covered sectors. A 2020 study showed that between 2008 and 2016 the ETS reduced CO2 emissions by 11.5% in covered sectors despite low carbon price. A 2024 study estimate the emission reduction effect at 7%. According to a 2023 study the ETS, reduced emissions by 10% between 2005 and 2012 with no impacts on profits or employment for regulated firms. A 2024 study demonstrated that the ETS has contributed to reduce atmospheric levels of air pollutants in the EU including sulfur dioxide, fine particulate matter, and nitrogen oxide. This reduction has translated in local health co-benefits, alongside the system's primary goal of mitigating climate change. EU countries view the emissions trading scheme as necessary for meeting climate goals. A strong carbon market guides investors and industry in their transition from fossil fuels.",
+      "url": "https://en.wikipedia.org/wiki/European_Union_Emissions_Trading_System",
+      "pageid": 2348980,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "European Union roaming regulations",
+      "snippet": "The Roaming Regulation 2022 ((EU) 2022/612) bans roaming charges (Eurotariff) within the European Economic Area (EEA), which consists of the member states of the European Union, Iceland, Liechtenstein and Norway along with two EU candidate states Moldova and Ukraine. This regulates both the charges mobile network operator can impose on its subscribers for using telephone and data services outside of the network's member state, and the wholesale rates networks can charge each other to allow their subscribers access to each other's networks. The 2012 Regulation was recast in 2022.\nSince 2007, th",
+      "full_text": "The Roaming Regulation 2022 ((EU) 2022/612) bans roaming charges (Eurotariff) within the European Economic Area (EEA), which consists of the member states of the European Union, Iceland, Liechtenstein and Norway along with two EU candidate states Moldova and Ukraine. This regulates both the charges mobile network operator can impose on its subscribers for using telephone and data services outside of the network's member state, and the wholesale rates networks can charge each other to allow their subscribers access to each other's networks. The 2012 Regulation was recast in 2022.\nSince 2007, the roaming regulations have steadily lowered the maximum roaming charges allowable. In December 2016, the representatives of the Member States voted to abolish all roaming charges by June 2017  which eventually led to the abolition of all roaming charges for temporary roaming within the EEA as of 15 June 2017.\nProvisions regulating roaming charges are contained in several regulations: Regulation No 531/2012 on roaming on public mobile communications networks within the Union, Regulation 2015/2120 and Regulation 2017/920 amending it, as well as Regulation 2016/2286 laying down detailed rules on the application of the fair use policy and Regulation 2021/2228 setting the weighted average of maximum mobile termination rates. As regards rules for wholesale roaming market, these are amended by Regulation 2017/920. Originally due to expire after 30 June 2022, a 10-year extension was agreed upon in April 2022. The current roaming regulation expires after 30 June 2032.\nResearch shows that the ban on roaming charges in 2017 more than doubled mobile data usage among travelers and led to a total consumer surplus of €2 billion within the first six months of implementation. The ban was likely overall welfare improving, as consumer gains exceeded the losses incurred by mobile network operators.",
+      "url": "https://en.wikipedia.org/wiki/European_Union_roaming_regulations",
+      "pageid": 7431210,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "scoped"
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Freedom of Establishment and Freedom to Provide Services in the European Union",
+      "snippet": "The Freedom to Provide Services  or sometimes referred to as free movement of services along with the Freedom of Establishment form the core of the European Union's functioning. With the free movement of workers, citizens, goods and capital, they constitute fundamental rights that give companies and citizens the right to provide services without restrictions in any member country of the EU regardless of nationality and jurisdiction.\nAfter the Second World War, the creation of the European project led to the opening of borders, especially for citizens, since these controls had been almost absen",
+      "full_text": "The Freedom to Provide Services  or sometimes referred to as free movement of services along with the Freedom of Establishment form the core of the European Union's functioning. With the free movement of workers, citizens, goods and capital, they constitute fundamental rights that give companies and citizens the right to provide services without restrictions in any member country of the EU regardless of nationality and jurisdiction.\nAfter the Second World War, the creation of the European project led to the opening of borders, especially for citizens, since these controls had been almost absent before 1914. The Treaties of Rome laid down the foundations of the four freedoms of the European Union. Initially these freedoms applied to workers, the free provision of services, and the free movement of goods; later on free movement of capital was added.\nThe right to provide services has proved to be increasingly important as the European economy shifts towards a more service-based economy. Today, it is estimated that the services sector represents about two-thirds of the European economy and it is responsible for 90% of the overall creation of jobs in the EU. Adding to that, the shift to a digital economy means that many things that used to be goods now become services. The Commission is well aware of that and in 2015 launched a proposal for a so-called \"Digital Single Market\" with the aim of bringing down barriers to unlock digital opportunities.",
+      "url": "https://en.wikipedia.org/wiki/Freedom_of_Establishment_and_Freedom_to_Provide_Services_in_the_European_Union",
+      "pageid": 11699464,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Law of the European Union",
+      "snippet": "European Union law is a system of supranational laws operating within the 27 member states of the European Union (EU). Originally referred to as Community law, it has grown over time since the 1952 founding of the European Coal and Steel Community, to promote peace, social justice, a social market economy with full employment, and environmental protection. The Treaties of the European Union agreed to by member states form its constitutional structure. EU law is interpreted by, and EU case law is created by, the judicial branch, known collectively as the Court of Justice of the European Union.\n",
+      "full_text": "European Union law is a system of supranational laws operating within the 27 member states of the European Union (EU). Originally referred to as Community law, it has grown over time since the 1952 founding of the European Coal and Steel Community, to promote peace, social justice, a social market economy with full employment, and environmental protection. The Treaties of the European Union agreed to by member states form its constitutional structure. EU law is interpreted by, and EU case law is created by, the judicial branch, known collectively as the Court of Justice of the European Union.\nLegal Acts of the EU are created by a variety of EU legislative procedures involving the popularly elected European Parliament, the Council of the European Union (which represents member governments), the European Commission (a cabinet which is elected jointly by the Council and Parliament) and sometimes the European Council (composed of heads of state). Only the Commission has the right to propose legislation.\nLegal acts include regulations, which are automatically enforceable in all member states; directives, which typically become effective by transposition into national law; decisions on specific economic matters such as mergers or prices which are binding on the parties concerned, and non-binding recommendations and opinions. Treaties, regulations, and decisions have direct effect – they become binding without further action, and can be relied upon in lawsuits. EU laws, especially Directives, also have an indirect effect, constraining judicial interpretation of national laws. Failure of a national government to faithfully transpose a directive can result in courts enforcing the directive anyway (depending on the circumstances), or punitive action by the Commission. Implementing and delegated acts allow the Commission to take certain actions within the framework set out by legislation (and oversight by committees of national representatives, the Council, and the Parliament), the equivalent of executive actions and agency rulemaking in other jurisdictions.\nNew members may join if they agree to follow the rules of the union, and existing states may leave according to their \"own constitutional requirements\". The withdrawal of the United Kingdom resulted in a body of retained EU law copied into the legal systems of England and Wales, Scotland and Northern Ireland.",
+      "url": "https://en.wikipedia.org/wiki/Law_of_the_European_Union",
+      "pageid": 276436,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roaming",
+      "snippet": "Roaming is a Wireless telecommunication term that typically refers to a mobile phone or mobile device being used outside the range of its native network and connecting to another available cell network.",
+      "full_text": "Roaming is a Wireless telecommunication term that typically refers to a mobile phone or mobile device being used outside the range of its native network and connecting to another available cell network.",
+      "url": "https://en.wikipedia.org/wiki/Roaming",
+      "pageid": 226769,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 4
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "International Roaming: Mobile Phone Use Abroad",
+      "snippet": "Know before you go For most U.S. customers, domestic service plans do not cover usage abroad. Before you travel, ask about international roaming rates and arrangements with the phone companies in the country you plan to visit. Find out more about other roaming issues.",
+      "url": "https://www.fcc.gov/consumers/guides/international-roaming",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PDF International Roaming: Mobile Phone Use Abroad",
+      "snippet": "Know before you go For most U.S. customers, domestic service plans do not cover usage abroad. Before you travel, ask about international roaming rates and arrangements with the phone companies in the country you plan to visit. Find out more about other roaming issues.",
+      "url": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "International Mobile Roaming (IMR) - ITU",
+      "snippet": "International mobile roaming is a service that allows mobile users to continue to use their mobile phone or other mobile device to make and receive voice calls and text messages, browse the internet, and send and receive emails, while visiting another country.",
+      "url": "https://www.itu.int/en/ITU-T/studygroups/com03/Pages/imr.aspx",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roaming for Mobile Wireless Services - Federal Communications Commission",
+      "snippet": "Roaming allows mobile wireless customers to automatically receive service when they are outside of the area covered by their provider's network. Mobile wireless service providers enter into roaming agreements with each other so that their customers will be able roam and receive service automatically, regardless of their location.",
+      "url": "https://www.fcc.gov/wireless/bureau-divisions/competition-infrastructure-policy-division/roaming-mobile-wireless",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Telecommunications Travel Tips: Know Before You Go",
+      "snippet": "Before you travel internationally, take time to understand your carrier's roaming rules and rates, which can be complex. Advance preparation can help you avoid lack of service or unexpected and expensive charges on your next bill. Ask your service provider about available options or temporary international travel calling plans.",
+      "url": "https://www.fcc.gov/consumers/guides/telecommunications-travel-tips-know-you-go",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PDF Report on the Regulatory Treatment of International Cellular Roaming ...",
+      "snippet": "2.1. International Cellular Roaming Defined International cellular roaming allows subscribers to continue using their mobile phone or other mobile device to make and receive voice calls and text messages, browse the internet, and send and receive emails, while visiting another country. Roaming extends the coverage of the home operator's retail voice and text messaging services, allowing the ...",
+      "url": "https://www.fcc.gov/sites/default/files/12-13-24-CATA-International-Report.pdf",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roaming: what you pay to use your smartphone in another EU country ...",
+      "snippet": "When you travel outside your home country to another EU country, you don't have to pay any additional charges to use your mobile phone. This is known as \"roaming\" or \"roam like at home\". Your calls (to mobile and fixed phones), text messages (SMS) and data use (web browsing, music and video ...",
+      "url": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FAQs|Roaming: what you pay to use your smartphone in another EU country ...",
+      "snippet": "FAQs - Learn about roaming with your mobile phone in the EU. What can you be charged and when, and can your data use be limited?",
+      "url": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/faq/index_en.htm",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roam like at home: no roaming charges for travel in EU",
+      "snippet": "The EU's roam like at home policy ensures that Europeans can call, message and use mobile data anywhere in the EU at no extra cost.",
+      "url": "https://www.europarl.europa.eu/topics/en/article/20211015STO15005/roam-like-at-home-no-roaming-charges-for-travel-in-eu",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EU Roaming Charges Explained - When Is Using Your Phone Abroad Free?",
+      "snippet": "Landing in another EU country does not automatically mean your phone bill will rise: under EU \"roam like at home\" rules, you generally use calls, texts and mobile data at domestic rates. Free roaming is not unlimited, though; your operator's fair-use policy and the destination's coverage determine what your plan includes abroad.",
+      "url": "https://europeantimes.news/2026/11/eu-roaming-when-is-it-free/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Roaming in the European Union — Brochure - Shaping Europe's digital ...",
+      "snippet": "This brochure gives an overview of roaming in the European Union. Roaming charges ended for Europeans travelling within the EU countries on 15 June 2017.",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/roaming-european-union-brochure",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EU roaming: How to stay connected across Europe in 2026",
+      "snippet": "EU roaming lets you use your home plan across 32 European countries at no extra cost. See the 2026 country list, fair use rules, and charges.",
+      "url": "https://esim.holafly.com/roaming/eu-roaming/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using your mobile phone and data within the European Union",
+      "snippet": "Roaming When you travel outside your home country in the EU (and a small number of non-EU countries) you don't have to pay additional charges to use your mobile phone. This is known as 'roaming' or 'roam like at home'. The roaming rules were introduced in 2017 for travel within the European Economic Area (EEA).",
+      "url": "https://www.gov.ie/en/department-of-culture-communications-and-sport/services/using-your-mobile-phone-and-data-within-the-european-union/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "discovery_provider": {
+    "production": "duckduckgo"
+  }
+}

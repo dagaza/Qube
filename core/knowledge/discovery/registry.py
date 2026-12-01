@@ -290,10 +290,12 @@ def _fallback_query_for_provider(
 ) -> tuple[str, tuple[str, ...] | None]:
     from core.knowledge.discovery.duckduckgo import format_site_bias_query
 
-    scoped_query, _target = format_site_bias_query(query, site_bias)
     if provider_id == "wikipedia":
-        base_query, _ = format_site_bias_query(query, site_bias)
-        return base_query, None
+        # S25 (V144, D99): Wikipedia's search has no ``site:`` operator; given
+        # the scoped text it matched the clause's words and returned off-topic
+        # pages. It searches the question.
+        return query, None
+    scoped_query, _target = format_site_bias_query(query, site_bias)
     return scoped_query, site_bias
 
 

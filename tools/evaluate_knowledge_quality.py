@@ -23,6 +23,9 @@ Examples::
     # S21: compare runs with different pools (depth, routing arm) on the same rows
     .venv/bin/python tools/evaluate_knowledge_quality.py --ranker ce --pool-mode widened \
         --compare eval/retrieval_corpus/baselines/kq_s7_ce_production.json --pool-scoring shared
+    # S25: the unscoped DuckDuckGo arm of the two-arm trusted fixtures (default: fallback, D98)
+    .venv/bin/python tools/evaluate_knowledge_quality.py --corpus eval/retrieval_corpus/v1_trusted_non_us.json \
+        --ranker ce --pool-mode widened --trusted-arm unscoped
 """
 
 from __future__ import annotations
@@ -43,6 +46,7 @@ from core.knowledge.quality_eval import (  # noqa: E402
     QUERY_MODES,
     RANKER_NAMES,
     RANKING_ABLATIONS,
+    REPLAY_ARMS,
     RankerUnavailable,
     aggregate_reports,
     compare_to_baseline,
@@ -179,6 +183,15 @@ def main() -> int:
         help="Rank the pool of one S13 routing arm; fixtures without captured "
         "routes keep their first-captured pool",
     )
+    parser.add_argument(
+        "--trusted-arm",
+        default=None,
+        choices=REPLAY_ARMS,
+        help="Rank one DuckDuckGo arm of the two-arm trusted fixtures (S25): scoped = "
+        "production's site: list, unscoped = no scope, fallback = scoped, then both arms "
+        "when the reranker found the scoped rows not sufficient (production since D98). "
+        "Default: each fixture's default_arm; fixtures with one arm keep their only pool",
+    )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON summary")
     args = parser.parse_args()
     if args.pool_scoring == "shared" and args.compare is None:
@@ -219,6 +232,7 @@ def main() -> int:
             recency_shift_days=args.recency_shift_days,
             ablate=args.ablate,
             route_arm=args.route_arm,
+            discovery_arm=args.trusted_arm,
         )
         report["ranker"] = args.ranker
         if args.ablate:
@@ -309,6 +323,7 @@ def main() -> int:
         "include_synthetic": args.include_synthetic,
         "pool_mode": args.pool_mode,
         "recency_shift_days": args.recency_shift_days,
+        **({"trusted_arm": args.trusted_arm} if args.trusted_arm else {}),
         "total": len(results),
         "evaluated": len(evaluated),
         "aggregates": {"all": overall, "category": by_category, "path": by_path},
@@ -331,8 +346,11 @@ def main() -> int:
             if r.get("skipped"):
                 print(f"  SKIP {r.get('id')}: {r.get('reason')}")
                 continue
+            arm = f" arm={r['discovery_arm']}" if r.get("discovery_arm") else ""
+            if "trusted_fallback" in r:
+                arm += " fallback=" + ("fired" if r["trusted_fallback"] else "no")
             print(
-                f"  {r['id']} [{r['path']}/{r['category']}] expect={r.get('expect') or '—'} "
+                f"  {r['id']} [{r['path']}/{r['category']}]{arm} expect={r.get('expect') or '—'} "
                 f"pool={r['pool_size']} kept={r['kept_count']} "
                 f"P@{r['k']}={_fmt(r['precision_at_k']).strip()} "
                 f"irrKept={_fmt(r['irrelevant_kept_rate']).strip()} "

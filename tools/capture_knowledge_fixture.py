@@ -47,6 +47,18 @@ the fixture as the pool before that stage (``quality_eval.active_recapture``)::
 
     HOME=<scratch> HF_HUB_OFFLINE=1 .venv/bin/python tools/capture_knowledge_fixture.py \\
         --recapture-stage S24 --case sci_bio_microplastics
+
+``--trusted-arms`` (live, trusted only; S25) captures both DuckDuckGo arms of a
+``@trusted`` turn into one fixture: ``scoped`` (production's ``site:`` list,
+``pipeline_trusted.trusted_search_plan``) and ``unscoped``. The Wikipedia API
+rows are searched once for both; each DuckDuckGo hit names its ``arm``, and
+``quality_eval.fixture_pool(discovery_arm=…)`` picks one, or ``fallback`` both
+in production's order (D98). Searches are at least
+``TRUSTED_ARMS_MIN_PAUSE_S`` apart; the run stops at the first failed search,
+and the same command resumes it::
+
+    HOME=<scratch> HF_HUB_OFFLINE=1 .venv/bin/python tools/capture_knowledge_fixture.py \\
+        --corpus eval/retrieval_corpus/v1_trusted_non_us.json --trusted-arms --path trusted_knowledge
 """
 
 from __future__ import annotations
@@ -731,6 +743,297 @@ def _capture_trusted(query: str, depth: int):
     return results, depths, {WIKI: query, provider: query}
 
 
+# --- S25: both DuckDuckGo arms of a trusted turn ------------------------------
+
+# Seconds between two DuckDuckGo searches of a ``--trusted-arms`` run, at least
+# (V27: the S12 live check was challenged about 2 min after a search).
+TRUSTED_ARMS_MIN_PAUSE_S = 300.0
+# Qube's DuckDuckGo bot backoff (``discovery/backoff.py``). It lives in memory,
+# so the tool keeps it across runs from the fixtures' recorded searches.
+TRUSTED_ARMS_BLOCK_WAIT_S = 1800.0
+
+
+def trusted_search_context(query: str, history: list[dict[str, Any]] | None = None):
+    """The ``RetrievalContext`` the worker builds for a ``@trusted`` turn (S25).
+
+    As ``scientific_search_context``: discourse resolution gives the web text,
+    and the budget is the Balanced profile's.
+    """
+    from core.knowledge.registry import get_knowledge_service
+    from core.knowledge.retrieval_profiles import get_profile_spec, normalize_profile_id
+    from core.knowledge.types import SERVICE_TRUSTED_KNOWLEDGE, RetrievalContext
+    from core.prompt_history import strip_composer_tokens_from_history
+    from core.query_resolution_evaluation import build_discourse_resolution
+
+    raw = str(query or "").strip()
+    cleaned = strip_composer_tokens_from_history([{"role": "user", "content": raw}])
+    turn = str(cleaned[0].get("content") or raw).strip()
+    _, _, resolved = build_discourse_resolution(turn, list(history or []))
+    web_text = (resolved.web_text or turn).strip()
+    profile = get_profile_spec(normalize_profile_id("balanced"))
+    budget = profile.materialize_budget(get_knowledge_service(SERVICE_TRUSTED_KNOWLEDGE).default_budget())
+    return RetrievalContext(
+        query=web_text,
+        semantic_query=web_text,
+        knowledge_service=SERVICE_TRUSTED_KNOWLEDGE,
+        budget=budget,
+        retrieval_profile="balanced",
+    )
+
+
+def _utc_now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _utc_epoch(stamp: str) -> float:
+    import calendar
+
+    return float(calendar.timegm(time.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")))
+
+
+def trusted_arm_order(index: int) -> tuple[str, ...]:
+    """Arm order of the ``index``-th selected case: alternating, scoped first on even cases."""
+    from core.knowledge.quality_eval import DISCOVERY_ARMS
+
+    return DISCOVERY_ARMS if index % 2 == 0 else tuple(reversed(DISCOVERY_ARMS))
+
+
+def new_trusted_arms_fixture(entry: dict[str, Any], plan) -> dict[str, Any]:
+    """A two-arm fixture with the Wikipedia API rows and no DuckDuckGo search yet.
+
+    Wikipedia is searched once for both arms (production searches it before
+    DuckDuckGo, whatever the scope), at the depth the Wikipedia discovery
+    fallback asks for, so the rows are also what that fallback returns: it
+    searches the question too (V144, D99). Production keeps
+    ``plan.wiki_max_results`` of them. The replay's default is production's
+    order, scoped and then the unscoped fallback (``TRUSTED_FALLBACK_ARM``, D98).
+    """
+    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG
+    from core.knowledge.adapters.wikipedia_api import ADAPTER_ID as WIKI, search_wikipedia
+    from core.knowledge.quality_eval import TRUSTED_FALLBACK_ARM
+
+    _pace(WIKI)
+    searched_at = _utc_now()
+    wiki = [r for r in (search_wikipedia(plan.search_query, max_results=plan.discovery_max_results) or [])
+            if isinstance(r, dict)]
+    candidates: list[dict[str, Any]] = []
+    for rank, row in enumerate(wiki):
+        cand = _clean_row(row, WIKI)
+        cand["retrieved"] = [{"query": "production", "adapter": WIKI, "rank": rank}]
+        cand["label"] = None
+        candidates.append(cand)
+    raw = str(entry.get("query") or "").strip()
+    tool = str(entry.get("tool") or "").strip()
+    standalone = str(entry.get("standalone_question") or "").strip()
+    return {
+        "schema_version": 2,
+        "id": entry["id"],
+        "path": "trusted_knowledge",
+        "category": entry.get("category") or "uncategorized",
+        "description": entry.get("notes") or "",
+        "query_raw": f"@[tool:{tool}] {raw}" if tool and not raw.startswith("@[") else raw,
+        "query_clean": raw,
+        "retrieval_query": plan.search_query,
+        "standalone_question": standalone or None,
+        "gold_subject": entry.get("gold_subject"),
+        "gold_facet": entry.get("gold_facet"),
+        "budget": plan.budget,
+        "history": list(entry.get("history") or []),
+        "captured_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "capture_profile": "balanced",
+        "production_depth": {WIKI: plan.wiki_max_results, DDG: plan.discovery_max_results},
+        "adapter_queries": {"production": {WIKI: plan.search_query, DDG: plan.search_query}},
+        "wikipedia_search": {"searched_at": searched_at, "rows": len(wiki),
+                             "max_results": plan.discovery_max_results},
+        "default_arm": TRUSTED_FALLBACK_ARM,
+        "discovery_arms": {},
+        "discovery_attempts": [],
+        "candidates": candidates,
+    }
+
+
+def capture_trusted_arm(fixture: dict[str, Any], plan, arm: str, *, depth: int) -> dict[str, Any]:
+    """One live DuckDuckGo search of ``arm`` (S25, D92), recorded in ``fixture``.
+
+    ``scoped`` sends production's ``site:`` list, ``unscoped`` the plain text,
+    each through production's discovery entry point. Every search goes into
+    ``discovery_attempts`` with its UTC time and outcome (S26 reads them). Only
+    a real DuckDuckGo results page adds hits and fills ``discovery_arms[arm]``;
+    a block, a parse failure or a fallback to another provider does neither.
+    Returns the attempt record (``ok`` says which).
+    """
+    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG, is_failure_sentinel
+    from core.knowledge.discovery import discover_full_with_fallback
+    from core.knowledge.discovery.duckduckgo import format_site_bias_query
+
+    scope = tuple(plan.site_scope) if arm == "scoped" else ()
+    sent, _target = format_site_bias_query(plan.search_query, scope or None)
+    _pace("discovery")
+    searched_at = _utc_now()
+    discovery = discover_full_with_fallback(
+        plan.search_query,
+        max_results=max(depth, plan.discovery_max_results),
+        site_bias=scope or None,
+        retrieval_profile="balanced",
+    )
+    _record_discovery(discovery)
+    rows = _discovery_rows(discovery)
+    # An empty page is a real answer here (``kind`` says whether it was a
+    # block); only rows carrying a failure text are a failed search.
+    sentinel = bool(rows) and is_failure_sentinel(rows)
+    outcome = discovery.search_outcome
+    kind = str(getattr(getattr(outcome, "kind", None), "value", "") or "")
+    provider = discovery.provider_id or DDG
+    ok = provider == DDG and kind not in _DEGRADED_OUTCOMES and not sentinel
+    # After a fallback, the outcome is the fallback's; DuckDuckGo's own (the
+    # block S26 counts) is its ``primary_outcome``.
+    ddg = dict(getattr(outcome, "primary_outcome", None) or {}) if provider != DDG else {}
+    record = {
+        "arm": arm,
+        "searched_at": searched_at,
+        "search_text": sent,
+        "site_scope": list(scope),
+        "provider": provider,
+        "outcome": ddg.get("kind") or kind or None,
+        "http_status": ddg.get("http_status") if ddg else getattr(outcome, "http_status", None),
+        "block_cause": ddg.get("block_cause") if ddg else getattr(outcome, "block_cause", None),
+        "signals": list((ddg.get("bot_challenge_signals") if ddg else
+                         getattr(outcome, "bot_challenge_signals", ())) or ()),
+        "rows": 0 if sentinel else len(rows),
+        "pace_wait_ms": int(discovery.discovery_pace_wait_ms or 0),
+        "cache_hit": bool(discovery.discovery_cache_hit),
+        "ok": ok,
+    }
+    fixture.setdefault("discovery_attempts", []).append(record)
+    if not ok:
+        return record
+    by_key = {_row_key(c): c for c in fixture.get("candidates") or []}
+    for rank, row in enumerate(rows):
+        cleaned = _clean_row(row, provider)
+        key = _row_key(cleaned)
+        cand = by_key.get(key)
+        if cand is None:
+            cand = dict(cleaned)
+            cand["retrieved"] = []
+            cand["label"] = None
+            fixture["candidates"].append(cand)
+            by_key[key] = cand
+        cand["retrieved"].append({"query": "production", "adapter": provider, "rank": rank, "arm": arm})
+    fixture["discovery_arms"][arm] = {k: v for k, v in record.items() if k not in ("arm", "ok")}
+    fixture["discovery_provider"] = {"production": provider}
+    return record
+
+
+def trusted_arms_wait(fixtures: list[dict[str, Any]], *, pause: float, now: float) -> tuple[float, str | None]:
+    """Seconds to wait before the next DuckDuckGo search, from the recorded ones.
+
+    ``(seconds, None)`` after a clean search: the pause since the latest. After
+    a failed one, ``(seconds, reason)``: the tool stops instead of waiting out
+    the 30-minute backoff.
+    """
+    attempts = [a for fx in fixtures for a in fx.get("discovery_attempts") or [] if a.get("searched_at")]
+    if not attempts:
+        return 0.0, None
+    failed = [a for a in attempts if not a.get("ok")]
+    if failed:
+        last_failed = max(failed, key=lambda a: _utc_epoch(a["searched_at"]))
+        wait = _utc_epoch(last_failed["searched_at"]) + TRUSTED_ARMS_BLOCK_WAIT_S - now
+        if wait > 0:
+            return wait, (f"a search at {last_failed['searched_at']} ({last_failed.get('arm')} arm) failed "
+                          f"({last_failed.get('outcome')}, {last_failed.get('block_cause')})")
+    latest = max(_utc_epoch(a["searched_at"]) for a in attempts)
+    return max(0.0, latest + pause - now), None
+
+
+def _recorded_trusted_fixtures(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The two-arm fixtures on disk for ``entries`` (their recorded searches pace the next)."""
+    found = []
+    for entry in entries:
+        path = ROOT / str(entry.get("fixture") or "")
+        if entry.get("path") == "trusted_knowledge" and entry.get("fixture") and path.is_file():
+            fixture = json.loads(path.read_text(encoding="utf-8"))
+            if "discovery_arms" in fixture:
+                found.append(fixture)
+    return found
+
+
+def run_trusted_arms(
+    entries: list[dict[str, Any]],
+    *,
+    depth: int,
+    pause: float,
+    force: bool,
+    corpus_entries: list[dict[str, Any]] | None = None,
+) -> int:
+    """``--trusted-arms``: capture or resume both arms of each trusted case (S25, D92).
+
+    Each case's arms run back to back, in alternating order, so a block leaves
+    complete pairs. The fixture is written after every search, so a run that
+    stops resumes at the missing arm. Stops (exit 3) at the first failed search.
+    The first search waits ``pause`` after the latest one any two-arm fixture of
+    the corpus (``corpus_entries``) records, and none runs within the backoff
+    after a failed one.
+    """
+    from core.knowledge.pipeline_trusted import trusted_search_plan
+    from core.knowledge.quality_eval import DISCOVERY_ARMS
+
+    work: list[tuple[dict[str, Any], Path, dict[str, Any] | None]] = []
+    for entry in entries:
+        out = ROOT / str(entry.get("fixture") or f"eval/fixtures/knowledge_quality/{entry['id']}.json")
+        if entry.get("path") != "trusted_knowledge":
+            print(f"skip {entry['id']}: not a trusted case", file=sys.stderr)
+            continue
+        existing = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else None
+        if existing is not None and "discovery_arms" not in existing and not force:
+            print(f"skip {entry['id']}: {out.name} is a one-arm fixture (use --force to replace it)",
+                  file=sys.stderr)
+            continue
+        if existing is not None and "discovery_arms" not in existing:
+            existing = None
+        work.append((entry, out, existing))
+    if not work:
+        print("nothing to capture", file=sys.stderr)
+        return 2
+
+    _PROVIDER_PAUSE_S["discovery"] = pause
+    recorded = _recorded_trusted_fixtures(corpus_entries if corpus_entries is not None else entries)
+    wait, reason = trusted_arms_wait(recorded, pause=pause, now=time.time())
+    if reason is not None:
+        print(f"not searching: {reason}; Qube's backoff ends in {wait:.0f} s", file=sys.stderr)
+        return 3
+    if wait > 0:
+        print(f"waiting {wait:.0f} s since the last recorded search")
+        time.sleep(wait)
+
+    for index, (entry, out, fixture) in enumerate(work):
+        ctx = trusted_search_context(str(entry.get("query") or ""), entry.get("history"))
+        plan = trusted_search_plan(ctx)
+        missing = [a for a in trusted_arm_order(index) if a not in ((fixture or {}).get("discovery_arms") or {})]
+        if not missing:
+            print(f"{entry['id']}: both arms captured")
+            continue
+        if fixture is None:
+            fixture = new_trusted_arms_fixture(entry, plan)
+            print(f"capture {entry['id']}: wikipedia_api {fixture['wikipedia_search']['rows']} rows")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        for arm in missing:
+            record = capture_trusted_arm(fixture, plan, arm, depth=depth)
+            out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"  {record['searched_at']} {entry['id']} [{arm}] {record['provider']} "
+                  f"outcome={record['outcome']} http={record['http_status']} "
+                  f"rows={record['rows']} block={record['block_cause']}")
+            if not record["ok"]:
+                print(f"  search failed; stopping. Wait out Qube's {TRUSTED_ARMS_BLOCK_WAIT_S:.0f} s backoff, "
+                      "then re-run the same command to resume", file=sys.stderr)
+                return 3
+        shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+        print(f"  wrote {shown}: arms {sorted(fixture['discovery_arms'])}, "
+              f"{len(fixture['candidates'])} candidates")
+        if set(fixture["discovery_arms"]) != set(DISCOVERY_ARMS):
+            return 3
+    return 0
+
+
 def _capture_finance(query: str, depth: int):
     from core.app_settings import get_knowledge_source_preferences
     from core.knowledge.finance_query_planner import plan_finance_query
@@ -949,6 +1252,12 @@ def main() -> int:
         "the adapter timeout)",
     )
     parser.add_argument(
+        "--trusted-arms", action="store_true",
+        help="Live: capture both DuckDuckGo arms of trusted cases, scoped (production's site: list) "
+        "and unscoped, into one fixture; resumes a fixture with one arm missing (S25). "
+        f"Searches at least {TRUSTED_ARMS_MIN_PAUSE_S:.0f} s apart; stops at the first failed search",
+    )
+    parser.add_argument(
         "--redo-degraded", action="store_true",
         help="Select web/trusted cases whose fixture is missing, degraded, or predates provider tracking",
     )
@@ -988,6 +1297,15 @@ def main() -> int:
     if not selected:
         print("nothing to capture", file=sys.stderr)
         return 2
+
+    if args.trusted_arms:
+        return run_trusted_arms(
+            selected,
+            depth=args.depth,
+            pause=max(args.discovery_pause, TRUSTED_ARMS_MIN_PAUSE_S),
+            force=args.force,
+            corpus_entries=list(entries.values()),
+        )
 
     if args.recapture_stage is not None:
         from core.knowledge.quality_eval import POOL_REFRESHES

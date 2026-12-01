@@ -1,0 +1,460 @@
+{
+  "schema_version": 2,
+  "id": "tnu_nhs_alcohol_units",
+  "path": "trusted_knowledge",
+  "category": "health_official",
+  "description": "NHS and the UK Chief Medical Officers' guidelines; another country's drinking limits are irrelevant.",
+  "query_raw": "@[tool:trusted] What is the UK's weekly low-risk alcohol limit in units?",
+  "query_clean": "What is the UK's weekly low-risk alcohol limit in units?",
+  "retrieval_query": "What is the UK's weekly low-risk alcohol limit in units?",
+  "standalone_question": "What is the UK's weekly low-risk alcohol limit in units?",
+  "gold_subject": "UK low-risk drinking guidelines",
+  "gold_facet": "weekly limit in units",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-01T09:09:13+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "wikipedia_api": 2,
+    "duckduckgo": 6
+  },
+  "adapter_queries": {
+    "production": {
+      "wikipedia_api": "What is the UK's weekly low-risk alcohol limit in units?",
+      "duckduckgo": "What is the UK's weekly low-risk alcohol limit in units?"
+    }
+  },
+  "wikipedia_search": {
+    "searched_at": "2026-12-01T08:09:12Z",
+    "rows": 5,
+    "max_results": 6
+  },
+  "default_arm": "fallback",
+  "discovery_arms": {
+    "scoped": {
+      "searched_at": "2026-12-01T08:09:13Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the UK's weekly low-risk alcohol limit in units?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "unscoped": {
+      "searched_at": "2026-12-01T08:45:00Z",
+      "search_text": "What is the UK's weekly low-risk alcohol limit in units?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "scoped",
+      "searched_at": "2026-12-01T08:09:13Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the UK's weekly low-risk alcohol limit in units?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T08:14:13Z",
+      "search_text": "What is the UK's weekly low-risk alcohol limit in units?",
+      "site_scope": [],
+      "provider": "wikipedia",
+      "outcome": "bot_challenge",
+      "http_status": 202,
+      "block_cause": "provider_challenge",
+      "signals": [
+        "no_serp_markers",
+        "http_202",
+        "marker:anomaly-modal",
+        "marker:anomaly-modal__image",
+        "marker:data-testid=\"anomaly-modal"
+      ],
+      "rows": 5,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": false
+    },
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T08:45:00Z",
+      "search_text": "What is the UK's weekly low-risk alcohol limit in units?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Alcohol consumption recommendations",
+      "snippet": "Recommendations for consumption of the drug alcohol (also known formally as ethanol) vary from recommendations to be alcohol-free to daily or weekly drinking \"low risk limits\" or maximum intakes. Many governmental agencies and organizations have issued guidelines. These recommendations concerning maximum intake are distinct from any legal restrictions, for example countries with drunk driving laws or countries that have prohibited alcohol. To varying degrees, these recommendations are also distinct from the scientific evidence, such as the short-term and long-term effects of alcohol consumptio",
+      "full_text": "Recommendations for consumption of the drug alcohol (also known formally as ethanol) vary from recommendations to be alcohol-free to daily or weekly drinking \"low risk limits\" or maximum intakes. Many governmental agencies and organizations have issued guidelines. These recommendations concerning maximum intake are distinct from any legal restrictions, for example countries with drunk driving laws or countries that have prohibited alcohol. To varying degrees, these recommendations are also distinct from the scientific evidence, such as the short-term and long-term effects of alcohol consumption. From a scientific and medical standpoint, the World Health Organization recommendation is teetotalism, with this being published in The Lancet in April 2023: \"there is no safe amount [of alcohol] that does not affect health\".",
+      "url": "https://en.wikipedia.org/wiki/Alcohol_consumption_recommendations",
+      "pageid": 5600440,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Alcohol intoxication",
+      "snippet": "Alcohol intoxication, commonly described in higher doses as drunkenness or inebriation, and known in overdose as alcohol poisoning, is the behavior and physical effects caused by recent consumption of alcohol. The technical term intoxication in common speech may suggest that a large amount of alcohol has been consumed, leading to accompanying physical symptoms and deleterious health effects. Mild intoxication is mostly referred to by slang terms such as tipsy or buzzed. In addition to the toxicity of ethanol, the main psychoactive component of alcoholic beverages, other physiological symptoms ",
+      "full_text": "Alcohol intoxication, commonly described in higher doses as drunkenness or inebriation, and known in overdose as alcohol poisoning, is the behavior and physical effects caused by recent consumption of alcohol. The technical term intoxication in common speech may suggest that a large amount of alcohol has been consumed, leading to accompanying physical symptoms and deleterious health effects. Mild intoxication is mostly referred to by slang terms such as tipsy or buzzed. In addition to the toxicity of ethanol, the main psychoactive component of alcoholic beverages, other physiological symptoms may arise from the activity of acetaldehyde, a metabolite of alcohol. These effects may not arise until hours after ingestion and may contribute to a condition colloquially known as a hangover. \nSymptoms of intoxication at lower doses may include mild sedation and poor coordination. At higher doses, there may be slurred speech, trouble walking, impaired vision, mood swings and vomiting. Extreme doses may result in a respiratory depression, coma, or death. Complications may include seizures, aspiration pneumonia, low blood sugar, and injuries or self-harm such as suicide. Alcohol intoxication can lead to alcohol-related crime, with perpetrators more likely to be intoxicated than victims.\nAlcohol intoxication typically begins after two or more alcoholic drinks. Alcohol has the potential for abuse. Risk factors include a social situation where heavy drinking is common and a person having an impulsive personality. Diagnosis is usually based on the history of events and physical examination. Verification of events by witnesses may be useful. Legally, alcohol intoxication is often defined as a blood alcohol concentration (BAC) of greater than 5.4–17.4 mmol/L (25–80 mg/dL or 0.025–0.080%). This can be measured by blood or breath testing. Alcohol is broken down in the human body at a rate of about 3.3 mmol/L (15 mg/dL) per hour, depending on an individual's metabolic rate (metabolism). The DSM-5 defines alcohol intoxication as at least one of the following symptoms that developed during or close after alcohol ingestion: slurred speech, incoordination, unsteady walking/movement, nystagmus (uncontrolled eye movement), attention or memory impairment, or near unconsciousness or coma.\nManagement of alcohol intoxication involves supportive care. Typically, this includes putting the person in the recovery position, keeping the person warm, and making sure breathing is sufficient. Gastric lavage and activated charcoal have not been found to be useful. Repeated assessments may be required to rule out other potential causes of a person's symptoms.\nAcute intoxication has been documented throughout history, and alcohol remains one of the world's most widespread recreational drugs. Some religions, such as Islam, consider alcohol intoxication to be a sin.",
+      "url": "https://en.wikipedia.org/wiki/Alcohol_intoxication",
+      "pageid": 8011,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fetal alcohol spectrum disorder",
+      "snippet": "Fetal alcohol spectrum disorders (FASDs) are a group of conditions that can occur in a person who is exposed to alcohol during gestation. FASDS affects 7.7 out of 1000 people globally, but is highly misdiagnosed and underdiagnosed.\nThe several forms of the condition (in order of most severe to least severe) are: fetal alcohol syndrome (FAS), partial fetal alcohol syndrome (pFAS), alcohol-related neurodevelopmental disorder (ARND), and neurobehavioral disorder associated with prenatal alcohol exposure (ND-PAE). Other terms used are fetal alcohol effects (FAE), partial fetal alcohol effects (PFA",
+      "full_text": "Fetal alcohol spectrum disorders (FASDs) are a group of conditions that can occur in a person who is exposed to alcohol during gestation. FASDS affects 7.7 out of 1000 people globally, but is highly misdiagnosed and underdiagnosed.\nThe several forms of the condition (in order of most severe to least severe) are: fetal alcohol syndrome (FAS), partial fetal alcohol syndrome (pFAS), alcohol-related neurodevelopmental disorder (ARND), and neurobehavioral disorder associated with prenatal alcohol exposure (ND-PAE). Other terms used are fetal alcohol effects (FAE), partial fetal alcohol effects (PFAE), alcohol-related birth defects (ARBD), and static encephalopathy, but these terms have fallen out of favor and are no longer considered part of the spectrum.\nNot all infants exposed to alcohol in utero will have detectable FASD or pregnancy complications. The risk of FASD increases with the amount consumed, the frequency of consumption, and the longer duration of alcohol consumption during pregnancy, particularly binge drinking. The variance seen in outcomes of alcohol consumption during pregnancy is poorly understood. Diagnosis is based on an assessment of growth, facial features, central nervous system, and alcohol exposure by a multidisciplinary team of professionals. The main criteria for diagnosis of FASD are nervous system damage and alcohol exposure, with FAS including congenital malformations of the lips and growth deficiency. FASD is often misdiagnosed as or comorbid with ADHD.\nAlmost all experts recommend that the mother abstain from alcohol use during pregnancy to prevent FASDs. As the woman may not become aware that she has conceived until several weeks into the pregnancy, it is also recommended to abstain while attempting to become pregnant. Although the condition has no known cure, treatment can improve outcomes. Treatment needs vary but include psychoactive medications, behavioral interventions, tailored accommodations, and case management.",
+      "url": "https://en.wikipedia.org/wiki/Fetal_alcohol_spectrum_disorder",
+      "pageid": 1248929,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Health effects of alcohol",
+      "snippet": "Alcohol (also known as ethanol) has a number of effects on health. Short-term effects of alcohol consumption include intoxication and dehydration. Long-term effects of alcohol include changes in the metabolism of the liver and brain, with increased risk of several types of cancer and alcohol use disorder. Alcohol intoxication affects the brain, causing slurred speech, clumsiness, and delayed reflexes. There is an increased risk of developing an alcohol use disorder for teenagers while their brain is still developing. Adolescents who drink have a higher probability of injury including death.\nLi",
+      "full_text": "Alcohol (also known as ethanol) has a number of effects on health. Short-term effects of alcohol consumption include intoxication and dehydration. Long-term effects of alcohol include changes in the metabolism of the liver and brain, with increased risk of several types of cancer and alcohol use disorder. Alcohol intoxication affects the brain, causing slurred speech, clumsiness, and delayed reflexes. There is an increased risk of developing an alcohol use disorder for teenagers while their brain is still developing. Adolescents who drink have a higher probability of injury including death.\nLight alcohol consumption was misclassified as possibly healthy in the past by several studies, but evidence shows that even minimal to light alcohol consumption can have negative effects on health, such as by increasing a person's risk of developing several cancers. A 2014 World Health Organization (WHO) report found that alcohol consumption caused about 3.3 million deaths annually worldwide. Negative effects are related to the amount consumed with no safe lower limit seen. Some nations have introduced alcohol packaging warning messages that inform consumers about alcohol and cancer, as well as fetal alcohol syndrome. In modern medicine, the only possible beneficial uses of alcohol are as a topical disinfectant, temporary emergency cure for alcohol withdrawal syndrome, and, as long as kept in strict moderation, positive social effects outweighing harm to the body. Practically no authorities recommend starting drinking for any positive effects.\nIn January 2025, the surgeon general of the United States released an advisory describing a causal relationship between alcohol consumption and increased risk of seven different types of cancer, including colorectal cancer, liver cancer, and throat cancer. The advisory recommended updating the health warning label on alcohol-containing beverages in the United States to include a warning about the risk of cancer from consuming these beverages.",
+      "url": "https://en.wikipedia.org/wiki/Health_effects_of_alcohol",
+      "pageid": 3187155,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Standard drink",
+      "snippet": "A standard drink or (in the UK) unit of alcohol is a theoretical measure of alcohol consumption representing a fixed amount of pure alcohol. The notion is used in relation to recommendations about alcohol consumption and its relative risks to health. In theory it helps to inform alcohol users, but in practice standard drink definitions vary widely country by country and typically contain less alcohol than real world drinks. \nA hypothetical alcoholic beverage sized to one standard drink varies in volume depending on the alcohol concentration of the beverage (for example, a standard drink of spi",
+      "full_text": "A standard drink or (in the UK) unit of alcohol is a theoretical measure of alcohol consumption representing a fixed amount of pure alcohol. The notion is used in relation to recommendations about alcohol consumption and its relative risks to health. In theory it helps to inform alcohol users, but in practice standard drink definitions vary widely country by country and typically contain less alcohol than real world drinks. \nA hypothetical alcoholic beverage sized to one standard drink varies in volume depending on the alcohol concentration of the beverage (for example, a standard drink of spirits takes up much less space than a standard drink of beer), but in theory it always contains the same amount of alcohol and therefore produces the same amount of intoxication. In reality, research shows that drinkers usually over-pour for drinks like wine and liquor, so real world alcohol intake with those drinks is usually underestimated. Many government health guidelines specify low to high risk amounts in units of grams of pure alcohol per day, week, or single occasion. These government guidelines often illustrate these amounts as standard drinks of various beverages, with their serving sizes indicated. Although used for the same purpose, the definition of a standard drink varies very widely from country to country. Because of the variations across borders and the lack of real world understanding and application, the usefulness of the standard drink has been called into question.[2]\nLabeling beverages with the equivalent number of standard drinks is common in some countries.",
+      "url": "https://en.wikipedia.org/wiki/Standard_drink",
+      "pageid": 922129,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects on alcohol consumption of announcing and implementing revised ...",
+      "snippet": "The UK's Chief Medical Officers updated their guidelines for low-risk alcohol consumption in 2016, 1 following a review that was a key component of the Government's 2012 alcohol strategy. 2 The new guidelines for men and women recommend that 'to keep health risks from alcohol to a low level, it is safest not to drink more than 14 units a ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7576577/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "scoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK Threat Levels - Wikipedia",
+      "snippet": "The UK's State of Response listed as \"HEIGHTENED\" at 2 Marsham Street, the headquarters of the Home Office, in July 2024 Threat Levels are decided using the following information: [1] Available intelligence. It is rare that specific threat information is available and can be relied upon. More often, judgements about the threat will be based on a wide range of information, which is often ...",
+      "url": "https://en.wikipedia.org/wiki/UK_Threat_Levels",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "iris.who.int",
+      "snippet": "iris.who.int",
+      "url": "https://iris.who.int/server/api/core/bitstreams/13ddb136-38cc-4b7e-be5c-4a7577725150/content",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Risk thresholds for alcohol consumption: combined analysis of ...",
+      "snippet": "Low-risk limits recommended for alcohol consumption vary substantially across different national guidelines. To define thresholds associated with lowest risk for all-cause mortality and cardiovascular disease, we studied individual-participant data ...",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5899998/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Limit Alcohol | Veterans Affairs",
+      "snippet": "If you do choose to drink alcohol, drinking moderately lowers your risk for alcohol-related problems.",
+      "url": "https://veteranshealthlibrary.va.gov/HealthyLiving/Alcohol/142,HLM006_VA",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alcohol use and safe drinking - MedlinePlus",
+      "snippet": "The most common legal limit for blood alcohol while driving is 0.08 grams/deciliter in the United States, but some states have lower limits. Below is a list of blood alcohol levels and the likely symptoms:",
+      "url": "https://medlineplus.gov/ency/article/001944.htm",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Center for Health Promotion and Disease Prevention",
+      "snippet": "People who drink within recommended limits are at lower risk for developing problems with alcohol use. Some people, such as children, anyone who is pregnant or might be pregnant, and those with certain medical conditions, should not drink any alcohol.",
+      "url": "https://www.prevention.va.gov/Healthy_Living/Limit_Alcohol.asp",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK low risk drinking guidelines - Drinkaware",
+      "snippet": "UK low risk drinking guidelines To keep health risks from alcohol to a low level it is safest to drink no more than 14 units a week, spread over three or more days with several drink-free days, and no bingeing. Find out more about the UK Chief Medical Officers' guidelines on weekly limits, single occasion drinking, and not drinking during pregnancy.",
+      "url": "https://www.drinkaware.co.uk/facts/information-about-alcohol/alcohol-and-the-facts/low-risk-drinking-guidelines",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK Drinking Limits: Units, Risks & How to Cut Down",
+      "snippet": "The UK low-risk drinking guidelines advise not to regularly drink more than 14 units of alcohol per week. A unit represents a specific measure of pure alcohol. Spreading your drinks evenly over three or more days helps to reduce health risks, such as liver disease and high blood pressure. If you are worried about your habits, tracking your units, making a plan to cut down, and speaking to a GP ...",
+      "url": "https://doctorcareanywhere.com/what-we-treat/alcohol-consumption-uk-units-risks-cutting-down",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The risks of drinking too much - NHS",
+      "snippet": "The risks of drinking too much Regularly drinking more than 14 units of alcohol a week risks damaging your health. The number of units in a drink is based on the size of the drink and its alcohol strength. New evidence around the health harms from regular drinking has emerged in recent years.",
+      "url": "https://www.nhs.uk/live-well/alcohol-advice/the-risks-of-drinking-too-much/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What are the weekly alcohol unit recommendations? - Bupa UK",
+      "snippet": "There's no 'safe' level of alcohol. Increased risk of certain health problems If you're regularly drinking more than the recommended limit of 14 units per week, you're putting yourself at an increased risk of problems with your heart, liver, and digestive system.",
+      "url": "https://www.bupa.co.uk/newsroom/ourviews/risks-regular-drinking",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alcohol units - NHS",
+      "snippet": "For example, a pint of strong lager contains 3 units of alcohol, whereas the same volume of lower-strength lager has just over 2 units. Knowing your units will help you stay in control of your drinking. To keep health risks from alcohol to a low level if you drink most weeks:",
+      "url": "https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK alcohol unit guidelines and health recommendations",
+      "snippet": "UK alcohol guidelines provide a clear framework for low-risk drinking, recommending a limit of 14 units per week spread over several days for both men and women.",
+      "url": "https://mypatientadvice.co.uk/knowledge-base/what-are-the-recommended-alcohol-guidelines-in-the-uk/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The NHS low-risk guideline: 14 units a week | How Many Units",
+      "snippet": "NHS alcohol units explained: the 14-unit weekly low-risk guideline, spreading over 3+ days, clearance times, and why lower risk is not the same as safe.",
+      "url": "https://howmanyunits.co.uk/guideline/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK CMOs Low-Risk Alcohol Drinking Guidelines",
+      "snippet": "CMOs low-risk drinking guideline • You are safest not to drink regularly more than 14 units per week to keep health risks from drinking alcohol to a low level. This advice applies to both men and women",
+      "url": "https://www.healthcheck.nhs.uk/seecmsfile/?id=1093",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "discovery_provider": {
+    "production": "duckduckgo"
+  }
+}

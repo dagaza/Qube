@@ -1,0 +1,419 @@
+{
+  "schema_version": 2,
+  "id": "tnu_govuk_state_pension_age",
+  "path": "trusted_knowledge",
+  "category": "official_rules",
+  "description": "gov.uk is a .uk domain, outside site:gov.",
+  "query_raw": "@[tool:trusted] What is the State Pension age in the UK?",
+  "query_clean": "What is the State Pension age in the UK?",
+  "retrieval_query": "What is the State Pension age in the UK?",
+  "standalone_question": "What is the State Pension age in the UK?",
+  "gold_subject": "UK State Pension",
+  "gold_facet": "State Pension age",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-01T09:45:02+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "wikipedia_api": 2,
+    "duckduckgo": 6
+  },
+  "adapter_queries": {
+    "production": {
+      "wikipedia_api": "What is the State Pension age in the UK?",
+      "duckduckgo": "What is the State Pension age in the UK?"
+    }
+  },
+  "wikipedia_search": {
+    "searched_at": "2026-12-01T08:45:01Z",
+    "rows": 5,
+    "max_results": 6
+  },
+  "default_arm": "fallback",
+  "discovery_arms": {
+    "unscoped": {
+      "searched_at": "2026-12-01T08:55:00Z",
+      "search_text": "What is the State Pension age in the UK?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "scoped": {
+      "searched_at": "2026-12-01T09:05:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the State Pension age in the UK?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "unscoped",
+      "searched_at": "2026-12-01T08:55:00Z",
+      "search_text": "What is the State Pension age in the UK?",
+      "site_scope": [],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "scoped",
+      "searched_at": "2026-12-01T09:05:00Z",
+      "search_text": "site:wikipedia.org OR site:gov OR site:int OR site:edu What is the State Pension age in the UK?",
+      "site_scope": [
+        "wikipedia.org",
+        "gov",
+        "int",
+        "edu"
+      ],
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Old Age Pensions Act 1908",
+      "snippet": "The Old Age Pensions Act 1908 (8 Edw. 7. c. 40) was an act of the Parliament of the United Kingdom, passed in 1908. The act is one of the foundations of modern social welfare in the present-day United Kingdom and the Irish Republic. It forms part of the wider welfare reforms of the Liberal government of 1906–1914.\nSuccessful single claimants over the age of seventy were paid five shillings a week, while couples in which the husband was aged over seventy got seven shillings and sixpence per week.",
+      "full_text": "The Old Age Pensions Act 1908 (8 Edw. 7. c. 40) was an act of the Parliament of the United Kingdom, passed in 1908. The act is one of the foundations of modern social welfare in the present-day United Kingdom and the Irish Republic. It forms part of the wider welfare reforms of the Liberal government of 1906–1914.\nSuccessful single claimants over the age of seventy were paid five shillings a week, while couples in which the husband was aged over seventy got seven shillings and sixpence per week.",
+      "url": "https://en.wikipedia.org/wiki/Old_Age_Pensions_Act_1908",
+      "pageid": 5809754,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pension",
+      "snippet": "A pension (; from Latin  pensiō 'payment') is a fund or pay-as-you-go scheme into which amounts are paid regularly during an individual's working career, and from which periodic payments are made to support the person's retirement from work. A pension may be either a \"defined benefit plan\", where defined periodic payments are made in retirement and the contributions to the pension are adjusted to support these defined retirement payments, or a \"defined contribution plan\", under which defined amounts are paid in during working life, and the retirement payments are whatever can be afforded from ",
+      "full_text": "A pension (; from Latin  pensiō 'payment') is a fund or pay-as-you-go scheme into which amounts are paid regularly during an individual's working career, and from which periodic payments are made to support the person's retirement from work. A pension may be either a \"defined benefit plan\", where defined periodic payments are made in retirement and the contributions to the pension are adjusted to support these defined retirement payments, or a \"defined contribution plan\", under which defined amounts are paid in during working life, and the retirement payments are whatever can be afforded from the fund.\nPensions should not be confused with severance pay; the former is usually paid in regular amounts for life after retirement, while the latter is typically paid as a fixed amount after involuntary termination of employment before retirement.\nThe terms \"retirement plan\" and \"superannuation\" tend to refer to a pension granted upon retirement of the individual; the terminology varies between countries. Retirement plans may be set up by employers, insurance companies, the government, or other institutions such as employer associations or trade unions. Called retirement plans in the United States, they are commonly known as pension schemes in the United Kingdom and Ireland and superannuation plans (or super) in Australia and New Zealand. \nA pension created by an employer for the benefit of an employee is commonly referred to as an occupational or employer pension. Labor unions, the government, or other organizations may also fund pensions. Occupational pensions are a form of deferred compensation, usually advantageous to employee and employer for tax reasons. Many pensions also contain an additional insurance aspect, since they often will pay benefits to survivors or disabled beneficiaries. Other vehicles (certain lottery payouts, for example, or an annuity) may provide a similar stream of payments. Individuals without access to employer-sponsored pensions sometimes use annuities to create a guaranteed income stream similar to a traditional pension.\nThe common use of the term pension is to describe the payments a person receives upon retirement, usually under predetermined legal or contractual terms. A recipient of a retirement pension is known as a pensioner or retiree.",
+      "url": "https://en.wikipedia.org/wiki/Pension",
+      "pageid": 43613,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pensions in the United Kingdom",
+      "snippet": "Pensions in the United Kingdom are organised around three pillars: a contributory State Pension that provides a baseline income, private pensions delivered through the workplace or on a personal basis, and public service pension schemes established in law. Oversight is split between The Pensions Regulator for trust-based occupational schemes and the Financial Conduct Authority for contract-based pensions and retail conduct, with a published joint regulatory strategy for the sector.\nMost employees now enter saving through automatic enrolment, and saving mainly builds up in defined contribution ",
+      "full_text": "Pensions in the United Kingdom are organised around three pillars: a contributory State Pension that provides a baseline income, private pensions delivered through the workplace or on a personal basis, and public service pension schemes established in law. Oversight is split between The Pensions Regulator for trust-based occupational schemes and the Financial Conduct Authority for contract-based pensions and retail conduct, with a published joint regulatory strategy for the sector.\nMost employees now enter saving through automatic enrolment, and saving mainly builds up in defined contribution arrangements. In 2024 about 89% of eligible employees in Great Britain were saving into a workplace pension, an estimated 21.7 million people. Patterns of access to defined contribution savings have continued to evolve since the 2015 pension freedoms, with both drawdown and annuity products used.\nThe State Pension is financed from National Insurance and depends on an individual’s contribution record. The full rate of the New State Pension in 2025 to 2026 is £230.25 a week.\nPublic service schemes operate under the framework created by the Public Service Pensions Act 2013. Most central government schemes are unfunded and the Local Government Pension Scheme is funded. On the Whole of Government Accounts basis the UK’s net public sector pension liability was £1,415.0 billion at 31 March 2023.\nDigital and data initiatives sit alongside these structures. Under the pensions dashboards programme, schemes and providers must connect to a common digital architecture by 31 October 2026 so that individuals can find their pensions information in one place.",
+      "url": "https://en.wikipedia.org/wiki/Pensions_in_the_United_Kingdom",
+      "pageid": 3069637,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "State Pension (United Kingdom)",
+      "snippet": "The State Pension is a regular payment made by the UK government to people who have reached State Pension age. It is one part of the pension system in the United Kingdom, alongside workplace and personal pensions. Entitlement depends on a person's National Insurance contribution record rather than on their income or savings, and the amount paid depends mainly on when they reached State Pension age and how many qualifying years they have.\nWhich rules apply depends on when a person reached State Pension age. People who reached it on or after 6 April 2016 receive the new State Pension, a single f",
+      "full_text": "The State Pension is a regular payment made by the UK government to people who have reached State Pension age. It is one part of the pension system in the United Kingdom, alongside workplace and personal pensions. Entitlement depends on a person's National Insurance contribution record rather than on their income or savings, and the amount paid depends mainly on when they reached State Pension age and how many qualifying years they have.\nWhich rules apply depends on when a person reached State Pension age. People who reached it on or after 6 April 2016 receive the new State Pension, a single flat-rate amount introduced by the Pensions Act 2014. For 2026–27 the full rate is £241.30 a week. At least ten qualifying years are normally needed to receive anything and 35 to receive the full rate. People who reached State Pension age before that date remain on the pre-2016 scheme, which closed to new pensioners in April 2016 and consists of a flat-rate basic State Pension (£184.90 a week for 2026–27) and an earnings-related additional State Pension. Transitional rules for contributions made before 2016, and past periods of contracting out, mean that many people on the new scheme receive more or less than the full rate.\nPayments are normally increased each April. Under the \"triple lock\", the basic and new State Pension rise by the highest of average earnings growth, price inflation or 2.5 per cent. Increases are paid to pensioners living in the UK and in countries with which the UK has a reciprocal agreement; pensions paid to people living elsewhere, including Australia and Canada, are frozen at the rate first paid.\nState Pension age was historically 60 for women and 65 for men. It was equalised at 66 in 2020, began rising to 67 in May 2026 and will reach 67 by 2028. A rise to 68 is legislated for 2044 to 2046, subject to periodic review.\nThe State Pension is administered by the Department for Work and Pensions in Great Britain and by the Department for Communities in Northern Ireland.",
+      "url": "https://en.wikipedia.org/wiki/State_Pension_(United_Kingdom)",
+      "pageid": 2824584,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "unscoped"
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "scoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Women Against State Pension Inequality",
+      "snippet": "Women Against State Pension Inequality (WASPI) is a voluntary UK-based organisation founded in 2015 that campaigns against the way in which the state pension ages for men and women were equalised. Previously, women received a pension five years earlier than men. It is argued that the change was badly communicated, and there have been calls for compensation for the millions of women adversely affected by the change to equal pension ages.",
+      "full_text": "Women Against State Pension Inequality (WASPI) is a voluntary UK-based organisation founded in 2015 that campaigns against the way in which the state pension ages for men and women were equalised. Previously, women received a pension five years earlier than men. It is argued that the change was badly communicated, and there have been calls for compensation for the millions of women adversely affected by the change to equal pension ages.",
+      "url": "https://en.wikipedia.org/wiki/Women_Against_State_Pension_Inequality",
+      "pageid": 54523565,
+      "_adapter": "wikipedia_api",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "wikipedia_api",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Check your State Pension age - GOV.UK",
+      "snippet": "The State Pension age is regularly reviewed, so the results of this tool may change in the future. You can read about the launch of the latest review of State Pension age.",
+      "url": "https://www.gov.uk/state-pension-age",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "State Pension - GOV.UK",
+      "snippet": "How much you could get and when Check your State Pension age Check your State Pension forecast Defer (delay) your State Pension Plan your retirement income: step by step Over 80 pension",
+      "url": "https://www.gov.uk/browse/working/state-pension",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "State Pension Age 2026/27 - Is It 66, 67 or 68? | StatePension.org",
+      "snippet": "Find out your UK State Pension age and exactly when you can claim. Clear guide to the rise from 66 to 67 (and later 68), with examples by date of birth. Updated for 2026/27.",
+      "url": "https://statepension.org/state-pension-age/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "State Pension age timetable: full table by date of birth",
+      "snippet": "The full UK State Pension age timetable: every birth-date band from 66 to 67 (2026-28) and 67 to 68 (2044-46), with the exact claim date for your birth month.",
+      "url": "https://retirementexpert.co.uk/state-pension/age",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What Is The Current State Pension Age In England?",
+      "snippet": "The UK State Pension age will rise from 66 to 67 starting in April 2026, with full implementation by 2028. This shift is part of a broader strategy established by the Pensions Acts of 1995, 2011, and 2014, aiming to align women's pension age with men's and address the economic implications of an ageing population.",
+      "url": "https://livingwithretirement.com/what-is-the-current-state-pension-age-in-england.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What is the current State Pension age in the UK?",
+      "snippet": "Home › Guides › The State Pension and National Insurance The State Pension and National Insurance What is the current State Pension age in the UK? State Pension age is 66 if you were born 6 October 1954 to 5 April 1960, then 66 plus 1-11 months, 67, or 68 in law if born after 5 April 1978.",
+      "url": "https://understandingaging.org/state-pension-age",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "State Pension Age in | PensionHelper",
+      "snippet": "State Pension Age in 2026: When Can You Claim & How Much Will You Get? Everything you need to know about the UK State Pension age, upcoming changes, how to check your entitlement, and what it means for your retirement plans.",
+      "url": "https://pension-helper.co.uk/guides/pension-advice/state-pension-age/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "unscoped"
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wikipedia",
+      "snippet": "Wikipedia is a free online encyclopedia, created and edited by volunteers around the world and hosted by the Wikimedia Foundation.",
+      "url": "https://www.wikipedia.org/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Changes to Medicare Eligibility Requirements | News | SSA",
+      "snippet": "Dear Colleague, We are sharing important information about changes to Medicare eligibility under Section 71201 of Public Law 119-21. Under this law, an individual may be entitled to or enrolled for Medicare only if they are: U.S. citizens or nationals; Lawful permanent residents (green card holders); Cuban-Haitian entrants; or Compacts of Free Association migrants. These changes do not affect ...",
+      "url": "https://www.ssa.gov/news/en/advocates/2026-11-10.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pensionable ages - International Social Security Association (ISSA)",
+      "snippet": "NOTES: The statutory and early pensionable age shown in the table is the general pensionable age or the age that applies to the largest covered population. Where the statutory pensionable age varies by contributions, the age for lowest contribution period is used. Where the retirement age is flexible, the lower age limit is used. Where retirement age varies across system types, priority is ...",
+      "url": "https://www.issa.int/databases/country-profiles/pensionable-ages",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4,
+          "arm": "scoped"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PDF The White House",
+      "snippet": "The White House",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/Entire-2026-Supplement-11.24.26.pdf",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Institutes of Health (NIH)",
+      "snippet": "National Institutes of Health (NIH)",
+      "url": "http://nih.gov/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SAM.gov",
+      "snippet": "SAM.gov ... SAM.gov",
+      "url": "https://sam.gov/workspace/contract/opp/84d210a705594a3394fd575f6924f091/view",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7,
+          "arm": "scoped"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "discovery_provider": {
+    "production": "duckduckgo"
+  }
+}

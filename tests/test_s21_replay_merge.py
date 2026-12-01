@@ -144,15 +144,19 @@ class CorpusTests(unittest.TestCase):
     def test_s21_token_baselines_are_the_replay_as_of_s21(self) -> None:
         # S22's route refresh (D39) changed today's pools; ``as_of=None`` replays
         # the pools as they were before it, which is what S21 ranked. S23's
-        # whole-name trial matching (D41) re-ranked exactly two fixtures.
+        # whole-name trial matching (D41) re-ranked exactly two fixtures. S25's
+        # trusted split (V146, D97) is off, as it was for every run before S25.
         reranked = {"s13_trial_emperor_reduced", "s13_trial_false_consensus"}
         for mode in ("production", "standalone"):
             with self.subTest(mode=mode):
                 base = json.loads((BASELINES / f"kq_s21_token_{mode}.json").read_text(encoding="utf-8"))
                 stored = {r["id"]: r for r in base["results"]}
                 for entry in self.entries:
-                    rep = qe.evaluate_fixture(self.fixtures[entry["id"]], ranker="token", query_mode=mode, as_of=None)
+                    rep = qe.evaluate_fixture(
+                        self.fixtures[entry["id"]], ranker="token", query_mode=mode, as_of=None, adapter_by_hit=False
+                    )
                     want = stored[entry["id"]]
+                    self.assertNotIn("replay_adapter_by_hit", want)
                     if entry["id"] in reranked:
                         self.assertNotEqual(rep["kept_titles"], want["kept_titles"], entry["id"])
                     else:

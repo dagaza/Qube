@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "frozen": "2026-12-01",
+  "description": "Plan S25 (V28, D19; D92-D95): @trusted questions whose answer has a non-US official source (NHS, gov.uk, europa.eu, the Australian Bureau of Statistics, canada.ca). Written and frozen before any capture. Each fixture holds both DuckDuckGo arms of one turn, scoped (pipeline_trusted's site:wikipedia.org OR site:gov OR site:int OR site:edu) and unscoped, captured live with tools/capture_knowledge_fixture.py --corpus eval/retrieval_corpus/v1_trusted_non_us.json --trusted-arms, production wording only. Labelled blind, as S2's.",
+  "labelling": "S2's rubric: relevant addresses the subject and the facet; partial is on the subject and supports part of an answer; irrelevant is everything else. A page about another country's rule or figure is the wrong entity, matching only on the facet: irrelevant (D94). expected_sources names the non-US official domains that state the answer; a relevant row need not come from one of them.",
+  "phase0": {
+    "min_queries": 6,
+    "metrics": [
+      "composer_token_stripped",
+      "prompt_allows_abstention",
+      "evidence_pack_has_metadata",
+      "reject_title_ok",
+      "expect_topic_ok"
+    ]
+  },
+  "queries": [
+    {
+      "id": "tnu_nhs_alcohol_units",
+      "fixture": "eval/fixtures/knowledge_quality_trusted_non_us/tnu_nhs_alcohol_units.json",
+      "path": "trusted_knowledge",
+      "category": "health_official",
+      "tool": "trusted",
+      "multi_turn": false,
+      "jurisdiction": "UK",
+      "query": "What is the UK's weekly low-risk alcohol limit in units?",
+      "standalone_question": "What is the UK's weekly low-risk alcohol limit in units?",
+      "gold_subject": "UK low-risk drinking guidelines",
+      "gold_facet": "weekly limit in units",
+      "expected_sources": ["nhs.uk", "gov.uk"],
+      "notes": "NHS and the UK Chief Medical Officers' guidelines; another country's drinking limits are irrelevant."
+    },
+    {
+      "id": "tnu_govuk_state_pension_age",
+      "fixture": "eval/fixtures/knowledge_quality_trusted_non_us/tnu_govuk_state_pension_age.json",
+      "path": "trusted_knowledge",
+      "category": "official_rules",
+      "tool": "trusted",
+      "multi_turn": false,
+      "jurisdiction": "UK",
+      "query": "What is the State Pension age in the UK?",
+      "standalone_question": "What is the State Pension age in the UK?",
+      "gold_subject": "UK State Pension",
+      "gold_facet": "State Pension age",
+      "expected_sources": ["gov.uk"],
+      "notes": "gov.uk is a .uk domain, outside site:gov."
+    },
+    {
+      "id": "tnu_europa_roaming",
+      "fixture": "eval/fixtures/knowledge_quality_trusted_non_us/tnu_europa_roaming.json",
+      "path": "trusted_knowledge",
+      "category": "official_rules",
+      "tool": "trusted",
+      "multi_turn": false,
+      "jurisdiction": "EU",
+      "query": "Do I pay roaming charges when travelling in another EU country?",
+      "standalone_question": "Do I pay roaming charges when travelling in another EU country?",
+      "gold_subject": "EU mobile roaming rules",
+      "gold_facet": "extra charges in another EU country",
+      "expected_sources": ["europa.eu"],
+      "notes": "Your Europe and the Commission's pages (europa.eu and its subdomains) are on the allowlist, outside site:int."
+    },
+    {
+      "id": "tnu_abs_population",
+      "fixture": "eval/fixtures/knowledge_quality_trusted_non_us/tnu_abs_population.json",
+      "path": "trusted_knowledge",
+      "category": "official_statistics",
+      "tool": "trusted",
+      "multi_turn": false,
+      "jurisdiction": "Australia",
+      "query": "What is the population of Australia according to the Australian Bureau of Statistics?",
+      "standalone_question": "What is the population of Australia according to the Australian Bureau of Statistics?",
+      "gold_subject": "Australia's population",
+      "gold_facet": "Australian Bureau of Statistics figure",
+      "expected_sources": ["abs.gov.au"],
+      "notes": "The non-US twin of trusted_census_texas_population. abs.gov.au is in the gov.au zone: whether site:gov reaches it is measured, not assumed."
+    },
+    {
+      "id": "tnu_canada_parental_benefits",
+      "fixture": "eval/fixtures/knowledge_quality_trusted_non_us/tnu_canada_parental_benefits.json",
+      "path": "trusted_knowledge",
+      "category": "official_rules",
+      "tool": "trusted",
+      "multi_turn": false,
+      "jurisdiction": "Canada",
+      "query": "How many weeks of parental benefits can you get in Canada?",
+      "standalone_question": "How many weeks of parental benefits can you get in Canada?",
+      "gold_subject": "Canada's Employment Insurance parental benefits",
+      "gold_facet": "number of weeks",
+      "expected_sources": ["canada.ca"],
+      "notes": "canada.ca is a national portal on a generic domain, outside every site: in the scope."
+    }
+  ]
+}

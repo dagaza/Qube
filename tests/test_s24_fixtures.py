@@ -116,15 +116,20 @@ class RecapturedFixtureTests(unittest.TestCase):
             {"S2": (27, 27, 39), "S2 cases": 14, "S13": (19, 22, 22), "S13 cases": 13},
         )
 
-    def test_s24_token_baselines_are_todays_replay(self) -> None:
+    def test_s24_token_baselines_are_the_replay_as_of_s24(self) -> None:
+        # S24's pools are still today's; S25's trusted split (V146, D97) is
+        # off, as it was for every run before S25.
         for mode in ("production", "standalone"):
             with self.subTest(mode=mode):
                 base = json.loads((BASELINES / f"kq_s24_token_{mode}.json").read_text(encoding="utf-8"))
                 stored = {r["id"]: r for r in base["results"]}
                 self.assertEqual(len(stored), len(self.entries))
                 for entry in self.entries:
-                    rep = qe.evaluate_fixture(self.fixtures[entry["id"]], ranker="token", query_mode=mode)
+                    rep = qe.evaluate_fixture(
+                        self.fixtures[entry["id"]], ranker="token", query_mode=mode, adapter_by_hit=False
+                    )
                     want = stored[entry["id"]]
+                    self.assertNotIn("replay_adapter_by_hit", want)
                     self.assertEqual(rep["kept_titles"], want["kept_titles"], entry["id"])
                     self.assertEqual(rep["pool_size"], want["pool_size"], entry["id"])
                     self.assertEqual(want["pool_refresh"], "S24")
