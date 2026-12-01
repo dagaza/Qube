@@ -212,6 +212,119 @@ class TestGeneralWebFetchPipeline(unittest.TestCase):
         self.assertTrue(failed)
         self.assertEqual(failed[0].get("failure_reason"), "extractor_unavailable")
 
+    @patch("core.knowledge.pipeline_general_web.discover_full")
+    @patch("core.knowledge.pipeline_general_web.fetch_url")
+    def test_bundle_without_trafilatura_settings_falls_back_to_snippets(
+        self,
+        mock_fetch,
+        mock_discover_full,
+    ) -> None:
+        # Every release up to 1.4.0 shipped without trafilatura's settings.cfg, so its
+        # config was an empty ConfigParser and each extraction raised NoOptionError,
+        # which ended the turn ("Sorry, my brain encountered an error.").
+        import configparser
+        import functools
+
+        import trafilatura
+
+        mock_discover_full.return_value = _discovery_result(
+            CandidateUrl(
+                url="https://example.com/birds",
+                title="Dust Bathing in Birds",
+                snippet="Birds take dust baths.",
+                source="duckduckgo",
+            )
+        )
+        mock_fetch.return_value = fetch_html_string(_ARTICLE_HTML, url="https://example.com/birds")
+        without_settings = functools.partial(trafilatura.bare_extraction, config=configparser.ConfigParser())
+
+        balanced = get_profile_spec(PROFILE_BALANCED)
+        ctx = RetrievalContext(
+            query="Why do birds take dust baths?",
+            semantic_query="Why do birds take dust baths?",
+            retrieval_profile=balanced.id,
+            budget=balanced.budget,
+            composer_tool="fetch",
+        )
+        with patch("core.knowledge.extractors.trafilatura_extractor.bare_extraction", without_settings):
+            with self.assertLogs("Qube.Knowledge.GeneralWeb", level="WARNING") as logs:
+                bundle, rel_diag, _raw = run_general_web_evidence_pipeline(ctx)
+
+        self.assertTrue(bundle.sources)
+        self.assertIn("snippet_fallback", bundle.warnings)
+        self.assertTrue(all(source.fetch_status == "snippet_only" for source in bundle.sources))
+        assert rel_diag is not None
+        failed = (rel_diag.get("fetch") or {}).get("failed") or []
+        self.assertEqual(
+            [(f.get("failure_reason"), f.get("error_type")) for f in failed],
+            [("extract_failed", "NoOptionError")],
+        )
+        self.assertIn("NoOptionError", logs.output[0])
+
+    @patch("core.knowledge.pipeline_general_web.extract_document")
+    @patch("core.knowledge.pipeline_general_web.discover_full")
+    @patch("core.knowledge.pipeline_general_web.fetch_url")
+    def test_one_unreadable_page_keeps_the_other(
+        self,
+        mock_fetch,
+        mock_discover_full,
+        mock_extract,
+    ) -> None:
+        import configparser
+
+        from core.knowledge.extractors.registry import extract_document
+
+        mock_discover_full.return_value = _discovery_result(
+            CandidateUrl(
+                url="https://example.com/birds-a",
+                title="Dust Bathing in Birds",
+                snippet="Birds take dust baths.",
+                source="duckduckgo",
+            ),
+            CandidateUrl(
+                url="https://example.com/birds-b",
+                title="Why Birds Dust Bathe",
+                snippet="Dust baths keep feathers clean.",
+                source="duckduckgo",
+            ),
+        )
+        mock_fetch.side_effect = lambda url, **_kw: fetch_html_string(_ARTICLE_HTML, url=url)
+        mock_extract.side_effect = _first_fails_then(
+            configparser.NoOptionError("min_extracted_size", "DEFAULT"), extract_document
+        )
+
+        balanced = get_profile_spec(PROFILE_BALANCED)
+        ctx = RetrievalContext(
+            query="Why do birds take dust baths?",
+            semantic_query="Why do birds take dust baths?",
+            retrieval_profile=balanced.id,
+            budget=balanced.budget,
+            composer_tool="fetch",
+        )
+        bundle, rel_diag, _raw = run_general_web_evidence_pipeline(ctx)
+
+        self.assertEqual(mock_extract.call_count, 2)
+        self.assertIn("full_extract", {source.fetch_status for source in bundle.sources})
+        assert rel_diag is not None
+        fetch_diag = rel_diag.get("fetch") or {}
+        self.assertEqual(
+            [(f.get("url"), f.get("error_type")) for f in fetch_diag.get("failed") or []],
+            [("https://example.com/birds-a", "NoOptionError")],
+        )
+        self.assertEqual(len(fetch_diag.get("succeeded") or []), 1)
+
+
+def _first_fails_then(error: Exception, real):
+    calls = {"n": 0}
+
+    def extract(*args, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise error
+        return real(*args, **kwargs)
+
+    return extract
+
 
 if __name__ == "__main__":
     unittest.main()

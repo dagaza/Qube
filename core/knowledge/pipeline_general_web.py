@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import replace
 from typing import Any
@@ -50,6 +51,8 @@ from core.knowledge.types import EvidenceBundle, EvidenceObject, RetrievalContex
 from core.knowledge.web_fetch_context import resolve_web_fetch_options, resolve_web_relevance_options
 from core.retrieval_query_cleanup import strip_request_frames
 from core.retrieval_relevance import filter_web_results
+
+logger = logging.getLogger("Qube.Knowledge.GeneralWeb")
 
 # Gate mode that runs the S7 cross-encoder gate; "fetch_permissive" (@fetch with
 # a URL) and "recipe_fetch_skip" keep their lenient legacy behaviour.
@@ -192,17 +195,27 @@ def _fetch_and_extract(
 
         try:
             document = extract_document(result.html, result.final_url or url)
-        except RuntimeError as exc:
+        except Exception as exc:
+            # A page that cannot be read is one failed fetch, not a failed turn: the
+            # other pages and the snippets still answer. Before, only RuntimeError was
+            # caught, and a bundle without trafilatura's settings.cfg raised
+            # configparser.NoOptionError on every page.
             message = str(exc).lower()
             failure_reason = (
                 "extractor_unavailable"
                 if "trafilatura is not installed" in message
                 else "extract_failed"
             )
+            logger.warning(
+                "[WebPipeline] page extraction failed (%s): %s",
+                type(exc).__name__,
+                str(exc)[:200],
+            )
             fetch_diag["failed"].append(
                 {
                     "url": url,
                     "failure_reason": failure_reason,
+                    "error_type": type(exc).__name__,
                     "status_code": result.status_code,
                     "tier": result.fetch_tier,
                     "total_bytes": result.total_bytes,
