@@ -13,6 +13,7 @@ from ui.main_window import MAIN_STAGE_SETTINGS, MAIN_STAGE_TELEMETRY
 SYSTEM_SECTION_WIDGETS: dict[str, tuple[str, ...]] = {
     "privacy.data": (
         "privacy_data_overview_hint",
+        "privacy_data_open_logs_folder_btn",
         "privacy_data_session_audit_hint",
         "privacy_data_open_telemetry_discovery_btn",
         "privacy_data_open_telemetry_integrations_btn",

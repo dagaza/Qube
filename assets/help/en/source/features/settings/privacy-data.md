@@ -14,6 +14,7 @@
 
 | Control | Purpose |
 |---------|---------|
+| **Open logs folder** | Reveal `~/.qube/logs/` in your file manager (same path as audit log files below) |
 | **Session audit** | Jump to Telemetry → Web discovery or Session integrations for the active conversation |
 | **Privacy tier** | Same setting as Knowledge → Web search discovery — balances privacy vs optional API fallbacks |
 | **What leaves your device** | Plain-language summary of outbound discovery traffic for the current tier |
@@ -32,12 +33,13 @@ privacy settings, audit logs, sensitive logs, data egress, web discovery privacy
 
 ## How to…
 
-1. **Review session egress** — Use **Open Telemetry → Session integrations** while a conversation is active.
-2. **Choose a privacy tier** — Select Private, Balanced, Enhanced, or SearXNG for `@internet` and Hybrid Internet Mode.
-3. **Read what leaves your device** — Check the summary card after changing tier.
-4. **Enable Hybrid Internet Mode** — Turn on auto web routing when you want Qube to decide per turn (pair with a sensible tier).
-5. **Redact before sharing** — Enable redaction toggles on **Web search log** and **Routing debug log**, or use launch env vars for overrides.
-6. **Review audit logs briefly** — Enable recording only while reproducing an issue, then **View** or **Clear**.
+1. **Open audit logs on disk** — Use **Open logs folder** on **Data & egress overview** (also available on **Settings → Diagnostics**).
+2. **Review session egress** — Use **Open Telemetry → Session integrations** while a conversation is active.
+3. **Choose a privacy tier** — Select Private, Balanced, Enhanced, or SearXNG for `@internet` and Hybrid Internet Mode.
+4. **Read what leaves your device** — Check the summary card after changing tier.
+5. **Enable Hybrid Internet Mode** — Turn on auto web routing when you want Qube to decide per turn (pair with a sensible tier).
+6. **Redact before sharing** — Enable redaction toggles on **Web search log** and **Routing debug log**, or use launch env vars for overrides.
+7. **Review audit logs briefly** — Enable recording only while reproducing an issue, then **View** or **Clear**.
 
 ## Controls
 

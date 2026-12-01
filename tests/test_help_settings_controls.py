@@ -83,6 +83,7 @@ class HelpSettingsControlsTests(unittest.TestCase):
         self.assertIn("Privacy tier", joined)
         self.assertIn("Hybrid Internet Mode", joined)
         self.assertIn("Open Telemetry → Web discovery", joined)
+        self.assertIn("Open logs folder", joined)
         self.assertIn("What leaves your device", joined)
 
     def test_diagnostics_source_includes_open_logs_folder(self) -> None:

@@ -117,7 +117,6 @@ _SKIP_CHECKBOX_LABELS = frozenset({"Reset to default configuration"})
 _SKIP_CONTROL_LABELS = frozenset(
     {
         "Edit settings.json",
-        "Open logs folder",
     }
 )
 

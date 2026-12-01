@@ -2,6 +2,10 @@
 Controls listed top-to-bottom for **Settings → Privacy & data**.
 
 
+### Data & egress overview
+
+- **Open logs folder**
+
 ### Session audit
 
 - **Open Telemetry → Web discovery**
