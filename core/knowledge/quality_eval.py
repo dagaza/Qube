@@ -126,6 +126,29 @@ POOL_MODES: tuple[str, ...] = ("production", "widened", "full")
 POOL_REFRESHES: tuple[str, ...] = ("S22", "S23", "S24")
 CURRENT_POOL_REFRESH: str = POOL_REFRESHES[-1]
 
+# Plan S25 (D92): a trusted fixture can hold both DuckDuckGo arms of one turn,
+# ``scoped`` (``pipeline_trusted``'s ``site:`` list, as production searches)
+# and ``unscoped``. Each DuckDuckGo hit names its ``arm``; the Wikipedia API
+# rows, searched once for both, name none. ``discovery_arms`` records each
+# arm's search and ``default_arm`` the one a replay ranks unless told
+# otherwise. Fixtures without ``discovery_arms`` have one pool, as before.
+DISCOVERY_ARMS: tuple[str, ...] = ("scoped", "unscoped")
+
+
+def fixture_discovery_arm(fixture: dict[str, Any], arm: str | None = None) -> str | None:
+    """The DuckDuckGo arm whose hits form the pool (S25), ``None`` for a one-arm fixture.
+
+    ``arm`` picks one; ``None`` takes the fixture's ``default_arm``. A fixture
+    without ``discovery_arms`` keeps its only pool whatever ``arm`` asks for.
+    """
+    if not fixture.get("discovery_arms"):
+        return None
+    if arm is None:
+        arm = str(fixture.get("default_arm") or DISCOVERY_ARMS[0])
+    if arm not in DISCOVERY_ARMS:
+        raise ValueError(f"discovery arm must be one of {DISCOVERY_ARMS}, not {arm!r}")
+    return arm
+
 
 def _refresh_rank(stage: str | None) -> int:
     if stage is None:
@@ -254,6 +277,7 @@ def fixture_pool(
     route_arm: str | None = None,
     merge: bool = True,
     as_of: str | None = CURRENT_POOL_REFRESH,
+    discovery_arm: str | None = None,
 ) -> list[dict[str, Any]]:
     """Candidate rows to rank (copies), in the order the adapters returned them.
 
@@ -279,6 +303,10 @@ def fixture_pool(
     before S22. A recapture (S24) at or before ``as_of`` replaces the first
     capture's hits with its own, in its task order; rows of searches the
     collector gave up on (``late``) are left out except in ``"full"``.
+
+    ``discovery_arm`` (S25, D92): on a fixture that holds both DuckDuckGo
+    arms, the arm whose hits join the Wikipedia rows (``None``: the fixture's
+    ``default_arm``; see ``fixture_discovery_arm``).
     """
     candidates = fixture.get("candidates") or []
     return [
@@ -291,6 +319,7 @@ def fixture_pool(
             route_arm=route_arm,
             merge=merge,
             as_of=as_of,
+            discovery_arm=discovery_arm,
         )
     ]
 
@@ -304,10 +333,12 @@ def _pool_indices(
     route_arm: str | None,
     merge: bool = True,
     as_of: str | None = CURRENT_POOL_REFRESH,
+    discovery_arm: str | None = None,
 ) -> list[int]:
     """Indices into ``fixture["candidates"]`` of ``fixture_pool``'s rows, in pool order."""
     if pool_mode not in POOL_MODES:
         raise ValueError(f"pool_mode must be one of {POOL_MODES}")
+    arm = fixture_discovery_arm(fixture, discovery_arm)
     variant = pool_variant(fixture, query_mode)
     depth = (
         widened_depth(fixture)
@@ -338,6 +369,8 @@ def _pool_indices(
             if not isinstance(hit, dict) or hit.get("query") != variant:
                 continue
             if hit.get("recapture") != recapture:
+                continue
+            if hit.get("arm") is not None and hit.get("arm") != arm:
                 continue
             if hit.get("late") and pool_mode != "full":
                 continue
@@ -446,6 +479,20 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
     for stage in recaptures:
         if stage not in POOL_REFRESHES:
             errors.append(f"recapture {stage!r} is not one of POOL_REFRESHES {POOL_REFRESHES}")
+    arms = fixture.get("discovery_arms") or {}
+    if "discovery_arms" in fixture:
+        unknown = sorted(a for a in arms if a not in DISCOVERY_ARMS)
+        if unknown:
+            errors.append(f"discovery arms {unknown} are not in DISCOVERY_ARMS {DISCOVERY_ARMS}")
+        missing = [a for a in DISCOVERY_ARMS if a not in arms]
+        if missing:
+            errors.append(
+                f"capture incomplete: discovery arms {missing} missing; resume with "
+                "tools/capture_knowledge_fixture.py --trusted-arms before using as a baseline"
+            )
+        default_arm = fixture.get("default_arm")
+        if default_arm not in DISCOVERY_ARMS:
+            errors.append(f"default_arm {default_arm!r} is not one of {DISCOVERY_ARMS}")
     seen: set[str] = set()
     for idx, row in enumerate(candidates):
         where = f"candidates[{idx}]"
@@ -456,6 +503,9 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
             stage = hit.get("recapture") if isinstance(hit, dict) else None
             if stage is not None and stage not in recaptures:
                 errors.append(f"{where} hit names recapture {stage!r}, which the fixture does not record")
+            arm = hit.get("arm") if isinstance(hit, dict) else None
+            if arm is not None and arm not in arms:
+                errors.append(f"{where} hit names discovery arm {arm!r}, which the fixture does not record")
         title = str(row.get("title") or "").strip()
         if not title:
             errors.append(f"{where} missing title")
@@ -1035,12 +1085,14 @@ def evaluate_fixture(
     ablate: Iterable[str] = (),
     route_arm: str | None = None,
     as_of: str | None = CURRENT_POOL_REFRESH,
+    discovery_arm: str | None = None,
 ) -> dict[str, Any]:
     """Rank a fixture's pool and report graded ranking + abstention metrics.
 
     ``ablate`` switches ranking heuristics off (``RANKING_ABLATIONS``);
     ``route_arm`` picks the pool of one S13 routing arm (``fixture_pool``);
-    ``as_of`` the route refresh the default pool reflects (S22, D39).
+    ``as_of`` the route refresh the default pool reflects (S22, D39);
+    ``discovery_arm`` the DuckDuckGo arm of a two-arm trusted fixture (S25).
 
     ``recency_shift_days`` replays the pool as if it were that many days older
     (S7: a fresh capture becomes a stale one without a new capture).
@@ -1058,7 +1110,9 @@ def evaluate_fixture(
         pool_mode=pool_mode,
         route_arm=route_arm,
         as_of=as_of,
+        discovery_arm=discovery_arm,
     )
+    arm = fixture_discovery_arm(fixture, discovery_arm)
     query = fixture_ranking_query(fixture, query_mode=query_mode)
     today = fixture_today(
         fixture, shift_days=recency_shift_days, query_mode=query_mode, as_of=as_of, route_arm=route_arm
@@ -1074,8 +1128,11 @@ def evaluate_fixture(
     recency = _recency_report(query, kept, output, today, recency_shift_days)
     did_abstain = abstained(kept, output.state)
     expect, expect_source = pool_expect(fixture, pool)
+    # S25: only two-arm fixtures name their arm, so older reports stay as they were.
+    arm_field = {"discovery_arm": arm} if arm is not None else {}
 
     return {
+        **arm_field,
         "fixture_id": fixture.get("id"),
         "path": fixture.get("path") or "unspecified",
         "category": fixture.get("category") or "uncategorized",
@@ -1263,6 +1320,7 @@ def _pool_args(spec: dict[str, Any]) -> dict[str, Any]:
         "route_arm": spec.get("route_arm"),
         "merge": bool(spec.get("merge", True)),
         "as_of": spec.get("as_of", CURRENT_POOL_REFRESH),
+        "discovery_arm": spec.get("discovery_arm"),
     }
 
 
@@ -1280,6 +1338,7 @@ def run_pool_spec(run: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]
         "route_arm": result.get("route_arm"),
         "merge": bool(result.get("replay_merge", False)),
         "as_of": result.get("pool_refresh"),
+        "discovery_arm": result.get("discovery_arm"),
     }
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import time
 from typing import Any
 
@@ -35,6 +36,35 @@ from core.retrieval_relevance import filter_web_results
 TRUSTED_DISCOVERY_SITE_SCOPE: tuple[str, ...] = ("wikipedia.org", "gov", "int", "edu")
 
 
+@dataclasses.dataclass(frozen=True)
+class TrustedSearchPlan:
+    """What ``TrustedEvidencePipeline.run`` searches for one turn (plan S25, D92).
+
+    ``tools/capture_knowledge_fixture.py --trusted-arms`` sends the same
+    searches, so a capture cannot drift from production's text, depths or scope.
+    """
+
+    search_query: str  # the question without its request frame (plan S5)
+    semantic_query: str  # what the gate scores against
+    budget: int
+    wiki_max_results: int  # Wikipedia API rows
+    discovery_max_results: int  # DuckDuckGo rows, and the fallback's
+    site_scope: tuple[str, ...]  # DuckDuckGo ``site:`` OR list (D19)
+
+
+def trusted_search_plan(ctx: RetrievalContext) -> TrustedSearchPlan:
+    """The searches ``run`` sends for ``ctx``."""
+    budget = ctx.budget.max_results
+    return TrustedSearchPlan(
+        search_query=strip_request_frames(ctx.query),
+        semantic_query=strip_request_frames(ctx.semantic_query or ctx.query),
+        budget=budget,
+        wiki_max_results=min(2, budget),
+        discovery_max_results=max(5, budget * 2),
+        site_scope=TRUSTED_DISCOVERY_SITE_SCOPE,
+    )
+
+
 def _candidate_to_row(candidate: CandidateUrl) -> dict[str, Any]:
     row: dict[str, Any] = {
         "title": candidate.title or "",
@@ -65,15 +95,16 @@ class TrustedEvidencePipeline:
         t0 = time.time()
         query = ctx.query
         # Search and gate on the question, not its request frame (plan S5).
-        search_query = strip_request_frames(query)
-        semantic = strip_request_frames(ctx.semantic_query or query)
-        budget = ctx.budget.max_results
+        plan = trusted_search_plan(ctx)
+        search_query = plan.search_query
+        semantic = plan.semantic_query
+        budget = plan.budget
         adapter_calls: list[str] = []
         raw_audit: list[dict[str, Any]] = []
         rejected_count = 0
         rel_diag: dict[str, Any] | None = None
 
-        wiki_rows = search_wikipedia(search_query, max_results=min(2, budget))
+        wiki_rows = search_wikipedia(search_query, max_results=plan.wiki_max_results)
         if wiki_rows:
             adapter_calls.append(WIKI_ADAPTER)
             raw_audit.extend(dict(r) for r in wiki_rows)
@@ -93,8 +124,8 @@ class TrustedEvidencePipeline:
         if len(kept) < budget:
             discovery = discover_full_with_fallback(
                 search_query,
-                max_results=max(5, budget * 2),
-                site_bias=TRUSTED_DISCOVERY_SITE_SCOPE,
+                max_results=plan.discovery_max_results,
+                site_bias=plan.site_scope,
                 retrieval_profile=ctx.retrieval_profile,
             )
             ddg_raw = _discovery_rows(discovery)
