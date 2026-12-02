@@ -1,4 +1,4 @@
-"""Request-frame stripping for retrieval queries (plan S5)."""
+"""Request-frame stripping for retrieval queries (plan S5; claim-check frames, plan S43)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from core.knowledge.types import (  # noqa: E402
     RetrievalBudget,
     RetrievalContext,
 )
-from core.retrieval_query_cleanup import strip_request_frames  # noqa: E402
+from core.retrieval_query_cleanup import has_claim_frame, strip_request_frames  # noqa: E402
 
 
 class StripRequestFramesTests(unittest.TestCase):
@@ -69,6 +69,67 @@ class StripRequestFramesTests(unittest.TestCase):
                 self.assertEqual(strip_request_frames(text), text.strip())
 
 
+class ClaimFrameTests(unittest.TestCase):
+    """Plan S43 (D112): the plan's claim-check frames, leading and trailing."""
+
+    def test_strips_the_leading_claim_frames(self) -> None:
+        claim = "cast iron pans rust if you use soap"
+        for frame in (
+            "I've heard that", "I\u2019ve heard that", "Ive heard that", "I've heard rumors that",
+            "I've heard rumours that", "I heard that", "I read that", "I've read that", "I read somewhere that",
+            "Someone told me that", "Someone told me", "People say that", "People say", "Is it true that",
+            "Apparently,",
+        ):
+            with self.subTest(frame=frame):
+                self.assertEqual(strip_request_frames(f"{frame} {claim}"), claim)
+                self.assertTrue(has_claim_frame(f"{frame} {claim}"))
+
+    def test_strips_the_trailing_verification_questions(self) -> None:
+        claim = "Cats sleep 16 hours a day"
+        for question in ("Is that true?", "Is this true?", "Is that right?", "Is this correct?", "Am I right?",
+                         "True or false?", "is that true??"):
+            for sep in (". ", ", ", " "):
+                with self.subTest(question=question, sep=sep):
+                    self.assertEqual(strip_request_frames(f"{claim}{sep}{question}"), claim)
+                    self.assertTrue(has_claim_frame(f"{claim}{sep}{question}"))
+
+    def test_with_the_other_frames(self) -> None:
+        self.assertEqual(
+            strip_request_frames("Yes, I've heard that cats sleep 16 hours. Is this true? Thanks"),
+            "cats sleep 16 hours",
+        )
+        self.assertEqual(
+            strip_request_frames("Is it true that you shouldn't charge an EV to 100 percent every day?"),
+            "you shouldn't charge an EV to 100 percent every day?",
+        )
+
+    def test_keeps_what_is_not_a_claim_frame(self) -> None:
+        for text in (
+            "I've heard of Rust. What is it used for?",
+            "I read the manual but the printer still jams",
+            "Someone told meh nothing",
+            "Apparently not everyone agrees on this",
+            "Is that true for modern iPhones?",
+            "Is that true, or is a bit of soap fine on cast iron?",
+            "Why do people say that cats have nine lives?",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(strip_request_frames(text), text)
+                self.assertFalse(has_claim_frame(text))
+
+    def test_a_bare_frame_stays(self) -> None:
+        # Nothing would remain: a follow-up about the last answer, resolved by S6.
+        for text in ("Is that true?", "Am I right?", "True or false?", "I've heard that.", "Apparently, yes."):
+            with self.subTest(text=text):
+                self.assertEqual(strip_request_frames(text), text)
+                self.assertFalse(has_claim_frame(text))
+
+    def test_the_flag_ignores_the_other_frames(self) -> None:
+        self.assertFalse(has_claim_frame("Yes, please tell me how ANT analyzes AI for example."))
+        self.assertFalse(has_claim_frame("What is the boiling point of ethanol?"))
+        self.assertFalse(has_claim_frame(""))
+
+
 def _discovery(*urls: str) -> DiscoveryResult:
     candidates = tuple(
         CandidateUrl(url=u, title="Multiple sclerosis treatment", snippet="MS therapies.", source="duckduckgo")
@@ -113,10 +174,39 @@ class WebPathUsesCleanQueryTests(unittest.TestCase):
     def test_plain_question_is_unchanged(self, mock_discover) -> None:
         mock_discover.return_value = _discovery()
         q = "What is the boiling point of ethanol?"
-        run_general_web_evidence_pipeline(
+        _bundle, diag, _raw = run_general_web_evidence_pipeline(
             RetrievalContext(query=q, semantic_query=q, budget=RetrievalBudget(max_results=3))
         )
         self.assertEqual(mock_discover.call_args.args[0], q)
+        self.assertIs(diag["claim_check"], False)
+
+    @patch("core.knowledge.pipeline_general_web.discover_full")
+    def test_general_web_searches_the_claim_and_flags_it(self, mock_discover) -> None:
+        # Plan S43 (D113, D114): the search and the gate get the claim; the
+        # diagnostics get a flag and no text.
+        raw = "I've heard that cast iron pans rust if you use soap. Is that true?"
+        mock_discover.return_value = _discovery("https://example.org/cast-iron")
+        bundle, diag, _raw = run_general_web_evidence_pipeline(
+            RetrievalContext(query=raw, semantic_query=raw, budget=RetrievalBudget(max_results=3))
+        )
+        self.assertEqual(mock_discover.call_args.args[0], "cast iron pans rust if you use soap")
+        self.assertEqual(bundle.query_resolved, "cast iron pans rust if you use soap")
+        self.assertIs(diag["claim_check"], True)
+
+    @patch("core.knowledge.pipeline_general_web.discover_full")
+    def test_a_failed_search_keeps_the_flag(self, mock_discover) -> None:
+        mock_discover.return_value = DiscoveryResult(
+            candidates=(),
+            raw_rows=({"error": "blocked"},),
+            search_outcome=SearchOutcome(kind=SearchOutcomeKind.SERP_SUCCESS, candidate_count=0),
+        )
+        with patch("core.knowledge.pipeline_general_web.is_failure_sentinel", return_value=True):
+            _bundle, diag, _raw = run_general_web_evidence_pipeline(
+                RetrievalContext(query="Is it true that bats are blind?", semantic_query=None,
+                                 budget=RetrievalBudget(max_results=3))
+            )
+        self.assertEqual(mock_discover.call_args.args[0], "bats are blind?")
+        self.assertIs(diag["claim_check"], True)
 
 
 if __name__ == "__main__":

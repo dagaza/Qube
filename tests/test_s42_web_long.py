@@ -12,6 +12,9 @@ The 30 fixtures were captured live on 2026-12-02 in three sessions (D106,
 D109): 60 DuckDuckGo searches, none blocked. Every row was labelled blind (D3)
 by the model, with S2's rubric and D94. ``kq_s42_web_long_*`` hold the replays
 (``--pool-mode widened``), each arm with its own wording.
+
+Since S43 (D113), production drops the claim frame of 8 cases ("I've heard that
+…"); ``tests/test_s43_claim_frames.py`` replays them against ``kq_s43_web_long_*``.
 """
 
 from __future__ import annotations
@@ -44,7 +47,19 @@ QUESTION = (
     "I've heard that my neighbour's Flombix 3 kettle needs descaling every week when the water is hard, "
     "and that vinegar damages its heating plate. Is that true, and what should I use instead?"
 )
+# What production searches since S43: the claim without its frame (D113).
+SEARCHED = (
+    "my neighbour's Flombix 3 kettle needs descaling every week when the water is hard, "
+    "and that vinegar damages its heating plate. Is that true, and what should I use instead?"
+)
 STANDALONE = "How often should a Flombix 3 kettle be descaled, and is vinegar safe for it?"
+# S42's cases whose production wording S43 changes (D113).
+S43_CLAIM_FRAMED = frozenset({
+    "web_long_claude_code_api_vs_subscription", "web_long_claim_iphone_overnight_charging",
+    "web_long_claim_cast_iron_soap", "web_long_claim_germany_car_kit", "web_long_claim_heic_rename",
+    "web_mid_claim_ev_charge_full", "web_long_abstain_pellingham_festival",
+    "web_long_abstain_drennick_mower_slopes",
+})
 AD_URL = "https://duckduckgo.com/y.js?ad_domain=example.com&u3=x"
 
 
@@ -196,12 +211,17 @@ class FrozenSetTests(unittest.TestCase):
         tool = _load_capture_tool()
         self.assertEqual(tool.new_web_arms_fixture(case)["query_raw"], case["query"])
 
-    def test_production_searches_the_question_as_typed(self) -> None:
+    def test_what_production_searches(self) -> None:
+        # At capture, S5 stripped nothing. Since S43, production drops the claim
+        # frame of 8 cases (D113); their fixtures keep the search as typed (D115).
         tool = _load_capture_tool()
         for case in self.cases:
             text = tool.web_search_text(case, "production")
-            self.assertEqual(text, case["query"], case["id"])  # S5 strips nothing here
-            self.assertEqual(strip_request_frames(text), text, case["id"])
+            if case["id"] in S43_CLAIM_FRAMED:
+                self.assertEqual(text, strip_request_frames(case["query"]), case["id"])
+                self.assertLess(_words(text), _words(case["query"]), case["id"])
+            else:
+                self.assertEqual(text, case["query"], case["id"])
             self.assertNotEqual(tool.web_search_text(case, "standalone").lower(), text.lower(), case["id"])
 
 
@@ -245,12 +265,12 @@ class CaptureWebArmsTests(unittest.TestCase):
         self.assertEqual(qe.validate_fixture(fx), [])
         self.assertEqual(
             [(c["query"], c["max_results"], c["profile"]) for c in fake.calls],
-            [(QUESTION, 8, "balanced"), (STANDALONE, 8, "balanced")],  # production first on case 0
+            [(SEARCHED, 8, "balanced"), (STANDALONE, 8, "balanced")],  # production first on case 0
         )
         self.assertEqual(set(fx["web_arms"]), {"production", "standalone"})
         self.assertEqual([a["ok"] for a in fx["discovery_attempts"]], [True, True])
-        self.assertEqual(fx["web_arms"]["production"]["search_text"], QUESTION)
-        self.assertEqual(fx["adapter_queries"], {"production": {"duckduckgo": QUESTION},
+        self.assertEqual(fx["web_arms"]["production"]["search_text"], SEARCHED)
+        self.assertEqual(fx["adapter_queries"], {"production": {"duckduckgo": SEARCHED},
                                                  "standalone": {"duckduckgo": STANDALONE}})
         self.assertEqual(fx["discovery_provider"], {"production": "duckduckgo", "standalone": "duckduckgo"})
         self.assertEqual(fx["capture_profile"], "balanced")
@@ -320,7 +340,7 @@ class CaptureWebArmsTests(unittest.TestCase):
 
         # After it, only the missing arm and the next case run; s42_a's pages are not read again.
         self.assertEqual(self._run(entries, retry, now=blocked_at + 1801), 0)
-        self.assertEqual([c["query"] for c in retry.calls], [STANDALONE, STANDALONE, QUESTION])  # s42_b: standalone first
+        self.assertEqual([c["query"] for c in retry.calls], [STANDALONE, STANDALONE, SEARCHED])  # s42_b: standalone first
         self.assertEqual(len(self.fetch.calls), 7)  # s42_b's pool only
         for entry in entries:
             self.assertEqual(qe.validate_fixture(self._fixture(entry)), [], entry["id"])
@@ -553,6 +573,8 @@ class BaselineTests(_Captured):
     MODES = ("production", "standalone")
 
     def test_token_baselines_are_todays_replay(self) -> None:
+        # S43 changed the production wording of 8 cases (D113); their replay is
+        # checked against kq_s43_web_long_* in tests/test_s43_claim_frames.py.
         for mode in self.MODES:
             run = self._run(f"kq_s42_web_long_token_{mode}")
             self.assertEqual((run["corpus"], run["ranker"], run["query_mode"], run["pool_mode"]),
@@ -560,6 +582,8 @@ class BaselineTests(_Captured):
             stored = {r["id"]: r for r in run["results"]}
             self.assertEqual(set(stored), set(self.fixtures))
             for fid, fx in self.fixtures.items():
+                if mode == "production" and fid in S43_CLAIM_FRAMED:
+                    continue
                 with self.subTest(mode=mode, fixture=fid):
                     rep = qe.evaluate_fixture(fx, ranker="token", query_mode=mode, pool_mode="widened")
                     self.assertEqual(rep["kept_titles"], stored[fid]["kept_titles"])

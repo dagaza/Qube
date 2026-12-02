@@ -49,7 +49,7 @@ from core.knowledge.ranking.web_gate import (
 )
 from core.knowledge.types import EvidenceBundle, EvidenceObject, RetrievalContext
 from core.knowledge.web_fetch_context import resolve_web_fetch_options, resolve_web_relevance_options
-from core.retrieval_query_cleanup import strip_request_frames
+from core.retrieval_query_cleanup import has_claim_frame, strip_request_frames
 from core.retrieval_relevance import filter_web_results
 
 logger = logging.getLogger("Qube.Knowledge.GeneralWeb")
@@ -397,6 +397,9 @@ def run_general_web_evidence_pipeline(
     # Search and gate on the question, not its request frame (plan S5).
     search_query = strip_request_frames(query)
     semantic = strip_request_frames(ctx.semantic_query or query)
+    # Plan S43 (D114): the turn was a claim check ("I've heard …, is that true?")
+    # and its frame was stripped above. A flag in the diagnostics, no text.
+    claim_check = has_claim_frame(query)
     fetch_options = resolve_web_fetch_options(ctx)
     fetch_url_count = fetch_options.fetch_url_count
     relevance_options = resolve_web_relevance_options(ctx, fetch_options)
@@ -435,6 +438,7 @@ def run_general_web_evidence_pipeline(
                 raw_count=len(raw_copy),
                 extra=discovery_extra,
             )
+            rel_diag["claim_check"] = claim_check
             return bundle, rel_diag, raw_copy
 
     # Search-engine ads are never evidence (S7).
@@ -495,6 +499,7 @@ def run_general_web_evidence_pipeline(
         rel_diag["web_ads_dropped"] = ads_dropped
     rel_diag = attach_search_outcome(rel_diag, search_outcome)
     rel_diag.update(discovery_extra)
+    rel_diag["claim_check"] = claim_check
     rejected_count = len(rel_diag.get("web_relevance_dropped") or [])
     latency_ms = (time.time() - t0) * 1000
     gate_sufficiency = gate.sufficiency.state.value if gate is not None else "unscored"
