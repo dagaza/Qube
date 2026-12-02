@@ -142,6 +142,12 @@ DISCOVERY_ARMS: tuple[str, ...] = ("scoped", "unscoped")
 TRUSTED_FALLBACK_ARM = "fallback"
 REPLAY_ARMS: tuple[str, ...] = (*DISCOVERY_ARMS, TRUSTED_FALLBACK_ARM)
 
+# Plan S42 (D106): a general-web fixture captured with ``--web-arms`` holds
+# both query variants as separate DuckDuckGo searches, each recorded in
+# ``web_arms`` (and every attempt in ``discovery_attempts``). The hits carry the
+# variant as ``query``, as older web fixtures do, so the replay is unchanged.
+WEB_ARMS: tuple[str, ...] = ("production", "standalone")
+
 
 def fixture_discovery_arm(fixture: dict[str, Any], arm: str | None = None) -> str | None:
     """The DuckDuckGo arm whose hits form the pool (S25), ``None`` for a one-arm fixture.
@@ -555,6 +561,14 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
         default_arm = fixture.get("default_arm")
         if default_arm not in REPLAY_ARMS:
             errors.append(f"default_arm {default_arm!r} is not one of {REPLAY_ARMS}")
+    if "web_arms" in fixture:
+        web_arms = fixture.get("web_arms") or {}
+        missing = [a for a in WEB_ARMS if a not in web_arms]
+        if missing:
+            errors.append(
+                f"capture incomplete: web arms {missing} missing; resume with "
+                "tools/capture_knowledge_fixture.py --web-arms before using as a baseline"
+            )
     seen: set[str] = set()
     for idx, row in enumerate(candidates):
         where = f"candidates[{idx}]"

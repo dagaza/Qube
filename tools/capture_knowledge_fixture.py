@@ -59,6 +59,19 @@ and the same command resumes it::
 
     HOME=<scratch> HF_HUB_OFFLINE=1 .venv/bin/python tools/capture_knowledge_fixture.py \\
         --corpus eval/retrieval_corpus/v1_trusted_non_us.json --trusted-arms --path trusted_knowledge
+
+``--web-arms`` (live, general web only; S42) does the same for both query
+variants of a general-web case: ``production`` (the question as
+``pipeline_general_web`` searches it) and ``standalone``, each its own
+DuckDuckGo search, at least ``WEB_ARMS_MIN_PAUSE_S`` apart, stopping at the
+first failed search and resuming with the same command. With ``--pages-dir``
+it also reads the production pool's pages with production's fetcher and
+extractor, right after the production search. The extracted text goes to that
+directory, outside the repo; the fixture keeps per-page metadata (D107)::
+
+    HOME=<scratch> HF_HUB_OFFLINE=1 .venv/bin/python tools/capture_knowledge_fixture.py \\
+        --corpus eval/retrieval_corpus/v1_web_long.json --web-arms \\
+        --pages-dir eval/fixtures/knowledge_quality_web_long/pages --case <id> [--case ...]
 """
 
 from __future__ import annotations
@@ -852,6 +865,50 @@ def new_trusted_arms_fixture(entry: dict[str, Any], plan) -> dict[str, Any]:
     }
 
 
+def _search_attempt(
+    discovery,
+    rows: list[dict[str, Any]],
+    *,
+    arm: str,
+    searched_at: str,
+    search_text: str,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """The ``discovery_attempts`` record of one live DuckDuckGo search (S25, S42).
+
+    ``ok`` only for a real DuckDuckGo results page: a block, a parse failure or a
+    fallback to another provider is a failed search.
+    """
+    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG, is_failure_sentinel
+
+    # An empty page is a real answer here (``kind`` says whether it was a
+    # block); only rows carrying a failure text are a failed search.
+    sentinel = bool(rows) and is_failure_sentinel(rows)
+    outcome = discovery.search_outcome
+    kind = str(getattr(getattr(outcome, "kind", None), "value", "") or "")
+    provider = discovery.provider_id or DDG
+    ok = provider == DDG and kind not in _DEGRADED_OUTCOMES and not sentinel
+    # After a fallback, the outcome is the fallback's; DuckDuckGo's own (the
+    # block S26 counts) is its ``primary_outcome``.
+    ddg = dict(getattr(outcome, "primary_outcome", None) or {}) if provider != DDG else {}
+    return {
+        "arm": arm,
+        "searched_at": searched_at,
+        "search_text": search_text,
+        **(extra or {}),
+        "provider": provider,
+        "outcome": ddg.get("kind") or kind or None,
+        "http_status": ddg.get("http_status") if ddg else getattr(outcome, "http_status", None),
+        "block_cause": ddg.get("block_cause") if ddg else getattr(outcome, "block_cause", None),
+        "signals": list((ddg.get("bot_challenge_signals") if ddg else
+                         getattr(outcome, "bot_challenge_signals", ())) or ()),
+        "rows": 0 if sentinel else len(rows),
+        "pace_wait_ms": int(discovery.discovery_pace_wait_ms or 0),
+        "cache_hit": bool(discovery.discovery_cache_hit),
+        "ok": ok,
+    }
+
+
 def capture_trusted_arm(fixture: dict[str, Any], plan, arm: str, *, depth: int) -> dict[str, Any]:
     """One live DuckDuckGo search of ``arm`` (S25, D92), recorded in ``fixture``.
 
@@ -862,7 +919,6 @@ def capture_trusted_arm(fixture: dict[str, Any], plan, arm: str, *, depth: int) 
     a block, a parse failure or a fallback to another provider does neither.
     Returns the attempt record (``ok`` says which).
     """
-    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG, is_failure_sentinel
     from core.knowledge.discovery import discover_full_with_fallback
     from core.knowledge.discovery.duckduckgo import format_site_bias_query
 
@@ -878,35 +934,14 @@ def capture_trusted_arm(fixture: dict[str, Any], plan, arm: str, *, depth: int) 
     )
     _record_discovery(discovery)
     rows = _discovery_rows(discovery)
-    # An empty page is a real answer here (``kind`` says whether it was a
-    # block); only rows carrying a failure text are a failed search.
-    sentinel = bool(rows) and is_failure_sentinel(rows)
-    outcome = discovery.search_outcome
-    kind = str(getattr(getattr(outcome, "kind", None), "value", "") or "")
-    provider = discovery.provider_id or DDG
-    ok = provider == DDG and kind not in _DEGRADED_OUTCOMES and not sentinel
-    # After a fallback, the outcome is the fallback's; DuckDuckGo's own (the
-    # block S26 counts) is its ``primary_outcome``.
-    ddg = dict(getattr(outcome, "primary_outcome", None) or {}) if provider != DDG else {}
-    record = {
-        "arm": arm,
-        "searched_at": searched_at,
-        "search_text": sent,
-        "site_scope": list(scope),
-        "provider": provider,
-        "outcome": ddg.get("kind") or kind or None,
-        "http_status": ddg.get("http_status") if ddg else getattr(outcome, "http_status", None),
-        "block_cause": ddg.get("block_cause") if ddg else getattr(outcome, "block_cause", None),
-        "signals": list((ddg.get("bot_challenge_signals") if ddg else
-                         getattr(outcome, "bot_challenge_signals", ())) or ()),
-        "rows": 0 if sentinel else len(rows),
-        "pace_wait_ms": int(discovery.discovery_pace_wait_ms or 0),
-        "cache_hit": bool(discovery.discovery_cache_hit),
-        "ok": ok,
-    }
+    record = _search_attempt(
+        discovery, rows, arm=arm, searched_at=searched_at, search_text=sent,
+        extra={"site_scope": list(scope)},
+    )
     fixture.setdefault("discovery_attempts", []).append(record)
-    if not ok:
+    if not record["ok"]:
         return record
+    provider = record["provider"]
     by_key = {_row_key(c): c for c in fixture.get("candidates") or []}
     for rank, row in enumerate(rows):
         cleaned = _clean_row(row, provider)
@@ -1031,6 +1066,389 @@ def run_trusted_arms(
               f"{len(fixture['candidates'])} candidates")
         if set(fixture["discovery_arms"]) != set(DISCOVERY_ARMS):
             return 3
+    return 0
+
+
+# --- S42: general-web arms and the production pool's pages --------------------
+
+# Plan S42 (D106): DuckDuckGo searches at least 600 s apart. S25's second search,
+# 300 s after its first, was challenged; nine at 600 s were answered (V145, D96).
+WEB_ARMS_MIN_PAUSE_S = 600.0
+
+
+def web_arm_order(index: int) -> tuple[str, ...]:
+    """Arm order of the ``index``-th selected case: alternating, production first on even cases."""
+    from core.knowledge.quality_eval import WEB_ARMS
+
+    return WEB_ARMS if index % 2 == 0 else tuple(reversed(WEB_ARMS))
+
+
+def web_search_text(entry: dict[str, Any], arm: str) -> str:
+    """What one arm sends to DuckDuckGo.
+
+    ``production`` is what ``pipeline_general_web`` searches: the turn after
+    discourse resolution, with its request frames stripped (S5). The older
+    ``capture_case`` sends the resolved turn unstripped. ``standalone`` is the
+    case's gold question.
+    """
+    if arm == "standalone":
+        return str(entry.get("standalone_question") or "").strip()
+    from core.retrieval_query_cleanup import strip_request_frames
+
+    return strip_request_frames(production_query_for(entry))
+
+
+def new_web_arms_fixture(entry: dict[str, Any]) -> dict[str, Any]:
+    """A general-web fixture with no search yet (S42, D106).
+
+    ``production_depth`` is the pipeline's depth without the reranker gate,
+    as ``_capture_general_web`` records it; the replay widens it to
+    ``GATED_WEB_POOL`` (S8).
+    """
+    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG
+    from core.knowledge.retrieval_profiles import get_profile_spec
+
+    profile = get_profile_spec("balanced")
+    prod = min(max(profile.budget.max_results, profile.fetch_url_count * 2, 3), 8)
+    raw = str(entry.get("query") or "").strip()
+    tool = str(entry.get("tool") or "").strip()
+    standalone = str(entry.get("standalone_question") or "").strip()
+    return {
+        "schema_version": 2,
+        "id": entry["id"],
+        "path": "general_web",
+        "category": entry.get("category") or "uncategorized",
+        "description": entry.get("notes") or "",
+        "query_raw": f"@[tool:{tool}] {raw}" if tool and not raw.startswith("@[") else raw,
+        "query_clean": raw,
+        "retrieval_query": web_search_text(entry, "production"),
+        "standalone_question": standalone or None,
+        "gold_subject": entry.get("gold_subject"),
+        "gold_facet": entry.get("gold_facet"),
+        "budget": 3,
+        "history": list(entry.get("history") or []),
+        "captured_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "capture_profile": "balanced",
+        "production_depth": {DDG: prod},
+        "adapter_queries": {},
+        "discovery_provider": {},
+        "web_arms": {},
+        "discovery_attempts": [],
+        "candidates": [],
+    }
+
+
+def capture_web_arm(fixture: dict[str, Any], arm: str, text: str, *, depth: int) -> dict[str, Any]:
+    """One live DuckDuckGo search of ``arm`` through production's entry point (S42).
+
+    Every search goes into ``discovery_attempts``. Only a real DuckDuckGo
+    results page adds hits (``query`` is the arm, as in older web fixtures) and
+    fills ``web_arms[arm]``. Returns the attempt record.
+    """
+    from core.knowledge.discovery import discover_full
+    from core.knowledge.pipeline_general_web import GATED_WEB_POOL
+
+    _pace("discovery")
+    searched_at = _utc_now()
+    discovery = discover_full(text, max_results=max(depth, GATED_WEB_POOL), retrieval_profile="balanced")
+    _record_discovery(discovery)
+    rows = _discovery_rows(discovery)
+    record = _search_attempt(discovery, rows, arm=arm, searched_at=searched_at, search_text=text)
+    fixture.setdefault("discovery_attempts", []).append(record)
+    if not record["ok"]:
+        return record
+    provider = record["provider"]
+    by_key = {_row_key(c): c for c in fixture.get("candidates") or []}
+    for rank, row in enumerate(rows):
+        cleaned = _clean_row(row, provider)
+        key = _row_key(cleaned)
+        cand = by_key.get(key)
+        if cand is None:
+            cand = dict(cleaned)
+            cand["retrieved"] = []
+            cand["label"] = None
+            fixture["candidates"].append(cand)
+            by_key[key] = cand
+        cand["retrieved"].append({"query": arm, "adapter": provider, "rank": rank})
+    fixture["web_arms"][arm] = {k: v for k, v in record.items() if k not in ("arm", "ok")}
+    fixture.setdefault("adapter_queries", {})[arm] = {provider: text}
+    fixture.setdefault("discovery_provider", {})[arm] = provider
+    return record
+
+
+def page_document_record(document) -> dict[str, Any]:
+    """What S45's replay needs of an extracted page (S42, D107).
+
+    Section chunking reads only ``sections``; the evidence objects add the
+    title, URL, date and extractor metadata. Tables and images are not read.
+    """
+    meta = document.metadata
+    structured = document.structured_data or {}
+    return {
+        "url": document.url,
+        "title": document.title,
+        "author": document.author,
+        "date": document.date,
+        "sections": [
+            {
+                "heading": s.heading,
+                "level": s.level,
+                "text": s.text,
+                "list_items": list(s.list_items),
+                "char_offset": s.char_offset,
+            }
+            for s in document.sections
+        ],
+        "metadata": None if meta is None else {
+            "extractor_name": meta.extractor_name,
+            "extractor_version": meta.extractor_version,
+            "extractor_confidence": meta.extractor_confidence,
+            "fetch_tier": meta.fetch_tier,
+            "page_count": meta.page_count,
+            "language": meta.language,
+        },
+        "structured_data_type": str(structured.get("type") or "").strip() or None,
+    }
+
+
+def page_document_from_record(record: dict[str, Any]):
+    """The ``Document`` a stored page record stands for (inverse of ``page_document_record``)."""
+    from core.knowledge.document.types import Document, DocumentMetadata, DocumentSection
+
+    meta = record.get("metadata")
+    structured = {"type": record["structured_data_type"]} if record.get("structured_data_type") else {}
+    return Document(
+        url=record["url"],
+        title=record.get("title"),
+        author=record.get("author"),
+        date=record.get("date"),
+        sections=[
+            DocumentSection(
+                heading=s.get("heading"),
+                level=int(s.get("level") or 0),
+                text=s.get("text") or "",
+                list_items=tuple(s.get("list_items") or ()),
+                char_offset=int(s.get("char_offset") or 0),
+            )
+            for s in record.get("sections") or []
+        ],
+        structured_data=structured,
+        metadata=None if not meta else DocumentMetadata(**meta),
+    )
+
+
+def _page_text_sha256(record: dict[str, Any] | None) -> str | None:
+    if record is None:
+        return None
+    import hashlib
+
+    return hashlib.sha256(json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def production_pool_rows(fixture: dict[str, Any]) -> list[tuple[int, dict[str, Any]]]:
+    """``(rank, candidate)`` of the production arm's gated pool, ads dropped, in SERP order.
+
+    The ``GATED_WEB_POOL`` rows production gates (S8). S45 reads near misses in
+    score order, which the wording decides, so every row's page is captured (D107).
+    """
+    from core.knowledge.adapters.duckduckgo import ADAPTER_ID as DDG
+    from core.knowledge.pipeline_general_web import GATED_WEB_POOL
+    from core.knowledge.ranking.web_gate import drop_search_ads
+
+    ranked = sorted(
+        (
+            (int(hit["rank"]), cand)
+            for cand in fixture.get("candidates") or []
+            for hit in cand.get("retrieved") or []
+            if hit.get("query") == "production" and hit.get("adapter") == DDG
+            and int(hit.get("rank", GATED_WEB_POOL)) < GATED_WEB_POOL
+        ),
+        key=lambda t: t[0],
+    )
+    kept, _ads = drop_search_ads([cand for _rank, cand in ranked])
+    kept_ids = {id(c) for c in kept}
+    return [(rank, cand) for rank, cand in ranked if id(cand) in kept_ids]
+
+
+def capture_web_pages(fixture: dict[str, Any], *, pages_dir: Path) -> dict[str, Any]:
+    """Read the production pool's pages as production would (S42, D107).
+
+    Each page goes through ``fetch_url`` and ``extract_document`` under Balanced's
+    budget (``pipeline_general_web._fetch_and_extract``'s egress policy, byte cap
+    and timeout). The whole extracted document goes to ``<pages_dir>/<id>.json``,
+    which stays out of the repo; the fixture keeps per-page metadata only: the
+    fetch outcome, sizes, section count and the stored record's SHA-256.
+    """
+    from core.knowledge.egress_policy import DEFAULT_MAX_RESPONSE_BYTES_USER, EgressPolicy
+    from core.knowledge.extractors.registry import extract_document
+    from core.knowledge.fetch.engine import fetch_url
+    from core.knowledge.retrieval_profiles import get_profile_spec
+
+    budget = get_profile_spec("balanced").budget
+    max_bytes = budget.max_fetch_bytes or DEFAULT_MAX_RESPONSE_BYTES_USER
+    timeout = min(10.0, (budget.max_latency_ms or 8000) / 1000.0)
+    egress = EgressPolicy(max_response_bytes=max_bytes)
+    captured_at = _utc_now()
+    stored: list[dict[str, Any]] = []
+    rows: list[dict[str, Any]] = []
+    for rank, cand in production_pool_rows(fixture):
+        url = str(cand.get("url") or "").strip()
+        started = time.monotonic()
+        result = fetch_url(url, egress_policy=egress, max_fetch_bytes=max_bytes, timeout=timeout)
+        failure = getattr(result.failure_reason, "value", result.failure_reason)
+        error_type = None
+        record = None
+        if result.success and result.html:
+            try:
+                record = page_document_record(extract_document(result.html, result.final_url or url))
+            except Exception as exc:  # as production: an unreadable page is one failed page
+                error_type = type(exc).__name__
+                failure = ("extractor_unavailable" if "trafilatura is not installed" in str(exc).lower()
+                           else "extract_failed")
+        elif not failure:
+            failure = "no_html"
+        text_chars = sum(len(s["text"] or "") for s in record["sections"]) if record else 0
+        if record is not None and not text_chars:
+            failure = "empty_extract"
+        ms = round((time.monotonic() - started) * 1000.0, 1)
+        meta = (record or {}).get("metadata") or {}
+        rows.append({
+            "rank": rank,
+            "url": url,
+            "final_url": result.final_url,
+            "ok": record is not None and text_chars > 0,
+            "failure_reason": None if record is not None and text_chars > 0 else failure,
+            "error_type": error_type,
+            "status_code": result.status_code,
+            "tier": result.fetch_tier,
+            "total_bytes": result.total_bytes,
+            "ms": ms,
+            "extractor": meta.get("extractor_name"),
+            "extractor_version": meta.get("extractor_version"),
+            "sections": len(record["sections"]) if record else 0,
+            "text_chars": text_chars,
+            "text_sha256": _page_text_sha256(record),
+        })
+        stored.append({"rank": rank, "url": url, "document": record})
+    pages_dir.mkdir(parents=True, exist_ok=True)
+    store = pages_dir / f"{fixture['id']}.json"
+    store.write_text(
+        json.dumps(
+            {"schema_version": 1, "id": fixture["id"], "arm": "production", "captured_at": captured_at,
+             "pages": stored},
+            indent=1, ensure_ascii=False,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    fixture["pages"] = {
+        "store": store.name,
+        "arm": "production",
+        "captured_at": captured_at,
+        "profile": "balanced",
+        "max_fetch_bytes": max_bytes,
+        "timeout_s": timeout,
+        "rows": rows,
+    }
+    return fixture["pages"]
+
+
+def _recorded_web_fixtures(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The ``--web-arms`` fixtures on disk for ``entries`` (their recorded searches pace the next)."""
+    found = []
+    for entry in entries:
+        path = ROOT / str(entry.get("fixture") or "")
+        if entry.get("path") == "general_web" and entry.get("fixture") and path.is_file():
+            fixture = json.loads(path.read_text(encoding="utf-8"))
+            if "web_arms" in fixture:
+                found.append(fixture)
+    return found
+
+
+def run_web_arms(
+    entries: list[dict[str, Any]],
+    *,
+    depth: int,
+    pause: float,
+    force: bool,
+    corpus_entries: list[dict[str, Any]] | None = None,
+    pages_dir: Path | None = None,
+) -> int:
+    """``--web-arms``: capture or resume both arms of each general-web case (S42, D106).
+
+    As ``--trusted-arms``: each case's arms run back to back, in alternating
+    order; the fixture is written after every search, so a run that stops
+    resumes at the missing arm; the run stops (exit 3) at the first failed
+    search; the first search waits ``pause`` after the latest one the corpus's
+    fixtures record, and none runs within Qube's backoff after a failed one.
+    With ``pages_dir`` the production pool's pages are read right after the
+    production search (or on resume, if they are missing).
+    """
+    work: list[tuple[dict[str, Any], Path, dict[str, Any] | None]] = []
+    for entry in entries:
+        out = ROOT / str(entry.get("fixture") or f"eval/fixtures/knowledge_quality/{entry['id']}.json")
+        if entry.get("path") != "general_web":
+            print(f"skip {entry['id']}: not a general-web case", file=sys.stderr)
+            continue
+        existing = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else None
+        if existing is not None and "web_arms" not in existing and not force:
+            print(f"skip {entry['id']}: {out.name} was not captured with --web-arms (use --force to replace it)",
+                  file=sys.stderr)
+            continue
+        if existing is not None and "web_arms" not in existing:
+            existing = None
+        work.append((entry, out, existing))
+    if not work:
+        print("nothing to capture", file=sys.stderr)
+        return 2
+
+    _PROVIDER_PAUSE_S["discovery"] = pause
+    recorded = _recorded_web_fixtures(corpus_entries if corpus_entries is not None else entries)
+    wait, reason = trusted_arms_wait(recorded, pause=pause, now=time.time())
+    if reason is not None:
+        print(f"not searching: {reason}; Qube's backoff ends in {wait:.0f} s", file=sys.stderr)
+        return 3
+    if wait > 0:
+        print(f"waiting {wait:.0f} s since the last recorded search")
+        time.sleep(wait)
+
+    def write(out: Path, fixture: dict[str, Any]) -> None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def read_pages(out: Path, fixture: dict[str, Any]) -> None:
+        pages = capture_web_pages(fixture, pages_dir=pages_dir)
+        write(out, fixture)
+        ok = sum(1 for r in pages["rows"] if r["ok"])
+        failed = sorted({str(r["failure_reason"]) for r in pages["rows"] if not r["ok"]})
+        print(f"  pages: {ok}/{len(pages['rows'])} read"
+              + (f", failed: {', '.join(failed)}" if failed else ""))
+
+    for index, (entry, out, fixture) in enumerate(work):
+        if fixture is None:
+            fixture = new_web_arms_fixture(entry)
+        missing = [a for a in web_arm_order(index) if a not in fixture["web_arms"]]
+        pages_missing = pages_dir is not None and "pages" not in fixture
+        if not missing and not pages_missing:
+            print(f"{entry['id']}: both arms captured")
+            continue
+        print(f"capture {entry['id']}")
+        for arm in missing:
+            record = capture_web_arm(fixture, arm, web_search_text(entry, arm), depth=depth)
+            write(out, fixture)
+            print(f"  {record['searched_at']} {entry['id']} [{arm}] {record['provider']} "
+                  f"outcome={record['outcome']} http={record['http_status']} "
+                  f"rows={record['rows']} block={record['block_cause']}")
+            if not record["ok"]:
+                print(f"  search failed; stopping. Wait out Qube's {TRUSTED_ARMS_BLOCK_WAIT_S:.0f} s backoff, "
+                      "then re-run the same command to resume", file=sys.stderr)
+                return 3
+            if arm == "production" and pages_missing:
+                read_pages(out, fixture)
+                pages_missing = False
+        if pages_missing and "production" in fixture["web_arms"]:
+            read_pages(out, fixture)
+        shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+        print(f"  wrote {shown}: arms {sorted(fixture['web_arms'])}, {len(fixture['candidates'])} candidates")
     return 0
 
 
@@ -1258,6 +1676,17 @@ def main() -> int:
         f"Searches at least {TRUSTED_ARMS_MIN_PAUSE_S:.0f} s apart; stops at the first failed search",
     )
     parser.add_argument(
+        "--web-arms", action="store_true",
+        help="Live: capture both query variants of general-web cases as separate DuckDuckGo searches, "
+        "resuming a fixture with one missing (S42). "
+        f"Searches at least {WEB_ARMS_MIN_PAUSE_S:.0f} s apart; stops at the first failed search",
+    )
+    parser.add_argument(
+        "--pages-dir", type=Path, default=None,
+        help="With --web-arms: read the production pool's pages into this directory (kept out of the repo; "
+        "the fixture records per-page metadata only; S42, D107)",
+    )
+    parser.add_argument(
         "--redo-degraded", action="store_true",
         help="Select web/trusted cases whose fixture is missing, degraded, or predates provider tracking",
     )
@@ -1297,6 +1726,18 @@ def main() -> int:
     if not selected:
         print("nothing to capture", file=sys.stderr)
         return 2
+
+    if args.pages_dir is not None and not args.web_arms:
+        parser.error("--pages-dir needs --web-arms")
+    if args.web_arms:
+        return run_web_arms(
+            selected,
+            depth=args.depth,
+            pause=max(args.discovery_pause, WEB_ARMS_MIN_PAUSE_S),
+            force=args.force,
+            corpus_entries=list(entries.values()),
+            pages_dir=args.pages_dir.resolve() if args.pages_dir is not None else None,
+        )
 
     if args.trusted_arms:
         return run_trusted_arms(
