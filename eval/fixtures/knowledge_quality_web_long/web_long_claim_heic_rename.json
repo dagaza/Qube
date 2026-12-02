@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_heic_rename",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?",
+  "query_clean": "Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?",
+  "retrieval_query": "Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?",
+  "standalone_question": "Does renaming a HEIC file to JPG convert it?",
+  "gold_subject": "HEIC image files",
+  "gold_facet": "renaming to JPG vs converting",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T16:39:12+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?"
+    },
+    "standalone": {
+      "duckduckgo": "Does renaming a HEIC file to JPG convert it?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T15:39:12Z",
+      "search_text": "Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T15:49:12Z",
+      "search_text": "Does renaming a HEIC file to JPG convert it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T15:39:12Z",
+      "search_text": "Apparently, if you rename a photo from .heic to .jpg on Windows it actually converts the image, so you don't need any extra software. A coworker swears by this. Is that true, or does it just break the file?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T15:49:12Z",
+      "search_text": "Does renaming a HEIC file to JPG convert it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "How to open HEIC Files on Windows (or convert them to JPEG)",
+      "snippet": "How to view HEIC files in Windows 10's Photos app On modern versions of Windows 10, you can install support for HEIC image files in just a few clicks. This works on Windows 11, too. First, locate an HEIC file in File Explorer on your computer and double-click it. If you're asked which application you want to open it in, select \"Photos.\"",
+      "url": "https://www.howtogeek.com/345504/how-to-open-heic-files-on-windows-or-convert-them-to-jpeg/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How do I convert HEIC files to JPEGs in Windows?",
+      "snippet": "When I imported the photos to my Windows 10 PC as backup, the heic images can be opened. Is there any simple way in 2025 that let me easily convert heic files to jpg in Windows 10 PC? There are roughly 1000 photos from the iPhone so I am looking for a fast and reliable HEIC to JPG converter for Windows 10.",
+      "url": "https://techcommunity.microsoft.com/discussions/windows10space/how-do-i-convert-heic-files-to-jpegs-in-windows/4508209",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Convert HEIC to JPG on Windows (Plus iPhone & Mac)",
+      "snippet": "Convert HEIC photos to JPG on Windows 11 or 10 with 3 free methods, no paid software. Plus how to get JPGs straight from an iPhone or convert on a Mac.",
+      "url": "https://techjournal.org/convert-heic-to-jpg-windows",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Convert HEIC to JPG on Windows: 3 Simple Methods",
+      "snippet": "Do you have an HEIC image that you want to convert to JPG (or JPEG), but you're not sure how? HEIC is an alternative file format to JPG as it takes up less space, but it's not yet recognized by all computers and programs, though it is common on mobile phones, especially Apple's iPhone. In this article, we'll go over three ways to convert HEIC images to JPGs on Windows. Keep reading to learn more.",
+      "url": "https://www.wikihow.com/Convert-Heic-to-JPG-on-Windows",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Microsoft finally fixed one of Windows 11's most annoying photo ...",
+      "snippet": "Microsoft finally fixed one of Windows 11's most annoying photo problems Windows 11's redesigned Photos app can open, edit, and save HEIC images without prompting for extra extensions.",
+      "url": "https://www.neowin.net/news/microsoft-finally-fixed-one-of-windows-11s-most-annoying-photo-problems/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to convert HEIC to JPG on Windows — and stop your iPhone making ...",
+      "snippet": "Windows can read it once the right extension is installed, but browsers cannot read it at all. This guide covers why renaming the file to .jpg does nothing, the iPhone setting that stops HEIC files appearing in the first place, how to convert one file or a whole folder on Windows, and what online converters actually do with your photos.",
+      "url": "https://www.coding-now.com/en/guides/heic-to-jpg",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Just Rename a HEIC File to JPG? - heictoojpg.org",
+      "snippet": "Why Proper Conversion is the Only Real Solution To actually turn a HEIC file into a JPEG, convert it. Proper conversion decodes the HEIC image and re-encodes it as JPEG. This changes the data inside so the file carries the correct JPEG signature (FF D8 FF) and structure. After conversion, the file opens in any app that supports JPEG and every upload form accepts it.",
+      "url": "https://heictoojpg.org/articles/rename-heic-to-jpg",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Convert HEIC to JPG on Windows 11/10 (Every Method, Clearly ...",
+      "snippet": "With Automatic selected, when you plug your iPhone into a Windows PC and transfer photos via File Explorer or the Windows Photos import tool, iOS converts HEIC to JPG on the fly during transfer.",
+      "url": "https://techlasi.com/savvy/how-to-convert-heic-to-jpg-on-windows/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How To Change iPhone Photos From HEIC To JPG (2026)",
+      "snippet": "The setting does not convert photos you already took How to send an existing photo as a JPG How to convert a HEIC file to JPEG on the iPhone How to download JPG copies from iCloud.com",
+      "url": "https://thedroidguy.com/iphone-photos-heic-to-jpg-1289464",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "HEIC to JPG - FreeConvert.com",
+      "snippet": "Best HEIC to JPG converter. Convert HEIC to JPEG in the highest quality in seconds. Supports live mode (multi-image) HEIC files. Online & free.",
+      "url": "https://www.freeconvert.com/heic-to-jpg",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to convert HEIC to JPG | Adobe Acrobat",
+      "snippet": "Do you need to share an HEIC file? See why converting HEIC files to accessible formats like JPG is important. Learn how to convert HEIC to JPG on Mac, Windows, and beyond — plus get tips for streamlining image sharing with Adobe Acrobat.",
+      "url": "https://www.adobe.com/acrobat/resources/how-to-convert-heic-to-jpg.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How do you convert HEIC images to JPG? : r/techsupport - Reddit",
+      "snippet": "Converting HEIC images to JPG can be done using various methods, including online tools like heictojpg, and software on your computer like CopyTrans HEIC for Windows, and Coolmuster HEIC Converter, etc. You can also directly set it on your mobile phone. Hope this will be your help.",
+      "url": "https://www.reddit.com/r/techsupport/comments/1ddvfrk/how_do_you_convert_heic_images_to_jpg/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "iPhone HEIC Photo Rejected? Get a Real JPG | ilovephoto.in",
+      "snippet": "Quick answer iPhones save photos as HEIC by default, and most Indian portals accept only JPEG. Renaming a HEIC file to .jpg doesn't convert it. Open the photo in the converter in Safari and pick your form — the download is a real JPEG at the right size. For future photos, set Settings → Camera → Formats → Most Compatible, which makes the camera save JPEG.",
+      "url": "https://ilovephoto.in/blog/iphone-heic-photo-not-accepted.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_heic_rename.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T15:39:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.howtogeek.com/345504/how-to-open-heic-files-on-windows-or-convert-them-to-jpeg/",
+        "final_url": "https://www.howtogeek.com/345504/how-to-open-heic-files-on-windows-or-convert-them-to-jpeg/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 304651,
+        "ms": 688.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 34,
+        "text_chars": 7905,
+        "text_sha256": "1885d4f75fd9c6b1b469c81f217f6f6e037b52bbebda70ab03634a6cd654064f"
+      },
+      {
+        "rank": 1,
+        "url": "https://techcommunity.microsoft.com/discussions/windows10space/how-do-i-convert-heic-files-to-jpegs-in-windows/4508209",
+        "final_url": "https://techcommunity.microsoft.com/discussions/windows10space/how-do-i-convert-heic-files-to-jpegs-in-windows/4508209",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 5396.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 2,
+        "text_chars": 317304,
+        "text_sha256": "2d9a24d2f02a181ada833d4018cfa76811c0f7b411462c73044eb41d80b505df"
+      },
+      {
+        "rank": 2,
+        "url": "https://techjournal.org/convert-heic-to-jpg-windows",
+        "final_url": "https://techjournal.org/convert-heic-to-jpg-windows",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 144738,
+        "ms": 357.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 24,
+        "text_chars": 26709,
+        "text_sha256": "9c4cafa0f6e1868c7ce0d2aad29e3bc5b4b3b5bc01a6d5e6a2cb21047aae6967"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.wikihow.com/Convert-Heic-to-JPG-on-Windows",
+        "final_url": "https://www.wikihow.com/Convert-Heic-to-JPG-on-Windows",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 364.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 23,
+        "text_chars": 79445,
+        "text_sha256": "313823fcdc87ee5e5783be7f84a4fea75b845f52e90af2328e3045c63a012ae0"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.neowin.net/news/microsoft-finally-fixed-one-of-windows-11s-most-annoying-photo-problems/",
+        "final_url": "https://www.neowin.net/news/microsoft-finally-fixed-one-of-windows-11s-most-annoying-photo-problems/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5923,
+        "ms": 101.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://www.coding-now.com/en/guides/heic-to-jpg",
+        "final_url": "https://www.coding-now.com/en/guides/heic-to-jpg",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 155504,
+        "ms": 849.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 104204,
+        "text_sha256": "debb4960f842660af64de0308fff199eb55d1372a10cfabb538a3b96bd8e203b"
+      },
+      {
+        "rank": 6,
+        "url": "https://heictoojpg.org/articles/rename-heic-to-jpg",
+        "final_url": "https://heictoojpg.org/articles/rename-heic-to-jpg",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 16626,
+        "ms": 537.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 6355,
+        "text_sha256": "1a6db28830740c222b92417fce1e177471761571c14da2af2fb0f65c3091637a"
+      },
+      {
+        "rank": 7,
+        "url": "https://techlasi.com/savvy/how-to-convert-heic-to-jpg-on-windows/",
+        "final_url": "https://techlasi.com/savvy/how-to-convert-heic-to-jpg-on-windows/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 327494,
+        "ms": 1139.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 44502,
+        "text_sha256": "7475f9adc080ee8529c7c604503818672817624fa6af516783095da6016731b1"
+      }
+    ]
+  }
+}

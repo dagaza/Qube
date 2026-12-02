@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_multi_schengen_90_180",
+  "path": "general_web",
+  "category": "multi_question",
+  "description": "",
+  "query_raw": "@[tool:internet] I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?",
+  "query_clean": "I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?",
+  "retrieval_query": "I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?",
+  "standalone_question": "How are days counted under the Schengen 90/180 rule, and what happens if you overstay?",
+  "gold_subject": "Schengen 90/180-day rule",
+  "gold_facet": "day counting and overstay consequences",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T14:20:44+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?"
+    },
+    "standalone": {
+      "duckduckgo": "How are days counted under the Schengen 90/180 rule, and what happens if you overstay?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T13:30:39Z",
+      "search_text": "I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T13:40:39Z",
+      "search_text": "How are days counted under the Schengen 90/180 rule, and what happens if you overstay?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T13:30:39Z",
+      "search_text": "I have a few questions about the Schengen 90/180-day rule for a US passport holder: do the arrival and departure days both count as full days, does a weekend trip to London reset anything, and what actually happens if I overstay by two or three days?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T13:40:39Z",
+      "search_text": "How are days counted under the Schengen 90/180 rule, and what happens if you overstay?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Schengen 90/180 Rule Explained: How Your Days Are Counted",
+      "snippet": "How the Schengen 90/180 rule works: when days return, the 185-day yearly limit, which in/out patterns are safe and which countries count.",
+      "url": "https://www.schengenvisainfo.com/90-180-day-rule/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen 90/180 Rule 2026: How the Rolling Window Works",
+      "snippet": "You can stay 90 days in any rolling 180-day window across all 29 Schengen countries. How it is counted, with worked examples.",
+      "url": "https://schengentraveler.com/90-180-day-rule/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Schengen 90/180 rule explained — Passport Pilot",
+      "snippet": "A definitive, plain-English guide to the Schengen 90/180-day rule: the rolling window, how to count entry and exit days, edge cases, overstay consequences, ETIAS, and the official EU calculator.",
+      "url": "https://www.tarsoul.se/passport-pilot/guide/schengen-90-180-rule/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Schengen 90/180 Day Rule, Explained Properly (With Calculator)",
+      "snippet": "The 90/180 rule decoded: how the rolling window really works, why both entry and exit days count, what EES enforcement means for overstays, worked examples — and the free calculator that does the math.",
+      "url": "https://etiasanswers.com/schengen-90-180-rule/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen 90/180 Day Rule Explained — How It Actually Works (2026 Guide)",
+      "snippet": "The Schengen 90/180 rule explained step-by-step: how the rolling window works, common mistakes to avoid, and how to calculate your remaining days. Updated for 2026.",
+      "url": "https://schengencalculator.org/guide/90-180-rule/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Schengen 90/180 Day Rule Explained | NordicExpat",
+      "snippet": "How the Schengen 90-day limit is counted day by day, what does and does not count, two worked examples, and what the EU says happens if you overstay.",
+      "url": "https://nordicexpat.com/europe/schengen/schengen-90-180-rule-explained",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Schengen 90/180-Day Rule, Explained (With Examples)",
+      "snippet": "How the 90/180-day rule really works: the rolling window, why entry and exit days both count, and worked examples with real dates. Plain-English, independent.",
+      "url": "https://schengenclock.com/90-180-rule",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen 90/180 Rule With ETIAS: Track Your Days (2026)",
+      "snippet": "Master the ETIAS 90/180 day rule for 2026: how to count Schengen days, use the EU calculator and avoid overstay fines with EES automation.",
+      "url": "https://europe-visa.eu/blog/schengen-90-180-day-rule-with-etias-tracking-your-days-in-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Consequences of Overstaying the 90/180 Days Limit in the Schengen Area",
+      "snippet": "Overstayed your Schengen visa or the 90/180 rule? EES tracks everything. Entry bans, 5-year VIS records, visa refusals and deportation follow - even 1 day over.",
+      "url": "https://www.schengenvisainfo.com/consequences-of-overstaying/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen Overstay: Fines, Entry Bans and What to Do",
+      "snippet": "What happens if you overstay the Schengen 90/180 limit: entry bans up to five years, fines that vary by country, and why EES now catches it automatically.",
+      "url": "https://schengencounter.com/articles/schengen-overstay/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen Overstay Fines & Entry Bans in 2026 (Country Guide)",
+      "snippet": "Overstaying in the Schengen Area can lead to fines, entry bans, or administrative consequences depending on the country and the duration of the violation. With the introduction of the Entry/Exit System (EES), overstays are now recorded digitally, allowing authorities to assess compliance with the 90/180 day rule more accurately.",
+      "url": "https://www.visa-calculator.com/en/blog/schengen-overstay-consequences-guide",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen 90/180 Day Rule: How It Works and How to Calculate Your Stay",
+      "snippet": "Learn how the Schengen 90/180 day rule works. Understand the rolling 180-day period and calculate your remaining days before you travel.",
+      "url": "https://www.visa-calculator.com/en/blog/90-180-day-rule-schengen",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Schengen overstay penalties in 2026: what actually happens",
+      "snippet": "The Schengen Borders Code sets the short-stay rule: 90 days in any rolling 180-day period. Once that allowance is exhausted, the stay is no longer lawful as a short stay, and the enforcement framework shifts to return law rather than ordinary travel planning. The Return Directive is the core EU procedure layer.",
+      "url": "https://www.schengen90.app/en/schengen-overstay",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_multi_schengen_90_180.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T13:30:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.schengenvisainfo.com/90-180-day-rule/",
+        "final_url": "https://schengenvisainfo.com/90-180-day-rule/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 434384,
+        "ms": 442.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 28736,
+        "text_sha256": "5606cb8156fc82b78aabda23fdab23d74c2984a6ea013014b429f006c69de56c"
+      },
+      {
+        "rank": 1,
+        "url": "https://schengentraveler.com/90-180-day-rule/",
+        "final_url": "https://schengentraveler.com/90-180-day-rule/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 336269,
+        "ms": 1352.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 115197,
+        "text_sha256": "32552ddaac46146046ba65a9ba1777e601eb3d5f399d846d1a67cfc809c6c05e"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.tarsoul.se/passport-pilot/guide/schengen-90-180-rule/",
+        "final_url": "https://www.tarsoul.se/passport-pilot/guide/schengen-90-180-rule/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 31004,
+        "ms": 198.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 33,
+        "text_chars": 13464,
+        "text_sha256": "b8a2268b9969ab9c3b4155a3af0c347238ba2185c05e19d0f9b9ea87df6bc833"
+      },
+      {
+        "rank": 3,
+        "url": "https://etiasanswers.com/schengen-90-180-rule/",
+        "final_url": "https://etiasanswers.com/schengen-90-180-rule/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 20567,
+        "ms": 582.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 10929,
+        "text_sha256": "6e538c94fea9ad3e4772b98329d9500c63ec0e100d05a207f63e6e91bdef7f8b"
+      },
+      {
+        "rank": 4,
+        "url": "https://schengencalculator.org/guide/90-180-rule/",
+        "final_url": "https://schengencalculator.org/guide/90-180-rule/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 130510,
+        "ms": 528.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 81947,
+        "text_sha256": "315bb0aa667b9d24e2dac1681db7e1b75f9c0141fe21db3bbcfd18cbb529dc4b"
+      },
+      {
+        "rank": 5,
+        "url": "https://nordicexpat.com/europe/schengen/schengen-90-180-rule-explained",
+        "final_url": "https://nordicexpat.com/europe/schengen/schengen-90-180-rule-explained",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 135985,
+        "ms": 477.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 86344,
+        "text_sha256": "341897094f8e0e74e29cc6c74775c9f164e38ac8c94b9e1f706b205e865e8924"
+      },
+      {
+        "rank": 6,
+        "url": "https://schengenclock.com/90-180-rule",
+        "final_url": "https://schengenclock.com/90-180-rule",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 62559,
+        "ms": 775.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 45628,
+        "text_sha256": "bfb4e7eeb3cbfc9fab68d2c2a0d999b31b3c49ca91379a282dfcd1e5fe98720c"
+      },
+      {
+        "rank": 7,
+        "url": "https://europe-visa.eu/blog/schengen-90-180-day-rule-with-etias-tracking-your-days-in-2026/",
+        "final_url": "https://europe-visa.eu/blog/schengen-90-180-day-rule-with-etias-tracking-your-days-in-2026/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 206096,
+        "ms": 2409.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 29,
+        "text_chars": 19099,
+        "text_sha256": "e85ef1367ea4876d9408b2fc5ffd3f5982661069abb683b874b94d306c5cae6b"
+      }
+    ]
+  }
+}

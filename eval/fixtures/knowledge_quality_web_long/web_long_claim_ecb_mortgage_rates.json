@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_ecb_mortgage_rates",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "Recency-dependent: label against what the captured pages state.",
+  "query_raw": "@[tool:internet] A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?",
+  "query_clean": "A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?",
+  "retrieval_query": "A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?",
+  "standalone_question": "Did the ECB cut interest rates in autumn 2026, and how quickly do eurozone mortgage rates follow ECB cuts?",
+  "gold_subject": "European Central Bank interest rates",
+  "gold_facet": "autumn 2026 decision and pass-through to mortgage rates",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T18:09:12+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Did the ECB cut interest rates in autumn 2026, and how quickly do eurozone mortgage rates follow ECB cuts?"
+    },
+    "production": {
+      "duckduckgo": "A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T17:19:12Z",
+      "search_text": "Did the ECB cut interest rates in autumn 2026, and how quickly do eurozone mortgage rates follow ECB cuts?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T17:29:12Z",
+      "search_text": "A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T17:19:12Z",
+      "search_text": "Did the ECB cut interest rates in autumn 2026, and how quickly do eurozone mortgage rates follow ECB cuts?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T17:29:12Z",
+      "search_text": "A friend said the European Central Bank cut interest rates again this autumn and that mortgage rates in the eurozone will now fall quickly. Is that what happened, and how fast do banks usually pass rate cuts on to new mortgages?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Key ECB interest rates - European Central Bank",
+      "snippet": "Key ECB interest rates The Governing Council of the ECB sets the key interest rates for the euro area. These are as follows: Deposit facility: The rate on the deposit facility, which banks may use to make overnight deposits with the Eurosystem at a pre-set interest rate.",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB's final 2026 decision and the year in eurozone rates",
+      "snippet": "The ECB's deposit rate peaked at 4.0% in September 2023 — the highest level in the euro's 25-year history. Through 2026, the Governing Council cut rates at five meetings, bringing the deposit rate from 2.25% (start of 2026) to 1.75% by December. Eurozone inflation averaged 2.1% over 2026 — barely above the ECB's 2% target, a significant improvement from 5.4% in 2023. Eurozone GDP ...",
+      "url": "https://uniontoday.eu/economy/ecbs-final-2026-decision-and-the-year-in-eurozone-rates/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB Holds Rates at 2.50% as Lagarde Announces Departure",
+      "snippet": "Christine Lagarde's announcement that she will leave the ECB in February 2027 coincided with a critical monetary policy decision, as policymakers held interest rates at 2.50% despite debating another hike. The ECB interest rate decision in October 2026 came as eurozone inflation climbed to 3.8%, raising expectations of further tightening in December even as government bond yields increased ...",
+      "url": "https://www.ebc.com/forex/ecb-interest-rate-decision-october-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB Rate Cuts in 2026: What They Mean for Your Mortgage",
+      "snippet": "Short answer When the ECB cuts its deposit facility rate, mortgage borrowers cheer — but the transmission is uneven. Trackers move within months, fixes barely flinch and non-eurozone markets follow their own central bank. Here is how it actually works in 2026.",
+      "url": "https://euromortgage.pro/blog/ecb-rate-cuts-2026-what-they-mean-for-your-mortgage/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB cuts rates for the fourth time in 2026 — what comes next?",
+      "snippet": "The European Central Bank lowered its deposit rate by 25 basis points to 2.75% at its December meeting, completing a full 100 bp of easing in 2026. With euro-area inflation now at 2.3%, the debate shifts to the neutral rate.",
+      "url": "https://inflationtheguide.com/news/ecb-rate-cut-december-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB interest rate 2008-2026 | Statista",
+      "snippet": "In early 2025, the ECB cut interest rates almost on a monthly basis, signalling a significant shift in monetary policy compared to the previous years.",
+      "url": "https://www.statista.com/statistics/621489/fluctuation-of-fixed-rate-interest-rates-ecb/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Monetary policy decisions - European Central Bank",
+      "snippet": "The Governing Council today decided to lower the three key ECB interest rates by 25 basis points. Accordingly, the interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be decreased to 2.00%, 2.15% and 2.40% respectively, with effect from 11 June 2025.",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Is the ECB Done Cutting Interest Rates? | Morningstar Europe",
+      "snippet": "How Many More ECB Rate Cuts Does the Market Expect? Money markets are pricing in an implied rate of 1.852% at the end of 2026, essentially unchanged from Nov. 21's level. That means markets do not expect a 25 basis point rate cut. This aligns with the ECB's message that inflation is contained. Eurozone inflation stood at 2.1 % in October, and underlying measures remain consistent with the ...",
+      "url": "https://global.morningstar.com/en-eu/economy/is-ecb-done-cutting-rates-what-expect-2025-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PRESS CONFERENCE - European Central Bank",
+      "snippet": "The European Central Bank (ECB) is the central bank of the European Union countries which have adopted the euro. Our main task is to maintain price stability in the euro area and so preserve the purchasing power of the single currency.",
+      "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2025/html/ecb.is250605~f00a36ef2b.en.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Monetary policy decisions - European Central Bank",
+      "snippet": "The European Central Bank (ECB) is the central bank of the European Union countries which have adopted the euro. Our main task is to maintain price stability in the euro area and so preserve the purchasing power of the single currency.",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "European Central Bank News, ECB Rates & Euro Outlook",
+      "snippet": "Latest European Central Bank news and ECB policy analysis covering rate decisions, inflation guidance, eurozone growth and the implications for the Euro.",
+      "url": "https://www.exchangerates.org.uk/news/c/european-central-bank.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB interest rate forecast: Key interest rate & interest rate decision",
+      "snippet": "How are interest rates developing in the euro area, and what impact does monetary policy have on the euro? The Bank's chief economist analyses the decisions of the European Central Bank (ECB), the trends in inflation and economic growth, and provides an outlook on the next interest rate moves.",
+      "url": "https://www.vpbank.com/en/ecb-interest-rate-decisions",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB cuts interest rates again: Are mortgage loans the cheapest now?",
+      "snippet": "The central bank sets the interest rates at which commercial banks can borrow. When the ECB cuts rates, banks can pass on the cut by offering lower interest rates on loans, particularly mortgage ...",
+      "url": "https://www.fxstreet.com/analysis/lower-ecb-interest-rates-are-coming-will-mortgage-loans-become-cheaper-202506041327",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB cuts interest rates again to stimulate the eurozone",
+      "snippet": "The European Central Bank cut its key interest rate once again as a stimulus for the eurozone, as growth stagnates due to customers' worries over inflation and political turmoil in leading European economies like France and Germany. The ECB governance cut a quarter of the interest rate to 2.75%, the fourth cut in a row.",
+      "url": "https://www.europeaninterest.eu/ecb-cuts-interest-rates-again-to-stimulate-the-eurozone/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "ECB rate cut forecast: ECB rate cut outlook 2025: European Central Bank ...",
+      "snippet": "The European Central Bank (ECB) has already cut rates significantly between June 2024 and June 2025, lowering key interest rates by 200 basis points. The most recent cut was in June 2025 when rates were set to 2.15% for refinancing operations and 2.00% for the deposit facility.",
+      "url": "https://economictimes.indiatimes.com/news/international/us/ecb-to-cut-rates-twice-this-year-will-the-european-central-bank-really-slash-rates-twice-as-eu-debt-worries-grow/articleshow/125281438.cms",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_ecb_mortgage_rates.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T17:29:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2025/html/ecb.is250605~f00a36ef2b.en.html",
+        "final_url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2025/html/ecb.is250605~f00a36ef2b.en.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 141395,
+        "ms": 886.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 37337,
+        "text_sha256": "a84cf6ec43634b4541e25f1d3c17df96e1f64b4ff2007e183735e555d9c0be21"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html",
+        "final_url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 107516,
+        "ms": 693.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 6578,
+        "text_sha256": "4c938af77cd5b7fc07dfaac33917dda564694cba22bd5181c97fdc5aea0076ea"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.exchangerates.org.uk/news/c/european-central-bank.html",
+        "final_url": "https://www.exchangerates.org.uk/news/c/european-central-bank.html",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 6030,
+        "ms": 156.4,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://www.vpbank.com/en/ecb-interest-rate-decisions",
+        "final_url": "https://www.vpbank.com/en/ecb-interest-rate-decisions",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 105314,
+        "ms": 1324.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 19,
+        "text_chars": 13469,
+        "text_sha256": "31dcd95d237a8267cabe8a332fdff13ef67ed69d8f9517efd279388d048bb385"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.fxstreet.com/analysis/lower-ecb-interest-rates-are-coming-will-mortgage-loans-become-cheaper-202506041327",
+        "final_url": "https://www.fxstreet.com/analysis/lower-ecb-interest-rates-are-coming-will-mortgage-loans-become-cheaper-202506041327",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 914.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 277015,
+        "text_sha256": "4aae98e00be786035c0143733966281b7d779f4cfb2ff99a6e16c88030929559"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.europeaninterest.eu/ecb-cuts-interest-rates-again-to-stimulate-the-eurozone/",
+        "final_url": "https://www.europeaninterest.eu/ecb-cuts-interest-rates-again-to-stimulate-the-eurozone/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 1310.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 122094,
+        "text_sha256": "7d6b5d4db42c8240ed6f39281da42c34c1c742656816aec58ffdb6e759509f35"
+      },
+      {
+        "rank": 6,
+        "url": "https://economictimes.indiatimes.com/news/international/us/ecb-to-cut-rates-twice-this-year-will-the-european-central-bank-really-slash-rates-twice-as-eu-debt-worries-grow/articleshow/125281438.cms",
+        "final_url": "https://economictimes.indiatimes.com/news/international/us/ecb-to-cut-rates-twice-this-year-will-the-european-central-bank-really-slash-rates-twice-as-eu-debt-worries-grow/articleshow/125281438.cms",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 284789,
+        "ms": 957.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 56480,
+        "text_sha256": "c625bc669062fc2407be1921a9e141d441b22d04989d30d2a96df2354443417f"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.statista.com/statistics/621489/fluctuation-of-fixed-rate-interest-rates-ecb/",
+        "final_url": "https://www.statista.com/statistics/621489/fluctuation-of-fixed-rate-interest-rates-ecb/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 412139,
+        "ms": 309.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 5,
+        "text_chars": 73884,
+        "text_sha256": "20636661d1576bd39e50d9d07f4d22cd09ef2a4fefb5406dbd531c54996d5b92"
+      }
+    ]
+  }
+}

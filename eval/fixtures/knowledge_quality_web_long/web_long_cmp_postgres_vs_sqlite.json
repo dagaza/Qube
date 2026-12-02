@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_cmp_postgres_vs_sqlite",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?",
+  "query_clean": "I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?",
+  "retrieval_query": "I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?",
+  "standalone_question": "Should I use SQLite or PostgreSQL for a small web app with about 20 concurrent users?",
+  "gold_subject": "PostgreSQL vs SQLite",
+  "gold_facet": "small multi-user web app: concurrency and backups",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T12:14:32+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?"
+    },
+    "standalone": {
+      "duckduckgo": "Should I use SQLite or PostgreSQL for a small web app with about 20 concurrent users?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T11:24:18Z",
+      "search_text": "I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T11:34:18Z",
+      "search_text": "Should I use SQLite or PostgreSQL for a small web app with about 20 concurrent users?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T11:24:18Z",
+      "search_text": "I'm choosing between PostgreSQL and SQLite for a small internal web app that maybe twenty people will use at the same time, mostly reading and occasionally writing. Which one would you recommend and why, considering backups and concurrency?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T11:34:18Z",
+      "search_text": "Should I use SQLite or PostgreSQL for a small web app with about 20 concurrent users?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "SQLite vs PostgreSQL: A Detailed Comparison - DataCamp",
+      "snippet": "Explore the strengths, use cases, and performance differences between SQLite vs PostgreSQL. Discover which database system suits your project needs.",
+      "url": "https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: Choosing the Right Database",
+      "snippet": "SQLite vs PostgreSQL: Choosing the Right Database tags: database, sql, tutorial, programming tags: database, sql, tutorial, programming Imagine you're building a new web application, and you're faced with a crucial decision: choosing the right database to store your data. You've narrowed it down to two popular options: SQLite and PostgreSQL.",
+      "url": "https://dev.to/qingluan/sqlite-vs-postgresql-choosing-the-right-database-1fa1",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: choose your application database",
+      "snippet": "Compare SQLite vs PostgreSQL for application access, concurrent writes, migration, and backups, with a tested two-session example and practical hosting choices.",
+      "url": "https://www.hivenet.com/post/sqlite-vs-postgresql",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Postgres vs SQLite - Tinybird",
+      "snippet": "SQLite's single-writer constraint means concurrent writes queue up, and under high write load, throughput degrades. Any application with more than one writer, whether multiple application servers hitting the same database, background workers alongside a web server, or multiple users modifying shared data, needs Postgres.",
+      "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: Differences, Tested Examples and When to Use Each ...",
+      "snippet": "TLDR SQLite is a library inside your program, with the whole database in one file. PostgreSQL is a database server that many clients connect to. Choose SQLite when the database lives on the same machine as the code and writes can take turns. Choose PostgreSQL when several servers share the data and write to it at the same time.",
+      "url": "https://sqldocs.org/sqlite-vs-postgresql/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: Choose the Right Database for Your App",
+      "snippet": "SQLite and PostgreSQL are popular open-source options, but they have key differences you should understand before deciding between them. This comprehensive guide will compare SQLite and PostgreSQL across critical factors like performance, scalability, features, use cases, and more.",
+      "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PostgreSQL vs SQLite - Better Stack Community",
+      "snippet": "Learn the difference between PostgreSQL and SQLite, and when to choose a server database versus an embedded one for your application.",
+      "url": "https://betterstack.com/community/guides/databases/postgresql-vs-sqlite/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: Which Database Fits Your Project",
+      "snippet": "SQLite serializes every write through a single lock, while PostgreSQL uses multiversion concurrency control (MVCC) so writers and readers rarely block each other, according to PostgreSQL's own documentation. Get that one distinction right and the rest of the decision, hosting, backups, and how your app scales, mostly falls into place on its own.",
+      "url": "https://techdrifting.com/articles/sqlite-vs-postgresql-which-database-fits-your-project",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PostgreSQL vs SQLite | Which Relational Databases Wins In 2026? - SelectHub",
+      "snippet": "Bottom line: PostgreSQL and SQLite both speak SQL, but they target very different setups. Pick PostgreSQL when you're building a real application with concurrent users, complex queries, or growing data. Pick SQLite when you want a tiny, embedded database that ships with your app. PostgreSQL is a full client-server database with deep feature ...",
+      "url": "https://www.selecthub.com/relational-database-solutions/postgresql-vs-sqlite/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL for Small Web Apps: How to Choose",
+      "snippet": "For a small web app, the right database is usually the one that matches where your app runs and how it writes data—not the one with the longest feature list. SQLite is often a sensible choice when the application and database live together and writes are brief. PostgreSQL is usually a better fit when several app instances need shared data or the workload needs more simultaneous writes.",
+      "url": "https://superdevresources.com/sqlite-vs-postgresql-small-web-apps/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PostgreSQL vs SQLite: Choosing the Right Database for Your App",
+      "snippet": "PostgreSQL or SQLite — which should you choose? The direct answer: choose PostgreSQL when multiple users write data concurrently — SaaS apps, e-commerce, anything with user accounts — and choose SQLite when a single process owns the data: mobile apps, desktop software, embedded systems, edge runtimes, and prototypes.",
+      "url": "https://vulk.dev/blog/postgresql-vs-sqlite-choosing-the-right-database",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL: Which to Use and When SQLite Is Enough",
+      "snippet": "Pick SQLite for embedded, single-server and read-heavy apps. Pick PostgreSQL for concurrent writes, rich types and extensions like pgvector and PostGIS.",
+      "url": "https://devops-daily.com/comparisons/sqlite-vs-postgresql",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SQLite vs PostgreSQL (2026): An Honest Comparison With Our Own Benchmark",
+      "snippet": "SQLite vs PostgreSQL: On October 11, 2026 we tested both databases on identical 2 million rows. Reads, analytics, writes, concurrent writers, memory and the backup trap. All numbers and a clear decision guide.",
+      "url": "https://getmind.io/blog/sqlite-vs-postgresql/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_cmp_postgres_vs_sqlite.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T11:24:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison",
+        "final_url": "https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5893,
+        "ms": 143.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://dev.to/qingluan/sqlite-vs-postgresql-choosing-the-right-database-1fa1",
+        "final_url": "https://dev.to/qingluan/sqlite-vs-postgresql-choosing-the-right-database-1fa1",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 88540,
+        "ms": 258.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 12968,
+        "text_sha256": "bec88c6f8d45e191dd185371a42406a4ed31ba4e91ee774ca129facdbd96d980"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.hivenet.com/post/sqlite-vs-postgresql",
+        "final_url": "https://www.hivenet.com/post/sqlite-vs-postgresql",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 171132,
+        "ms": 816.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 10,
+        "text_chars": 27983,
+        "text_sha256": "8fbe2a60c7eec0d6fe6e27e802d3d5028f26b75ce907b3ae267abd9b24970c44"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+        "final_url": "https://www.tinybird.co/blog/postgres-vs-sqlite",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 323744,
+        "ms": 1483.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 128543,
+        "text_sha256": "94813da00119600437f10d6fbf899c952159ccbe62bfd7007b6244463b72acea"
+      },
+      {
+        "rank": 4,
+        "url": "https://sqldocs.org/sqlite-vs-postgresql/",
+        "final_url": "https://sqldocs.org/sqlite-vs-postgresql/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 227955,
+        "ms": 1303.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 38145,
+        "text_sha256": "1af07c8286ff5c3bdbbe61f405c21e4fb293decb3cf43d617887d74e7605f44f"
+      },
+      {
+        "rank": 5,
+        "url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+        "final_url": "https://dev.to/sqldocs/sqlite-vs-postgresql-choose-the-right-database-for-your-app-4hch",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 100539,
+        "ms": 195.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 20871,
+        "text_sha256": "ff2a26219b6845855116c6a080a5cbddd3ba9266237aa236a2f12eb0b80c9036"
+      },
+      {
+        "rank": 6,
+        "url": "https://betterstack.com/community/guides/databases/postgresql-vs-sqlite/",
+        "final_url": "https://betterstack.com/community/guides/databases/postgresql-vs-sqlite/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 250113,
+        "ms": 459.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 17800,
+        "text_sha256": "3d9788326385209a63caa5bc590b788e2c9ebd8c6a45d349e1dae2d78d179a3d"
+      },
+      {
+        "rank": 7,
+        "url": "https://techdrifting.com/articles/sqlite-vs-postgresql-which-database-fits-your-project",
+        "final_url": "https://techdrifting.com/articles/sqlite-vs-postgresql-which-database-fits-your-project",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 44286,
+        "ms": 326.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 15050,
+        "text_sha256": "162d7759b37709e30acde004174f9770c39d9c588375416d4c2d59bf6426d481"
+      }
+    ]
+  }
+}

@@ -1,0 +1,436 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_runner_outer_knee",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?",
+  "query_clean": "I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?",
+  "retrieval_query": "I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?",
+  "standalone_question": "What causes pain on the outside of the knee when running, and how is it treated?",
+  "gold_subject": "outer knee pain in runners",
+  "gold_facet": "likely cause and treatment",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T15:20:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "What causes pain on the outside of the knee when running, and how is it treated?"
+    },
+    "production": {
+      "duckduckgo": "I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T14:30:39Z",
+      "search_text": "What causes pain on the outside of the knee when running, and how is it treated?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T14:40:39Z",
+      "search_text": "I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T14:30:39Z",
+      "search_text": "What causes pain on the outside of the knee when running, and how is it treated?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T14:40:39Z",
+      "search_text": "I've been running about 25 km a week for a year and recently started getting a sharp pain on the outside of my knee after around 5 km, which goes away when I stop. I haven't changed my shoes. What is this likely to be, and how do people usually treat it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Lateral Knee Pain (Outside Of The Knee) - Symptoms, Treatment & Rehab",
+      "snippet": "Pain on the outside of the knee or lateral knee pain usually develops gradually over time, for example, Iliotibial band syndrome and Osteoarthritis. However, sudden onset acute injuries such as lateral knee sprain, or torn cartilage are also common in sport. Here we explain the common and not so common causes of lateral knee pain.",
+      "url": "https://www.sportsinjuryclinic.net/knee-pain/lateral-knee-pain",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pain on Outside of Knee (Lateral Knee Pain): What It Means",
+      "snippet": "Pain outside your knee is a common symptom. IT band syndrome, arthritis and sports injuries are some of the most common causes.",
+      "url": "https://my.clevelandclinic.org/health/symptoms/outside-lateral-knee-pain",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lateral (outer) knee pain: Symptoms, causes and treatment | Bupa UK",
+      "snippet": "Pain on the outer side of your knee can be caused by several different conditions. Read more about the symptoms of outer knee pain and how to treat itg.",
+      "url": "https://www.bupa.co.uk/health-information/knee-pain/outer-knee-pain",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Knee Pain From Running: Common Causes and Treatments",
+      "snippet": "If you experience outside knee pain while running, use this guide to identify the cause. Find treatments and exercises to reduce running knee pain.",
+      "url": "https://www.verywellfit.com/knee-pain-when-running-4134724",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Iliotibial band syndrome (ITBS): Causes and treatment | Bupa UK",
+      "snippet": "Iliotibial band (ITB) syndrome - also known as ITB friction syndrome - is an injury that causes knee pain. ITB syndrome is the most common cause of pain on the outside of the knee in runners, cyclists and other sports people.",
+      "url": "https://www.bupa.co.uk/health-information/knee-pain/ilio-tibial-band-itb-friction-syndrome",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "IT Band Syndrome: Why the Outside of Your Knee Hurts and How to Fix It",
+      "snippet": "IT band syndrome is one of the most frustrating running injuries. Here's what's actually causing the lateral knee pain and how to fix it for good.",
+      "url": "https://nexusphysicalrehab.com/blog/it-band-syndrome-knee-pain/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Iliotibial Band Syndrome - Johns Hopkins Medicine",
+      "snippet": "Iliotibial band syndrome (often called \"IT band syndrome\") is a medical condition that causes pain on the outside of the knee. It mostly commonly happens in athletes, especially distance runners, or those new to exercise.",
+      "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/iliotibial-band-syndrome",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Knee Pain After Running? 6 Common Causes + How To Fix Them",
+      "snippet": "Knee pain after running typically points to one of six culprits — runner knee (PFPS), IT band syndrome, patellar tendinopathy, meniscus issues, plica syndrome, or simple overuse. Identifying which you have is step one; rehab plus form correction handles 80% of cases without medical intervention. Knee pain after running is a common running injury.",
+      "url": "https://marathonhandbook.com/6-causes-of-knee-pain-after-running/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Knee pain and other running injuries - NHS",
+      "snippet": "Read about the most common running injuries, including runner's knee, knee pain, shin splints, heel pain, muscle strains and Achilles pain, and how to treat them at home.",
+      "url": "https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Knee pain after running: Common causes and how to manage it",
+      "snippet": "The common causes of knee pain after running and how to treat them Sports doctor, author and fitness instructor Dr Jordan Metzl talks us through the four main types of knee pain in runners.",
+      "url": "https://www.runnersworld.com/uk/health/injury/a773762/4-causes-of-knee-pain-and-how-to-fix-them/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "What Causes Knee Pain After Working Out? - Health",
+      "snippet": "Runner's knee, bursitis, and osteoarthritis commonly cause knee pain. Symptoms include stiffness and swelling that worsen with movement or pressure.",
+      "url": "https://www.health.com/fitness/knee-pain-exercise",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Knee Pain After Running: Causes, Fixes and When to Worry",
+      "snippet": "Knee pain after running? Discover the 6 most common causes, proven fixes, and exactly when to see a physio. Expert advice from a UK running coach with 20+ years experience.",
+      "url": "https://kinetic-revolution.com/knee-pain-after-running",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_runner_outer_knee.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T14:40:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://marathonhandbook.com/6-causes-of-knee-pain-after-running/",
+        "final_url": "https://marathonhandbook.com/6-causes-of-knee-pain-after-running/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 18313,
+        "ms": 106.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/",
+        "final_url": "https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 42541,
+        "ms": 600.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 34,
+        "text_chars": 7836,
+        "text_sha256": "2171540ca32f00cb824e6c42c05389e67442bd16dcffbd70d7c116093acd669c"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.runnersworld.com/uk/health/injury/a773762/4-causes-of-knee-pain-and-how-to-fix-them/",
+        "final_url": "https://www.runnersworld.com/uk/health/injury/a773762/4-causes-of-knee-pain-and-how-to-fix-them/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 343.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 130395,
+        "text_sha256": "326029b535d51745217ac132ae888133e23719e3b8bb9062aef92995e76235be"
+      },
+      {
+        "rank": 3,
+        "url": "https://my.clevelandclinic.org/health/symptoms/outside-lateral-knee-pain",
+        "final_url": "https://my.clevelandclinic.org/health/symptoms/outside-lateral-knee-pain",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 301077,
+        "ms": 433.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 188783,
+        "text_sha256": "f72b85303834685b04a41edf17a8b13455e042efa8250047156bdb02f2039060"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.health.com/fitness/knee-pain-exercise",
+        "final_url": "https://www.health.com/fitness/knee-pain-exercise",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 106.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://kinetic-revolution.com/knee-pain-after-running",
+        "final_url": "https://kinetic-revolution.com/knee-pain-after-running",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 253658,
+        "ms": 1134.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 60,
+        "text_chars": 88544,
+        "text_sha256": "6f7c6eeeb482000d7eace6af8b301f60ad93c504df112d77c42db8eb7bd56b9a"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.bupa.co.uk/health-information/knee-pain/outer-knee-pain",
+        "final_url": "https://www.bupa.co.uk/health-information/knee-pain/outer-knee-pain",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5659,
+        "ms": 157.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://www.verywellfit.com/knee-pain-when-running-4134724",
+        "final_url": "https://www.verywellfit.com/knee-pain-when-running-4134724",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 124.8,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,436 @@
+{
+  "schema_version": 2,
+  "id": "web_mid_bg_dishwasher_film",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?",
+  "query_clean": "My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?",
+  "retrieval_query": "My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?",
+  "standalone_question": "What causes a cloudy white film on glasses from the dishwasher?",
+  "gold_subject": "dishwasher",
+  "gold_facet": "cloudy white film on glasses",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T18:29:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?"
+    },
+    "standalone": {
+      "duckduckgo": "What causes a cloudy white film on glasses from the dishwasher?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T17:39:12Z",
+      "search_text": "My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T17:49:12Z",
+      "search_text": "What causes a cloudy white film on glasses from the dishwasher?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T17:39:12Z",
+      "search_text": "My dishwasher leaves a cloudy white film on glasses even though I use rinse aid. What usually causes that, and how do I fix it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T17:49:12Z",
+      "search_text": "What causes a cloudy white film on glasses from the dishwasher?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "How to Prevent Cloudy Glasses from the Dishwasher",
+      "snippet": "Cloudy glasses from the dishwasher commonly result from hard water or etching. Hard water can leave a film that soaking in vinegar may remove, whereas etching permanently alters the glass surface. Identifying the cause is essential to prevent future cloudiness.",
+      "url": "https://www.thespruce.com/cloudy-glasses-after-dishwasher-1900429",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "My dishwasher was leaving a cloudy film on glasses — here's the quick fix",
+      "snippet": "The common dishwasher mistake leaving a white film on your glasses (and the 1-cycle fix).",
+      "url": "https://www.tomsguide.com/home/my-dishwasher-was-leaving-a-cloudy-film-on-glasses-heres-the-quick-fix-that-cleared-them",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dishwasher Leaving Glasses Cloudy: Hard Water, Etching, and the Fix",
+      "snippet": "A dishwasher leaving glasses cloudy is usually depositing hard water minerals, leaving detergent residue because the water is below 120°F, or etching the glass when soft water meets too much detergent. Soak one glass in white vinegar for 5 minutes: if it clears, the cause is mineral film and rinse aid or a softener fixes it. If it stays cloudy, the glass is etched and cannot be restored.",
+      "url": "https://appliancejournal.com/dishwasher-leaving-glasses-cloudy/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dishwasher Leaving White Residue? Causes, Fixes, and Prevention",
+      "snippet": "If your dishwasher leaves behind a chalky white film, cloudy spots, or a residue on dishes, glasses, or inside the machine, you're not alone. This is one of the most common dishwasher complaints — and it usually comes down to water quality, detergent issues, or lack of maintenance.",
+      "url": "https://howtofixit.net/how-to-get-rid-of-the-white-residue-or-film-on-the-dishwasher/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "6 Reasons Your Dishwasher Is Leaving Your Glasses Cloudy",
+      "snippet": "To check, she recommends removing the film with vinegar or by hand-washing the glass with warm water and dish soap. If the film comes off, then you're dealing with hard water problems, which are usually easy to fix with rinse aids. If not, then your glasses might be etched, which means they have lots of tiny little scratches.",
+      "url": "https://www.realsimple.com/dishwasher-making-glasses-cloudy-11910099",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Clean Cloudy Glasses from the Dishwasher | Maytag",
+      "snippet": "Learn what causes drinking glasses to get cloudy, and how to get glasses foggy from the dishwasher clean and crystal clear again.",
+      "url": "https://www.maytag.com/blog/kitchen/how-to-clean-cloudy-foggy-glasses.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cloudy Glasses After the Dishwasher? Here's the Fix | Blueland",
+      "snippet": "Mineral buildup inside the dishwasher can keep redepositing on dishes even after you've fixed the load. If the problem is bigger than cloudy glasses (spots on plates, a musty smell, or dishes coming out gritty), it's worth working through our guide to fixing a dishwasher that isn't cleaning properly, since clogged filters and blocked spray arms ...",
+      "url": "https://www.blueland.com/articles/cloudy-glasses-after-dishwasher",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Real Reason Your Dishwasher Leaves White Spots On Glasses—And How ...",
+      "snippet": "From hard water to detergent mistakes, cleaning experts explain the real reasons your dishwasher leaves white spots—and how to get your glassware sparkling again.",
+      "url": "https://www.southernliving.com/dishwasher-white-spots-glasses-12034392",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Glasses Turn Cloudy—and How to Tell If They're Ruined",
+      "snippet": "Cloudy glasses aren't always fixable. Learn how to tell if the haze is caused by mineral buildup or permanent etching—and what to do next.",
+      "url": "https://www.marthastewart.com/why-glasses-get-cloudy-11936835",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Prevent and Clean Cloudy Glasses | Whirlpool",
+      "snippet": "How to help prevent and clean cloudy glasses Offering cloudy wine glasses to dinner guests can be frustrating, especially when you know they're clean. Discover how to clean cloudy drinking glasses before your next gathering—and find out how to prevent a milky film in the future—with the step-by-step guide below.",
+      "url": "https://www.whirlpool.com/blog/kitchen/how-to-clean-cloudy-glasses-from-dishwasher.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Are Glasses Cloudy After the Dishwasher? How to Fix Them - Dengarden",
+      "snippet": "Cloudy glasses after the dishwasher aren't always ruined. Learn what causes the white film, how to tell if it's permanent and how to restore clarity.",
+      "url": "https://dengarden.com/home-projects/why-are-glasses-cloudy-after-dishwasher",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3 Ways to Remove a Film from Glasses - wikiHow",
+      "snippet": "Sometimes glasses emerge from the dishwasher with an unsightly film. The most common cause is hard water, which leaves mineral stains on the dishes. This article also covers stubborn food stains and etching, a problem often mistaken for...",
+      "url": "https://www.wikihow.com/Remove-a-Film-from-Glasses",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_mid_bg_dishwasher_film.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T17:39:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.thespruce.com/cloudy-glasses-after-dishwasher-1900429",
+        "final_url": "https://www.thespruce.com/cloudy-glasses-after-dishwasher-1900429",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 127.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.tomsguide.com/home/my-dishwasher-was-leaving-a-cloudy-film-on-glasses-heres-the-quick-fix-that-cleared-them",
+        "final_url": "https://www.tomsguide.com/home/my-dishwasher-was-leaving-a-cloudy-film-on-glasses-heres-the-quick-fix-that-cleared-them",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 264.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": "8edabf6f6f9031592bcb0ecb9e5f4594059099124203f36f997c6a371e5669d6"
+      },
+      {
+        "rank": 2,
+        "url": "https://appliancejournal.com/dishwasher-leaving-glasses-cloudy/",
+        "final_url": "https://appliancejournal.com/dishwasher-leaving-glasses-cloudy/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 247312,
+        "ms": 1485.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 14850,
+        "text_sha256": "57765d7e821e78e9588dd4955691b73bd7eb9bbf271e5bc2a7a8539cc3d1015a"
+      },
+      {
+        "rank": 3,
+        "url": "https://howtofixit.net/how-to-get-rid-of-the-white-residue-or-film-on-the-dishwasher/",
+        "final_url": "https://howtofixit.net/how-to-get-rid-of-the-white-residue-or-film-on-the-dishwasher/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 421716,
+        "ms": 761.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 25,
+        "text_chars": 26596,
+        "text_sha256": "6e8f493feaeff21af033c193daed886f0a0c2faa19d9f9af40809b06e4593ac1"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.realsimple.com/dishwasher-making-glasses-cloudy-11910099",
+        "final_url": "https://www.realsimple.com/dishwasher-making-glasses-cloudy-11910099",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 95.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://www.maytag.com/blog/kitchen/how-to-clean-cloudy-foggy-glasses.html",
+        "final_url": null,
+        "ok": false,
+        "failure_reason": "timeout",
+        "error_type": null,
+        "status_code": null,
+        "tier": "http",
+        "total_bytes": 0,
+        "ms": 8448.8,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 6,
+        "url": "https://www.blueland.com/articles/cloudy-glasses-after-dishwasher",
+        "final_url": "https://www.blueland.com/articles/cloudy-glasses-after-dishwasher",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 419289,
+        "ms": 610.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 19,
+        "text_chars": 303540,
+        "text_sha256": "e8153ca2473be5d9bd1a0895b0ae2f21495693844844303d195468f15020a382"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.southernliving.com/dishwasher-white-spots-glasses-12034392",
+        "final_url": "https://www.southernliving.com/dishwasher-white-spots-glasses-12034392",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 94.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

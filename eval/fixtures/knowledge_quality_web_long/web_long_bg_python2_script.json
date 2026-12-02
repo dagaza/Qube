@@ -1,0 +1,444 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_python2_script",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?",
+  "query_clean": "I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?",
+  "retrieval_query": "I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?",
+  "standalone_question": "How do I convert a Python 2 script to Python 3?",
+  "gold_subject": "Python 2 to Python 3",
+  "gold_facet": "porting a script",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T17:09:17+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?"
+    },
+    "standalone": {
+      "duckduckgo": "How do I convert a Python 2 script to Python 3?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T16:19:12Z",
+      "search_text": "I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [
+        "kw:automated"
+      ],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T16:29:12Z",
+      "search_text": "How do I convert a Python 2 script to Python 3?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [
+        "kw:automated"
+      ],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T16:19:12Z",
+      "search_text": "I have an old Python 2 script at work that parses CSV files and writes a report, and IT says Python 2 will be removed from our servers next month. I don't really know Python. What is the least painful way to get it running on Python 3?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [
+        "kw:automated"
+      ],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T16:29:12Z",
+      "search_text": "How do I convert a Python 2 script to Python 3?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [
+        "kw:automated"
+      ],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "How to port Python 2 Code to Python 3",
+      "snippet": "How to port Python 2 Code to Python 3 ¶ Python 2 reached its official end-of-life at the start of 2020. This means that no new bug reports, fixes, or changes will be made to Python 2 - it's no longer supported: see PEP 373 and status of Python versions.",
+      "url": "https://docs.python.org/3/howto/pyporting.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Python 2.7 to 3.X Migration Guide: How to Port from Python 2 ... - STX Next",
+      "snippet": "Python 2 lost support on January 1, 2020. Read our guide on how to migrate your app from Python 2.7 to Python 3.6.",
+      "url": "https://www.stxnext.com/blog/python-3-migration-guide",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2to3 — Automated Python 2 to 3 code translation",
+      "snippet": "2to3 — Automated Python 2 to 3 code translation ¶ 2to3 is a Python program that reads Python 2.x source code and applies a series of fixers to transform it into valid Python 3.x code. The standard library contains a rich set of fixers that will handle almost all code. 2to3 supporting library lib2to3 is, however, a flexible and generic library, so it is possible to write your own fixers for ...",
+      "url": "https://docs.python.org/3.10/library/2to3.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migrating Python 2 to Python 3 at Scale in 2026",
+      "snippet": "The target moved. Supported Python versions in mid 2026 span 3.10 through 3.14, and Python 3.10 reaches end of life in October 2026. A migration finishing this year should land on Python 3.12 or later, which is far from the 3.4-era targets the old tooling assumed.",
+      "url": "https://blog.modelcode.ai/p/migrating-python-2-to-python-3-at",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Sunsetting Python 2 | Python.org",
+      "snippet": "If you don't have vendors or technical staff, then use \"Can I Use Python 3?\" to find out whether you depend on any software written in Python 2. To find out more about whether specific tools can work with Python 3, look at Python 2.7 Readiness, the Python 3 Statement, and Python 3 Readiness. I depend on some software written in Python 2.",
+      "url": "https://www.python.org/doc/sunset-python-2/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Modernize Legacy Python 2 Code Without Halting Feature Work",
+      "snippet": "How to modernize a legacy Python 2 codebase to Python 3 without freezing feature delivery in 2026. Strangler fig approach, toolkit, real timeline, and risks.",
+      "url": "https://acquaintsoft.com/blog/legacy-python-modernization",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Python 2 to Python 3 — migration guide · Versions.dev",
+      "snippet": "Python 2.7 is end-of-life, so this is a security-driven, high-risk migration. The mechanical changes (print, exception syntax, iteritems, xrange) are automatable; the unicode/bytes split is where the real work and risk live. Should you upgrade directly? Yes — there is no intermediate version. Move from 2.7 straight to a supported Python 3 (target 3.12), but do it on a branch with a green ...",
+      "url": "https://versions.dev/modernize/python/python-2-to-python-3",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Python 2 to Python 3: The Ultimate Migration Guide - Django Stars",
+      "snippet": "A key difference between Python 2 and Python 3 is that the standard library is much better organized in Python 3, the syntax was refined, and it has many out-of-the-box features available, such as asynchronous programming. In some cases, these factors provide up to 30% better performance with up to 15% lower resource consumption than Python 2. Because Python code often runs pretty workload ...",
+      "url": "https://djangostars.com/blog/python-2-to-python-3-migration/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to use 2to3 properly for python? - Stack Overflow",
+      "snippet": "To convert all python 2 files in a directory to 3, you simply could run $ C:\\Program Files\\Python\\Tools\\Scripts\\2to3.py -w -n. inside the directory that you want to translate. It would skip all the non .py files anyway, and convert the rest. note: remove the -n flag, if you want the backup file too.",
+      "url": "https://stackoverflow.com/questions/20458011/how-to-use-2to3-properly-for-python",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Converting your Python 2 code to Python 3 - HowtoForge",
+      "snippet": "Converting from Python 2 to Python 3 mostly Automatically While you can make all the changes to convert your python script from python 2 to python 3 by hand there is a tool that will do a lot of the heavy lifting for you. 2to3 is a package that is installable from the pip library and is also available as a separate package in many distributions ...",
+      "url": "https://www.howtoforge.com/converting-your-python-2-code-to-python-3/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Automate the Conversion from Python2 to Python3",
+      "snippet": "To convert this file from Python2 to Python3 open the terminal in the directory containing the file and type the below command. The Python file will now be converted to Python3.",
+      "url": "https://www.geeksforgeeks.org/python/automate-the-conversion-from-python2-to-python3/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Automate the Conversion from Python2 to Python3",
+      "snippet": "Module Renaming: Some modules have been renamed or reorganized in Python 3. The 2to3 tool updates these automatically, but you should double-check any external libraries that might need manual adjustments. Why Automate the Conversion? Efficiency: Automating the conversion from Python 2 to Python 3 saves time, especially for large projects.",
+      "url": "https://www.geeksforgeeks.org/videos/automate-the-conversion-from-python2-to-python3/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_python2_script.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T16:19:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://docs.python.org/3/howto/pyporting.html",
+        "final_url": "https://docs.python.org/3/howto/pyporting.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 15746,
+        "ms": 207.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 8,
+        "text_chars": 2579,
+        "text_sha256": "9057e87f5e79c0848194aae272c4a8c943823ea97ff73d4dda73aab0cabe1859"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.stxnext.com/blog/python-3-migration-guide",
+        "final_url": "https://www.stxnext.com/blog/python-3-migration-guide",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 95625,
+        "ms": 298.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 33,
+        "text_chars": 20969,
+        "text_sha256": "59a96582decd223639832030593a5d8a093efe35569b198190918fbc0d26590c"
+      },
+      {
+        "rank": 2,
+        "url": "https://docs.python.org/3.10/library/2to3.html",
+        "final_url": "https://docs.python.org/3.10/library/2to3.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 72358,
+        "ms": 208.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 12918,
+        "text_sha256": "353b880c98438ff6fe7c2be8c5f41484027e2c749ca210eb457b664b469feba6"
+      },
+      {
+        "rank": 3,
+        "url": "https://blog.modelcode.ai/p/migrating-python-2-to-python-3-at",
+        "final_url": "https://blog.modelcode.ai/p/migrating-python-2-to-python-3-at",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 117993,
+        "ms": 753.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 5,
+        "text_chars": 50049,
+        "text_sha256": "2958acee02b90ea66b5604e39bfabd922d0c5e9fe3256932ad35818964ac6416"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.python.org/doc/sunset-python-2/",
+        "final_url": "https://www.python.org/doc/sunset-python-2/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 38209,
+        "ms": 208.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 2,
+        "text_chars": 5668,
+        "text_sha256": "331d6bc3ede9679b08d6e7d7a33849e1a562e4c31eb944d3d4e75a34b001b342"
+      },
+      {
+        "rank": 5,
+        "url": "https://acquaintsoft.com/blog/legacy-python-modernization",
+        "final_url": "https://acquaintsoft.com/blog/legacy-python-modernization",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 1271.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 51,
+        "text_chars": 79126,
+        "text_sha256": "33a108a0a03b72e31acde30c256ebe37557d0d601f30a14e5450f206c70561bd"
+      },
+      {
+        "rank": 6,
+        "url": "https://versions.dev/modernize/python/python-2-to-python-3",
+        "final_url": "https://versions.dev/modernize/python/python-2-to-python-3",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 102691,
+        "ms": 388.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 71758,
+        "text_sha256": "cd7ed5f3cd3c57c33467bf19a1dcc5c3513a83a858549d98138892f86a539fcc"
+      },
+      {
+        "rank": 7,
+        "url": "https://djangostars.com/blog/python-2-to-python-3-migration/",
+        "final_url": "https://djangostars.com/blog/python-2-to-python-3-migration/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 263862,
+        "ms": 274.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 35777,
+        "text_sha256": "48a4c91592e7220d2d3de65f39f7910e1fc35f15d1c7d8c62e929a46acc65e97"
+      }
+    ]
+  }
+}

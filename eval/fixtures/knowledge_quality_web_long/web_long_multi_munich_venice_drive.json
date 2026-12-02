@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "id": "web_long_multi_munich_venice_drive",
+  "path": "general_web",
+  "category": "multi_question",
+  "description": "",
+  "query_raw": "@[tool:internet] My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?",
+  "query_clean": "My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?",
+  "retrieval_query": "My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?",
+  "standalone_question": "What winter tyre rules and tolls apply when driving from Munich to Venice through Austria in March?",
+  "gold_subject": "driving from Munich to Venice",
+  "gold_facet": "winter tyre rules and tolls or vignettes",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T10:54:31+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?"
+    },
+    "standalone": {
+      "duckduckgo": "What winter tyre rules and tolls apply when driving from Munich to Venice through Austria in March?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T10:04:18Z",
+      "search_text": "My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T10:14:18Z",
+      "search_text": "What winter tyre rules and tolls apply when driving from Munich to Venice through Austria in March?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T10:04:18Z",
+      "search_text": "My partner and I are driving a rented car from Munich to Venice in early March, and we're a bit worried about the mountain passes. Do we need winter tyres or snow chains on that route, and are there tolls or vignettes we have to buy in advance?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T10:14:18Z",
+      "search_text": "What winter tyre rules and tolls apply when driving from Munich to Venice through Austria in March?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Winter Driving Rental Cars: Snow Tires & Chains",
+      "snippet": "Winter Rentals: What Changes Driving a rental car in winter conditions introduces challenges that don't exist in warmer months — from legal requirements for winter tires and snow chains to dramatically different road conditions. Being prepared for winter driving is not just about safety; it's about avoiding fines, insurance voids, and the stress of being unprepared on a snowy mountain pass.",
+      "url": "https://mycarhirenow.com/pages/guides/winter-driving-rental-cars.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Munich to venice road trip | Travelbayz.com",
+      "snippet": "Comprehensive Guide to a Road Trip from Munich to Venice Embarking on a road journey from Munich, Germany, to Venice, Italy, offers an exceptional opportunity to experience diverse landscapes, rich cultures, and historic sites across Central Europe. This route spans approximately 500 kilometers (around 310 miles) and typically takes about 5 to 6 hours of driving time, depending on the chosen ...",
+      "url": "https://travelbayz.com/voyages/munich-to-venice-road-trip",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Munich to Venice Road Trip Guide: Best Stops & 3-Day Itinerary",
+      "snippet": "Plan your Munich to Venice drive with our complete guide covering route logistics, best stops, a 3-day itinerary, and whether this road trip is worth it.",
+      "url": "https://blog.wayro.ai/munich-venice-road-trip-guide-best-stops-3-day-itinerary",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Driving from Munich to Venice : r/AskAGerman - Reddit",
+      "snippet": "1- Munich, down to Neuschwanstein castle, Innsbruck south (and any other notable stops) down to Venice 2- Munich, Pragser Wildsee, down to Venice Both routes will take roughly the same amount of time but my conundrum, like my options, is twofold: 1- Which route is better in every respect? Or is there a 3rd route?",
+      "url": "https://www.reddit.com/r/AskAGerman/comments/187sdb6/driving_from_munich_to_venice/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Driving from Munich to Venice? : r/askitaly - Reddit",
+      "snippet": "However, if it's snowing heavily, it can still be covered in snow. Just be sure to have good winter tires and don't go if it's snowing heavily if you're not comfortable with winter driving. There is also a route via Tauernautobahn, A10, but it also goes up to 1340m so not really different from Brenner.",
+      "url": "https://www.reddit.com/r/askitaly/comments/187temz/driving_from_munich_to_venice/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Rick Steves' Europe Group | Hello there! Renting a car in Munich and ...",
+      "snippet": "We had to pay an extra 5€ a day renting from Karlsruhe to Munich with a visit through Switzerland. You'll also need the passes to drive on the freeways in Austria and Switzerland. You can buy a pass for 2 weeks for Austria but Switzerland you'll have to buy the whole year. It was 45 Swiss francs for the pass.",
+      "url": "https://www.facebook.com/groups/RickStevesEurope/posts/1863503627698585/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cross-border car rental in Europe: What to check - vipcars.com",
+      "snippet": "Taking a rental car across Europe? Know the supplier restrictions, extra fees, required documents, tolls, vignettes and driving rules before crossing borders. Planning a cross-border road trip in Europe? Learn how to choose the right rental, check route requirements, prepare documents, handle fees, road rules, and more.",
+      "url": "https://www.vipcars.com/guide/car-rental-tips/cross-border-car-rental-europe",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cross Border Driving in Europe: Rental Car Rules 2026",
+      "snippet": "A road trip from Romania into Hungary or from Budapest toward Austria, is exactly the kind of journey that makes Central and Eastern Europe so rewarding by car. Open highways, historic cities and scenic border crossings are all easier to experience at your own pace. Driving a rental car between countries in Europe is often possible, but cross-border car rental in Europe requires advance ...",
+      "url": "https://www.goworldtravel.com/europe-rental-car-borders-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Winter tyre rules in Europe 2026/2027: country by country",
+      "snippet": "Home 🇪🇺 Europe-wide · Journal Winter tyre rules in Europe 2026/2027: country by country Most of Europe does not set one national date. What matters is the road condition, the country and, in a few places, the calendar.",
+      "url": "https://www.travelinformation.eu/journal/winter-tires-europe-2026-2027/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Compulsory use of winter tyres - oesterreich.gv.at",
+      "snippet": "The requirement to fit winter tyres only applies to cars and lorries weighing up to 3.5 t in wintry conditions, and they must only be fitted when the vehicle is actually being driven. The requirement to fit winter tyres to cars has recently been extended to cover small, four-wheeled vehicles built using an enclosed closed, cabin-like design (also known as microcars).",
+      "url": "https://www.oesterreich.gv.at/en/themen/mobilitaet/kfz/10/2/Seite.063100",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Winter Tyres Europe: The Full Country-by-Country Rules",
+      "snippet": "Winter tyre rules change at every European border. See the six legal regimes by country, whether studs are legal, and what happens to foreign license plates.",
+      "url": "https://vignetim.com/blog/winter-tyre-rules-europe",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Winter tyres required in Europe: country-by-country overview",
+      "snippet": "Winter tyre rules vary widely by country: a fixed date range, only during winter conditions, or no legal requirement at all. Full overview for Austria, Germany, France, Croatia and more.",
+      "url": "https://www.vignetcheck.com/en/blog/winter-tyres-required-europe-overview",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Winter Tires in Europe 2026 — Requirements by Country, Chains & Studs ...",
+      "snippet": "Complete guide to winter tires in Europe: mandatory requirements in 30+ countries, 3PMSF and M+S markings, snow chains, studded tires, fines and practical tips.",
+      "url": "https://nakordoni.eu/en/for_car_drivers/winter_tires",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Driving from Munich: Bavaria Roads, Austria Vignettes, Swiss Tolls, and ...",
+      "snippet": "Winter: Germany uses a situational winter-tyre rule; winter-capable tyres must meet the Alpine-symbol requirement when winter road conditions apply. Austria / Switzerland: check toll products, rental permission, roaming, and local access rules before the border. If you are still deciding whether to rent a car, start with Renting a Car in Munich.",
+      "url": "https://munichajussi.com/driving-from-munich-bavaria-border-trips/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Driving in winter - oesterreich.gv.at",
+      "snippet": "Compulsory use of winter tyres Requirement to carry snow chains Spike tyres Removal of ice and snow from motor vehicles Snowed-in traffic signs and road markings Snow removal and gritting Up-to-date information on driving in winter, winter tyres, snow chains, spike tyres, snow removal and gritting etc.",
+      "url": "https://www.oesterreich.gv.at/en/themen/mobilitaet/kfz/10/2",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Winter Tyres in Europe 2026: Rules for Drivers",
+      "snippet": "For drivers from outside the EU, the practical questions are what to fit, when, and where the rules typically bite. TL;DR: Germany runs a situational law (fit M+S or 3PMSF tyres in snow). Austria demands winter tyres in wintry conditions between 1 November and 15 April. France's Loi Montagne covers 1 November to 31 March in many mountain areas.",
+      "url": "https://europe-visa.eu/blog/winter-tyres-in-europe-2026-rules/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_multi_munich_venice_drive.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T10:04:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://mycarhirenow.com/pages/guides/winter-driving-rental-cars.html",
+        "final_url": "https://mycarhirenow.com/pages/guides/winter-driving-rental-cars.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 19808,
+        "ms": 290.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 15,
+        "text_chars": 6212,
+        "text_sha256": "2a7c6798c69182674d4b9e19b08bbbc0f9307527ad769e8c51024229a46b43e4"
+      },
+      {
+        "rank": 1,
+        "url": "https://travelbayz.com/voyages/munich-to-venice-road-trip",
+        "final_url": null,
+        "ok": false,
+        "failure_reason": "timeout",
+        "error_type": null,
+        "status_code": null,
+        "tier": "http",
+        "total_bytes": 0,
+        "ms": 16934.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://blog.wayro.ai/munich-venice-road-trip-guide-best-stops-3-day-itinerary",
+        "final_url": "https://blog.wayro.ai/munich-venice-road-trip-guide-best-stops-3-day-itinerary",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 31344,
+        "ms": 345.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 9,
+        "text_chars": 17697,
+        "text_sha256": "126e685fe13cda0f909b27a8082b86d03b6e362038f2cba013dc347603822572"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.reddit.com/r/AskAGerman/comments/187sdb6/driving_from_munich_to_venice/",
+        "final_url": "https://www.reddit.com/r/AskAGerman/comments/187sdb6/driving_from_munich_to_venice/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8457,
+        "ms": 165.1,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://www.reddit.com/r/askitaly/comments/187temz/driving_from_munich_to_venice/",
+        "final_url": "https://www.reddit.com/r/askitaly/comments/187temz/driving_from_munich_to_venice/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8455,
+        "ms": 86.5,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://www.facebook.com/groups/RickStevesEurope/posts/1863503627698585/",
+        "final_url": "https://www.facebook.com/groups/RickStevesEurope/posts/1863503627698585/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 890.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": "0d1076e71f6f9c9a8348a289ab9c9c245db51c30bbb7f09c7eafca4be82f3ca9"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.vipcars.com/guide/car-rental-tips/cross-border-car-rental-europe",
+        "final_url": "https://www.vipcars.com/guide/car-rental-tips/cross-border-car-rental-europe",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 219864,
+        "ms": 422.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 209,
+        "text_chars": 41777,
+        "text_sha256": "a2c207236f2c310a49370efc2bc69509a704411a504cc272efc247bb443d3846"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.goworldtravel.com/europe-rental-car-borders-2026/",
+        "final_url": "https://www.goworldtravel.com/europe-rental-car-borders-2026/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 214.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 21,
+        "text_chars": 22762,
+        "text_sha256": "8c54a673a8e8fd82aa82160374a2ee467922e07e9d00e0a892536f011fe2f4a0"
+      }
+    ]
+  }
+}

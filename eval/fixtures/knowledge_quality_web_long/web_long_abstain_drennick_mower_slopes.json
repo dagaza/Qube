@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "id": "web_long_abstain_drennick_mower_slopes",
+  "path": "general_web",
+  "category": "abstain",
+  "description": "Fictional product: no source can answer; expect abstention.",
+  "query_raw": "@[tool:internet] I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?",
+  "query_clean": "I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?",
+  "retrieval_query": "I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?",
+  "standalone_question": "Can the Drennick MX-40 robot mower handle slopes over 20 percent and wet grass?",
+  "gold_subject": "Drennick MX-40 robot lawn mower",
+  "gold_facet": "slopes and wet grass",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T16:49:13+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Can the Drennick MX-40 robot mower handle slopes over 20 percent and wet grass?"
+    },
+    "production": {
+      "duckduckgo": "I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T15:59:12Z",
+      "search_text": "Can the Drennick MX-40 robot mower handle slopes over 20 percent and wet grass?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T16:09:12Z",
+      "search_text": "I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T15:59:12Z",
+      "search_text": "Can the Drennick MX-40 robot mower handle slopes over 20 percent and wet grass?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T16:09:12Z",
+      "search_text": "I've heard that the Drennick MX-40 robot lawn mower can't handle slopes steeper than 20 percent and gets stuck on wet grass in the mornings. Is that true, and is there a setting in its app that helps with either problem?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Shop Best Robot Mower For Steep Slopes - Amazon.com Official Site",
+      "snippet": "Get deals and low prices on Best Robot Mower For Steep Slopes in Lawn & Garden Store on Amazon. Browse & discover thousands of brands. Read customer reviews & find best sellers",
+      "url": "https://duckduckgo.com/y.js?ad_domain=amazon.com&amp;ad_provider=bingv7aa&amp;ad_type=txad&amp;click_metadata=cbRPHqNcTm6vM7xWTHjEMX7Dc9y0JDG6872s85oC%2DeO%2DccbKivquMQ8JxsICFhc9xCFFbjWgQ95U6DOtGi12IeZEOPE4R69CeFyb_i5XxtzQczevsOUaT%2DcMnHKELp0MxakK9G_619rcwGyCyeCDsb4zCf3k9O81mGjmSrsdg80.RTt0lOsXBb3_jCfhMwDLIg&amp;rut=dfc11c662e81602b557dbcca6c1b5c91a6092a441057911525257a0ccd574ce7&amp;u3=https%3A%2F%2Fwww.bing.com%2Faclick%3Fld%3De8VZZml3u6nsfx%2DyQNEVYPOzVUCUzf29L08ebef0NPytZOkNBWfsbN4lsShJR0TGIrc0M2NzYxcOS90KF0lz5c7q%2D8etiJ4QqPFbrbeDWN%2D1SmuUvUZoSZkBVt6njrXWZFPMlJK6MU6VXcgsyJEN_gg8dk759Io3ZhfrFhmqVwjxn7MO_gGKjUC8d36L0SX4cuGUWHj7PqoBFzT3fyLsLziAokmOY%26u%3DaHR0cHMlM2ElMmYlMmZ3d3cuYW1hem9uLmNvbSUyZnMlMmYlM2ZpZSUzZFVURjglMjZrZXl3b3JkcyUzZGJlc3QlMmJyb2JvdCUyYm1vd2VyJTJiZm9yJTJic3RlZXAlMmJzbG9wZXMlMjZpbmRleCUzZGFwcyUyNnRhZyUzZHR4dHN0ZGJnZHQtMjAlMjZyZWYlM2RwZF9zbF81ejM2ejY5bGoxX3AlMjZhZGdycGlkJTNkMTIyNzA1NjI3NjcwMDM4NiUyNmh2YWRpZCUzZDc2NjkxMTU4ODc2NDA4JTI2aHZuZXR3JTNkcyUyNmh2cW10JTNkcCUyNmh2Ym10JTNkYnAlMjZodmRldiUzZGMlMjZodmxvY2ludCUzZCUyNmh2bG9jcGh5JTNkMjUzMDMwJTI2aHZ0YXJnaWQlM2Rrd2QtNzY2OTE0NTk4MzM5NjElM2Fsb2MtNTMlMjZoeWRhZGNyJTNkMjM2NDJfMTM1OTk3NDclMjZtY2lkJTNkOTI5MTYzNjY4YzhmMzdlOGJmOGY2ZTY1YjRkM2Q5MDUlMjZsYW5ndWFnZSUzZGVuX1VTJTI2bXNjbGtpZCUzZDE0MWE0MGQ2MjVlZTE5ZjU5ZmEyMmJjNjY1YmU1ZDAy%26rlid%3D141a40d625ee19f59fa22bc665be5d02&amp;vqd=4-116883754768143040943737649425430386582&amp;iurl=%7B1%7DIG%3D84B1CABDD6E1404EA857726EFFDB55E7%26CID%3D35D826525D6B62FB27313E715C826330%26ID%3DDevEx%2C5037.1",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Robotic Mower Performance on Slopes: A 2026 Guide",
+      "snippet": "Robotic Mower Slope Rating: What Specs Actually Tell You Most spec sheets list maximum slope angle without disclosing test conditions. Robotic mower ratings are typically tested on dry, flat-bladed grass over compacted soil. Actual performance varies based on grass type, moisture, mowing direction, and weight distribution. Climbing capacity vs. side-hill stability are separate challenges. A ...",
+      "url": "https://outdoorpowergrill.com/blogs/news/robotic-mower-performance-on-slopes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Robot Lawn Mowers for Slopes | RoboMowerIndex",
+      "snippet": "Choose a robot mower for hills by measuring grade correctly and comparing traction, drive layout, wet-grass limits, edge safety, and slope ratings.",
+      "url": "https://robomowerindex.app/guides/robot-mowers-for-slopes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ultimate Guide to Robot Mowers for Hills (2026)",
+      "snippet": "Ultimate 2026 guide to robot mowers for hills: which AWD and tracked models truly conquer 35-100% slopes on 0.25-2+ acre yards. In-depth slope charts, real tests, ROI math, and buyer checklists help time-poor homeowners and property managers eliminate weekend labor and safety risks.",
+      "url": "https://steepterrainmowers.com/robot-mowers-for-hills/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Robot Lawn Mowers Handle Slopes? Gradient, Traction and Site ...",
+      "snippet": "Yes—many robot lawn mowers can handle slopes, but only within the limits of the exact model, the exact part of the site and the conditions covered by its documentation. A maximum climbing figure is not a promise that the mower can safely cut every hill, turn at every edge, cross wet grass and return to its dock without intervention. The first check is the unit. A 40% slope is about 21.8 ...",
+      "url": "https://worldcleanbiz.com/blog/can-robot-lawn-mowers-handle-slopes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What Slope Can Robot Mowers Handle? The Truth About Robot Mower Slope ...",
+      "snippet": "The Truth About Robot Mower Slope Percentage If you've spent one too many weekends clinging to a riding mower on a hill, white-knuckling the steering wheel while praying the machine doesn't tip over, you've probably looked into robot mower alternatives. The marketing promises sound tempting: \"Handles 45% slopes!\" \"Conquers 80% ...",
+      "url": "https://steepterrainmowers.com/robot-mower-slope-percentage/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Best Robotic Mowers for Slopes and Hills (2026 Guide) | SmartYard",
+      "snippet": "Looking for the best robotic mowers for slopes and hills lawns? Compare Kress, Husqvarna, and Segway robotic mowers by slope rating, AWD vs. 4WD traction, navigation technology, and property size to choose the right model for your terrain. Expert guidance from SmartYard.",
+      "url": "https://smartyardnw.com/best-robotic-mowers-for-slopes-and-hills/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Do Robot Mowers Work on Slopes and Hills? | Zippy Lawnz",
+      "snippet": "Yes — modern all-wheel-drive robot mowers handle brutal slopes. We break down a field test where a robot climbs an 84% grade (40°) and clears 2-inch obstacles.",
+      "url": "https://zippylawnz.us/learn/do-robot-mowers-work-on-slopes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Slope Performance is a Critical | Overview",
+      "snippet": "Why Slope Performance is a Critical Metric Understanding a mower's ability to handle slopes is fundamental to selecting the right model for your property. This capability directly impacts safety, cutting quality, and the longevity of the machine itself. Understanding Slope Gradients Slopes are quantified using two primary measurements: degrees and percentage grade. The percentage grade ...",
+      "url": "https://sunseekertech.com/global/blog/can-robotic-lawn-mowers-handle-slopes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Robot Lawn Mowers Handle Hills and Uneven Terrain?",
+      "snippet": "How Well Do Robot Mowers Work on Hills? Most robot mowers can handle inclines, but how steep depends on the model. Some basic models can only manage gentle slopes, around 15-20%. Higher-end mowers, though, can tackle steep slopes of 40-50% (around 22-27 degrees).",
+      "url": "https://homelivinghandbook.com/do-robot-mowers-work-on-steep-uneven-terrain",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Best Lawn Mower for Hills and Steep Slopes in 2026",
+      "snippet": "Best lawn mower for hills explained by slope type, traction performance, and real-world stability. Compare riding tractors, zero-turn mowers, walk-behind options, and robotic AWD systems for safe hillside mowing.",
+      "url": "https://us.mammotion.com/blogs/news/best-lawn-mower-for-hills",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mowing large (10 acre) property. : r/automower - Reddit",
+      "snippet": "The robot runs daily, cutting only a little of at a time and the lawn stays manicured with no visible clippings. The temptation with the GPS-RTK units is to run the robot less, but then there are clippings.",
+      "url": "https://www.reddit.com/r/automower/comments/175gf2m/mowing_large_10_acre_property/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Troubleshooting Lawn Mower Problems & How to Fix Them",
+      "snippet": "Tired of feeling helpless when something goes wrong with your lawn mower? Learn gas and electric lawn mower troubleshooting for these common problems.",
+      "url": "https://www.familyhandyman.com/list/lawn-mower-troubleshooting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Best Robot Lawn Mowers We've Tested for 2026 | PCMag",
+      "snippet": "The top robot lawn mowers we've tested will free you from pushing a noisy, gas-powered machine around the yard every weekend.",
+      "url": "https://www.pcmag.com/picks/the-best-robot-lawn-mowers",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Segway Navimow i215 review: The robot mower that makes setup simple",
+      "snippet": "The Navimow i215 makes robot mowing feel practical for real-world yards, not just perfect rectangles of grass. It's pricey, but the wire-free setup and confident navigation justify the cost for ...",
+      "url": "https://www.pcworld.com/article/3188114/navimow-i215-review.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Best Robot Lawn Mowers | Reviews by Wirecutter",
+      "snippet": "The camera-based obstacle avoidance accurately steered the mower around trees, bushes, and yard detritus. And this mower has front-wheel drive, so it managed rough patches without getting stuck.",
+      "url": "https://www.nytimes.com/wirecutter/reviews/best-robot-lawn-mower/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_abstain_drennick_mower_slopes.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T16:09:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://sunseekertech.com/global/blog/can-robotic-lawn-mowers-handle-slopes",
+        "final_url": "https://sunseekertech.com/global/blog/can-robotic-lawn-mowers-handle-slopes",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 144073,
+        "ms": 517.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 25,
+        "text_chars": 11294,
+        "text_sha256": "6ecaef6da7f664fac10a2a9f81630c5c7eca7faa2cb2ef402f7d91cadeacb9a0"
+      },
+      {
+        "rank": 1,
+        "url": "https://homelivinghandbook.com/do-robot-mowers-work-on-steep-uneven-terrain",
+        "final_url": "https://homelivinghandbook.com/do-robot-mowers-work-on-steep-uneven-terrain",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 52408,
+        "ms": 1181.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 15,
+        "text_chars": 7932,
+        "text_sha256": "45b66262ff90320281fd3624372123e8410bc9914307ea8dea5d6fd7bea1d8aa"
+      },
+      {
+        "rank": 2,
+        "url": "https://us.mammotion.com/blogs/news/best-lawn-mower-for-hills",
+        "final_url": "https://us.mammotion.com/blogs/news/best-lawn-mower-for-hills",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 641.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 40,
+        "text_chars": 21092,
+        "text_sha256": "58d7748e9bfe18772fb87a9f304d0aa7cc57b37957dbe1ff85a779f75964dbb0"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.reddit.com/r/automower/comments/175gf2m/mowing_large_10_acre_property/",
+        "final_url": "https://www.reddit.com/r/automower/comments/175gf2m/mowing_large_10_acre_property/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8456,
+        "ms": 159.4,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://www.familyhandyman.com/list/lawn-mower-troubleshooting/",
+        "final_url": "https://www.familyhandyman.com/list/lawn-mower-troubleshooting/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 246.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 16251,
+        "text_sha256": "12ebc882a98ce08320811314f43e4f7fb39a8ca37b6a676916375c357c991f17"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.pcmag.com/picks/the-best-robot-lawn-mowers",
+        "final_url": "https://www.pcmag.com/picks/the-best-robot-lawn-mowers",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5710,
+        "ms": 102.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 6,
+        "url": "https://www.pcworld.com/article/3188114/navimow-i215-review.html",
+        "final_url": "https://www.pcworld.com/article/3188114/navimow-i215-review.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 327645,
+        "ms": 1261.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 23,
+        "text_chars": 35581,
+        "text_sha256": "a381b5df5b5619c8d9e65aa634b94947eed9640d2b725c20148413c4db8aeffa"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.nytimes.com/wirecutter/reviews/best-robot-lawn-mower/",
+        "final_url": "https://www.nytimes.com/wirecutter/reviews/best-robot-lawn-mower/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 767,
+        "ms": 251.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

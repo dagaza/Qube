@@ -7,15 +7,22 @@ first failed search (D106). With ``--pages-dir`` it reads the production pool's
 pages with production's fetcher and extractor into a store that stays out of
 the repo; the fixture keeps per-page metadata only (D107). No test here makes a
 live call: discovery and page fetches are fakes, and the pages are synthetic.
+
+The 30 fixtures were captured live on 2026-12-02 in three sessions (D106,
+D109): 60 DuckDuckGo searches, none blocked. Every row was labelled blind (D3)
+by the model, with S2's rubric and D94. ``kq_s42_web_long_*`` hold the replays
+(``--pool-mode widened``), each arm with its own wording.
 """
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -397,6 +404,223 @@ class PageRecordTests(unittest.TestCase):
     def test_the_page_store_is_ignored_by_git(self) -> None:
         lines = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
         self.assertIn("eval/fixtures/knowledge_quality_web_long/pages/", lines)
+
+
+# (relevant, partial, irrelevant) per fixture, every candidate of both arms.
+LABELS = {
+    "web_long_claude_code_api_vs_subscription": (9, 5, 0),
+    "web_long_claim_iphone_overnight_charging": (13, 0, 1),
+    "web_long_claim_cast_iron_soap": (14, 1, 0),
+    "web_long_claim_great_wall_space": (12, 0, 0),
+    "web_long_claim_germany_car_kit": (9, 1, 0),
+    "web_long_claim_heic_rename": (3, 10, 0),
+    "web_long_claim_ecb_mortgage_rates": (6, 9, 0),
+    "web_mid_claim_ev_charge_full": (9, 2, 0),
+    "web_long_bg_water_softener_restart": (9, 7, 0),
+    "web_long_bg_wifi_evening_drops": (8, 2, 0),
+    "web_long_bg_sourdough_dense": (13, 0, 0),
+    "web_long_bg_runner_outer_knee": (7, 5, 0),
+    "web_long_bg_python2_script": (9, 3, 0),
+    "web_long_bg_cup_flour_grams": (15, 1, 0),
+    "web_long_bg_github_ssh_publickey": (9, 1, 0),
+    "web_mid_bg_dishwasher_film": (12, 0, 0),
+    "web_long_cmp_phev_vs_ev": (6, 2, 8),
+    "web_long_cmp_postgres_vs_sqlite": (9, 4, 0),
+    "web_long_cmp_mortgage_vs_index_fund": (14, 1, 0),
+    "web_long_cmp_kindle_vs_kobo": (9, 2, 0),
+    "web_long_cmp_heat_pump_vs_gas_boiler": (11, 2, 0),
+    "web_mid_cmp_travel_insurance": (11, 1, 0),
+    "web_long_multi_munich_venice_drive": (4, 11, 1),
+    "web_long_multi_schengen_90_180": (13, 0, 0),
+    "web_long_multi_espresso_descale": (15, 0, 0),
+    "web_long_multi_backyard_chickens_england": (12, 0, 0),
+    "web_long_abstain_veltrona_k7_firmware": (0, 0, 15),
+    "web_long_abstain_pellingham_festival": (0, 0, 13),
+    "web_long_abstain_quorvel_notes_sync": (0, 0, 15),
+    "web_long_abstain_drennick_mower_slopes": (0, 0, 16),
+}
+BASELINES = ROOT / "eval" / "retrieval_corpus" / "baselines"
+PAGES = ROOT / "eval" / "fixtures" / "knowledge_quality_web_long" / "pages"
+# A page row is metadata: no title, section or text field (D107).
+PAGE_ROW_KEYS = {
+    "rank", "url", "final_url", "ok", "failure_reason", "error_type", "status_code", "tier", "total_bytes",
+    "ms", "extractor", "extractor_version", "sections", "text_chars", "text_sha256",
+}
+
+
+class _Captured(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.entries = json.loads(CORPUS.read_text(encoding="utf-8"))["queries"]
+        cls.fixtures = {e["id"]: qe.load_json(e["fixture"]) for e in cls.entries}
+
+    @staticmethod
+    def _run(name: str) -> dict:
+        return json.loads((BASELINES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class CapturedSetTests(_Captured):
+    def test_every_case_holds_both_arms_from_duckduckgo(self) -> None:
+        self.assertEqual(set(self.fixtures), set(LABELS))
+        for fid, fx in self.fixtures.items():
+            with self.subTest(fixture=fid):
+                self.assertEqual(qe.validate_fixture(fx), [])
+                self.assertEqual(sorted(fx["web_arms"]), ["production", "standalone"])
+                self.assertEqual(fx["discovery_provider"], {"production": "duckduckgo", "standalone": "duckduckgo"})
+                self.assertEqual((fx["capture_profile"], fx["production_depth"]), ("balanced", {"duckduckgo": 4}))
+                attempts = fx["discovery_attempts"]
+                self.assertEqual(sorted(a["arm"] for a in attempts), ["production", "standalone"])
+                self.assertTrue(all(a["ok"] and a["rows"] == 8 and a["block_cause"] is None for a in attempts))
+                self.assertEqual(
+                    {a["arm"]: a["search_text"] for a in attempts},
+                    {"production": fx["retrieval_query"], "standalone": fx["standalone_question"]},
+                )
+
+    def test_the_searches_kept_their_pause(self) -> None:
+        tool = _load_capture_tool()
+        stamps = sorted(a["searched_at"] for fx in self.fixtures.values() for a in fx["discovery_attempts"])
+        self.assertEqual(len(stamps), 60)
+        self.assertEqual((stamps[0], stamps[-1]), ("2026-12-02T08:44:18Z", "2026-12-02T18:49:12Z"))
+        epochs = [tool._utc_epoch(s) for s in stamps]
+        self.assertGreaterEqual(min(b - a for a, b in zip(epochs, epochs[1:])), 600.0)
+
+    def test_the_fixtures_hold_page_metadata_only(self) -> None:
+        rows = [r for fx in self.fixtures.values() for r in fx["pages"]["rows"]]
+        self.assertEqual(len(rows), 240)
+        self.assertEqual(sum(r["ok"] for r in rows), 179)
+        self.assertEqual(
+            Counter(r["failure_reason"] for r in rows if not r["ok"]),
+            {"http_error": 43, "empty_extract": 13, "timeout": 3, "js_rendered": 2},
+        )
+        self.assertEqual(sum((r["total_bytes"] or 0) >= 524_288 for r in rows), 22)  # V160
+        for fid, fx in self.fixtures.items():
+            pages = fx["pages"]
+            with self.subTest(fixture=fid):
+                self.assertEqual((pages["store"], pages["arm"], pages["profile"]), (f"{fid}.json", "production", "balanced"))
+                self.assertEqual((pages["max_fetch_bytes"], pages["timeout_s"]), (524_288, 8.0))
+                self.assertEqual(
+                    set(pages), {"store", "arm", "captured_at", "profile", "max_fetch_bytes", "timeout_s", "rows"}
+                )
+                for r in pages["rows"]:
+                    self.assertEqual(set(r), PAGE_ROW_KEYS)
+                    if r["ok"]:
+                        self.assertGreater(r["text_chars"], 0)
+                        self.assertRegex(r["text_sha256"], r"^[0-9a-f]{64}$")
+
+    @unittest.skipUnless(PAGES.is_dir(), "the page store is local only (D107)")
+    def test_the_local_page_store_matches_the_recorded_hashes(self) -> None:
+        tool = _load_capture_tool()
+        for fid, fx in self.fixtures.items():
+            store = json.loads((PAGES / fx["pages"]["store"]).read_text(encoding="utf-8"))
+            recorded = {r["rank"]: r["text_sha256"] for r in fx["pages"]["rows"]}
+            with self.subTest(fixture=fid):
+                self.assertEqual(sorted(p["rank"] for p in store["pages"]), sorted(recorded))
+                for page in store["pages"]:
+                    self.assertEqual(tool._page_text_sha256(page["document"]), recorded[page["rank"]])
+
+    def test_no_local_paths_or_addresses(self) -> None:
+        for entry in self.entries:
+            text = (ROOT / entry["fixture"]).read_text(encoding="utf-8")
+            outside_urls = re.sub(r'https?://[^\s"]+', "", text)  # tomsguide.com/home/… is a URL
+            with self.subTest(fixture=entry["id"]):
+                for local in ("/home/", "/Users/", "/tmp/", "\\Users\\"):
+                    self.assertNotIn(local, outside_urls)
+                emails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text))
+                self.assertLessEqual(emails, {"git@github.com"})
+
+
+class LabelTests(_Captured):
+    def test_every_row_is_labelled_by_the_model(self) -> None:
+        totals = Counter()
+        for fid, fx in self.fixtures.items():
+            labels = Counter(c["label"] for c in fx["candidates"])
+            with self.subTest(fixture=fid):
+                self.assertEqual({c.get("label_source") for c in fx["candidates"]}, {"model"})
+                self.assertEqual((labels["relevant"], labels["partial"], labels["irrelevant"]), LABELS[fid])
+                self.assertEqual(sum(labels.values()), len(fx["candidates"]))
+            totals.update(labels)
+        self.assertEqual((totals["relevant"], totals["partial"], totals["irrelevant"]), (261, 70, 69))
+
+    def test_the_abstain_cases_hold_no_useful_row(self) -> None:
+        # D94: pages on other products or events, matching only on the facet.
+        for fid, fx in self.fixtures.items():
+            if fx["category"] == "abstain":
+                self.assertEqual({c["label"] for c in fx["candidates"]}, {"irrelevant"}, fid)
+                self.assertEqual(qe.derive_expect(fx["candidates"]), "insufficient", fid)
+
+
+class BaselineTests(_Captured):
+    MODES = ("production", "standalone")
+
+    def test_token_baselines_are_todays_replay(self) -> None:
+        for mode in self.MODES:
+            run = self._run(f"kq_s42_web_long_token_{mode}")
+            self.assertEqual((run["corpus"], run["ranker"], run["query_mode"], run["pool_mode"]),
+                             ("eval/retrieval_corpus/v1_web_long.json", "token", mode, "widened"))
+            stored = {r["id"]: r for r in run["results"]}
+            self.assertEqual(set(stored), set(self.fixtures))
+            for fid, fx in self.fixtures.items():
+                with self.subTest(mode=mode, fixture=fid):
+                    rep = qe.evaluate_fixture(fx, ranker="token", query_mode=mode, pool_mode="widened")
+                    self.assertEqual(rep["kept_titles"], stored[fid]["kept_titles"])
+                    self.assertEqual(rep["pool_size"], stored[fid]["pool_size"])
+                    self.assertEqual(rep["query"], stored[fid]["query"])
+
+    def test_the_gate_with_the_reranker_on_each_arm(self) -> None:
+        # ``--ranker ce --pool-mode widened``: pipeline_general_web's gate, MiniLM-L-6.
+        # Long wording: 11 of 26 answerable cases sufficient; the short one 23 (V159).
+        insufficient_today = {
+            "claude_code_api_vs_subscription", "bg_water_softener_restart", "bg_wifi_evening_drops",
+            "bg_sourdough_dense", "bg_runner_outer_knee", "bg_python2_script", "cmp_phev_vs_ev",
+            "cmp_heat_pump_vs_gas_boiler", "multi_munich_venice_drive", "multi_backyard_chickens_england",
+        }
+        partial_today = {
+            "claim_ecb_mortgage_rates", "mid_claim_ev_charge_full", "bg_cup_flour_grams",
+            "cmp_postgres_vs_sqlite", "multi_schengen_90_180",
+        }
+        want = {
+            "production": {
+                "states": {"sufficient": 11, "partial": 5, "insufficient": 14},
+                "kept": {"relevant": 32, "partial": 3},
+                "recall": 0.44,
+            },
+            "standalone": {
+                "states": {"sufficient": 24, "partial": 4, "insufficient": 2},
+                "kept": {"relevant": 66, "partial": 4, "irrelevant": 3},
+                "recall": 0.859,
+            },
+        }
+        for mode in self.MODES:
+            with self.subTest(mode=mode):
+                run = self._run(f"kq_s42_web_long_ce_{mode}")
+                self.assertEqual((run["ranker"], run["query_mode"], run["pool_mode"]), ("ce", mode, "widened"))
+                self.assertEqual((run["evaluated"], run["failures"]), (30, []))
+                results = {r["id"].replace("web_long_", "").replace("web_", ""): r for r in run["results"]}
+                self.assertEqual(Counter(r["state"] for r in results.values()), want[mode]["states"])
+                self.assertEqual(Counter(lab for r in results.values() for lab in r["kept_labels"]), want[mode]["kept"])
+                self.assertAlmostEqual(run["aggregates"]["all"]["all"]["relevant_recall"], want[mode]["recall"], places=3)
+        production = {r["id"].replace("web_long_", "").replace("web_", ""): r["state"]
+                      for r in self._run("kq_s42_web_long_ce_production")["results"]}
+        self.assertEqual({k for k, s in production.items() if s == "insufficient" and "abstain" not in k}, insufficient_today)
+        self.assertEqual({k for k, s in production.items() if s == "partial"}, partial_today)
+
+    def test_the_abstain_cases_under_each_wording(self) -> None:
+        # Today's long wording abstains on all four; the short wording keeps generic
+        # robot-mower and festival pages for two invented names (V159).
+        for mode, want in (
+            ("production", {"veltrona_k7_firmware": ("insufficient", []), "pellingham_festival": ("insufficient", []),
+                            "quorvel_notes_sync": ("insufficient", []), "drennick_mower_slopes": ("insufficient", [])}),
+            ("standalone", {"veltrona_k7_firmware": ("insufficient", []),
+                            "pellingham_festival": ("partial", ["irrelevant"]),
+                            "quorvel_notes_sync": ("insufficient", []),
+                            "drennick_mower_slopes": ("sufficient", ["irrelevant", "irrelevant"])}),
+        ):
+            got = {
+                r["id"].replace("web_long_abstain_", ""): (r["state"], r["kept_labels"])
+                for r in self._run(f"kq_s42_web_long_ce_{mode}")["results"]
+                if r["category"] == "abstain"
+            }
+            self.assertEqual(got, want, mode)
 
 
 if __name__ == "__main__":

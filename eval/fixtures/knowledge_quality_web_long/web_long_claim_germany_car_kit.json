@@ -1,0 +1,416 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_germany_car_kit",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?",
+  "query_clean": "I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?",
+  "retrieval_query": "I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?",
+  "standalone_question": "Which safety items must a car carry in Germany, and what is the fine if one is missing?",
+  "gold_subject": "car safety equipment in Germany",
+  "gold_facet": "required items and fines",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T14:40:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Which safety items must a car carry in Germany, and what is the fine if one is missing?"
+    },
+    "production": {
+      "duckduckgo": "I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T13:50:39Z",
+      "search_text": "Which safety items must a car carry in Germany, and what is the fine if one is missing?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T14:00:39Z",
+      "search_text": "I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T13:50:39Z",
+      "search_text": "Which safety items must a car carry in Germany, and what is the fine if one is missing?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T14:00:39Z",
+      "search_text": "I read somewhere that in Germany you are legally required to carry a warning triangle, a first aid kit and a high-visibility vest in your car at all times, and that the police can fine you if one is missing. Is that right, and how much is the fine?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "What is mandatory to have in a car in Germany?",
+      "snippet": "Driving in Germany? Learn which 3 items are legally required in every car, the fines for missing them, and what to pack for European road trips.",
+      "url": "https://www.lifehammerproducts.com/en/blog/what-is-mandatory-to-have-in-a-car-in-germany/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mandatory vehicle equipment - Germany - Cebia.com",
+      "snippet": "Mandatory vehicle equipment in Germany 💡 Daytime running lights Motorcycles must always have their daytime running lights on. Other vehicles must have their daytime running lights on when visibility is reduced. Lights on are mandatory in all tunnels! 🦺 Reflective vest A reflective vest is mandatory for drivers of vehicles registered in Germany. For drivers of vehicles registered outside ...",
+      "url": "https://en.cebia.com/detailArticle/mandatory-vehicle-equipment-germany",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The emergency equipment you need in your vehicle - winkler",
+      "snippet": "§ 35h of the German Road Regulations (StVZO) requires that motor vehicles must carry a DIN 13164-compliant first-aid kit. The packaging must protect the contents well enough from moisture and dust, fuels and lubricants. Part of this kit involves sterile products whose shelf life expires after five years and which must be checked and replaced on a regular basis.",
+      "url": "https://winkler.com/en/vehicle-parts/on-board-equipment/emergency-equipment-in-vehicle/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What must you carry in your car in Germany? - citizendailypost.com",
+      "snippet": "What must you carry in your car in Germany? — In addition to essential documents (for tourists, that would be a valid driver's license and passport), motorists are required by law to carry the following items: Reflective high-visibility vests. Warning triangle. First-aid kit (only required for four-wheeled vehicles registered in Germany) — When driving in Germany in 2026, there are several ...",
+      "url": "https://www.citizendailypost.com/faq/what-must-you-carry-in-your-car-in-germany",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Essential items you must have for driving in Germany",
+      "snippet": "Discover what is mandatory and optional to carry in your car while driving in Germany, ensuring safety and compliance on the road.",
+      "url": "https://cartraveldocs.com/essential-items-driving-germany/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What You Must Carry in Your Car in Germany | Carmodfinder",
+      "snippet": "What You Must Carry in Your Car in Germany Germany requires three things in every car: a first aid kit, a warning triangle and a high-vis vest. Here is exactly what the law says, what each item must meet, and what missing one costs.",
+      "url": "https://www.carmodfinder.com/articles/mandatory-car-equipment-germany",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Driving in Germany | AA",
+      "snippet": "The legal age to drive in Germany is 18, and you must hold a full, valid driving licence. If you plan to rent a vehicle in Germany, car hire companies may require you to have held your licence for at least 1 to 3 years.",
+      "url": "https://www.theaa.com/breakdown-cover/european/driving-in-europe/country-by-country/germany",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "What you must carry in your car in Germany - rulesabroad.com",
+      "snippet": "You must carry a warning triangle, a high-visibility vest and a first aid kit when driving in Germany. Each item cites its official source and check date.",
+      "url": "https://rulesabroad.com/equipment/de/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Germany: Mandatory Car Equipment and Fines - AvtoGear",
+      "snippet": "Germany car equipment rules: warning triangle, DIN 13164 first aid kit and safety vest. What the law says and what each fine costs.",
+      "url": "https://avtogear.eu/germany-mandatory-car-equipment-and-fines-warning-triangle-first-aid-kit-safety-vest/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Warning triangle, vest and first aid kit - AvtoGear",
+      "snippet": "In short Triangle, vest and first aid kit are the three things police and garages check most often in a car. Rules differ by country: Germany wants one vest per car (fine €15), Spain one for every occupant (up to €91), France fines start at €90. The German first aid kit standard has no expiry date, but the sterile items inside do. Check them once a year.",
+      "url": "https://avtogear.eu/warning-triangle-vest-and-first-aid-kit-rules-and-expiry-dates-by-country/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_germany_car_kit.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T14:00:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.lifehammerproducts.com/en/blog/what-is-mandatory-to-have-in-a-car-in-germany/",
+        "final_url": "https://www.lifehammerproducts.com/en/blog/what-is-mandatory-to-have-in-a-car-in-germany/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 143038,
+        "ms": 1101.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 19290,
+        "text_sha256": "d6ae9fb24cc306b517c54688f5d1a2a816cc932102b63691cf8da12fa44cfab6"
+      },
+      {
+        "rank": 1,
+        "url": "https://avtogear.eu/germany-mandatory-car-equipment-and-fines-warning-triangle-first-aid-kit-safety-vest/",
+        "final_url": "https://avtogear.eu/germany-mandatory-car-equipment-and-fines-warning-triangle-first-aid-kit-safety-vest/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 289940,
+        "ms": 249.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 69099,
+        "text_sha256": "cb5c1b60702b817c20249cc3cda2ab0233b0d7f35b5e1e8242c149a7fcce086c"
+      },
+      {
+        "rank": 2,
+        "url": "https://en.cebia.com/detailArticle/mandatory-vehicle-equipment-germany",
+        "final_url": "https://en.cebia.com/detailArticle/mandatory-vehicle-equipment-germany",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 47591,
+        "ms": 279.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 19373,
+        "text_sha256": "d07dd500fffe48a6fb4bbf7af756e74db039bf297d936be538fc106c3d65163a"
+      },
+      {
+        "rank": 3,
+        "url": "https://winkler.com/en/vehicle-parts/on-board-equipment/emergency-equipment-in-vehicle/",
+        "final_url": "https://winkler.com/en/vehicle-parts/on-board-equipment/emergency-equipment-in-vehicle/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 429383,
+        "ms": 2088.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 162,
+        "text_chars": 27049,
+        "text_sha256": "5c29be34f87b7551f3ee8bfed112bcd04b5c555cb2f83a4a2851232a1095c766"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.carmodfinder.com/articles/mandatory-car-equipment-germany",
+        "final_url": "https://www.carmodfinder.com/articles/mandatory-car-equipment-germany",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 42109,
+        "ms": 281.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 8,
+        "text_chars": 5606,
+        "text_sha256": "7c5cdce5ea08fc0583a8d859d4fe01eb17726c42754af9b6f44c902e1d4d5dc9"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.citizendailypost.com/faq/what-must-you-carry-in-your-car-in-germany",
+        "final_url": "https://www.citizendailypost.com/faq/what-must-you-carry-in-your-car-in-germany",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 38407,
+        "ms": 784.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 5,
+        "text_chars": 4806,
+        "text_sha256": "6520a079f2c2bc7a8fe3ec95708a28a638df504b1eb107c86022274c5776b25a"
+      },
+      {
+        "rank": 6,
+        "url": "https://cartraveldocs.com/essential-items-driving-germany/",
+        "final_url": "https://cartraveldocs.com/essential-items-driving-germany/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 160658,
+        "ms": 296.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 7,
+        "text_chars": 11303,
+        "text_sha256": "0649520f1d6b0f98c57f2987e40018d0035957ce38e36cf937301da6951fd8ac"
+      },
+      {
+        "rank": 7,
+        "url": "https://avtogear.eu/warning-triangle-vest-and-first-aid-kit-rules-and-expiry-dates-by-country/",
+        "final_url": "https://avtogear.eu/warning-triangle-vest-and-first-aid-kit-rules-and-expiry-dates-by-country/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 290013,
+        "ms": 156.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 69030,
+        "text_sha256": "f894dada801a3d49c08ca9c4caa6171fd2d9e1f004bef4ee8b91b6fc70e03843"
+      }
+    ]
+  }
+}

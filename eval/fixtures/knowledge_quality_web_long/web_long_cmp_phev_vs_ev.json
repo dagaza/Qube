@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "id": "web_long_cmp_phev_vs_ev",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?",
+  "query_clean": "For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?",
+  "retrieval_query": "For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?",
+  "standalone_question": "Is a plug-in hybrid or a fully electric car cheaper to run for mostly short city trips?",
+  "gold_subject": "plug-in hybrid vs electric car",
+  "gold_facet": "running costs",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T10:34:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Is a plug-in hybrid or a fully electric car cheaper to run for mostly short city trips?"
+    },
+    "production": {
+      "duckduckgo": "For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T09:44:18Z",
+      "search_text": "Is a plug-in hybrid or a fully electric car cheaper to run for mostly short city trips?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T09:54:18Z",
+      "search_text": "For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T09:44:18Z",
+      "search_text": "Is a plug-in hybrid or a fully electric car cheaper to run for mostly short city trips?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T09:54:18Z",
+      "search_text": "For a small family that mostly drives in the city, maybe 30 km a day, with an occasional long trip to the grandparents 400 km away, does a plug-in hybrid or a fully electric car make more sense in terms of running costs?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Plug In Hybrid vs Electric Cars: Which Saves You More in 2026?",
+      "snippet": "The Core Question: Plug In Hybrid vs Electric Cars Choosing between a plug-in hybrid and a fully electric vehicle in 2026 comes down to three variables: your daily commute distance, your access to home charging, and your willingness to plan road trips around DC fast chargers. Neither powertrain is universally better — each has a mathematical sweet spot where it saves the most money and ...",
+      "url": "https://autoedgeview.com/hybrid-reviews/plug-in-hybrid-vs-electric-cars-comparison",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Plug-In Hybrid vs Full EV: Ownership Comparison (2026)",
+      "snippet": "A plug-in hybrid gives you electric commuting with a gas safety net. A full EV is cheaper to run if you can charge at home. The right pick hinges on your parking, not your politics.",
+      "url": "https://vehcalc.com/guides/plug-in-hybrid-vs-full-ev-ownership-comparison/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Which is cheaper to run: a hybrid or electric car? - Carmoola",
+      "snippet": "Wondering which is cheaper to run: hybrid, plug-in hybrid or electric? We break down real-world costs, charging, tax, and more in one jargon-free guide.",
+      "url": "https://www.carmoola.co.uk/blog/which-cheaper-run-electric-or-hybrid-car",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PHEV vs EV Cost of Ownership 2026: EPA-Based 5-Year Math",
+      "snippet": "This guide compares the full five-year cost of a plug-in hybrid (PHEV) and a battery-electric car (EV) in 2026: purchase price, energy, maintenance, depreciation, financing and incentives. The energy figures use EPA fueleconomy.gov ratings, and the incentive section reflects the end of the federal clean vehicle credits on September 30, 2025.",
+      "url": "https://nextcarreview.com/plug-in-hybrid-vs-full-ev-cost-of-ownership-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hybrid vs PHEV vs BEV: 2026 Comparison, Cost, Range & TCO",
+      "snippet": "The 2026 new-car market is no longer a contest between \"early adoption\" and \"the familiar.\" It is a contest of economic rationality across three mature powertrains - the full hybrid (HEV), the plug-in hybrid (PHEV), and the battery electric vehicle (BEV) - each of which has converged on a clearly defined cost-and-capability profile.",
+      "url": "https://energy-solutions.co/articles/sub/hybrid-vs-phev-vs-bev-comparison-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EV vs Hybrid vs PHEV: 5-Year Cost of Ownership (2026)",
+      "snippet": "Drive one mostly on its 25-45 miles of electric range for commuting and burn gas only on trips, and your fuel cost can beat a hybrid handily. Forget to plug it in, and you're hauling a heavy battery around on gasoline: the worst of both worlds.",
+      "url": "https://chargecostlab.com/blog/ev-vs-hybrid-total-cost-of-ownership-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hybrid vs. Electric Car: Pros, Cons, and Real Costs",
+      "snippet": "Hybrid vs. electric cars compared on price, fueling, charging, and long-term costs, so you can decide which one actually fits how you drive and live.",
+      "url": "https://www.ecoflow.com/us/blog/hybrid-vs-electric-car",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Should You Buy an Electric Car or a Plug-in Hybrid?",
+      "snippet": "If you're shopping for a new or used car that doesn't rely solely on an internal combustion engine, you're likely weighing a plug-in hybrid electric vehicle (PHEV) against a fully battery-powered electric vehicle (EV). EVs run entirely on electricity, using a battery pack and no gasoline.",
+      "url": "https://www.autotrader.com/car-shopping/should-you-buy-an-electric-vehicle-or-a-plug-in-hybrid",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "2026 Best Cars for Families - U.S. News & World Report",
+      "snippet": "The 2026 Best Cars for Families awards honor the cars, SUVs and minivans that offer the best combination of safety, reliability, space, comfort, convenience and connectivity in their classes. Because different families have different vehicle needs, we've expanded our awards this year to include 14 different categories from sedans and SUVs to electric models and even pickup trucks. As more ...",
+      "url": "https://cars.usnews.com/cars-trucks/best-cars-for-families",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "12 Best Family Cars of 2026 - Kelley Blue Book",
+      "snippet": "Our picks for the best family cars of 2023 deliver good fuel economy, low operating costs, and high levels of safety at affordable prices.",
+      "url": "https://www.kbb.com/awards/best-family-cars/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Best Small SUVs For Families- A Girls Guide to Cars",
+      "snippet": "Great for city driving and stretching a budget, the best small SUVs are also great for families. These are our faves, and why.",
+      "url": "https://agirlsguidetocars.com/best-small-suvs-for-families-on-budget",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5 Cars That Work Well for City Families vs 5 That Feel Limiting",
+      "snippet": "5 Cars That Work Well for City Families 1. 2026 Honda Civic Hybrid: Efficient Performance Built for City Family Life The 2026 Honda Civic Hybrid is a strong contender for families living in busy urban environments, combining impressive fuel economy, lively performance, and everyday usability.",
+      "url": "https://daxstreet.com/cars/349344/5-cars-that-work-well-for-city-families-vs-5-that-feel-limiting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Best Compact Cars For a Small Family - Carsforsale.com",
+      "snippet": "The non-hybrids admittedly stellar fuel economy of 32 MPG in the city and 41 on the highway is dwarfed by the hybrid's 50 in the city and 43 on the highway. With optional electric all-wheel drive, the hybrid is better suited to snowy winters or the occasional gravel road.",
+      "url": "https://www.carsforsale.com/car-comparisons/best-compact-cars-for-a-small-family/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "12 Best Family Cars of 2026 — Here's How Much They Cost - MoneyLion",
+      "snippet": "Find the 12 best family SUVs and minivans of 2026. Prices range from $30K to $63K. See KBB's top picks with current MSRPs.",
+      "url": "https://www.moneylion.com/trending/money/best-family-cars-how-much-they-cost",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Best Family Cars for Road Trips in 2026 - CarGurus",
+      "snippet": "Planning a family road trip involves a lot of moving parts, but choosing the right vehicle can make the difference between a stressful slog and a memorable adventure. The best family cars for road trips are designed to prioritize passenger comfort, ample cargo space, and everyday usability over long distances.",
+      "url": "https://www.cargurus.com/research/articles/best-family-cars-road-trips",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Best Family Cars for 2027 - Car and Driver",
+      "snippet": "Looking for the best vehicle to buy for your family? Our testing team looks at over 200 data points when rating vehicles. Check out what made our list of the best family cars to buy in 2027.",
+      "url": "https://www.caranddriver.com/rankings/best-family-cars",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_cmp_phev_vs_ev.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T09:54:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://cars.usnews.com/cars-trucks/best-cars-for-families",
+        "final_url": null,
+        "ok": false,
+        "failure_reason": "timeout",
+        "error_type": null,
+        "status_code": null,
+        "tier": "http",
+        "total_bytes": 0,
+        "ms": 8410.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.kbb.com/awards/best-family-cars/",
+        "final_url": "https://www.kbb.com/awards/best-family-cars/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 405,
+        "ms": 432.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://agirlsguidetocars.com/best-small-suvs-for-families-on-budget",
+        "final_url": "https://agirlsguidetocars.com/best-small-suvs-for-families-on-budget",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 198539,
+        "ms": 540.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 33490,
+        "text_sha256": "3f12f304fa13a36f3ec7f2af84730f07b2486e8010c85adb29552aef781b2bad"
+      },
+      {
+        "rank": 3,
+        "url": "https://daxstreet.com/cars/349344/5-cars-that-work-well-for-city-families-vs-5-that-feel-limiting/",
+        "final_url": "https://daxstreet.com/cars/349344/5-cars-that-work-well-for-city-families-vs-5-that-feel-limiting/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 114528,
+        "ms": 898.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 34165,
+        "text_sha256": "9e25d7dd9776cff98a1a3352fe7badd1b394a5cc938213a536110a2c62ad9872"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.carsforsale.com/car-comparisons/best-compact-cars-for-a-small-family/",
+        "final_url": "https://www.carsforsale.com/car-comparisons/best-compact-cars-for-a-small-family/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 445386,
+        "ms": 205.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://www.moneylion.com/trending/money/best-family-cars-how-much-they-cost",
+        "final_url": "https://www.moneylion.com/trending/money/best-family-cars-how-much-they-cost",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 885.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 420605,
+        "text_sha256": "0beeee5a5632602d92b3884f4b19a1fe6dbf5c504bcea146e67e8f956a306315"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.cargurus.com/research/articles/best-family-cars-road-trips",
+        "final_url": "https://www.cargurus.com/research/articles/best-family-cars-road-trips",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 406,
+        "tier": "http",
+        "total_bytes": 23387,
+        "ms": 197.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://www.caranddriver.com/rankings/best-family-cars",
+        "final_url": "https://www.caranddriver.com/rankings/best-family-cars",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 364.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 54,
+        "text_chars": 243672,
+        "text_sha256": "7d7bb6309fbcf681406d63319b34e536abbf14e39c04edf1f118a97935880763"
+      }
+    ]
+  }
+}

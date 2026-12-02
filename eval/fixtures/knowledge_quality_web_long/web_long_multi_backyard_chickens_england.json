@@ -1,0 +1,436 @@
+{
+  "schema_version": 2,
+  "id": "web_long_multi_backyard_chickens_england",
+  "path": "general_web",
+  "category": "multi_question",
+  "description": "",
+  "query_raw": "@[tool:internet] Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?",
+  "query_clean": "Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?",
+  "retrieval_query": "Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?",
+  "standalone_question": "Do you need permission or registration to keep backyard chickens in England?",
+  "gold_subject": "backyard chickens in England",
+  "gold_facet": "permission, registration and rats",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T19:29:13+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Do you need permission or registration to keep backyard chickens in England?"
+    },
+    "production": {
+      "duckduckgo": "Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T18:39:12Z",
+      "search_text": "Do you need permission or registration to keep backyard chickens in England?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T18:49:12Z",
+      "search_text": "Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T18:39:12Z",
+      "search_text": "Do you need permission or registration to keep backyard chickens in England?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T18:49:12Z",
+      "search_text": "Some questions about keeping chickens in the back garden: do I need permission from the council in England, how many hens can I keep before I need to register them, and do they really attract rats?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Register as a keeper of less than 50 poultry or other captive birds",
+      "snippet": "Guidance Register as a keeper of less than 50 poultry or other captive birds English Cymraeg How to register if you keep up to 49 birds, including any you keep as pets.",
+      "url": "https://www.gov.uk/guidance/register-as-a-keeper-of-less-than-50-poultry-or-other-captive-birds",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UK Chicken Keeping Laws: What you need to know before starting",
+      "snippet": "Learn the key UK laws on keeping chickens in your garden. Find out rules on noise, neighbours, and registration before you start your flock.",
+      "url": "https://thechickenhousecompany.co.uk/blogs/guides/uk-chicken-keeping-laws",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Register as a bird keeper - GOV.UK",
+      "snippet": "Collection Register as a bird keeper You must register within one month of keeping poultry or other captive birds at any premises in England or Wales.",
+      "url": "https://www.gov.uk/government/collections/register-as-a-bird-keeper",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Chickens & the Law UK 2026",
+      "snippet": "What the 2024 bird registration rules mean for back-garden hen keepers, what's genuinely enforced, and every UK chicken law worth knowing before you start.",
+      "url": "https://ukhomesteading.com/uk-law/animal-law/chickens-and-the-law-uk-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Do you keep chickens in your back garden? Register them now or break ...",
+      "snippet": "If you keep even one chicken, duck, pigeon, goose or bird of prey in your backyard, a new law in England and Wales means you must register them with the Animal and Plant Health Agency (APHA) before 1 October 2024. And if you live in Scotland you have until 1 December 2024 to register your birds, or you'll be breaking the law. In the new legislation, which is designed to help keep birds safe ...",
+      "url": "https://www.countryfile.com/animals/poultry/do-you-keep-chickens-in-your-back-garden-register-them-now-or-break-the-law",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New mandatory bird registration: what do keepers need to know",
+      "snippet": "England and Wales In England and Wales, you can choose the most convenient option for how to register. We have introduced a streamlined online service, which allows new keepers to register their birds online and should take less than 10 minutes to complete. You can also complete a poultry registration form, which can be returned by email or post.",
+      "url": "https://vets.blog.gov.uk/2024/08/22/new-mandatory-bird-registration-what-do-keepers-need-to-know/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The UK Rules and Regulations for Keeping Chickens at Home",
+      "snippet": "These rules for chicken keepers include DEFRA registration requirements, local by‑laws, covenants, and property‑specific restrictions. This guide explains the key regulations that apply to small‑scale chicken keepers in Great Britain and helps you understand what you need to do to stay compliant.",
+      "url": "https://keeping-chickens.me.uk/rules-and-regulations/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can I Keep Chickens in My UK Garden? Law, Rules & Registration.",
+      "snippet": "Can you keep chickens in a UK garden or allotment? Check property rules, nation-specific registration, neighbour nuisance, space and setup before buying.",
+      "url": "https://mygardeningjourney.com/2024/01/24/can-i-keep-chickens-in-the-uk-in-my-garden-or-allotment/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Keep Chickens in Back Gardens UK: Laws and Regulations Explained",
+      "snippet": "Keeping chickens in your back garden can be a wonderful hobby, providing fresh eggs and entertainment for the whole family. But before you start collecting eggs from your very own backyard hens, it's essential to check if you're complying with UK laws on keeping chickens. With regulations surrounding numbers, breeds, noise levels, and health considerations, it's easy to get confused ...",
+      "url": "https://featheredfarmlife.com/keep-chickens-in-back-gardens-uk-laws-regulations/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Keeping chickens - Arun District Council",
+      "snippet": "Keeping chickens There are no laws preventing you from keeping a few chickens in your garden. You should check your property deeds or with your landlord first because there may be covenants or rules against keeping livestock on the property. Registering a flock As of 01 October 2024, it is a legal requirement for all poultry keepers in England and Wales to register their flock, even if they ...",
+      "url": "https://www.arun.gov.uk/chickens/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Keeping Chickens: Laws, By-Laws and Regulations in the UK",
+      "snippet": "Find out which UK rules apply to keeping chickens at home. Covers keeping chickens laws, welfare, local by-laws, and selling eggs.",
+      "url": "https://keepingchickens.uk/chicken-keeping/getting-started/keeping-chickens-laws-by-laws-and-regulations-in-the-uk/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Council rules and neighbours: keeping chickens in the UK",
+      "snippet": "The rules for keeping chickens in a UK garden: APHA registration, leases and covenants, noise and cockerels, rats and bird flu housing orders.",
+      "url": "https://runandroost.com/articles/chickens-in-your-garden",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_multi_backyard_chickens_england.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T18:49:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.gov.uk/guidance/register-as-a-keeper-of-less-than-50-poultry-or-other-captive-birds",
+        "final_url": "https://www.gov.uk/guidance/register-as-a-keeper-of-less-than-50-poultry-or-other-captive-birds",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 94769,
+        "ms": 386.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 28,
+        "text_chars": 9871,
+        "text_sha256": "4e6d484539cc5f4e6b8040661529035a3c3a8fb4b5addb5c8fab96d09a9d10ea"
+      },
+      {
+        "rank": 1,
+        "url": "https://thechickenhousecompany.co.uk/blogs/guides/uk-chicken-keeping-laws",
+        "final_url": "https://thechickenhousecompany.co.uk/blogs/guides/uk-chicken-keeping-laws",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 305655,
+        "ms": 400.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 16804,
+        "text_sha256": "a0dd89631679d4b9fb3776d9e5dbd2ab9e09e55fd05a34f198b4999458b25852"
+      },
+      {
+        "rank": 2,
+        "url": "https://ukhomesteading.com/uk-law/animal-law/chickens-and-the-law-uk-2026",
+        "final_url": "https://ukhomesteading.com/uk-law/animal-law/chickens-and-the-law-uk-2026",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 118893,
+        "ms": 491.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 74142,
+        "text_sha256": "e3b401b44210eced1e8ceb9ce1afda7d99ebdce4c9974314cb7b1eda1a657312"
+      },
+      {
+        "rank": 3,
+        "url": "https://featheredfarmlife.com/keep-chickens-in-back-gardens-uk-laws-regulations/",
+        "final_url": "https://featheredfarmlife.com/keep-chickens-in-back-gardens-uk-laws-regulations/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 285349,
+        "ms": 1358.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 29,
+        "text_chars": 48749,
+        "text_sha256": "a0de9034967962cb8e16f6f6191f7e1dbd9b843eab3ac5d48746b1c57f5c2421"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.arun.gov.uk/chickens/",
+        "final_url": "https://www.arun.gov.uk/chickens/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 42216,
+        "ms": 494.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 10561,
+        "text_sha256": "5c2eeecff711a2a0806795d591585c89f0dcfb7b193a682a43b77642a9cf9ae8"
+      },
+      {
+        "rank": 5,
+        "url": "https://keepingchickens.uk/chicken-keeping/getting-started/keeping-chickens-laws-by-laws-and-regulations-in-the-uk/",
+        "final_url": "https://keepingchickens.uk/chicken-keeping/getting-started/keeping-chickens-laws-by-laws-and-regulations-in-the-uk/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 180095,
+        "ms": 317.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 21,
+        "text_chars": 15506,
+        "text_sha256": "15f241b07c683b4ed006161e65fb7cc17e336f96700171e3774d20b40bdfdf5e"
+      },
+      {
+        "rank": 6,
+        "url": "https://runandroost.com/articles/chickens-in-your-garden",
+        "final_url": "https://runandroost.com/articles/chickens-in-your-garden",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 217748,
+        "ms": 770.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 38,
+        "text_chars": 5826,
+        "text_sha256": "e78173328a461398cea37d38d8a9aa3bc8a7b6373fb1959ee8617fb6fe6f65b3"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.gov.uk/government/collections/register-as-a-bird-keeper",
+        "final_url": "https://www.gov.uk/government/collections/register-as-a-bird-keeper",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 77701,
+        "ms": 226.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 5253,
+        "text_sha256": "5026c919173c4db75489fec7dc59d926b45d4f0f2926589ebd24c8aeee4f9c36"
+      }
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_cmp_heat_pump_vs_gas_boiler",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?",
+  "query_clean": "We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?",
+  "retrieval_query": "We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?",
+  "standalone_question": "Is an air-source heat pump or a new condensing gas boiler cheaper over ten years?",
+  "gold_subject": "air-source heat pump vs condensing gas boiler",
+  "gold_facet": "ten-year total cost",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T19:09:16+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?"
+    },
+    "standalone": {
+      "duckduckgo": "Is an air-source heat pump or a new condensing gas boiler cheaper over ten years?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T18:19:12Z",
+      "search_text": "We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T18:29:12Z",
+      "search_text": "Is an air-source heat pump or a new condensing gas boiler cheaper over ten years?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T18:19:12Z",
+      "search_text": "We're deciding between an air-source heat pump and a new condensing gas boiler for a 1970s semi-detached house with average insulation in a fairly cold climate. Which is likely to be cheaper over ten years once installation is included?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T18:29:12Z",
+      "search_text": "Is an air-source heat pump or a new condensing gas boiler cheaper over ten years?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Air Source Heat Pumps vs Gas Boilers - Cost, Efficiency and Savings | EDF",
+      "snippet": "The 1.9-tonne reduction in carbon footprint is based on switching from an A-rated gas boiler to a standard air source heat pump in an average, three-bedroom semi-detached home in England, Scotland, or Wales, with radiator upgrades.",
+      "url": "https://www.edfenergy.com/energywise/air-source-heat-pumps-vs-gas-boilers",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Air-to-Water Heat Pump vs Condensing Boiler: Which HVAC System Is ...",
+      "snippet": "A condensing boiler burns natural gas or oil to generate heat, which it transfers to water circulating through radiators or underfloor heating. Modern units modulate their output to match demand, and the key efficiency gain comes from recovering latent heat from exhaust gases.",
+      "url": "https://hvaclaboratory.com/article/air-to-water-heat-pump-vs-condensing-boiler-which-hvac-system-is-better/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat pump vs gas boiler: How do they compare? | Homebuilding",
+      "snippet": "With the government heralding both air source heat pumps and ground source heat pumps as the successors to gas boilers as part of its Boiler Upgrade Scheme, it's the right time to be weighing up your options and how these two systems compare. Here we examine the pros and cons of each so that you can make an informed choice about whether or not to replace your gas boiler with a heat pump, and ...",
+      "url": "https://www.homebuilding.co.uk/advice/heat-pump-vs-gas-boiler",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat Pumps vs. Gas Boilers: The 2026 Cost Showdown",
+      "snippet": "Compare heat pumps and gas boilers in 2026 and see which heating system offers lower costs and better long-term savings.",
+      "url": "https://www.carboeurope.org/heat-pump-vs-gas/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Air Source Heat Pump vs Gas Boiler: Ultimate Guide to Costs, Efficiency ...",
+      "snippet": "For those with a gas boiler, the biggest question is: Should I install a new gas boiler, or upgrade to an Air Source Heat Pump (ASHP)? This comprehensive guide breaks down the true comparison between these two heating systems across the three factors that matter most to prospective upgraders: Cost, Efficiency, and Home Suitability.",
+      "url": "https://yourenergyuk.co.uk/air-source-heat-pump-vs-gas-boiler-ultimate-guide-to-costs-efficiency-and-savings/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat pumps vs boilers: the key things you need to know",
+      "snippet": "Heat pumps and boilers compared. Find out how heat pumps and gas boilers work and how they differ in technology, costs, efficiency and other important areas.",
+      "url": "https://www.which.co.uk/reviews/ground-and-air-source-heat-pumps/article/heat-pumps-vs-boilers-aGFzZ6o6YtXw",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Condensing boiler or heat pump: which is more cost-effective?",
+      "snippet": "How to choose between a condensing boiler and a heat pump The first figure to determine is the building's heating demand, which is closely related to insulation levels, heat loss and climate zone.",
+      "url": "https://www.irsap.com/en/blog/condensing-boiler-or-heat-pump-which-is-more-cost-effective",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat Pump vs Gas Boiler: Which is Best for Your Home? BOXT",
+      "snippet": "A new gas boiler installation can cost up to £4,000, and has a lifespan of up to 15 years. While a heat pump installation can cost up to £13,000 and generally comes with a lifespan of 15-20 years.",
+      "url": "https://www.boxt.co.uk/heat-pumps/guides/heat-pump-vs-gas-boiler",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gas boiler vs heat pump: Which saves more money, according to an energy ...",
+      "snippet": "Gas boiler vs heat pump: Which saves more money, according to an energy expert With most UK homes still heated by gas, we compare gas boilers and heat pumps on cost, efficiency, carbon impact and ...",
+      "url": "https://www.independent.co.uk/home-improvement/gas-boiler-vs-heat-pump-expert-comparison-b3069177.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat Pump vs Gas Boiler 2026 | Running Cost Comparison | CCS",
+      "snippet": "Detailed 2026 running cost comparison: heat pump vs gas boiler at current Ofgem tariffs, COP/efficiency math, carbon comparison and BUS-grant payback for Cornwall.",
+      "url": "https://ccsheatingandrenewables.com/guides/heat-pump-vs-gas-boiler/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heat Pump vs Gas Boiler: Real Running Cost | Greenmotion",
+      "snippet": "A gas boiler requires an annual service (£80-£120) and has an average lifespan of 12-15 years. A heat pump also needs an annual service (similar cost) but typically lasts 20-25 years. Over 20 years, you are likely to need at least one boiler replacement (£2,500-£4,000), while your heat pump should still be running. Factor this in and the lifetime cost difference becomes very ...",
+      "url": "https://greenmotion-renewables.com/blog/heat-pump-vs-gas-boiler-running-costs",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is a heat pump worth it? Heat pump versus gas boiler costs",
+      "snippet": "Compare heat pumps vs gas boilers on costs, efficiency, energy prices and carbon impact to see which heating system is worth it.",
+      "url": "https://www.daikin.co.uk/en_gb/residential/inspiration/articles/heat-pump-versus-gas-boiler-costs.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gas Boiler vs Heat Pump: Long-Term Costs - pipedupltd.co.uk",
+      "snippet": "In many homes, an air source heat pump is cheaper to run than a gas boiler because it transfers heat instead of producing it. This higher efficiency can reduce annual heating bills, especially in well-insulated properties where lower flow temperatures are effective.",
+      "url": "https://www.pipedupltd.co.uk/is-a-heat-pump-cheaper-than-a-gas-boiler-in-the-long-run/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_cmp_heat_pump_vs_gas_boiler.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T18:19:12Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.edfenergy.com/energywise/air-source-heat-pumps-vs-gas-boilers",
+        "final_url": "https://www.edfenergy.com/energywise/air-source-heat-pumps-vs-gas-boilers",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 88032,
+        "ms": 166.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 31,
+        "text_chars": 30907,
+        "text_sha256": "282431d180b43915f7294bf18da93c2646e6d373fc37a3e838d3f4dea77e602b"
+      },
+      {
+        "rank": 1,
+        "url": "https://hvaclaboratory.com/article/air-to-water-heat-pump-vs-condensing-boiler-which-hvac-system-is-better/",
+        "final_url": "https://hvaclaboratory.com/article/air-to-water-heat-pump-vs-condensing-boiler-which-hvac-system-is-better/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 64246,
+        "ms": 155.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 11,
+        "text_chars": 16709,
+        "text_sha256": "f4490b7c1f4c11bb6a02ac2642e14f1e2d653b9c638fd0b5f48257b38ffa05eb"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.homebuilding.co.uk/advice/heat-pump-vs-gas-boiler",
+        "final_url": "https://www.homebuilding.co.uk/advice/heat-pump-vs-gas-boiler",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 295.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": "7217c470719b458bb27685d528b0496dd79b5da8ad9e45272a936da992a33d65"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.carboeurope.org/heat-pump-vs-gas/",
+        "final_url": "https://www.carboeurope.org/heat-pump-vs-gas/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 181230,
+        "ms": 293.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 36080,
+        "text_sha256": "c2c93f3e90414da0764c6e4407e03c2cb5eff831c4ed959462c27b41bf0106a6"
+      },
+      {
+        "rank": 4,
+        "url": "https://yourenergyuk.co.uk/air-source-heat-pump-vs-gas-boiler-ultimate-guide-to-costs-efficiency-and-savings/",
+        "final_url": "https://yourenergyuk.co.uk/air-source-heat-pump-vs-gas-boiler-ultimate-guide-to-costs-efficiency-and-savings/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 201079,
+        "ms": 1083.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 19629,
+        "text_sha256": "4f3fc22be1af18e31557dce8353285db23f9ea18f46bbff212c37d8b3a640488"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.which.co.uk/reviews/ground-and-air-source-heat-pumps/article/heat-pumps-vs-boilers-aGFzZ6o6YtXw",
+        "final_url": "https://www.which.co.uk/reviews/ground-and-air-source-heat-pumps/article/heat-pumps-vs-boilers-aGFzZ6o6YtXw",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 399228,
+        "ms": 439.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 253385,
+        "text_sha256": "6c86939ac6246cc6286783db59bd6947a5ad41f97ce1841e7b324f91ba41c5d6"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.irsap.com/en/blog/condensing-boiler-or-heat-pump-which-is-more-cost-effective",
+        "final_url": "https://www.irsap.com/en/blog/condensing-boiler-or-heat-pump-which-is-more-cost-effective",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 238942,
+        "ms": 527.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 35,
+        "text_chars": 18193,
+        "text_sha256": "b7140cc0f1760b4cf4877cb4e033f5ee7574a65a3461e944e6474fb09ea4ca91"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.boxt.co.uk/heat-pumps/guides/heat-pump-vs-gas-boiler",
+        "final_url": "https://www.boxt.co.uk/heat-pumps/guides/heat-pump-vs-gas-boiler",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 426076,
+        "ms": 467.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 25,
+        "text_chars": 97676,
+        "text_sha256": "9d7ac1920077c6de69d1fad5922bfc92e8f7e27af6916b30b072eb2f493764bf"
+      }
+    ]
+  }
+}

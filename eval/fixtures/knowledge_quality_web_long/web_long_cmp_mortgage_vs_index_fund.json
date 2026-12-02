@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_cmp_mortgage_vs_index_fund",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years.",
+  "query_clean": "Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years.",
+  "retrieval_query": "Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years.",
+  "standalone_question": "Should I overpay a 3.8% fixed-rate mortgage or invest in an index fund?",
+  "gold_subject": "mortgage overpayment vs index fund",
+  "gold_facet": "which is better at a 3.8% fixed rate",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T14:00:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Should I overpay a 3.8% fixed-rate mortgage or invest in an index fund?"
+    },
+    "production": {
+      "duckduckgo": "Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years."
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T13:10:39Z",
+      "search_text": "Should I overpay a 3.8% fixed-rate mortgage or invest in an index fund?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T13:20:39Z",
+      "search_text": "Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years.",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T13:10:39Z",
+      "search_text": "Should I overpay a 3.8% fixed-rate mortgage or invest in an index fund?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T13:20:39Z",
+      "search_text": "Is it better to pay off my mortgage early with the few hundred euros a month I have left over, or to invest it in a low-cost index fund instead? The mortgage rate is fixed at 3.8 percent for another eight years.",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Pay off your mortgage or invest? This calculator will help ... - Monevator",
+      "snippet": "Wondering whether to pay off the mortgage or invest instead? We run through the pros and cons and also offer a calculator in a spreadsheet.",
+      "url": "https://monevator.com/pay-off-mortgage-or-invest/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Invest or Pay Off Mortgage Calculator (US) | CalculatorDashboard",
+      "snippet": "Should you pay off your mortgage or invest? Compare overpaying a US mortgage vs investing the same money in a 401(k), Roth IRA or taxable brokerage — with your break-even return.",
+      "url": "https://www.calculatordashboard.com/calculators/mortgage/invest-or-overpay-us/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Pay Off Mortgage or Invest Calculator",
+      "snippet": "📊 Use our Pay Off Mortgage or Invest Calculator to compare the benefits of paying down your mortgage faster or investing your money. Find out which option helps you reach your financial goals faster based on personalized inputs.",
+      "url": "https://www.ratedcalculator.com/calculators/finance/pay-off-mortgage-or-invest-calculator",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pay Off Mortgage Early or Invest? A Complete Guide",
+      "snippet": "Should you pay off your mortgage early or invest instead? It's one of the biggest money questions homeowners face. Paying extra toward your mortgage gives you a guaranteed return equal to your interest rate, while investing can deliver higher long-term growth, but with more risk. The right answer depends on more than just math.",
+      "url": "https://8figures.com/blog/real-estate/pay-off-mortgage-early-or-invest-a-complete-guide-to-making-the-right-choice",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should You Pay Off Your Mortgage or Invest Your Money?",
+      "snippet": "Wondering whether to pay off your mortgage early or invest your extra funds? We break down the pros and cons to help you make the smartest move based on your goals.",
+      "url": "https://www.realpha.com/blog/pay-off-mortgage-vs-invest",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Pay Off My Mortgage or Invest? (w/Examples) + FAQs",
+      "snippet": "A $10,000 investment in an index fund charging 0.04% grows to about $131,000 over 30 years, while the same money in a fund charging 1% reaches about $100,600, a gap of roughly $30,600 on one contribution.",
+      "url": "https://taxsharkinc.com/should-i-pay-off-my-mortgage-or-invest-w-examples-faqs/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Pay Down My Mortgage or Invest? - SmartAsset",
+      "snippet": "The average return from the stock market is about 7%. Meanwhile, the average interest rate for a credit card is between 15% and 20%. Because your credit card interest will increase much faster than either your mortgage interest or your stock market gains, your money will go farthest if you take care of that first.",
+      "url": "https://smartasset.com/investing/should-i-pay-down-mortgage-or-invest",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Paying Off Mortgage vs Investing Extra Money - Bogleheads.org",
+      "snippet": "A 2.75% fixed rate mortgage is insanely low, and (at least at present) lower than the rate of inflation. Inflation being higher means you're paying this fixed rate loan back with cheaper and cheaper dollars -- indeed, the inflation is wiping out the interest right now.",
+      "url": "https://www.bogleheads.org/forum/viewtopic.php?t=406093",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Invest or Pay Off My Mortgage?",
+      "snippet": "The original mortgage was $200,000 at a fixed interest rate over 30 years. This table shows what it would cost to pay off the loan 10 years early and how much interest would be saved based on ...",
+      "url": "https://www.investopedia.com/ask/answers/05/052205.asp",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pay Off Mortgage Or Invest: Which Makes More Sense?",
+      "snippet": "Is it better to pay off your mortgage or invest extra money to have in the future? The decision isn't always clear-cut. Here's why one option may make more sense than the other.",
+      "url": "https://www.forbes.com/advisor/mortgages/pay-off-mortgage-early-vs-investing/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is it better to pay off your mortgage early or invest? - Fortune",
+      "snippet": "The better choice between paying down your mortgage or investing extra cash comes down to your mortgage interest rate, how long you plan to invest, your tax situation, and more.",
+      "url": "https://fortune.com/article/pay-off-mortgage-early-or-invest/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I pay off my mortgage or invest? - unbiased.co.uk",
+      "snippet": "If you have extra cash, is it better to pay off your mortgage or invest? We explore the pros and cons of each option.",
+      "url": "https://www.unbiased.co.uk/discover/mortgages-property/ownership-improvements/should-i-pay-off-my-mortgage-or-invest",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pay Off Mortgage Early or Invest? 2026 Decision Guide",
+      "snippet": "The Setup: Same $500, Two Different Choices Imagine you have a $300,000, 30-year mortgage at 6.5% and $500 per month left over after all other obligations. Option A sends that $500 to the mortgage as extra principal. Option B invests it in a diversified index fund. Which leaves you wealthier at the end of 30 years? Most people frame this as a pure math problem. It is also a question about risk ...",
+      "url": "https://creditcalculator.io/blog/mortgage-payoff-vs-invest",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Pay Off Your Mortgage or Invest: What Does The Math Say?",
+      "snippet": "For example, you may choose to pay down your mortgage aggressively while mortgage interest rates are high, but then refinance when mortgage rates are lower and use those funds to invest.",
+      "url": "https://www.forbes.com/advisor/ca/mortgages/pay-off-mortgage-early-vs-investing/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Invest or Pay Off My Mortgage? Which Works Best",
+      "snippet": "Should you overpay your mortgage or invest? Compare interest savings, ISA and pension benefits, early repayment charges and a £10,000 ten-year example.",
+      "url": "https://blog.moneyfarm.com/en/saving-and-investments/i-invest-pay-off-mortgage/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_cmp_mortgage_vs_index_fund.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T13:20:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.investopedia.com/ask/answers/05/052205.asp",
+        "final_url": "https://www.investopedia.com/ask/answers/05/052205.asp",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 106.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.forbes.com/advisor/mortgages/pay-off-mortgage-early-vs-investing/",
+        "final_url": "https://www.forbes.com/advisor/mortgages/pay-off-mortgage-early-vs-investing/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 770,
+        "ms": 154.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://monevator.com/pay-off-mortgage-or-invest/",
+        "final_url": "https://monevator.com/pay-off-mortgage-or-invest/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5666,
+        "ms": 110.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://fortune.com/article/pay-off-mortgage-early-or-invest/",
+        "final_url": "https://fortune.com/article/pay-off-mortgage-early-or-invest/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 471148,
+        "ms": 1105.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 29,
+        "text_chars": 337628,
+        "text_sha256": "03e438163045674fdac3cd55beb8cbd495ee9762406b4f4bad3ed9c36da525bd"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.unbiased.co.uk/discover/mortgages-property/ownership-improvements/should-i-pay-off-my-mortgage-or-invest",
+        "final_url": "https://www.unbiased.co.uk/discover/mortgages-property/ownership-improvements/should-i-pay-off-my-mortgage-or-invest",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 295189,
+        "ms": 909.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 104287,
+        "text_sha256": "daaa5aed0b5f2fde294c62aa0188983b094fd4e0bd472776959a541b8690a731"
+      },
+      {
+        "rank": 5,
+        "url": "https://creditcalculator.io/blog/mortgage-payoff-vs-invest",
+        "final_url": "https://creditcalculator.io/blog/mortgage-payoff-vs-invest",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 72436,
+        "ms": 412.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 53696,
+        "text_sha256": "7dfd20c9e62c7cd70743ae0ae85923830cbfb7d6367a03a4d0f56fde8771a5e8"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.forbes.com/advisor/ca/mortgages/pay-off-mortgage-early-vs-investing/",
+        "final_url": "https://www.forbes.com/advisor/ca/mortgages/pay-off-mortgage-early-vs-investing/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 770,
+        "ms": 107.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://blog.moneyfarm.com/en/saving-and-investments/i-invest-pay-off-mortgage/",
+        "final_url": "https://blog.moneyfarm.com/en/saving-and-investments/i-invest-pay-off-mortgage/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 218252,
+        "ms": 1541.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 23821,
+        "text_sha256": "407c8cd977d6daec4b48edb23f8fb5e2689f6bc01618f40d5c4d4b420d914262"
+      }
+    ]
+  }
+}

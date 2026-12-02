@@ -1,0 +1,456 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claude_code_api_vs_subscription",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "The owner's 2026-12-01 turn (D103); plain web toggle (force_toggle), no tool token.",
+  "query_raw": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?",
+  "query_clean": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?",
+  "retrieval_query": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?",
+  "standalone_question": "Is using Claude Code through the API much more expensive than a Pro or Max subscription?",
+  "gold_subject": "Claude Code",
+  "gold_facet": "API cost vs Pro/Max subscription",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T09:44:18+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?"
+    },
+    "standalone": {
+      "duckduckgo": "Is using Claude Code through the API much more expensive than a Pro or Max subscription?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T08:44:18Z",
+      "search_text": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T08:54:18Z",
+      "search_text": "Is using Claude Code through the API much more expensive than a Pro or Max subscription?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T08:44:18Z",
+      "search_text": "I've heard rumors that when using Claude Code over API, rather than via a personal subscription like the Pro/Max, users can burn through huge amounts of money incredibly fast, whereas a 20$ subscription could take them very far instead. Is that true?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T08:54:18Z",
+      "search_text": "Is using Claude Code through the API much more expensive than a Pro or Max subscription?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Stop Paying Twice for Claude: Use Your Subscription Like an API",
+      "snippet": "Anthropic supports OAuth tokens for Claude Code workflows, which means some automation tools can authenticate using your existing Claude subscription instead of a separate API billing account. Starting June 15, Claude subscriptions also include separate monthly Agent SDK credits specifically for this kind of automation usage.",
+      "url": "https://shankulkarni.com/blog/stop-paying-twice-for-claude/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Plan vs API Pricing: Which Should You Use in 2026?",
+      "snippet": "Claude Pro costs $20/mo, Max is $100-$200/mo, and API pricing runs $0.25-$75 per million tokens. See which model fits your usage and how to avoid overpaying.",
+      "url": "https://usagebar.com/blog/claude-plan-vs-api-pricing",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Usage Credits vs Subscription: Which One Should You Pick in 2026?",
+      "snippet": "Claude Pro/Max ($20-$200/mo) caps usage on a 5-hour + weekly cycle. API credits bill per token with no cap. Here's which fits developers in 2026.",
+      "url": "https://usagebar.com/blog/claude-usage-credits-vs-subscription",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Pro vs Max 2026: Limits, Fable and API Credits",
+      "snippet": "Claude Code Pro is $20/mo, Max $100 and Ultra (ex-Max 20x) $200. Ultra drops the 5-hour limit; Max and Ultra add $100-200 in API credits plus Fable access.",
+      "url": "https://www.danilchenko.dev/posts/claude-code-max-vs-pro/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Limits Explained (2026 Edition)",
+      "snippet": "For most Pro users, the savings generated by using Claude Code far outstrip the subscription cost. For Max plans, high-billable developers and teams are best served by intentional, quota-aware workflow management.",
+      "url": "https://www.truefoundry.com/blog/claude-code-limits-explained",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Pricing 2026: Pro vs Max, Limits, Real Cost",
+      "snippet": "Claude Code costs $20 a month on Pro, $100 on Max, $200 on Ultra, or whatever you burn through on the API. Here's how to pick a plan, what the usage limits really mean, and how to stop hitting the limit you already pay for.",
+      "url": "https://www.aieatingtheworld.com/articles/claude-code-pricing",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Billing & Usage Limits Explained (Oct 2026)",
+      "snippet": "Claude Code billing as of October 2026: Opus 5.5 now default on Pro, 5% cache reads, Max/Team API credits and what they skip, limits, and how to cut burn.",
+      "url": "https://codersera.com/blog/anthropic-june-2026-billing-change-claude-code/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Plans & pricing | Claude by Anthropic",
+      "snippet": "Choose the Claude plan that fits how you solve problems. Free, Pro, Max, Ultra, Team, and Enterprise tiers, plus API pricing for developers.",
+      "url": "https://claude.com/pricing",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Subscription vs API: Which Is Cheaper? (2026 Math)",
+      "snippet": "For a plan-by-plan breakdown of the Opus 5.5 generation, including the 5-hour and weekly limits, see Claude Subscription vs API in 2026: Pro, Max or Pay-Per-Use for Opus 5.5? Two details matter before any math: Cached input is dramatically cheaper. Opus 5.5 cached reads cost $0.20 per 1M tokens (Sonnet 5.5 $0.10) versus $4/$2 for a cache miss. For agentic coding — where context is re-sent on ...",
+      "url": "https://teamorouter.com/blogs/claude-subscription-vs-api-which-is-cheaper-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Pricing 2026: Pro vs Max vs API Costs",
+      "snippet": "Claude Code pricing starts at $20 per month with Claude Pro; Max 5x costs $100 per month, and Max 20x costs $200 per month. There is no separate individual Claude Code subscription fee on these plans. Developers can also use metered usage credits or pay for Claude through the API.",
+      "url": "https://diyai.io/ai-tools/code-generation/claude-code-pricing/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code API vs Subscription: Which Model Works Better for Your ...",
+      "snippet": "Claude Code API vs subscription: API costs $3-25 per million tokens with 1M context windows, while Pro ($20/mo) and Max ($100-200/mo) offer predictable billing. Choose API for variable usage, subscriptions for consistent workflows. Includes cost breakdown and comparison.",
+      "url": "https://usagebar.com/blog/claude-code-api-vs-subscription",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Pro vs API Cost Comparison: Actual Numbers, Breakeven Math, and ...",
+      "snippet": "Detailed cost comparison of Claude Pro subscription ($20/mo) vs API pay-per-token pricing. Includes breakeven calculations, token math, and real usage scenarios.",
+      "url": "https://fazm.ai/blog/claude-pro-vs-api-cost-comparison",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code pricing in November 2026: every plan, its limits and API cost",
+      "snippet": "As of November 23, 2026, Claude Code costs $20 a month on Claude Pro ($17 billed annually), $100 on Max or $200 on Ultra. It isn't part of Claude's Free plan. With an API key it bills every token instead, and Claude Opus 5.5, its default model, costs $4 per million input tokens and $20 per million output tokens.",
+      "url": "https://dev.to/tjcages/claude-code-pricing-in-november-2026-every-plan-its-limits-and-api-cost-2j36",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Claude Code Cost in 2026: Honest Pro vs Max vs API Guide",
+      "snippet": "Claude Code cost in 2026: a real customer's first-hand take on Pro vs Max after cycling Pro→Max→Pro across 5 months. Session limits, Opus math, API math.",
+      "url": "https://maketocreate.com/claude-code-cost-in-2026-honest-pro-vs-max-vs-api-guide/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claude_code_api_vs_subscription.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T08:44:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://shankulkarni.com/blog/stop-paying-twice-for-claude/",
+        "final_url": "https://shankulkarni.com/blog/stop-paying-twice-for-claude/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 27370,
+        "ms": 162.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 11,
+        "text_chars": 5575,
+        "text_sha256": "0f62204a8e26fdb117502a9a20417d9bf9c901a3fda78b021f7ded6dd9313bbc"
+      },
+      {
+        "rank": 1,
+        "url": "https://usagebar.com/blog/claude-plan-vs-api-pricing",
+        "final_url": "https://usagebar.com/blog/claude-plan-vs-api-pricing",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 55989,
+        "ms": 269.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 38953,
+        "text_sha256": "37cc83294d27d9f439f5981f5c880ef385a3ce99cc00776bef818072e95fb3cc"
+      },
+      {
+        "rank": 2,
+        "url": "https://usagebar.com/blog/claude-usage-credits-vs-subscription",
+        "final_url": "https://usagebar.com/blog/claude-usage-credits-vs-subscription",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 54863,
+        "ms": 352.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 37828,
+        "text_sha256": "f41358ed449317b13f3c6eeaccc0db9abe0e6fa06276e52b4d046155d892dc11"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.danilchenko.dev/posts/claude-code-max-vs-pro/",
+        "final_url": "https://www.danilchenko.dev/posts/claude-code-max-vs-pro/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 77469,
+        "ms": 362.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 28,
+        "text_chars": 30141,
+        "text_sha256": "820cc2b747218bc828b6a4d434daa2563a04858d033c72997e9f759a1d56fe34"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.truefoundry.com/blog/claude-code-limits-explained",
+        "final_url": "https://www.truefoundry.com/blog/claude-code-limits-explained",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 309490,
+        "ms": 420.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 50,
+        "text_chars": 97605,
+        "text_sha256": "5a42ee2fa09e2033cf242fad27437cb9ae48c4d0339b6d7a73cae522151ed15b"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.aieatingtheworld.com/articles/claude-code-pricing",
+        "final_url": "https://www.aieatingtheworld.com/articles/claude-code-pricing",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 179470,
+        "ms": 465.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 87376,
+        "text_sha256": "b5ec9cdd48c058643d49c26c3c7e61f39cd83d617d92ac7bbd7a594c76dfeb3d"
+      },
+      {
+        "rank": 6,
+        "url": "https://codersera.com/blog/anthropic-june-2026-billing-change-claude-code/",
+        "final_url": "https://codersera.com/blog/anthropic-june-2026-billing-change-claude-code/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 93736,
+        "ms": 295.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 35,
+        "text_chars": 41138,
+        "text_sha256": "1170e8c4189af37f73786ab6754d8540a6dc4cfad2a8984cf5406917426512a8"
+      },
+      {
+        "rank": 7,
+        "url": "https://claude.com/pricing",
+        "final_url": "https://claude.com/pricing",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 391.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 44,
+        "text_chars": 2302,
+        "text_sha256": "baaa05bf844617bbbfc84302d117649d892fc4ab0b4f1a5696dd6e1af601d161"
+      }
+    ]
+  }
+}

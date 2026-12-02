@@ -1,0 +1,416 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_github_ssh_publickey",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?",
+  "query_clean": "I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?",
+  "retrieval_query": "I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?",
+  "standalone_question": "Why do I get 'Permission denied (publickey)' when pushing to GitHub with a copied SSH key?",
+  "gold_subject": "GitHub SSH key",
+  "gold_facet": "permission denied (publickey) after copying the key",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T18:49:12+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Why do I get 'Permission denied (publickey)' when pushing to GitHub with a copied SSH key?"
+    },
+    "production": {
+      "duckduckgo": "I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T17:59:12Z",
+      "search_text": "Why do I get 'Permission denied (publickey)' when pushing to GitHub with a copied SSH key?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T18:09:12Z",
+      "search_text": "I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T17:59:12Z",
+      "search_text": "Why do I get 'Permission denied (publickey)' when pushing to GitHub with a copied SSH key?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T18:09:12Z",
+      "search_text": "I keep getting a permission denied (publickey) error when I try to push to GitHub from my new laptop, even though I copied my old SSH key over and it worked fine on the old machine. I'm on Ubuntu. What am I missing?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "How to solve Permission denied (publickey) error when using Git?",
+      "snippet": "I previously created a public key through github, then generated another key-pair with the ssh-keygen utility. Deleting the old public key in personal settings on github and adding my ssh generated id_rsa.pub key to SSH and GPG keys fixed the cloning permission issues.",
+      "url": "https://stackoverflow.com/questions/2643502/how-to-solve-permission-denied-publickey-error-when-using-git",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Error: Permission denied (publickey) - GitHub Docs",
+      "snippet": "The ssh-add command should print out a long string of numbers and letters. If it does not print anything, you will need to generate a new SSH key and associate it with GitHub.",
+      "url": "https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "github - Permission denied (publickey) error when using Git? - Stack ...",
+      "snippet": "Perhaps I can expand the very brief answer of Sébastien Serre. So when you copy private and public ssh keys you have to also tell the ssh-agent where to find the key. For this reason you can to use ssh-add. But this would fail if the permissions are not correctly set. So here are the steps you have to do: For the sake of this answer I assume the place you want to store the keys are in ~/.ssh ...",
+      "url": "https://stackoverflow.com/questions/62565343/permission-denied-publickey-error-when-using-git",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How To Fix Error: Permission denied (publickey)?",
+      "snippet": "The error message Permission denied (publickey) is a common issue that Git users encounter when attempting to connect to a remote repository, particularly when using SSH for authentication.",
+      "url": "https://www.geeksforgeeks.org/git/how-to-fix-error-permission-denied-publickey/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SSH Permission Denied (publickey): Causes and Fixes - Linuxize",
+      "snippet": "Fix SSH \"Permission denied (publickey)\" on Linux: what the method list means, key permissions and ownership, passphrase issues, server settings, and logs.",
+      "url": "https://linuxize.com/post/fix-ssh-permission-denied-publickey/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Troubleshooting SSH - GitHub Docs",
+      "snippet": "Troubleshooting SSH When using SSH to connect and authenticate to GitHub, you may need to troubleshoot unexpected issues that may arise.",
+      "url": "https://docs.github.com/en/authentication/troubleshooting-ssh",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Fix \"Permission denied (publickey)\" error when pushing with Git · GitHub",
+      "snippet": "NOTE: I like to give the SSH key a descriptive name, usually with the name of the workstation I'm on along with the date. Now that you've added your public key to Github and/or BitBucket, try to git push again and see if it works. It should! More help available from GitHub on creating SSH Keys and BitBucket Help. Load earlier comments...",
+      "url": "https://gist.github.com/adamjohnson/5682757",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SSH Permission Denied (Publickey) on GitHub: Complete Troubleshooting ...",
+      "snippet": "The usual causes are an unloaded key, an incorrect remote URL, a key attached to another GitHub account, or an SSH configuration problem. This guide checks each cause in the fastest order so you can get git clone, git pull, and git push working again. What Does Permission denied (publickey) Mean?",
+      "url": "https://devblogs.dewiride.com/blog/fix-ssh-permission-denied-publickey-on-github",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "git push: permission denied (public key) - Stack Overflow",
+      "snippet": "I'm trying to push a file to a git repo of a friend but errors on public key. git push origin testbranch Permission denied (publickey). fatal: Could not read from remote repository. Where and how do we define public / private keys? git remote -v returns: origin git@github.com:Sesamzaad/NET.git (fetch) origin git@github.com:Sesamzaad/NET.git (push) Any help is appreciated.",
+      "url": "https://stackoverflow.com/questions/19660744/git-push-permission-denied-public-key",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fix \"Permission denied (publickey)\" error when pushing with Git · GitHub",
+      "snippet": "NOTE: I like to give the SSH key a descriptive name, usually with the name of the workstation I'm on along with the date. Now that you've added your public key to Github and/or BitBucket, try to git push again and see if it works.",
+      "url": "https://gist.github.com/adamjohnson/5682757?permalink_comment_id=3370611",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_github_ssh_publickey.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T18:09:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey",
+        "final_url": "https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 256917,
+        "ms": 434.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 142270,
+        "text_sha256": "0b7bc9dc8fc8b7217caffe8951db45fb6811bc18e17620c8bf4831f3bd2a705f"
+      },
+      {
+        "rank": 1,
+        "url": "https://stackoverflow.com/questions/2643502/how-to-solve-permission-denied-publickey-error-when-using-git",
+        "final_url": "https://stackoverflow.com/questions/2643502/how-to-solve-permission-denied-publickey-error-when-using-git",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 6005,
+        "ms": 110.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://docs.github.com/en/authentication/troubleshooting-ssh",
+        "final_url": "https://docs.github.com/en/authentication/troubleshooting-ssh",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 118765,
+        "ms": 295.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 32856,
+        "text_sha256": "1c4509a4d5a6ade90ba73c7e4bee63eeec85a8a5a08f20015e34ae283ace1095"
+      },
+      {
+        "rank": 3,
+        "url": "https://stackoverflow.com/questions/19660744/git-push-permission-denied-public-key",
+        "final_url": "https://stackoverflow.com/questions/19660744/git-push-permission-denied-public-key",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5915,
+        "ms": 75.5,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://linuxize.com/post/fix-ssh-permission-denied-publickey/",
+        "final_url": "https://linuxize.com/post/fix-ssh-permission-denied-publickey/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5728,
+        "ms": 119.8,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://gist.github.com/adamjohnson/5682757",
+        "final_url": "https://gist.github.com/adamjohnson/5682757",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 314850,
+        "ms": 1201.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 68,
+        "text_chars": 9524,
+        "text_sha256": "43209196381ac0200d447e32de63cc8f2e7d94b4210148be8465ed0b7026fce5"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.geeksforgeeks.org/git/how-to-fix-error-permission-denied-publickey/",
+        "final_url": "https://www.geeksforgeeks.org/git/how-to-fix-error-permission-denied-publickey/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 259226,
+        "ms": 222.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 10,
+        "text_chars": 120326,
+        "text_sha256": "c52f7c48230647e7a91cab15e8187903160f7cbe569b743021bcea18b686b110"
+      },
+      {
+        "rank": 7,
+        "url": "https://gist.github.com/adamjohnson/5682757?permalink_comment_id=3370611",
+        "final_url": "https://gist.github.com/adamjohnson/5682757?permalink_comment_id=3370611",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 325332,
+        "ms": 1227.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 68,
+        "text_chars": 11275,
+        "text_sha256": "c5073031a2bcc3c7a2ff53f79abc5a4136176102ca69427d89cb291d1d455698"
+      }
+    ]
+  }
+}

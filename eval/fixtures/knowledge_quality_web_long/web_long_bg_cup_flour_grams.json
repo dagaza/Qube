@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_cup_flour_grams",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale.",
+  "query_clean": "This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale.",
+  "retrieval_query": "This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale.",
+  "standalone_question": "How many grams is one US cup of flour?",
+  "gold_subject": "cup of flour",
+  "gold_facet": "grams per cup",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T16:00:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "How many grams is one US cup of flour?"
+    },
+    "production": {
+      "duckduckgo": "This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale."
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T15:10:39Z",
+      "search_text": "How many grams is one US cup of flour?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T15:20:39Z",
+      "search_text": "This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale.",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T15:10:39Z",
+      "search_text": "How many grams is one US cup of flour?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T15:20:39Z",
+      "search_text": "This might be a silly question, but when an American recipe calls for one cup of flour, does it mean a US cup or a metric cup, and roughly how many grams is that? I'm in the UK and only have a kitchen scale.",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "1 Cup Flour in Grams - Exact Conversion & Calculator",
+      "snippet": "1 cup all-purpose flour = 125g. Bread flour = 130g. Cake flour = 115g. Convert any ingredient instantly using our calculator based on USDA & King Arthur standards.",
+      "url": "https://pastrycal.com/articles/cups-to-grams-flour",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1 Cup of Flour in Grams: US & 250 ml Chart | CookBook",
+      "snippet": "One US cup of plain flour is about 125 g; a 250 ml metric cup is about 132 g. Convert flour cups to grams, compare common amounts and swap grams back to cups.",
+      "url": "https://cookbookmanager.com/tools/cups-to-grams/flour",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ingredient Weight Chart - King Arthur Baking",
+      "snippet": "Ingredient Weight Chart For best results, we recommend weighing your ingredients with a digital scale. A cup of all-purpose flour weighs 120 grams or 4 1/4 ounces. This chart is a quick reference for volume, ounces, and grams equivalencies for common ingredients. Print",
+      "url": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cup of Flour in Grams: Chart by Flour Type - scaleforgram.com",
+      "snippet": "A cup of all-purpose flour is 125 g spooned and leveled. Cups to grams chart for 12 flours, grams back to cups, and cups per pound and per 5 lb bag.",
+      "url": "https://www.scaleforgram.com/blog/how-much-does-a-cup-of-flour-weigh",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Many Grams Cup Of Flour? | Stop Guessing, Bake With Confidence",
+      "snippet": "How Many Grams In a Cup Of Flour For Baking Results If you need one number to move forward, use this: one US cup of all-purpose flour is about 120 grams when the cup is filled lightly and leveled.",
+      "url": "https://kitchprep.com/how-many-grams-cup-of-flour/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cups to Grams: Easy Converter & Chart for 50+ Foods (2026)",
+      "snippet": "Free cups to grams converter for flour, sugar, butter and 50+ ingredients. 1 cup flour = 120 g. US, metric and UK cups, spoon equivalents and an easy chart.",
+      "url": "https://foodsfork.com/cups-to-grams/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "All Purpose Flour Cups to Grams | The Baking Calculator",
+      "snippet": "Convert all-purpose flour from level US cups to grams with a stated reference factor. Results are estimates; a kitchen scale gives a more reliable weight for an individual product.",
+      "url": "https://www.thebakingcalculator.com/calculators/ingredients/all-purpose-flour-cups-to-grams/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flour in Grams: How Many Grams in a Cup of Flour?",
+      "snippet": "1 cup of flour weighs 125g. Complete conversion table — cups to grams, ounces, and tablespoons. Spoon and level for accurate results.",
+      "url": "https://www.tellmeingrams.com/flour/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What is a cup measurement? US, metric and UK cups explained",
+      "snippet": "A US cup, metric cup and UK cup are not the same size, so learn what a cup measurement is and how to convert any recipe's cups to grams accurately.",
+      "url": "https://www.cookingconverter.com/guides/what-is-a-cup-measurement",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "US vs UK Baking Measurements: Cups, Spoons, and Ounces",
+      "snippet": "US vs UK Baking Measurements: Cups, Spoons, and Ounces Published 3 May 2026 · Updated 21 October 2026 You follow a US recipe to the letter, measuring cup after cup, and somehow your cake is denser than expected. The problem might not be your technique. It could be your cup. US and UK recipes use the same words for measurements, but not always the same sizes. A \"cup\" in New York holds less ...",
+      "url": "https://www.cookingconverter.com/guides/us-v-uk-measurements",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cup Sizes in Cooking: US, Metric and UK Compared",
+      "snippet": "Cup sizes in cooking are not one standard: US is 236.588 mL, metric 250 mL, imperial 284 mL. How to tell which one your recipe actually means.",
+      "url": "https://bakingresources.com/cup-sizes-for-cooking/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "US Cup vs Metric Cup vs Imperial Cup: Cup Sizes Explained",
+      "snippet": "One complete guide to cup sizes: US customary cup, US legal cup, metric cup, imperial cup, millilitre equivalents, country differences, and which cup your recipe means.",
+      "url": "https://www.cups2grams.com/blog/cup-sizes/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "US Cups vs. Metric Cups: Why Size Matters in the Kitchen",
+      "snippet": "It gets worse if the recipe mixes measurement systems—like cups of flour combined with grams of butter. If you use the wrong cup size, your fat-to-flour ratio will be completely wrong.",
+      "url": "https://www.convertkitchen.com/articles/us-cups-vs-metric-cups",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "International Recipe Translator — UK, US, Australia, Metric",
+      "snippet": "The problem is invisible: both recipes might say \"1 cup of flour,\" but a UK cup holds 284 ml and a US cup holds 237 ml. That 20% difference in every measured ingredient compounds across a full recipe.",
+      "url": "https://cupstogramscalculator.com/international-recipe-translator/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What are cups - and other international measurements explained",
+      "snippet": "BBC Bitesize gets the measure of measurements around the world. What is a cup? Used primarily in the US, a cup is a unit of volume, most often referred to in cooking.",
+      "url": "https://www.bbc.co.uk/bitesize/articles/zfnjb7h",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cup measurements explained: US, metric, UK and Australian cups",
+      "snippet": "The US cup, at 236.6 mL, is the culinary standard. This is what American recipe authors almost always mean when they write \"one cup.\" The metric cup, used in Australia, Canada, and much of the world outside America, is 250 mL. That's 5.6% larger. The UK cup is 284 mL, 20% larger than the US cup. Most modern UK recipes don't use cups at all; they switched to weight or metric measurements ...",
+      "url": "https://bakersmath.co/blog/cup-measurements-us-vs-metric",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_cup_flour_grams.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T15:20:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.cookingconverter.com/guides/what-is-a-cup-measurement",
+        "final_url": "https://www.cookingconverter.com/guides/what-is-a-cup-measurement",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 23453,
+        "ms": 388.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 7,
+        "text_chars": 12355,
+        "text_sha256": "234878082613ba98b83263d3d7b7779a1a7569a02091c03a5ad31121341d9d19"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.cookingconverter.com/guides/us-v-uk-measurements",
+        "final_url": "https://www.cookingconverter.com/guides/us-v-uk-measurements",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 22162,
+        "ms": 360.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 7,
+        "text_chars": 11156,
+        "text_sha256": "f3a6d424176308213802c7883945910761d619f077a726e3e9e6b765cd6253a4"
+      },
+      {
+        "rank": 2,
+        "url": "https://bakingresources.com/cup-sizes-for-cooking/",
+        "final_url": "https://bakingresources.com/cup-sizes-for-cooking/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 147305,
+        "ms": 974.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 31,
+        "text_chars": 55472,
+        "text_sha256": "3410c431e3d03fe1f0bca426c1bc934ba811df48bef07535dd734e25ea1ecc4d"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.cups2grams.com/blog/cup-sizes/",
+        "final_url": "https://www.cups2grams.com/blog/cup-sizes/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 48302,
+        "ms": 508.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 17468,
+        "text_sha256": "44051ca3a11f1a3d57805105d3209cef9ddca1b9cb527018c039e316ccf3999f"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.convertkitchen.com/articles/us-cups-vs-metric-cups",
+        "final_url": "https://www.convertkitchen.com/articles/us-cups-vs-metric-cups",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 139708,
+        "ms": 339.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 83770,
+        "text_sha256": "ae18d75b352c3669b7f2bc3ecc700ce0bcb76c8f391c5a4559628ccdbf89508e"
+      },
+      {
+        "rank": 5,
+        "url": "https://cupstogramscalculator.com/international-recipe-translator/",
+        "final_url": "https://cupstogramscalculator.com/international-recipe-translator/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 29183,
+        "ms": 207.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 12,
+        "text_chars": 12124,
+        "text_sha256": "c77ff3caaf3cb4c01808e717157e07b1c61d72b2ccab5df647e79cdae8ee012d"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.bbc.co.uk/bitesize/articles/zfnjb7h",
+        "final_url": "https://www.bbc.co.uk/bitesize/articles/zfnjb7h",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 230448,
+        "ms": 527.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 4,
+        "text_chars": 59793,
+        "text_sha256": "bbc411266760750f5cb2b3a7918dda683ecdadf5e5b925bb1095628bdc72b5db"
+      },
+      {
+        "rank": 7,
+        "url": "https://bakersmath.co/blog/cup-measurements-us-vs-metric",
+        "final_url": "https://bakersmath.co/blog/cup-measurements-us-vs-metric",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 64122,
+        "ms": 478.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 9,
+        "text_chars": 46035,
+        "text_sha256": "80b57aea55c7f554592427dd976c3fec4bb60216b4d8daf6e8256b4e07ace149"
+      }
+    ]
+  }
+}

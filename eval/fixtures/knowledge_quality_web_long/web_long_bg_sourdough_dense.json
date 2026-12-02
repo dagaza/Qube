@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_sourdough_dense",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?",
+  "query_clean": "My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?",
+  "retrieval_query": "My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?",
+  "standalone_question": "Why is my sourdough bread dense and gummy inside?",
+  "gold_subject": "sourdough bread",
+  "gold_facet": "dense, gummy crumb",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T11:54:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Why is my sourdough bread dense and gummy inside?"
+    },
+    "production": {
+      "duckduckgo": "My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T11:04:18Z",
+      "search_text": "Why is my sourdough bread dense and gummy inside?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T11:14:18Z",
+      "search_text": "My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T11:04:18Z",
+      "search_text": "Why is my sourdough bread dense and gummy inside?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T11:14:18Z",
+      "search_text": "My sourdough has been coming out really dense and gummy in the middle for the last few weeks, even though the starter doubles within six hours and I haven't changed the flour. I bake it in a Dutch oven at 250 C. What am I most likely doing wrong?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Why is My Sourdough Bread Gummy (5 Reasons & Fixes) - BakingHow",
+      "snippet": "Why sourdough bread is gummy: too much moisture, an immature starter, wrong proofing, the wrong oven temperature, or slicing too soon. Plus five fixes.",
+      "url": "https://bakinghow.com/gummy-sourdough-bread/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Is My Sourdough Gummy Inside (And How to Fix It)",
+      "snippet": "Your sourdough came out gummy inside. You need to know what went wrong so your next loaf slices cleanly. Gummy sourdough usually comes from an underbaked center, slicing while the loaf is warm, or fermentation that left the crumb too dense or weak. Check the center slices and loaf shape before changing your recipe.",
+      "url": "https://letsfoodie.com/why-is-my-sourdough-gummy/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Is My Sourdough Bread Gummy and Dense? 7 Common Causes and How to ...",
+      "snippet": "What Does Gummy Sourdough Bread Look Like? Gummy sourdough has an interior that feels sticky, tacky, or slightly wet rather than soft and springy. The knife may collect a layer of dough, and the crumb can compress into a dense strip when you press it. Not every moist crumb is a gummy crumb.",
+      "url": "https://bakerydiary.com/why-is-my-sourdough-bread-gummy-and-dense/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why is My Sourdough Gummy? 5 Fixes for a Better Crumb",
+      "snippet": "A gummy, dense sourdough is frustrating, but it's also fixable. Gumminess usually comes from two main culprits: underproofing your dough or not baking long enough. Underproofed bread hasn't fully fermented, leaving the crumb wet and starchy. Underbaked bread hasn't set its structure internally.",
+      "url": "https://sourdougharchive.com/why-is-my-sourdough-gummy/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Is My Sourdough Dense and Heavy? 7 Fixes - flourwise.com",
+      "snippet": "Dense, gummy, or flat sourdough usually means weak starter, underproofing, low hydration, weak gluten, shaping, or oven issues. Diagnose and fix it.",
+      "url": "https://flourwise.com/blog/why-is-my-sourdough-dense/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gummy Sourdough? Here's the 6-Cause Diagnosis Chart",
+      "snippet": "Then you cut into it — and the inside is dense, wet, and gummy. Almost like raw dough. If your sourdough is gummy inside, you're not alone. It's one of the most disheartening things that can happen after hours of work. But here's what's important to know: a gummy crumb is always caused by something specific and correctable.",
+      "url": "https://sourdoughsavvy.com/why-is-my-sourdough-gummy-inside-and-how-to-fix-it/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Is My Sourdough Bread Dense and Gummy? Causes and Fixes",
+      "snippet": "A dense, gummy sourdough crumb usually means underbaking, underproofing, or too little hydration. Here is how to diagnose and fix each cause.",
+      "url": "https://fermentationmadesimple.com/why-is-my-sourdough-bread-dense-and-gummy/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Is My Sourdough Gummy and Dense? 7 Causes & Fixes",
+      "snippet": "Sourdough bread turns out gummy and dense when the dough is underproofed, underfermented, or baked before the starches fully set — meaning the crumb never develops the open, airy structure you're after. The good news: this is one of the most fixable problems in home baking.",
+      "url": "https://whyismy.org/articles/why-is-my-sourdough-gummy-and-dense",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sourdough Troubleshooting Guide — Fix Every Common Problem | SourdoughSavvy",
+      "snippet": "Sticky dough, flat loaves, gummy crumb, no oven spring — find your sourdough problem and get straight to the fix. Every common issue covered with step-by-step guides.",
+      "url": "https://sourdoughsavvy.com/troubleshooting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flat, Dense & Gummy Sourdough? 6 Reasons Why (And How to Fix Each One)",
+      "snippet": "Why Your Sourdough is Flat and Gummy (and How to Fix It for Good) Few things are more disheartening than pulling a loaf from the oven, waiting hours to slice it, and finding a flat, gummy interior staring back at you.",
+      "url": "https://sourdoughmate.com.au/blogs/sourdough-knowledge-base/why-your-sourdough-is-flat-and-gummy-and-how-to-fix-it-for-good",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reading Your Sourdough Crumb to Diagnose Problems (And Fix Them Fast)",
+      "snippet": "Your sourdough crumb is a report card, not a mystery. Dense, gummy, or full of tunnels? Here's what each one means and how to fix it.",
+      "url": "https://www.mydailysourdoughbread.com/reading-your-sourdough-crumb/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "No More Dense Sourdough - A Sourdough Guide - Home Grown Happiness",
+      "snippet": "Why is my sourdough dense? This Sourdough Bread Troubleshooting Guide covers a whole lot of sourdough information to decipher what went wrong.",
+      "url": "https://homegrownhappiness.com/sourdough-bread-trouble-shooting-guide/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gummy Sourdough Crumb? 7 Baking Fixes [2027 Crumb Chart]",
+      "snippet": "Gummy or dense sourdough? It's timing, water, or temperature. Learn the exact fixes that work, plus what actually changed my baking.",
+      "url": "https://sourdoughstarter.com/blogs/troubleshooting/fix-gummy-sourdough-crumb",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_sourdough_dense.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T11:14:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://flourwise.com/blog/why-is-my-sourdough-dense/",
+        "final_url": "https://flourwise.com/blog/why-is-my-sourdough-dense/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 121024,
+        "ms": 325.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 52,
+        "text_chars": 52025,
+        "text_sha256": "428d59eff98fcbf47a66e19d6c3098ae97130db8746b4e1209bf41b813a6aec5"
+      },
+      {
+        "rank": 1,
+        "url": "https://sourdoughsavvy.com/why-is-my-sourdough-gummy-inside-and-how-to-fix-it/",
+        "final_url": "https://sourdoughsavvy.com/why-is-my-sourdough-gummy-inside-and-how-to-fix-it/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 247298,
+        "ms": 393.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 15,
+        "text_chars": 18360,
+        "text_sha256": "98e6c1545c97985fa03a54c244fb9b9c7d972d131667964d06c53c4df995330a"
+      },
+      {
+        "rank": 2,
+        "url": "https://sourdoughsavvy.com/troubleshooting/",
+        "final_url": "https://sourdoughsavvy.com/troubleshooting/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 288318,
+        "ms": 353.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 35361,
+        "text_sha256": "4859567e71cf13273d78383432191b2299651b27ca105236c45a376c27e65562"
+      },
+      {
+        "rank": 3,
+        "url": "https://sourdoughmate.com.au/blogs/sourdough-knowledge-base/why-your-sourdough-is-flat-and-gummy-and-how-to-fix-it-for-good",
+        "final_url": "https://sourdoughmate.com.au/blogs/sourdough-knowledge-base/why-your-sourdough-is-flat-and-gummy-and-how-to-fix-it-for-good",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 450.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 27,
+        "text_chars": 23212,
+        "text_sha256": "ffd93b23d85826d64d7d309e312c792bd7bd15448f5497063989b0dddbb858ac"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.mydailysourdoughbread.com/reading-your-sourdough-crumb/",
+        "final_url": "https://www.mydailysourdoughbread.com/reading-your-sourdough-crumb/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 502,
+        "tier": "http",
+        "total_bytes": 150,
+        "ms": 10054.4,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://homegrownhappiness.com/sourdough-bread-trouble-shooting-guide/",
+        "final_url": "https://homegrownhappiness.com/sourdough-bread-trouble-shooting-guide/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 242.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 55,
+        "text_chars": 95750,
+        "text_sha256": "bbda535c2b616494789efb38740d477e3e11bc46e8f5a04fc219eb9d51ce864d"
+      },
+      {
+        "rank": 6,
+        "url": "https://bakinghow.com/gummy-sourdough-bread/",
+        "final_url": "https://bakinghow.com/gummy-sourdough-bread/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 254072,
+        "ms": 800.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 113574,
+        "text_sha256": "6ab925743f0d42a280a6636815f4ff39406ba3a3437f2291a0dcc2da119c3144"
+      },
+      {
+        "rank": 7,
+        "url": "https://sourdoughstarter.com/blogs/troubleshooting/fix-gummy-sourdough-crumb",
+        "final_url": "https://sourdoughstarter.com/blogs/troubleshooting/fix-gummy-sourdough-crumb",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 377779,
+        "ms": 366.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 22,
+        "text_chars": 95278,
+        "text_sha256": "f704b88e02f80a98b36f7ee798a13fca8df6ac5c65229b30e03d9db674b0755f"
+      }
+    ]
+  }
+}
