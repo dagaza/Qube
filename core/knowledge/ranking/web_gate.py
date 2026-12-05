@@ -34,7 +34,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 from urllib.parse import urlparse
 
 from core.knowledge.ranking.recency import FRESH, STALE, annotate_freshness
@@ -86,6 +86,18 @@ FINANCE_THRESHOLDS = SufficiencyThresholds(keep=0.0, strong=2.0, min_strong_for_
 # loss; prior 2: 8 / 29 / 3, 81 rows. Used for one results page only (general
 # web); trusted and finance pools mix sources, so their order is not one rank.
 SERP_RANK_PRIOR = 1.0
+
+# S44 (D116, D118): a long question scores its on-topic results lower than a short one
+# (V150). When the best row reaches ``keep``, rows within ``WEB_RELATIVE_KEEP`` of it
+# are also kept and count as strong (never above today's bar); below ``keep`` nothing
+# changes. Fitted on S42's 30 long questions with S45's page reads: sufficient 15 → 16
+# of 26 from this rule alone, nothing irrelevant kept; S8's 20 cases unchanged (none
+# has rows in the band it acts on). X 2.0 gave the same states with 3 fewer relevant
+# and 3 more partial sections (§6 S45, Progress). A row the rule adds must name the
+# question's unusual names in its title or snippet (D121, V166): on a short invented-name
+# question ("Pellingham Glass Harmonica Festival") the rule alone added two generic
+# festival pages and claimed ``sufficient``. General web only.
+WEB_RELATIVE_KEEP = 1.5
 
 WARNING_RECENCY = "recency_requested"
 WARNING_STALE = "stale_sources"
@@ -211,6 +223,8 @@ def gate_rows(
     max_rows: int | None = None,
     rank_prior: float = 0.0,
     calibration: str | None = None,
+    relative_keep: float | None = None,
+    relative_names: Callable[[], Sequence[str] | None] | None = None,
 ) -> WebGateResult | None:
     """Score ``rows`` against ``question`` and select up to ``budget`` (see module doc).
 
@@ -223,6 +237,12 @@ def gate_rows(
     ``rank_prior`` > 0 treats the input order as a search-engine ranking and
     orders survivors by ``score - rank_prior * log2(2 + rank)`` (see
     ``SERP_RANK_PRIOR``); thresholds and state always use the raw score.
+
+    ``relative_keep`` (S44, D116) lowers ``keep`` and ``strong`` to
+    ``min(keep, best - relative_keep)`` when the best row reaches ``keep`` (see
+    ``WEB_RELATIVE_KEEP``). ``relative_names`` (D121) is asked only when that would
+    add a row: a row the rule adds must name each of the names it returns in its
+    title or snippet; ``None`` from it leaves today's thresholds.
     """
     from core.knowledge.ranking import rerank
 
@@ -242,11 +262,42 @@ def gate_rows(
     )
     if result is None:
         return None
-    for row, score in zip(to_score, result.scores):
+    # The scores the thresholds see: the raw scores, except rows the relative rule
+    # would add without naming the question's unusual names (D121).
+    gate_scores = [float(s) for s in result.scores]
+    relative: dict[str, Any] | None = None
+    if relative_keep is not None and gate_scores:
+        best = max(gate_scores)
+        lowered = min(thresholds.keep, best - float(relative_keep))
+        added = [i for i, s in enumerate(gate_scores) if lowered <= s < thresholds.keep]
+        if best >= thresholds.keep and added:
+            relative = {"x": float(relative_keep), "best": round(best, 4)}
+            names = relative_names() if relative_names is not None else ()
+            if names is None:
+                relative["skipped"] = "names_without_word_list"
+            else:
+                if names:
+                    from core.knowledge.ranking.near_miss import text_names
+
+                    missing = [
+                        i
+                        for i in added
+                        if not text_names(f"{to_score[i].get('title') or ''} {to_score[i].get('snippet') or ''}", names)
+                    ]
+                    for i in missing:
+                        gate_scores[i] = lowered - 1.0
+                    relative["names_checked"] = len(names)
+                    relative["rows_without_names"] = len(missing)
+                thresholds = SufficiencyThresholds(
+                    keep=lowered,
+                    strong=min(thresholds.strong, lowered),
+                    min_strong_for_sufficient=thresholds.min_strong_for_sufficient,
+                )
+    for row, score, gate_score in zip(to_score, result.scores, gate_scores):
         row["_rerank_score"] = round(float(score), 4)
         # Plan S10: the coverage note counts rows that directly address the question.
-        row["_rerank_strong"] = float(score) >= thresholds.strong
-    pool_result = assess_sufficiency(result.scores, thresholds)
+        row["_rerank_strong"] = gate_score >= thresholds.strong
+    pool_result = assess_sufficiency(gate_scores, thresholds)
     kept_idx = set(pool_result.kept_indices)
     order = list(pool_result.kept_indices)
     if rank_prior > 0:
@@ -284,6 +335,8 @@ def gate_rows(
         "state": final.state.value,
         "strong_count": final.strong_count,
     }
+    if relative is not None:
+        diag["relative_keep"] = relative
     if recency is not None:
         diag["recency_window_days"] = recency.window_days
         diag["recency_reason"] = recency.reason
@@ -322,6 +375,7 @@ __all__ = [
     "WARNING_RECENCY",
     "WARNING_STALE",
     "WARNING_UNDATED",
+    "WEB_RELATIVE_KEEP",
     "WEB_THRESHOLDS",
     "WebGateResult",
     "drop_search_ads",

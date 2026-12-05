@@ -949,6 +949,7 @@ def _ce_rank_non_scientific(
         FINANCE_THRESHOLDS,
         SERP_RANK_PRIOR,
         TRUSTED_THRESHOLDS,
+        WEB_RELATIVE_KEEP,
         WEB_THRESHOLDS,
         drop_search_ads,
         gate_rows,
@@ -959,8 +960,19 @@ def _ce_rank_non_scientific(
         # As in production (S8): up to ``budget`` rows are presented and judged;
         # the other survivors are only fetch candidates.
         pool, _ads = drop_search_ads(rows)
+        from core.knowledge.ranking.near_miss import names_for_relative_rule
+
+        # S44 (D116, D121): and the relative rule. S45's near-miss page reads are not replayed
+        # here (the fixtures hold no page text); §6 S45 replays them end to end.
         gate = gate_rows(
-            query, pool, budget=budget, thresholds=WEB_THRESHOLDS, today=today, rank_prior=SERP_RANK_PRIOR
+            query,
+            pool,
+            budget=budget,
+            thresholds=WEB_THRESHOLDS,
+            today=today,
+            rank_prior=SERP_RANK_PRIOR,
+            relative_keep=WEB_RELATIVE_KEEP,
+            relative_names=lambda: names_for_relative_rule(query),
         )
     elif path == PATH_TRUSTED:
         from core.knowledge.adapters.wikipedia_api import ADAPTER_ID as WIKI_ADAPTER
