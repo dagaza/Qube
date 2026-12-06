@@ -1,0 +1,436 @@
+{
+  "schema_version": 2,
+  "id": "web_mid_cmp_travel_insurance",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?",
+  "query_clean": "Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?",
+  "retrieval_query": "Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?",
+  "standalone_question": "Is annual travel insurance cheaper than single-trip cover for three trips a year?",
+  "gold_subject": "annual vs single-trip travel insurance",
+  "gold_facet": "cost for three trips a year",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T15:00:45+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?"
+    },
+    "standalone": {
+      "duckduckgo": "Is annual travel insurance cheaper than single-trip cover for three trips a year?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T14:10:39Z",
+      "search_text": "Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T14:20:39Z",
+      "search_text": "Is annual travel insurance cheaper than single-trip cover for three trips a year?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T14:10:39Z",
+      "search_text": "Annual travel insurance or single-trip policies: which usually works out cheaper if I fly abroad about three times a year from the UK?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T14:20:39Z",
+      "search_text": "Is annual travel insurance cheaper than single-trip cover for three trips a year?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Should I get annual or single trip travel insurance?",
+      "snippet": "Discover the key differences between annual and single trip travel insurance. Make informed decisions with expert tips on coverage, costs, and benefits for your travels.",
+      "url": "https://www.moneysupermarket.com/travel-insurance/annual-vs-single-trip-travel-insurance/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single-Trip vs. Annual Travel Insurance - InsureMyTrip",
+      "snippet": "Is single-trip or annual travel insurance the best fit for your trips? Learn the benefits and drawbacks of each, and how to compare travel insurance plans.",
+      "url": "https://www.insuremytrip.com/insuring-your-trip/annual-vs-single-trip/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Annual vs. Single Trip Travel Insurance | Compare the Market",
+      "snippet": "Annual vs. single trip travel insurance Planning one big trip for the year or a couple of long weekends away? Or, budget permitting, a combination of the two? When you're choosing a travel insurance policy, you'll be asked if you want to buy annual multi-trip or single trip cover. Here's how to make sure your pick of the policies covers every day you're away, without costing more than ...",
+      "url": "https://www.comparethemarket.com/travel-insurance/content/annual-vs-single-trip-travel-insurance/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single trip vs annual travel insurance: which is cheaper?",
+      "snippet": "Single-trip insurance covers one journey and is usually cheapest if you travel only once a year, while annual multi-trip insurance covers all your trips for one premium and often works out cheaper and more convenient if you travel more than once or twice. Watch the per-trip duration limits on annual policies and check the destinations covered.",
+      "url": "https://www.holidayplanning.co.uk/passports-insurance/choosing-the-right-policy/single-trip-vs-annual-travel-insurance/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single Trip vs Annual Travel Insurance Calculator UK | Insurance ...",
+      "snippet": "Work out at what point annual multi-trip travel insurance becomes cheaper than buying individual single-trip policies, based on your travel plans.",
+      "url": "https://insurancecalculators.co.uk/travel-insurance/single-trip-vs-annual-calculator",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single trip vs annual travel insurance â€\" which is better value?",
+      "snippet": "How to decide between single-trip and annual multi-trip travel insurance â€\" the break-even calculation, non-price factors, and what to watch out for.",
+      "url": "https://insurancecalculators.co.uk/guides/single-trip-vs-annual-travel-insurance",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single Trip vs Annual Travel Insurance: Which Is Cheaper 2026",
+      "snippet": "Single-trip or annual multi-trip travel insurance in 2026? Compare typical UK prices, see the break-even point and work out which is cheaper for the way you travel.",
+      "url": "https://www.myinsuranceexpert.co.uk/travel-insurance/single-trip-vs-annual-multi-trip-uk-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is Single Trip Or Annual Travel Insurance Better For Me?",
+      "snippet": "Which policy is right for me? This will depend on your travel plans for the next 12 months, if you only plan on taking one trip we would always recommend single trip cover as this is generally the cheaper option of the two. If you are planning more than one trip it's always worth considering taking out an annual multi-trip insurance policy.",
+      "url": "https://www.justtravelcover.com/blog/travel-insurance-single-trip-vs-annual-multi-trip/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is Annual Travel Insurance Cheaper Than Single-Trip Coverage?",
+      "snippet": "It depends. Generally speaking, annual travel insurance is cheaper than single-trip coverage if you take three or more trips per year. For individuals who travel frequently for leisure or family visits, paying a single annual premium is significantly more cost-effective than purchasing separate policies for every scheduled departure.",
+      "url": "https://www.chubb.com/us-en/individuals-families/resources/is-annual-travel-insurance-cheaper-than-single-trip-coverage.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Annual Travel Insurance vs. Single-Trip Travel Insurance: Which Is ...",
+      "snippet": "An annual travel insurance plan, often referred to as multi-trip insurance, provides continuous insurance protection for an unlimited number of covered trips over a 12-month period. You pay one flat premium for the year, and coverage applies to every qualifying trip you take. While the number of trips is unlimited, annual plans do impose a per-trip duration limit: Each individual journey ...",
+      "url": "https://www.chubb.com/us-en/individuals-families/resources/annual-travel-insurance-vs-single-trip-travel-insurance.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Single Trip vs Annual Travel Insurance: Which Is Cheaper?",
+      "snippet": "Is single trip or annual travel insurance cheaper? The answer is: Single trip insurance is often cheaper if you only travel once a year, while annual travel insurance may work out cheaper overall if you take multiple trips. This guide explains how the costs compare, what affects pricing, and how to decide which option may suit your travel plans.",
+      "url": "https://www.leisureguardtravelinsurance.com/single-trip-vs-annual-travel-insurance/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Annual vs. Single-Trip Travel Insurance Calculator - milepro",
+      "snippet": "Annual travel insurance — also called multi-trip travel insurance — is a single policy that covers an unlimited number of trips over a 12-month period. You pay once and every trip you take during the year is automatically covered, up to the per-trip limits in your policy.",
+      "url": "https://milepro.com/annual-vs-single-trip-travel-insurance-calculator/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_mid_cmp_travel_insurance.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T14:10:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.moneysupermarket.com/travel-insurance/annual-vs-single-trip-travel-insurance/",
+        "final_url": "https://www.moneysupermarket.com/travel-insurance/annual-vs-single-trip-travel-insurance/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 33968,
+        "ms": 135.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.insuremytrip.com/insuring-your-trip/annual-vs-single-trip/",
+        "final_url": "https://www.insuremytrip.com/insuring-your-trip/annual-vs-single-trip/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 4551,
+        "ms": 160.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://www.comparethemarket.com/travel-insurance/content/annual-vs-single-trip-travel-insurance/",
+        "final_url": "https://www.comparethemarket.com/travel-insurance/content/annual-vs-single-trip-travel-insurance/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 472457,
+        "ms": 267.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://www.holidayplanning.co.uk/passports-insurance/choosing-the-right-policy/single-trip-vs-annual-travel-insurance/",
+        "final_url": "https://www.holidayplanning.co.uk/passports-insurance/choosing-the-right-policy/single-trip-vs-annual-travel-insurance/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 36725,
+        "ms": 936.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 27,
+        "text_chars": 10078,
+        "text_sha256": "9bb32dd7422cc1ce8e86ee385ba8740c6e00a6755a7a18108ca0b8c463bb7606"
+      },
+      {
+        "rank": 4,
+        "url": "https://insurancecalculators.co.uk/travel-insurance/single-trip-vs-annual-calculator",
+        "final_url": "https://insurancecalculators.co.uk/travel-insurance/single-trip-vs-annual-calculator",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 51555,
+        "ms": 635.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 11,
+        "text_chars": 29796,
+        "text_sha256": "6a96a25c0d6951d477a2bff0cd2c5995f2b44f899f18ab7abffab5fb13b930a7"
+      },
+      {
+        "rank": 5,
+        "url": "https://insurancecalculators.co.uk/guides/single-trip-vs-annual-travel-insurance",
+        "final_url": "https://insurancecalculators.co.uk/guides/single-trip-vs-annual-travel-insurance",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 54376,
+        "ms": 458.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 32501,
+        "text_sha256": "d9f39a3e9719dfa362689830da96a6e06c92594557d861182bf9e39a33578a6d"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.myinsuranceexpert.co.uk/travel-insurance/single-trip-vs-annual-multi-trip-uk-2026",
+        "final_url": "https://www.myinsuranceexpert.co.uk/travel-insurance/single-trip-vs-annual-multi-trip-uk-2026",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 40845,
+        "ms": 282.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 12,
+        "text_chars": 12484,
+        "text_sha256": "34a3b8dbe5778a11384b1ec53c0fd14dd929531bf520c5cb490731fcd65026f3"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.justtravelcover.com/blog/travel-insurance-single-trip-vs-annual-multi-trip/",
+        "final_url": "https://www.justtravelcover.com/blog/travel-insurance-single-trip-vs-annual-multi-trip/",
+        "ok": false,
+        "failure_reason": "js_rendered",
+        "error_type": null,
+        "status_code": 307,
+        "tier": "http",
+        "total_bytes": 1279,
+        "ms": 136.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

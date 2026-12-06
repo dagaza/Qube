@@ -25,6 +25,8 @@ models/**/*
 # --- Router eval generated / local outputs ---
 eval/.lancedb/
 eval/cache/
+# S42 (D107): extracted text of the long-question set's result pages, kept local
+eval/fixtures/knowledge_quality_web_long/pages/
 # Local eval runs (regenerate via tools/evaluate_router.py)
 eval/runs/*
 !eval/runs/shadow_policy_baseline_v1/

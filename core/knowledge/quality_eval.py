@@ -142,6 +142,12 @@ DISCOVERY_ARMS: tuple[str, ...] = ("scoped", "unscoped")
 TRUSTED_FALLBACK_ARM = "fallback"
 REPLAY_ARMS: tuple[str, ...] = (*DISCOVERY_ARMS, TRUSTED_FALLBACK_ARM)
 
+# Plan S42 (D106): a general-web fixture captured with ``--web-arms`` holds
+# both query variants as separate DuckDuckGo searches, each recorded in
+# ``web_arms`` (and every attempt in ``discovery_attempts``). The hits carry the
+# variant as ``query``, as older web fixtures do, so the replay is unchanged.
+WEB_ARMS: tuple[str, ...] = ("production", "standalone")
+
 
 def fixture_discovery_arm(fixture: dict[str, Any], arm: str | None = None) -> str | None:
     """The DuckDuckGo arm whose hits form the pool (S25), ``None`` for a one-arm fixture.
@@ -555,6 +561,14 @@ def validate_fixture(fixture: dict[str, Any]) -> list[str]:
         default_arm = fixture.get("default_arm")
         if default_arm not in REPLAY_ARMS:
             errors.append(f"default_arm {default_arm!r} is not one of {REPLAY_ARMS}")
+    if "web_arms" in fixture:
+        web_arms = fixture.get("web_arms") or {}
+        missing = [a for a in WEB_ARMS if a not in web_arms]
+        if missing:
+            errors.append(
+                f"capture incomplete: web arms {missing} missing; resume with "
+                "tools/capture_knowledge_fixture.py --web-arms before using as a baseline"
+            )
     seen: set[str] = set()
     for idx, row in enumerate(candidates):
         where = f"candidates[{idx}]"
@@ -935,6 +949,7 @@ def _ce_rank_non_scientific(
         FINANCE_THRESHOLDS,
         SERP_RANK_PRIOR,
         TRUSTED_THRESHOLDS,
+        WEB_RELATIVE_KEEP,
         WEB_THRESHOLDS,
         drop_search_ads,
         gate_rows,
@@ -945,8 +960,19 @@ def _ce_rank_non_scientific(
         # As in production (S8): up to ``budget`` rows are presented and judged;
         # the other survivors are only fetch candidates.
         pool, _ads = drop_search_ads(rows)
+        from core.knowledge.ranking.near_miss import names_for_relative_rule
+
+        # S44 (D116, D121): and the relative rule. S45's near-miss page reads are not replayed
+        # here (the fixtures hold no page text); §6 S45 replays them end to end.
         gate = gate_rows(
-            query, pool, budget=budget, thresholds=WEB_THRESHOLDS, today=today, rank_prior=SERP_RANK_PRIOR
+            query,
+            pool,
+            budget=budget,
+            thresholds=WEB_THRESHOLDS,
+            today=today,
+            rank_prior=SERP_RANK_PRIOR,
+            relative_keep=WEB_RELATIVE_KEEP,
+            relative_names=lambda: names_for_relative_rule(query),
         )
     elif path == PATH_TRUSTED:
         from core.knowledge.adapters.wikipedia_api import ADAPTER_ID as WIKI_ADAPTER

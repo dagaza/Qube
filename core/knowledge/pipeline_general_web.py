@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import replace
-from typing import Any
+from dataclasses import dataclass, field, replace
+from typing import Any, Callable
 
 from core.knowledge.adapters.duckduckgo import ADAPTER_ID, is_failure_sentinel
 from core.knowledge.bundle_builder import (
@@ -29,14 +29,27 @@ from core.knowledge.search_outcome import (
     attach_search_outcome,
 )
 from core.knowledge.ranking.recency import FRESH, STALE, assess_freshness
+from core.knowledge.ranking.near_miss import (
+    FAILURE_NAMES_MISSING,
+    NEAR_MISS_FLOOR,
+    WARNING_NEAR_MISS_IRRELEVANT,
+    best_dropped_score,
+    document_names,
+    names_for_relative_rule,
+    near_miss_rows,
+    question_names,
+    unusual_names,
+)
 from core.knowledge.ranking.sufficiency import (
     Sufficiency,
+    SufficiencyResult,
     assess_sufficiency,
     relevance_probability,
 )
 from core.knowledge.ranking.web_gate import (
     SECTION_THRESHOLDS,
     SERP_RANK_PRIOR,
+    WEB_RELATIVE_KEEP,
     WEB_THRESHOLDS,
     WARNING_RECENCY,
     WARNING_STALE,
@@ -49,7 +62,7 @@ from core.knowledge.ranking.web_gate import (
 )
 from core.knowledge.types import EvidenceBundle, EvidenceObject, RetrievalContext
 from core.knowledge.web_fetch_context import resolve_web_fetch_options, resolve_web_relevance_options
-from core.retrieval_query_cleanup import strip_request_frames
+from core.retrieval_query_cleanup import has_claim_frame, strip_request_frames
 from core.retrieval_relevance import filter_web_results
 
 logger = logging.getLogger("Qube.Knowledge.GeneralWeb")
@@ -89,6 +102,9 @@ def _reranker_ready(question: str) -> bool:
 
     return rerank.unavailable_reason(question) is None
 
+
+# Plan S45: the trace's stop reason when a near miss's pages answered (§6 S45).
+STOP_NEAR_MISS_FETCH = "near_miss_fetch"
 
 # Plan S8 (V14): with the relevance gate the pool is widened to this many rows
 # of the *same* results page; DuckDuckGo returns ~10 rows per page, so this
@@ -148,7 +164,14 @@ def _fetch_and_extract(
     *,
     candidates: list[CandidateUrl],
     fetch_url_count: int,
+    document_filter: Callable[[Any], bool] | None = None,
 ) -> tuple[list, dict[str, Any], list[str]]:
+    """Read up to ``fetch_url_count`` pages and select their sections.
+
+    ``document_filter`` (S45, D118) sees each extracted page before its sections are
+    selected; a page it rejects is a failed page (``names_missing``) and costs no
+    section selection (V165).
+    """
     from core.knowledge.types import EvidenceObject
 
     evidence: list[EvidenceObject] = []
@@ -222,6 +245,20 @@ def _fetch_and_extract(
                 }
             )
             attempt_record["failure_reason"] = failure_reason
+            attempt_record["success"] = False
+            continue
+
+        if document_filter is not None and not document_filter(document):
+            fetch_diag["failed"].append(
+                {
+                    "url": url,
+                    "failure_reason": FAILURE_NAMES_MISSING,
+                    "status_code": result.status_code,
+                    "tier": result.fetch_tier,
+                    "total_bytes": result.total_bytes,
+                }
+            )
+            attempt_record["failure_reason"] = FAILURE_NAMES_MISSING
             attempt_record["success"] = False
             continue
 
@@ -359,6 +396,115 @@ def _gate_fetched_sections(
     return kept, final, warnings, diag
 
 
+@dataclass(frozen=True)
+class _NearMissRead:
+    """What S45's near-miss read did (``read`` False: it did not apply)."""
+
+    diag: dict[str, Any]
+    read: bool = False
+    sections: list[EvidenceObject] = field(default_factory=list)
+    sufficiency: SufficiencyResult | None = None
+    warnings: tuple[str, ...] = ()
+    fetch_diag: dict[str, Any] = field(default_factory=dict)
+    selected_urls: list[str] = field(default_factory=list)
+    section_diag: dict[str, Any] | None = None
+
+
+def _read_near_miss(
+    ctx: RetrievalContext,
+    *,
+    gate: WebGateResult | None,
+    gated_rows: list[dict[str, Any]],
+    semantic: str,
+    candidates: list[CandidateUrl],
+    fetch_url_count: int,
+) -> _NearMissRead | None:
+    """Plan S45 (D118–D120): the gate kept nothing; read the best dropped rows' pages.
+
+    Applies when the best row scores at least ``NEAR_MISS_FLOOR`` and the profile reads
+    pages (Fast does not, D119). The pages are the top ``fetch_url_count`` dropped rows in
+    the order survivors are read, and a page counts only if it names every unusual name
+    of the question (``near_miss``); their sections are judged as fetched sections are
+    (``SECTION_THRESHOLDS``). ``None`` when the gate did not run or kept rows.
+    """
+    if gate is None or gate.kept:
+        return None
+    best = best_dropped_score(gate.dropped)
+    diag: dict[str, Any] = {
+        "floor": NEAR_MISS_FLOOR,
+        "best_score": best,
+        "fetch_url_count": fetch_url_count,
+    }
+    if best is None or best < NEAR_MISS_FLOOR:
+        diag["skipped"] = "below_floor"
+        return _NearMissRead(diag=diag)
+    if fetch_url_count <= 0:
+        diag["skipped"] = "no_page_reads"
+        return _NearMissRead(diag=diag)
+    names = unusual_names(semantic)
+    if names is None:
+        # D120: without the word list no name can be told usual; a question with names
+        # reads nothing rather than risk a generic page (V164).
+        if question_names(semantic):
+            diag["skipped"] = "names_without_word_list"
+            return _NearMissRead(diag=diag)
+        names = ()
+    diag["names_checked"] = len(names)
+    rows = near_miss_rows(gate.dropped, gated_rows, rank_prior=SERP_RANK_PRIOR)
+    url_to_candidate = {c.url: c for c in candidates}
+    ranked: list[CandidateUrl] = []
+    for row in rows:
+        url = str(row.get("url") or "").strip()
+        if url in url_to_candidate:
+            ranked.append(url_to_candidate[url])
+        elif url:
+            ranked.append(
+                CandidateUrl(
+                    url=url,
+                    title=str(row.get("title") or "") or None,
+                    snippet=str(row.get("snippet") or "") or None,
+                    source=ADAPTER_ID,
+                )
+            )
+    document_filter = (lambda document: document_names(document, names)) if names else None
+    evidence, fetch_diag, fetch_warnings = _fetch_and_extract(
+        ctx,
+        candidates=ranked,
+        fetch_url_count=fetch_url_count,
+        document_filter=document_filter,
+    )
+    selected = [c.url for c in ranked[:fetch_url_count]]
+    diag["rows_read"] = len(selected)
+    diag["row_scores"] = [r.get("_rerank_score") for r in rows[:fetch_url_count]]
+    diag["pages_read"] = len(fetch_diag.get("succeeded") or [])
+    diag["pages_without_names"] = sum(
+        1 for f in fetch_diag.get("failed") or [] if f.get("failure_reason") == FAILURE_NAMES_MISSING
+    )
+    sections: list[EvidenceObject] = []
+    sufficiency: SufficiencyResult | None = None
+    warnings: tuple[str, ...] = tuple(fetch_warnings)
+    section_diag: dict[str, Any] | None = None
+    if evidence:
+        section_gate = _gate_fetched_sections(semantic, evidence, serp_rows=rows, gate=gate)
+        if section_gate is not None:
+            sections, sufficiency, section_warnings, section_diag = section_gate
+            warnings = tuple(dict.fromkeys((*fetch_warnings, *section_warnings)))
+    diag["sections_kept"] = len(sections)
+    diag["state"] = (
+        sufficiency.state.value if sections and sufficiency is not None else Sufficiency.INSUFFICIENT.value
+    )
+    return _NearMissRead(
+        diag=diag,
+        read=True,
+        sections=sections,
+        sufficiency=sufficiency,
+        warnings=warnings,
+        fetch_diag=fetch_diag,
+        selected_urls=selected,
+        section_diag=section_diag,
+    )
+
+
 def _discovery_rel_diag(
     search_outcome: SearchOutcome | None,
     *,
@@ -397,6 +543,9 @@ def run_general_web_evidence_pipeline(
     # Search and gate on the question, not its request frame (plan S5).
     search_query = strip_request_frames(query)
     semantic = strip_request_frames(ctx.semantic_query or query)
+    # Plan S43 (D114): the turn was a claim check ("I've heard …, is that true?")
+    # and its frame was stripped above. A flag in the diagnostics, no text.
+    claim_check = has_claim_frame(query)
     fetch_options = resolve_web_fetch_options(ctx)
     fetch_url_count = fetch_options.fetch_url_count
     relevance_options = resolve_web_relevance_options(ctx, fetch_options)
@@ -435,19 +584,23 @@ def run_general_web_evidence_pipeline(
                 raw_count=len(raw_copy),
                 extra=discovery_extra,
             )
+            rel_diag["claim_check"] = claim_check
             return bundle, rel_diag, raw_copy
 
     # Search-engine ads are never evidence (S7).
     raw_copy, ads_dropped = drop_search_ads(raw_copy)
     candidates = [c for c in candidates if not _is_ad_candidate(c)]
     gate: WebGateResult | None = None
+    gated_rows = [dict(r) for r in raw_copy]
     if relevance_options.apply_gate and relevance_options.mode in _CE_GATE_MODES:
         gate = gate_rows(
             semantic,
-            [dict(r) for r in raw_copy],
+            gated_rows,
             budget=ctx.budget.max_results,
             thresholds=WEB_THRESHOLDS,
             rank_prior=SERP_RANK_PRIOR,
+            relative_keep=WEB_RELATIVE_KEEP,
+            relative_names=lambda: names_for_relative_rule(semantic),
         )
     if gate is not None:
         # ``kept`` (≤ budget) is presented and judged; every survivor may be fetched.
@@ -495,6 +648,7 @@ def run_general_web_evidence_pipeline(
         rel_diag["web_ads_dropped"] = ads_dropped
     rel_diag = attach_search_outcome(rel_diag, search_outcome)
     rel_diag.update(discovery_extra)
+    rel_diag["claim_check"] = claim_check
     rejected_count = len(rel_diag.get("web_relevance_dropped") or [])
     latency_ms = (time.time() - t0) * 1000
     gate_sufficiency = gate.sufficiency.state.value if gate is not None else "unscored"
@@ -502,6 +656,48 @@ def run_general_web_evidence_pipeline(
     gate_warnings = tuple(gate.warnings) if gate is not None else ()
 
     if not filtered:
+        near_miss = _read_near_miss(
+            ctx,
+            gate=gate,
+            gated_rows=gated_rows,
+            semantic=semantic,
+            candidates=candidates,
+            fetch_url_count=fetch_url_count,
+        )
+        if near_miss is not None:
+            rel_diag["near_miss_fetch"] = near_miss.diag
+            if near_miss.section_diag is not None:
+                rel_diag["rerank_sections"] = near_miss.section_diag
+            latency_ms = (time.time() - t0) * 1000
+        if near_miss is not None and near_miss.sections and near_miss.sufficiency is not None:
+            bundle = build_fetched_general_web_bundle(
+                query_raw=query,
+                query_resolved=search_query,
+                sources=near_miss.sections,
+                rejected_count=rejected_count,
+                latency_ms=latency_ms,
+                fetch_attempts=len(near_miss.fetch_diag.get("attempted") or []),
+                fetch_successes=len(near_miss.fetch_diag.get("succeeded") or []),
+                adapter_calls=(discovery_provider or ADAPTER_ID, "fetch_engine"),
+                stop_reason=STOP_NEAR_MISS_FETCH,
+                warnings=near_miss.warnings,
+                sufficiency=near_miss.sufficiency.state.value,
+                sufficiency_rationale=near_miss.sufficiency.rationale,
+            )
+            rel_diag = _attach_fetch_provenance(
+                rel_diag,
+                ctx=ctx,
+                fetch_options=fetch_options,
+                candidates=candidates,
+                selected_urls=near_miss.selected_urls,
+                fetch_diag=near_miss.fetch_diag,
+                sections_emitted=len(near_miss.sections),
+                fetch_url_count=fetch_url_count,
+                rejected_count=rejected_count,
+                latency_ms=latency_ms,
+                discovery_provider=discovery_provider,
+            )
+            return bundle, rel_diag, raw_copy
         filtered_outcome = (
             SearchOutcome(
                 kind=SearchOutcomeKind.RELEVANCE_FILTERED,
@@ -533,6 +729,25 @@ def run_general_web_evidence_pipeline(
             ),
             sufficiency_rationale=gate_rationale,
         )
+        if near_miss is not None and near_miss.read:
+            # The near miss's pages did not answer either (S45): today's state, marked.
+            bundle = replace(
+                bundle,
+                warnings=tuple(dict.fromkeys((*bundle.warnings, WARNING_NEAR_MISS_IRRELEVANT))),
+            )
+            rel_diag = _attach_fetch_provenance(
+                rel_diag,
+                ctx=ctx,
+                fetch_options=fetch_options,
+                candidates=candidates,
+                selected_urls=near_miss.selected_urls,
+                fetch_diag=near_miss.fetch_diag,
+                sections_emitted=0,
+                fetch_url_count=fetch_url_count,
+                rejected_count=rejected_count,
+                latency_ms=latency_ms,
+                discovery_provider=discovery_provider,
+            )
         rel_diag = attach_search_outcome(rel_diag, filtered_outcome)
         return bundle, rel_diag, raw_copy
 

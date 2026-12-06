@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "id": "web_long_abstain_pellingham_festival",
+  "path": "general_web",
+  "category": "abstain",
+  "description": "Fictional event: no source can answer; expect abstention.",
+  "query_raw": "@[tool:internet] I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?",
+  "query_clean": "I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?",
+  "retrieval_query": "I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?",
+  "standalone_question": "Why was the 2026 Pellingham Glass Harmonica Festival cancelled, and are tickets being refunded?",
+  "gold_subject": "Pellingham Glass Harmonica Festival",
+  "gold_facet": "cancellation and refunds",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T13:20:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Why was the 2026 Pellingham Glass Harmonica Festival cancelled, and are tickets being refunded?"
+    },
+    "production": {
+      "duckduckgo": "I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T12:30:39Z",
+      "search_text": "Why was the 2026 Pellingham Glass Harmonica Festival cancelled, and are tickets being refunded?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T12:40:39Z",
+      "search_text": "I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T12:30:39Z",
+      "search_text": "Why was the 2026 Pellingham Glass Harmonica Festival cancelled, and are tickets being refunded?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T12:40:39Z",
+      "search_text": "I read that the 2026 Pellingham Glass Harmonica Festival in Slovenia was cancelled halfway through because of a dispute between the organisers and the town council, and ticket holders still haven't been refunded. What actually happened, and is anyone getting their money back?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Music Festival Cancellations 2026: Tracker + The Why",
+      "snippet": "Music festival cancellations 2026 tracker: 20 UK festivals gone by June, Bluesfest in liquidation, 100+ lost worldwide in 2025, and five forces behind it.",
+      "url": "https://www.chartlex.com/blog/touring/music-festival-cancellations-tracker-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Music Festivals Cancelled In 2026 | MFW",
+      "snippet": "It's been a tough couple of years for the music festival industry with supply chain issues, skyrocketing tour costs, and the high price of inflation. The Music Festival Wizard team will be keeping tabs on which festivals have been cancelled and whenever possible, we will add the official statement ...",
+      "url": "https://www.musicfestivalwizard.com/music-festivals-cancelled-in-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Festival Cancellations — Association of Independent Festivals",
+      "snippet": "Immunity Festival - postpones to 2027 after venue issues Wrde Up Festival - announces it will pause after 2026 edition Country on the Eye festival - cancelled due to poor ticket sales Womad Glasgow - cancelled due to low ticket sales Streets Eats Beats - taking fallow year to reasses event ReyFest -cancelled due to poor ticket sales Hush ...",
+      "url": "https://www.aiforg.com/festival-cancellations",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Country estate festivals cancelled over finances - BBC News",
+      "snippet": "Heritage Live calls off summer festivals at Sandringham, Audley End and Englefield at short notice.",
+      "url": "https://www.bbc.co.uk/news/articles/cp9ldlr588go",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Music Festivals Are Cancelling in 2026 | Tessera",
+      "snippet": "Over 20 festivals cancelled by mid-2026 as insurance tripled as a share of budget. Why the margin now comes from operations, not from ticket prices.",
+      "url": "https://www.yourtessera.com/b/festival-economics-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heritage Live ticket owners fuming after festival cancellations",
+      "snippet": "Hopeful Heritage Live ticket owners have been left enraged after all of its summer festival shows were cancelled due to \"far lower than average ticket sales\".",
+      "url": "https://www.independent.co.uk/arts-entertainment/music/news/sandringham-concert-cancellation-heritage-live-tickets-refund-b3015362.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Refund confusion for HeritageLive Festival at Sandringham",
+      "snippet": "Ticketholders have been left in limbo over refunds following the sudden cancellation of the HeritageLive Festival 2026 at Sandringham Estate.",
+      "url": "https://www.edp24.co.uk/news/26278768.refund-confusion-heritagelive-festival-sandringham/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Festival set to take over Scots park cancelled due to 'challenges'",
+      "snippet": "A music festival set to take over Glasgow Green has been cancelled due to \"challenges\", with thousands of tickets set to be refunded.",
+      "url": "https://www.heraldscotland.com/news/26039791.glasggael-festival-set-take-glasgow-green-cancelled/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WOMAD Glasgow 2026 cancelled over low ticket sales - NME",
+      "snippet": "Organisers have confirmed that the 2026 edition of WOMAD Festival has been cancelled due to low ticket sales.",
+      "url": "https://www.nme.com/news/music/womad-glasgow-2026-cancelled-over-low-ticket-sales-after-year-off-3948981",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "What The Grace Hopper Celebration Cancellation Means For Women In AI",
+      "snippet": "AnitaB.org canceled the 2026 Grace Hopper Celebration weeks before it opened. Here is what the loss means for women in AI and the companies hiring them.",
+      "url": "https://www.forbes.com/sites/sandycarter/2026/10/13/for-women-in-ai-what-the-grace-hopper-celebration-cancellation-means/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Glass Harmonica (film) - Wikipedia",
+      "snippet": "Soon, there is a large crowd of enlightened people following the glass harmonica. They begin to fly through the air, until they are about to reach the heavens, when suddenly the yellow devil appears and they fall back to the ground. He once again smashes the glass harmonica to pieces, and the man who was playing it disappears.",
+      "url": "https://en.wikipedia.org/wiki/The_Glass_Harmonica_%28film%29",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Philip Glass cancels Kennedy Center performance due to conflicting ...",
+      "snippet": "Philip Glass has withdrawn the premiere of his Lincoln symphony from the newly renamed Trump Kennedy Center, joining Issa Rae and 'Hamilton' in a growing boycott.",
+      "url": "https://www.thefader.com/2026/01/27/philip-glass-kennedy-center-performance-statement",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Philip Glass pulls new symphony from Kennedy Center",
+      "snippet": "Philip Glass pulls new symphony from Kennedy Center He joins a growing list of artists who have canceled performances at the beleaguered institution this year.",
+      "url": "https://www.politico.com/news/2026/01/27/philip-glass-symphony-kennedy-center-00749464",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_abstain_pellingham_festival.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T12:40:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.aiforg.com/festival-cancellations",
+        "final_url": "https://www.aiforg.com/festival-cancellations",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 494073,
+        "ms": 491.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 3,
+        "text_chars": 34987,
+        "text_sha256": "19e039adb17d3d55b4ad8d8ac28014d68899a9e529ea7f3925e8fc90a6b3cf90"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.musicfestivalwizard.com/music-festivals-cancelled-in-2026/",
+        "final_url": "https://www.musicfestivalwizard.com/music-festivals-cancelled-in-2026/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5743,
+        "ms": 115.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://www.chartlex.com/blog/touring/music-festival-cancellations-tracker-2026",
+        "final_url": "https://www.chartlex.com/blog/touring/music-festival-cancellations-tracker-2026",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 240556,
+        "ms": 633.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 156694,
+        "text_sha256": "241b85fdb3e05e6b42633a75e455cf2f01b134c73477afb3496d220848dc3a52"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.nme.com/news/music/womad-glasgow-2026-cancelled-over-low-ticket-sales-after-year-off-3948981",
+        "final_url": "https://www.nme.com/news/music/womad-glasgow-2026-cancelled-over-low-ticket-sales-after-year-off-3948981",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 172130,
+        "ms": 492.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 5,
+        "text_chars": 110978,
+        "text_sha256": "2ff4f26db1a337508b19c609bb4d0a5af73461df89c4018c9ee1c12b42f61aac"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.forbes.com/sites/sandycarter/2026/10/13/for-women-in-ai-what-the-grace-hopper-celebration-cancellation-means/",
+        "final_url": "https://www.forbes.com/sites/sandycarter/2026/10/13/for-women-in-ai-what-the-grace-hopper-celebration-cancellation-means/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 773,
+        "ms": 159.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://en.wikipedia.org/wiki/The_Glass_Harmonica_%28film%29",
+        "final_url": "https://en.wikipedia.org/wiki/The_Glass_Harmonica_%28film%29",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 122308,
+        "ms": 307.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 6,
+        "text_chars": 25592,
+        "text_sha256": "443a374f06ace82b4da025a64b128c747b72e01fdf73932936f9e456f6024ad2"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.thefader.com/2026/01/27/philip-glass-kennedy-center-performance-statement",
+        "final_url": "https://www.thefader.com/2026/01/27/philip-glass-kennedy-center-performance-statement",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 76760,
+        "ms": 331.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 7,
+        "text_chars": 6158,
+        "text_sha256": "65275f1d2aec41be7c9ea2dd22a634d6eadf731daa492cb405de09ebc5633a38"
+      },
+      {
+        "rank": 7,
+        "url": "https://www.politico.com/news/2026/01/27/philip-glass-symphony-kennedy-center-00749464",
+        "final_url": "https://www.politico.com/news/2026/01/27/philip-glass-symphony-kennedy-center-00749464",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5835,
+        "ms": 135.5,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_cast_iron_soap",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?",
+  "query_clean": "Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?",
+  "retrieval_query": "Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?",
+  "standalone_question": "Does dish soap damage the seasoning on a cast iron pan?",
+  "gold_subject": "cast iron pan",
+  "gold_facet": "dish soap and seasoning",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T13:10:39+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?"
+    },
+    "standalone": {
+      "duckduckgo": "Does dish soap damage the seasoning on a cast iron pan?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T12:10:39Z",
+      "search_text": "Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T12:20:39Z",
+      "search_text": "Does dish soap damage the seasoning on a cast iron pan?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T12:10:39Z",
+      "search_text": "Someone told me that you should never use any soap on a cast iron pan because it strips the seasoning, and that even a quick wash with dish soap ruins it. Is that true, or is a bit of dish soap actually fine?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T12:20:39Z",
+      "search_text": "Does dish soap damage the seasoning on a cast iron pan?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Can You Use Soap on Cast Iron? Experts Say You Should Rethink This ...",
+      "snippet": "When it comes to cleaning cast iron cookware, experts say it's time to throw the old rules out the window. Here's why you can (and should!) use soap to clean cast iron.",
+      "url": "https://www.bhg.com/clean-cast-iron-with-soap-8658033",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Use Soap On Cast Iron—Or Will It Ruin It? - Southern Living",
+      "snippet": "Older dish soaps were made with lye, which would strip seasoning and even damage pans—but it is perfectly fine to wash cast iron with soap these days. Here, we'll explain why you can in fact use soap on cast iron—and what else you can do to clean a pan without compromising its hard-earned seasoning.",
+      "url": "https://www.southernliving.com/soap-on-cast-iron-11953653",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Will Soap Really Ruin Your Cast Iron Cookware? - Allrecipes",
+      "snippet": "Find out if you can use soap on your cast iron cookware, or if the soap or dishwasher will strip your pans of their hard-earned seasoning.",
+      "url": "https://www.allrecipes.com/article/will-soap-ruin-cast-iron/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should You Clean Your Cast-Iron Skillet with Soap? - EatingWell",
+      "snippet": "The answer is fairly straightforward: \"It's a common misconception that soap will ruin the seasoning on a cast-iron pan when, really, a small amount of gentle soap is perfectly safe to use,\" Stubblefield said. However, you also need to be careful how much soap you use.",
+      "url": "https://www.eatingwell.com/should-you-clean-your-cast-iron-skillet-with-soap-11893933",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is It Safe to Wash Your Cast Iron Pan With Soap? Here's What Experts Say",
+      "snippet": "Conventional wisdom says that using soap on your cast iron could ruin the coating. We spoke to chefs and professional cleaners to find out if that's true.",
+      "url": "https://www.realsimple.com/can-you-use-soap-on-cast-iron-pans-11992350",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is Washing Cast Iron Really Forbidden? Myth vs. Reality",
+      "snippet": "The \"Never Wash\" Myth: Where Did It Come From? This rule comes from a time when dish soap was a completely different product. Great-grandma's soap was often made with lye, a harsh alkaline substance used to make soap from fats. That old-fashioned lye soap was strong enough to cut through the polymerized oil layers we call seasoning. Modern liquid dish soaps are detergent-based and much ...",
+      "url": "https://ironpatina.com/is-it-true-that-cast-iron-should-never-be-washed-the-ultimate-myth-busting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Virginia Tech food scientist dispels the myths behind cast iron pan use",
+      "snippet": "There's no quicker way to anger a cast iron pan fan than to suggest scrubbing one with soap. Anyone who has ever been in a conversation with die-hard users of the cookware has undoubtedly heard the neverending list of rules surrounding their care. Sean O'Keefe, professor in the Department of Food Science and Technology at Virginia Tech, provides tips for the best care.",
+      "url": "https://news.vt.edu/articles/2024/08/cast-iron-myths.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Do Not Use Soap On Cast Iron - Thecountertopcook",
+      "snippet": "Do not use soap on cast iron — the rule is mostly outdated, but it survives for a reason. Modern dish soap is mild enough that a quick wash will not strip a well-seasoned pan, yet harsh detergents, long soaks, and scouring pads absolutely will. So what should you actually do at the sink tonight?",
+      "url": "https://thecountertopcook.com/do-not-use-soap-on-cast-iron/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Use Soap on Cast Iron? - The Seasoned Pan",
+      "snippet": "Yes — a little modern dish soap is fine on seasoned cast iron. The soap myth comes from old lye-based soaps. Here's why today's detergents don't strip seasoning, and what actually does.",
+      "url": "https://theseasonedpan.com/guides/can-you-use-soap-on-cast-iron",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Soap Damage Cast Iron? Busting the Old Kitchen Myth",
+      "snippet": "Does soap damage cast iron? Debunks the biggest myth and covers niche cast iron cookware care, seasoning, and maintenance (no recipes).",
+      "url": "https://ironpatina.com/does-soap-damage-cast-iron-debunking-the-biggest-myth/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can't Soap Prevent Seasoning From Sticking to Cast Iron?",
+      "snippet": "Modern dish soap is far gentler and only removes grease, not the bonded seasoning underneath. That said, there is a right way and a wrong way to wash cast iron. Scrubbing with steel wool, soaking overnight, or running the pan through the dishwasher can genuinely ruin your hard-won seasoning.",
+      "url": "https://thecountertopcook.com/cant-soap-prevent-seasoning-from-sticking-to-cast-iron/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Yes, You Can Use Soap on Cast Iron Pans—Here's the Science & Protocol",
+      "snippet": "Yes, you can use soap on cast iron pans—modern mild dish soap won't harm properly seasoned cookware. This guide explains the science, debunks myths, and delivers step-by-step cleaning, seasoning, and longevity protocols backed by FDA-compliant microbial testing and NSF food safety standards.",
+      "url": "https://lifetips.alibaba.com/kitchen-hacks/can-you-use-soap-on-cast-iron-pans",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Use Soap on Cast Iron? (Yes — Here's Why It's Safe) - Cookware Care",
+      "snippet": "Many people believe soap ruins cast iron seasoning. Learn why modern soap is safe to use and how proper maintenance protects your cookware.",
+      "url": "https://www.mycookwarecare.com/blogs/cookware-care-knowledge-base/can-you-use-soap-on-cast-iron-the-truth-about-a-common-myth",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Use Dish Soap on Cast Iron? Your Complete Care Guide",
+      "snippet": "Dish soap on cast iron: a complete guide to cleaning, seasoning, maintenance, rust prevention, and storage for bare and enamel cookware. No recipes.",
+      "url": "https://ironpatina.com/can-you-use-dish-soap-on-cast-iron-the-complete-guide/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Soap Ruin Cast Iron Seasoning? - Thecountertopcook",
+      "snippet": "Does soap ruin cast iron seasoning? No — a small amount of mild dish soap will not strip a properly seasoned pan. That fear dates back to the era of harsh lye soaps, which genuinely did dissolve old seasoning. Modern dish soap is far gentler and only removes grease and food residue, not the polymerized oil bonded to the metal itself.",
+      "url": "https://thecountertopcook.com/does-soap-ruin-cast-iron-seasoning/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_cast_iron_soap.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T12:10:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.bhg.com/clean-cast-iron-with-soap-8658033",
+        "final_url": "https://www.bhg.com/clean-cast-iron-with-soap-8658033",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 125.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.southernliving.com/soap-on-cast-iron-11953653",
+        "final_url": "https://www.southernliving.com/soap-on-cast-iron-11953653",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 111.6,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://www.allrecipes.com/article/will-soap-ruin-cast-iron/",
+        "final_url": "https://www.allrecipes.com/article/will-soap-ruin-cast-iron/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 103.5,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://www.eatingwell.com/should-you-clean-your-cast-iron-skillet-with-soap-11893933",
+        "final_url": "https://www.eatingwell.com/should-you-clean-your-cast-iron-skillet-with-soap-11893933",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 103.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://www.realsimple.com/can-you-use-soap-on-cast-iron-pans-11992350",
+        "final_url": "https://www.realsimple.com/can-you-use-soap-on-cast-iron-pans-11992350",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 128.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://ironpatina.com/is-it-true-that-cast-iron-should-never-be-washed-the-ultimate-myth-busting/",
+        "final_url": "https://ironpatina.com/is-it-true-that-cast-iron-should-never-be-washed-the-ultimate-myth-busting/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 175538,
+        "ms": 997.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 41003,
+        "text_sha256": "2a0ef57e895bad0a1c25d0b48ce9319679d1609b3ecfcb580dfc0f5457e8b6f1"
+      },
+      {
+        "rank": 6,
+        "url": "https://news.vt.edu/articles/2024/08/cast-iron-myths.html",
+        "final_url": "https://news.vt.edu/articles/2024/08/cast-iron-myths.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 122922,
+        "ms": 386.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 7,
+        "text_chars": 13443,
+        "text_sha256": "88f9cd35effcd4dc3c0d8c97bdaa6d345d6a1dc05274b87d281a3d7872bcd3dd"
+      },
+      {
+        "rank": 7,
+        "url": "https://thecountertopcook.com/do-not-use-soap-on-cast-iron/",
+        "final_url": "https://thecountertopcook.com/do-not-use-soap-on-cast-iron/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5744,
+        "ms": 139.1,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

@@ -99,6 +99,22 @@ def spelling_available() -> bool:
     return _get_checker() is not None
 
 
+def english_word_count(word: str) -> int | None:
+    """How often ``word`` occurs in the English word list (0 when unknown).
+
+    ``None`` when the word list is unavailable. Used by S45's name checks
+    (``core.knowledge.ranking.near_miss``: near-miss pages, D118, and the rows D116's
+    relative rule adds, D121): a name with an unknown word is unusual.
+    """
+    sp = _get_checker()
+    if sp is None:
+        return None
+    try:
+        return int(sp.word_frequency[str(word or "").lower()] or 0)
+    except Exception:
+        return 0
+
+
 def conversation_terms(history: Iterable[dict[str, Any]] | None, *, max_messages: int = 12) -> frozenset[str]:
     """Lower-cased words of the assistant's recent messages (protected from correction)."""
     words: set[str] = set()

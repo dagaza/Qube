@@ -1,0 +1,426 @@
+{
+  "schema_version": 2,
+  "id": "web_long_cmp_kindle_vs_kobo",
+  "path": "general_web",
+  "category": "comparison",
+  "description": "",
+  "query_raw": "@[tool:internet] Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?",
+  "query_clean": "Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?",
+  "retrieval_query": "Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?",
+  "standalone_question": "Which is better for public library ebooks and night reading, the Kindle Paperwhite or the Kobo Clara?",
+  "gold_subject": "Kindle Paperwhite vs Kobo Clara",
+  "gold_facet": "library loans and night reading",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T17:29:13+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Which is better for public library ebooks and night reading, the Kindle Paperwhite or the Kobo Clara?"
+    },
+    "production": {
+      "duckduckgo": "Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T16:39:12Z",
+      "search_text": "Which is better for public library ebooks and night reading, the Kindle Paperwhite or the Kobo Clara?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T16:49:12Z",
+      "search_text": "Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T16:39:12Z",
+      "search_text": "Which is better for public library ebooks and night reading, the Kindle Paperwhite or the Kobo Clara?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T16:49:12Z",
+      "search_text": "Kindle Paperwhite vs Kobo Clara for someone who mostly borrows ebooks from the public library and reads in bed at night: which one handles library loans better and has the better screen for reading in the dark?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Kindle Paperwhite vs Kobo Clara BW (2026): Which Should You Buy?",
+      "snippet": "The 2026 Kindle Paperwhite vs the Kobo Clara BW: screen, warm light, library books, EPUB, audiobooks, battery and price compared, with who should buy which.",
+      "url": "https://readertechhub.com/reviews/kindle-paperwhite-vs-kobo-clara-bw/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle vs Kobo 2026: Which Is Better, and Who Should Switch",
+      "snippet": "Kindle vs Kobo in 2026: books you own, library borrowing, EPUB files, Kindle+ vs Kobo Plus, audiobooks and every model matched up, so you know which to buy.",
+      "url": "https://readertechhub.com/reviews/kindle-vs-kobo/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kobo vs Kindle (2026): which e-reader should you actually buy?",
+      "snippet": "An honest comparison of Kobo and Kindle in 2026 — hardware, ecosystem, library borrowing, and which one is right for how you actually read.",
+      "url": "https://www.pickupreader.com/blog/kobo-vs-kindle-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle or Kobo? The Ultimate eReader Buying Guide for 2026",
+      "snippet": "Below £120 or $130, the Kobo Clara BW offers native EPUB support and warm lighting, while the basic Kindle has a smaller 6-inch screen and no warm light. In the £130-£170 or $140-$180 segment, the Kindle Paperwhite is a strong choice for Amazon users.",
+      "url": "https://www.analyticsinsight.net/gadgets/buying-guides/kindle-or-kobo-the-ultimate-ereader-buying-guide-for-2026",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite vs. Kobo Clara BW: Which eReader is better?",
+      "snippet": "I tried the Amazon Kindle Paperwhite Signature Edition and Kobo Clara BW to find out which is the better eReader.",
+      "url": "https://www.today.com/shop/kindle-paperwhite-vs-kobo-clara-bw-rcna200008",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Kobo Clara BW vs Kindle Paperwhite: which 6-inch e-reader wins?",
+      "snippet": "Head-to-head comparison of the Kobo Clara BW and Kindle Paperwhite 12th gen. Screen quality, battery life, library borrowing, and which is better for sideloading.",
+      "url": "https://inksky.org/post/kobo-clara-bw-vs-kindle-paperwhite/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite vs Kobo Clara (2026): Where Do Your Books Come From?",
+      "snippet": "A bigger screen won't help if your library loan won't open. Kindle Paperwhite and Kobo Clara take different routes to the books you already read.",
+      "url": "https://pickslab.net/blog/kindle-paperwhite-vs-kobo-clara-2026/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite vs Kobo Clara BW: Which E-Reader Deserves Your ...",
+      "snippet": "A thorough comparison of the Amazon Kindle Paperwhite and Kobo Clara BW covering display quality, library ecosystems, format support, lighting, battery life, price, and privacy considerations.",
+      "url": "https://price.review/articles/kindle-paperwhite-vs-kobo-clara",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite vs. Kobo Clara BW: Which to Buy?",
+      "snippet": "Kindle Paperwhite vs Kobo Clara BW compared on screen, battery, price and library borrowing, to help you pick the right e-reader.",
+      "url": "https://beforeyoubuyguide.com/kindle-paperwhite-vs-kobo-clara-bw/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite or Kobo Clara: Which E-Reader - The Slick List",
+      "snippet": "The Paperwhite has the bigger 7-inch screen and Kindle Unlimited; the Kobo Clara BW borrows library books on the reader itself, with no hand-off to a website. Know this first A US Kindle can read library books too, but each loan finishes on Amazon's website; a Kobo Clara borrows from the reader itself. Read the story ↓ The verdict ↓ The ...",
+      "url": "https://www.theslicklist.com/kindle-paperwhite-vs-kobo-clara/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Kindle Paperwhite vs. Kobo Clara B&W - Pocket-lint",
+      "snippet": "The Kobo Clara B&W e-reader was my first taste of e-readers, and since then, I've become obsessed. Now, I'm determined to try every e-reader on the market to find out which one is the best.",
+      "url": "https://www.pocket-lint.com/kindle-paperwhite-kobo-clara-bw-ereader-comparison/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_cmp_kindle_vs_kobo.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T16:49:12Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://readertechhub.com/reviews/kindle-paperwhite-vs-kobo-clara-bw/",
+        "final_url": "https://readertechhub.com/reviews/kindle-paperwhite-vs-kobo-clara-bw/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 165269,
+        "ms": 1457.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 19,
+        "text_chars": 11910,
+        "text_sha256": "afd820937fff12ce3617e746c6c643012b54708550af425f62f9961807943625"
+      },
+      {
+        "rank": 1,
+        "url": "https://readertechhub.com/reviews/kindle-vs-kobo/",
+        "final_url": "https://readertechhub.com/reviews/kindle-vs-kobo/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 169308,
+        "ms": 836.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 24,
+        "text_chars": 13128,
+        "text_sha256": "11d657e506dae41081f537df3704195fdb55c80839815942774c9ec84a0d0422"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.today.com/shop/kindle-paperwhite-vs-kobo-clara-bw-rcna200008",
+        "final_url": "https://www.today.com/shop/kindle-paperwhite-vs-kobo-clara-bw-rcna200008",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 459376,
+        "ms": 1149.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 244252,
+        "text_sha256": "fa6da4df53331406441ba1165f7a7a55c45937fe10e10c35056e3084cad5c14a"
+      },
+      {
+        "rank": 3,
+        "url": "https://beforeyoubuyguide.com/kindle-paperwhite-vs-kobo-clara-bw/",
+        "final_url": "https://beforeyoubuyguide.com/kindle-paperwhite-vs-kobo-clara-bw/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 149790,
+        "ms": 437.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 34124,
+        "text_sha256": "24d6393029bb03c947998fe782f563c0a548752a665517d43e419ca9794e28bc"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.theslicklist.com/kindle-paperwhite-vs-kobo-clara/",
+        "final_url": "https://www.theslicklist.com/kindle-paperwhite-vs-kobo-clara/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 272877,
+        "ms": 435.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 23820,
+        "text_sha256": "9e8dc09be56d79c6a27dfb49397560021501a33d8a21503145606226336a43a2"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.pocket-lint.com/kindle-paperwhite-kobo-clara-bw-ereader-comparison/",
+        "final_url": "https://www.pocket-lint.com/kindle-paperwhite-kobo-clara-bw-ereader-comparison/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 869.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 47,
+        "text_chars": 61550,
+        "text_sha256": "73905283be5c5dc323aca921969c9ed8c99fad2b07316977969928ff693c4793"
+      },
+      {
+        "rank": 6,
+        "url": "https://inksky.org/post/kobo-clara-bw-vs-kindle-paperwhite/",
+        "final_url": "https://inksky.org/post/kobo-clara-bw-vs-kindle-paperwhite/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 84915,
+        "ms": 323.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 10995,
+        "text_sha256": "f776fd454d647fb48de2b91ddeefc864c77a08bb51eafda5a2d4043675d82a60"
+      },
+      {
+        "rank": 7,
+        "url": "https://pickslab.net/blog/kindle-paperwhite-vs-kobo-clara-2026/",
+        "final_url": "https://pickslab.net/blog/kindle-paperwhite-vs-kobo-clara-2026/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 48169,
+        "ms": 262.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 23,
+        "text_chars": 10483,
+        "text_sha256": "59f007f851b5af3118b41076ecfe5a1139639096c8c2916c98234de696de315d"
+      }
+    ]
+  }
+}

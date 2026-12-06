@@ -8,12 +8,19 @@ at phrase boundaries:
 * leading "please", "tell me [more] [about]" before a question word or "about",
   and "can/could/would you [please] explain/tell me/describe/…";
 * a trailing "for example" / "for instance" / "please" / "thanks";
-* stray markup-like punctuation such as "?>" left by a slip of the keyboard.
+* stray markup-like punctuation such as "?>" left by a slip of the keyboard;
+* claim-check frames (plan S43): a leading "I've heard (rumors) that",
+  "I('ve) read (somewhere) that", "someone told me (that)", "people say
+  (that)", "is it true that" or "apparently,", and a final "Is that/this
+  true/right/correct?", "Am I right?" or "True or false?". The claim itself
+  is what to search and score.
 
 Nothing inside the question is touched ("example-based learning", "Tell Me
 Lies" stay), and when stripping would leave no words the original text is
 returned unchanged. Used by the scientific planner (keyword *and* semantic
-queries) and the general-web / trusted discovery queries. Not user-visible.
+queries), the general-web / trusted discovery queries and the web gate's
+question, and S6's turn cleanup. Not user-visible. ``has_claim_frame`` tells
+whether a claim-check frame was stripped (a diagnostics flag, no text).
 
 ``recency_need`` (plan S7, R9) flags questions that ask for current
 information ("latest", "current", "today", a recent year, a price / rate /
@@ -48,6 +55,28 @@ _TELL_ME = re.compile(
     re.IGNORECASE,
 )
 _LEADING = (_AFFIRMATION, _PLEASE, _CAN_YOU, _TELL_ME)
+# Plan S43: claim-check frames, the plan's list (D112). Only at the start, and
+# only as whole phrases: "I've heard of X", "I read the manual" and "Someone
+# told meh" stay.
+_CLAIM_LEADING = re.compile(
+    r"^(?:"
+    r"(?:i(?:'|\u2019)?ve\s+heard(?:\s+rumou?rs?)?\s+that"
+    r"|i\s+heard(?:\s+rumou?rs?)?\s+that"
+    r"|i(?:(?:'|\u2019)?ve)?\s+read(?:\s+somewhere)?\s+that"
+    r"|someone\s+told\s+me(?:\s+that)?"
+    r"|people\s+say(?:\s+that)?"
+    r"|is\s+it\s+true\s+that)\b"
+    r"|apparently\s*,"
+    r")\s*",
+    re.IGNORECASE,
+)
+# "…. Is that true?" / "…, am I right?" at the very end; a bare "Is that true?"
+# (a follow-up about the last answer) has nothing before it and stays.
+_CLAIM_TRAILING = re.compile(
+    r"(?:(?<=[.!?,;])|\s)\s*(?:is\s+(?:that|this)\s+(?:true|right|correct)|am\s+i\s+right|true\s+or\s+false)"
+    r"\s*\?+\s*$",
+    re.IGNORECASE,
+)
 
 _TRAILING = re.compile(
     r"(?:[\s,;]+(?:for\s+example|for\s+instance|please|thanks|thank\s+you))+\s*([?!.]*)\s*$",
@@ -60,21 +89,25 @@ _HAS_WORD = re.compile(r"[A-Za-z0-9]")
 _ONLY_FRAME = re.compile(r"^(?:please|thanks|thank\s+you|ok|okay|sure|yes)?[\s.!?,]*$", re.IGNORECASE)
 
 
-def strip_request_frames(text: str) -> str:
-    """Return ``text`` without leading/trailing request frames (see module doc)."""
+def _strip(text: str, *, claims: bool) -> str:
     original = (text or "").strip()
     if not original:
         return original
+    leading = (*_LEADING, _CLAIM_LEADING) if claims else _LEADING
     q = _STRAY_MARKUP.sub("", original).strip()
     changed = True
     while changed:
         changed = False
-        for pattern in _LEADING:
+        for pattern in leading:
             stripped = pattern.sub("", q, count=1)
             if stripped != q:
                 q = stripped.strip()
                 changed = True
     q = _TRAILING.sub(lambda m: m.group(1), q).strip()
+    if claims:
+        claimless = _CLAIM_TRAILING.sub("", q)
+        if claimless != q:
+            q = re.sub(r"[\s,;:]+$", "", claimless)
     q = re.sub(r"^[\s,;:]+", "", q)
     if q == original:
         return original
@@ -83,6 +116,16 @@ def strip_request_frames(text: str) -> str:
     if not _HAS_WORD.search(q) or _ONLY_FRAME.match(q):
         return original
     return q
+
+
+def strip_request_frames(text: str) -> str:
+    """Return ``text`` without leading/trailing request frames (see module doc)."""
+    return _strip(text, claims=True)
+
+
+def has_claim_frame(text: str) -> bool:
+    """True when ``strip_request_frames`` removed a claim-check frame (plan S43)."""
+    return _strip(text, claims=True) != _strip(text, claims=False)
 
 
 # ---------------------------------------------------------------------------
@@ -182,6 +225,7 @@ __all__ = [
     "NEWS_WINDOW_DAYS",
     "RECENCY_WINDOW_DAYS",
     "RecencyNeed",
+    "has_claim_frame",
     "recency_need",
     "strip_request_frames",
 ]

@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_multi_espresso_descale",
+  "path": "general_web",
+  "category": "multi_question",
+  "description": "",
+  "query_raw": "@[tool:internet] Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?",
+  "query_clean": "Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?",
+  "retrieval_query": "Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?",
+  "standalone_question": "How often should an espresso machine be descaled, and is citric acid safe to use?",
+  "gold_subject": "espresso machine",
+  "gold_facet": "descaling frequency and citric acid",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T17:49:18+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?"
+    },
+    "standalone": {
+      "duckduckgo": "How often should an espresso machine be descaled, and is citric acid safe to use?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T16:59:12Z",
+      "search_text": "Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T17:09:12Z",
+      "search_text": "How often should an espresso machine be descaled, and is citric acid safe to use?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T16:59:12Z",
+      "search_text": "Two things about my new espresso machine: how often should I descale it if my tap water is moderately hard, and can I use citric acid instead of the manufacturer's descaler without voiding the warranty?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T17:09:12Z",
+      "search_text": "How often should an espresso machine be descaled, and is citric acid safe to use?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "How Often Should You Descale an Espresso Machine? A Practical Schedule ...",
+      "snippet": "Learn how often to descale your espresso machine based on water hardness, daily use, and early scale warning signs. This practical guide covers recommended descaling intervals, ways to test water hardness, symptoms of mineral buildup, safe rinse procedures, and why manufacturer-approved descaler is a better choice than improvised cleaning methods.",
+      "url": "https://www.merakitech.com/blogs/machine-guides/how-often-should-you-descale-an-espresso-machine-a-practical-schedule",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale Your Coffee Machine: Complete Guide (2026) - Brewed Barista",
+      "snippet": "Step-by-step guide to descaling espresso machines, drip brewers, and kettles. Covers descaling frequency, product choices, and DIY citric acid solutions.",
+      "url": "https://www.brewedbarista.com/guides/descaling-coffee-machine-guide",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale an Espresso Machine the Right Way (Any Machine)",
+      "snippet": "Quick fix Descaling removes limescale from inside your machine's boiler and pipes. Use a proper espresso-machine descaler (not vinegar in most machines), follow your model's descale cycle, and run two or three full tanks of fresh water afterwards to rinse. Do it every 1-3 months — monthly in hard water — or whenever the descale light comes on. Skipping it is what eventually kills the ...",
+      "url": "https://baristafix.com/maintenance/descaling/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should You Descale an Espresso Machine?",
+      "snippet": "Quick answer: follow your espresso machine's descaling alert or manufacturer schedule first. If the machine does not track scale automatically, water hardness and usage should determine the interval. Hard water and heavy daily use usually mean more frequent descaling; properly filtered or softer water can extend the interval.",
+      "url": "https://smartshopping.guide/articles/how-often-descale-espresso-machine",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often to Descale Your Espresso Machine (2026) | BrewTested",
+      "snippet": "How Often Should You Descale Your Espresso Machine? The Per-Machine Schedule (2026) Scale is the number one killer of home espresso machines, and the right descaling interval depends on your water, not the calendar. The schedules, the chemistry, and the $10 of prevention that beats all of it.",
+      "url": "https://brewtested.com/guides/how-often-descale-espresso-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should I Descale My Espresso Machine?",
+      "snippet": "Descaling frequency depends on water hardness and how often you brew. Learn the right schedule for your situation and which descaling products are safe to use.",
+      "url": "https://completehomebarista.com/faqs/water-quality/how-often-to-descale-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should You Descale an Espresso Machine?",
+      "snippet": "How often should you descale an espresso machine? Every 4-6 weeks with hard water, every 2-3 months with moderate water, every 3-4 months with soft or filtered water. Here's what actually happens if you skip it.",
+      "url": "https://www.espressomachinelab.com/guides/how-often-to-descale-espresso-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale a Coffee Machine: Pods to Espresso",
+      "snippet": "How to descale a coffee maker, Keurig, Nespresso or espresso machine step by step, plus vinegar vs descaler, warning signs and how often to descale.",
+      "url": "https://thecoffeelocator.com/guide/how-to-descale-coffee-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should You Descale an Espresso Machine?",
+      "snippet": "Yes, you need to descale your espresso machine, and the standard starting point is every 2 to 3 months, adjusted for how hard your water is and how often you brew. Use food-grade citric acid or a commercial citric-based espresso descaler. Skip vinegar and household descalers entirely.",
+      "url": "https://font-mag.com/blogs/news/espresso-machine-descaling",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Espresso Descaling Calculator: Citric Acid Ratios by Machine",
+      "snippet": "Citric acid is a chelating agent used to descale espresso machines by converting calcium and magnesium carbonate scale into water-soluble citrates that rinse away. The recommended dose ranges from 15-25 grams per liter, depending on boiler material, tank size, and water hardness; aluminum boilers require lower concentrations and extra rinses to prevent pitting. Use only food-grade citric ...",
+      "url": "https://alliancechemical.com/blogs/articles/how-to-descale-an-espresso-machine-with-food-grade-citric-acid-exact-ratios-safety-tips",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale Your Espresso Machine | Lifeboost Coffee",
+      "snippet": "Descaling your espresso machine removes mineral buildup that affects coffee taste and machine function. Use citric acid, white vinegar (1:4 with water), or commercial descaler monthly.",
+      "url": "https://lifeboostcoffee.com/blogs/lifeboost/how-to-descale-your-espresso-machine",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale an Espresso Machine with Citric Acid",
+      "snippet": "How to Descale an Espresso Machine with Citric Acid The complete, safe, and effective guide to removing limescale from your espresso machine using citric acid. Correct dilution ratio, step-by-step procedure, flushing protocol, and how often to descale.",
+      "url": "https://www.yuanmhe.com/resources/articles/how-to-descale-espresso-machine-citric-acid",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can I Use Citric Acid to Descale Espresso Machine?",
+      "snippet": "Thinking about using citric acid for your espresso machine? Here's the honest truth on whether you can use citric acid to descale espresso machine parts and how to do it right.",
+      "url": "https://thecountertopcook.com/can-i-use-citric-acid-to-descale-espresso-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale an Espresso Machine: Frequency, Vinegar vs Citric Acid ...",
+      "snippet": "Here is citric acid versus vinegar, real ratios, and the full step-by-step process. On this page How often you actually need to descale Citric acid vs vinegar: why the recommendation has shifted What Breville and De'Longhi actually tell their own customers Worked example: descaling a reservoir espresso machine Common mistakes Common questions",
+      "url": "https://caffeinenco.com/journal/how-to-descale-an-espresso-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Descale an Espresso Machine (The Right Way)",
+      "snippet": "How to descale an espresso machine: run a citric acid or descaling solution through the tank, boiler, and steam wand, then rinse with 2 fresh tanks. Full ratios, steps, and how often by water hardness.",
+      "url": "https://www.espressomachinelab.com/guides/how-to-descale-espresso-machine/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_multi_espresso_descale.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T16:59:13Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.merakitech.com/blogs/machine-guides/how-often-should-you-descale-an-espresso-machine-a-practical-schedule",
+        "final_url": "https://www.merakitech.com/blogs/machine-guides/how-often-should-you-descale-an-espresso-machine-a-practical-schedule",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 440834,
+        "ms": 1122.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 20664,
+        "text_sha256": "0305807934e0fb43eddf5bf8ed17ab8f235e77cedf1487fccdd5caeb13fba7e5"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.brewedbarista.com/guides/descaling-coffee-machine-guide",
+        "final_url": "https://www.brewedbarista.com/guides/descaling-coffee-machine-guide",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 119908,
+        "ms": 714.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 91404,
+        "text_sha256": "524bb250e05ece54f330b14df92304e932c69712de20b9547bc0f9285891d7cc"
+      },
+      {
+        "rank": 2,
+        "url": "https://baristafix.com/maintenance/descaling/",
+        "final_url": "https://baristafix.com/maintenance/descaling/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 28138,
+        "ms": 162.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 16,
+        "text_chars": 15120,
+        "text_sha256": "097fb7ca665d3f702922954778cf6fca4a2bb9991b37566c4bc64e720d6013b2"
+      },
+      {
+        "rank": 3,
+        "url": "https://smartshopping.guide/articles/how-often-descale-espresso-machine",
+        "final_url": "https://smartshopping.guide/articles/how-often-descale-espresso-machine",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 44705,
+        "ms": 662.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 13383,
+        "text_sha256": "34374b456ec538382f6cf2342f336fd8c72386529dec931ed819609c8604307c"
+      },
+      {
+        "rank": 4,
+        "url": "https://brewtested.com/guides/how-often-descale-espresso-machine/",
+        "final_url": "https://brewtested.com/guides/how-often-descale-espresso-machine/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 36307,
+        "ms": 541.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 16265,
+        "text_sha256": "e810bcda5899d8cbe5fc4d24e4fa64667f3df74814cde15eb8ffa7c440efa47e"
+      },
+      {
+        "rank": 5,
+        "url": "https://completehomebarista.com/faqs/water-quality/how-often-to-descale-machine/",
+        "final_url": "https://completehomebarista.com/faqs/water-quality/how-often-to-descale-machine/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 23567,
+        "ms": 231.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 17,
+        "text_chars": 3587,
+        "text_sha256": "8dfe761ca2cc14ba59501e3bdcd9d0a9a7b48ed77396c4a036f037ab054e823b"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.espressomachinelab.com/guides/how-often-to-descale-espresso-machine/",
+        "final_url": "https://www.espressomachinelab.com/guides/how-often-to-descale-espresso-machine/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 114817,
+        "ms": 303.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 14,
+        "text_chars": 76259,
+        "text_sha256": "327dc4e8114ff1cc39b1082047a4ee88385f10c3bade7ed5c322b0dadfa83a05"
+      },
+      {
+        "rank": 7,
+        "url": "https://thecoffeelocator.com/guide/how-to-descale-coffee-machine/",
+        "final_url": "https://thecoffeelocator.com/guide/how-to-descale-coffee-machine/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 456216,
+        "ms": 448.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 280146,
+        "text_sha256": "cdc258abccb6516f60b464a7e231b48375733ef126236e50250fd62ee907e7f8"
+      }
+    ]
+  }
+}

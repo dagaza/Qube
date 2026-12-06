@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_abstain_quorvel_notes_sync",
+  "path": "general_web",
+  "category": "abstain",
+  "description": "Fictional product: no source can answer; expect abstention.",
+  "query_raw": "@[tool:internet] Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?",
+  "query_clean": "Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?",
+  "retrieval_query": "Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?",
+  "standalone_question": "Does Quorvel Notes self-hosted stop syncing attachments over 50 MB, and is there a workaround?",
+  "gold_subject": "Quorvel Notes",
+  "gold_facet": "attachment sync limit",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T15:40:43+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?"
+    },
+    "standalone": {
+      "duckduckgo": "Does Quorvel Notes self-hosted stop syncing attachments over 50 MB, and is there a workaround?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T14:50:39Z",
+      "search_text": "Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T15:00:39Z",
+      "search_text": "Does Quorvel Notes self-hosted stop syncing attachments over 50 MB, and is there a workaround?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T14:50:39Z",
+      "search_text": "Our team is thinking about moving our internal docs to Quorvel Notes, but a colleague mentioned that the self-hosted edition silently stops syncing attachments over 50 MB and that there's no setting to change it. Is that a known limitation, and is there a workaround?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T15:00:39Z",
+      "search_text": "Does Quorvel Notes self-hosted stop syncing attachments over 50 MB, and is there a workaround?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "7 Self-Hosted Documentation Challenges & Solutions",
+      "snippet": "Managing self-hosted documentation in a distributed office environment presents a multifaceted set of challenges, from technical latency and access control to collaboration conflicts and user training. Success hinges on selecting a platform that is not only powerful and secure but also designed for the realities of a global, asynchronous workforce.",
+      "url": "https://ones.com/blog/7-common-challenges-and-solutions-for-self-hosted-documentation-in-distributed-office-environments/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9 Self-Hosted Documentation Challenges & Solutions",
+      "snippet": "The foundation of self-hosted documentation begins with the technical infrastructure required to host and serve content to internal users. Unlike cloud solutions where infrastructure management is abstracted away, self-hosted systems demand dedicated resources for server provisioning, network configuration, and ongoing maintenance.",
+      "url": "https://ones.com/blog/9-common-challenges-and-solutions-for-self-hosted-documentation-in-internal-team-environments/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3 self-hosted Obsidian alternatives that don't force you to sync notes ...",
+      "snippet": "There are certainly some benefits to self-hosting your own apps. I love the control and security it provides, for instance. Right now, I use a local instance of Obsidian with syncing turned off, but these self-hosted apps make it easy to share my notes, scripts, and stories.",
+      "url": "https://www.howtogeek.com/self-hosted-obsidian-alternatives-that-dont-force-you-to-sync-notes-in-the-cloud/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Any Self-Hosted Note Taking Solutions : r/selfhosted - Reddit",
+      "snippet": "A place to share, discuss, discover, assist with, gain assistance for, and critique self-hosted alternatives to our favorite web apps, web services, and online tools.",
+      "url": "https://www.reddit.com/r/selfhosted/comments/q87e6c/any_selfhosted_note_taking_solutions/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "StandardNotes alternative : r/selfhosted - Reddit",
+      "snippet": "The thing that won me over was its backlinks/zettelkasten structure, I had tried using the Joplin plugin for backlinks but it was super clunky, whereas in Trilium it is a first class citizen and very well integrated. Overall, it is more of a knowledge base application rather than notes, and you can build custom workflows in it if you want.",
+      "url": "https://www.reddit.com/r/selfhosted/comments/o32tqm/standardnotes_alternative/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Hosted Encrypted Note-Taking: Standard Notes vs Joplin vs Cryptee ...",
+      "snippet": "This guide compares three leading approaches to self-hosted encrypted note-taking: Standard Notes (self-hosted server), Joplin with self-hosted sync server, and Cryptee alternatives. We cover deployment, encryption models, feature comparison, and security considerations.",
+      "url": "https://www.pistack.xyz/posts/2026-05-09-self-hosted-encrypted-note-taking-standard-notes-vs-joplin-vs-cryptee-guide/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Get started with Claude Docs | Claude Help Center",
+      "snippet": "Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.",
+      "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Set Up a Self-Hosted Obsidian Sync Server",
+      "snippet": "It works seamlessly across all devices, handles large vaults, and keeps your data completely under your control. By self-hosting, you not only save money but also gain peace of mind and a better understanding of how real-time sync works. Reference Self-hosting Obsidian",
+      "url": "https://dev.to/lightningdev123/how-to-set-up-a-self-hosted-obsidian-sync-server-hcn",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-hosting configuration options - Standard Notes",
+      "snippet": "You can do so with the following command: ... All configuration options mentioned below are controlled by environment variables located in the .env file. Available overrides If you wish to check all the available environemnt variables that you can override, you can find them in our Docker entrypoint file Basics Database DB_HOST: database host.",
+      "url": "https://standardnotes.com/help/self-hosting/configuration-options",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can I self-host Standard Notes?",
+      "snippet": "The backend is zero-knowledge, which means it does not understand the contents of what it is storing. Any user content received by the server is always encrypted by the client beforehand. The server is responsible for authentication and syncing. When you self-host your own server, the end result will be an endpoint that you expose via HTTPS.",
+      "url": "https://standardnotes.com/help/47/can-i-self-host-standard-notes",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Standard Notes: Encrypted Notes You Can Self-Host",
+      "snippet": "Standard Notes is an end-to-end encrypted, cross-platform note-taking app with a self-hostable sync server, for privacy and owning your data. AGPL-3.0.",
+      "url": "https://alexjenkins.tech/apps/standard-notes/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to completely self host Standard Notes - DEV Community",
+      "snippet": "We'll also go over self-hosting Standard Notes Extensions to allow you to use extensions within your instance, such as a Markdown editor or secure spreadsheets What is Standard Notes Standard Notes is a free, open-source, and completely encrypted notes app. Being open-source, allows anyone to self-host their own Standard Notes server.",
+      "url": "https://dev.to/edleeman/how-to-completely-self-host-standard-notes-1aja",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self hosting Standard Notes and Standard Notes Extensions",
+      "snippet": "Out of the box it links up to a sync server (which you can self host per OP's tutorial). I guess there's nothing stopping you from fiddling with it yourself and having it save to a different database but I just self-host the official sync server.",
+      "url": "https://www.reddit.com/r/selfhosted/comments/ige12c/self_hosting_standard_notes_and_standard_notes/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-hosting Standard Notes tutorial : r/StandardNotes - Reddit",
+      "snippet": "But the information is not really tailored for docker-compose which I prefer. It does have a link to a docker-compose file but it has not worked for a while: 404 I did found another post though that has a docker-compose file built from the official image on docker-hub. Do you think it looks good? version: '3.6' services:",
+      "url": "https://www.reddit.com/r/StandardNotes/comments/ifx2el/selfhosting_standard_notes_tutorial/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to completely self host Standard Notes - CSDN",
+      "snippet": "Self-hosting Standard Notes is probably for the paranoid and the curious. It was the latter! It's relatively simple and gives you peace of mind knowing that only you own your data. Setting up Standard Notes Syncing Server Step 1: Setting up the syncing server You'll need to set up a new Linux server.",
+      "url": "https://devpress.csdn.net/linux/62ebb57889d9027116a0f5c1.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_abstain_quorvel_notes_sync.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T14:50:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://ones.com/blog/7-common-challenges-and-solutions-for-self-hosted-documentation-in-distributed-office-environments/",
+        "final_url": "https://ones.com/blog/7-common-challenges-and-solutions-for-self-hosted-documentation-in-distributed-office-environments/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 228849,
+        "ms": 1101.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 47,
+        "text_chars": 20467,
+        "text_sha256": "c7bdfea0893d89f069182293a7e605a6caaecf3b039c9e803bf7e3d7b5e71593"
+      },
+      {
+        "rank": 1,
+        "url": "https://ones.com/blog/9-common-challenges-and-solutions-for-self-hosted-documentation-in-internal-team-environments/",
+        "final_url": "https://ones.com/blog/9-common-challenges-and-solutions-for-self-hosted-documentation-in-internal-team-environments/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 251490,
+        "ms": 1251.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 64,
+        "text_chars": 35289,
+        "text_sha256": "fb60a87ee5b871ccf73da862f04a2e7fa8b1e334e74cefb349b453a627087fec"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.howtogeek.com/self-hosted-obsidian-alternatives-that-dont-force-you-to-sync-notes-in-the-cloud/",
+        "final_url": "https://www.howtogeek.com/self-hosted-obsidian-alternatives-that-dont-force-you-to-sync-notes-in-the-cloud/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 372919,
+        "ms": 713.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 38,
+        "text_chars": 34902,
+        "text_sha256": "084935bb8222f094f7c5bde1e76dfbf3cc077d852c0153092646c39b54e0c1a6"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.reddit.com/r/selfhosted/comments/q87e6c/any_selfhosted_note_taking_solutions/",
+        "final_url": "https://www.reddit.com/r/selfhosted/comments/q87e6c/any_selfhosted_note_taking_solutions/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8463,
+        "ms": 153.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://www.reddit.com/r/selfhosted/comments/o32tqm/standardnotes_alternative/",
+        "final_url": "https://www.reddit.com/r/selfhosted/comments/o32tqm/standardnotes_alternative/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8452,
+        "ms": 95.3,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://www.pistack.xyz/posts/2026-05-09-self-hosted-encrypted-note-taking-standard-notes-vs-joplin-vs-cryptee-guide/",
+        "final_url": "https://www.pistack.xyz/posts/2026-05-09-self-hosted-encrypted-note-taking-standard-notes-vs-joplin-vs-cryptee-guide/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 42447,
+        "ms": 486.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 31,
+        "text_chars": 14733,
+        "text_sha256": "652c1310c253bf44e41c3279e9f4c5eb700600e4c996331b6006f37de5efb3d2"
+      },
+      {
+        "rank": 6,
+        "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+        "final_url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 258905,
+        "ms": 538.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 26,
+        "text_chars": 178622,
+        "text_sha256": "0f8b7a03ceb96e159250798a5dd7d3c4a79a82a370bbeb5a34b1f22adb0e7bf2"
+      },
+      {
+        "rank": 7,
+        "url": "https://dev.to/lightningdev123/how-to-set-up-a-self-hosted-obsidian-sync-server-hcn",
+        "final_url": "https://dev.to/lightningdev123/how-to-set-up-a-self-hosted-obsidian-sync-server-hcn",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 166462,
+        "ms": 251.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 18,
+        "text_chars": 39736,
+        "text_sha256": "281b97ff2ec97a13178db69e97446e16b929608a648246cd18426e4b30152ec7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "id": "web_long_abstain_veltrona_k7_firmware",
+  "path": "general_web",
+  "category": "abstain",
+  "description": "Fictional product: no source can answer; expect abstention.",
+  "query_raw": "@[tool:internet] My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?",
+  "query_clean": "My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?",
+  "retrieval_query": "My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?",
+  "standalone_question": "Is there a firmware update for the Veltrona K7 e-bike kit's uphill motor cut-out?",
+  "gold_subject": "Veltrona K7 e-bike conversion kit",
+  "gold_facet": "firmware update for motor cut-out",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T09:54:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Is there a firmware update for the Veltrona K7 e-bike kit's uphill motor cut-out?"
+    },
+    "production": {
+      "duckduckgo": "My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T09:04:18Z",
+      "search_text": "Is there a firmware update for the Veltrona K7 e-bike kit's uphill motor cut-out?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T09:14:18Z",
+      "search_text": "My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T09:04:18Z",
+      "search_text": "Is there a firmware update for the Veltrona K7 e-bike kit's uphill motor cut-out?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T09:14:18Z",
+      "search_text": "My neighbour bought a Veltrona K7 e-bike conversion kit and told me its battery firmware has a known bug where it cuts the motor going uphill when the battery is below 30 percent. Is there a firmware update that fixes it, and how do you install it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Ebike Firmware Updates & Tuning Kits 2026 — What to Avoid",
+      "snippet": "Why firmware updates matter for tuning kit users Ebike motor manufacturers (Bosch, Shimano, Yamaha, DJI) publish regular firmware updates to add features, fix bugs and improve performance. But these updates also modify the motor's internal software — including its anomaly-detection routines. A tuning kit works by modifying the signal sent to the motor controller. When Bosch or Shimano refine ...",
+      "url": "https://www.electricbiketuning.com/kits/firmware-updates/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "eBike Software Updates - ebiketuner help centre",
+      "snippet": "What happens when you update your eBike's motor software? Important advice on firmware updates and how they affect tuning kits.",
+      "url": "https://help.ebiketuner.com/en/articles/1769690700-e_bike-software-updates-tuning-kits",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Display & Firmware for Ebikes | Pickup & Delivery | Scootermotion",
+      "snippet": "Firmware matters more than you think Manufacturers release firmware updates to fix motor cut-outs, improve battery management, and patch bugs. Running three-year-old firmware on your ebike is like running an unpatched laptop. Most riders don't realize updates are available. We check the current firmware version, compare against the manufacturer's latest release, and update through the ...",
+      "url": "https://scootermotion.com/ebike-display-firmware/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "E-Bike Software Updates: Why They Matter & How to Get Them",
+      "snippet": "Keep your e-bike running at peak performance with the latest software updates. Learn why e-bike firmware updates matter, how to update your electric bike software, and the benefits of staying up to date. Read our step-by-step guide now!",
+      "url": "https://electricbikeexplorer.com/e-bike-software-updates-why-they-matter-how-to-get-them/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Update Firmware on Your Electric Bike | Upway",
+      "snippet": "Learn how to update e-Bike firmware, check your firmware version, use Bluetooth or USB updates, troubleshoot failed updates, and know when to visit a dealer.",
+      "url": "https://upway.co/blogs/news/how-to-update-firmware-on-an-ebike",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Firmware Tuning & Motor Programming for E-Bikes: DIY Tips, Legal Risks ...",
+      "snippet": "Learn how e-bike firmware tuning and motor programming work. Discover safe DIY methods, legal limits, and expert tips to improve performance without breaking laws or damaging your motor.",
+      "url": "https://electricbikeexplorer.com/firmware-tuning-motor-programming-ebikes-pro-tips-risks/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "e-bike updates | Tredz Bikes",
+      "snippet": "To keep your e-bike up to date and performing at its best, it's important to do regular firmware updates. Some suppliers allow you to do this via their app, and some require specialist software to update, which can be done at an authorised dealer. Firmware updates can help improve battery life, add features and fix bugs. Our Tredz store are authorised dealers for each e-bike manufacture we ...",
+      "url": "https://www.tredz.co.uk/help-advice/product-help/how-to/maintenance/e-bike-updates",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "E-bike tuning and software updates - SIP-Scootershop",
+      "snippet": "We are constantly receiving enquiries about e-bike tuning and software updates. Often you don't know whether you can update the software of your Engine, or problems have already occurred - for example, a new software version has been installed and now the Tuning Chip E-Bike no longer works or the E-Bike has been completely shut down.",
+      "url": "https://www.sip-scootershop.com/en/blog/e-bike-tuning-and-software-updates_p2964",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Common E-Bike Conversion Kit Problems & Fixes | KirbEbike",
+      "snippet": "Troubleshoot e-bike conversion kit issues with expert solutions. Motor, battery, electrical & sensor problems solved with step-by-step fixes.",
+      "url": "https://kirbebike.com/blogs/blog/common-ebike-conversion-kit-problems",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Repair Electric Bikes - iFixit Repair Guide",
+      "snippet": "Step 1 How to Repair Electric Bikes Note that you should not be wet or barefeet when handling batteries and powered stuff. Do Notice Swelling & cracks in lead acid batteries these are stone dead and are not revivable as they have 0 volts. Perhaps the Epsom Salts trick as noted on many YouTube videos will get some life from these but are junk to me.",
+      "url": "https://www.ifixit.com/Guide/How+to+Repair+Electric+Bikes/75971",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ebike Conversion Kit Troubleshooting - Facebook",
+      "snippet": "When troubleshooting ebike conversion kits, common issues include improper installation, faulty electrical connections, and battery problems. The PikaBoost 2 E-Bike Conversion Kit and ZIPFORCE SLIM...",
+      "url": "https://www.facebook.com/fb-answers/ebike-conversion-kit-troubleshooting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ebikes Forum - The #1 Electric Bike Forum",
+      "snippet": "Batteries This forum is your one-stop destination for all discussions related to e-bike batteries. From understanding battery specifications and maintenance tips to exploring the latest advancements in battery technology, this is your space.",
+      "url": "https://ebikesforum.com/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "E-Bike Conversion Kit Maintenance: Motor, Battery and Drivetrain Care Guide",
+      "snippet": "E-Bike Conversion Kit Maintenance: Motor, Battery and Drivetrain Care Guide If you've built your own e-bike with a conversion kit, keeping the motor, battery, and drivetrain in good shape is the difference between a reliable daily ride and a string of breakdowns.",
+      "url": "https://ebikedelight.com/conversion-kit-maintenance/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Electric Bike Forums",
+      "snippet": "Electric Bike Laws, Regulations Ebike laws are fragmented globally, within nations, states and even cities... This space is dedicated to understanding, discussion, evolution and eventual acceptance of the technology in more places long term.",
+      "url": "https://forums.electricbikereview.com/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ebike Conversion Kit Risks: Why 'It Will Never Break' Isn't True",
+      "snippet": "This article explains common risks with ebike conversion kits, what can fail, and practical steps to reduce crashes, impoundment, and mechanical or electrical breakdowns. Why conversion kits can fail Conversion kits change a bike's drivetrain, braking load, and electrical demands.",
+      "url": "https://www.tiktok.com/@veltrix.ebike/video/7664239009119374614",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_abstain_veltrona_k7_firmware.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T09:14:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://kirbebike.com/blogs/blog/common-ebike-conversion-kit-problems",
+        "final_url": "https://kirbebike.com/blogs/blog/common-ebike-conversion-kit-problems",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 443730,
+        "ms": 556.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 29,
+        "text_chars": 38191,
+        "text_sha256": "7db8886110521e4d2aa288745949257c0c5ff3745de194c2bd9717548873d6a6"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.ifixit.com/Guide/How+to+Repair+Electric+Bikes/75971",
+        "final_url": "https://www.ifixit.com/Guide/How+to+Repair+Electric+Bikes/75971",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 376543,
+        "ms": 453.7,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 20,
+        "text_chars": 21762,
+        "text_sha256": "83ce86552d96c01c7e3c8920e7abd48314fde6eaf5a4cc8b1b7d853665c759e3"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.facebook.com/fb-answers/ebike-conversion-kit-troubleshooting/",
+        "final_url": "https://www.facebook.com/fb-answers/ebike-conversion-kit-troubleshooting/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 405364,
+        "ms": 791.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://ebikesforum.com/",
+        "final_url": "https://ebikesforum.com/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5569,
+        "ms": 107.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 4,
+        "url": "https://electricbikeexplorer.com/firmware-tuning-motor-programming-ebikes-pro-tips-risks/",
+        "final_url": "https://electricbikeexplorer.com/firmware-tuning-motor-programming-ebikes-pro-tips-risks/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5673,
+        "ms": 142.5,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 5,
+        "url": "https://ebikedelight.com/conversion-kit-maintenance/",
+        "final_url": "https://ebikedelight.com/conversion-kit-maintenance/",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 410,
+        "tier": "http",
+        "total_bytes": 62419,
+        "ms": 1994.9,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 6,
+        "url": "https://forums.electricbikereview.com/",
+        "final_url": "https://forums.electricbikereview.com/",
+        "ok": false,
+        "failure_reason": "js_rendered",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 179976,
+        "ms": 650.8,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://www.tiktok.com/@veltrix.ebike/video/7664239009119374614",
+        "final_url": "https://www.tiktok.com/@veltrix.ebike/video/7664239009119374614",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 407445,
+        "ms": 1092.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      }
+    ]
+  }
+}

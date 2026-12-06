@@ -1,0 +1,426 @@
+{
+  "schema_version": 2,
+  "id": "web_mid_claim_ev_charge_full",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?",
+  "query_clean": "Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?",
+  "retrieval_query": "Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?",
+  "standalone_question": "Should you avoid charging an electric car to 100 percent every day?",
+  "gold_subject": "electric car battery",
+  "gold_facet": "daily charging to 100 percent",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T11:34:26+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?"
+    },
+    "standalone": {
+      "duckduckgo": "Should you avoid charging an electric car to 100 percent every day?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T10:44:18Z",
+      "search_text": "Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T10:54:18Z",
+      "search_text": "Should you avoid charging an electric car to 100 percent every day?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T10:44:18Z",
+      "search_text": "Is it true that you shouldn't charge an electric car to 100 percent every day, or does that only apply to older battery types?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T10:54:18Z",
+      "search_text": "Should you avoid charging an electric car to 100 percent every day?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Charging Your Electric Vehicle to 100%: Good or Bad Idea?",
+      "snippet": "Should you charge to 100% or limit charging to 80% for your electric car? Discover when to do it and how to protect your battery life.",
+      "url": "https://chargehub.com/en/ev-charging-news/charging-your-electric-vehicle-to-100-percent",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Charge My EV to 80% or 100%? The 2026 Truth | MOTORWATT",
+      "snippet": "Should I charge my EV to 80% or 100%? It depends on your battery chemistry — NMC owners should cap at 80% daily, while LFP owners should charge to 100%. Real 2026 data on degradation, charging curves, and manufacturer recommendations to help you charge smarter.",
+      "url": "https://motorwatt.com/ev-blog/howtos/should-i-charge-my-ev-to-80-or-100",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debunking the 80/20 limits on EV battery charging: More ... - The Driven",
+      "snippet": "So yes, the top 20% of the battery is available for use when needed, it is not 'lost'. The other reason for only charging to 80% is when you're at a DC fast-charger. The physics of battery charging is that the time for an EV battery to charge from 0% to 80% is very roughly the same as it takes to go from 80% to 100%.",
+      "url": "https://thedriven.io/2023/04/04/debunking-the-80-20-limits-on-ev-battery-charging-more-fud-from-fossil-fuel-industry/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Will Charging Every Day Damage My EV Battery? Charging Habits Explaine ...",
+      "snippet": "No, charging your EV every night will not damage the battery if you use the right habits. Most automakers recommend keeping daily charging limits between 70-80% for the best battery life and saving 100% charges for road trips.",
+      "url": "https://www.evdances.com/blogs/blog/will-charging-every-day-damage-my-ev-battery-charging-habits-explained",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Charging to 100% Damage an EV Battery? - EvSeekers",
+      "snippet": "Automakers build charge-limit settings into their apps and touchscreens precisely because they don't want most owners charging to 100% every day. Their default recommendations differ, which reflects differences in battery chemistry and how much reserve capacity each design already holds back.",
+      "url": "https://evseekers.com/does-charging-to-100-damage-an-ev-battery/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can fully charging my EV's battery really cause damage?",
+      "snippet": "Can frequently charging your electric car's battery to 100% really damage it over time? This blog post dives into the impact of fully charging your EV battery.",
+      "url": "https://www.impracharge.co.uk/knowledge-base/article/can-fully-charging-ev-battery-cause-damage/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should I Charge My EV Battery Every Day? 2026 Expert Guide",
+      "snippet": "Should you charge your EV every day in 2026? Expert guide explains battery health, best practices, cost-saving tips, and when daily charging is good or bad. Maximize range and lifespan with smart habits.",
+      "url": "https://www.parwattparts.com/blog/should-i-charge-my-ev-battery-every-day-2026-guide/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should I Charge My EV? Battery Tips 2026 | MOTORWATT",
+      "snippet": "How often should I charge my EV? Keep NMC batteries at 20-80% daily — charge to 100% only for road trips. LFP owners (Tesla RWD, BYD) can safely charge to 100% every day. Smart off-peak scheduling saves up to $300/year. Expert tips inside.",
+      "url": "https://motorwatt.com/ev-blog/howtos/how-often-should-i-charge-my-ev",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should You Charge Your EV To 100% Every Day Or Only Before Long Trips?",
+      "snippet": "To sidestep these issues, a lot of people will just keep their EV plugged in and charging every day to keep it at 100%, but this a charging habit you need to avoid to keep your EV's battery healthy.",
+      "url": "https://www.slashgear.com/2293061/should-you-charge-ev-to-100-percent-before-road-trip-or-daily/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Charging your electric car every day: a good habit or a mistake to ...",
+      "snippet": "Find out whether charging your electric car every day is good or bad for the battery. Advantages, risks, and practical tips for smart charging.",
+      "url": "https://www.daze.eu/en/blog/recharging-electric-car-every-day",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How Often Should You Charge an EV? Best Charging Routine - Uswitch",
+      "snippet": "How often should you charge your EV, should you charge to 100%, and is charging every night OK? The best EV charging routine explained",
+      "url": "https://www.uswitch.com/electric-car/ev-energy-tariffs/guides/best-ev-charging-tariff/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_mid_claim_ev_charge_full.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T10:44:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://chargehub.com/en/ev-charging-news/charging-your-electric-vehicle-to-100-percent",
+        "final_url": "https://chargehub.com/en/ev-charging-news/charging-your-electric-vehicle-to-100-percent",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 191278,
+        "ms": 373.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 23,
+        "text_chars": 41650,
+        "text_sha256": "c514d487dbab04e89b4fe5994f74643ac8aad69f34be6e9331c7b1f457e7ccea"
+      },
+      {
+        "rank": 1,
+        "url": "https://motorwatt.com/ev-blog/howtos/should-i-charge-my-ev-to-80-or-100",
+        "final_url": "https://motorwatt.com/ev-blog/howtos/should-i-charge-my-ev-to-80-or-100",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 137665,
+        "ms": 1560.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 51,
+        "text_chars": 31231,
+        "text_sha256": "b175ae85b3cbe9d2bf430a2b75f8fd58f61c38e274fae98d41d9315a351fbbbb"
+      },
+      {
+        "rank": 2,
+        "url": "https://thedriven.io/2023/04/04/debunking-the-80-20-limits-on-ev-battery-charging-more-fud-from-fossil-fuel-industry/",
+        "final_url": "https://thedriven.io/2023/04/04/debunking-the-80-20-limits-on-ev-battery-charging-more-fud-from-fossil-fuel-industry/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 332884,
+        "ms": 1180.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 8,
+        "text_chars": 59130,
+        "text_sha256": "ed7266eb6b9a0a5a618a75edab7884c537c479df161581c0c3cb5455261b97a3"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.evdances.com/blogs/blog/will-charging-every-day-damage-my-ev-battery-charging-habits-explained",
+        "final_url": "https://www.evdances.com/blogs/blog/will-charging-every-day-damage-my-ev-battery-charging-habits-explained",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 456176,
+        "ms": 938.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 36,
+        "text_chars": 85190,
+        "text_sha256": "b411a6f41920be93245d4fbcdef4f9d52a0740ab861e0b7bc18625762719fc3e"
+      },
+      {
+        "rank": 4,
+        "url": "https://evseekers.com/does-charging-to-100-damage-an-ev-battery/",
+        "final_url": "https://evseekers.com/does-charging-to-100-damage-an-ev-battery/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 114733,
+        "ms": 633.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 23,
+        "text_chars": 18981,
+        "text_sha256": "27f52b6e38449b081a11e9b05524635da5ae3ecd73f6d007a8bc3afec4e4e3fe"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.impracharge.co.uk/knowledge-base/article/can-fully-charging-ev-battery-cause-damage/",
+        "final_url": "https://www.impracharge.co.uk/knowledge-base/article/can-fully-charging-ev-battery-cause-damage/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 36908,
+        "ms": 949.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 3,
+        "text_chars": 4831,
+        "text_sha256": "38c84d80e3b74069cdeab643bab36bf6f23d93688d61828e3c29586dd68adf32"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.parwattparts.com/blog/should-i-charge-my-ev-battery-every-day-2026-guide/",
+        "final_url": "https://www.parwattparts.com/blog/should-i-charge-my-ev-battery-every-day-2026-guide/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 280643,
+        "ms": 2151.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 21,
+        "text_chars": 57054,
+        "text_sha256": "e3310d0ccce0c11c01b31e654b06fb09716cea6d3a91a1778123b56e12b3042b"
+      },
+      {
+        "rank": 7,
+        "url": "https://motorwatt.com/ev-blog/howtos/how-often-should-i-charge-my-ev",
+        "final_url": "https://motorwatt.com/ev-blog/howtos/how-often-should-i-charge-my-ev",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 123254,
+        "ms": 1233.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 36,
+        "text_chars": 26176,
+        "text_sha256": "89370478fa0bf5a08edfc7cd44b9105326e9021a4eaef6a3c6c2efc5152f2c73"
+      }
+    ]
+  }
+}

@@ -1,0 +1,436 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_great_wall_space",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?",
+  "query_clean": "People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?",
+  "retrieval_query": "People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?",
+  "standalone_question": "Is the Great Wall of China visible from space with the naked eye?",
+  "gold_subject": "Great Wall of China",
+  "gold_facet": "visibility from space",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T12:34:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Is the Great Wall of China visible from space with the naked eye?"
+    },
+    "production": {
+      "duckduckgo": "People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T11:44:18Z",
+      "search_text": "Is the Great Wall of China visible from space with the naked eye?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T11:54:18Z",
+      "search_text": "People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T11:44:18Z",
+      "search_text": "Is the Great Wall of China visible from space with the naked eye?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T11:54:18Z",
+      "search_text": "People keep saying that the Great Wall of China is the only man-made structure you can see from space with the naked eye, and my son's teacher repeated it in class last week. Is that actually true?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Can you see the Great Wall of China from space? - BBC Sky at Night Magazine",
+      "snippet": "Surely, given the International Space Station 's position in low-Earth orbit, astronauts living and working onboard the ISS would be the perfect candidates to prove or disprove whether the Great Wall of China can be seen with the naked eye from space.",
+      "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can you see the Great Wall of China from space? | Britannica",
+      "snippet": "You typically can't see the Great Wall of China from space. A popular myth, the claim was disproved when astronauts stated that the Great Wall of China was not visible with the naked eye from the Moon.",
+      "url": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is China's Great Wall Visible from Space? - Scientific American",
+      "snippet": "Choose a legend: The Great Wall of China is the one of the few man-made structures visible from orbit. Or, more remarkably, it's the only human artifact on Earth visible from the moon.",
+      "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Artificial structures visible from space - Wikipedia",
+      "snippet": "The claim that the Great Wall of China is the only man-made object visible from the Moon or outer space has been debunked many times, but remains a common misconception in popular culture. [1][2][4] According to astronauts Eugene Cernan and Ed Lu, the Great Wall is visible from the lower part of low Earth orbit, but only under very favorable conditions. [11] Different claims were historically ...",
+      "url": "https://en.wikipedia.org/wiki/Artificial_structures_visible_from_space",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debunked: Is the Great Wall of China Visible From Space?",
+      "snippet": "Is the Great Wall of China visible from space? Astronauts say you cannot see it with the naked eye from orbit. Here is where the myth came from and what...",
+      "url": "https://blog.historiqly.com/blog/debunked-great-wall-visible-from-space",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Great Wall - NASA",
+      "snippet": "The Great Wall of China and Inner Mongolia are featured in this image photographed by Expedition 10 Commander Leroy Chiao on the International Space Station. Despite myths to the contrary, the wall isn't visible from the moon, and is difficult or impossible to see from Earth orbit without the high-powered lenses used for this photo.",
+      "url": "https://www.nasa.gov/image-article/great-wall/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is the Great Wall of China really visible from space?",
+      "snippet": "Contrary to popular belief, the Great Wall of China is a thin structure that blends in well with the surrounding landscape, making it very hard to spot. No. Even from low Earth orbit the Great Wall of China is extremely hard to spot with the naked eye. It's a very thin line, almost the same colour ...",
+      "url": "https://www.sciencefocus.com/planet-earth/is-the-great-wall-of-china-really-visible-from-space",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is the Great Wall of China visible from space with the naked eye?",
+      "snippet": "What the evidence shows The Great Wall is generally not visible to the unaided human eye from low Earth orbit, and certainly not from the Moon. Although it is long, it is only a few meters wide and blends in color with the surrounding land. Astronauts, including China's first astronaut, have reported being unable to see it without aid.",
+      "url": "https://factguard.org/fact-check/great-wall-of-china-visible-from-space/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "No, You Can't See the Great Wall of China from Space",
+      "snippet": "So let's look at just why that claim can't be true. The basic problem (as with so many \"you can see X from space\"-type statements) is resolution.",
+      "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fact Check: Is The Great Wall Of China Visible From Space?",
+      "snippet": "\"The Great Wall of China is the only man-made structure that is visible from space.\" As kids, this was one of the most popular statements that made us wonder at the sheer size of this wall. And this statement has stuck around for a long time; in fact from before the first man planted his feet on the moon.",
+      "url": "https://www.timesnownews.com/travel/news/fact-check-is-the-great-wall-of-china-visible-from-space-article-112466738",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You See the Great Wall from the Space or Moon? Visibility from ...",
+      "snippet": "The claim that \"the Great Wall is the only man-made structure visible to the naked eye from the moon\" first appeared in a letter written by British archaeologist William Stukeley in 1754, 215 years before the first human landing on the moon. The most widespread version originated from a comic book published in 1932, Ripley's Believe It or Not, which claimed that \"the Great Wall is the ...",
+      "url": "https://www.travelchinaguide.com/china_great_wall/facts/seen-from-space.htm",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can You Really See The Great Wall From Space? Not Quite",
+      "snippet": "Did you know one of the most common \"facts\" about the Great Wall of China isn't actually true? For years, people have been told that the Great Wall is the only man-made structure visible from space. It's one of those things that sounds believable — after all, the wall is thousands of kilometres long.",
+      "url": "https://www.news18.com/viral/can-you-really-see-the-great-wall-from-space-not-quite-ws-el-10053100.html",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_great_wall_space.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T11:54:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+        "final_url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 138196,
+        "ms": 283.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 6,
+        "text_chars": 99139,
+        "text_sha256": "451f2f2fad6ef68bc44c46479b6ed51a65008bf729c5af04ccf35c6162ffd122"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+        "final_url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 218.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": "a3d9a6e54d8bc5fc962eda6f2f95eb57f1902b5bd265301e904dddcde414916c"
+      },
+      {
+        "rank": 2,
+        "url": "https://en.wikipedia.org/wiki/Artificial_structures_visible_from_space",
+        "final_url": "https://en.wikipedia.org/wiki/Artificial_structures_visible_from_space",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 138894,
+        "ms": 844.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 12,
+        "text_chars": 15463,
+        "text_sha256": "0383a2f285e465f13cdae43723da38a0d0700ab4bc80adb39a8a861de5bb6e83"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+        "final_url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 155712,
+        "ms": 907.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 6,
+        "text_chars": 107129,
+        "text_sha256": "418ad9c32f9e68b4a7bd79ed2c87f1074affd82769f4cdab5446f64ddccc619e"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.timesnownews.com/travel/news/fact-check-is-the-great-wall-of-china-visible-from-space-article-112466738",
+        "final_url": "https://www.timesnownews.com/travel/news/fact-check-is-the-great-wall-of-china-visible-from-space-article-112466738",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 408601,
+        "ms": 1366.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 19,
+        "text_chars": 228672,
+        "text_sha256": "14247357e95370cab969fb6a863e7c51e2a6f8fc0a1de0623454b96ec3a18aeb"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.travelchinaguide.com/china_great_wall/facts/seen-from-space.htm",
+        "final_url": "https://www.travelchinaguide.com/china_great_wall/facts/seen-from-space.htm",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 31057,
+        "ms": 466.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 10,
+        "text_chars": 3471,
+        "text_sha256": "b2b4712588144cc40f299939c18a91201c19841e8c9daa612c5b9269cec5fff4"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space",
+        "final_url": "https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5797,
+        "ms": 140.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://www.news18.com/viral/can-you-really-see-the-great-wall-from-space-not-quite-ws-el-10053100.html",
+        "final_url": "https://www.news18.com/viral/can-you-really-see-the-great-wall-from-space-not-quite-ws-el-10053100.html",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 1045.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 13,
+        "text_chars": 135474,
+        "text_sha256": "78b6574783910b82758783d05e037b4291056258c3f6ad6f15449af93726bda8"
+      }
+    ]
+  }
+}

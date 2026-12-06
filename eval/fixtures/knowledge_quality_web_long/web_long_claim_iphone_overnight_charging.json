@@ -1,0 +1,456 @@
+{
+  "schema_version": 2,
+  "id": "web_long_claim_iphone_overnight_charging",
+  "path": "general_web",
+  "category": "claim_check",
+  "description": "",
+  "query_raw": "@[tool:internet] I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?",
+  "query_clean": "I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?",
+  "retrieval_query": "I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?",
+  "standalone_question": "Does charging an iPhone overnight damage the battery?",
+  "gold_subject": "iPhone battery",
+  "gold_facet": "overnight charging and battery wear",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T11:14:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "standalone": {
+      "duckduckgo": "Does charging an iPhone overnight damage the battery?"
+    },
+    "production": {
+      "duckduckgo": "I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?"
+    }
+  },
+  "discovery_provider": {
+    "standalone": "duckduckgo",
+    "production": "duckduckgo"
+  },
+  "web_arms": {
+    "standalone": {
+      "searched_at": "2026-12-02T10:24:18Z",
+      "search_text": "Does charging an iPhone overnight damage the battery?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "production": {
+      "searched_at": "2026-12-02T10:34:18Z",
+      "search_text": "I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T10:24:18Z",
+      "search_text": "Does charging an iPhone overnight damage the battery?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T10:34:18Z",
+      "search_text": "I've heard that leaving your phone charging overnight every night ruins the battery much faster than charging it during the day, and that I should always unplug it at 80 percent. Is that true for modern iPhones?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Here's What Actually Happens if You Charge Your Phone Overnight",
+      "snippet": "In the world of lithium-ion batteries, smartphones take centre stage. Yet they've also sparked an ongoing debate: does prolonged (or overnight) charging wreak havoc on your battery? A number of factors determine a phone battery's lifespan, including its manufacturing age and its chemical age. The ...",
+      "url": "https://www.sciencealert.com/heres-what-actually-happens-if-you-charge-your-phone-overnight",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is Overnight Charging Killing Your Smartphone's Battery?",
+      "snippet": "Despite massive improvements in battery technology, one of the most common myths about charging is that leaving your phone plugged in overnight will damage its battery. This is simply not true.",
+      "url": "https://www.slashgear.com/2209225/does-overnight-charging-hurt-smartphone-battery-health/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does charging your iPhone to 100% really hurt the battery?",
+      "snippet": "Charging your iPhone to 100% won't damage it instantly. Here's what really wears down your battery and how to protect it.",
+      "url": "https://www.cultofmac.com/news/does-charging-iphone-100-percent-hurt-battery",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is it bad to charge your iPhone overnight? - Apple Scoop",
+      "snippet": "Charging your iPhone overnight is not automatically bad for it. Apple says the phone stops charging when full and can safely remain connected overnight. You do not need to set a second alarm to unplug it at the exact moment the battery reaches 100%. That does not mean charging habits have no effect on long-term battery health.",
+      "url": "https://applescoop.org/story/is-it-bad-charge-iphone-overnight-battery-health",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stop Stressing About Your Phone Battery - PCMag",
+      "snippet": "With older phones, if you leave them plugged in overnight, they will use a bit of energy by constantly trickle-charging the battery whenever it falls to 99%.",
+      "url": "https://www.pcmag.com/articles/overnight-phone-charging-battery-myths-debunked",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does charging overnight damage your phone battery? 3 features that stop ...",
+      "snippet": "Overcharging batteries can be bad, but you shouldn't be worried about recharging overnight. Your phone knows how to stop that from screwing everything up.",
+      "url": "https://www.tomsguide.com/phones/does-charging-overnight-damage-your-phone-battery",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can Charging iPhone Overnight Damage Battery? - TechnicsKeyboard",
+      "snippet": "Can charging iPhone overnight damage battery? No — here's what actually happens overnight, the real causes of battery wear, and the settings worth changing tonight.",
+      "url": "https://technicskeyboard.com/can-charging-iphone-overnight-damage-battery/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Charge and maintain your iPhone battery - Apple Support",
+      "snippet": "You can charge your iPhone every night even if the battery isn't fully depleted. iPhone automatically stops charging when the battery is fully charged, so it's safe to keep your iPhone connected to a charger overnight.",
+      "url": "https://support.apple.com/en-us/105105",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is Overnight Charging Bad for Your Phone? Here Is the Truth",
+      "snippet": "Leaving your phone plugged in all night will not ruin the battery immediately, but it does cause gradual chemical wear over time. Once the battery reaches 100%, the internal system stops overcharging, but staying at peak voltage for hours accelerates degradation. Using features like optimized charging helps prevent this strain while you sleep.",
+      "url": "https://techreviewadvisor.com/is-overnight-charging-bad-for-your-phone/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should you charge your phone overnight? The answer may ... - Asurion",
+      "snippet": "So, should you charge your phone overnight? For most people, overnight charging isn't something worth worrying about. If you're using a quality charger, keeping your phone cool, and taking advantage of modern battery-protection features, you're already doing most of the things that matter. Battery aging is inevitable, but good charging habits can help your device stay healthier for longer.",
+      "url": "https://www.asurion.com/connect/tech-tips/should-you-charge-your-phone-overnight/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Should You Leave Your Phone Charging Overnight? - WIRED",
+      "snippet": "It used to be common wisdom that leaving your phone charging overnight degrades the battery. But handset design has evolved to mitigate the harm caused by constant charging.",
+      "url": "https://www.wired.com/story/should-you-leave-your-phone-charging-overnight/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is it safe to charge your phone overnight? - ABC News",
+      "snippet": "We have previously been told not to leave our phones charging overnight because it ruins the battery life. Is this still the case?",
+      "url": "https://www.abc.net.au/news/2026-10-04/safe-charging-mobile-phone-overnight/107219700",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Will charging your Galaxy phone overnight damage the battery?",
+      "snippet": "Quick answer Absolutely not! Your phone's battery will not be at risk of overcharging if you leave it plugged in overnight. Modern smartphones are equipped with smart charging technology that halts the charging process once the battery reaches full capacity. The charger only kicks in occasionally to top off the battery, maintaining it at 100%. These are called \"maintenance charges,\" and they ...",
+      "url": "https://www.samsung.com/ca/support/mobile-devices/will-charging-your-galaxy-phone-overnight-damage-the-battery/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Charging Phone Overnight Damage Battery Life?",
+      "snippet": "Optimized battery charging overnight: what your phone is already doing Most current phones already handle much of this automatically. Apple's Optimized Battery Charging uses on-device machine learning to learn when users typically unplug in the morning, holds the iPhone at 80% for most of the night, and completes the final charge closer to wake time. It's on by default. The feature requires at ...",
+      "url": "https://smartphones.gadgethacks.com/news/does-charging-phone-overnight-damage-battery-life/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_claim_iphone_overnight_charging.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T10:34:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://techreviewadvisor.com/is-overnight-charging-bad-for-your-phone/",
+        "final_url": "https://techreviewadvisor.com/is-overnight-charging-bad-for-your-phone/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 141945,
+        "ms": 271.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 44,
+        "text_chars": 24854,
+        "text_sha256": "602b7ab2ee8061a7bdd8418364e3d5b22a70e52870abe18e809561a113e8d60e"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.asurion.com/connect/tech-tips/should-you-charge-your-phone-overnight/",
+        "final_url": "https://www.asurion.com/connect/tech-tips/should-you-charge-your-phone-overnight/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 349835,
+        "ms": 1066.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 43,
+        "text_chars": 7693,
+        "text_sha256": "44c7ab07a7486e9a39335e27f5d0421f4f96a8a2bb3de7785bc3a27e30856a2d"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.wired.com/story/should-you-leave-your-phone-charging-overnight/",
+        "final_url": "https://www.wired.com/story/should-you-leave-your-phone-charging-overnight/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 325.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 6,
+        "text_chars": 5905,
+        "text_sha256": "e5f738af5f9e83f2a058b34c204b97fe69f1aa10443fa5e54d60993b1f3df5a6"
+      },
+      {
+        "rank": 3,
+        "url": "https://www.abc.net.au/news/2026-10-04/safe-charging-mobile-phone-overnight/107219700",
+        "final_url": "https://www.abc.net.au/news/2026-10-04/safe-charging-mobile-phone-overnight/107219700",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 342626,
+        "ms": 1721.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 48,
+        "text_chars": 57892,
+        "text_sha256": "33a724ae6c573ccb128004e59622b6e6602bd030c461e4b445f4f70d822077ff"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.sciencealert.com/heres-what-actually-happens-if-you-charge-your-phone-overnight",
+        "final_url": "https://www.sciencealert.com/heres-what-actually-happens-if-you-charge-your-phone-overnight",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 189246,
+        "ms": 832.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 6,
+        "text_chars": 10477,
+        "text_sha256": "bf546eaf56dbc486721f45a2554c05822f1fe3140fb70e33265aadf5302ba305"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.slashgear.com/2209225/does-overnight-charging-hurt-smartphone-battery-health/",
+        "final_url": "https://www.slashgear.com/2209225/does-overnight-charging-hurt-smartphone-battery-health/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 56031,
+        "ms": 172.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 3,
+        "text_chars": 5547,
+        "text_sha256": "302a22740b1bd3e9672b88a696f24165177c3963e16e379192e9cd83fc63e1a9"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.samsung.com/ca/support/mobile-devices/will-charging-your-galaxy-phone-overnight-damage-the-battery/",
+        "final_url": "https://www.samsung.com/ca/support/mobile-devices/will-charging-your-galaxy-phone-overnight-damage-the-battery/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 460819,
+        "ms": 1955.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 15,
+        "text_chars": 6185,
+        "text_sha256": "33ab83d86ac2bcd94f213452f348617ab07bb62b7a820a06f9569fc443310bc0"
+      },
+      {
+        "rank": 7,
+        "url": "https://smartphones.gadgethacks.com/news/does-charging-phone-overnight-damage-battery-life/",
+        "final_url": "https://smartphones.gadgethacks.com/news/does-charging-phone-overnight-damage-battery-life/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 335234,
+        "ms": 506.6,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 27,
+        "text_chars": 34983,
+        "text_sha256": "56d2fac13d2c5004d3076546d65134eaf053eb281c1eea96fe978478e11fee5f"
+      }
+    ]
+  }
+}

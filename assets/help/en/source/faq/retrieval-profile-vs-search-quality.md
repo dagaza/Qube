@@ -17,7 +17,7 @@ Qube uses two different **Fast / Balanced**-named controls under **Settings → 
 
 - Adapter fan-out, parallel calls, timeouts, and latency budgets
 - Cache behavior (for example longer SERP cache on **Fast**)
-- **Web fetch depth** after search results (**Fast** = SERP snippets only; **Balanced** / **Thorough** = fetch top pages)
+- **Web fetch depth** after search results (**Fast**, **Evidence-first** and **Local-first** = search snippets only; **Balanced** / **Thorough** = read up to two / three result pages, the best-matching first)
 - Ordering hints such as **Local-first** (local connectors before remote APIs)
 
 Retrieval profile applies whenever a knowledge path runs: **Library** (`@[tool:library]`), **Live Sources** (`@[tool:evidence]`, `@finance`, …), **My knowledge** presets, and general web discovery (`@[tool:internet]`, Hybrid Internet Mode)—not just ingested files.

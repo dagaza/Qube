@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_water_softener_restart",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?",
+  "query_clean": "We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?",
+  "retrieval_query": "We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?",
+  "standalone_question": "How do I restart a water softener that has not been used for a year?",
+  "gold_subject": "water softener",
+  "gold_facet": "restarting after long disuse",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T10:14:25+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?"
+    },
+    "standalone": {
+      "duckduckgo": "How do I restart a water softener that has not been used for a year?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T09:24:18Z",
+      "search_text": "We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T09:34:18Z",
+      "search_text": "How do I restart a water softener that has not been used for a year?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T09:24:18Z",
+      "search_text": "We just moved into an older house with hard water, and the previous owners left a water softener in the garage that has not been used for at least a year. Before I add salt and turn it back on, is there anything I should check or clean first so I don't damage it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T09:34:18Z",
+      "search_text": "How do I restart a water softener that has not been used for a year?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "What to do with Water Softener tank that hasn't been used or ... - Reddit",
+      "snippet": "Almost 8 years ago my mom and my siblings moved into this house we bought that had a water softener tank in the basement. I was young back then and my family never owned a house before so we didn't know what point of the water softener was.",
+      "url": "https://www.reddit.com/r/HomeImprovement/comments/geejoq/what_to_do_with_water_softener_tank_that_hasnt/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Very old water softener, can it still be used? - Reddit",
+      "snippet": "We don't have super hard water, but it's harder than the water that I'm used to from my previous homes. There is a water softener in the basement, but it's very old and I'm told it hasn't been used in many years.",
+      "url": "https://www.reddit.com/r/HomeImprovement/comments/kps5ub/very_old_water_softener_can_it_still_be_used/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Water softener unused for 11 months—safe to use?",
+      "snippet": "Altogether, it has been bypassed/off for 11 months. After we bought the house, the seller told us that, to use the softener, we simply need to un-bypass the softener and run the regeneration cycle to \"flush\" it through.",
+      "url": "https://diy.stackexchange.com/questions/285770/water-softener-unused-for-11-months-safe-to-use",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Water softener troubleshooting: Common problems and solutions",
+      "snippet": "Learn how to troubleshoot common water softener problems, from salt bridging to low water pressure. Discover maintenance tips and when to seek professional help.",
+      "url": "https://www.culligan.com/blog/water-softener-troubleshooting-common-problems-and-solutions",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How To Test for Hard Water and Add Softeners - This Old House",
+      "snippet": "Dealing with hard water? We'll show you how to test for hard water and install a softener to improve your home's water quality.",
+      "url": "https://www.thisoldhouse.com/plumbing/how-to-test-for-hard-water-and-add-softeners",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Water Softener Troubleshooting Guide: 15 Common Problems & Fixes",
+      "snippet": "Fix water softener problems yourself! Step-by-step solutions for hard water, salt bridges, overflow, and regeneration issues. Save $200+ on service calls.",
+      "url": "https://cleanwaterhacks.com/articles/water-softener-troubleshooting",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "7 Water Softener Problems and How to Fix Them | Angi",
+      "snippet": "Water softeners can face several problems during their life spans, including blockages, timer problems, and more. Read on to learn about water softener problems.",
+      "url": "https://www.angi.com/articles/what-s-wrong-my-water-softener.htm",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "What to Do With Your Water Softener When You Move",
+      "snippet": "Let Your Water Decide It is possible to disconnect your water softener or filtration system and move it like the rest of your belongings. Ultimately, you want to make sure the move is worth the hassle. Your best bet is to have the water tested at your new home to determine if your current system is the best solution for your new home's water.",
+      "url": "https://www.culligan.com/blog/take-it-or-leave-it-what-to-do-with-your-water-softener-when-you-move",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "My softener was out of service for an extended time. What should I do ...",
+      "snippet": "Your softener has a small internal memory, but is not able to save your programmed settings forever. If your system has been out of service for a while, we've got some tips below to help you reboot it smoothly. Let's get started! Supplies Needed: Bucket or wet/dry vac, washcloth Clean the Salt Tank 1. First, you'll need to empty the salt tank of all water and salt - we recommend using a small ...",
+      "url": "https://mortonwatersofteners.zendesk.com/hc/en-us/articles/11578321698583-My-softener-was-out-of-service-for-an-extended-time-What-should-I-do-now",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "My softener out of service for an extended time. What should I do now ...",
+      "snippet": "Your softener has a small internal memory, but is not able to save your programmed settings forever. If your system has been out of service for a while, we've got some tips below to help you reboot it smoothly. Let's get started! Supplies Needed: Bucket or wet/dry vac, washcloth Clean the Salt Tank 1. First, you'll need to empty the salt tank of all water and salt - we recommend using a small ...",
+      "url": "https://northstarwater.zendesk.com/hc/en-us/articles/25530069927575-My-softener-out-of-service-for-an-extended-time-What-should-I-do-now",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Do I Restart My System After Extended Non-Use?",
+      "snippet": "Learn how to safely restart your water treatment system after vacation or seasonal shutdown. Includes flushing, leak checks, and RO system guidance.",
+      "url": "https://info.crystalquest.com/how-do-i-restart-my-system-after-extended-non-use",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to restart a water softener after outage or bypass",
+      "snippet": "How To Restart A Water Softener Restarting a water softener means one of three different jobs, and the one you have decides the procedure. If the display is blank or flashing after a power cut, you reset the clock and walk away. If the unit has been sitting in bypass, you refill and repressurize the media tank slowly before putting it back in ...",
+      "url": "https://mywatersoftenerreviews.com/how-to-restart-a-water-softener/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Reset a Water Softener: 5 Resets and When to Use Each",
+      "snippet": "Below are the five resets those manuals do describe, with the button steps for each, and a short checklist for when the softener seems to have stopped working. How to reset a water softener: which reset do you need?",
+      "url": "https://completewaterguide.com/how-to-reset-a-water-softener/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Reset Your Water Softener Dec, 2026",
+      "snippet": "Written by Craig \"The Water Guy\" Phillips Resetting a water softener is simpler than it sounds. Start by locating the control panel on your softener's valve head — commonly a Clack, Fleck, or Autotrol control valve — and holding the reset button for a few seconds, or turn the bypass valve off and back on to restore water flow.",
+      "url": "https://www.softprowatersystems.com/pages/how-to-reset-a-water-softener",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Turning on a water softener after a long time of no usage",
+      "snippet": "Turning on a water softener after a long time of no usage: Do you want to turn on a water softener that has been off for an extended period of time? There are a few things to do before you ...",
+      "url": "https://www.youtube.com/watch?v=jveCMwSrzu4",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "restarting water softener - Love Plumbing & Remodel",
+      "snippet": "Once the sanitizing cycle has completed, wait 1-1.5 hrs to allow sufficient time for additional salt to desolve before performing a 2nd manual regeneration cycle. Once the 2nd cycle has concluded, restore soft water flow to the home. What brand of softener? What age of softener? What is the water source (municipal = chlorinated) or private well?",
+      "url": "https://terrylove.com/forums/index.php?threads/restarting-water-softener.105994/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_water_softener_restart.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T09:24:19Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.reddit.com/r/HomeImprovement/comments/geejoq/what_to_do_with_water_softener_tank_that_hasnt/",
+        "final_url": "https://www.reddit.com/r/HomeImprovement/comments/geejoq/what_to_do_with_water_softener_tank_that_hasnt/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8478,
+        "ms": 157.4,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 1,
+        "url": "https://www.reddit.com/r/HomeImprovement/comments/kps5ub/very_old_water_softener_can_it_still_be_used/",
+        "final_url": "https://www.reddit.com/r/HomeImprovement/comments/kps5ub/very_old_water_softener_can_it_still_be_used/",
+        "ok": false,
+        "failure_reason": "empty_extract",
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 8476,
+        "ms": 93.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 2,
+        "url": "https://diy.stackexchange.com/questions/285770/water-softener-unused-for-11-months-safe-to-use",
+        "final_url": "https://diy.stackexchange.com/questions/285770/water-softener-unused-for-11-months-safe-to-use",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5943,
+        "ms": 109.2,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://www.culligan.com/blog/water-softener-troubleshooting-common-problems-and-solutions",
+        "final_url": "https://www.culligan.com/blog/water-softener-troubleshooting-common-problems-and-solutions",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 169537,
+        "ms": 366.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 60151,
+        "text_sha256": "4e590640872b922e38ef9a112835dc7a44e7b389a4688ef5cb0051d192c0cde0"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.thisoldhouse.com/plumbing/how-to-test-for-hard-water-and-add-softeners",
+        "final_url": "https://www.thisoldhouse.com/plumbing/how-to-test-for-hard-water-and-add-softeners",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 329564,
+        "ms": 2455.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 129088,
+        "text_sha256": "6bedc934c94983bbf87ebd306b9fa8ea95ae6ee4f3d85e1a4dcc7dfd6f1f08b3"
+      },
+      {
+        "rank": 5,
+        "url": "https://cleanwaterhacks.com/articles/water-softener-troubleshooting",
+        "final_url": "https://cleanwaterhacks.com/articles/water-softener-troubleshooting",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 121126,
+        "ms": 1630.3,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 63,
+        "text_chars": 24500,
+        "text_sha256": "5e0ce4de2c994abf8cc848f61dfadafde0872975de133c90302fbd78926d1c35"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.angi.com/articles/what-s-wrong-my-water-softener.htm",
+        "final_url": "https://www.angi.com/articles/what-s-wrong-my-water-softener.htm",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 4543,
+        "ms": 97.7,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://www.culligan.com/blog/take-it-or-leave-it-what-to-do-with-your-water-softener-when-you-move",
+        "final_url": "https://www.culligan.com/blog/take-it-or-leave-it-what-to-do-with-your-water-softener-when-you-move",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 111773,
+        "ms": 661.5,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 11,
+        "text_chars": 16488,
+        "text_sha256": "75d03f23ae2b51ecba319fa15f0f6d26990eef72849f6d0042034413c12fcbfa"
+      }
+    ]
+  }
+}

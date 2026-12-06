@@ -1,0 +1,416 @@
+{
+  "schema_version": 2,
+  "id": "web_long_bg_wifi_evening_drops",
+  "path": "general_web",
+  "category": "long_background",
+  "description": "",
+  "query_raw": "@[tool:internet] I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?",
+  "query_clean": "I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?",
+  "retrieval_query": "I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?",
+  "standalone_question": "Why does home Wi-Fi drop for a few seconds on a laptop, and how do I fix it?",
+  "gold_subject": "home Wi-Fi",
+  "gold_facet": "intermittent laptop disconnects",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-02T13:40:42+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "duckduckgo": 4
+  },
+  "adapter_queries": {
+    "production": {
+      "duckduckgo": "I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?"
+    },
+    "standalone": {
+      "duckduckgo": "Why does home Wi-Fi drop for a few seconds on a laptop, and how do I fix it?"
+    }
+  },
+  "discovery_provider": {
+    "production": "duckduckgo",
+    "standalone": "duckduckgo"
+  },
+  "web_arms": {
+    "production": {
+      "searched_at": "2026-12-02T12:50:39Z",
+      "search_text": "I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    },
+    "standalone": {
+      "searched_at": "2026-12-02T13:00:39Z",
+      "search_text": "Why does home Wi-Fi drop for a few seconds on a laptop, and how do I fix it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false
+    }
+  },
+  "discovery_attempts": [
+    {
+      "arm": "production",
+      "searched_at": "2026-12-02T12:50:39Z",
+      "search_text": "I'm not very technical, but my home Wi-Fi keeps dropping for a few seconds every evening around the same time, mostly on my laptop and not so much on my phone. The router is a few years old. What could cause this, and what should I try first?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    },
+    {
+      "arm": "standalone",
+      "searched_at": "2026-12-02T13:00:39Z",
+      "search_text": "Why does home Wi-Fi drop for a few seconds on a laptop, and how do I fix it?",
+      "provider": "duckduckgo",
+      "outcome": "serp_success",
+      "http_status": 200,
+      "block_cause": null,
+      "signals": [],
+      "rows": 8,
+      "pace_wait_ms": 0,
+      "cache_hit": false,
+      "ok": true
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Annoyed by constant Wi-Fi drops? Here's the fix you need",
+      "snippet": "Rule out issues with your internet connection When Wi-Fi keeps dropping, your first thought might be that the problem is with your device—but often, the real culprit is your internet connection. Before you start troubleshooting your device, ensure the issue isn't coming from your ISP. It's easy to check: if other devices on the same network experience the same drops, the problem could be ...",
+      "url": "https://www.howtogeek.com/fix-constant-wifi-drops/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Does My Computer Keep Disconnecting from Wi-Fi? 10 ... - wikiHow",
+      "snippet": "If your WiFi connection is patchy and keeps disconnecting from your computer, it can be a real pain to access the internet. There are a lot of reasons why your WiFi might disconnect randomly, and it could be an issue with your computer, your router, or both. In this article, we'll walk you through some common reasons why your WiFi connection might be spotty and what you can do to fix them.",
+      "url": "https://www.wikihow.com/Why-Does-Your-Computer-Keep-Disconnecting-from-WiFi",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "8 Reasons Your Wi-Fi Keeps Dropping and How to Check Each One",
+      "snippet": "8 Reasons Your Wi-Fi Keeps Dropping and How to Check Each One Find the cause of repeated Wi-Fi drops with checks for devices, router placement, interference, settings and internet service.",
+      "url": "https://www.technobezz.com/slides/why-your-wifi-keeps-dropping",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Does My WiFi Keep Disconnecting? Router, Laptop & Phone Fixes",
+      "snippet": "Tired of your WiFi disconnecting? Get rid of interruptions and fix your connectivity issues with our comprehensive troubleshooting guide. Discover effective tips to ensure a stable and reliable WiFi experience.",
+      "url": "https://epb.com/get-connected/tech-support/how-to-stop-wifi-from-disconnecting/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Why Your Wi-Fi Keeps Dropping And How To Fix It (Complete ...",
+      "snippet": "Is your wireless connection dropping? Common causes are your wireless router and network card. Our experts bring you step-ty-step solutions.",
+      "url": "https://www.werockyourweb.com/your-wireless-connection-dropping/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5 Reasons Why Your Internet Keeps Disconnecting and How You Can Fix It",
+      "snippet": "Learn the common causes of a slow or unreliable internet connection and how to troubleshoot and fix them.",
+      "url": "https://www.highspeedinternet.com/resources/why-does-my-internet-keep-disconnecting",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Fix Wi-Fi Connection Drops - Lifewire",
+      "snippet": "Wi-Fi problems happen for a variety of reasons, from range challenges to using the wrong software. These are the most common reasons Wi-Fi connections drop.",
+      "url": "https://www.lifewire.com/reasons-why-wifi-connections-drop-818210",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Router Keeps Dropping Connection? 8 Fixes That Actually Work (2026)",
+      "snippet": "Router dropping connection constantly? We tested every fix across multiple routers and ISPs. Here are the 8 that actually work — no tech background needed.",
+      "url": "https://wekytech.com/internet-wifi-router-keeps-dropping-connection/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "duckduckgo",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5 Fixes for Internet Randomly Disconnects for a few Seconds",
+      "snippet": "Many users reported that their internet randomly disconnects for a few seconds. You can fix this by changing your adapter power settings.",
+      "url": "https://windowsreport.com/wifi-connection-drops-every-few-seconds/",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fix Wi-Fi connection issues in Windows | Microsoft Support",
+      "snippet": "If you're unable to access email, browse the web, or stream music, it's likely you're not connected to your network and can't access the Internet. Fortunately, most connectivity issues can be resolved with simple troubleshooting steps. In this guide, we'll explore a range of solutions to help you fix Wi-Fi problems in Windows, providing clear and detailed instructions for effective ...",
+      "url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+      "_adapter": "duckduckgo",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "duckduckgo",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    }
+  ],
+  "pages": {
+    "store": "web_long_bg_wifi_evening_drops.json",
+    "arm": "production",
+    "captured_at": "2026-12-02T12:50:40Z",
+    "profile": "balanced",
+    "max_fetch_bytes": 524288,
+    "timeout_s": 8.0,
+    "rows": [
+      {
+        "rank": 0,
+        "url": "https://www.howtogeek.com/fix-constant-wifi-drops/",
+        "final_url": "https://www.howtogeek.com/fix-constant-wifi-drops/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 348529,
+        "ms": 1168.0,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 35,
+        "text_chars": 11268,
+        "text_sha256": "7f9e13d1455d3ba7c34dca72abcbb2a27230ed8f93560d0aad31a2944e5400cc"
+      },
+      {
+        "rank": 1,
+        "url": "https://www.wikihow.com/Why-Does-Your-Computer-Keep-Disconnecting-from-WiFi",
+        "final_url": "https://www.wikihow.com/Why-Does-Your-Computer-Keep-Disconnecting-from-WiFi",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 524288,
+        "ms": 797.1,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 28,
+        "text_chars": 78631,
+        "text_sha256": "7db24b75d843e166f639fc495ad8c938171cf36665b8c4ee1b168153c5438e81"
+      },
+      {
+        "rank": 2,
+        "url": "https://www.technobezz.com/slides/why-your-wifi-keeps-dropping",
+        "final_url": "https://www.technobezz.com/slides/why-your-wifi-keeps-dropping",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 403,
+        "tier": "http",
+        "total_bytes": 5716,
+        "ms": 401.0,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 3,
+        "url": "https://epb.com/get-connected/tech-support/how-to-stop-wifi-from-disconnecting/",
+        "final_url": "https://epb.com/get-connected/tech-support/how-to-stop-wifi-from-disconnecting/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 219742,
+        "ms": 1946.2,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 50,
+        "text_chars": 33423,
+        "text_sha256": "6e77461261c88e99c402adea0e5fea5166b9b2055c6987b6930533514ea80888"
+      },
+      {
+        "rank": 4,
+        "url": "https://www.werockyourweb.com/your-wireless-connection-dropping/",
+        "final_url": "https://www.werockyourweb.com/your-wireless-connection-dropping/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 420668,
+        "ms": 1002.8,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 79,
+        "text_chars": 168789,
+        "text_sha256": "362a3a2b8881dc6a8b58513d784ae228cabf59616d9ed3b8822601df886b4ada"
+      },
+      {
+        "rank": 5,
+        "url": "https://www.highspeedinternet.com/resources/why-does-my-internet-keep-disconnecting",
+        "final_url": "https://www.highspeedinternet.com/resources/why-does-my-internet-keep-disconnecting",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 339169,
+        "ms": 434.9,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 28,
+        "text_chars": 31239,
+        "text_sha256": "e9134f2a7698e041cb732496d35f5a686d2cbfa7d5c0e426b7dd9b2f8299b9a3"
+      },
+      {
+        "rank": 6,
+        "url": "https://www.lifewire.com/reasons-why-wifi-connections-drop-818210",
+        "final_url": "https://www.lifewire.com/reasons-why-wifi-connections-drop-818210",
+        "ok": false,
+        "failure_reason": "http_error",
+        "error_type": null,
+        "status_code": 402,
+        "tier": "http",
+        "total_bytes": 612,
+        "ms": 220.4,
+        "extractor": null,
+        "extractor_version": null,
+        "sections": 0,
+        "text_chars": 0,
+        "text_sha256": null
+      },
+      {
+        "rank": 7,
+        "url": "https://wekytech.com/internet-wifi-router-keeps-dropping-connection/",
+        "final_url": "https://wekytech.com/internet-wifi-router-keeps-dropping-connection/",
+        "ok": true,
+        "failure_reason": null,
+        "error_type": null,
+        "status_code": 200,
+        "tier": "http",
+        "total_bytes": 109949,
+        "ms": 925.4,
+        "extractor": "TrafilaturaExtractor",
+        "extractor_version": "1.0.0",
+        "sections": 30,
+        "text_chars": 19937,
+        "text_sha256": "e4d3c43471553211351cad57cb30f21fb5162a9a9e867c5b24f93d348eebc0ff"
+      }
+    ]
+  }
+}
