@@ -9,6 +9,9 @@
 - **Web search:** With the relevance reranker on, when the best web result clearly matches, results that score close to it are kept too, if their title or snippet names any unusual name in the question, such as a product model. On the long-question set, 15 of 26 find enough sources from snippets alone, up from 13.
 - **Web search:** With the relevance reranker on, when no web result matches well enough but some come close, **Balanced** and **Thorough** read the closest results' pages (up to two or three). They answer from the passages that match, if the page names the unusual names in the question. **Fast** never reads pages. On the long-question set, 18 of 26 answerable questions find enough sources, up from 15, with nothing irrelevant kept. The 4 questions about invented things still get no sources. A read adds about 2.6 s (median), and only on those turns.
 
+### Fixed
+- **Dependencies:** Bump `filelock` to 4.3.3 for `pip-audit` (30 advisories against 4.2.9, CVE-2026-144333 to CVE-2026-144405, fixed in 4.3.0).
+
 ## [1.4.1] - 2026-12-01
 
 ### Changed
