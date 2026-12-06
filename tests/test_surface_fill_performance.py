@@ -254,3 +254,80 @@ def test_transcript_wallpaper_host_reuses_background_cache(_qube_app):
     second = host._background_pixmap()
     assert first is not None and second is not None
     assert first.cacheKey() == second.cacheKey()
+
+
+class _GatedRenderer:
+    """Renders a blank image once ``gate`` is set, so a test controls when a build ends."""
+
+    def __init__(self) -> None:
+        import threading
+
+        self.gate = threading.Event()
+
+    def render_to_image(self, size, profile, **_kwargs):
+        self.gate.wait(5)
+        image = QImage(size, QImage.Format.Format_ARGB32_Premultiplied)
+        image.fill(0)
+        return image
+
+
+def _start_gated_build(parent):
+    from ui.surface_fill.background_build import (
+        BackgroundBuildBridge,
+        BackgroundBuildRequest,
+    )
+
+    bridge = BackgroundBuildBridge(parent)
+    received: list[int] = []
+    bridge.build_finished.connect(lambda generation, *_: received.append(generation))
+    renderer = _GatedRenderer()
+    bridge.start(
+        BackgroundBuildRequest(
+            generation=7,
+            width=4,
+            height=4,
+            cache_key=("key",),
+            theme=None,
+            profile=None,
+            resolved_wallpaper=None,
+            overlay_boost=0,
+            suppressed=False,
+        ),
+        renderer=renderer,
+    )
+    return bridge, renderer, received
+
+
+def _finish_builds(app, renderer) -> None:
+    from PyQt6.QtCore import QThreadPool
+
+    renderer.gate.set()
+    assert QThreadPool.globalInstance().waitForDone(5000)
+    app.processEvents()
+
+
+def test_background_build_delivers_to_a_live_bridge(_qube_app):
+    from PyQt6.QtCore import QObject
+
+    host = QObject()
+    _bridge, renderer, received = _start_gated_build(host)
+    _finish_builds(_qube_app, renderer)
+    assert received == [7]
+
+
+def test_background_build_after_host_deleted_is_dropped(_qube_app):
+    """A host deleted mid-build: the worker must not emit on the deleted bridge.
+
+    It used to raise RuntimeError in the worker thread, which pytest-qt reported
+    against whichever test ran next (the 1.4.2 release run) and which aborts the
+    app when no excepthook is installed.
+    """
+    from PyQt6 import sip
+    from PyQt6.QtCore import QObject
+
+    host = QObject()
+    bridge, renderer, received = _start_gated_build(host)
+    sip.delete(host)
+    assert sip.isdeleted(bridge)
+    _finish_builds(_qube_app, renderer)
+    assert received == []
