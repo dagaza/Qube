@@ -6,8 +6,11 @@ heard (rumors) that", "I('ve) read (somewhere) that", "someone told me (that)",
 true?" and its kin (D112). Every caller gets the claim (D113): the general-web
 search and gate, ``@trusted``, the scientific planner and S6's turn cleanup.
 
-Of the 10,075 texts under ``eval/`` (fixtures and baselines aside), only the 8
-claim-framed cases of S42's set change. ``kq_s43_web_long_*`` replay S42's set
+Of the 2,583 texts in the files committed under ``eval/`` (fixtures and baselines
+aside), only the 8 claim-framed cases of S42's set change. S43 measured 10,075 on
+the developer's machine, whose git-ignored ``eval/runs/`` and ``eval/cache/`` hold
+the rest (V172); the test reads only what git tracks, so it sees the same texts
+everywhere. ``kq_s43_web_long_*`` replay S42's set
 with this code. The production pools were searched with the frames, so only the
 gate's side of the change is measured (D115). The frame tests themselves are in
 ``tests/test_retrieval_query_cleanup.py``.
@@ -16,6 +19,7 @@ gate's side of the change is measured (D115). The frame tests themselves are in
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import unittest
 from collections import Counter
@@ -45,6 +49,20 @@ FRAMES = {
 TEXT_KEYS = ("query", "prompt", "standalone_question", "content", "question", "text", "turn")
 
 
+def _committed_eval_json() -> list[Path]:
+    """The JSON files git tracks under ``eval/`` (V172: local runs and caches are ignored)."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "--", "eval"],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
+        ).stdout.decode("utf-8")
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise unittest.SkipTest(f"git ls-files unavailable: {exc}") from exc
+    return sorted(ROOT / rel for rel in out.split("\0") if rel.endswith(".json"))
+
+
 def _eval_texts() -> list[str]:
     texts: list[str] = []
 
@@ -59,7 +77,7 @@ def _eval_texts() -> list[str]:
             for value in node:
                 walk(value)
 
-    for path in sorted(EVAL.rglob("*.json")):
+    for path in _committed_eval_json():
         if {"fixtures", "baselines"} & set(path.relative_to(EVAL).parts):
             continue
         try:
@@ -83,7 +101,7 @@ class _Set(unittest.TestCase):
 class QueryTextTests(_Set):
     def test_only_s42s_claim_framed_cases_change(self) -> None:
         texts = _eval_texts()
-        self.assertGreater(len(texts), 10_000)
+        self.assertGreater(len(texts), 2_500)
         changed = {t for t in texts if has_claim_frame(t)}
         self.assertEqual(changed, {self.cases[cid]["query"] for cid in FRAMES})
 
