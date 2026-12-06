@@ -57,18 +57,13 @@ jobs:
             --vulkan-sha256 $vulkan `
             --cuda-sha256 $cuda
 
-      - name: Sync winget-pkgs fork with upstream
-        continue-on-error: true
-        shell: bash
-        env:
-          WINGET_TOKEN: ${{ secrets.WINGET_SUBMIT_TOKEN }}
-        run: bash scripts/release/sync_winget_fork.sh "$WINGET_TOKEN"
-
-      - name: Submit WinGet manifest PRs (CPU, Vulkan, CUDA)
+      - name: Sync fork and submit WinGet manifest PRs (CPU, Vulkan, CUDA)
         shell: bash
         env:
           WINGET_TOKEN: ${{ secrets.WINGET_SUBMIT_TOKEN }}
         run: |
+          set -euo pipefail
+          bash scripts/release/sync_winget_fork.sh "$WINGET_TOKEN"
           VERSION="${{ inputs.version }}"
           VERSION="${VERSION#v}"
           curl -sL "${{ env.WINGETCREATE_URL }}" -o wingetcreate.exe

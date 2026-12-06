@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-06
+
 ### Added
 - **Developer tools:** A held-out set of 30 long web questions (`eval/retrieval_corpus/v1_web_long.json`: 26 answerable, 4 about invented products or events), written and frozen before any run on it, with fixtures captured in both wordings (`tools/capture_knowledge_fixture.py --web-arms`; `--pages-dir` also keeps the pages read, outside the repo) and baselines for the knowledge-quality replay.
 - **Diagnostics:** General web's retrieval diagnostics record whether a claim frame was removed (`claim_check`), when close results were kept (`rerank.relative_keep`) and any near-miss page read (`near_miss_fetch`): counts and scores only, no text.
@@ -8,6 +10,7 @@
 - **Web search:** A question framed as a claim check, such as "I've heard that … Is that true?", now searches for the claim and judges results against it, without the frame. The same applies to `@trusted`, the scholarly search and follow-up handling. On the long-question set, 13 of 26 answerable questions find enough sources, up from 11.
 - **Web search:** With the relevance reranker on, when the best web result clearly matches, results that score close to it are kept too, if their title or snippet names any unusual name in the question, such as a product model. On the long-question set, 15 of 26 find enough sources from snippets alone, up from 13.
 - **Web search:** With the relevance reranker on, when no web result matches well enough but some come close, **Balanced** and **Thorough** read the closest results' pages (up to two or three). They answer from the passages that match, if the page names the unusual names in the question. **Fast** never reads pages. On the long-question set, 18 of 26 answerable questions find enough sources, up from 15, with nothing irrelevant kept. The 4 questions about invented things still get no sources. A read adds about 2.6 s (median), and only on those turns.
+- **Release CI:** WinGet auto-submit merges the `winget-pkgs` fork and opens manifest PRs in one step, so a failed fork sync does not run `wingetcreate submit` against an out-of-date fork.
 
 ### Fixed
 - **Dependencies:** Bump `filelock` to 4.3.3 for `pip-audit` (30 advisories against 4.2.9, CVE-2026-144333 to CVE-2026-144405, fixed in 4.3.0).
