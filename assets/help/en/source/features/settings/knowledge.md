@@ -38,7 +38,7 @@ It controls **how hard and how fast** Qube searches when any knowledge path runs
 |------|----------|
 | Fan-out & budgets | Parallel adapter calls, max results, latency caps |
 | Cache | More aggressive SERP caching on **Fast** |
-| Web fetch depth | **Fast** = SERP snippets only; **Balanced** / **Thorough** = fetch top result pages |
+| Web fetch depth | **Fast**, **Evidence-first** and **Local-first** = search snippets only; **Balanced** / **Thorough** = read up to two / three result pages, the best-matching first |
 | Ordering hints | **Local-first** prefers local connectors; **Evidence-first** favors citation quality |
 
 **Profiles:** **Fast**, **Balanced**, **Thorough**, **Evidence-first**, **Local-first**.
@@ -50,6 +50,8 @@ Open **Settings → Knowledge → Retrieval profile**. The Conversations tools p
 ## Relevance reranker
 
 **Relevance reranker for knowledge sources** (on the **Search quality** card) scores web and knowledge sources, Library passages and saved memories against your question with a small local model, so off-topic results can be dropped. English questions use one model (~87 MB). Questions in other languages use a multilingual model (~136 MB), which downloads by itself the first time such a question is asked, or from **Download multilingual reranker**; until it is ready, those questions are ranked as before. Both run on your device; nothing leaves it.
+
+On the web, when no result matches well enough but some come close, **Balanced** and **Thorough** read the closest results' pages. They use a page only if part of it answers your question and it mentions the specific names you asked about, such as a product model. **Fast** never reads pages.
 
 ## Library Pro depth (Pro license)
 

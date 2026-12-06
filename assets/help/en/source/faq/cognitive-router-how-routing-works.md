@@ -26,7 +26,7 @@ These names appear in **Telemetry → Router Intelligence**, **Routing debug log
 | **NONE** | **Self-knowledge** — answer from the model’s weights (plus optional light preference injection). | No Memory/Library/web retrieval tools required |
 | **MEMORY** | **Long-term Memory** — saved facts from past chats (`Memory Manager`). | Memory search |
 | **RAG** | **Library** — your imported documents. | Library / RAG search |
-| **WEB** | **Live web** — DuckDuckGo SERP snippets (not full page fetches). | Internet search tool |
+| **WEB** | **Live web** — DuckDuckGo results; on the **Balanced** and **Thorough** retrieval profiles Qube may also read a few result pages. | Internet search tool |
 | **HYBRID** | **Memory + Library together** — both retrievers run; the model synthesizes across hits. | Memory search **and** Library search |
 
 `INTERNET` is treated as an alias of **WEB** in execution paths.
