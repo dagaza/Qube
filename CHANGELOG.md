@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- **Wallpapers:** A view with a wallpaper (the chat, the Library or a Settings preview) that was closed while its background was still being drawn could make Qube quit: the drawing thread finished on a view that no longer existed. That background is now dropped. This also caused the 1.4.2 release run's test failure (`test_transcript_wallpaper_host_refresh_callback`).
+
 ## [1.4.2] - 2026-12-06
 
 ### Added
