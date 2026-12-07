@@ -12,6 +12,9 @@ Usage (from repo root):
   python -m tools.title_barrage --real-db ~/.qube/qube_data.db
   python -m tools.title_barrage --render OUT/synthetic_results.json --grades OUT/synthetic_grades.json
       (re-scores stored outputs with the current checks and re-renders; no model)
+  python -m tools.title_barrage --cases eval/fixtures/title_barrage/holdout.json
+      (held-out cases: tune a prompt on cases.json, then confirm the chosen change
+      here once; do not edit holdout.json to fit results)
 
 Privacy: real chats are read from the DB into memory and written only to the
 output directory, which must be outside this repository (the repo is public).
