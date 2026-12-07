@@ -1,0 +1,766 @@
+{
+  "schema_version": 2,
+  "frozen": "2026-12-07",
+  "description": "Plan S49 (D125, D126, D127): long questions on the Evidence path, across 13 disciplines. Written and frozen before any capture, approved by the owner. 34 single-turn @evidence questions: 24 of 22-30 words (length_band long) and 10 of 16-20 words (mid). All synthetic (section 3); the owner's 2026-12-07 turn is not a case (D125). Shapes: an acronym-only subject (acronym), the user's words where the field uses others (lay_term), plural forms of the words the discipline lists match (plural), and 4 abstain cases about an invented drug, compound, theory and device. The 4 invented names were checked on 2026-12-07: 0 exact PubMed records each, and no real work in Crossref's top 3. Each case carries its labelled discipline, gold_route_discipline (the discipline id its sources are routed as: medicine is biomedical, as production detects it; mathematics and the humanities have no discipline of their own and route as general_science), and gold_field_terms (the field's own words for the subject, where they differ from the user's). Captured live with tools/capture_knowledge_fixture.py: both arms (production, the question as production searches it; standalone, the gold question), each over the production route, the general route and the gold discipline's route, with Europe PMC given a 60 s read timeout and every adapter's wall time recorded. Labelled blind, as S2's.",
+  "labelling": "S2's rubric: relevant addresses the subject and the facet; partial is on the subject and supports part of an answer; irrelevant is everything else. A work about another entity, matching only on the facet, is the wrong entity: irrelevant (D94). On the abstain cases no row can be relevant.",
+  "queries": [
+    {
+      "id": "ev_long_med_migraine_preventive",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_med_migraine_preventive.json",
+      "path": "scientific_evidence",
+      "category": "medicine",
+      "discipline": "medicine",
+      "gold_route_discipline": "biomedical",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "For people who get chronic migraines, which of the newer preventive therapies have actually been shown in trials to cut the number of headache days each month?",
+      "standalone_question": "Efficacy of newer preventive therapies for chronic migraine",
+      "gold_subject": "chronic migraine",
+      "gold_facet": "efficacy of newer preventive therapies",
+      "gold_field_terms": [
+        "CGRP monoclonal antibodies",
+        "migraine prophylaxis"
+      ]
+    },
+    {
+      "id": "ev_long_med_lazy_eye_older",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_med_lazy_eye_older.json",
+      "path": "scientific_evidence",
+      "category": "medicine",
+      "discipline": "medicine",
+      "gold_route_discipline": "biomedical",
+      "shapes": [
+        "lay_term",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Do the latest treatments for a lazy eye still work in older children and adults, or only in toddlers?",
+      "standalone_question": "Amblyopia treatment effectiveness in older children and adults",
+      "gold_subject": "amblyopia",
+      "gold_facet": "treatment effectiveness beyond early childhood",
+      "gold_field_terms": [
+        "amblyopia",
+        "occlusion therapy",
+        "dichoptic treatment"
+      ]
+    },
+    {
+      "id": "ev_long_med_glp1_heart",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_med_glp1_heart.json",
+      "path": "scientific_evidence",
+      "category": "medicine",
+      "discipline": "medicine",
+      "gold_route_discipline": "biomedical",
+      "shapes": [
+        "acronym"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies?",
+      "standalone_question": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "gold_subject": "GLP-1 receptor agonists",
+      "gold_facet": "cardiovascular outcomes without diabetes",
+      "gold_field_terms": [
+        "GLP-1 receptor agonist",
+        "major adverse cardiovascular events",
+        "semaglutide"
+      ]
+    },
+    {
+      "id": "ev_long_bio_gut_after_antibiotics",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_bio_gut_after_antibiotics.json",
+      "path": "scientific_evidence",
+      "category": "biology",
+      "discipline": "biology",
+      "gold_route_discipline": "biology",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up?",
+      "standalone_question": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "gold_subject": "gut microbiome after antibiotics",
+      "gold_facet": "recovery time and probiotics",
+      "gold_field_terms": [
+        "gut microbiota",
+        "antibiotic-induced dysbiosis"
+      ]
+    },
+    {
+      "id": "ev_long_bio_ant_fungus",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_bio_ant_fungus.json",
+      "path": "scientific_evidence",
+      "category": "biology",
+      "discipline": "biology",
+      "gold_route_discipline": "biology",
+      "shapes": [
+        "lay_term"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour?",
+      "standalone_question": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "gold_subject": "ant-manipulating fungus",
+      "gold_facet": "mechanism of behavioural control",
+      "gold_field_terms": [
+        "Ophiocordyceps",
+        "behavioural manipulation",
+        "summit disease"
+      ]
+    },
+    {
+      "id": "ev_long_bio_crispr_in_vivo",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_bio_crispr_in_vivo.json",
+      "path": "scientific_evidence",
+      "category": "biology",
+      "discipline": "biology",
+      "gold_route_discipline": "biology",
+      "shapes": [
+        "acronym"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed?",
+      "standalone_question": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "gold_subject": "in vivo CRISPR gene editing",
+      "gold_facet": "safety problems and newer editors",
+      "gold_field_terms": [
+        "off-target effects",
+        "base editing",
+        "prime editing"
+      ]
+    },
+    {
+      "id": "ev_long_chem_pfas_water",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_chem_pfas_water.json",
+      "path": "scientific_evidence",
+      "category": "chemistry",
+      "discipline": "chemistry",
+      "gold_route_discipline": "chemistry",
+      "shapes": [
+        "acronym",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale?",
+      "standalone_question": "Scalable methods for destroying PFAS in drinking water",
+      "gold_subject": "PFAS in drinking water",
+      "gold_facet": "degradation methods proven at scale",
+      "gold_field_terms": [
+        "per- and polyfluoroalkyl substances",
+        "defluorination",
+        "electrochemical oxidation"
+      ]
+    },
+    {
+      "id": "ev_long_chem_lithium_sulfur",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_chem_lithium_sulfur.json",
+      "path": "scientific_evidence",
+      "category": "chemistry",
+      "discipline": "chemistry",
+      "gold_route_discipline": "chemistry",
+      "shapes": [],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles?",
+      "standalone_question": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "gold_subject": "lithium-sulfur batteries",
+      "gold_facet": "capacity fade and fixes",
+      "gold_field_terms": [
+        "polysulfide shuttle effect",
+        "cycle life"
+      ]
+    },
+    {
+      "id": "ev_long_phys_neutron_lifetime",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_phys_neutron_lifetime.json",
+      "path": "scientific_evidence",
+      "category": "physics",
+      "discipline": "physics",
+      "gold_route_discipline": "physics",
+      "shapes": [],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Why do the two main ways of measuring how long a free neutron lives give different answers, and has any recent experiment managed to settle the disagreement?",
+      "standalone_question": "The neutron lifetime discrepancy between beam and bottle measurements",
+      "gold_subject": "neutron lifetime",
+      "gold_facet": "beam versus bottle discrepancy",
+      "gold_field_terms": [
+        "neutron lifetime anomaly",
+        "beam method",
+        "bottle method"
+      ]
+    },
+    {
+      "id": "ev_long_phys_mond_galaxies",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_phys_mond_galaxies.json",
+      "path": "scientific_evidence",
+      "category": "physics",
+      "discipline": "physics",
+      "gold_route_discipline": "physics",
+      "shapes": [
+        "acronym"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up?",
+      "standalone_question": "Recent observational tests of MOND against dark matter",
+      "gold_subject": "MOND",
+      "gold_facet": "observational tests against dark matter",
+      "gold_field_terms": [
+        "modified Newtonian dynamics",
+        "galaxy rotation curves",
+        "wide binaries"
+      ]
+    },
+    {
+      "id": "ev_long_phys_ghost_particles",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_phys_ghost_particles.json",
+      "path": "scientific_evidence",
+      "category": "physics",
+      "discipline": "physics",
+      "gold_route_discipline": "physics",
+      "shapes": [
+        "lay_term",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately?",
+      "standalone_question": "Neutrino detection methods and recent discoveries of large detectors",
+      "gold_subject": "neutrinos",
+      "gold_facet": "detection and recent discoveries",
+      "gold_field_terms": [
+        "neutrino detectors",
+        "neutrino oscillation"
+      ]
+    },
+    {
+      "id": "ev_long_eng_concrete_cancer",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_eng_concrete_cancer.json",
+      "path": "scientific_evidence",
+      "category": "engineering",
+      "discipline": "engineering",
+      "gold_route_discipline": "engineering",
+      "shapes": [
+        "lay_term",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning?",
+      "standalone_question": "Causes and durable repairs of concrete deterioration in bridges and dams",
+      "gold_subject": "concrete deterioration in old structures",
+      "gold_facet": "causes and durable repairs",
+      "gold_field_terms": [
+        "alkali-silica reaction",
+        "reinforcement corrosion",
+        "spalling"
+      ]
+    },
+    {
+      "id": "ev_long_eng_printed_metal_fatigue",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_eng_printed_metal_fatigue.json",
+      "path": "scientific_evidence",
+      "category": "engineering",
+      "discipline": "engineering",
+      "gold_route_discipline": "engineering",
+      "shapes": [
+        "lay_term"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap?",
+      "standalone_question": "Fatigue performance of additively manufactured metal parts and effective post-processing",
+      "gold_subject": "additively manufactured metal parts",
+      "gold_facet": "fatigue life and post-processing",
+      "gold_field_terms": [
+        "additive manufacturing",
+        "laser powder bed fusion",
+        "hot isostatic pressing"
+      ]
+    },
+    {
+      "id": "ev_long_cs_llm_making_up_facts",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_cs_llm_making_up_facts.json",
+      "path": "scientific_evidence",
+      "category": "computer_science",
+      "discipline": "computer_science",
+      "gold_route_discipline": "computer_science",
+      "shapes": [
+        "lay_term",
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work?",
+      "standalone_question": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "gold_subject": "large language models",
+      "gold_facet": "reducing hallucination",
+      "gold_field_terms": [
+        "hallucination",
+        "retrieval-augmented generation"
+      ]
+    },
+    {
+      "id": "ev_long_cs_road_shortest_paths",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_cs_road_shortest_paths.json",
+      "path": "scientific_evidence",
+      "category": "computer_science",
+      "discipline": "computer_science",
+      "gold_route_discipline": "computer_science",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use?",
+      "standalone_question": "Speed-up techniques for shortest paths on road networks",
+      "gold_subject": "shortest-path algorithms on road networks",
+      "gold_facet": "speed-ups and practical use",
+      "gold_field_terms": [
+        "route planning",
+        "contraction hierarchies",
+        "hub labeling"
+      ]
+    },
+    {
+      "id": "ev_long_math_prime_gaps",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_math_prime_gaps.json",
+      "path": "scientific_evidence",
+      "category": "mathematics",
+      "discipline": "mathematics",
+      "gold_route_discipline": "general_science",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture?",
+      "standalone_question": "Current best bound on bounded gaps between primes",
+      "gold_subject": "gaps between consecutive primes",
+      "gold_facet": "best proven bound",
+      "gold_field_terms": [
+        "bounded gaps between primes",
+        "twin prime conjecture",
+        "Polymath project"
+      ]
+    },
+    {
+      "id": "ev_long_math_rubiks_cube",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_math_rubiks_cube.json",
+      "path": "scientific_evidence",
+      "category": "mathematics",
+      "discipline": "mathematics",
+      "gold_route_discipline": "general_science",
+      "shapes": [],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on?",
+      "standalone_question": "Proof of the maximum number of moves needed to solve the Rubik's cube",
+      "gold_subject": "Rubik's cube",
+      "gold_facet": "minimal number of moves and proof method",
+      "gold_field_terms": [
+        "God's number",
+        "Cayley graph"
+      ]
+    },
+    {
+      "id": "ev_long_psych_emdr_ptsd",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_psych_emdr_ptsd.json",
+      "path": "scientific_evidence",
+      "category": "psychology",
+      "discipline": "psychology",
+      "gold_route_discipline": "psychology",
+      "shapes": [
+        "acronym"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing?",
+      "standalone_question": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
+      "gold_subject": "EMDR",
+      "gold_facet": "effectiveness for PTSD and role of eye movements",
+      "gold_field_terms": [
+        "eye movement desensitization and reprocessing",
+        "trauma-focused cognitive behavioural therapy",
+        "dismantling study"
+      ]
+    },
+    {
+      "id": "ev_long_psych_growth_mindset",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_psych_growth_mindset.json",
+      "path": "scientific_evidence",
+      "category": "psychology",
+      "discipline": "psychology",
+      "gold_route_discipline": "psychology",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How strong is the evidence these days that teaching students a growth mindset actually improves their grades, given all the failed replications people talk about?",
+      "standalone_question": "Effect of growth mindset interventions on academic achievement",
+      "gold_subject": "growth mindset interventions",
+      "gold_facet": "effect on grades",
+      "gold_field_terms": [
+        "implicit theories of intelligence",
+        "growth mindset intervention",
+        "meta-analysis"
+      ]
+    },
+    {
+      "id": "ev_long_econ_rates_house_prices",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_econ_rates_house_prices.json",
+      "path": "scientific_evidence",
+      "category": "economics",
+      "discipline": "economics",
+      "gold_route_discipline": "economics",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages?",
+      "standalone_question": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "gold_subject": "interest rate rises",
+      "gold_facet": "effect on house prices by mortgage type",
+      "gold_field_terms": [
+        "monetary policy transmission",
+        "housing market",
+        "mortgage structure"
+      ]
+    },
+    {
+      "id": "ev_long_econ_shrinking_packages",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_econ_shrinking_packages.json",
+      "path": "scientific_evidence",
+      "category": "economics",
+      "discipline": "economics",
+      "gold_route_discipline": "economics",
+      "shapes": [
+        "lay_term",
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation?",
+      "standalone_question": "Shrinkflation and its effect on consumers and measured inflation",
+      "gold_subject": "shrinkflation",
+      "gold_facet": "consumer perception and inflation impact",
+      "gold_field_terms": [
+        "package downsizing",
+        "shrinkflation",
+        "hidden price increases"
+      ]
+    },
+    {
+      "id": "ev_long_econ_ubi_work",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_econ_ubi_work.json",
+      "path": "scientific_evidence",
+      "category": "economics",
+      "discipline": "economics",
+      "gold_route_discipline": "economics",
+      "shapes": [
+        "acronym",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash?",
+      "standalone_question": "Labour supply effects of universal basic income experiments",
+      "gold_subject": "universal basic income",
+      "gold_facet": "effect on work",
+      "gold_field_terms": [
+        "universal basic income",
+        "unconditional cash transfers",
+        "labor supply"
+      ]
+    },
+    {
+      "id": "ev_long_pol_rcv_campaigns",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_pol_rcv_campaigns.json",
+      "path": "scientific_evidence",
+      "category": "political_science",
+      "discipline": "political_science",
+      "gold_route_discipline": "political_science",
+      "shapes": [
+        "acronym",
+        "plural"
+      ],
+      "length_band": "mid",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win?",
+      "standalone_question": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
+      "gold_subject": "ranked-choice voting",
+      "gold_facet": "campaign tone and moderate candidates",
+      "gold_field_terms": [
+        "ranked-choice voting",
+        "instant-runoff voting"
+      ]
+    },
+    {
+      "id": "ev_long_pol_feeds_polarization",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_pol_feeds_polarization.json",
+      "path": "scientific_evidence",
+      "category": "political_science",
+      "discipline": "political_science",
+      "gold_route_discipline": "political_science",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes?",
+      "standalone_question": "Effect of social media feed algorithms on political polarization",
+      "gold_subject": "social media feeds",
+      "gold_facet": "effect on political polarization",
+      "gold_field_terms": [
+        "algorithmic ranking",
+        "affective polarization",
+        "filter bubble"
+      ]
+    },
+    {
+      "id": "ev_long_soc_remote_work_moves",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_soc_remote_work_moves.json",
+      "path": "scientific_evidence",
+      "category": "sociology",
+      "discipline": "sociology",
+      "gold_route_discipline": "sociology",
+      "shapes": [],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in?",
+      "standalone_question": "Effect of remote work on residential relocation",
+      "gold_subject": "remote work",
+      "gold_facet": "effect on where people live",
+      "gold_field_terms": [
+        "telework",
+        "residential relocation",
+        "donut effect"
+      ]
+    },
+    {
+      "id": "ev_long_soc_young_adult_loneliness",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_soc_young_adult_loneliness.json",
+      "path": "scientific_evidence",
+      "category": "sociology",
+      "discipline": "sociology",
+      "gold_route_discipline": "sociology",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Are young adults actually lonelier than older people nowadays, or is that mostly a media story, and what do the large surveys show about the trend over time?",
+      "standalone_question": "Loneliness across age groups and its trend in large surveys",
+      "gold_subject": "loneliness among young adults",
+      "gold_facet": "age comparison and trend",
+      "gold_field_terms": [
+        "loneliness",
+        "social isolation",
+        "age differences"
+      ]
+    },
+    {
+      "id": "ev_long_earth_city_cooling",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_earth_city_cooling.json",
+      "path": "scientific_evidence",
+      "category": "earth_environment",
+      "discipline": "earth_environment",
+      "gold_route_discipline": "earth_environment",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Which kinds of changes to a city, like planting more trees or using lighter-coloured roofs, have been measured to cool neighbourhoods the most during heatwaves?",
+      "standalone_question": "Measured cooling effect of urban heat island mitigation strategies",
+      "gold_subject": "urban heat island",
+      "gold_facet": "most effective cooling measures",
+      "gold_field_terms": [
+        "urban heat island mitigation",
+        "cool roofs",
+        "urban greening"
+      ]
+    },
+    {
+      "id": "ev_long_earth_alpine_glaciers",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_earth_alpine_glaciers.json",
+      "path": "scientific_evidence",
+      "category": "earth_environment",
+      "discipline": "earth_environment",
+      "gold_route_discipline": "earth_environment",
+      "shapes": [
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How fast are the glaciers in the Alps really shrinking compared with twenty years ago, and what do the latest models predict for the end of the century?",
+      "standalone_question": "Alpine glacier mass loss and projections to 2100",
+      "gold_subject": "Alpine glaciers",
+      "gold_facet": "current mass loss and projections",
+      "gold_field_terms": [
+        "glacier mass balance",
+        "glacier retreat"
+      ]
+    },
+    {
+      "id": "ev_long_hum_bronze_age_collapse",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_hum_bronze_age_collapse.json",
+      "path": "scientific_evidence",
+      "category": "humanities",
+      "discipline": "humanities",
+      "gold_route_discipline": "general_science",
+      "shapes": [],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously?",
+      "standalone_question": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
+      "gold_subject": "Late Bronze Age collapse",
+      "gold_facet": "causes and the Sea Peoples",
+      "gold_field_terms": [
+        "Late Bronze Age collapse",
+        "Sea Peoples",
+        "systems collapse"
+      ]
+    },
+    {
+      "id": "ev_long_hum_unwritten_languages",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_hum_unwritten_languages.json",
+      "path": "scientific_evidence",
+      "category": "humanities",
+      "discipline": "humanities",
+      "gold_route_discipline": "general_science",
+      "shapes": [
+        "lay_term"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions?",
+      "standalone_question": "Reliability of reconstructing the pronunciation of unattested proto-languages",
+      "gold_subject": "reconstructed proto-languages",
+      "gold_facet": "method and reliability",
+      "gold_field_terms": [
+        "comparative method",
+        "historical linguistics",
+        "Proto-Indo-European"
+      ]
+    },
+    {
+      "id": "ev_long_abstain_invented_drug",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_abstain_invented_drug.json",
+      "path": "scientific_evidence",
+      "category": "abstain",
+      "discipline": "medicine",
+      "gold_route_discipline": "biomedical",
+      "shapes": [
+        "abstain"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications?",
+      "standalone_question": "Efficacy of Velnorastat for migraine prevention",
+      "gold_subject": "Velnorastat",
+      "gold_facet": "migraine prevention efficacy",
+      "gold_field_terms": []
+    },
+    {
+      "id": "ev_long_abstain_invented_compound",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_abstain_invented_compound.json",
+      "path": "scientific_evidence",
+      "category": "abstain",
+      "discipline": "chemistry",
+      "gold_route_discipline": "chemistry",
+      "shapes": [
+        "abstain",
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air?",
+      "standalone_question": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "gold_subject": "Thoravexine-doped perovskite",
+      "gold_facet": "humidity stability",
+      "gold_field_terms": []
+    },
+    {
+      "id": "ev_long_abstain_invented_theory",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_abstain_invented_theory.json",
+      "path": "scientific_evidence",
+      "category": "abstain",
+      "discipline": "political_science",
+      "gold_route_discipline": "political_science",
+      "shapes": [
+        "abstain"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones?",
+      "standalone_question": "Empirical support for Merrowfield's theory of civic attention",
+      "gold_subject": "Merrowfield's theory of civic attention",
+      "gold_facet": "empirical support",
+      "gold_field_terms": []
+    },
+    {
+      "id": "ev_long_abstain_invented_device",
+      "fixture": "eval/fixtures/knowledge_quality_evidence_long/ev_long_abstain_invented_device.json",
+      "path": "scientific_evidence",
+      "category": "abstain",
+      "discipline": "engineering",
+      "gold_route_discipline": "engineering",
+      "shapes": [
+        "abstain",
+        "plural"
+      ],
+      "length_band": "long",
+      "tool": "evidence",
+      "multi_turn": false,
+      "query": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it?",
+      "standalone_question": "Independent tests of the Quillon magnetic gearbox in wind turbines",
+      "gold_subject": "Quillon magnetic gearbox",
+      "gold_facet": "independent efficiency tests",
+      "gold_field_terms": []
+    }
+  ]
+}
