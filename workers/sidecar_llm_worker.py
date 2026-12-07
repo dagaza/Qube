@@ -33,6 +33,7 @@ from core.app_settings import (
 )
 from core.title_generation_experiment import log_title_experiment_run, run_title_generation
 from core.title_inference_profiles import get_title_profile
+from core.session_titling import PLACEHOLDER_SESSION_TITLES, is_placeholder_title
 from core.sidecar_prompts import normalize_title_user_prompt
 from core.sidecar_telemetry import get_sidecar_telemetry
 from core.inference_transparency import log_inference_transparency, snapshot_from_loaded_llama
@@ -597,6 +598,12 @@ class SidecarLlmWorker(QThread):
         user_prompt = normalize_title_user_prompt(cmd.get("user_prompt") or "")
         assistant_reply = cmd.get("assistant_reply") or ""
         wait_ms = float(cmd.get("_queue_wait_ms") or 0.0)
+        if self.db and session_id:
+            session = self.db.get_session(session_id)
+            if session is None or not is_placeholder_title(session.get("title")):
+                # Renamed (or deleted) while the request waited in the queue.
+                logger.info("[Sidecar] Title skipped session=%s: no longer a placeholder", session_id)
+                return
         profile = get_title_profile(get_sidecar_title_inference_profile())
         context_mode = get_sidecar_title_context_mode()
         run = run_title_generation(
@@ -632,11 +639,15 @@ class SidecarLlmWorker(QThread):
                 (raw_title or "").strip().replace("\n", " ")[:120],
             )
         if new_title and self.db and session_id:
-            if self.db.rename_session(session_id, new_title):
+            # Only replace a placeholder: a title the user set meanwhile wins.
+            if self.db.rename_session_if_title_in(
+                session_id, new_title, PLACEHOLDER_SESSION_TITLES
+            ):
                 self.title_generated.emit(session_id, new_title)
             else:
-                logger.warning(
-                    "[Sidecar] rename_session failed session=%s title=%r",
+                logger.info(
+                    "[Sidecar] Title not applied session=%s title=%r: "
+                    "renamed meanwhile, deleted, or database error",
                     session_id,
                     new_title,
                 )

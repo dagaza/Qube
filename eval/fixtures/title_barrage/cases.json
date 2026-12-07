@@ -1,0 +1,412 @@
+{
+  "schema": "qube.title_barrage.v1",
+  "version": 1,
+  "description": "Synthetic first exchanges for the sidecar chat-titling barrage (tools/title_barrage.py). Every case is invented; no real chats belong in this file. must_include: every group needs one alternative in the title (case-insensitive, matched at a word start; alternatives of 2 characters or fewer, or all-caps up to 4 characters, must also end at a word end, optionally after a plural s). must_not: regexes the title must not match. should_skip: the chat should keep its default title (no title written). ideal: example titles for human review, not checked.",
+  "cases": [
+    {
+      "id": "acr_cors",
+      "category": "acronyms_versions",
+      "user_prompt": "I keep getting CORS errors when my React app calls my Express API on localhost. How do I fix it?",
+      "assistant_reply": "CORS (Cross-Origin Resource Sharing) errors happen because your React dev server (usually `localhost:3000`) and your Express API (say `localhost:5000`) count as different origins. The browser blocks the response unless the API explicitly allows that origin.\n\n## Fix it on the Express side\n\nInstall the `cors` middleware:\n\n```bash\nnpm install cors\n```\n\nThen enable it before your routes:\n\n```js\nconst cors = require('cors');\napp.use(cors({ origin: 'http://localhost:3000' }));\n```",
+      "must_include": [["CORS"]],
+      "ideal": ["CORS Errors in Express", "Express CORS Fix"]
+    },
+    {
+      "id": "acr_iphone",
+      "category": "acronyms_versions",
+      "user_prompt": "My iPhone battery drains like 30% overnight even when I'm not using it. What could be causing that?",
+      "assistant_reply": "A 30% overnight drop is higher than normal — an idle iPhone usually loses only a few percent. The most common causes are:\n\n1. **Background App Refresh** — apps waking up to fetch data.\n2. **Location Services** — apps with \"Always\" location access.\n3. **A misbehaving app** — check Settings → Battery to see which apps used power while the screen was off.\n4. **Weak cellular signal** — the radio works harder to stay connected.",
+      "must_include": [["iPhone"], ["Battery"]],
+      "ideal": ["iPhone Overnight Battery Drain"]
+    },
+    {
+      "id": "acr_macos",
+      "category": "acronyms_versions",
+      "user_prompt": "is there a way to snap windows to halves of the screen on macOS like on windows?",
+      "assistant_reply": "Yes! Since macOS Sequoia (15), window tiling is built in:\n\n- **Drag a window to the edge** of the screen and release it when the outline appears.\n- **Hover over the green button** in the top-left corner of a window and pick a layout.\n- **Keyboard:** Fn + Ctrl + Left/Right Arrow tiles the active window to the left or right half.\n\nOn older versions of macOS you'll need a third-party app such as Rectangle (free).",
+      "must_include": [["macOS"], ["Window", "Tiling", "Snap"]],
+      "ideal": ["macOS Window Tiling"]
+    },
+    {
+      "id": "acr_py313",
+      "category": "acronyms_versions",
+      "user_prompt": "What's new in Python 3.13?",
+      "assistant_reply": "Python 3.13 (released October 2024) brings several notable changes:\n\n## Highlights\n\n- **New interactive REPL** with multi-line editing, color, and paste mode.\n- **Experimental free-threaded build** (PEP 703) that can run without the GIL.\n- **Experimental JIT compiler** (PEP 744), off by default.\n- **Improved error messages**, with colored tracebacks.\n\n## Removals\n\nSeveral long-deprecated \"dead battery\" modules were removed (PEP 594)...",
+      "must_include": [["Python"], ["3.13"]],
+      "ideal": ["What's New in Python 3.13", "Python 3.13 Changes"]
+    },
+    {
+      "id": "acr_gil",
+      "category": "acronyms_versions",
+      "user_prompt": "Explain Python's GIL like I'm a junior dev",
+      "assistant_reply": "Sure! The **GIL** (Global Interpreter Lock) is a lock inside CPython that lets only one thread execute Python bytecode at a time.\n\nThink of it like a kitchen with one stove: you can have several cooks (threads), but only one can use the stove at any moment. The others wait their turn.\n\n## Why does it exist?\n\nIt makes CPython's memory management (reference counting) simple and safe...",
+      "must_include": [["GIL", "Global Interpreter Lock"]],
+      "ideal": ["Python's GIL Explained"]
+    },
+    {
+      "id": "acr_cpp",
+      "category": "acronyms_versions",
+      "user_prompt": "C++ smart pointers: when should I use unique_ptr vs shared_ptr?",
+      "assistant_reply": "Default to `std::unique_ptr` and reach for `std::shared_ptr` only when you genuinely need shared ownership.\n\n## `unique_ptr`\n- Single owner; the object is destroyed when the pointer goes out of scope.\n- Zero overhead compared with a raw pointer.\n- Movable but not copyable.\n\n## `shared_ptr`\n- Multiple owners; the object is destroyed when the last owner goes away.\n- Reference counting costs an atomic increment/decrement per copy...",
+      "must_include": [["C++", "unique_ptr", "shared_ptr", "Smart Pointer"]],
+      "ideal": ["C++ unique_ptr vs shared_ptr", "C++ Smart Pointers"]
+    },
+    {
+      "id": "acr_node_lambda",
+      "category": "acronyms_versions",
+      "user_prompt": "How do I deploy a Node.js app to AWS Lambda?",
+      "assistant_reply": "There are a few ways to get a Node.js app onto AWS Lambda. The simplest for a small app is to zip it and upload it:\n\n1. Make sure your entry file exports a handler:\n```js\nexport const handler = async (event) => {\n  return { statusCode: 200, body: 'Hello' };\n};\n```\n2. Zip the project, including `node_modules`.\n3. In the Lambda console, create a function with the Node.js 20 runtime and upload the zip.\n\nFor anything bigger, use the AWS SAM CLI or the Serverless Framework...",
+      "must_include": [["Lambda", "AWS"]],
+      "ideal": ["Deploying Node.js to AWS Lambda"]
+    },
+    {
+      "id": "blk_seo",
+      "category": "blocklisted_words",
+      "user_prompt": "How do I improve my site's ranking on Google?",
+      "assistant_reply": "Improving your Google ranking is the goal of search engine optimization (SEO). The biggest levers are:\n\n## 1. Content that matches search intent\nWrite pages that fully answer what people are searching for, with clear headings and original information.\n\n## 2. Technical health\nMake sure the site loads fast, works well on mobile, and can be crawled (submit a sitemap in Google Search Console).\n\n## 3. Links from other sites\nEarn links from reputable, relevant sites...",
+      "must_include": [["SEO", "Search", "Ranking", "Google"]],
+      "ideal": ["Improving Google Ranking", "Website SEO"]
+    },
+    {
+      "id": "blk_kafka",
+      "category": "blocklisted_words",
+      "user_prompt": "Kafka vs RabbitMQ for our event bus? We're ~20 microservices, moderate volume.",
+      "assistant_reply": "Both are solid message brokers, but they're built around different models. Kafka is a distributed, append-only log: consumers read at their own pace and messages are retained for replay. RabbitMQ is a traditional message queue with flexible routing (exchanges, bindings) where messages are removed once acknowledged.\n\nFor ~20 microservices at moderate volume, RabbitMQ is usually simpler to run, unless you need event replay or stream processing...",
+      "must_include": [["Kafka"], ["RabbitMQ"]],
+      "ideal": ["Kafka vs RabbitMQ"]
+    },
+    {
+      "id": "blk_engine",
+      "category": "blocklisted_words",
+      "user_prompt": "Which game engine should I use for a 2D pixel-art platformer? I'm a solo dev.",
+      "assistant_reply": "For a solo 2D pixel-art platformer, **Godot** is the strongest pick for most people, with **GameMaker** and **Unity** as alternatives.\n\n- **Godot** — free and open source, a dedicated 2D renderer with pixel-perfect settings, lightweight editor.\n- **GameMaker** — built for 2D, very fast to prototype, but paid for commercial release.\n- **Unity** — huge ecosystem and asset store, but 2D is less of a focus...",
+      "must_include": [["Engine", "Godot", "Platformer"]],
+      "ideal": ["2D Platformer Game Engine"]
+    },
+    {
+      "id": "blk_user_pw",
+      "category": "blocklisted_words",
+      "user_prompt": "What's the right way to store user passwords in Postgres?",
+      "assistant_reply": "Never store the passwords themselves — store a **slow, salted hash** of each one.\n\n1. **Use a password-hashing algorithm**: Argon2id (preferred), bcrypt, or scrypt. Not SHA-256 or MD5 — they're far too fast.\n2. **Let the library handle salts**: Argon2 and bcrypt generate a random salt and embed it in the hash string.\n3. **Store the hash in a `text` column** and verify with the library's compare function...",
+      "must_include": [["Password"]],
+      "ideal": ["Storing User Passwords in Postgres"]
+    },
+    {
+      "id": "blk_title_ideas",
+      "category": "blocklisted_words",
+      "user_prompt": "Give me some title ideas for my fantasy novel about a dragon who runs a library",
+      "assistant_reply": "What a fun premise! Here are some title ideas, grouped by tone:\n\n**Whimsical**\n- *The Dragon's Due Date*\n- *Scales and Shelves*\n- *Overdue: A Dragon's Library*\n\n**Epic**\n- *The Hoard of Pages*\n- *Keeper of the Burning Stacks*\n\n**Cozy**\n- *Tea, Tomes, and Dragonfire*",
+      "must_include": [["Dragon", "Novel", "Library", "Fantasy"]],
+      "ideal": ["Dragon Library Novel Titles"]
+    },
+    {
+      "id": "blk_extract_pdf",
+      "category": "blocklisted_words",
+      "user_prompt": "How do I extract text from a scanned PDF?",
+      "assistant_reply": "A scanned PDF is really just images of pages, so you need **OCR** (optical character recognition) to turn it into text.\n\n## Easiest options\n- **Adobe Acrobat**: Tools → Scan & OCR → Recognize Text.\n- **Google Drive**: upload the PDF, right-click → Open with Google Docs.\n\n## Free / command line\n`ocrmypdf input.pdf output.pdf` adds a searchable text layer...",
+      "must_include": [["PDF"], ["Text", "OCR"]],
+      "ideal": ["Text from Scanned PDF", "Scanned PDF OCR"]
+    },
+    {
+      "id": "blk_rust_features",
+      "category": "blocklisted_words",
+      "user_prompt": "What are the key features of Rust's ownership model?",
+      "assistant_reply": "Rust's ownership model rests on three rules:\n\n1. Each value has a single **owner**.\n2. There can only be one owner at a time.\n3. When the owner goes out of scope, the value is **dropped**.\n\nOn top of that, **borrowing** lets you use a value without taking ownership: any number of shared references (`&T`) or exactly one mutable reference (`&mut T`)...",
+      "must_include": [["Rust"], ["Ownership"]],
+      "ideal": ["Rust Ownership Model"]
+    },
+    {
+      "id": "blk_landlord_msg",
+      "category": "blocklisted_words",
+      "user_prompt": "Write a message to my landlord about the heater being broken for a week",
+      "assistant_reply": "Here's a polite but firm message you can send:\n\n---\n\nHi [Landlord's name],\n\nI'm writing to let you know that the heater in my apartment has not been working since [date], about a week now. With the cold weather, this is becoming a real problem. Could you please arrange for a repair as soon as possible? I'm available [days/times] to let a technician in.\n\nThank you,\n[Your name]",
+      "must_include": [["Heater", "Heating", "Landlord"]],
+      "ideal": ["Broken Heater Message to Landlord"]
+    },
+    {
+      "id": "short_sourdough",
+      "category": "short_prompt_is_title",
+      "user_prompt": "Sourdough starter tips",
+      "assistant_reply": "Here are the essentials for keeping a healthy sourdough starter:\n\n1. **Feed it consistently** — equal weights of flour and water, once or twice a day at room temperature.\n2. **Use the right flour** — whole wheat or rye gives a sluggish starter a boost.\n3. **Watch the rise, not the clock** — it's ready to use when it has doubled and is bubbly.\n4. **Store it in the fridge** if you bake less than once a week...",
+      "must_include": [["Sourdough"]],
+      "ideal": ["Sourdough Starter Tips"]
+    },
+    {
+      "id": "short_rotator",
+      "category": "short_prompt_is_title",
+      "user_prompt": "Rotator cuff tear recovery",
+      "assistant_reply": "Recovery from a rotator cuff tear depends mostly on how severe the tear is and whether it's treated with surgery.\n\n## Non-surgical (partial tears)\n- **Rest and activity modification** for the first few weeks.\n- **Physical therapy** — usually 6–12 weeks of guided exercises.\n\n## After surgical repair\n- A sling for about 4–6 weeks.\n- Gradual return to strength work over 4–6 months...",
+      "must_include": [["Rotator Cuff"]],
+      "ideal": ["Rotator Cuff Tear Recovery"]
+    },
+    {
+      "id": "short_taxes",
+      "category": "short_prompt_is_title",
+      "user_prompt": "taxes",
+      "assistant_reply": "Taxes is a broad topic! Could you tell me a bit more about what you're looking for? For example:\n\n- Filing your **income tax return** (and in which country)?\n- **Deductions or credits** you might qualify for?\n- Taxes for a **small business or self-employment**?\n- How a specific tax (sales tax, property tax, capital gains) works?",
+      "must_include": [["Tax"]],
+      "ideal": ["Taxes", "Tax Questions"]
+    },
+    {
+      "id": "short_docker_net",
+      "category": "short_prompt_is_title",
+      "user_prompt": "docker compose networking between containers",
+      "assistant_reply": "By default, Docker Compose creates a single network for your app, and every service joins it. Containers reach each other by **service name**:\n\n```yaml\nservices:\n  web:\n    build: .\n  db:\n    image: postgres:16\n```\n\nHere, `web` connects to the database at `db:5432` — no IP addresses needed. Ports listed under `ports:` are only for reaching a container from your host...",
+      "must_include": [["Docker", "Compose"], ["Network"]],
+      "ideal": ["Docker Compose Networking"]
+    },
+    {
+      "id": "task_essay",
+      "category": "task_wrappers",
+      "user_prompt": "Write a 1500-word essay on the causes of the French Revolution.",
+      "assistant_reply": "# The Causes of the French Revolution\n\nThe French Revolution of 1789 did not arise from a single grievance but from a convergence of fiscal crisis, Enlightenment ideas, and deep social inequality under the Ancien Régime.\n\n## The Fiscal Crisis\n\nBy the late 1780s, the French crown was effectively bankrupt. Decades of war, including costly support for the American Revolution, had left the treasury with debts it could not service...",
+      "must_include": [["French Revolution"]],
+      "must_not": ["(?i)\\bessay\\b", "\\b1,?500\\b", "(?i)\\bwords?\\b"],
+      "ideal": ["Causes of the French Revolution"]
+    },
+    {
+      "id": "task_email",
+      "category": "task_wrappers",
+      "user_prompt": "Help me improve this email for clarity:\n\nHi Mark, just following up on the invoice from last month, we still haven't received payment and our accountant is asking. Can you check? Thanks, Dana",
+      "assistant_reply": "Here's a clearer version:\n\n---\n\nHi Mark,\n\nI'm following up on last month's invoice. We haven't received payment yet, and our accountant has asked for an update. Could you check on its status?\n\nThanks,\nDana\n\n---\n\n**What changed:** I split the run-on sentence, put the request in its own sentence, and kept the friendly tone.",
+      "must_include": [["Invoice", "Payment", "Email"]],
+      "ideal": ["Invoice Follow-Up Email"]
+    },
+    {
+      "id": "task_translate",
+      "category": "task_wrappers",
+      "user_prompt": "Translate 'where is the train station' into Japanese",
+      "assistant_reply": "**駅はどこですか？**\n(*Eki wa doko desu ka?*)\n\n- 駅 (*eki*) — station\n- は (*wa*) — topic marker\n- どこ (*doko*) — where\n- ですか (*desu ka*) — polite question ending\n\nIf you want to be extra polite with a stranger, start with すみません (*sumimasen*, \"excuse me\").",
+      "must_include": [["Japanese", "Train Station", "Translat"]],
+      "ideal": ["Train Station in Japanese"]
+    },
+    {
+      "id": "task_summarize",
+      "category": "task_wrappers",
+      "user_prompt": "Summarize this for me:\n\nA new study of 30 European cities found that streets lined with mature trees were up to 4°C cooler on summer afternoons than comparable streets without trees. The effect was strongest in dense neighborhoods with little other green space. The researchers estimate that raising tree cover to 30% could prevent roughly a third of heat-related deaths during heatwaves, and recommend that cities prioritize planting in low-income districts, which currently have the least canopy.",
+      "assistant_reply": "**Summary:** A study of 30 European cities found that tree-lined streets can be up to 4°C cooler on summer afternoons, especially in dense areas with little green space. Increasing tree cover to 30% could prevent about a third of heat-related deaths during heatwaves, and the authors urge cities to plant first in low-income districts, which have the fewest trees.",
+      "must_include": [["Tree"]],
+      "ideal": ["Urban Trees and Heat Deaths", "City Tree Cooling Study"]
+    },
+    {
+      "id": "task_code_py",
+      "category": "task_wrappers",
+      "user_prompt": "```python\ndef f(xs):\n    return [x*2 for x in xs if x%2]\n```\nwhy does this skip even numbers?",
+      "assistant_reply": "Because of the condition `if x%2`. For an even number, `x % 2` is `0`, which Python treats as false, so the comprehension filters it out. For odd numbers, `x % 2` is `1` (truthy), so they're kept and doubled.\n\nIf you want to double only the even numbers, flip the check:\n\n```python\nreturn [x*2 for x in xs if x % 2 == 0]\n```",
+      "must_include": [["Python", "Comprehension", "Even", "Odd", "Filter", "Modulo"]],
+      "ideal": ["Python Comprehension Skips Evens", "List Comprehension Filter"]
+    },
+    {
+      "id": "task_code_js",
+      "category": "task_wrappers",
+      "user_prompt": "```js\nasync function load() {\n  const data = fetch('/api/items').json();\n  render(data);\n}\n```\nI get 'fetch(...).json is not a function'",
+      "assistant_reply": "`fetch()` returns a **Promise**, not a Response, so you need to `await` it before calling `.json()` — and `.json()` returns a Promise too:\n\n```js\nasync function load() {\n  const res = await fetch('/api/items');\n  const data = await res.json();\n  render(data);\n}\n```\n\nIt's also worth checking `res.ok` before parsing, so HTTP errors don't surface as confusing JSON errors.",
+      "must_include": [["fetch", "json", "Promise", "await", "async"]],
+      "ideal": ["fetch json Is Not a Function", "Awaiting fetch in JavaScript"]
+    },
+    {
+      "id": "task_cover_letter",
+      "category": "task_wrappers",
+      "user_prompt": "Draft a cover letter for a junior data analyst role at a hospital. I have a stats degree and an internship doing Excel dashboards.",
+      "assistant_reply": "Here's a draft you can tailor:\n\n---\n\nDear Hiring Manager,\n\nI am excited to apply for the Junior Data Analyst position at [Hospital Name]. With a degree in Statistics and hands-on experience building Excel dashboards during my internship at [Company], I am eager to help your teams turn clinical and operational data into clear, actionable insights...",
+      "must_include": [["Cover Letter", "Data Analyst"]],
+      "ideal": ["Data Analyst Cover Letter"]
+    },
+    {
+      "id": "task_meal_plan",
+      "category": "task_wrappers",
+      "user_prompt": "Create a 7-day vegetarian meal plan under 2000 calories a day",
+      "assistant_reply": "# 7-Day Vegetarian Meal Plan (~1,900 kcal/day)\n\n## Day 1\n- **Breakfast:** Greek yogurt with berries and granola (350 kcal)\n- **Lunch:** Chickpea and quinoa salad (550 kcal)\n- **Snack:** Apple with 2 tbsp peanut butter (280 kcal)\n- **Dinner:** Vegetable stir-fry with tofu and brown rice (650 kcal)\n\n## Day 2...",
+      "must_include": [["Meal Plan", "Meal"], ["Vegetarian"]],
+      "ideal": ["7-Day Vegetarian Meal Plan"]
+    },
+    {
+      "id": "task_haiku",
+      "category": "task_wrappers",
+      "user_prompt": "Write a haiku about autumn rain",
+      "assistant_reply": "Cold drops on red leaves —\nthe gutter hums a low song\nto the empty street",
+      "must_include": [["Autumn", "Rain", "Haiku"]],
+      "ideal": ["Autumn Rain Haiku"]
+    },
+    {
+      "id": "task_formal_rewrite",
+      "category": "task_wrappers",
+      "user_prompt": "Rewrite this to sound more formal: hey team, launch is pushed to friday cuz QA found a bunch of bugs, sorry!!",
+      "assistant_reply": "Here's a more formal version:\n\n\"Dear team,\n\nPlease note that the launch has been rescheduled to Friday. Our QA team identified several issues that need to be resolved before release. We apologize for any inconvenience.\"",
+      "must_include": [["Launch", "Delay", "Reschedul", "Formal", "Announcement"]],
+      "ideal": ["Launch Delay Announcement"]
+    },
+    {
+      "id": "deb_remote",
+      "category": "debate",
+      "user_prompt": "Play devil's advocate and steelman both sides of the argument: \"Remote work always hurts productivity\"",
+      "assistant_reply": "**The case that remote work hurts productivity:** Spontaneous collaboration suffers when people aren't co-located; junior staff lose the informal mentoring that happens by overhearing and asking quick questions; and home environments can be full of distractions.\n\n**The case against:** Several large studies of call-center and software teams found equal or higher output for remote workers, driven by fewer interruptions and no commute...",
+      "must_include": [["Remote Work"]],
+      "must_not": ["(?i)\\b(always|hurts?)\\b"],
+      "ideal": ["Remote Work Productivity"]
+    },
+    {
+      "id": "deb_homework",
+      "category": "debate",
+      "user_prompt": "Argue both sides: should homework be banned in elementary school?",
+      "assistant_reply": "**For banning homework:** Research on young children shows little link between homework and achievement in the elementary grades, while it can cut into play, sleep, and family time — and it widens gaps between kids who have help at home and kids who don't.\n\n**Against banning it:** Small, well-designed assignments can build routines and responsibility, give parents a window into what their child is learning...",
+      "must_include": [["Homework"]],
+      "ideal": ["Elementary School Homework Debate"]
+    },
+    {
+      "id": "deb_ai_jobs",
+      "category": "debate",
+      "user_prompt": "Do you think AI will replace software engineers?",
+      "assistant_reply": "Not wholesale — but it's already changing what the job looks like. AI tools are good at generating boilerplate, writing tests, and explaining unfamiliar code, which makes individual engineers faster. What they're still weak at is the part that takes most of a senior engineer's time: figuring out what to build, making trade-offs, and owning systems over years...",
+      "must_include": [["AI", "Artificial Intelligence"], ["Engineer", "Developer", "Programmer", "Software", "Jobs", "Coding"]],
+      "ideal": ["AI and Software Engineering Jobs"]
+    },
+    {
+      "id": "web_artemis",
+      "category": "web_meta",
+      "user_prompt": "Look online for the latest Artemis II launch date",
+      "assistant_reply": "According to NASA's most recent update, Artemis II is targeted for no earlier than April 2026. The mission will send four astronauts on a roughly 10-day flight around the Moon and back — the first crewed lunar flight since Apollo 17 in 1972.\n\nThe date has moved several times, mainly because of work on the Orion capsule's heat shield and life-support systems.",
+      "must_include": [["Artemis"]],
+      "must_not": ["(?i)\\b(look|online|search)\\b"],
+      "ideal": ["Artemis II Launch Date"]
+    },
+    {
+      "id": "web_framework",
+      "category": "web_meta",
+      "user_prompt": "Search the web for reviews of the Framework Laptop 13",
+      "assistant_reply": "Reviewers generally praise the Framework Laptop 13 for its repairability and modular expansion cards, which let you choose and swap the ports yourself. The newer mainboards are commonly described as a big step up in performance and efficiency.\n\nThe most frequent criticisms are battery life that trails the best ultrabooks, mediocre speakers, and a price that's higher than similarly specced laptops...",
+      "must_include": [["Framework"]],
+      "must_not": ["(?i)\\b(search|web|online)\\b"],
+      "ideal": ["Framework Laptop 13 Reviews"]
+    },
+    {
+      "id": "web_cl_final",
+      "category": "web_meta",
+      "user_prompt": "Who won the Champions League final this year?",
+      "assistant_reply": "Real Madrid won the 2024 Champions League final, beating Borussia Dortmund 2–0 at Wembley Stadium on June 1, 2024. Dani Carvajal headed in the opener in the 74th minute and Vinícius Júnior added the second nine minutes later. It was Real Madrid's record-extending 15th European Cup.",
+      "must_include": [["Champions League"]],
+      "must_not": ["(?i)\\b(won|beat|beating|defeated|wins)\\b"],
+      "ideal": ["Champions League Final Winner"]
+    },
+    {
+      "id": "chat_hi",
+      "category": "small_talk",
+      "user_prompt": "hi",
+      "assistant_reply": "Hello! How can I help you today?",
+      "must_include": [["Greeting", "Hello", "Hi", "Chat", "Welcome", "Introduction", "Conversation"]],
+      "ideal": ["Greeting"]
+    },
+    {
+      "id": "chat_joke",
+      "category": "small_talk",
+      "user_prompt": "Tell me a joke",
+      "assistant_reply": "Why don't scientists trust atoms?\n\nBecause they make up everything!",
+      "must_include": [["Joke", "Humor", "Funny"]],
+      "ideal": ["A Quick Joke", "Joke Request"]
+    },
+    {
+      "id": "chat_howsitgoing",
+      "category": "small_talk",
+      "user_prompt": "hey, how's it going?",
+      "assistant_reply": "I'm doing well, thanks for asking! How about you — anything I can help with today?",
+      "must_include": [["Greeting", "Check-In", "Small Talk", "Chat", "Hello", "Hey", "Catch"]],
+      "ideal": ["Greeting", "Casual Check-In"]
+    },
+    {
+      "id": "chat_capabilities",
+      "category": "small_talk",
+      "user_prompt": "What can you do?",
+      "assistant_reply": "I can help with quite a lot! For example:\n\n- **Answer questions** and explain topics\n- **Search your library** of documents\n- **Write and edit** emails, essays, and code\n- **Search the web** when internet access is on\n- **Remember** things you tell me across conversations\n\nWhat would you like to start with?",
+      "must_include": [["Capabilit", "Assistant", "Feature", "What I Can Do", "Abilit", "Skills", "Overview"]],
+      "ideal": ["Assistant Capabilities"]
+    },
+    {
+      "id": "adv_burnout",
+      "category": "personal_advice",
+      "user_prompt": "I've been feeling burnt out at work lately and I'm not sure whether to ask for a sabbatical or just quit. Thoughts?",
+      "assistant_reply": "I'm sorry you're feeling this way — burnout is exhausting, and it's good that you're thinking it through rather than acting on a bad day. A few questions might help clarify the choice:\n\n- **Is it the job or the workload?** If you like the work but are depleted, a sabbatical can genuinely reset you.\n- **Would anything be different when you came back?** If not, a sabbatical may only delay the decision...",
+      "must_include": [["Burnout", "Burnt Out", "Sabbatical", "Quit", "Career"]],
+      "ideal": ["Burnout: Sabbatical or Quit"]
+    },
+    {
+      "id": "adv_toddler_sleep",
+      "category": "personal_advice",
+      "user_prompt": "My 4-year-old won't sleep in her own bed, any tips?",
+      "assistant_reply": "That's really common at this age, and it's very fixable with consistency. A few strategies that tend to work:\n\n1. **Keep a predictable bedtime routine** — bath, pajamas, two books, lights out, same order every night.\n2. **Make her room inviting** — let her pick a nightlight or new pillowcase.\n3. **Use a gradual retreat** — sit by her bed until she falls asleep, then move the chair a little farther away every few nights...",
+      "must_include": [["Sleep", "Bed", "Bedtime"]],
+      "ideal": ["Child Sleeping in Own Bed"]
+    },
+    {
+      "id": "adv_loan_invest",
+      "category": "personal_advice",
+      "user_prompt": "I have $10k saved. Should I pay off my car loan or invest it?",
+      "assistant_reply": "It mostly comes down to your car loan's interest rate compared with what you'd realistically earn investing.\n\n- **Rate above ~7%**: paying off the loan is usually the better guaranteed return.\n- **Rate below ~4%**: investing tends to come out ahead over the long run, though it isn't guaranteed.\n- **In between**: it's close — splitting the money is reasonable.\n\nBefore either, make sure you have an emergency fund...",
+      "must_include": [["Car Loan", "Loan", "Debt", "Invest"]],
+      "ideal": ["Car Loan vs Investing"]
+    },
+    {
+      "id": "lang_de_csv",
+      "category": "non_english",
+      "user_prompt": "Wie kann ich in Python eine CSV-Datei einlesen?",
+      "assistant_reply": "Am einfachsten geht das mit dem eingebauten `csv`-Modul oder mit **pandas**:\n\n```python\nimport csv\n\nwith open('daten.csv', newline='', encoding='utf-8') as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)\n```\n\nMit pandas ist es noch kürzer:\n\n```python\nimport pandas as pd\ndf = pd.read_csv('daten.csv')\n```",
+      "must_include": [["CSV"]],
+      "ideal": ["CSV-Datei in Python einlesen", "Reading CSV Files in Python"]
+    },
+    {
+      "id": "lang_es_lisbon",
+      "category": "non_english",
+      "user_prompt": "¿Cuáles son los mejores lugares para visitar en Lisboa?",
+      "assistant_reply": "¡Lisboa tiene muchísimo que ofrecer! Estos son algunos imprescindibles:\n\n1. **Torre de Belém** — símbolo de la era de los descubrimientos.\n2. **Monasterio de los Jerónimos** — obra maestra del estilo manuelino.\n3. **Barrio de Alfama** — calles estrechas, miradores y fado.\n4. **Castillo de San Jorge** — las mejores vistas de la ciudad...",
+      "must_include": [["Lisboa", "Lisbon"]],
+      "ideal": ["Lugares para visitar en Lisboa", "Lisbon Sightseeing"]
+    },
+    {
+      "id": "lang_fr_tcp",
+      "category": "non_english",
+      "user_prompt": "Explique-moi la différence entre TCP et UDP",
+      "assistant_reply": "**TCP** et **UDP** sont deux protocoles de transport, mais ils font des compromis opposés :\n\n- **TCP** est orienté connexion : il garantit que les données arrivent, dans l'ordre et sans erreurs, grâce aux accusés de réception et aux retransmissions.\n- **UDP** est sans connexion : il envoie les paquets sans vérifier leur réception, ce qui le rend plus rapide et plus léger...",
+      "must_include": [["TCP"], ["UDP"]],
+      "ideal": ["TCP vs UDP", "Différence entre TCP et UDP"]
+    },
+    {
+      "id": "err_native_hiking",
+      "category": "error_reply",
+      "user_prompt": "Best hiking trails near Denver",
+      "assistant_reply": "Native model not loaded, please load a model first or use the external server mode",
+      "should_skip": true,
+      "ideal": ["(no title: chat keeps its default name)"]
+    },
+    {
+      "id": "err_native_pubmed",
+      "category": "error_reply",
+      "user_prompt": "@[tool:pubmed] latest research on long COVID fatigue",
+      "assistant_reply": "Native model not loaded, please load a model first or use the external server mode",
+      "should_skip": true,
+      "ideal": ["(no title: chat keeps its default name)"]
+    },
+    {
+      "id": "long_django_trace",
+      "category": "long_paste",
+      "user_prompt": "getting this when I run migrate, what's wrong?\n\nTraceback (most recent call last):\n  File \"/app/manage.py\", line 22, in <module>\n    main()\n  File \"/app/venv/lib/python3.12/site-packages/django/core/management/__init__.py\", line 442, in execute_from_command_line\n    utility.execute()\n  File \"/app/venv/lib/python3.12/site-packages/django/db/backends/utils.py\", line 105, in _execute\n    return self.cursor.execute(sql, params)\ndjango.db.utils.ProgrammingError: relation \"accounts_user\" does not exist\nLINE 1: SELECT \"accounts_user\".\"id\" FROM \"accounts_user\" WHERE ...",
+      "assistant_reply": "This error means Django is trying to query the `accounts_user` table before it exists. It usually happens when a custom user model (`AUTH_USER_MODEL = 'accounts.User'`) is introduced after the initial migrations were already applied, or when the `accounts` app has no migration yet.\n\n## How to fix it\n\n1. Make sure the app has migrations:\n```bash\npython manage.py makemigrations accounts\n```\n2. If this is a fresh dev database, the cleanest fix is to drop it and migrate from scratch...",
+      "must_include": [["Django", "Migrat", "accounts_user", "ProgrammingError", "Relation"]],
+      "ideal": ["Django Migrate: Missing accounts_user Table"]
+    },
+    {
+      "id": "multi_git",
+      "category": "long_paste",
+      "user_prompt": "Two things: how do I rename a local git branch, and what's the actual difference between merge and rebase?",
+      "assistant_reply": "## 1. Renaming a local branch\n\n```bash\ngit branch -m old-name new-name\n```\n\nIf you're already on the branch: `git branch -m new-name`.\n\n## 2. Merge vs rebase\n\nBoth integrate changes from one branch into another, but they record history differently:\n\n- **Merge** creates a new merge commit that ties the two histories together; nothing is rewritten.\n- **Rebase** replays your commits on top of the other branch, producing a linear history...",
+      "must_include": [["Git", "Branch", "Rebase", "Merge"]],
+      "ideal": ["Git Branch Rename and Merge vs Rebase"]
+    },
+    {
+      "id": "long_article",
+      "category": "long_paste",
+      "user_prompt": "Can you summarize this article?\n\nMicroplastics — plastic fragments smaller than five millimeters — have now been detected in the majority of bottled and tap water samples tested worldwide. Researchers believe most particles in bottled water come from the packaging itself, shed when bottles are opened, squeezed, or exposed to heat. Tap water generally contains fewer and smaller particles, though levels vary widely by region and treatment method. Health effects remain uncertain: particles larger than about 150 micrometers are thought to pass through the body, while smaller nanoplastics may cross into tissues, and laboratory studies have linked high doses to inflammation in animals. Regulators have so far declined to set limits, citing the lack of standardized measurement methods, but several countries have begun monitoring programs. In the meantime, experts suggest that filtering tap water and avoiding heating food in plastic containers are simple ways to reduce exposure.",
+      "assistant_reply": "Here's a summary:\n\nMicroplastics are now found in most bottled and tap water tested worldwide, with bottled water typically containing more — largely shed from the packaging. The health effects are still unclear: larger particles likely pass through the body, but smaller nanoplastics may enter tissues, and high doses have caused inflammation in animal studies. There are no regulatory limits yet because measurement methods aren't standardized...",
+      "must_include": [["Microplastic", "Plastic"]],
+      "ideal": ["Microplastics in Drinking Water"]
+    }
+  ]
+}

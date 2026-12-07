@@ -1,6 +1,11 @@
 ## [Unreleased]
 
+### Added
+- **Developer tools:** A chat-titling barrage (`tools/title_barrage.py`, with 50 invented first exchanges in `eval/fixtures/title_barrage/cases.json`) runs the sidecar's titling the way the app does, checks every title, and records the model's raw output next to the final title, so a bad title can be traced to the model or to the clean-up. `--replay` re-runs only the clean-up on saved outputs, without the model. Your own chats can be added at run time with `--real-db`; their results are written outside the repository only.
+
 ### Fixed
+- **Chat titles:** The title clean-up no longer spoils good titles from the model. It kept acronyms and apostrophes wrong ("Tcp Vs Udp", "Iphone", "Pythons Gil"), and it threw away titles that used a common word such as engine, user, message or title, or that repeated a short message that was already a good title ("Sourdough starter tips"), and replaced them with fragments of the reply ("Here the Essentials for Keeping"). On 50 test chats, bad titles fell from 12 to 3.
+- **Chat titles:** A chat whose first reply failed now gets its title from the first real answer; before, it kept "New Conversation" for good. A saved error reply ("Native model not loaded …") is no longer used to make a title. A chat you rename yourself is never renamed automatically, even when you rename it while its title is being made.
 - **Wallpapers:** A view with a wallpaper (the chat, the Library or a Settings preview) that was closed while its background was still being drawn could make Qube quit: the drawing thread finished on a view that no longer existed. That background is now dropped. This also caused the 1.4.2 release run's test failure (`test_transcript_wallpaper_host_refresh_callback`).
 
 ## [1.4.2] - 2026-12-06

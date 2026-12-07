@@ -312,9 +312,48 @@ _THINK_INTERIOR_RE = re.compile(
     r"(?is)<(?:redacted_)?think(?:ing)?>\s*(.*?)(?:</(?:redacted_)?think(?:ing)?>|$)"
 )
 _TITLE_WORD_RE = re.compile(r"[\w']+", re.UNICODE)
+# Meta commentary about the titling task ("The user wants a title about...", "Here
+# is a title"), matched as a phrase at the start of the line. Single words such as
+# user, message, engine, output or extract are ordinary topic words ("User
+# Authentication", "Search Engine Optimization", "Extract Text from PDF").
 _META_TITLE_LINE = re.compile(
-    r"(?i)\b(user|message|title|titling|engine|output|respond|extract)\b"
+    r"(?i)^(?:"
+    r"(?:the\s+)?user(?:'s)?\s+(?:asks?|asked|wants?|wanted|is|was|needs?|requests?|"
+    r"requested|says?|said|would|seems|might)\b|"
+    r"(?:this|the)\s+(?:conversation|chat|exchange|message)\b|"
+    r"here(?:'s|\s+is|\s+are)\b|"
+    r"(?:sure|okay|ok)\b"
+    r")"
 )
+# A one-word "title" that is only a word about the task itself.
+_META_TITLE_WORDS = frozenset({
+    "title", "titling", "untitled", "output", "response", "respond", "none", "null",
+    "unknown", "topic", "conversation", "chat", "user", "assistant", "message",
+})
+# A leading label the model sometimes adds ("Title: Sourdough Basics").
+_TITLE_LABEL_PREFIX_RE = re.compile(r"(?i)^(?:(?:suggested|chat|conversation)\s+)?title\s*:\s*")
+# Markdown heading / bullet / list marker in front of the title.
+_TITLE_LINE_MARKER_RE = re.compile(r"^(?:#{1,6}|[*\-•>]|\d{1,2}[.)])\s+")
+# A single quote that is not inside a word (inside: Python's, don't).
+_TITLE_EDGE_QUOTE_RE = re.compile(r"(?<![\w])['‘’]|['‘’](?![\w])")
+# A title that ends on one of these was cut off mid-phrase ("Taxes a Broad Topic a").
+_TITLE_DANGLING_END_WORDS = frozenset({
+    "a", "an", "the", "of", "for", "to", "and", "or", "with", "in", "on", "at", "by",
+    "from", "is", "are",
+})
+# Lower-case in display title case unless first (English minor words).
+_TITLE_DISPLAY_LOWER_WORDS = frozenset({
+    "a", "an", "the", "and", "or", "nor", "of", "in", "on", "at", "by", "for", "to",
+    "via", "vs", "vs.", "with", "from", "into", "per",
+})
+# First words of a request or question: a short prompt starting with one of these
+# is a request, not a topic label ("Tell me about black holes").
+_REQUEST_LEAD_WORDS = frozenset({
+    "can", "could", "would", "will", "please", "how", "what", "what's", "whats", "why",
+    "when", "where", "who", "which", "is", "are", "do", "does", "did", "should", "write",
+    "tell", "give", "explain", "help", "show", "make", "create", "generate", "draft",
+    "describe", "list", "i", "i'm", "im", "my", "we", "hey", "hi", "hello", "thanks",
+})
 _TITLE_USER_MAX_CHARS = 1200
 _TITLE_ASSISTANT_MAX_CHARS = 600
 _WEB_META_PREFIX_RE = re.compile(
@@ -381,10 +420,13 @@ _TITLE_STOPWORDS = frozenset({
     "write", "give", "make", "need", "want", "like", "just", "also", "about",
     "generate", "comprehensive", "detailed", "overview", "summary", "story",
 })
+# Verbs that mark a plot / content description ("The story follows Frodo...").
+# Words that are just as often plural nouns (features, details, covers, walks,
+# starts, outlines) are left out: "Python 3.13 New Features" is a title.
 _TITLE_FRAGMENT_VERBS = frozenset({
-    "follows", "explains", "describes", "discusses", "covers", "explores",
-    "begins", "starts", "tells", "walks", "details", "summarizes", "outlines",
-    "lets", "involves", "features", "centers", "focuses", "revolves",
+    "follows", "explains", "describes", "discusses", "explores",
+    "begins", "tells", "summarizes",
+    "lets", "involves", "centers", "focuses", "revolves",
 })
 _TITLE_SMALL_WORDS = frozenset({"of", "the", "and", "in", "a", "an", "for", "to"})
 _OF_THE_PHRASE_RE = re.compile(
@@ -560,10 +602,24 @@ def _normalize_title_compare(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").lower()).strip(" \"'.,!?;:")
 
 
+def _prompt_is_title_like(user_prompt: str) -> bool:
+    """A short topic label ("Sourdough starter tips", "taxes"), not a request or question.
+
+    Such a prompt is already a good title, so the model repeating it is fine.
+    """
+    text = (user_prompt or "").strip()
+    words = [w.lower() for w in _TITLE_WORD_RE.findall(text)]
+    if not 1 <= len(words) <= 6 or "?" in text or "\n" in text:
+        return False
+    return words[0] not in _REQUEST_LEAD_WORDS
+
+
 def _title_is_verbatim_of_prompt(title: str, user_prompt: str) -> bool:
     title_norm = _normalize_title_compare(title)
     prompt_norm = _normalize_title_compare(user_prompt)
     if not title_norm or not prompt_norm:
+        return False
+    if _prompt_is_title_like(user_prompt):
         return False
     if title_norm == prompt_norm:
         return True
@@ -583,19 +639,29 @@ def _contains_title_fragment_verb(text: str) -> bool:
     return bool(words & _TITLE_FRAGMENT_VERBS)
 
 
+def _format_title_word(word: str, *, first: bool) -> str:
+    """Title-case one word without touching words that already carry capitals.
+
+    ``str.capitalize`` lower-cased the rest of the word: NASA → Nasa, iPhone →
+    Iphone, macOS → Macos, TCP → Tcp. Only all-lower-case words are changed here.
+    """
+    if any(c.isupper() for c in word):
+        return word
+    # Identifiers and file-like names keep their spelling (unique_ptr, node.js, fetch()).
+    if any(c in word for c in "_/()`@#") or re.search(r"\w\.\w", word):
+        return word
+    if not first and word in _TITLE_DISPLAY_LOWER_WORDS:
+        return word
+    parts = word.split("-")
+    out = [parts[0][:1].upper() + parts[0][1:]]
+    for part in parts[1:]:
+        out.append(part if part in _TITLE_DISPLAY_LOWER_WORDS else part[:1].upper() + part[1:])
+    return "-".join(out)
+
+
 def _format_title_display(line: str) -> str:
     words = line.split()
-    if not words:
-        return ""
-    if any(len(w) > 1 and w[1:].islower() and w[0].isupper() for w in words[1:]):
-        return line
-    formatted: list[str] = []
-    for i, word in enumerate(words):
-        if i > 0 and word.lower() in _TITLE_SMALL_WORDS:
-            formatted.append(word.lower())
-        else:
-            formatted.append(word.capitalize())
-    return " ".join(formatted)
+    return " ".join(_format_title_word(w, first=(i == 0)) for i, w in enumerate(words))
 
 
 def _title_from_proper_phrases(text: str) -> str:
@@ -654,7 +720,7 @@ def _is_technical_single_token_title(line: str) -> bool:
     token = (line or "").strip()
     if not token or " " in token:
         return False
-    if _META_TITLE_LINE.search(token):
+    if token.lower() in _META_TITLE_WORDS:
         return False
     if _contains_title_fragment_verb(token):
         return False
@@ -684,7 +750,9 @@ def _is_technical_single_token_title(line: str) -> bool:
         return True
     if word.isupper() and len(word) >= 2:
         return True
-    return len(word) >= 4 and word[0].isupper()
+    # A plain word of 4+ letters ("Taxes", or "taxes" when the model skips the capital).
+    # ASCII only: a run of CJK text is usually the model answering (a translation).
+    return len(word) >= 4 and (word[0].isupper() or (word.isascii() and word.isalpha()))
 
 
 def _format_single_token_title(line: str) -> str:
@@ -705,9 +773,26 @@ def _format_single_token_title(line: str) -> str:
     return token.capitalize()
 
 
+def _clean_title_line(candidate: str) -> str:
+    """Strip decoration around a title; keep apostrophes inside words (Python's GIL)."""
+    line = (candidate or "").replace('"', "").replace("“", "").replace("”", "")
+    line = line.replace("**", "").replace("`", "")
+    line = _TITLE_EDGE_QUOTE_RE.sub("", line)
+    line = re.sub(r"\s+", " ", line).strip()
+    line = _TITLE_LINE_MARKER_RE.sub("", line)
+    line = _TITLE_LABEL_PREFIX_RE.sub("", line).strip()
+    line = line.rstrip(",;:!?").rstrip()
+    # A trailing full stop goes, unless it ends an abbreviation (D.C., U.S.).
+    if line.endswith(".") and "." not in line.split()[-1][:-1]:
+        line = line[:-1].rstrip()
+    return line
+
+
 def _polish_title_candidate(candidate: str) -> str:
-    line = re.sub(r"\s+", " ", (candidate or "").replace('"', "").replace("'", "")).strip()
-    if not line or re.search(r"<\s*/?\s*think", line, re.IGNORECASE):
+    if re.search(r"<\s*/?\s*think", candidate or "", re.IGNORECASE):
+        return ""
+    line = _clean_title_line(candidate)
+    if not line:
         return ""
     words = line.split()
     if len(words) == 1:
@@ -719,6 +804,8 @@ def _polish_title_candidate(candidate: str) -> str:
     if _META_TITLE_LINE.search(line):
         return ""
     if _contains_title_fragment_verb(line):
+        return ""
+    if words[-1].lower() in _TITLE_DANGLING_END_WORDS:
         return ""
     return _format_title_display(line)
 
@@ -904,7 +991,14 @@ def _title_has_web_meta_framing(title: str) -> bool:
         "on",
     }:
         return True
-    if words[0] in {"search", "web", "internet", "online"}:
+    # "Search For ...", "Web Search ...", "Online Lookup ..." echo the request; a
+    # topic that merely starts with one of these words does not ("Search Engine
+    # Optimization", "Web Development", "Online Banking").
+    if words[0] == "search" and words[1] in {"for", "about", "results", "query"}:
+        return True
+    if words[0] in {"web", "internet", "online"} and words[1] in {
+        "search", "searches", "lookup", "results", "query",
+    }:
         return True
     return False
 

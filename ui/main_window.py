@@ -99,6 +99,7 @@ from core.audio_utils import get_input_devices
 from core.local_gguf_display import format_local_gguf_display, local_gguf_sort_key
 from core.local_gguf_library import list_local_gguf_menu_entries
 from core.qube_tooltip import qube_tooltip_set_theme
+from core.session_titling import title_request_for_session
 from core.ui_language import tr
 from core.platform.work_area import workspace_bounds_for_screen
 from ui.onboarding.local_llm_setup_tour import build_local_llm_setup_tour
@@ -656,20 +657,28 @@ class MainWindow(QMainWindow):
             )
 
     def _check_for_titling(self, session_id, full_response):
-        """Internal logic to only title 'New Conversations'."""
-        # Check history length: 1 User + 1 Assistant = 2 total messages
-        history = self.db.get_session_history(session_id)
-        
-        if len(history) == 2:
-            user_prompt = history[0].get("content") or ""
-            assistant_reply = history[1].get("content") or full_response or ""
-            
-            if self._sidecar_client is not None:
-                self._sidecar_client.enqueue_title(
-                    user_prompt,
-                    session_id,
-                    assistant_reply=assistant_reply,
-                )
+        """Ask the sidecar for a title while the chat still has a placeholder title.
+
+        Uses the saved exchange that just finished, and only when its reply is a
+        real answer (see ``core.session_titling``): a failed first reply no longer
+        leaves the chat untitled for good, and an error reply is never titled.
+        """
+        if self._sidecar_client is None or not session_id:
+            return
+        session = self.db.get_session(session_id)
+        if session is None:
+            return
+        request = title_request_for_session(
+            self.db.get_session_history(session_id),
+            session.get("title"),
+        )
+        if request is None:
+            return
+        self._sidecar_client.enqueue_title(
+            request.user_prompt,
+            session_id,
+            assistant_reply=request.assistant_reply,
+        )
 
     # ------------------------------------------------------------------ #
     #  UI CONSTRUCTION                                                   #
