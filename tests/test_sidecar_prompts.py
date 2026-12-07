@@ -4,6 +4,7 @@ from __future__ import annotations
 import unittest
 
 from core.sidecar_prompts import (
+    TITLE_CLOSING_INSTRUCTION,
     TITLE_SYSTEM_PROMPT,
     build_prompt_for_task,
     build_title_task_parts,
@@ -26,6 +27,30 @@ class TestSidecarPrompts(unittest.TestCase):
         self.assertIn("2–6 words", TITLE_SYSTEM_PROMPT)
         self.assertIn("no markdown", TITLE_SYSTEM_PROMPT)
         self.assertIn("Remote Work Productivity", TITLE_SYSTEM_PROMPT)
+
+    def test_title_system_prompt_keeps_names_and_bans_generic_words(self) -> None:
+        self.assertIn("Keep specific names as written", TITLE_SYSTEM_PROMPT)
+        self.assertIn("Never use one generic word", TITLE_SYSTEM_PROMPT)
+
+    def test_title_request_fences_exchange_and_ends_with_instruction(self) -> None:
+        _system, user = build_title_task_parts(
+            "Should our team use Kafka or RabbitMQ for the event bus?",
+            "Kafka suits high-throughput event streams; RabbitMQ suits task queues.",
+        )
+        self.assertTrue(user.startswith("<conversation>\nUser: Should our team use Kafka"))
+        self.assertIn("\n\nAssistant: Kafka suits", user)
+        self.assertTrue(user.endswith("</conversation>\n\n" + TITLE_CLOSING_INSTRUCTION))
+        self.assertIn("naming its topic", TITLE_CLOSING_INSTRUCTION)
+
+    def test_title_raw_prompt_uses_the_same_request(self) -> None:
+        prompt = build_prompt_for_task(
+            SidecarTask.title,
+            chat_format="chatml",
+            user_prompt="What can you do?",
+            assistant_reply="I can answer questions and draft emails.",
+        )
+        self.assertIn("<conversation>", prompt)
+        self.assertIn(TITLE_CLOSING_INSTRUCTION, prompt)
 
     def test_contradiction_judge_parses_duplicate(self) -> None:
         r = parse_task_output(SidecarTask.contradiction_judge, "duplicate")
