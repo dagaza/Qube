@@ -109,6 +109,30 @@ def plan_scientific_query(
     )
 
 
+def plan_scientific_topic_query(query: str) -> ScientificQueryPlan | None:
+    """Plan S50: the question's topic as the sources' query (measured before wiring).
+
+    Every query is the topic (``core.retrieval_question_topic``), except that
+    keyword sources keep the entity keywords the biomedical helper finds, which
+    already leave the question's shape out. None when there is no topic (no word
+    list, or nothing but the question's shape): callers keep today's plan. Not
+    used by the pipeline yet; ``tools/capture_knowledge_fixture.py --topic-arm``
+    captures it.
+    """
+    from core.retrieval_question_topic import question_topic
+
+    plan = plan_scientific_query(query, semantic_query=query)
+    topic = question_topic(query)
+    if topic is None:
+        return None
+    text = sanitize_api_query(topic.text)
+    return ScientificQueryPlan(
+        keyword_query=plan.keyword_query if plan.entity_keywords else text,
+        semantic_query=text,
+        entity_keywords=plan.entity_keywords,
+    )
+
+
 def adapter_query_for(plan: ScientificQueryPlan, adapter_id: str) -> str:
     """Keyword adapters use stripped entity/keyword query; OpenAlex keeps semantic query."""
     if adapter_id in {"pubmed", "arxiv", "biorxiv", "pubchem", "repec", "inspire_hep"}:

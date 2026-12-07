@@ -27,6 +27,8 @@ Usage::
     .venv/bin/python tools/capture_knowledge_fixture.py --from-evidence-cache \\
         ~/.qube/evidence_cache/<key>.json --case kq_ant_resolved
     .venv/bin/python tools/capture_knowledge_fixture.py --add-routes --case sci_sts_scot
+    .venv/bin/python tools/capture_knowledge_fixture.py --topic-arm \\
+        --corpus eval/retrieval_corpus/v1_evidence_long.json --case <id>
     .venv/bin/python tools/capture_knowledge_fixture.py --refresh-routes --refresh-stage S22 \\
         --path scientific_evidence
 
@@ -296,15 +298,16 @@ def _scientific_routes(query: str, gold_discipline: str | None = None) -> dict[s
 
 
 def _query_scientific_adapters(
-    query: str, adapter_ids: list[str], depth: int
+    query: str, adapter_ids: list[str], depth: int, plan: Any = None
 ) -> tuple[dict[str, list[dict]], dict[str, str]]:
     """Rows per adapter. An adapter whose host never answered (timeout, 5xx,
     429, quota; S12 ``failed_sources``) and that returned nothing is left out
     of both maps and listed in ``_last_failed``: an outage is not an empty result.
+    ``plan`` overrides the plan built from ``query`` (S50's topic arm).
     """
     from core.knowledge.scientific_query_planner import plan_scientific_query
 
-    plan = plan_scientific_query(query, semantic_query=query)
+    plan = plan or plan_scientific_query(query, semantic_query=query)
     results: dict[str, list[dict]] = {}
     adapter_queries: dict[str, str] = {}
     _last_failed.clear()
@@ -476,6 +479,88 @@ def add_routes(fixture: dict[str, Any], *, depth: int) -> int:
     if "deferred_adapters" in fixture and not fixture["deferred_adapters"]:
         fixture.pop("deferred_adapters")
     fixture["routes_added_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    return added
+
+
+TOPIC_VARIANT = "topic"
+
+
+def add_topic_arm(fixture: dict[str, Any], *, depth: int) -> int:
+    """Plan S50 (D128): search the question's topic as a third arm, ``topic`` (in place).
+
+    The topic plan (``scientific_query_planner.plan_scientific_topic_query``) is
+    searched over the production wording's routes, every arm, so S53 can replay
+    the choice of sources as well. A source that already answered under ``topic``
+    is not called again, so the same command fills only the ones that did not
+    answer. Hits of sources outside the production route are ``route_added``.
+    Existing rows keep their labels; new rows have ``label: null``. Returns the
+    number of new candidate rows.
+    """
+    from core.knowledge.adapter_key_gate import split_keyless
+    from core.knowledge.scientific_adapters import ROUTE_PRODUCTION
+    from core.knowledge.scientific_query_planner import plan_scientific_topic_query
+    from core.retrieval_question_topic import question_topic
+
+    if fixture.get("path") != "scientific_evidence":
+        raise SystemExit(f"{fixture.get('id')}: --topic-arm is for scientific fixtures only")
+    query = str(fixture.get("retrieval_query") or fixture.get("query_clean") or "").strip()
+    plan = plan_scientific_topic_query(query)
+    topic = question_topic(query)
+    if plan is None or topic is None:
+        raise SystemExit(f"{fixture.get('id')}: no topic (is the word list installed?)")
+    routes_out = fixture.setdefault("routes", {})
+    stored = routes_out.get("production") or {}
+    routes = {arm: list(ids) for arm, ids in stored.items()} if ROUTE_PRODUCTION in stored else _scientific_routes(
+        query, fixture.get("gold_route_discipline") or None
+    )
+    union = list(dict.fromkeys(aid for ids in routes.values() for aid in ids))
+    runnable, skips = split_keyless(union)
+    adapter_queries = fixture.setdefault("adapter_queries", {})
+    have = set((adapter_queries.get(TOPIC_VARIANT) or {}).keys())
+    missing = [aid for aid in runnable if aid not in have and aid not in _DEFERRED]
+    print(f"  [topic] {topic.text!r}: searching {missing or 'nothing'}")
+    results, aq = _query_scientific_adapters(query, missing, depth, plan=plan)
+    adapter_queries.setdefault(TOPIC_VARIANT, {}).update(aq)
+    if _last_latency:
+        latency_out = fixture.setdefault("adapter_latency_ms", {})
+        latency_out.setdefault(TOPIC_VARIANT, {}).update(_last_latency)
+    if skips:
+        fixture.setdefault("adapters_skipped_no_key", {})[TOPIC_VARIANT] = [str(x["adapter"]) for x in skips]
+    by_key = {_row_key(c): c for c in fixture.get("candidates") or [] if isinstance(c, dict)}
+    depths = fixture.setdefault("production_depth", {})
+    per_adapter = _per_adapter_production()
+    production_route = set(routes.get(ROUTE_PRODUCTION) or ())
+    added = 0
+    for adapter, rows in results.items():
+        print(f"    {adapter}: {len(rows)} rows")
+        depths.setdefault(adapter, per_adapter)
+        for rank, row in enumerate(rows):
+            key = _row_key(row)
+            cand = by_key.get(key)
+            if cand is None:
+                cand = dict(row)
+                cand["retrieved"] = []
+                cand["label"] = None
+                by_key[key] = cand
+                fixture["candidates"].append(cand)
+                added += 1
+            hit = {"query": TOPIC_VARIANT, "adapter": adapter, "rank": rank}
+            if adapter not in production_route:
+                hit["route_added"] = True
+            cand.setdefault("retrieved", []).append(hit)
+    routes_out[TOPIC_VARIANT] = routes
+    record = fixture.get(TOPIC_VARIANT) or {}
+    answered = set(adapter_queries.get(TOPIC_VARIANT) or {})
+    fixture[TOPIC_VARIANT] = {
+        "query": topic.text,
+        "keyword_query": plan.keyword_query,
+        "subject": list(topic.subject),
+        "facet": list(topic.facet),
+        "captured_at": record.get("captured_at") or _utc_now(),
+        "unanswered": [aid for aid in runnable if aid not in answered],
+    }
+    if not fixture[TOPIC_VARIANT]["unanswered"]:
+        fixture[TOPIC_VARIANT].pop("unanswered")
     return added
 
 
@@ -1786,6 +1871,11 @@ def main() -> int:
         help="Extend existing scientific fixtures with the adapters their S13 A/B arms need",
     )
     parser.add_argument(
+        "--topic-arm", action="store_true",
+        help="Live, scientific only (plan S50): search each fixture's question topic as a third arm, "
+        "'topic'; a re-run fills only the sources that did not answer",
+    )
+    parser.add_argument(
         "--refresh-routes", action="store_true",
         help="Offline: re-derive scientific fixtures' routes after an adapter-policy change",
     )
@@ -1948,6 +2038,23 @@ def main() -> int:
             out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"refreshed {entry['id']}: {counts['left_pool']} hits left the default pool, "
                   f"{counts['joined_pool']} joined")
+        return 0
+
+    if args.topic_arm:
+        for entry in selected:
+            out = ROOT / str(entry.get("fixture") or "")
+            if entry.get("path") != "scientific_evidence" or not out.is_file():
+                print(f"skip {entry['id']}: not a captured scientific fixture", file=sys.stderr)
+                continue
+            fixture = json.loads(out.read_text(encoding="utf-8"))
+            if fixture.get("history"):
+                print(f"skip {entry['id']}: a follow-up (rewritten before search, S6)", file=sys.stderr)
+                continue
+            print(f"topic arm {entry['id']}")
+            added = add_topic_arm(fixture, depth=args.depth)
+            out.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            left = (fixture.get(TOPIC_VARIANT) or {}).get("unanswered")
+            print(f"  wrote {out.relative_to(ROOT)} (+{added} candidates)" + (f"; unanswered {left}" if left else ""))
         return 0
 
     if args.add_routes:
