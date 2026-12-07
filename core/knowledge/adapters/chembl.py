@@ -120,13 +120,14 @@ def search_chembl(
     query: str,
     *,
     max_results: int = 3,
+    timeout: float = 20.0,
 ) -> list[dict[str, Any]]:
     """Search ChEMBL bioactive small molecules and drugs."""
     q = sanitize_api_query(query)
     if not q or max_results <= 0:
         return []
 
-    payload = fetch_search_results(q, max_results=max_results)
+    payload = fetch_search_results(q, max_results=max_results, timeout=timeout)
     rows: list[dict[str, Any]] = []
     for item in payload.get("molecules") or []:
         if not isinstance(item, dict):
