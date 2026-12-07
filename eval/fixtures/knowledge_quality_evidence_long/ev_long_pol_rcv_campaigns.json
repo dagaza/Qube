@@ -1,0 +1,1445 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_pol_rcv_campaigns",
+  "path": "scientific_evidence",
+  "category": "political_science",
+  "description": "",
+  "query_raw": "@[tool:evidence] Does switching to RCV for city elections make campaigns less negative and help moderate candidates win?",
+  "query_clean": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win?",
+  "retrieval_query": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win?",
+  "standalone_question": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
+  "gold_subject": "ranked-choice voting",
+  "gold_facet": "campaign tone and moderate candidates",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:06:12+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win",
+      "crossref": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win",
+      "arxiv": "Does switching to RCV for city elections make campaigns less negative and help moderate candidates win"
+    },
+    "standalone": {
+      "openalex": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
+      "crossref": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
+      "arxiv": "Effects of ranked-choice voting on campaign negativity and moderate candidates"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 699.1,
+      "crossref": 2563.7,
+      "arxiv": 1065.4
+    },
+    "standalone": {
+      "openalex": 718.6,
+      "crossref": 5310.0,
+      "arxiv": 770.7
+    }
+  },
+  "gold_route_discipline": "political_science",
+  "candidates": [
+    {
+      "title": "Ranking Candidates in Local Elections: Neither Panacea nor Catastrophe for Candidates of Color",
+      "snippet": "Electoral rules can affect who wins and who loses elections. Most cities select office holders through plurality rule, but an alternative, ranked-choice voting (RCV), has become increasingly popular. RCV requires voters to rank candidates, instead of simply selecting their most preferred candidate. Observers debate whether RCV will cure a variety of electoral ills or undermine representation. We test the effect of RCV on voter’s choices and perceptions of representation using survey experiments with large, representative samples of respondents. We find that candidates of color are significantl",
+      "full_text": "Electoral rules can affect who wins and who loses elections. Most cities select office holders through plurality rule, but an alternative, ranked-choice voting (RCV), has become increasingly popular. RCV requires voters to rank candidates, instead of simply selecting their most preferred candidate. Observers debate whether RCV will cure a variety of electoral ills or undermine representation. We test the effect of RCV on voter’s choices and perceptions of representation using survey experiments with large, representative samples of respondents. We find that candidates of color are significantly penalized in both plurality and RCV elections, with no significant difference between the rule types. However, providing respondents with candidates’ partisan affiliation significantly increases support for candidates of color.",
+      "url": "https://openalex.org/W4323664145",
+      "_adapter": "openalex",
+      "authors": [
+        "Melody Crowder‐Meyer",
+        "Shana Kushner Gadarian",
+        "Jessica L. Trounstine"
+      ],
+      "venue": "Journal of Experimental Political Science",
+      "publication_date": "2023",
+      "doi": "10.1017/xps.2023.6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "plurality rule",
+        "electoral rules",
+        "racial representation",
+        "voter preferences",
+        "partisan affiliation",
+        "local elections",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Names, Identity, and Discrimination Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked Choice Voting and Youth Voter Turnout: The Roles of Campaign Civility and Candidate Contact",
+      "snippet": "Ranked choice voting (RCV) has become increasing popular in the United States as more cities and states begin allowing voters to rank candidates in order of preference. This change in election system has been linked to increased campaign civility and mobilization, but with little evidence suggesting these benefits lead to increased voter turnout in the general population. This study argues that RCV elections may not increase overall voting but will increase youth voting. Considering young Americans, who have become increasingly pessimistic towards politics and are also heavily reliant on mobil",
+      "full_text": "Ranked choice voting (RCV) has become increasing popular in the United States as more cities and states begin allowing voters to rank candidates in order of preference. This change in election system has been linked to increased campaign civility and mobilization, but with little evidence suggesting these benefits lead to increased voter turnout in the general population. This study argues that RCV elections may not increase overall voting but will increase youth voting. Considering young Americans, who have become increasingly pessimistic towards politics and are also heavily reliant on mobilization for participation, this study argues that increased campaign civility and mobilization may work to offset the negative feelings and lack of political engagement that plague young Americans. Using a matched study of individual level voter turnout for seven RCV and fourteen non-RCV local elections from 2013 and 2014, we find that there is no statistical difference in voting rates between RCV and plurality cities for the general public. Yet, in line with our hypotheses, younger voters are more likely to vote in RCV cities. Further, we find that increased contact in RCV elections accounts for a larger portion of the increased voter turnout compared to perceptions of campaign civility. Findings suggest RCV acts as a positive mobilizing force for youth voting through increasing campaign contact.",
+      "url": "https://openalex.org/W3166104013",
+      "_adapter": "openalex",
+      "authors": [
+        "Courtney L. Juelich",
+        "Joseph A. Coll"
+      ],
+      "venue": "Politics and Governance",
+      "publication_date": "2021",
+      "doi": "10.17645/pag.v9i2.3914",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "youth voter turnout",
+        "voter mobilization",
+        "local elections",
+        "young voters",
+        "political participation",
+        "electoral reform",
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Game Theory and Voting Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reforming Primary Elections: Voters, Campaigns, and the Future of Congressional Politics",
+      "snippet": "The American system of partisan primary elections for the House of Representatives and the Senate is often blamed for contributing to political polarization and conflict in Congress. These concerns have increased in recent decades, as both parties have at times failed to nominate candidates who would have broad general election appeal. This book considers how primary elections have changed over the past decade and why they so often yield extreme or unpopular candidates. It provides detailed studies of how representative primary voters are of the population and how primary candidates plan their",
+      "full_text": "The American system of partisan primary elections for the House of Representatives and the Senate is often blamed for contributing to political polarization and conflict in Congress. These concerns have increased in recent decades, as both parties have at times failed to nominate candidates who would have broad general election appeal. This book considers how primary elections have changed over the past decade and why they so often yield extreme or unpopular candidates. It provides detailed studies of how representative primary voters are of the population and how primary candidates plan their campaigns. The book uses this information to determine how reforms such as nonpartisan primaries might affect primary electorates, candidates, and legislators. Collectively, the chapters in this book show that reform of primary election laws could improve the quality of American elections, but we are far from consensus about which reforms would be best or what the effects of existing reform proposals has been. This is the most comprehensive study of contemporary primaries, featuring many of the leading scholars on parties and elections in the United States.",
+      "url": "https://openalex.org/W7124832603",
+      "_adapter": "openalex",
+      "authors": [
+        "DC Primary Election Research Symposium 2024 Washington",
+        "Robert G. Boatright",
+        "Richard Barton",
+        "The"
+      ],
+      "venue": "De Gruyter eBooks",
+      "publication_date": "2026",
+      "doi": "10.1515/9783111661704",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "primary elections",
+        "congressional elections",
+        "House of Representatives",
+        "Senate elections",
+        "primary voters",
+        "candidate nomination",
+        "political polarization",
+        "congressional politics",
+        "electoral law",
+        "Electoral Systems and Political Participation",
+        "Gender Politics and Representation",
+        "Political Dynamics in Latin America"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The implementation and effects of ranked choice voting in California cities",
+      "snippet": "Electoral systems have a direct impact on elections and their outcomes. Traditionally, local elections in California have used ???first past the post??? electoral systems. Beginning in 2002, a few cities began to explore other electoral options. San Francisco, Berkeley and San Leandro now use a Ranked Choice Voting (RCV) system; other cities such as Davis have considered but not adopted RCV. This thesis seeks to determine the motivations behind RCV, what makes a city more likely to enact the electoral system, and how it has been implemented. Using four case studies from cities in California, t",
+      "full_text": "Electoral systems have a direct impact on elections and their outcomes. Traditionally, local elections in California have used ???first past the post??? electoral systems. Beginning in 2002, a few cities began to explore other electoral options. San Francisco, Berkeley and San Leandro now use a Ranked Choice Voting (RCV) system; other cities such as Davis have considered but not adopted RCV. This thesis seeks to determine the motivations behind RCV, what makes a city more likely to enact the electoral system, and how it has been implemented. Using four case studies from cities in California, this research finds that cities are motivated to use RCV in order to improve voter participation and eliminate runoff elections, reducing costs. Through interviews with city officials, I found that highly educated, progressive and innovative cities have been more likely to consider a move to RCV. Cities with an existing charter appear to have an easier time moving to the new voting system. Those cities adopting RCV have seen a reduction in runoff elections and a change in campaign strategies; however, voter turnout has remained stable when compared to previous elections. RCV is a new system in California, it has only been used in three election cycles, but it has had an impact on the cities where it has been implemented. There is a need for more research to continue monitoring the impacts of RCV in California and to create a better understanding of how it is best implemented. Based on my findings, I recommend that the Secretary of State???s Office lead the effort in conducting research on RCV. I also advocate that statewide and local policies be developed to guide cities when they consider RCV and when they implement it.",
+      "url": "https://openalex.org/W2571588076",
+      "_adapter": "openalex",
+      "authors": [
+        "Madeline Alys Henry"
+      ],
+      "venue": "CSUN ScholarWorks (California State University, Northridge)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ranked-choice voting",
+        "local elections",
+        "electoral systems",
+        "second-round election",
+        "voter turnout",
+        "electoral strategy",
+        "municipal charters",
+        "San Francisco",
+        "Berkeley",
+        "San Leandro",
+        "California cities",
+        "election costs",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Political Theory and Democracy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Running toward rankings: Ranked choice voting's impact on candidate entry and descriptive representation",
+      "snippet": "Does the implementation of a ranked choice voting (RCV) system increase the number, diversity, and quality of candidates competing in local elections? Using original data from 273 cities across three decades and employing a preregistered difference‐in‐differences design with matching, I find that the size of the candidate pool increases following implementation. However, this effect dissipates in later election cycles, indicating that RCV has no long‐term effect on candidate entry. Indeed, the short‐term increase in the candidate pool mostly reflects increased entry by low‐quality candidates w",
+      "full_text": "Does the implementation of a ranked choice voting (RCV) system increase the number, diversity, and quality of candidates competing in local elections? Using original data from 273 cities across three decades and employing a preregistered difference‐in‐differences design with matching, I find that the size of the candidate pool increases following implementation. However, this effect dissipates in later election cycles, indicating that RCV has no long‐term effect on candidate entry. Indeed, the short‐term increase in the candidate pool mostly reflects increased entry by low‐quality candidates with little chance of winning. Additionally, I find that RCV has no effect on the proportion of female and non‐white candidates running for office. These results call into question several purported benefits of RCV and suggest that RCV, by itself, might not be sufficient to influence candidate entry at the local level.",
+      "url": "https://openalex.org/W4402366916",
+      "_adapter": "openalex",
+      "authors": [
+        "Jonathan Colner"
+      ],
+      "venue": "American Journal of Political Science",
+      "publication_date": "2024",
+      "doi": "10.1111/ajps.12908",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "candidate entry",
+        "descriptive representation",
+        "local elections",
+        "candidate quality",
+        "gender representation",
+        "racial representation",
+        "electoral reform",
+        "cities",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Gender Politics and Representation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "RECLAIMING ELECTORAL HOME RULE: INSTANT-RUNOFF VOTING, NEW YORK CITY'S PRIMARY ELECTIONS, AND THE CONSTITUTIONALITY OF ELECTION LAW S. 6-162",
+      "snippet": "RECLAIMING ELECTORAL HOME RULE: INSTANT-RUNOFF VOTING, NEW YORK CITY'S PRIMARY ELECTIONS, AND THE CONSTITUTIONALITY OF ELECTION LAW S. 6-162",
+      "full_text": null,
+      "url": "https://openalex.org/W2984355022",
+      "_adapter": "openalex",
+      "authors": [
+        "Sacha D. Urbach"
+      ],
+      "venue": "The Fordham urban law journal/Fordham urban law journal",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "instant runoff voting",
+        "electoral law",
+        "constitutionality",
+        "local elections",
+        "New York City charter",
+        "electoral reform",
+        "Electoral Systems and Political Participation",
+        "American Constitutional Law and Politics",
+        "Legal and Constitutional Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Simple Condorcet Voting Method for Final Four Elections",
+      "snippet": "An obstacle to the implementation of Condorcet voting methods in political elections is the perceived complexity of these methods. In this paper, we propose a simple Condorcet voting method for use in a Final Four election, i.e., after a preliminary process in which up to four candidates qualify for the election. In the Final Four election, voters submit rankings of the candidates. If one candidate beats each of the others in a head-to-head majority comparison using the voters' rankings, that candidate is elected; if not, then among the candidates with at most one head-to-head loss, the candid",
+      "full_text": "An obstacle to the implementation of Condorcet voting methods in political elections is the perceived complexity of these methods. In this paper, we propose a simple Condorcet voting method for use in a Final Four election, i.e., after a preliminary process in which up to four candidates qualify for the election. In the Final Four election, voters submit rankings of the candidates. If one candidate beats each of the others in a head-to-head majority comparison using the voters' rankings, that candidate is elected; if not, then among the candidates with at most one head-to-head loss, the candidate with the smallest loss is elected. We analyze this voting method from the perspective of voting theory. It avoids some standard objections to the related Minimax voting method, and it has some advantages over the Instant Runoff method that has already been implemented in a number of cities and states.",
+      "url": "https://openalex.org/W4410097419",
+      "_adapter": "openalex",
+      "authors": [
+        "Wesley H. Holliday"
+      ],
+      "venue": "Representation",
+      "publication_date": "2025",
+      "doi": "10.1080/00344893.2025.2473397",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Condorcet voting",
+        "ranked voting",
+        "instant runoff voting",
+        "voting theory",
+        "candidate elimination",
+        "Game Theory and Voting Systems",
+        "Electoral Systems and Political Participation",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Learning, Choice Consistency, and Individual Differences in How People Think Elections Should be Decided",
+      "snippet": "There are ongoing debates about whether the U.S. should switch from plurality voting to alternative systems (e.g., cardinal or ranked-choice voting) and debates about the relative fairness and ease of learning different systems. To address these issues, we developed the ‘Who Won the Election Task’ (WWET) in which participants were shown the results of a hypothetical election in which a group of people were voting on which candidate to hire. The WWET had participants determine elections from raw data and allowed us to calculate the degree to which participants’ choices agreed with the three vot",
+      "full_text": "There are ongoing debates about whether the U.S. should switch from plurality voting to alternative systems (e.g., cardinal or ranked-choice voting) and debates about the relative fairness and ease of learning different systems. To address these issues, we developed the ‘Who Won the Election Task’ (WWET) in which participants were shown the results of a hypothetical election in which a group of people were voting on which candidate to hire. The WWET had participants determine elections from raw data and allowed us to calculate the degree to which participants’ choices agreed with the three voting systems. In four studies, we evaluated how participants’ preferences about voting systems, the consistency in these preferences when measured in different ways, and whether their understanding of the voting systems and individual differences predicted their voting system preferences. Additionally, we tested educational interventions, which improved participants’ understanding of the voting systems. Across all the studies, participants’ choices in the WWET were most consistent with plurality voting. However, participants tended to view ranked-choice voting as fairer than plurality. In Studies 3 and 4 participants even sometimes viewed cardinal voting as fairer than plurality. In general, we found low consistency in voting system preferences when measured in different ways. One reason this may occur is because participants struggled to comprehend the alternative voting systems and were not adequately self-assessing their own knowledge. This research has implications for persuading the public to change voting systems for elections as well as how groups should make collective decisions (e.g., hiring decisions).",
+      "url": "https://openalex.org/W7139349632",
+      "_adapter": "openalex",
+      "authors": [
+        "Zachary A. Caddick"
+      ],
+      "venue": "D-Scholarship@Pitt (University of Pittsburgh)",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "plurality voting",
+        "ranked-choice voting",
+        "individual differences",
+        "decision consistency",
+        "educational intervention",
+        "group decision making",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Decision-Making and Behavioral Economics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Using Campaign Communications to Analyze Civility in Ranked Choice Voting Elections",
+      "snippet": "Theory suggests that ranked choice voting (RCV) may create a more civil campaign environment. As voters must rank candidates, the candidates have an incentive to work with each other more collaboratively. This study uses text analysis software (LIWC) to examine candidate tweets and newspaper articles in RCV versus specifically-chosen plurality cities for evidence of positivity or negativity. In quantitatively comparing the tweets, the results are mixed among the cities. Qualitatively, candidates seem to be more likely to engage each other in RCV cities than in plurality cities. Using LIWC to a",
+      "full_text": "Theory suggests that ranked choice voting (RCV) may create a more civil campaign environment. As voters must rank candidates, the candidates have an incentive to work with each other more collaboratively. This study uses text analysis software (LIWC) to examine candidate tweets and newspaper articles in RCV versus specifically-chosen plurality cities for evidence of positivity or negativity. In quantitatively comparing the tweets, the results are mixed among the cities. Qualitatively, candidates seem to be more likely to engage each other in RCV cities than in plurality cities. Using LIWC to analyze newspaper articles for campaign tone, one can see that RCV city articles have significantly more positive than negative words. This is the first published study to use direct campaign communication data to study RCV elections and campaign civility. This research validates survey research indicating that citizens perceive RCV campaigns are more civil.",
+      "url": "https://openalex.org/W3173541078",
+      "_adapter": "openalex",
+      "authors": [
+        "Martha E. Kropf"
+      ],
+      "venue": "Politics and Governance",
+      "publication_date": "2021",
+      "doi": "10.17645/pag.v9i2.4293",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "campaign communication",
+        "plurality elections",
+        "Electoral Systems and Political Participation",
+        "Computational and Text Analysis Methods",
+        "Social Media and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Depolarizing America with Ranked-Choice Voting",
+      "snippet": "Change is difficult. Most voters head to the polls on Election Day and fill in the oval next to a single candidate for each race on the ballot. Other than a few states, voters know nothing but the predominant “single-choice” system. Ranked-choice voting (“RCV”) is a voting reform proposal garnering national attention. In contrast to a “single-choice” system, RCV allows voters to rank multiple candidates. Beyond a change in procedure, ranked-choice voting would substantively change the culture of elections. Our current system incentivizes polarization among candidates and the electorate because",
+      "full_text": "Change is difficult. Most voters head to the polls on Election Day and fill in the oval next to a single candidate for each race on the ballot. Other than a few states, voters know nothing but the predominant “single-choice” system. Ranked-choice voting (“RCV”) is a voting reform proposal garnering national attention. In contrast to a “single-choice” system, RCV allows voters to rank multiple candidates. Beyond a change in procedure, ranked-choice voting would substantively change the culture of elections. Our current system incentivizes polarization among candidates and the electorate because, especially in primaries, candidates know they can win the election with a small percentage of the overall votes cast. Instead of seeking broad support, candidates can express more extreme views and still win. In contrast, ranked-choice voting reduces this polarization by requiring candidates to appeal to a broader base of the electorate and forcing them to moderate their rhetoric and policies. Unfortunately, politicians only support RCV when it benefits their own interests. Some politicians know the theoretical benefits RCV can bring, but entrenchment in a system focused on power and opposition is preventing them from actualizing these benefits. Even with the recent, historic election, and polarization plaguing our politics, states are trying to quickly ban the use of this electoral reform. This reform should be favored by any proponent of democratic ideals and reduced political division. In the long run, RCV will moderate discourse, provide space for third and fourth parties to build momentum, and garner policy concessions from major parties. Instead of waiting for self-interested politicians to pass RCV legislation, citizens should follow Maine and Alaska’s lead by passing voter-led ballot initiatives on RCV. Voters are tired of the polarized politics among elected officials, the media, and citizens themselves. RCV will bring more voters to the polls and build consensus. Citizens should use citizen-initiated ballot measures to pass RCV in their states to moderate polarization and force political candidates to seek a broader base of support during elections.",
+      "url": "https://openalex.org/W4414655638",
+      "_adapter": "openalex",
+      "authors": [
+        "Kyle Compton"
+      ],
+      "venue": "University of Pittsburgh Law Review",
+      "publication_date": "2025",
+      "doi": "10.5195/lawreview.2025.1096",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "electoral reform",
+        "political polarization",
+        "primary elections",
+        "ballot initiatives",
+        "third-party candidates",
+        "voter turnout",
+        "Maine",
+        "Alaska",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Political Theory and Democracy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Civility in Ranked-Choice Voting Elections: Does Evidence Fit the Normative Narrative?",
+      "snippet": "We test if ranked choice voting (RCV) was associated with civil campaigns. For RCV to meet proponents’ expectations about civility in campaigns, candidates would moderate attacks and appeal for second place rankings. Candidates and voters were surveyed in US cities using RCV and in similar cities using plurality elections to assess differences in campaigning. Additional data were collected from the 2021 New York City RCV mayoral primary. We find subtle differences in campaigning reported by candidates in RCV and plurality jurisdictions. Candidates reported asking voters to support themselves a",
+      "full_text": "We test if ranked choice voting (RCV) was associated with civil campaigns. For RCV to meet proponents’ expectations about civility in campaigns, candidates would moderate attacks and appeal for second place rankings. Candidates and voters were surveyed in US cities using RCV and in similar cities using plurality elections to assess differences in campaigning. Additional data were collected from the 2021 New York City RCV mayoral primary. We find subtle differences in campaigning reported by candidates in RCV and plurality jurisdictions. Candidates reported asking voters to support themselves and other candidates in RCV and non-RCV contests. Candidates in RCV contests were more likely to report groups telling voters to support multiple candidates, and were more likely to perceive the tone of campaigns as positive. However, the latter result did not extend to frontrunner candidates. As for voters, about one-third reported candidates made appeals for second and third place rankings, and voters in RCV cities viewed campaigns as less negative. Supporters of an NYC mayoral candidate who had a rival directing second preferences to their preferred candidate also viewed the campaign as less negative. This evidence only partly fits the normative narrative, suggesting limits to how much RCV may foster civility.",
+      "url": "https://openalex.org/W4379386503",
+      "_adapter": "openalex",
+      "authors": [
+        "Todd Donovan",
+        "Caroline J. Tolbert"
+      ],
+      "venue": "Representation",
+      "publication_date": "2023",
+      "doi": "10.1080/00344893.2023.2219267",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "negative campaigning",
+        "plurality elections",
+        "candidate appeal",
+        "mayoral elections",
+        "electoral reform",
+        "normative expectations",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Political Theory and Democracy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Demographic Disparities Using Ranked-Choice Voting? Ranking Difficulty, Under-Voting, and the 2020 Democratic Primary",
+      "snippet": "Ranked choice voting (RCV) has become increasingly popular in recent years, as more jurisdictions in the US adopt the voting system for local, state, and federal elections. Though previous studies have found potential benefits of RCV, some evidence suggests ranking multiple candidates instead of choosing one most preferred candidate may be difficult, with potential demographic disparities linked to age, gender, or racial or ethnic identity. Further, these difficulties have been assumed to cause individuals to improperly fill out RCV ballots, such as ranking too many or not enough candidates. T",
+      "full_text": "Ranked choice voting (RCV) has become increasingly popular in recent years, as more jurisdictions in the US adopt the voting system for local, state, and federal elections. Though previous studies have found potential benefits of RCV, some evidence suggests ranking multiple candidates instead of choosing one most preferred candidate may be difficult, with potential demographic disparities linked to age, gender, or racial or ethnic identity. Further, these difficulties have been assumed to cause individuals to improperly fill out RCV ballots, such as ranking too many or not enough candidates. This study seeks to answer three interrelated questions: 1) Which demographic groups find it difficult to rank candidates in RCV elections? 2) Who is more likely to cast under-voted ballots (not ranking all candidates)? 3) Is there a relationship between finding RCV voting difficult and the likelihood of casting an under-voted ballot? Using unique national survey data of 2020 Democratic primary candidate preferences, the results indicate most respondents find ranking candidates easy, but older, less interested, and more ideologically conservative individuals find it more difficult. In a hypothetical ranking of primary candidates, 12% of respondents under-voted (did not rank all options). Despite their perceived increased difficulty, older individuals were less likely to under-vote their ballot. No other demographic groups consistently experienced systematic differences in ranking difficulty or under-voting across a series of model specifications. These findings support previous evidence of older voters having increased difficulty, but challenge research assuming difficulty leads to under-voting, and that racial and ethnic groups are disadvantaged by RCV.",
+      "url": "https://openalex.org/W3173105966",
+      "_adapter": "openalex",
+      "authors": [
+        "Joseph A. Coll"
+      ],
+      "venue": "Politics and Governance",
+      "publication_date": "2021",
+      "doi": "10.17645/pag.v9i2.3913",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ranked-choice voting",
+        "demographic disparities",
+        "voter ideology",
+        "voter interest",
+        "Electoral Systems and Political Participation",
+        "Game Theory and Voting Systems",
+        "Internet Traffic Analysis and Secure E-voting"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gender Polarization in Voting: The Role of Negative Campaigning",
+      "snippet": "Across the globe men tend to lean towards right-wing parties while women are more likely to vote left. In addition, there is a well-documented pattern which shows that negative campaigning tends to be more effective among male voters and that right-wing parties are more likely to employ negative campaign tactics. This leads to the question whether gender polarization in voting can be partially explained by men’s greater susceptibility to negative campaigning. To explore this, a large-scale expert survey (NEGex) was merged with a collection of post-election surveys (CSES Module 5) to extract a ",
+      "full_text": "Across the globe men tend to lean towards right-wing parties while women are more likely to vote left. In addition, there is a well-documented pattern which shows that negative campaigning tends to be more effective among male voters and that right-wing parties are more likely to employ negative campaign tactics. This leads to the question whether gender polarization in voting can be partially explained by men’s greater susceptibility to negative campaigning. To explore this, a large-scale expert survey (NEGex) was merged with a collection of post-election surveys (CSES Module 5) to extract a database of 45,000 respondents, covering 200 parties over 34 national elections. The results confirm the hypothesis that the gender divide is partly due to men being more susceptible to negative campaigning, which right-wing parties commonly use more than their left-wing counterparts.",
+      "url": "https://openalex.org/W7128317198",
+      "_adapter": "openalex",
+      "authors": [
+        "Liam James Cappello"
+      ],
+      "venue": "Journal of Academics Stand Against Poverty",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.18525382",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gender polarization",
+        "voting behavior",
+        "negative campaigning",
+        "right-wing parties",
+        "left-wing parties",
+        "campaign tactics",
+        "Electoral Systems and Political Participation",
+        "Gender Politics and Representation",
+        "Populism, Right-Wing Movements"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Skyrocketing Numbers: Online Fundraising for Political Campaigns",
+      "snippet": "Skyrocketing Numbers: Online Fundraising for Political Campaigns",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9798400682773.ch-003",
+      "_adapter": "crossref",
+      "authors": [
+        "Nicco Mele"
+      ],
+      "venue": "Margin of Victory",
+      "publication_date": "2012",
+      "doi": "10.5040/9798400682773.ch-003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "10 Parties, Candidates, and Constituency Campaigns in Canadian Elections",
+      "snippet": "10 Parties, Candidates, and Constituency Campaigns in Canadian Elections",
+      "full_text": null,
+      "url": "https://doi.org/10.59962/9780774854689-012",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Parties, Candidates, and Constituency Campaigns in Canadian Elections",
+      "publication_date": "2007",
+      "doi": "10.59962/9780774854689-012",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ignore at Your Peril: Campaigns and the Blogosphere",
+      "snippet": "Ignore at Your Peril: Campaigns and the Blogosphere",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9798400682773.ch-004",
+      "_adapter": "crossref",
+      "authors": [
+        "Liz Mair"
+      ],
+      "venue": "Margin of Victory",
+      "publication_date": "2012",
+      "doi": "10.5040/9798400682773.ch-004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Digital Revolution: Campaigns and New Media Communications",
+      "snippet": "The Digital Revolution: Campaigns and New Media Communications",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9798400682773.ch-001",
+      "_adapter": "crossref",
+      "authors": [
+        "Will Robinson"
+      ],
+      "venue": "Margin of Victory",
+      "publication_date": "2012",
+      "doi": "10.5040/9798400682773.ch-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "8 Winning Campaigns",
+      "snippet": "8 Winning Campaigns",
+      "full_text": null,
+      "url": "https://doi.org/10.59962/9780774854689-010",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Parties, Candidates, and Constituency Campaigns in Canadian Elections",
+      "publication_date": "2007",
+      "doi": "10.59962/9780774854689-010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "9 Losing Campaigns",
+      "snippet": "9 Losing Campaigns",
+      "full_text": null,
+      "url": "https://doi.org/10.59962/9780774854689-011",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Parties, Candidates, and Constituency Campaigns in Canadian Elections",
+      "publication_date": "2007",
+      "doi": "10.59962/9780774854689-011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Centrist Candidates",
+      "snippet": "Centrist Candidates",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781412963886.n52",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of U.S. Campaigns, Elections, and Electoral\n                    Behavior",
+      "publication_date": "2008",
+      "doi": "10.4135/9781412963886.n52",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "4 Are Women Candidates as Likely to Win Elections as Male Candidates?",
+      "snippet": "4 Are Women Candidates as Likely to Win Elections as Male Candidates?",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781685856168-006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Sex as a Political Variable",
+      "publication_date": "1997",
+      "doi": "10.1515/9781685856168-006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A City Is a Complex Network",
+      "snippet": "A city is not a tree but a semi-lattice. To use a perhaps more familiar term, a city is a complex network. The complex network constitutes a unique topological perspective on cities and enables us to better understand the kind of problem a city is. The topological perspective differentiates it from the perspectives of Euclidean geometry and Gaussian statistics that deal with essentially regular shapes and more or less similar things. Many urban theories, such as the Central Place Theory, Zipf's Law, the Image of the City, and the Theory of Centers can be interpreted from the point of view of c",
+      "full_text": "A city is not a tree but a semi-lattice. To use a perhaps more familiar term, a city is a complex network. The complex network constitutes a unique topological perspective on cities and enables us to better understand the kind of problem a city is. The topological perspective differentiates it from the perspectives of Euclidean geometry and Gaussian statistics that deal with essentially regular shapes and more or less similar things. Many urban theories, such as the Central Place Theory, Zipf's Law, the Image of the City, and the Theory of Centers can be interpreted from the point of view of complex networks. A livable city consists of far more small things than large ones, and their shapes tend to be irregular and rough. This chapter illustrates the complex network view and argues that we must abandon the kind of thinking (mis-)guided by Euclidean geometry and Gaussian statistics, and instead adopt fractal geometry, power-law statistics, and Alexander's living geometry to develop sustainable cities. Keywords: Scaling, living structure, theory of centers, objective beauty, head/tail breaks",
+      "url": "https://arxiv.org/abs/1509.08452v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bin Jiang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-09-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.08452v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Campaigning on Social Media Make a Difference? Evidence from candidate use of Twitter during the 2015 and 2017 UK Elections",
+      "snippet": "Social media are now a routine part of political campaigns all over the world. However, studies of the impact of campaigning on social platform have thus far been limited to cross-sectional datasets from one election period which are vulnerable to unobserved variable bias. Hence empirical evidence on the effectiveness of political social media activity is thin. We address this deficit by analysing a novel panel dataset of political Twitter activity in the 2015 and 2017 elections in the United Kingdom. We find that Twitter based campaigning does seem to help win votes, a finding which is consis",
+      "full_text": "Social media are now a routine part of political campaigns all over the world. However, studies of the impact of campaigning on social platform have thus far been limited to cross-sectional datasets from one election period which are vulnerable to unobserved variable bias. Hence empirical evidence on the effectiveness of political social media activity is thin. We address this deficit by analysing a novel panel dataset of political Twitter activity in the 2015 and 2017 elections in the United Kingdom. We find that Twitter based campaigning does seem to help win votes, a finding which is consistent across a variety of different model specifications including a first difference regression. The impact of Twitter use is small in absolute terms, though comparable with that of campaign spending. Our data also support the idea that effects are mediated through other communication channels, hence challenging the relevance of engaging in an interactive fashion.",
+      "url": "https://arxiv.org/abs/1710.07087v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jonathan Bright",
+        "Scott A Hale",
+        "Bharath Ganesh",
+        "Andrew Bulovsky",
+        "Helen Margetts",
+        "Phil Howard"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.07087v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Drawing a Map of Elections",
+      "snippet": "Our main contribution is the introduction of the map of elections framework. A map of elections consists of three main elements: (1) a dataset of elections (i.e., collections of ordinal votes over given sets of candidates), (2) a way of measuring similarities between these elections, and (3) a representation of the elections in the 2D Euclidean space as points, so that the more similar two elections are, the closer are their points. In our maps, we mostly focus on datasets of synthetic elections, but we also show an example of a map over real-life ones. To measure similarities, we would have p",
+      "full_text": "Our main contribution is the introduction of the map of elections framework. A map of elections consists of three main elements: (1) a dataset of elections (i.e., collections of ordinal votes over given sets of candidates), (2) a way of measuring similarities between these elections, and (3) a representation of the elections in the 2D Euclidean space as points, so that the more similar two elections are, the closer are their points. In our maps, we mostly focus on datasets of synthetic elections, but we also show an example of a map over real-life ones. To measure similarities, we would have preferred to use, e.g., the isomorphic swap distance, but this is infeasible due to its high computational complexity. Hence, we propose polynomial-time computable positionwise distance and use it instead. Regarding the representations in 2D Euclidean space, we mostly use the Kamada-Kawai algorithm, but we also show two alternatives. We develop the necessary theoretical results to form our maps and argue experimentally that they are accurate and credible. Further, we show how coloring the elections in a map according to various criteria helps in analyzing results of a number of experiments. In particular, we show colorings according to the scores of winning candidates or committees, running times of ILP-based winner determination algorithms, and approximation ratios achieved by particular algorithms.",
+      "url": "https://arxiv.org/abs/2504.03809v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stanisław Szufa",
+        "Niclas Boehmer",
+        "Robert Bredereck",
+        "Piotr Faliszewski",
+        "Rolf Niedermeier",
+        "Piotr Skowron",
+        "Arkadii Slinko",
+        "Nimrod Talmon"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-04",
+      "doi": "10.1016/j.artint.2025.104332",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.03809v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Population size and centrality effects on NO2 air pollution across and within European cities",
+      "snippet": "Understanding how nitrogen dioxide (NO2) varies both within and across cities is essential for assessing urban health inequalities, yet the joint influence of city size and internal structure remains poorly quantified. While it is expected that agglomeration size increases NO2 concentrations and that distance from major urban activities reduces them, the magnitude and form of their combined effect have not been established. Our objective is to move beyond city-specific local context effects and to characterize the general structural form of NO2 distributions, understood as their systematic var",
+      "full_text": "Understanding how nitrogen dioxide (NO2) varies both within and across cities is essential for assessing urban health inequalities, yet the joint influence of city size and internal structure remains poorly quantified. While it is expected that agglomeration size increases NO2 concentrations and that distance from major urban activities reduces them, the magnitude and form of their combined effect have not been established. Our objective is to move beyond city-specific local context effects and to characterize the general structural form of NO2 distributions, understood as their systematic variation with distance from the center across cities of different sizes. Using both ground monitoring stations and satellite data for 378 European Functional Urban Areas, we estimate parallel models for each measurement type and show that the same structural relationships hold in both cases. We find that NO2 concentrations increase with population size as a power law (with an exponent between 0.14 and 0.22) and decrease with distance from the city center (with an exponent between -0.12 and -0.18), with consistent results across measurement types and robust to local and regional controls. These effects combine into a scalable radial profile, where the total air pollution over a city is proportional to (N/r)^0.16, which generalizes the spatial distribution of NO2 in European cities. This formulation clarifies how total and per-capita pollution depend on the extent to which pollution is integrated and provides a simple framework for evaluating the health implications of urban growth.",
+      "url": "https://arxiv.org/abs/2605.28672v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yufei Wei",
+        "Rémi Lemoy",
+        "Geoffrey Caruso"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-27",
+      "doi": "10.1177/239980832614464",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.28672v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Simultaneous elections in a polarized society make single-party sweeps more likely",
+      "snippet": "In a country with many elections, it may prove economically expedient to hold multiple elections simultaneously on a common polling date. We show that in a polarized society, in which each voter has a preferred party, an increase in the simultaneity of polling will increase the likelihood of a single-party sweep, namely, it will become more likely that a single party wins all the elections. In fact we show that the sweep probability goes up for \\emph{every} party. Thus the phenomenon we describe is independent of the ``coattail'' or ``down-ballot'' effect of a popular leader. It is a \\emph{sys",
+      "full_text": "In a country with many elections, it may prove economically expedient to hold multiple elections simultaneously on a common polling date. We show that in a polarized society, in which each voter has a preferred party, an increase in the simultaneity of polling will increase the likelihood of a single-party sweep, namely, it will become more likely that a single party wins all the elections. In fact we show that the sweep probability goes up for \\emph{every} party. Thus the phenomenon we describe is independent of the ``coattail'' or ``down-ballot'' effect of a popular leader. It is a \\emph{systemic} and \\emph{persistent} macroscopic political change, effected by a combination of political polarization and simultaneity of polling. Our result holds under fairly general conditions and is applicable to many common real-world electoral systems, including \\emph{first-past-the-post} (most voters) and \\emph{party list proportional representation} (most countries). In the course of our proof, we obtain a generalization of the well-known Harris correlation inequality.",
+      "url": "https://arxiv.org/abs/2503.01663v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pradeep Dubey",
+        "Siddhartha Sahi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-03-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2503.01663v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "High-Multiplicity Election Problems",
+      "snippet": "The computational study of elections generally assumes that the preferences of the electorate come in as a list of votes. Depending on the context, it may be much more natural to represent the list succinctly, as the distinct votes of the electorate and their counts, i.e., high-multiplicity representation. We consider how this representation affects the complexity of election problems. High-multiplicity representation may be exponentially smaller than standard representation, and so many polynomial-time algorithms for election problems in standard representation become exponential-time. Surpri",
+      "full_text": "The computational study of elections generally assumes that the preferences of the electorate come in as a list of votes. Depending on the context, it may be much more natural to represent the list succinctly, as the distinct votes of the electorate and their counts, i.e., high-multiplicity representation. We consider how this representation affects the complexity of election problems. High-multiplicity representation may be exponentially smaller than standard representation, and so many polynomial-time algorithms for election problems in standard representation become exponential-time. Surprisingly, for polynomial-time election problems, we are often able to either adapt the same approach or provide new algorithms to show that these problems remain polynomial-time in the high-multiplicity case; this is in sharp contrast to the case where each voter has a weight, where the complexity usually increases. In the process we explore the relationship between high-multiplicity scheduling and manipulation of high-multiplicity elections. And we show that for any fixed set of job lengths, high-multiplicity scheduling on uniform parallel machines is in P, which was previously known for only two job lengths. We did not find any natural case where a polynomial-time election problem does not remain in P when moving to high-multiplicity representation. However, we found one natural NP-hard election problem where the complexity does increase, namely winner determination for Kemeny elections.",
+      "url": "https://arxiv.org/abs/1611.08927v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zack Fitzsimmons",
+        "Edith Hemaspaandra"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-11-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1611.08927v5",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "HELP : The Herschel Extragalactic Legacy Project & The Coming of Age of Multi-Wavelength Astrophysics",
+      "snippet": "How did galaxies form and evolve? This is one of the most challenging questions in astronomy today. Answering it requires a careful combination of observational and theoretical work to reliably determine the observed properties of cosmic bodies over large portions of the distant Universe on the one hand, and accurately model the physical processes driving their evolution on the other. Most importantly, it requires bringing together disparate multi-wavelength and multi-resolution spectro-photometric datasets in an homogeneous and well-characterized manner so that they are suitable for a rigorou",
+      "full_text": "How did galaxies form and evolve? This is one of the most challenging questions in astronomy today. Answering it requires a careful combination of observational and theoretical work to reliably determine the observed properties of cosmic bodies over large portions of the distant Universe on the one hand, and accurately model the physical processes driving their evolution on the other. Most importantly, it requires bringing together disparate multi-wavelength and multi-resolution spectro-photometric datasets in an homogeneous and well-characterized manner so that they are suitable for a rigorous statistical analysis. The Herschel Extragalactic Legacy Project (HELP) funded by the EC FP7 SPACE program aims to achieve this goal by combining the expertise of optical, infrared and radio astronomers to provide a multi-wavelength database for the distant Universe as an accessible value-added resource for the astronomical community. It will do so by bringing together multi-wavelength datasets covering the 1000 deg$^2$ mapped by Herschel extragalactic surveys in an homogeneous and well-characterized manner, creating a joint lasting legacy from several ambitious sky surveys.",
+      "url": "https://arxiv.org/abs/1508.06444v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mattia Vaccari",
+        "The HELP Consortium"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-26",
+      "doi": "10.1007/978-3-319-19330-4_10",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1508.06444v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "HELP project - a dreamed-of multiwavelength dataset for SED fitting: the influence of used models for the main physical properties of galaxies",
+      "snippet": "The Herschel Extragalactic Legacy Project (HELP) focuses to publish an astronomical multiwavelength catalogue of millions of objects over 1300~deg$^2$ of the Herschel Space Observatory survey fields. Millions of galaxies with ultraviolet--far infrared photometry {make} HELP a perfect sample for testing spectral energy distribution fitting models, and to prepare tools for next-generation data. In the frame of HELP collaboration we estimated the main physical properties of all galaxies from the HELP database and we checked a new procedure to select peculiar galaxies from large galaxy sample and ",
+      "full_text": "The Herschel Extragalactic Legacy Project (HELP) focuses to publish an astronomical multiwavelength catalogue of millions of objects over 1300~deg$^2$ of the Herschel Space Observatory survey fields. Millions of galaxies with ultraviolet--far infrared photometry {make} HELP a perfect sample for testing spectral energy distribution fitting models, and to prepare tools for next-generation data. In the frame of HELP collaboration we estimated the main physical properties of all galaxies from the HELP database and we checked a new procedure to select peculiar galaxies from large galaxy sample and we investigated the influence of used modules for stellar mass estimation.",
+      "url": "https://arxiv.org/abs/1904.12498v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Katarzyna Malek",
+        "Veronique Buat",
+        "Denis Burgarella",
+        "Yannick Roehlly",
+        "Raphael Shirley",
+        "the HELP team"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-04-29",
+      "doi": "10.1017/S174392131900471X",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1904.12498v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked Choice Voting, Campaign Spending, and Independent Expenditures: An Exploratory Comparative Analysis",
+      "snippet": "&lt;p&gt;This study examines the relationship between campaign expenditures and electoral performance in single-winner instant runoff voting (IRV) elections compared to plurality elections. Using data from competitive primary elections in New York City (2013–2025) and Maine (2012–2020), we analyze 66 city council, borough president, and citywide IRV and plurality contests, along with 12 state legislative and gubernatorial elections in Maine.&lt;/p&gt; &lt;p&gt;We find that campaign spending is a weaker predictor of electoral performance under IRV than under plurality voting across multiple met",
+      "full_text": "&lt;p&gt;This study examines the relationship between campaign expenditures and electoral performance in single-winner instant runoff voting (IRV) elections compared to plurality elections. Using data from competitive primary elections in New York City (2013–2025) and Maine (2012–2020), we analyze 66 city council, borough president, and citywide IRV and plurality contests, along with 12 state legislative and gubernatorial elections in Maine.&lt;/p&gt; &lt;p&gt;We find that campaign spending is a weaker predictor of electoral performance under IRV than under plurality voting across multiple metrics. In IRV elections, spending correlates most strongly with first-choice rankings, a measure of strong candidate support, and progressively less with broader measures of voter support such as ballot mentions (i.e., being ranked in any position). Most strikingly, spending is only weakly correlated with vote transfers to the final two candidates between the first and final rounds, the metric most directly capturing IRV's distinctive mechanics. In our Maine dataset, transfer votes showed a slight negative correlation with spending.&lt;/p&gt; &lt;p&gt;The mayoral primaries in New York City illustrate this pattern vividly. In the 2025 Democratic primary, independent expenditure (IE) spending in support of Andrew Cuomo was approximately 19 times that in support of Zohran Mamdani, yet Mamdani received nearly twice as many transfer votes as Cuomo between the first and final rounds, winning by a 13-point margin. In the 2021 Democratic primary, IE spending in support of Eric Adams was approximately 4 times that in support of Maya Wiley and 33 times that in support of Kathryn Garcia, yet Garcia received nearly twice as many transfer votes as Adams despite being heavily outspent on the IE front.&lt;/p&gt; &lt;p&gt;Among the city council elections in our dataset, the share of elections won by the highest-spending candidate was similar under IRV and plurality systems (approximately 60% in both cases). However, IRV elections produced significantly more outcomes in which third, fourth, or fifth-highest spenders won — a pattern that was rare under plurality voting, where almost all winners were the top or second-highest spender. This difference is more pronounced in larger contests: of the 8 IRV and 4 plurality citywide and borough president elections in New York City, only 2 were won by the highest-spending candidate. The 2018 Democratic gubernatorial primary in Maine was similarly won by the second-highest spender despite a significant spending gap.&lt;/p&gt; &lt;p&gt;These findings are consistent with the theoretical argument that IRV changes candidate incentives in ways that reduce the marginal value of high-volume spending, particularly negative independent expenditure campaigns, by rewarding broad coalition-building over base mobilization. We emphasize that this is an observational study only and make no causal claims. Future research should expand this analysis to executive races across additional jurisdictions with robust IE disclosure data, examine how donation patterns evolve over the course of campaigns, and explore the analogous question for multi-winner elections conducted by single transferable vote.&lt;/p&gt;",
+      "url": "https://doi.org/10.2139/ssrn.6963439",
+      "_adapter": "crossref",
+      "authors": [
+        "Kevin Clelland",
+        "Jeanne Clelland"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6963439",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Voters Evaluate Ideologically Extreme Candidates as Similarly Electable under Ranked Choice Voting and Plurality Voting",
+      "snippet": "Voters Evaluate Ideologically Extreme Candidates as Similarly Electable under Ranked Choice Voting and Plurality Voting",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.3837021",
+      "_adapter": "crossref",
+      "authors": [
+        "Melissa Baker"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2021",
+      "doi": "10.2139/ssrn.3837021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked Choice Voting and Election Reform",
+      "snippet": "Abstract A brief discussion of single-member districts with plurality elections introduces ranked choice voting (RCV) through objections to plurality elections. Hypothetical and empirical political examples of RCV are presented, along with applications for other, nonpolitical decision-making situations such as Academy Award nominations. Seven goals, presented by proponents of RCV, are majoritarianism, an efficient runoff without change in the electorate’s composition, increased voter turnout and decreased propensity of wasted votes, incentives for voters to offer their sincere preferences, the",
+      "full_text": "Abstract A brief discussion of single-member districts with plurality elections introduces ranked choice voting (RCV) through objections to plurality elections. Hypothetical and empirical political examples of RCV are presented, along with applications for other, nonpolitical decision-making situations such as Academy Award nominations. Seven goals, presented by proponents of RCV, are majoritarianism, an efficient runoff without change in the electorate’s composition, increased voter turnout and decreased propensity of wasted votes, incentives for voters to offer their sincere preferences, the representation of marginalized interests, improved civility of campaigns and corresponding democratic satisfaction, and (for single transferable vote only) proportional representation. Six challenges frequently raised in opposition are the intense information demands on voters, mathematical problems with tabulation of election tabulation, the potential to select a less satisfactory consensus candidate, the potential differences between runoff election and RCV outcomes, the priorities placed on preferences of extremist voters, and the lack of transparency of elections.",
+      "url": "https://doi.org/10.1093/9780197798959.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "James W Endersby",
+        "Michael J Towle"
+      ],
+      "venue": "Ranked Choice Voting",
+      "publication_date": "2025",
+      "doi": "10.1093/9780197798959.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked Choice Voting in the Family of Electoral Systems",
+      "snippet": "Abstract This chapter places ranked choice voting (RCV) within the context of electoral systems. Preferential voting elections include the alternative vote (AV) for choosing a single winner and the single transferable vote (STV) to select multiple winners. Electoral systems for parliamentary elections in Australia and Ireland provide the rationale and history of these forms of RCV. Plurality or first-past-the-post elections serve as the benchmark for comparisons, and other broad electoral systems such as proportional representation and mixed-member proportional systems are introduced and contr",
+      "full_text": "Abstract This chapter places ranked choice voting (RCV) within the context of electoral systems. Preferential voting elections include the alternative vote (AV) for choosing a single winner and the single transferable vote (STV) to select multiple winners. Electoral systems for parliamentary elections in Australia and Ireland provide the rationale and history of these forms of RCV. Plurality or first-past-the-post elections serve as the benchmark for comparisons, and other broad electoral systems such as proportional representation and mixed-member proportional systems are introduced and contrasted with ranked choice. Similar electoral systems with complementary goals are discussed. Cousins to RCV include the supplementary vote, approval voting, cumulative voting, and the Borda count. Examples are introduced and compared to preferential systems. The philosophical origins of STV and RCV from Thomas Hare forward are outlined. RCV may lead to computational paradoxes such as Condorcet cycling and violations of fundamental assumptions such as monotonicity.",
+      "url": "https://doi.org/10.1093/9780197798959.003.0003",
+      "_adapter": "crossref",
+      "authors": [
+        "James W Endersby",
+        "Michael J Towle"
+      ],
+      "venue": "Ranked Choice Voting",
+      "publication_date": "2025",
+      "doi": "10.1093/9780197798959.003.0003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Local Elections and Ranked Choice",
+      "snippet": "Abstract This chapter provides historical context and electoral experience with preferential voting in nonpartisan elections for local governments throughout North America. Early adoptions of ranked choice voting (RCV) and single transferable vote (STV) occurred during the Progressive Era in the early twentieth century in locations ranging from across the US to provinces in western Canada. Emphasis was often placed on proportional representation and the STV. Retrenchment occurred as most communities abandoned preferential voting. A subsequent wave occurred in the late twentieth century and ear",
+      "full_text": "Abstract This chapter provides historical context and electoral experience with preferential voting in nonpartisan elections for local governments throughout North America. Early adoptions of ranked choice voting (RCV) and single transferable vote (STV) occurred during the Progressive Era in the early twentieth century in locations ranging from across the US to provinces in western Canada. Emphasis was often placed on proportional representation and the STV. Retrenchment occurred as most communities abandoned preferential voting. A subsequent wave occurred in the late twentieth century and early twenty-first century as local communities adopted, and sometimes repealed, instant runoff voting. A renewal in election policy adoption followed as the system was retitled RCV and the number of municipal governments adopting the system expanded from the Bay Area in California to communities across the United States. Other aligned systems used for local elections include Bucklin voting, the limited vote, Nanson’s rule, cumulative voting, and approval voting.",
+      "url": "https://doi.org/10.1093/9780197798959.003.0004",
+      "_adapter": "crossref",
+      "authors": [
+        "James W Endersby",
+        "Michael J Towle"
+      ],
+      "venue": "Ranked Choice Voting",
+      "publication_date": "2025",
+      "doi": "10.1093/9780197798959.003.0004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked Choice Voting in Canada",
+      "snippet": "Ranked Choice Voting in Canada",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5908582",
+      "_adapter": "crossref",
+      "authors": [
+        "Sophie Zhang"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.5908582",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranked-Choice Voting",
+      "snippet": "Ranked-Choice Voting",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781071853689.n186",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Elections A to Z",
+      "publication_date": "2022",
+      "doi": "10.4135/9781071853689.n186",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Optimal Strategies in Ranked Choice Voting",
+      "snippet": "Ranked Choice Voting (RCV) and Single Transferable Voting (STV) are widely valued; but are complex to understand due to intricate per-round vote transfers. Questions like determining how far a candidate is from winning or identifying effective election strategies are computationally challenging as minor changes in voter rankings can lead to significant ripple effects - for example, lending support to a losing candidate can prevent their votes from transferring to a more competitive opponent. We study optimal strategies - persuading voters to change their ballots or adding new voters - both alg",
+      "full_text": "Ranked Choice Voting (RCV) and Single Transferable Voting (STV) are widely valued; but are complex to understand due to intricate per-round vote transfers. Questions like determining how far a candidate is from winning or identifying effective election strategies are computationally challenging as minor changes in voter rankings can lead to significant ripple effects - for example, lending support to a losing candidate can prevent their votes from transferring to a more competitive opponent. We study optimal strategies - persuading voters to change their ballots or adding new voters - both algorithmically and theoretically. Algorithmically, we develop efficient methods to reduce election instances while maintaining optimization accuracy, effectively circumventing the computational complexity barrier. Theoretically, we analyze the effectiveness of strategies under both perfect and imperfect polling information. Our algorithmic approach applies to the ranked-choice polling data on the US 2024 Republican Primary, finding, for example, that several candidates would have been optimally served by boosting another candidate instead of themselves.",
+      "url": "https://arxiv.org/abs/2407.13661v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sanyukta Deshpande",
+        "Nikhil Garg",
+        "Sheldon Jacobson"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.13661v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monotonicity Failure in Ranked Choice Voting -- Necessary and Sufficient Conditions for 3-Candidate Elections",
+      "snippet": "Ranked choice voting is vulnerable to monotonicity failure - a voting failure where a candidate is cost an election due to losing voter preference or granted an election due to gaining voter preference. Despite increasing use of ranked choice voting at the time of writing of this paper, the frequency of monotonicity failure is still a very open question. This paper builds on previous work to develop conditions which can be used to test if it's possible that monotonicity failure has happened in a 3-candidate ranked choice voting election.",
+      "full_text": "Ranked choice voting is vulnerable to monotonicity failure - a voting failure where a candidate is cost an election due to losing voter preference or granted an election due to gaining voter preference. Despite increasing use of ranked choice voting at the time of writing of this paper, the frequency of monotonicity failure is still a very open question. This paper builds on previous work to develop conditions which can be used to test if it's possible that monotonicity failure has happened in a 3-candidate ranked choice voting election.",
+      "url": "https://arxiv.org/abs/2310.12988v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rylie Weaver"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.12988v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Comparison of Sequential Ranked-Choice Voting and Single Transferable Vote",
+      "snippet": "The methods of single transferable vote (STV) and sequential ranked-choice voting (RCV) are different methods for electing a set of winners in multiwinner elections. STV is a classical voting method that has been widely used internationally for many years. By contrast, sequential RCV has rarely been used, and only recently has seen an increase in usage as several cities in Utah have adopted the method to elect city council members. We use Monte Carlo simulations and a large database of real-world ranked-choice elections to investigate the behavior of sequential RCV by comparing it to STV. Our ",
+      "full_text": "The methods of single transferable vote (STV) and sequential ranked-choice voting (RCV) are different methods for electing a set of winners in multiwinner elections. STV is a classical voting method that has been widely used internationally for many years. By contrast, sequential RCV has rarely been used, and only recently has seen an increase in usage as several cities in Utah have adopted the method to elect city council members. We use Monte Carlo simulations and a large database of real-world ranked-choice elections to investigate the behavior of sequential RCV by comparing it to STV. Our general finding is that sequential RCV often produces different winner sets than STV. Furthermore, sequential RCV is best understood as an excellence-based method which will not produce proportional results, often at the expense of minority interests.",
+      "url": "https://arxiv.org/abs/2306.17341v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "David McCune",
+        "Erin Martin",
+        "Grant Latina",
+        "Kaitlyn Simms"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-06-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2306.17341v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Noise Stability of Ranked Choice Voting",
+      "snippet": "We conjecture that Borda count is the ranked choice voting method that best preserves the outcome of an election with randomly corrupted votes, among all fair voting methods with small influences satisfying the Condorcet Loser Criterion. This conjecture is an adaptation of the Plurality is Stablest Conjecture to the setting of ranked choice voting. Since the plurality function does not satisfy the Condorcet Loser Criterion, our new conjecture is not directly related to the Plurality is Stablest Conjecture. Nevertheless, we show that the Plurality is Stablest Conjecture implies our new Borda co",
+      "full_text": "We conjecture that Borda count is the ranked choice voting method that best preserves the outcome of an election with randomly corrupted votes, among all fair voting methods with small influences satisfying the Condorcet Loser Criterion. This conjecture is an adaptation of the Plurality is Stablest Conjecture to the setting of ranked choice voting. Since the plurality function does not satisfy the Condorcet Loser Criterion, our new conjecture is not directly related to the Plurality is Stablest Conjecture. Nevertheless, we show that the Plurality is Stablest Conjecture implies our new Borda count is Stablest conjecture. We therefore deduce that Borda count is stablest for elections with three candidates when the corrupted votes are nearly uncorrelated with the original votes. We also adapt a dimension reduction argument to this setting, showing that the optimal ranked choice voting method is \"low-dimensional.\" The Condorcet Loser Criterion asserts that a candidate must lose an election if each other candidate is preferred in head-to-head comparisons. Lastly, we discuss a variant of our conjecture with the Condorcet Winner Criterion as a constraint instead of the Condorcet Loser Criterion. In this case, we have no guess for the most stable ranked choice voting method.",
+      "url": "https://arxiv.org/abs/2209.11183v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Steven Heilman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.11183v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Moderating Effect of Instant Runoff Voting",
+      "snippet": "Instant runoff voting (IRV) has recently gained popularity as an alternative to plurality voting for political elections, with advocates claiming a range of advantages, including that it produces more moderate winners than plurality and could thus help address polarization. However, there is little theoretical backing for this claim, with existing evidence focused on case studies and simulations. In this work, we prove that IRV has a moderating effect relative to plurality voting in a precise sense, developed in a 1-dimensional Euclidean model of voter preferences. We develop a theory of exclu",
+      "full_text": "Instant runoff voting (IRV) has recently gained popularity as an alternative to plurality voting for political elections, with advocates claiming a range of advantages, including that it produces more moderate winners than plurality and could thus help address polarization. However, there is little theoretical backing for this claim, with existing evidence focused on case studies and simulations. In this work, we prove that IRV has a moderating effect relative to plurality voting in a precise sense, developed in a 1-dimensional Euclidean model of voter preferences. We develop a theory of exclusion zones, derived from properties of the voter distribution, which serve to show how moderate and extreme candidates interact during IRV vote tabulation. The theory allows us to prove that if voters are symmetrically distributed and not too concentrated at the extremes, IRV cannot elect an extreme candidate over a moderate. In contrast, we show plurality can and validate our results computationally. Our methods provide new frameworks for the analysis of voting systems, deriving exact winner distributions geometrically and establishing a connection between plurality voting and stick-breaking processes.",
+      "url": "https://arxiv.org/abs/2303.09734v6",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kiran Tomlinson",
+        "Johan Ugander",
+        "Jon Kleinberg"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.09734v6",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A TESS Dress Rehearsal: Planetary Candidates and Variables from K2 Campaign 17",
+      "snippet": "We produce light curves for all ~34,000 targets observed with K2 in Campaign 17 (C17), identifying 34 planet candidates, 184 eclipsing binaries, and 222 other periodic variables. The location of the C17 field means follow-up can begin immediately now that the campaign has concluded and interesting targets have been identified. The C17 field has a large overlap with C6, so this latest campaign also offers a rare opportunity to study a large number of targets already observed in a previous K2 campaign. The timing of the C17 data release, shortly before science operations begin with the Transitin",
+      "full_text": "We produce light curves for all ~34,000 targets observed with K2 in Campaign 17 (C17), identifying 34 planet candidates, 184 eclipsing binaries, and 222 other periodic variables. The location of the C17 field means follow-up can begin immediately now that the campaign has concluded and interesting targets have been identified. The C17 field has a large overlap with C6, so this latest campaign also offers a rare opportunity to study a large number of targets already observed in a previous K2 campaign. The timing of the C17 data release, shortly before science operations begin with the Transiting Exoplanet Survey Satellite (TESS), also lets us exercise some of the tools and methods developed for identification and dissemination of planet candidates from TESS. We find excellent agreement between these results and those identified using only K2-based tools. Among our planet candidates are several planet candidates with sizes < 4 R_E and orbiting stars with KepMag < 10 (indicating good RV targets of the sort TESS hopes to find) and a Jupiter-sized single-transit event around a star already hosting a 6 d planet candidate.",
+      "url": "https://arxiv.org/abs/1806.03127v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ian J. M. Crossfield",
+        "Natalia Guerrero",
+        "Trevor David",
+        "Samuel N. Quinn",
+        "Adina D. Feinstein",
+        "Chelsea Huang",
+        "Liang Yu",
+        "Karen A. Collins",
+        "Benjamin J. Fulton",
+        "Bjoern Benneke",
+        "Merrin Peterson",
+        "Allyson Bieryla",
+        "Joshua E. Schlieder",
+        "Molly R. Kosiarek",
+        "Makennah Bristow",
+        "Elisabeth Newton",
+        "Megan Bedell",
+        "David W. Latham",
+        "Jessie L. Christiansen",
+        "Gilbert A. Esquerdo",
+        "Perry Berlind",
+        "Michael L. Calkins",
+        "Avi Shporer",
+        "Jennifer Burt",
+        "Sarah Ballard",
+        "Joseph E. Rodriguez",
+        "Nicholas Mehrle",
+        "Sara Seager",
+        "Jason Dittmann",
+        "David Berardo",
+        "Lizhou Sha",
+        "Zahra Essack",
+        "Zhuchang Zhan",
+        "Martin Owens",
+        "Isabel Kain",
+        "John H. Livingston",
+        "Erik A. Petigura",
+        "Courtney D. Dressing",
+        "Erica J. Gonzales",
+        "Howard Isaacson",
+        "Andrew W. Howard"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-06-08",
+      "doi": "10.3847/1538-4365/aae155",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.03127v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Winner Voting with Approval Preferences",
+      "snippet": "Multi-winner voting is the process of selecting a fixed-size set of representative candidates based on voters' preferences. It occurs in applications ranging from politics (parliamentary elections) to the design of modern computer applications (collaborative filtering, dynamic Q&A platforms, diversifying search results). All these applications share the problem of identifying a representative subset of alternatives -- and the study of multi-winner voting is the principled analysis of this task. This book provides a thorough and in-depth look at multi-winner voting based on approval preferences",
+      "full_text": "Multi-winner voting is the process of selecting a fixed-size set of representative candidates based on voters' preferences. It occurs in applications ranging from politics (parliamentary elections) to the design of modern computer applications (collaborative filtering, dynamic Q&A platforms, diversifying search results). All these applications share the problem of identifying a representative subset of alternatives -- and the study of multi-winner voting is the principled analysis of this task. This book provides a thorough and in-depth look at multi-winner voting based on approval preferences. One speaks of approval preferences if voters express their preferences by providing a set of candidates they approve. Approval preferences thus separate candidates in approved and disapproved ones, a simple, binary classification. The corresponding multi-winner voting rules are called approval-based committee (ABC) rules. Due to the simplicity of approval preferences, ABC rules are widely suitable for practical use. Recent years have seen a rising interest in ABC voting. While multi-winner voting has been originally a topic studied by economists and political scientists, a significant share of recent progress has occurred in the field of computational social choice. This discipline is situated in the intersection of artificial intelligence, computer science, economics, and (to a lesser degree) political science, combining insights and methods from these distinct fields. The goal of this book is to present fundamental concepts and results for ABC voting and to discuss the recent advances in computational social choice. The main focus is on axiomatic analysis, algorithmic results, and relevant applications.",
+      "url": "https://arxiv.org/abs/2007.01795v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Lackner",
+        "Piotr Skowron"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-03",
+      "doi": "10.1007/978-3-031-09016-5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.01795v5",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Examination of Ranked Choice Voting in the United States, 2004-2022",
+      "snippet": "From the perspective of social choice theory, ranked-choice voting (RCV) is known to have many flaws. RCV can fail to elect a Condorcet winner and is susceptible to monotonicity paradoxes and the spoiler effect, for example. We use a database of 182 American ranked-choice elections for political office from the years 2004-2022 to investigate empirically how frequently RCV's deficiencies manifest in practice. Our general finding is that RCV's weaknesses are rarely observed in real-world elections, with the exception that ballot exhaustion frequently causes majoritarian failures.",
+      "full_text": "From the perspective of social choice theory, ranked-choice voting (RCV) is known to have many flaws. RCV can fail to elect a Condorcet winner and is susceptible to monotonicity paradoxes and the spoiler effect, for example. We use a database of 182 American ranked-choice elections for political office from the years 2004-2022 to investigate empirically how frequently RCV's deficiencies manifest in practice. Our general finding is that RCV's weaknesses are rarely observed in real-world elections, with the exception that ballot exhaustion frequently causes majoritarian failures.",
+      "url": "https://arxiv.org/abs/2301.12075v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Adam Graham-Squire",
+        "David McCune"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.12075v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:19:30+0100"
+}

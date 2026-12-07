@@ -1,0 +1,2315 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_econ_shrinking_packages",
+  "path": "scientific_evidence",
+  "category": "economics",
+  "description": "",
+  "query_raw": "@[tool:evidence] Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation?",
+  "query_clean": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation?",
+  "retrieval_query": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation?",
+  "standalone_question": "Shrinkflation and its effect on consumers and measured inflation",
+  "gold_subject": "shrinkflation",
+  "gold_facet": "consumer perception and inflation impact",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:59+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "repec": 3,
+    "world_bank": 3,
+    "oecd": 3,
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "repec": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation",
+      "world_bank": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation",
+      "oecd": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation",
+      "openalex": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation",
+      "crossref": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation",
+      "arxiv": "Is there solid research showing that companies quietly shrinking package sizes instead of raising prices actually fools shoppers, and how much does it add to real inflation"
+    },
+    "standalone": {
+      "repec": "Shrinkflation and its effect on consumers and measured inflation",
+      "world_bank": "Shrinkflation and its effect on consumers and measured inflation",
+      "oecd": "Shrinkflation and its effect on consumers and measured inflation",
+      "openalex": "Shrinkflation and its effect on consumers and measured inflation",
+      "crossref": "Shrinkflation and its effect on consumers and measured inflation",
+      "arxiv": "Shrinkflation and its effect on consumers and measured inflation"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "repec": 177.3,
+      "world_bank": 94.5,
+      "oecd": 98.4,
+      "openalex": 839.2,
+      "crossref": 25418.4,
+      "arxiv": 2615.1
+    },
+    "standalone": {
+      "repec": 163.1,
+      "world_bank": 95.1,
+      "oecd": 101.4,
+      "openalex": 723.8,
+      "crossref": 3975.4,
+      "arxiv": 925.8
+    }
+  },
+  "gold_route_discipline": "economics",
+  "candidates": [
+    {
+      "title": "3.0.Rate75-25 — Rate 75/25",
+      "snippet": "The decile dispersion ratio presents the ratio of the average income of the richest 25 percent by that of the poorest 25 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "full_text": "The decile dispersion ratio presents the ratio of the average income of the richest 25 percent by that of the poorest 25 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "url": "https://data.worldbank.org/indicator/3.0.Rate75-25",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Rate75-25",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Rate90-10 — Rate 90/10",
+      "snippet": "The decile dispersion ratio presents the ratio of the average income of the richest 10 percent by that of the poorest 10 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "full_text": "The decile dispersion ratio presents the ratio of the average income of the richest 10 percent by that of the poorest 10 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "url": "https://data.worldbank.org/indicator/3.0.Rate90-10",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Rate90-10",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.TheilInd1 — Theil Index, GE(1)",
+      "snippet": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "full_text": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "url": "https://data.worldbank.org/indicator/3.0.TheilInd1",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.TheilInd1",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.1.TheilInd1 — Theil Index, GE(1), Rural",
+      "snippet": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "full_text": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "url": "https://data.worldbank.org/indicator/3.1.TheilInd1",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.1.TheilInd1",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.2.TheilInd1 — Theil Index, GE(1),Urban",
+      "snippet": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "full_text": "The Theil index is part of a larger family of measures referred to as the General Entropy class. Compared to the Gini index, it has the advantage of being additive across different subgroups or regions in the country. However, it does not have a straightforward representation and lacks the appealing interpretation of the Gini coefficient.",
+      "url": "https://data.worldbank.org/indicator/3.2.TheilInd1",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.2.TheilInd1",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.GenEnt-1 — Generalized Entrophy, GE(-1)",
+      "snippet": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "full_text": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "url": "https://data.worldbank.org/indicator/3.0.GenEnt-1",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.GenEnt-1",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.GenEnt2 — Generalized Entrophy, GE(2)",
+      "snippet": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "full_text": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "url": "https://data.worldbank.org/indicator/3.0.GenEnt2",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.GenEnt2",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Gini_nozero — Gini Coefficient (No Zero Income)",
+      "snippet": "The Gini coefficient is most common measure of inequality. It is based on the Lorenz curve, a cumulative frequency curve that compares the distribution of a specific variable (in this case, income) with the uniform distribution that represents equality. The Gini coefficient is bounded by 0 (indicating perfect equality of income) and 1, which means complete inequality. This calculation does not includes observations of 0 income.",
+      "full_text": "The Gini coefficient is most common measure of inequality. It is based on the Lorenz curve, a cumulative frequency curve that compares the distribution of a specific variable (in this case, income) with the uniform distribution that represents equality. The Gini coefficient is bounded by 0 (indicating perfect equality of income) and 1, which means complete inequality. This calculation does not includes observations of 0 income.",
+      "url": "https://data.worldbank.org/indicator/3.0.Gini_nozero",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Gini_nozero",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_GVA_ROPI — Real gross value added by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real gross value added by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_GVA_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_GVA_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_GDP_ROPI — Real gross domestic product (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real gross domestic product (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_GDP_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_GDP_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_LPR_ROPI — Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_LPR_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_LPR_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_INS@DF_BSI — Balance sheet and income statement of insurance companies",
+      "snippet": "Balance sheet and income statement of insurance companies",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_INS@DF_BSI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DAF.CM,DSD_INS@DF_BSI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_INS@DF_NB_COMP — Insurance companies and employees",
+      "snippet": "Insurance companies and employees",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_INS@DF_NB_COMP&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DAF.CM,DSD_INS@DF_NB_COMP",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_INS@DF_UNDERWRITING — Premiums, claims and expenses of insurance companies",
+      "snippet": "Premiums, claims and expenses of insurance companies",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_INS@DF_UNDERWRITING&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DAF.CM,DSD_INS@DF_UNDERWRITING",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_AFDD_STAT_ANNEX@DF_TAB27 — Africa's Development Dynamics (AfDD) Table 27 - Origin and destination of added value",
+      "snippet": "Africa's Development Dynamics (AfDD) Table 27 - Origin and destination of added value",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_AFDD_STAT_ANNEX@DF_TAB27&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.EMEA,DSD_AFDD_STAT_ANNEX@DF_TAB27",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_EARNINGS@RMW — Real minimum wages at constant prices",
+      "snippet": "Real minimum wages at constant prices",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EARNINGS@RMW&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.SAE,DSD_EARNINGS@RMW",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Food production and energy: how will high gas prices affect the North Carolina food supply?",
+      "snippet": "The modern food production industry depends heavily on fossil fuels at all steps of the process to make food cheap, abundant and available. But prices for oil, natural gas and coal have been edging upward for the past few years. The continuous increase in energy prices has raised production costs across the industry, and businesses have begun to pass on the costs to the consumer. Some experts say that the food industry's reliance on cheap fossil fuels could eventually cripple the system. This series of articles examines the effect of higher energy prices on farming, processing, distribution, r",
+      "full_text": "The modern food production industry depends heavily on fossil fuels at all steps of the process to make food cheap, abundant and available. But prices for oil, natural gas and coal have been edging upward for the past few years. The continuous increase in energy prices has raised production costs across the industry, and businesses have begun to pass on the costs to the consumer. Some experts say that the food industry's reliance on cheap fossil fuels could eventually cripple the system. This series of articles examines the effect of higher energy prices on farming, processing, distribution, restaurants, retail and the purchasing decisions of consumers. It finds that individual farmers are the hardest hit so far and that it may be too early to say with certainly what will happen to the average consumer. Meanwhile, efforts are being made to lessen the reliance on fossil fuels by developing alternative energy sources",
+      "url": "https://openalex.org/W2952509500",
+      "_adapter": "openalex",
+      "authors": [
+        "Kyung Bok Cho"
+      ],
+      "venue": "Carolina Digital Repository (University of North Carolina at Chapel Hill)",
+      "publication_date": "2006",
+      "doi": "10.17615/z0dt-9p15",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "energy prices",
+        "fossil fuels",
+        "food production",
+        "agricultural production costs",
+        "food processing",
+        "food distribution",
+        "purchase decision",
+        "alternative energy",
+        "oil prices",
+        "Economics of Agriculture and Food Markets",
+        "Energy, Environment, Agriculture Analysis",
+        "Farm Economics and Agricultural Markets"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Non-cockfights : on doing/undoing gender in Shatila, Lebanon",
+      "snippet": "The thesis investigates the extent to which acting as a male provider remains an open avenue for coming of age and displaying gender belonging for the shabāb (lads) of the Shatila Palestinian Refugee Camp, in the southern suburbs of Beirut, Lebanon. The literature on Palestinians prior to 1948 suggests that a man would come of age by marrying at the appropriate age and bearing a son. For the Palestinian diaspora in Lebanon, and throughout the 1970s, acting as a fidāʾī (fighter) worked as an alternative mechanism for coming of age and displaying gender belonging. Accordingly, the central questi",
+      "full_text": "The thesis investigates the extent to which acting as a male provider remains an open avenue for coming of age and displaying gender belonging for the shabāb (lads) of the Shatila Palestinian Refugee Camp, in the southern suburbs of Beirut, Lebanon. The literature on Palestinians prior to 1948 suggests that a man would come of age by marrying at the appropriate age and bearing a son. For the Palestinian diaspora in Lebanon, and throughout the 1970s, acting as a fidāʾī (fighter) worked as an alternative mechanism for coming of age and displaying gender belonging. Accordingly, the central question of this thesis is how the shabāb today come of age and display their gender belonging, when on the one hand, Lebanese legislation, through forms of institutional violence, bars their free access to the labour market, forcing them to postpone marriage plans, and on the other hand, participation in the Palestinian Resistance Movement, at least in its military version, is not an option anymore. Through a plethora of investigative techniques – participant observation, questionnaires, focus groups, and open-ended interviews – I have registered the differences between the fidāʾiyyīn and their offspring in their coming of age and gender display. While the fidāʾiyyīn bore pure agency – understood as resistance to domination – and displayed their maturity through the fight to return to their homeland, their offspring have a far more nuanced relation to Palestine and articulate their coming of age and gender belonging in different ways, such as building a house and getting married. Effectively, by observing how the shabāb do their gender, it is not only the full historicity and changeability in time and space of masculinity that come to the fore, but also the scholarly concepts of agency and gender that can be transformed and undone. The tendency in studies of the Middle East to define gender strictly in terms of power and relations of domination fails to grasp the experiences of those, like the Shatila shabāb, with very limited access to power. It is not that the shabāb are emasculated, but rather that defining agency only in terms of resistance to domination and gender in terms of relations of power alone is rather restrictive. Throughout my fieldwork, I have also become acutely aware of anti-state forces at play in Shatila. Accordingly, this study portrays the (dangerous) liaisons between gender and agency as concepts and state machines. Thus, I reflect on what happens to gender (and agency) when state effects organizing and attempting to solidify a sex-gender system at the local level are of limited purchase. Ultimately, this ethnography points to an economics, a politics, a citizenship and sexes-and-genders of another kind, beyond the state.",
+      "url": "https://openalex.org/W1531493676",
+      "_adapter": "openalex",
+      "authors": [
+        "Gustavo Baptista Barbosa"
+      ],
+      "venue": "London School of Economics and Political Science Theses Online (London School of Economics and Political Science)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "coming of age",
+        "masculinity",
+        "Palestinian refugees",
+        "Palestinian resistance movements",
+        "agency",
+        "state violence",
+        "institutional violence",
+        "marriage",
+        "labor market access",
+        "gender and the state",
+        "1970s",
+        "1980s",
+        "Gender and Feminist Studies",
+        "Jewish and Middle Eastern Studies",
+        "Gender Roles and Identity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Language landscapes: The ESL teacher's guide to how English works",
+      "snippet": "Language isn't a list to memorize; it's a landscape to explore. A good field naturalist doesn't just name things but watches how they behave, where they cluster, why they vary. This book asks you to read English the same way: attending to what speakers actually do, not what rule books say they should. The framework is \\textit{The Cambridge Grammar of the English Language}, simplified for accessibility but never dumbed down. The chapters move from sounds and words through phrases, clauses, and discourse, with clear examples from English set alongside snapshots from other languages. Each chapter",
+      "full_text": "Language isn't a list to memorize; it's a landscape to explore. A good field naturalist doesn't just name things but watches how they behave, where they cluster, why they vary. This book asks you to read English the same way: attending to what speakers actually do, not what rule books say they should. The framework is \\textit{The Cambridge Grammar of the English Language}, simplified for accessibility but never dumbed down. The chapters move from sounds and words through phrases, clauses, and discourse, with clear examples from English set alongside snapshots from other languages. Each chapter models the same move: observe a pattern, test it against evidence, notice where it breaks down, and ask what the breakdown tells you. By the end, you'll have a working grammar that earns its claims~-- one you can use to evaluate textbooks, explain why a learner's sentence doesn't quite work, and defend your explanations when challenged. Whether you're in pre-service training or already in the classroom, the payoff is the same: you stop relying on rules you can't justify and start seeing the system for yourself.",
+      "url": "https://openalex.org/W7168171243",
+      "_adapter": "openalex",
+      "authors": [
+        "Brett Reynolds"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.20612112",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "English grammar",
+        "English as a second language",
+        "grammar instruction",
+        "Cambridge Grammar of the English Language",
+        "language variation",
+        "phraseology",
+        "discourse",
+        "initial teacher education",
+        "EFL/ESL Teaching and Learning",
+        "Syntax, Semantics, Linguistic Variation",
+        "Linguistics and Language Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Tesla as a Global Competitor: Strategic Control in the EV Transition",
+      "snippet": "In this paper, we assess the implications of Elon Musk’s strategic control over Tesla, the pioneering company that has become central to the electric-vehicle transition. We document how, as Tesla’s CEO for 16 years, Musk has exercised strategic control to direct the transformation of the company from an uncertain startup to a global leader. Now that Tesla is profitable corporate predators (aka hedge-fund activists) may challenge Musk’s strategic control—a possibility of which the CEO is well aware. To retain his control over Tesla as a publicly listed company, Musk depends on holding a suffici",
+      "full_text": "In this paper, we assess the implications of Elon Musk’s strategic control over Tesla, the pioneering company that has become central to the electric-vehicle transition. We document how, as Tesla’s CEO for 16 years, Musk has exercised strategic control to direct the transformation of the company from an uncertain startup to a global leader. Now that Tesla is profitable corporate predators (aka hedge-fund activists) may challenge Musk’s strategic control—a possibility of which the CEO is well aware. To retain his control over Tesla as a publicly listed company, Musk depends on holding a sufficient proportion of Tesla’s shares outstanding to possess the voting power to fend off predatory value extractors. In addition to accumulating Tesla shares by investing $291.2 million at early stages of the company’s evolution, Musk has relied upon massive stock-option grants from the Tesla board, under the guise of “compensation”, in 2009, 2012, and 2018, to boost his shareholding and, with it, his voting power. Hence the Delaware Court of Chancery’s decision in January 2024 to rescind Musk’s 2018 stock-option package—by far the largest ever granted to a corporate executive—poses a threat to Musk’s strategic control at Tesla. As the “Technoking” of Tesla strategizes to maintain his control over the company’s decision-making, anyone concerned with the role that Tesla will play in the evolving EV transition should be asking how CEO Musk might use, or abuse, his powerful position.",
+      "url": "https://openalex.org/W4402516073",
+      "_adapter": "openalex",
+      "authors": [
+        "Matt Hopkins",
+        "William H. Lazonick"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.36687/inetwp225",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Tesla",
+        "Elon Musk",
+        "strategic control",
+        "electric vehicle transition",
+        "corporate governance",
+        "stock options",
+        "executive compensation",
+        "Delaware Court of Chancery",
+        "hedge fund activism",
+        "voting power",
+        "stock ownership",
+        "Corporate Finance and Governance",
+        "Organizational Management and Leadership",
+        "Political Influence and Corporate Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploring financial and investment strategies as foundational pillars of successful African economies : a case study of Namibia",
+      "snippet": "This research outlines that amidst the raging debates, Africa is at the receiving end of the effects of ill-crafted financial and investment strategies of their own making. The major research problem is that African economies lose a lot of investment opportunities through lost investor confidence caused by political polarisation, weakening currency value and ignoring the resources available within the economy. The main aim of the research was to explore how financial and investment strategies can be used to improve African economies to be successful. The goal was to see how financial and inves",
+      "full_text": "This research outlines that amidst the raging debates, Africa is at the receiving end of the effects of ill-crafted financial and investment strategies of their own making. The major research problem is that African economies lose a lot of investment opportunities through lost investor confidence caused by political polarisation, weakening currency value and ignoring the resources available within the economy. The main aim of the research was to explore how financial and investment strategies can be used to improve African economies to be successful. The goal was to see how financial and investment strategy can be harnessed to achieve successful African economies through examining the effect of such strategies on the economy and comparing performance of Namibian economy against others as well as the impact of joining the rand monetary union and politics. The research adopted a mixed research methodology on data from eight countries out of the total population of fifty four African countries in various income levels. The sample size was two hundred (200) participants and one hundred and fifty (150) responded to the research instrument(s). The major findings revealed that financial and investment strategies revolving around the available resources are the bedrock upon which successful African economies hinge on, hence, there is need to tap into untapped resources and engage in massive beneficiation in pursuit of economic growth and development agenda. Practical and managerial implications of this research show the need of developing financial and investment strategies revolving around economy’s resources so as to tap into significant incomes and investment opportunities wrapped in them. The major contribution of this research is a thrust on beneficiation and value engineering along the resources exploitation value chain as most African literature has provided little scope on the importance of this process and its impact on financial and investment growth in Africa.",
+      "url": "https://openalex.org/W4282542684",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas Mutsvene"
+      ],
+      "venue": "DUT Open Scholar (Durban University of Technology)",
+      "publication_date": "2018",
+      "doi": "10.51415/10321/3321",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "financial strategy",
+        "investment strategy",
+        "African economies",
+        "Namibia",
+        "political polarization",
+        "currency depreciation",
+        "investor confidence",
+        "resource-based development",
+        "beneficiation",
+        "value engineering",
+        "monetary union",
+        "economic growth",
+        "Natural Resources and Economic Development",
+        "Economic Growth and Development",
+        "Global Economic and Social Development"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Fabulous Future? : America and the World in 2040",
+      "snippet": "Will the future be one of economic expansion, greater tolerance, liberating inventions, and longer, happier lives? Or do we face stagnation, declining quality of life, and a technologically enhanced totalitarianism worse than any yet seen? The Fabulous Future? draws its inspiration from a more optimistic time, and tome, The Fabulous Future: America in 1980, in which Fortune magazine celebrated its anniversary by publishing the predictions of thought leaders of its time. In the present volume, the world’s leading specialists project developments in their areas of expertise, from religion and th",
+      "full_text": "Will the future be one of economic expansion, greater tolerance, liberating inventions, and longer, happier lives? Or do we face stagnation, declining quality of life, and a technologically enhanced totalitarianism worse than any yet seen? The Fabulous Future? draws its inspiration from a more optimistic time, and tome, The Fabulous Future: America in 1980, in which Fortune magazine celebrated its anniversary by publishing the predictions of thought leaders of its time. In the present volume, the world’s leading specialists project developments in their areas of expertise, from religion and the media to the environment and nanotechnology. Will we be happier, and what does happiness have to do with our economic future? Where is higher education heading and how should it develop? And what is the future of prediction itself? These exciting essays provoke sharper questions, reflect unexpectedly on one another, and testify to our present anxieties about the surprising world to come.",
+      "url": "https://openalex.org/W2588868647",
+      "_adapter": "openalex",
+      "authors": [
+        "Gary Morson",
+        "Morton Owen Schapiro"
+      ],
+      "venue": "Northwestern University Press eBooks",
+      "publication_date": "2015",
+      "doi": "10.26530/oapen_628771",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "future of the United States",
+        "future of the world",
+        "economic forecasting",
+        "quality of life",
+        "happiness",
+        "religion",
+        "media",
+        "environment",
+        "nanotechnology",
+        "higher education",
+        "optimism and pessimism",
+        "Information Society and Technology Trends",
+        "Global History, Politics, and Ideology",
+        "Scientific Research and Philosophical Inquiry"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Community News Service of the 62nd Montana Legislature",
+      "snippet": "This is my news coverage of one of the strangest and most divisive sessions of the Montana Legislature in the past 30 years. In essence, a Republican-controlled Legislature with a faction of far-right conservatives pitted their agenda of shrinking government and expanding states' rights against the will of Democratic Gov. Brian Schweitzer, the most popular politician in the state at the time. In November, 2010, the GOP harnessed a wave of anti-federal government and anti-Democratic Party sentiment to win a historic, 68-32 majority in the Montana House of Representatives and gain another seat i",
+      "full_text": "This is my news coverage of one of the strangest and most divisive sessions of the Montana Legislature in the past 30 years. In essence, a Republican-controlled Legislature with a faction of far-right conservatives pitted their agenda of shrinking government and expanding states' rights against the will of Democratic Gov. Brian Schweitzer, the most popular politician in the state at the time. In November, 2010, the GOP harnessed a wave of anti-federal government and anti-Democratic Party sentiment to win a historic, 68-32 majority in the Montana House of Representatives and gain another seat in the Montana Senate to give it a 28-22 lead. But as much as Republican leadership tried to deny it at the outset of the session, their party was divided between more seasoned lawmakers who knew compromise was part of the game and a handful of outspoken first-termer, Tea Party politicians who wanted to nullify federal law and legislate social conservatism. After a lot of bad noise that garnered national T.V. time for a few GOP lawmakers and provided enough fodder for political cartoons to line birdcages until the 2013 session, Schweitzer got most of what he wanted. The state spending plan was a little less than he originally proposed, but none of the social measures to limit abortion went through, very few of the bills to expand gun rights made it, and none of the nullification business lived to be law. These are the stories I wrote about their battle.",
+      "url": "https://openalex.org/W781645005",
+      "_adapter": "openalex",
+      "authors": [
+        "Cody Bloomsburg"
+      ],
+      "venue": "ScholarWorks at University of Montana",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Montana Legislature",
+        "Republican Party",
+        "Tea Party movement",
+        "state budget",
+        "states' rights",
+        "nullification",
+        "abortion restrictions",
+        "right to bear arms",
+        "social conservatism",
+        "legislative politics",
+        "2010 elections",
+        "Electoral Systems and Political Participation",
+        "American Political and Social Dynamics",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cognitive Hacking and the Evolution of Semantic Attacks: Psychological Mechanisms, AI-Driven Tools, and Countermeasures in Contemporary Information Security: A Comprehensive Literature Review",
+      "snippet": "This literature review synthesizes the growing body of scholarship on cognitive hacking, a form of cyberattack that targets human perception and decision-making rather than technical infrastructure. Cognitive hacking sits squarely within Libicki’s framework of semantic attack, and countermeasures against such attacks are expected to constitute an important area of research in the science of intelligence and security informatics (Thompson, 2004). Drawing on foundational works originating from the Semantic Hacking Project, contemporary studies in behavioral cybersecurity, and recent empirical sc",
+      "full_text": "This literature review synthesizes the growing body of scholarship on cognitive hacking, a form of cyberattack that targets human perception and decision-making rather than technical infrastructure. Cognitive hacking sits squarely within Libicki’s framework of semantic attack, and countermeasures against such attacks are expected to constitute an important area of research in the science of intelligence and security informatics (Thompson, 2004). Drawing on foundational works originating from the Semantic Hacking Project, contemporary studies in behavioral cybersecurity, and recent empirical scholarship on artificial intelligence (AI)–driven disinformation, this review identifies four overarching themes: the definition and taxonomy of cognitive attacks; the psychological mechanisms underlying cognitive exploitation; the technological tools that amplify such attacks; and the countermeasures available to researchers and practitioners. Recent experimental evidence indicates that generative AI systems now produce disinformation that is more compelling than human-written content (Spitale et al., 2023) and can out-persuade human interlocutors when supplied with minimal personal information about their targets (Salvi et al., 2025). With generative AI enabling faster, cheaper, and more convincing tailored disinformation, scholars and policymakers are urgently seeking coordinated ways to regulate and mitigate the impact of deepfakes (Romanishyn et al., 2025). At the same time, meta-analytic and experimental work on psychological inoculation demonstrates that resilience to manipulation can be cultivated at scale (Roozenbeek et al., 2022; van der Linden, 2022). The review identifies significant research gaps, particularly at the intersection of generative AI and cognitive resilience, and concludes that a multidisciplinary approach integrating cognitive psychology, security informatics, and public policy is essential for developing robust defenses.",
+      "url": "https://openalex.org/W7167741398",
+      "_adapter": "openalex",
+      "authors": [
+        "Safran Safar Almakaty"
+      ],
+      "venue": "Preprints.org",
+      "publication_date": "2026",
+      "doi": "10.20944/preprints202607.0338.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "semantic attacks",
+        "deepfakes",
+        "psychological inoculation",
+        "cognitive resilience",
+        "manipulation",
+        "human decision-making",
+        "countermeasures",
+        "information security",
+        "Misinformation and Its Impacts",
+        "Information and Cyber Security",
+        "Spam and Phishing Detection"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
+      "snippet": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "full_text": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "url": "https://data.worldbank.org/indicator/1.1_YOUTH.LITERACY.RATE",
+      "_adapter": "world_bank",
+      "authors": [
+        "Source of information: UNESCO Institute for Statistics (www.uis.unesco.org). Please refer to its website for country-specific details on the specific national data sources and method used."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.1_YOUTH.LITERACY.RATE",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Cel — HOI: Mobile Phone",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Cel",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Cel",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Ele — HOI: Electricity",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Ele",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Ele",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.FPS — HOI: Finished Primary School",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.FPS",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.FPS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Int — HOI: Internet",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Int",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Int",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.all — HOI: Mathematics Proficiency Level 2",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.all",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.all",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.prv — HOI: Mathematics Proficiency Level 2, Private schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.prv",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.prv",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.pub — HOI: Mathematics Proficiency Level 2, Public schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.pub",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.pub",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCUB — Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCUB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCUB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_FUA_TERR@DF_LAU — Local administrative units - Cities and FUAs",
+      "snippet": "Local administrative units - Cities and FUAs",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_FUA_TERR@DF_LAU&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_FUA_TERR@DF_LAU",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_CBCR@DF_CBCRIII — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
+      "snippet": "Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_CBCR@DF_CBCRIII&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_CBCR@DF_CBCRIII",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_CBCR@DF_CBCRIV — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
+      "snippet": "Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_CBCR@DF_CBCRIV&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_CBCR@DF_CBCRIV",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_NECR@DF_NECRSREVFOR — Revenue forgone and net effective carbon rates",
+      "snippet": "Revenue forgone and net effective carbon rates",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NECR@DF_NECRSREVFOR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_NECR@DF_NECRSREVFOR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_DAC2@DF_DAC2B — DAC2B: Other official flows (OOF) and export credits",
+      "snippet": "DAC2B: Other official flows (OOF) and export credits",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_DAC2@DF_DAC2B&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DCD.FSD,DSD_DAC2@DF_DAC2B",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCSA — Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCSA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCSA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_SOCX_AGG@DF_PUB_DIS_SIC — Public expenditure on disability and sickness cash benefits in % GDP",
+      "snippet": "Public expenditure on disability and sickness cash benefits in % GDP",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_SOCX_AGG@DF_PUB_DIS_SIC&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.SPD,DSD_SOCX_AGG@DF_PUB_DIS_SIC",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Assessing Consumers' Perception of Shrinkflation in Nigeria and its Implication for Sustainable Development",
+      "snippet": "We live in a society where people pay more to get less for most of theconsumables, this has had a major impact on household poverty in Nigeria inrecent times where you have to pay more to still get a lower quantity of anitem. The study assessed the perception of consumers towards shrinkflationin Nigeria. Two research questions guided the study, (a) to know if theconcept of shrinkflation exists in Nigeria and (b) to know if age and jobstatus will affect their perception of shrinkflation. The study selected N=330adults from Lagos Central Senatorial District of Lagos state. The participantswere a",
+      "full_text": "We live in a society where people pay more to get less for most of theconsumables, this has had a major impact on household poverty in Nigeria inrecent times where you have to pay more to still get a lower quantity of anitem. The study assessed the perception of consumers towards shrinkflationin Nigeria. Two research questions guided the study, (a) to know if theconcept of shrinkflation exists in Nigeria and (b) to know if age and jobstatus will affect their perception of shrinkflation. The study selected N=330adults from Lagos Central Senatorial District of Lagos state. The participantswere all adults in schools, formal sector, and informal sectors in Lagos. Thestudy used already standardized Shrinkflation Awareness Scale by Mbewu toexplore the variables. The data collected was analyzed with SPSS v29, withdescriptive and inferential statistics. The descriptive statistics showed thatpeople are aware of the downsizing of consumables and a large numberagreed that it is a deceptive business practice to cheat the consumers. Thedemographic variables were not significant thus implying that all ages and allthe sectors are feeling the effects of shrinkflation. The study concluded thatthe effect of the inflation that is currently affecting Nigeria is affecting andincreasing poverty level because the cost of items is increasing yet thequantity is also reducing. The study recommended that the governmentshould ensure that regulatory agencies play their roles in supervising theactivities of the manufacturers to promote the development of Nigeria.",
+      "url": "https://openalex.org/W4406470857",
+      "_adapter": "openalex",
+      "authors": [
+        "Gbenusola Akinwale",
+        "Victor Ojakorotu"
+      ],
+      "venue": "Journal of Sustainable Development Law and Policy (The)",
+      "publication_date": "2025",
+      "doi": "10.4314/jsdlp.v16i1.6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shrinkflation",
+        "consumer perception",
+        "household poverty",
+        "inflation",
+        "consumer awareness",
+        "Lagos",
+        "Nigeria",
+        "sustainable development",
+        "consumer protection regulation",
+        "Consumer Market Behavior and Pricing",
+        "Consumer behavior in food and health",
+        "Economics of Agriculture and Food Markets"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CONSUMER RESPONSES TO SHRINKFLATION IN THE FMCG SECTOR: A SYSTEMATIC LITERATURE REVIEW",
+      "snippet": "Purpose: Shrinkflation, defined as the stealth reduction in product volume at a constant or increased price, has become a common price adjustment strategy for companies to combat inflation in the fast-moving consumer goods (FMCG) market, but the evidence of its impact on consumers is scattered by methods, contexts and constructs. This study provides a systematic review of the empirical and conceptual works on the consumer responses to shrinkflation and package downsizing, putting special emphasis on perceived value, ethics, brand trust and brand switching.Design/methodology/approach: The Prefe",
+      "full_text": "Purpose: Shrinkflation, defined as the stealth reduction in product volume at a constant or increased price, has become a common price adjustment strategy for companies to combat inflation in the fast-moving consumer goods (FMCG) market, but the evidence of its impact on consumers is scattered by methods, contexts and constructs. This study provides a systematic review of the empirical and conceptual works on the consumer responses to shrinkflation and package downsizing, putting special emphasis on perceived value, ethics, brand trust and brand switching.Design/methodology/approach: The Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA 2020) guidelines were chosen to conduct a systematic review. Peer-reviewed and reputable studies were selected based on the use of major databases, followed by screening of studies based on pre-defined eligibility criteria and then the results were synthesized narratively and thematically. A total of 23 studies were found from 2004 to 2025 that met the inclusion criteria and were charted on context, method, focal constructs and findings. Findings: The synthesis resulted in six themes: awareness and detection of shrinkflation, perceived value and price (un)fairness, ethical assessment of shrinkflating, loss of brand trust, consequences of brand loyalty and brand switching, and transparency and communication as a remedy. Even though some of the studies focus on some of these other areas, the findings regarding covert downsizing are consistently reported as unfair and deceptive, a decrease in perceived value, a decrease in trust, an increase in switching intention, and how disclosed downsizing and transparency can counteract these effects. Cross-sectional surveys are used extensively in the literature and there is limited use of trust as a mediation mechanism and detection capability as a construct.Originality/value: The review brings together a disjointed space, uses an experience map of the methods and gaps, and recommends an agenda that is integrative and focuses on brand trust as the primary driver that relates shrinkflation perception to switching behaviour for emerging markets like India.",
+      "url": "https://openalex.org/W7164557101",
+      "_adapter": "openalex",
+      "authors": [
+        "Monika Bansal",
+        "Nameeta Garg"
+      ],
+      "venue": "ShodhPrabandhan Journal of Management Studies",
+      "publication_date": "2026",
+      "doi": "10.29121/shodhprabandhan.v3.i1.2026.93",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shrinkflation",
+        "consumer response",
+        "fast-moving consumer goods",
+        "perceived value",
+        "price fairness",
+        "consumer ethics",
+        "brand trust",
+        "brand switching",
+        "brand loyalty",
+        "transparency",
+        "deception",
+        "inflation",
+        "emerging markets",
+        "Consumer Market Behavior and Pricing",
+        "Consumer Packaging Perceptions and Trends",
+        "Consumer Behavior in Brand Consumption and Identification"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortcuts to Profit: Investigating the Economics of Shrinkflation And Skimpflation",
+      "snippet": "This research explores shrinkflation and skimpflation, where companies reduce product sizes or quality while maintaining prices, in response to inflation. It examines real-life cases from brands such as Parle G, Doritos, Gatorade, Toblerone, and Snickers, demonstrating how businesses adjust to rising costs without explicit price increases. The economic rationale is analyzed, highlighting studies that show consumers are more sensitive to price changes than to size reductions. Behavioral economics concepts, such as loss aversion and the silver lining effect, are used to explain consumer reaction",
+      "full_text": "This research explores shrinkflation and skimpflation, where companies reduce product sizes or quality while maintaining prices, in response to inflation. It examines real-life cases from brands such as Parle G, Doritos, Gatorade, Toblerone, and Snickers, demonstrating how businesses adjust to rising costs without explicit price increases. The economic rationale is analyzed, highlighting studies that show consumers are more sensitive to price changes than to size reductions. Behavioral economics concepts, such as loss aversion and the silver lining effect, are used to explain consumer reactions to shrinkflation. A case study on PepsiCo illustrates how corporations employ these strategies, despite rising revenues, prompting scrutiny from policymakers, including the U.S. Senate. The paper also discusses policy responses from countries like South Korea and France, which impose penalties on companies that fail to notify consumers about product size changes. An analysis of consumer behavior reveals a growing preference for quality over price, with many opposing shrinkflation tactics. The paper concludes by emphasizing the importance of consumer awareness and smarter purchasing decisions in an environment where shrinkflation is increasingly prevalent.",
+      "url": "https://openalex.org/W7223359871",
+      "_adapter": "openalex",
+      "authors": [
+        "Swarangi Sambhaji Yadav"
+      ],
+      "venue": "Journal of Economics Finance and Management Studies",
+      "publication_date": "2026",
+      "doi": "10.47191/jefms/v9-i10-36",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shrinkflation",
+        "inflation",
+        "consumer price sensitivity",
+        "loss aversion",
+        "consumer behavior",
+        "consumer policy",
+        "price-quality relationship",
+        "consumer awareness",
+        "PepsiCo",
+        "food and beverage industry",
+        "Consumer Market Behavior and Pricing",
+        "Merger and Competition Analysis",
+        "Consumer Behavior and Marketing Influence"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The When Prices Stay the Same, but Contents Shrink: Shrinkflation and Consumer Behavior",
+      "snippet": "Shrinkflation is the practice of reducing the quantity of a product while maintaining its price, has become a prevalent strategy for manufacturers to deal with escalating production expenses. This research explores consumer perceptions and behavior toward shrinkflation through a qualitative approach. Data was collected through semi-structured interviews with consumers of fast-moving consumer goods, aiming to understand their awareness, emotional responses, and decision-making processes regarding shrinkflation. The results reveal that many consumers initially overlook reductions in product size",
+      "full_text": "Shrinkflation is the practice of reducing the quantity of a product while maintaining its price, has become a prevalent strategy for manufacturers to deal with escalating production expenses. This research explores consumer perceptions and behavior toward shrinkflation through a qualitative approach. Data was collected through semi-structured interviews with consumers of fast-moving consumer goods, aiming to understand their awareness, emotional responses, and decision-making processes regarding shrinkflation. The results reveal that many consumers initially overlook reductions in product size, but once they realize the change, they experience feelings of distrust and dissatisfaction. Additionally, shrinkflation impacts brand loyalty, with several consumers showing a tendency to switch to alternative products or brands. This study highlights the importance of transparency and clear communication in maintaining consumer trust. It provides valuable insights for manufacturers and policymakers in developing strategies that address consumer concerns while promoting fair market practices",
+      "url": "https://openalex.org/W4412849020",
+      "_adapter": "openalex",
+      "authors": [
+        "Lemiyana Leman",
+        "Rina Maradona"
+      ],
+      "venue": "JURNAL AKUNTANSI EKONOMI dan MANAJEMEN BISNIS",
+      "publication_date": "2025",
+      "doi": "10.30871/jaemb.v13i1.9082",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shrinkflation",
+        "consumer behavior",
+        "consumer trust",
+        "brand loyalty",
+        "fast-moving consumer goods",
+        "customer dissatisfaction",
+        "brand switching",
+        "Consumer Market Behavior and Pricing",
+        "Consumer Behavior and Marketing Influence",
+        "Consumer Packaging Perceptions and Trends"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "\"To what extent has shrinkflation impacted consumer purchasing power and product value perception in the FMCG sector during recent inflationary periods?\"",
+      "snippet": "Shrinkflation, derived from the terms “shrink” and “inflation”, refers to the practice whereby firms reduce the size or quantity of a product while maintaining its original price, thereby transferring rising production costs to consumers without overt price increases. While not a novel phenomenon, shrinkflation has gained heightened relevance amid recent global inflationary pressures. In the aftermath of the COVID-19 pandemic, supply chain disruptions, labour shortages, and escalating input costs have intensified its prevalence, particularly within the fast-moving consumer goods (FMCG) sector.",
+      "full_text": "Shrinkflation, derived from the terms “shrink” and “inflation”, refers to the practice whereby firms reduce the size or quantity of a product while maintaining its original price, thereby transferring rising production costs to consumers without overt price increases. While not a novel phenomenon, shrinkflation has gained heightened relevance amid recent global inflationary pressures. In the aftermath of the COVID-19 pandemic, supply chain disruptions, labour shortages, and escalating input costs have intensified its prevalence, particularly within the fast-moving consumer goods (FMCG) sector. This study investigates the extent to which shrinkflation has influenced consumer purchasing power and perceptions of product value during recent inflationary periods. Anchored within the broader framework of inflationary economics, the research examines the underlying drivers of inflation and substantiates the analysis with statistical evidence and industry data on shrinkflation. The impacts on key economic agents, including consumers, producers, and policymakers are explored, with attention to both potential benefits and adverse consequences. Brand-specific case studies across diverse FMCG categories such as snacks, beverages, and hygiene products illustrate practical applications of shrinkflation strategies in contemporary markets. The methodology integrates qualitative and quantitative approaches, including literature reviews, consumer surveys, economic modelling, and statistical visualizations through charts and infographics. Findings underscore the magnitude and global reach of shrinkflation, revealing its implications for consumer welfare, corporate strategy, and economic policy. The paper concludes by addressing ethical considerations, outlining policy responses, and proposing measures that may enable consumers, businesses, and governments to mitigate the impact of this phenomenon.",
+      "url": "https://openalex.org/W4415479265",
+      "_adapter": "openalex",
+      "authors": [
+        "Krishavraj Gowani"
+      ],
+      "venue": "International Journal For Multidisciplinary Research",
+      "publication_date": "2025",
+      "doi": "10.36948/ijfmr.2025.v07i05.58076",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shrinkflation",
+        "consumer purchasing power",
+        "customer perceived value",
+        "fast-moving consumer goods",
+        "inflation",
+        "supply chain disruption",
+        "COVID-19 pandemic",
+        "consumer welfare",
+        "business strategy",
+        "economic policy response",
+        "ethical considerations",
+        "Consumer Market Behavior and Pricing",
+        "Economics of Agriculture and Food Markets",
+        "Consumer Packaging Perceptions and Trends"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "NEW INFLATION PHENOMENA FROM A BEHAVIORAL ECONOMICS PERSPECTIVE: A THEORETICAL MODELING APPROACH",
+      "snippet": "In the post-Covid-19 period, global inflation has surged due to suppressed demand, supply chain disruptions, rising costs, regional conflicts, and energy crises. What distinguishes this recent wave of inflation from previous episodes is its diverse and evolving nature. Emerging concepts such as greedflation, shrinkflation, and skimpflation, which have recently emerged in the literature and remain topical, have been observed across various countries and sectors. Drawing on insights from relevant studies, this paper brings together critiques of neoclassical assumptions with behavioral economics ",
+      "full_text": "In the post-Covid-19 period, global inflation has surged due to suppressed demand, supply chain disruptions, rising costs, regional conflicts, and energy crises. What distinguishes this recent wave of inflation from previous episodes is its diverse and evolving nature. Emerging concepts such as greedflation, shrinkflation, and skimpflation, which have recently emerged in the literature and remain topical, have been observed across various countries and sectors. Drawing on insights from relevant studies, this paper brings together critiques of neoclassical assumptions with behavioral economics theories concerning firm and consumer decision-making processes. A theoretical model is proposed that reconsiders profit and utility maximization through a behavioral economics lens. Unlike previous studies, this research aims to establish a novel link between recent inflation phenomena and behavioral economics. The consumer utility function and the firm profit function constructed through agent-based modeling consist of variables that are consistent with the framework of behavioral economics. In the proposed model, the assumptions of rational profit and utility maximization in classical economics are questioned; it is argued that consumer decisions are shaped by heuristic judgments, asymmetric information, and perceptions of inflation, while producer behavior is influenced by factors such as greedflation, shrinkflation, and skimpflation.",
+      "url": "https://openalex.org/W7214989785",
+      "_adapter": "openalex",
+      "authors": [
+        "Taner AKÇACI",
+        "Okan Güleç"
+      ],
+      "venue": "International Journal of Management Economics and Business",
+      "publication_date": "2026",
+      "doi": "10.17130/ijmeb.1726137",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "inflation",
+        "shrinkflation",
+        "behavioral economics",
+        "neoclassical assumptions",
+        "consumer utility maximization",
+        "firm profit maximization",
+        "agent-based modeling",
+        "heuristic judgment",
+        "information asymmetry",
+        "perceived inflation",
+        "Monetary Policy and Economic Impact",
+        "Consumer Market Behavior and Pricing",
+        "Decision-Making and Behavioral Economics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Competition and Inflation",
+      "snippet": "This background note considers how competition contributes to lower inflation, despite its unsuitability as a short-term anti-inflationary tool. It explains why competition is important for optimal inflation and summarises some of the empirical evidence of this relationship. It then considers how inflation affects competition, for example by creating conditions for firms to coordinate or by increasing the search costs of consumers. It was prepared as a background note for discussions on “Competition and Inflation” taking place at the November 2022 session of the OECD Competition Committee.",
+      "full_text": "This background note considers how competition contributes to lower inflation, despite its unsuitability as a short-term anti-inflationary tool. It explains why competition is important for optimal inflation and summarises some of the empirical evidence of this relationship. It then considers how inflation affects competition, for example by creating conditions for firms to coordinate or by increasing the search costs of consumers. It was prepared as a background note for discussions on “Competition and Inflation” taking place at the November 2022 session of the OECD Competition Committee.",
+      "url": "https://openalex.org/W4400153366",
+      "_adapter": "openalex",
+      "authors": [
+        "OECD"
+      ],
+      "venue": "OECD competition law and policy working papers.",
+      "publication_date": "2022",
+      "doi": "10.1787/16fb46b6-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "competition",
+        "inflation",
+        "optimal inflation rate",
+        "anti-inflationary policy",
+        "firm coordination",
+        "search costs",
+        "consumer search",
+        "price competition",
+        "Merger and Competition Analysis",
+        "Monetary Policy and Economic Impact",
+        "Consumer Market Behavior and Pricing"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Retailing in times of soaring inflation: What we know, what we don't know, and a research agenda",
+      "snippet": "Inflation is back – with a vengeance. Following the highly disruptive years of the pandemic, the world has experienced inflation levels not seen for many decades. A “perfect storm” of underlying causes including expansionary monetary and fiscal policies during the pandemic, pent‑up demand, supply-demand imbalances and commodity-driven cost pressures due to unfavorable weather conditions in various regions and Russia's invasion of Ukraine, all conspired to steeply increase consumer price levels around the world. While current inflation levels are not unprecedented (they were even higher in the ",
+      "full_text": "Inflation is back – with a vengeance. Following the highly disruptive years of the pandemic, the world has experienced inflation levels not seen for many decades. A “perfect storm” of underlying causes including expansionary monetary and fiscal policies during the pandemic, pent‑up demand, supply-demand imbalances and commodity-driven cost pressures due to unfavorable weather conditions in various regions and Russia's invasion of Ukraine, all conspired to steeply increase consumer price levels around the world. While current inflation levels are not unprecedented (they were even higher in the 1970s and 1980s), the decades-long period of extremely low inflation experienced in most countries means that current inflation rates continue to shock consumers, manufacturers and retailers. Equally, academic research has very little to say about how to conduct marketing in inflationary times, and that is why this paper presents an overview of what we know, what we don't know and what we argue we should know in the form of a research agenda. We first review key takeaways from prior inflation-focused research in the marketing literature, along with insights that could be derived from related studies that considered other causes of disposable-income reductions. However, given that the inflation literature is sparse, while insights from other forms of disposable-income reduction may not automatically generalize to the current inflationary setting, we identify various knowledge gaps along with a wide-ranging set of questions in need of further research in marketing and retailing. We do so, in the spirit of the Empirics-First approach to relevant knowledge generation, by identifying several frequently used retailer-initiated coping strategies. We subsequently circle back to pertinent prior literature to help with the interpretation of the observed patterns, identify best practices, and warn against potential pitfalls. We hope that this article will inspire cutting-edge research into the consumer-, retailer- and marketing consequences of extreme inflation, a worldwide problem that affects us all and is directly linked to the core role of retailing in the supply-chain channel.",
+      "url": "https://openalex.org/W4385256659",
+      "_adapter": "openalex",
+      "authors": [
+        "Marnik G. Dekimpe",
+        "Harald J. van Heerde"
+      ],
+      "venue": "Journal of Retailing",
+      "publication_date": "2023",
+      "doi": "10.1016/j.jretai.2023.07.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "inflation",
+        "retail trade",
+        "research agenda",
+        "supply chain",
+        "Russian invasion of Ukraine",
+        "Consumer Market Behavior and Pricing",
+        "Consumer Retail Behavior Studies",
+        "Supply Chain and Inventory Management"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
+      "snippet": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.3628800",
+      "_adapter": "crossref",
+      "authors": [
+        "Jean-Paul L'Huillier",
+        "Raphael Schoenle"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2020",
+      "doi": "10.2139/ssrn.3628800",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
+      "snippet": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
+      "full_text": null,
+      "url": "https://doi.org/10.26509/frbc-wp-202016",
+      "_adapter": "crossref",
+      "authors": [
+        "Raphael Schoenle",
+        "Jean-Paul L’Huillier"
+      ],
+      "venue": "Working paper (Federal Reserve Bank of Cleveland)",
+      "publication_date": "2020",
+      "doi": "10.26509/frbc-wp-202016",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Much Do Oil Prices Affect Inflation?",
+      "snippet": "How Much Do Oil Prices Affect Inflation?",
+      "full_text": null,
+      "url": "https://doi.org/10.20955/es.2015.10",
+      "_adapter": "crossref",
+      "authors": [
+        "Christopher J. Neely"
+      ],
+      "venue": "Economic Synopses",
+      "publication_date": "2015",
+      "doi": "10.20955/es.2015.10",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fact Check: how much does the UK actually pay to the EU?",
+      "snippet": "Fact Check: how much does the UK actually pay to the EU?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.mfwwhgpns",
+      "_adapter": "crossref",
+      "authors": [
+        "Robert Ackrill"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/ab.mfwwhgpns",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Much Control Over Me Does This Person Actually Have?",
+      "snippet": "How Much Control Over Me Does This Person Actually Have?",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e503272011-016",
+      "_adapter": "crossref",
+      "authors": [
+        "Hara Estroff Marano"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2011",
+      "doi": "10.1037/e503272011-016",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How much does Limit Order Book Microstructure Add beyond Quote Geometry?",
+      "snippet": "A trader deciding where to post a limit order knows three things for free: which side they intend to quote, how far from mid, and how long they are willing to wait. Whether limit order book (LOB) microstructure adds anything beyond those three choices is an empirical question, and one rarely posed against a baseline simple enough to make the answer interpretable. We pose it directly. Using 269,330 LOB snapshots collected over a 70.5-day calendar window from Kraken across BTC/USD, ETH/USD and SOL/USD, we predict whether the opposite best quote reaches or crosses a limit price posted at a given ",
+      "full_text": "A trader deciding where to post a limit order knows three things for free: which side they intend to quote, how far from mid, and how long they are willing to wait. Whether limit order book (LOB) microstructure adds anything beyond those three choices is an empirical question, and one rarely posed against a baseline simple enough to make the answer interpretable. We pose it directly. Using 269,330 LOB snapshots collected over a 70.5-day calendar window from Kraken across BTC/USD, ETH/USD and SOL/USD, we predict whether the opposite best quote reaches or crosses a limit price posted at a given distance from mid, within a fixed horizon, and we benchmark against a 16-cell lookup table containing only the mean historical crossing rate for each combination of quote offset, horizon and side. That table is a demanding reference: both conditioning variables carry large monotone effects on the crossing rate, spanning 0.46 across offsets on BTC/USD at 300 s and comparable ranges elsewhere (Table 2). Microstructure features beat it, modestly and consistently. Under a snapshot-grouped temporal split with a 990-second embargo, gradient-boosted trees over 63 microstructure features gain +0.048 and +0.060 AUC on BTC and ETH (Table 3 reports all figures to four decimals). Under a blocked split constructed so that training and test partitions span overlapping price regimes, the gain is positive on all three assets. Rotating the arbitrary block phase gives ten phase assignments with disjoint test sets per asset, and all thirty are positive: means of +0.047, +0.038 and +0.035, with no rotation below +0.013. Across-phase standard deviations are 0.0052, 0.0144 and 0.0103. The split scheme matters, and revealed something we would otherwise have misreported. Under the temporal split, training and test partitions occupied almost disjoint price ranges: overlap of 0.129, 0.073 and 0.251. SOL/USD appeared to show a negative microstructure effect there, which reversed to +0.027 once the partitions spanned comparable price regimes. We report both schemes throughout, since neither substitutes for the other: the temporal split respects forecasting order, and the blocked split reduces temporal distribution shift between partitions. We also compare model classes, holding the input representation fixed. Gradient-boosted trees lead an LSTM on BTC and ETH under both representations, but on SOL/USD the ordering flips with representation: trees lead by 0.0013 on 109 features and trail by 0.0475 on the 63-feature microstructure subset. We draw no general ordering. An earlier version claimed model class was decisive; that rested on a defective survival head. 1 Finally, we document five defects in our own pipeline, each of which produced plausible, publishable-looking numbers, and the specific checks that caught them. We consider this the most transferable part of the work.",
+      "url": "https://doi.org/10.2139/ssrn.7696700",
+      "_adapter": "crossref",
+      "authors": [
+        "Jude Ramcharitar"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7696700",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Security Tax: How Much Does “Don’t Tell Anyone You Own Bitcoin” Actually Cost?",
+      "snippet": "As of early 2026, cryptocurrency community has a fundamental dissonance problem: In the same breath Bitcoin propagandists prophesize : \"Bitcoin will be the universal currency of the future\" (a thesis vulgarly known as 'maximalism'), they would also warn: \"Don't tell anyone you own Bitcoin [as operational security measure against robbery and kidnapping]\". Conservative estimates already put the actuarial cost of holding Bitcoin well above that of jewelry and all evidence points to the tendency of exponential escalation of the problem. We propose an diagnose of the problem based on Kerchkoff's pr",
+      "full_text": "As of early 2026, cryptocurrency community has a fundamental dissonance problem: In the same breath Bitcoin propagandists prophesize : \"Bitcoin will be the universal currency of the future\" (a thesis vulgarly known as 'maximalism'), they would also warn: \"Don't tell anyone you own Bitcoin [as operational security measure against robbery and kidnapping]\". Conservative estimates already put the actuarial cost of holding Bitcoin well above that of jewelry and all evidence points to the tendency of exponential escalation of the problem. We propose an diagnose of the problem based on Kerchkoff's principle and propose an innovative monetizable solution for it.",
+      "url": "https://doi.org/10.2139/ssrn.6299343",
+      "_adapter": "crossref",
+      "authors": [
+        "Yuri Villas Boas"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6299343",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability",
+      "snippet": "Safety-critical real-time systems must satisfy multiple dependability requirements, notably time predictability and security. In such systems, tasks must complete within bounded and known execution times, typically characterised through Worst-Case Execution Time (WCET) analysis. At the same time, DRAM-based platforms are increasingly sensitive to the RowHammer read-disturbance security vulnerability, which has motivated the development of numerous hardware and software countermeasures in both academia and industry. However, the impact of these defences is generally evaluated in terms of averag",
+      "full_text": "Safety-critical real-time systems must satisfy multiple dependability requirements, notably time predictability and security. In such systems, tasks must complete within bounded and known execution times, typically characterised through Worst-Case Execution Time (WCET) analysis. At the same time, DRAM-based platforms are increasingly sensitive to the RowHammer read-disturbance security vulnerability, which has motivated the development of numerous hardware and software countermeasures in both academia and industry. However, the impact of these defences is generally evaluated in terms of average-case performance, a metric that is insufficient for safetycritical real-time systems, where worst-case behaviour is the primary concern. In this paper, we study the impact of RowHammer countermeasures based on hardware counters on the timing behaviour of real-time systems. We use a Per-Row-Activation-Counter (PRAC) countermeasure as a case study, standardised for recent DDR5 memories, and show that it can introduce significant timing variations. Based on this observation, we introduce JENGA, an attack in which an attacker-controlled task manipulates the internal state of the RowHammer countermeasure mechanism to increase the execution time of a victim real-time task beyond its expected WCET. We implement JENGA in a gem5 and Ramulator 2.0 simulation environment and evaluate its impact on TACLeBench workloads. We show that such an attack can delay tasks up to 200% of their WCET, making the initial timesafety assumptions unsafe. To address this issue, we derive a safe analytical bound that accounts for mitigation-induced delays in WCET analysis for DRAM systems protected by hardware countermeasures, such as PRAC-N.",
+      "url": "https://arxiv.org/abs/2609.01077v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Valentin Abgrall",
+        "Marcello Traiola",
+        "Ruben Salvador",
+        "Maria Méndez Real",
+        "Alessandro Palumbo",
+        "Angeliki Kritikakou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.01077v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Electromagnetic energy calibration of the SoLid detector with horizontal muons",
+      "snippet": "SoLid is a neutrino experiment at very-short baseline searching for active-to-sterile oscillations of reactor antineutrinos. The detection principle is based on the pairing of two types of solid scintillators: polyvinyl toluene and $^6$Li:ZnS(Ag), which is a new technology used in this field of Physics. In addition to good neutron-gamma discrimination, this setup allows the detector to be highly segmented; the basic detection unit is a 5 cm cube. High segmentation provides numerous advantages including precise localisation of the Inverse Beta Decay (IBD) products, the derivation of an antineut",
+      "full_text": "SoLid is a neutrino experiment at very-short baseline searching for active-to-sterile oscillations of reactor antineutrinos. The detection principle is based on the pairing of two types of solid scintillators: polyvinyl toluene and $^6$Li:ZnS(Ag), which is a new technology used in this field of Physics. In addition to good neutron-gamma discrimination, this setup allows the detector to be highly segmented; the basic detection unit is a 5 cm cube. High segmentation provides numerous advantages including precise localisation of the Inverse Beta Decay (IBD) products, the derivation of an antineutrino energy estimator based on the isolated positron energy, and a powerful background reduction tool that relies on the topological signature of the signal. Finally, the system is read out by a network of WLS fibres coupled to photosensors. A relative electromagnetic calibration is performed with horizontal cosmic muons. This source poses the simplest calibration problem in which a single detection unit is involved. In addition, large muon energy deposits allow us to perform a calibration at the most detailed level (i.e. per fibre) and to accurately define the fraction of energy escaping to neighbouring detection cells. A statistical precision at the sub-percent level is reached. The paper also discusses two methods to calibrate the absolute energy scale. The first method relies on horizontal muons, though the precision is limited to around 10\\% because of the uncertainty in the energy distribution of such muons. A novel, alternative method based on the radioactive AmBe source is proposed. It takes advantage of the electron-positron pair-production process and provides a calibration point at 3.4 MeV (i.e. in the core of the IBD positron spectrum). The paper is concluded with various cross-check including a determination of the energy spectrum of the standard cosmogenic background candle: $^{12}$B.",
+      "url": "https://arxiv.org/abs/2507.05180v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "SoLid collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-07-07",
+      "doi": "10.1088/1748-0221/20/10/P10022",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2507.05180v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The CCube reconstruction algorithm for the SoLid experiment",
+      "snippet": "The SoLid experiment is a very-short-baseline experiment aimed at searching for nuclear reactor-produced active to sterile antineutrino oscillations. The detection principle is based on the pairing of two types of solid scintillators: polyvinyl toluene and $^6$LiF:ZnS(Ag), which is a new technology used in this field of Physics. In addition to good neutron-gamma discrimination, this setup allows the detector to be highly segmented (the basic detection unit is a 5 cm side cube). High segmentation provides numerous advantages, including the precise location of Inverse Beta Decay (IBD) products, ",
+      "full_text": "The SoLid experiment is a very-short-baseline experiment aimed at searching for nuclear reactor-produced active to sterile antineutrino oscillations. The detection principle is based on the pairing of two types of solid scintillators: polyvinyl toluene and $^6$LiF:ZnS(Ag), which is a new technology used in this field of Physics. In addition to good neutron-gamma discrimination, this setup allows the detector to be highly segmented (the basic detection unit is a 5 cm side cube). High segmentation provides numerous advantages, including the precise location of Inverse Beta Decay (IBD) products, the derivation of the considerate antineutrino energy estimator, and a powerful background reduction tool based on the topological signature of the signal. Finally, the system is read out by a network of wavelength-shifting fibres coupled to a photodetector (MPPC). This paper describes the design of the reconstruction algorithm that allows maximum use of the granularity of the detector. The goal of the algorithm is to convert the output of the optical-fibre readout to the list of the detection units from which it originated. This paper provides a performance comparison for three methods and concludes with a choice of the baseline approach for the experiment.",
+      "url": "https://arxiv.org/abs/2404.03580v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "The SoLid collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-04",
+      "doi": "10.1016/j.nima.2024.169628",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.03580v5",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How to Read a Research Compendium",
+      "snippet": "Researchers spend a great deal of time reading research papers. Keshav (2012) provides a three-pass method to researchers to improve their reading skills. This article extends Keshav's method for reading a research compendium. Research compendia are an increasingly used form of publication, which packages not only the research paper's text and figures, but also all data and software for better reproducibility. We introduce the existing conventions for research compendia and suggest how to utilise their shared properties in a structured reading process. Unlike the original, this article is not ",
+      "full_text": "Researchers spend a great deal of time reading research papers. Keshav (2012) provides a three-pass method to researchers to improve their reading skills. This article extends Keshav's method for reading a research compendium. Research compendia are an increasingly used form of publication, which packages not only the research paper's text and figures, but also all data and software for better reproducibility. We introduce the existing conventions for research compendia and suggest how to utilise their shared properties in a structured reading process. Unlike the original, this article is not build upon a long history but intends to provide guidance at the outset of an emerging practice.",
+      "url": "https://arxiv.org/abs/1806.09525v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Nüst",
+        "Carl Boettiger",
+        "Ben Marwick"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-06-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.09525v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A White Paper on SoLID (Solenoidal Large Intensity Device)",
+      "snippet": "In order to fully exploit the physics potential of Jefferson Lab after 12 GeV energy upgrade, a new Solenoidal Large Acceptance Device (SoLID) is proposed. The SoLID spectrometer, with its unique capability of large acceptance and high luminosity, is ideal for precision measurements in semi-inclusive DIS to study transverse spin and transverse-momentum-dependent parton distributions of the nucleon, and for parity-violating Deep Inelastic Scattering (DIS) to perform precision tests of the Standard Model at low energy as well as addressing specific issues in nucleon structure including charge sy",
+      "full_text": "In order to fully exploit the physics potential of Jefferson Lab after 12 GeV energy upgrade, a new Solenoidal Large Acceptance Device (SoLID) is proposed. The SoLID spectrometer, with its unique capability of large acceptance and high luminosity, is ideal for precision measurements in semi-inclusive DIS to study transverse spin and transverse-momentum-dependent parton distributions of the nucleon, and for parity-violating Deep Inelastic Scattering (DIS) to perform precision tests of the Standard Model at low energy as well as addressing specific issues in nucleon structure including charge symmetry violation, d/u ratio and higher-twist effects due to di-quark. SoLID is also essential for precision measurements of J/ψelectroproduction in the threshold region to study non-perturbative gluon dynamics and interaction. Five highly rated SoLID experiments and two \"run group\" experiments have been approved by the JLab Physics Advisory Committee. The physics program is presented along with an overview of the SoLID instrumentation and its current status.",
+      "url": "https://arxiv.org/abs/1409.7741v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "J. P. Chen",
+        "H. Gao",
+        "T. K. Hemmick",
+        "Z. -E. Meziani",
+        "P. A. Souder",
+        "the SoLID Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-09-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.7741v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introduction to High-Temperature Superconductivity for Solid State Chemists",
+      "snippet": "Superconductivity is one of the most amazing properties that metallic conductors exhibit. Electrical resistance is completely eliminated below the critical temperature (Tc), which is the most important parameter in superconductivity. Since the discovery of copper oxide superconductors 39 years ago, many solid state chemists have made significant contributions to the field by discovering new compounds and producing high-quality samples for physical measurements. However, superconductivity research remains challenging for most solid state chemists because it requires knowledge of complicated sol",
+      "full_text": "Superconductivity is one of the most amazing properties that metallic conductors exhibit. Electrical resistance is completely eliminated below the critical temperature (Tc), which is the most important parameter in superconductivity. Since the discovery of copper oxide superconductors 39 years ago, many solid state chemists have made significant contributions to the field by discovering new compounds and producing high-quality samples for physical measurements. However, superconductivity research remains challenging for most solid state chemists because it requires knowledge of complicated solid state physics. This manuscript aims to provide a simple, intuitive introduction to superconductivity using only fundamental physics concepts that solid state chemists are familiar with. The author investigates a wide range of materials and classifies them according to the superconductivity mechanisms that may drive them. Specifically focusing on a series of copper oxide superconductors with the highest Tc at ambient conditions, the remarkable material dependence of Tc and the underlying, unconventional superconductivity mechanism that leads to the high Tc are thoroughly examined. Although our understanding of cuprate superconductivity is still fragmented, the author believes that once the branches and leaves are removed, the story will be fairly simple, similar to the phonon-based superconductivity mechanism revealed by the BCS theory. Furthermore, potential strategies for raising the Tc of cuprates and other superconductors are discussed. The author hopes that this article will pique interest in superconductors in young solid state chemists and encourage them to pursue the discovery of still unknown and unexplored room-temperature superconductors in the future.",
+      "url": "https://arxiv.org/abs/2602.12608v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zenji Hiroi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-13",
+      "doi": "10.1016/j.progsolidstchem.2026.100574",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2602.12608v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The most fundamental question of all times",
+      "snippet": "In the last few decades, reading the literature, we realized that we Astronomers have a strong preference to undertake very ambitious projects, and search for answers to the most fundamental questions in the history of the entire Universe. After running multiple times into such cardinal quest, the curiosity became no more sustainable and we had to find out. To our greater surprise, in the last few decades we had been restlessly participating to this superhuman endevour. Therefore we hereby explore the roots and grounds of this fundamental search, through the past decades, centuries and millenn",
+      "full_text": "In the last few decades, reading the literature, we realized that we Astronomers have a strong preference to undertake very ambitious projects, and search for answers to the most fundamental questions in the history of the entire Universe. After running multiple times into such cardinal quest, the curiosity became no more sustainable and we had to find out. To our greater surprise, in the last few decades we had been restlessly participating to this superhuman endevour. Therefore we hereby explore the roots and grounds of this fundamental search, through the past decades, centuries and millennia.",
+      "url": "https://arxiv.org/abs/2304.01011v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ste Berta",
+        "Avril de Poisson",
+        "Kriemhild von Scherz",
+        "Saul Fools"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.01011v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prices, Profits, Proxies, and Production",
+      "snippet": "This paper studies nonparametric identification and counterfactual bounds for heterogeneous firms that can be ranked in terms of productivity. Our approach works when quantities and prices are latent, rendering standard approaches inapplicable. Instead, we require observation of profits or other optimizing-values such as costs or revenues, and either prices or price proxies of flexibly chosen variables. We extend classical duality results for price-taking firms to a setup with discrete heterogeneity, endogeneity, and limited variation in possibly latent prices. Finally, we show that convergenc",
+      "full_text": "This paper studies nonparametric identification and counterfactual bounds for heterogeneous firms that can be ranked in terms of productivity. Our approach works when quantities and prices are latent, rendering standard approaches inapplicable. Instead, we require observation of profits or other optimizing-values such as costs or revenues, and either prices or price proxies of flexibly chosen variables. We extend classical duality results for price-taking firms to a setup with discrete heterogeneity, endogeneity, and limited variation in possibly latent prices. Finally, we show that convergence results for nonparametric estimators may be directly converted to convergence results for production sets.",
+      "url": "https://arxiv.org/abs/1810.04697v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Victor H. Aguiar",
+        "Nail Kashaev",
+        "Roy Allen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.04697v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shrinkflation: Smaller Packages, Same Prices-Implications for inflation Measurement and Consumer Purchasing Power Author: Alexi Yazzie",
+      "snippet": "This paper examines shrinkflation and its impacts on the inflation measurement in the US. Using data from the Federal Reserve Economic Data, the study analyzes CPI trends in food and household goods from 2015 to 2025. The paper will explore on how reductions in product size can act as hidden price increases. The finding suggests that shrinkflation may reduce consumers' real purchasing power while not being fully captured in traditional inflation measures.",
+      "full_text": "This paper examines shrinkflation and its impacts on the inflation measurement in the US. Using data from the Federal Reserve Economic Data, the study analyzes CPI trends in food and household goods from 2015 to 2025. The paper will explore on how reductions in product size can act as hidden price increases. The finding suggests that shrinkflation may reduce consumers' real purchasing power while not being fully captured in traditional inflation measures.",
+      "url": "https://doi.org/10.2139/ssrn.6705680",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexi Yazzie"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6705680",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Figure 14. Consumers' and firms' inflation expectations",
+      "snippet": "Figure 14. Consumers' and firms' inflation expectations",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933687905",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.1787/888933687905",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "IT-Enabled Shrinkflation Management for Kopi Esensi’s Inflation-Driven Cost Challenges",
+      "snippet": "IT-Enabled Shrinkflation Management for Kopi Esensi’s Inflation-Driven Cost Challenges",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/iccit70127.2026.11749036",
+      "_adapter": "crossref",
+      "authors": [
+        "Muhammad Hasbullah Kadim",
+        "Asep Sutarman",
+        "Marta Rodriguez"
+      ],
+      "venue": "2026 5th International Conference on Creative Communication and Innovative Technology (ICCIT)",
+      "publication_date": "2026",
+      "doi": "10.1109/iccit70127.2026.11749036",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shrinkflation across borders: examining Japan’s response and global implications amid rising inflation",
+      "snippet": "Shrinkflation across borders: examining Japan’s response and global implications amid rising inflation",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s12232-025-00514-w",
+      "_adapter": "crossref",
+      "authors": [
+        "Justyna Franc-Dąbrowska",
+        "Igor Vaverka",
+        "Magdalena Daria Vaverková"
+      ],
+      "venue": "International Review of Economics",
+      "publication_date": "2026",
+      "doi": "10.1007/s12232-025-00514-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reduflación: estrategia para lidiar con la inflación",
+      "snippet": "La inflación es un fenómeno económico que está presente en todas las economías, es parte de la vida cotidiana de las personas, pero que, en realidad, todos lo pueden percibir, pero no todos comprenden el significado. La responsabilidad del control de la inflación es del Estado, porque dentro de las funciones aceptadas es mantener y mejorar el nivel de vida de los ciudadanos a los que gobierna, dentro lo cual se encuentra el poder adquisitivo y que influye en el desarrollo económico del país. Siempre la inflación afecta de manera particular a las clases sociales con menos recursos económicos, y",
+      "full_text": "La inflación es un fenómeno económico que está presente en todas las economías, es parte de la vida cotidiana de las personas, pero que, en realidad, todos lo pueden percibir, pero no todos comprenden el significado. La responsabilidad del control de la inflación es del Estado, porque dentro de las funciones aceptadas es mantener y mejorar el nivel de vida de los ciudadanos a los que gobierna, dentro lo cual se encuentra el poder adquisitivo y que influye en el desarrollo económico del país. Siempre la inflación afecta de manera particular a las clases sociales con menos recursos económicos, y eso genera un descontento social que ningún gobierno desea enfrentar. Las sociedades también participan en el combate a este fenómeno de la economía, por lo tanto, diseñan y establecen estrategias para ayudar al control de la inflación. En la actualidad con la globalización, los hechos que suceden en países lejanos afectan a todos los demás países por la interrelación económica que existe. La reducción del tamaño presentación de los productos es una de las últimas estrategias de las empresas para tratar de hacer frente a este fenómeno que es generalizado pero la forma de enfrentarlo es particular en cada país.",
+      "url": "https://doi.org/10.56712/latam.v4i3.1155",
+      "_adapter": "crossref",
+      "authors": [
+        "Javier Yañez Alvarez",
+        "Claudia Berenice García Mendoza",
+        "Daniel Ernesto González Torres"
+      ],
+      "venue": "LATAM Revista Latinoamericana de Ciencias Sociales y Humanidades",
+      "publication_date": "2023",
+      "doi": "10.56712/latam.v4i3.1155",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A note on the effect of inflation on consumers' expenditure",
+      "snippet": "A note on the effect of inflation on consumers' expenditure",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/bf01972462",
+      "_adapter": "crossref",
+      "authors": [
+        "H. Molana"
+      ],
+      "venue": "Empirical Economics",
+      "publication_date": "1990",
+      "doi": "10.1007/bf01972462",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Salience and Shrinkflation",
+      "snippet": "Shrinkflation is common among everyday packaged goods, while strongly branded goods are commonly reported to reprice openly. This paper shows that the pattern follows from salience-based consumer choice. The model is a duopoly in which firms pass a cost shock on through the sticker price, the package size, or both, and part of the market evaluates packages at their remembered size. Whether price or quality stands out to consumers depends on how substitutable rival products are. Where rivals are close substitutes, price stands out, so a visible price increase drives customers away. Where produc",
+      "full_text": "Shrinkflation is common among everyday packaged goods, while strongly branded goods are commonly reported to reprice openly. This paper shows that the pattern follows from salience-based consumer choice. The model is a duopoly in which firms pass a cost shock on through the sticker price, the package size, or both, and part of the market evaluates packages at their remembered size. Whether price or quality stands out to consumers depends on how substitutable rival products are. Where rivals are close substitutes, price stands out, so a visible price increase drives customers away. Where products are strongly differentiated, quality stands out, and it is the size cut that consumers punish. Downsizing therefore occurs in commoditized markets under a strictly larger set of shocks and attention levels than in differentiated ones. Shrinkflation concentrates where competition is intense, not where market power is strong. In the intermediate range of attention where the two kinds of market use different instruments, sticker prices and unit prices rank them in opposite orders. Downsizing is also collectively self-defeating in the covered-market benchmark. Each firm gains by shrinking on its own, yet when both shrink, industry profit is no higher and consumers lose more than the net value of the removed size at the lower quality. Disclosure rules that restore enough attention to size therefore raise both industry profit and consumer surplus.",
+      "url": "https://doi.org/10.2139/ssrn.7415878",
+      "_adapter": "crossref",
+      "authors": [
+        "Mai Yamada"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7415878",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inflation: a Python library for classical and quantum causal compatibility",
+      "snippet": "We introduce Inflation, a Python library for assessing whether an observed probability distribution is compatible with a causal explanation. This is a central problem in both theoretical and applied sciences, which has recently witnessed significant advances from the area of quantum nonlocality, namely, in the development of inflation techniques. Inflation is an extensible toolkit that is capable of solving pure causal compatibility problems and optimization over (relaxations of) sets of compatible correlations in both the classical and quantum paradigms. The library is designed to be modular ",
+      "full_text": "We introduce Inflation, a Python library for assessing whether an observed probability distribution is compatible with a causal explanation. This is a central problem in both theoretical and applied sciences, which has recently witnessed significant advances from the area of quantum nonlocality, namely, in the development of inflation techniques. Inflation is an extensible toolkit that is capable of solving pure causal compatibility problems and optimization over (relaxations of) sets of compatible correlations in both the classical and quantum paradigms. The library is designed to be modular and with the ability of being ready-to-use, while keeping an easy access to low-level objects for custom modifications.",
+      "url": "https://arxiv.org/abs/2211.04483v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Emanuel-Cristian Boghiu",
+        "Elie Wolfe",
+        "Alejandro Pozas-Kerstjens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-08",
+      "doi": "10.22331/q-2023-05-04-996",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.04483v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Macroeconomic Effects of Inflation Targeting: A Survey of the Empirical Literature",
+      "snippet": "This paper surveys the empirical literature of inflation targeting. The main findings from our review are the following: there is robust empirical evidence that larger and more developed countries are more likely to adopt the IT regime; the introduction of this regime is conditional on previous disinflation, greater exchange rate flexibility, central bank independence, and higher level of financial development; the empirical evidence has failed to provide convincing evidence that IT itself may serve as an effective tool for stabilizing inflation expectations and for reducing inflation persiste",
+      "full_text": "This paper surveys the empirical literature of inflation targeting. The main findings from our review are the following: there is robust empirical evidence that larger and more developed countries are more likely to adopt the IT regime; the introduction of this regime is conditional on previous disinflation, greater exchange rate flexibility, central bank independence, and higher level of financial development; the empirical evidence has failed to provide convincing evidence that IT itself may serve as an effective tool for stabilizing inflation expectations and for reducing inflation persistence; the empirical research focused on advanced economies has failed to provide convincing evidence on the beneficial effects of IT on inflation performance, while there is some evidence that the gains from the IT regime may have been more prevalent in the emerging market economies; there is not convincing evidence that IT is associated with either higher output growth or lower output variability; the empirical research suggests that IT may have differential effects on exchange-rate volatility in advanced economies versus EMEs; although the empirical evidence on the impact of IT on fiscal policy is quite limited, it supports the idea that IT indeed improves fiscal discipline; the empirical support to the proposition that IT is associated with lower disinflation costs seems to be rather weak. Therefore, the accumulated empirical literature implies that IT does not produce superior macroeconomic benefits in comparison with the alternative monetary strategies or, at most, they are quite modest.",
+      "url": "https://arxiv.org/abs/2305.17474v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Goran Petrevski"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.17474v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inflection point inflation and reheating",
+      "snippet": "We revisit the inflection point inflation with an extended discussion to large field values and consider the reheating effects on the inflationary predictions. Parametrizing the reheating dynamics in terms of the reheating temperature and the equation of state during inflation, we show how the observationally favored parameter space of inflection point inflation is affected by reheating dynamics. Consequently, we apply the general results to the inflation models with non-minimal coupling, such as the SM Higgs inflation and the $B-L$ Higgs inflation.",
+      "full_text": "We revisit the inflection point inflation with an extended discussion to large field values and consider the reheating effects on the inflationary predictions. Parametrizing the reheating dynamics in terms of the reheating temperature and the equation of state during inflation, we show how the observationally favored parameter space of inflection point inflation is affected by reheating dynamics. Consequently, we apply the general results to the inflation models with non-minimal coupling, such as the SM Higgs inflation and the $B-L$ Higgs inflation.",
+      "url": "https://arxiv.org/abs/1601.05979v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Soo-Min Choi",
+        "Hyun Min Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-01-22",
+      "doi": "10.1140/epjc/s10052-016-4150-5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1601.05979v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The graceful exit from the anomaly-induced inflation: Supersymmetry as a key",
+      "snippet": "The stable version of the anomaly-induced inflation does not need a fine tuning and leads to sufficient expansion of the Universe. The non-stable version (Starobinsky model) provides the graceful exit to the FRW phase. We indicate the possibility of the inflation which is stable at the beginning and unstable at the end. The effect is due to the soft supersymmetry breaking and the decoupling of the massive sparticles at low energy.",
+      "full_text": "The stable version of the anomaly-induced inflation does not need a fine tuning and leads to sufficient expansion of the Universe. The non-stable version (Starobinsky model) provides the graceful exit to the FRW phase. We indicate the possibility of the inflation which is stable at the beginning and unstable at the end. The effect is due to the soft supersymmetry breaking and the decoupling of the massive sparticles at low energy.",
+      "url": "https://arxiv.org/abs/hep-ph/0103128v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ilya L. Shapiro"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2001-03-13",
+      "doi": "10.1142/S0218271802002323",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ph/0103128v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inflection-point Higgs Inflation",
+      "snippet": "Inflection-point inflation is an interesting possibility to realize a successful slow-roll inflation when inflation is driven by a single scalar field with its initial value below the Planck mass ($φ_I \\lesssim M_{Pl}$). In order for a renormalization group (RG) improved effective $λφ^4$ potential to develop an inflection-point, the quartic coupling $λ(φ)$ must exhibit a minimum with an almost vanishing value in its RG evolution, namely $λ(φ_I) \\simeq 0$ and $β_λ(φ_I) \\simeq 0$, where $β_λ$ is the beta-function of the quartic coupling. As an example, we consider the minimal gauged $B-L$ extend",
+      "full_text": "Inflection-point inflation is an interesting possibility to realize a successful slow-roll inflation when inflation is driven by a single scalar field with its initial value below the Planck mass ($φ_I \\lesssim M_{Pl}$). In order for a renormalization group (RG) improved effective $λφ^4$ potential to develop an inflection-point, the quartic coupling $λ(φ)$ must exhibit a minimum with an almost vanishing value in its RG evolution, namely $λ(φ_I) \\simeq 0$ and $β_λ(φ_I) \\simeq 0$, where $β_λ$ is the beta-function of the quartic coupling. As an example, we consider the minimal gauged $B-L$ extended Standard Model at the TeV scale, where we identify the $B-L$ Higgs field as the inflaton field. For a successful inflection-point inflation, which is consistent with the current cosmological observations, the mass ratios among the $Z^{\\prime}$ gauge boson, the right-handed neutrinos and the $B-L$ Higgs boson are fixed. Our scenario can be tested in the future collider experiments such as the High-Luminosity LHC and the SHiP experiments. In addition, the inflection-point inflation provides a unique prediction for the running of the spectral index $α\\simeq - 2.7 \\times 10^{-3}\\left(\\frac{60}{N}\\right)^2$ ($N$ is the $e$-folding number), which can be tested in the near future.",
+      "url": "https://arxiv.org/abs/1610.09362v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nobuchika Okada",
+        "Digesh Raut"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-10-28",
+      "doi": "10.1103/PhysRevD.95.035035",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1610.09362v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Complex Field Inflation",
+      "snippet": "We report first study of complex field inflation. Although understood as a specific two-field inflation, a complex field inflation is able to make more robust model predictions on primordial curvature perturbation. Explicitly we discuss the model realizations of complex chaotic and exponential inflation in various large-field contexts. Both complex field models contain a single complex scalar together with only two free parameters. Using numerical handles aimed to calculate primordial curvature perturbation from multifield inflation, we show that both models are compatible with current Planck ",
+      "full_text": "We report first study of complex field inflation. Although understood as a specific two-field inflation, a complex field inflation is able to make more robust model predictions on primordial curvature perturbation. Explicitly we discuss the model realizations of complex chaotic and exponential inflation in various large-field contexts. Both complex field models contain a single complex scalar together with only two free parameters. Using numerical handles aimed to calculate primordial curvature perturbation from multifield inflation, we show that both models are compatible with current Planck data, and the individual surviving parameter space can be substantially or fully probed by future CMB-S4 experiments.",
+      "url": "https://arxiv.org/abs/2106.00977v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ruopeng Zhang",
+        "Sibo Zheng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.00977v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Generalized Non-Commutative Inflation",
+      "snippet": "Non-commutative geometry indicates a deformation of the energy-momentum dispersion relation $f(E)\\equiv\\frac{E}{pc}(\\neq 1)$ for massless particles. This distorted energy-momentum relation can affect the radiation dominated phase of the universe at sufficiently high temperature. This prompted the idea of non-commutative inflation by Alexander, Brandenberger and Magueijo (2003, 2005 and 2007). These authors studied a one-parameter family of non-relativistic dispersion relation that leads to inflation: the $α$ family of curves $f(E)=1+(λE)^α$. We show here how the conceptually different structur",
+      "full_text": "Non-commutative geometry indicates a deformation of the energy-momentum dispersion relation $f(E)\\equiv\\frac{E}{pc}(\\neq 1)$ for massless particles. This distorted energy-momentum relation can affect the radiation dominated phase of the universe at sufficiently high temperature. This prompted the idea of non-commutative inflation by Alexander, Brandenberger and Magueijo (2003, 2005 and 2007). These authors studied a one-parameter family of non-relativistic dispersion relation that leads to inflation: the $α$ family of curves $f(E)=1+(λE)^α$. We show here how the conceptually different structure of symmetries of non-commutative spaces can lead, in a mathematically consistent way, to the fundamental equations of non-commutative inflation driven by radiation. We describe how this structure can be considered independently of (but including) the idea of non-commutative spaces as a starting point of the general inflationary deformation of $SL(2,\\mathbb{C})$. We analyze the conditions on the dispersion relation that leads to inflation as a set of inequalities which plays the same role as the slow roll conditions on the potential of a scalar field. We study conditions for a possible numerical approach to obtain a general one parameter family of dispersion relations that lead to successful inflation.",
+      "url": "https://arxiv.org/abs/1102.4828v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "U. D. Machado",
+        "R. Opher"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-02-23",
+      "doi": "10.1088/0264-9381/29/6/065003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1102.4828v4",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A review of Quintessential Inflation",
+      "snippet": "We compute numerically the reheating temperature due to the gravitational production of conformally coupled superheavy particles during the phase transition from the end of inflation to the beginning of kination in two different Quintessential Inflation (QI) scenarios, namely Lorentzian Quintessential Inflation (LQI) and $α$-attractors in the context of Quintessential Inflation ($α$-QI). Once these superheavy particles have been created, they must decay into lighter ones to form a relativistic plasma, whose energy density will eventually dominate the one of the inflaton field in order to rehea",
+      "full_text": "We compute numerically the reheating temperature due to the gravitational production of conformally coupled superheavy particles during the phase transition from the end of inflation to the beginning of kination in two different Quintessential Inflation (QI) scenarios, namely Lorentzian Quintessential Inflation (LQI) and $α$-attractors in the context of Quintessential Inflation ($α$-QI). Once these superheavy particles have been created, they must decay into lighter ones to form a relativistic plasma, whose energy density will eventually dominate the one of the inflaton field in order to reheat after inflation our universe with a very high temperature, in both cases greater than $10^7$ GeV, contrary to the usual belief that heavy masses suppress the particle production and, thus, lead to an inefficient reheating temperature. Finally, we will show that the over-production of Gravitational Waves (GWs) during this phase transition, when one deals with our models, does not disturb the Big Bang Nucleosynthesis (BBN) success.",
+      "url": "https://arxiv.org/abs/2108.11144v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jaume de Haro",
+        "Llibert Aresté Saló"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-25",
+      "doi": "10.3390/galaxies9040073",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.11144v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:18:55+0100"
+}

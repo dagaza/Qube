@@ -1,0 +1,2389 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_cs_llm_making_up_facts",
+  "path": "scientific_evidence",
+  "category": "computer_science",
+  "description": "",
+  "query_raw": "@[tool:evidence] What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work?",
+  "query_clean": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work?",
+  "retrieval_query": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work?",
+  "standalone_question": "Techniques for reducing hallucination in large language models and their effectiveness",
+  "gold_subject": "large language models",
+  "gold_facet": "reducing hallucination",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:03+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "dblp": 3,
+    "openreview": 3,
+    "acl_anthology": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work",
+      "dblp": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work",
+      "openreview": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work",
+      "acl_anthology": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work",
+      "crossref": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work",
+      "arxiv": "What are the most effective techniques researchers have found for reducing the tendency of large language models to make up facts, and how well do they actually work"
+    },
+    "standalone": {
+      "openalex": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "dblp": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "openreview": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "acl_anthology": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "crossref": "Techniques for reducing hallucination in large language models and their effectiveness",
+      "arxiv": "Techniques for reducing hallucination in large language models and their effectiveness"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 1446.9,
+      "crossref": 3359.1,
+      "arxiv": 3008.1,
+      "dblp": 242.6,
+      "openreview": 5283.8,
+      "acl_anthology": 2915.1
+    },
+    "standalone": {
+      "openalex": 1057.4,
+      "crossref": 2474.6,
+      "arxiv": 1612.8,
+      "dblp": 141.7,
+      "openreview": 4556.9,
+      "acl_anthology": 1923.2
+    }
+  },
+  "gold_route_discipline": "computer_science",
+  "candidates": [
+    {
+      "title": "A Survey on Evaluation of Large Language Models",
+      "snippet": "Large language models (LLMs) are gaining increasing popularity in both academia and industry, owing to their unprecedented performance in various applications. As LLMs continue to play a vital role in both research and daily use, their evaluation becomes increasingly critical, not only at the task level, but also at the society level for better understanding of their potential risks. Over the past years, significant efforts have been made to examine LLMs from various perspectives. This paper presents a comprehensive review of these evaluation methods for LLMs, focusing on three key dimensions:",
+      "full_text": "Large language models (LLMs) are gaining increasing popularity in both academia and industry, owing to their unprecedented performance in various applications. As LLMs continue to play a vital role in both research and daily use, their evaluation becomes increasingly critical, not only at the task level, but also at the society level for better understanding of their potential risks. Over the past years, significant efforts have been made to examine LLMs from various perspectives. This paper presents a comprehensive review of these evaluation methods for LLMs, focusing on three key dimensions: what to evaluate, where to evaluate, and how to evaluate. Firstly, we provide an overview from the perspective of evaluation tasks, encompassing general natural language processing tasks, reasoning, medical usage, ethics, education, natural and social sciences, agent applications, and other areas. Secondly, we answer the ‘where’ and ‘how’ questions by diving into the evaluation methods and benchmarks, which serve as crucial components in assessing the performance of LLMs. Then, we summarize the success and failure cases of LLMs in different tasks. Finally, we shed light on several future challenges that lie ahead in LLMs evaluation. Our aim is to offer invaluable insights to researchers in the realm of LLMs evaluation, thereby aiding the development of more proficient LLMs. Our key point is that evaluation should be treated as an essential discipline to better assist the development of LLMs. We consistently maintain the related open-source materials at: https://github.com/MLGroupJLU/LLM-eval-survey",
+      "url": "https://openalex.org/W4391136507",
+      "_adapter": "openalex",
+      "authors": [
+        "Yupeng Chang",
+        "Xu Wang",
+        "Jindong Wang",
+        "Yuan Wu",
+        "Linyi Yang",
+        "Kaijie Zhu",
+        "Hao Chen",
+        "Xiaoyuan Yi",
+        "Cunxiang Wang",
+        "Yidong Wang",
+        "Wei Ye",
+        "Yue Zhang",
+        "Yi Chang",
+        "Philip S. Yu",
+        "Qiang Yang",
+        "Xing Xie"
+      ],
+      "venue": "ACM Transactions on Intelligent Systems and Technology",
+      "publication_date": "2024",
+      "doi": "10.1145/3641289",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "LLM evaluation",
+        "evaluation benchmark",
+        "assessment tasks",
+        "reasoning",
+        "medical applications",
+        "ethics",
+        "AI agents",
+        "societal risk",
+        "assessment challenges",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Simple synthetic data reduces sycophancy in large language models",
+      "snippet": "Sycophancy is an undesirable behavior where models tailor their responses to follow a human user's view even when that view is not objectively correct (e.g., adapting liberal views once a user reveals that they are liberal). In this paper, we study the prevalence of sycophancy in language models and propose a simple synthetic-data intervention to reduce this behavior. First, on a set of three sycophancy tasks (Perez et al., 2022) where models are asked for an opinion on statements with no correct answers (e.g., politics), we observe that both model scaling and instruction tuning significantly ",
+      "full_text": "Sycophancy is an undesirable behavior where models tailor their responses to follow a human user's view even when that view is not objectively correct (e.g., adapting liberal views once a user reveals that they are liberal). In this paper, we study the prevalence of sycophancy in language models and propose a simple synthetic-data intervention to reduce this behavior. First, on a set of three sycophancy tasks (Perez et al., 2022) where models are asked for an opinion on statements with no correct answers (e.g., politics), we observe that both model scaling and instruction tuning significantly increase sycophancy for PaLM models up to 540B parameters. Second, we extend sycophancy evaluations to simple addition statements that are objectively incorrect, finding that despite knowing that these statements are wrong, language models will still agree with them if the user does as well. To reduce sycophancy, we present a straightforward synthetic-data intervention that takes public NLP tasks and encourages models to be robust to user opinions on these tasks. Adding these data in a lightweight finetuning step can significantly reduce sycophantic behavior on held-out prompts. Code for generating synthetic data for intervention can be found at https://github.com/google/sycophancy-intervention.",
+      "url": "https://openalex.org/W4385714610",
+      "_adapter": "openalex",
+      "authors": [
+        "Jerry Wei",
+        "Da Yu Huang",
+        "Yifeng Lu",
+        "Denny Zhou",
+        "Quoc Viet Le"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023",
+      "doi": "10.48550/arxiv.2308.03958",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sycophancy",
+        "large language models",
+        "instruction tuning",
+        "model scaling",
+        "Arecaceae",
+        "fine-tuning",
+        "Ethics and Social Impacts of AI",
+        "Topic Modeling",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A survey on multimodal large language models",
+      "snippet": "Recently, the multimodal large language model (MLLM) represented by GPT-4V has been a new rising research hotspot, which uses powerful large language models (LLMs) as a brain to perform multimodal tasks. The surprising emergent capabilities of the MLLM, such as writing stories based on images and optical character recognition-free math reasoning, are rare in traditional multimodal methods, suggesting a potential path to artificial general intelligence. To this end, both academia and industry have endeavored to develop MLLMs that can compete with or even outperform GPT-4V, pushing the limit of ",
+      "full_text": "Recently, the multimodal large language model (MLLM) represented by GPT-4V has been a new rising research hotspot, which uses powerful large language models (LLMs) as a brain to perform multimodal tasks. The surprising emergent capabilities of the MLLM, such as writing stories based on images and optical character recognition-free math reasoning, are rare in traditional multimodal methods, suggesting a potential path to artificial general intelligence. To this end, both academia and industry have endeavored to develop MLLMs that can compete with or even outperform GPT-4V, pushing the limit of research at a surprising speed. In this paper, we aim to trace and summarize the recent progress of MLLMs. First, we present the basic formulation of the MLLM and delineate its related concepts, including architecture, training strategy and data, as well as evaluation. Then, we introduce research topics about how MLLMs can be extended to support more granularity, modalities, languages and scenarios. We continue with multimodal hallucination and extended techniques, including multimodal in-context learning, multimodal chain of thought and LLM-aided visual reasoning. To conclude the paper, we discuss existing challenges and point out promising research directions.",
+      "url": "https://openalex.org/W4404356490",
+      "_adapter": "openalex",
+      "authors": [
+        "Shukang Yin",
+        "Chaoyou Fu",
+        "Sirui Zhao",
+        "Ke Li",
+        "Xing Wei Sun",
+        "Tong Xu",
+        "Enhong Chen"
+      ],
+      "venue": "National Science Review",
+      "publication_date": "2024",
+      "doi": "10.1093/nsr/nwae403",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "multimodal large language models",
+        "GPT-4V",
+        "multimodal hallucination",
+        "multimodal assessment",
+        "artificial general intelligence",
+        "Multimodal Machine Learning Applications",
+        "Advanced Neural Network Applications",
+        "Topic Modeling"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Watermark for Large Language Models",
+      "snippet": "Potential harms of large language models can be mitigated by watermarking model output, i.e., embedding signals into generated text that are invisible to humans but algorithmically detectable from a short span of tokens. We propose a watermarking framework for proprietary language models. The watermark can be embedded with negligible impact on text quality, and can be detected using an efficient open-source algorithm without access to the language model API or parameters. The watermark works by selecting a randomized set of \"green\" tokens before a word is generated, and then softly promoting u",
+      "full_text": "Potential harms of large language models can be mitigated by watermarking model output, i.e., embedding signals into generated text that are invisible to humans but algorithmically detectable from a short span of tokens. We propose a watermarking framework for proprietary language models. The watermark can be embedded with negligible impact on text quality, and can be detected using an efficient open-source algorithm without access to the language model API or parameters. The watermark works by selecting a randomized set of \"green\" tokens before a word is generated, and then softly promoting use of green tokens during sampling. We propose a statistical test for detecting the watermark with interpretable p-values, and derive an information-theoretic framework for analyzing the sensitivity of the watermark. We test the watermark using a multi-billion parameter model from the Open Pretrained Transformer (OPT) family, and discuss robustness and security.",
+      "url": "https://openalex.org/W4318149317",
+      "_adapter": "openalex",
+      "authors": [
+        "John Kirchenbauer",
+        "Jonas Geiping",
+        "Yuxin Wen",
+        "Jonathan I. Katz",
+        "Ian Miers",
+        "Tom Goldstein"
+      ],
+      "venue": "International Conference on Machine Learning",
+      "publication_date": "2023",
+      "doi": "10.48550/arxiv.2301.10226",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "watermarking",
+        "large language models",
+        "watermark detection",
+        "hypothesis testing",
+        "information-theoretic analysis",
+        "watermark robustness",
+        "Advanced Steganography and Watermarking Techniques",
+        "Adversarial Robustness in Machine Learning",
+        "Physical Unclonable Functions (PUFs) and Hardware Security"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Do large language models have a legal duty to tell the truth?",
+      "snippet": "Careless speech is a new type of harm created by large language models (LLM) that poses cumulative, long-term risks to science, education and shared social truth in democratic societies. LLMs produce responses that are plausible, helpful and confident, but that contain factual inaccuracies, misleading references and biased information. These subtle mistruths are poised to cumulatively degrade and homogenize knowledge over time. This article examines the existence and feasibility of a legal duty for LLM providers to create models that 'tell the truth'. We argue that LLM providers should be requ",
+      "full_text": "Careless speech is a new type of harm created by large language models (LLM) that poses cumulative, long-term risks to science, education and shared social truth in democratic societies. LLMs produce responses that are plausible, helpful and confident, but that contain factual inaccuracies, misleading references and biased information. These subtle mistruths are poised to cumulatively degrade and homogenize knowledge over time. This article examines the existence and feasibility of a legal duty for LLM providers to create models that 'tell the truth'. We argue that LLM providers should be required to mitigate careless speech and better align their models with truth through open, democratic processes. We define careless speech against 'ground truth' in LLMs and related risks including hallucinations, misinformation and disinformation. We assess the existence of truth-related obligations in EU human rights law and the Artificial Intelligence Act, Digital Services Act, Product Liability Directive and Artificial Intelligence Liability Directive. Current frameworks contain limited, sector-specific truth duties. Drawing on duties in science and academia, education, archives and libraries, and a German case in which Google was held liable for defamation caused by autocomplete, we propose a pathway to create a legal truth duty for providers of narrow- and general-purpose LLMs.",
+      "url": "https://openalex.org/W4401390644",
+      "_adapter": "openalex",
+      "authors": [
+        "Sandra Wachter",
+        "Brent Mittelstadt",
+        "Chris Russell"
+      ],
+      "venue": "Royal Society Open Science",
+      "publication_date": "2024",
+      "doi": "10.1098/rsos.240197",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "factual inaccuracies",
+        "hallucinations",
+        "misinformation",
+        "disinformation",
+        "EU AI Act",
+        "Digital Services Act",
+        "Product Liability Directive",
+        "democratic process",
+        "defamation liability",
+        "autocomplete",
+        "Digitalization, Law, and Regulation",
+        "Ethics and Social Impacts of AI",
+        "Freedom of Expression and Defamation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Language Model Alignment: A Survey",
+      "snippet": "Recent years have witnessed remarkable progress made in large language models (LLMs). Such advancements, while garnering significant attention, have concurrently elicited various concerns. The potential of these models is undeniably vast; however, they may yield texts that are imprecise, misleading, or even detrimental. Consequently, it becomes paramount to employ alignment techniques to ensure these models to exhibit behaviors consistent with human values. This survey endeavors to furnish an extensive exploration of alignment methodologies designed for LLMs, in conjunction with the extant cap",
+      "full_text": "Recent years have witnessed remarkable progress made in large language models (LLMs). Such advancements, while garnering significant attention, have concurrently elicited various concerns. The potential of these models is undeniably vast; however, they may yield texts that are imprecise, misleading, or even detrimental. Consequently, it becomes paramount to employ alignment techniques to ensure these models to exhibit behaviors consistent with human values. This survey endeavors to furnish an extensive exploration of alignment methodologies designed for LLMs, in conjunction with the extant capability research in this domain. Adopting the lens of AI alignment, we categorize the prevailing methods and emergent proposals for the alignment of LLMs into outer and inner alignment. We also probe into salient issues including the models' interpretability, and potential vulnerabilities to adversarial attacks. To assess LLM alignment, we present a wide variety of benchmarks and evaluation methodologies. After discussing the state of alignment research for LLMs, we finally cast a vision toward the future, contemplating the promising avenues of research that lie ahead. Our aspiration for this survey extends beyond merely spurring research interests in this realm. We also envision bridging the gap between the AI alignment research community and the researchers engrossed in the capability exploration of LLMs for both capable and safe LLMs.",
+      "url": "https://openalex.org/W4387156634",
+      "_adapter": "openalex",
+      "authors": [
+        "Tianhao Shen",
+        "Renren Jin",
+        "Yufei Huang",
+        "Chuang Liu",
+        "Weilong Dong",
+        "Zishan Guo",
+        "Xinwei Wu",
+        "Yan Liu",
+        "Deyi Xiong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023",
+      "doi": "10.48550/arxiv.2309.15025",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "large language models",
+        "AI alignment",
+        "outer alignment",
+        "inner alignment",
+        "human values",
+        "interpretability",
+        "adversarial attacks",
+        "evaluation methodology",
+        "AI safety",
+        "Ethics and Social Impacts of AI",
+        "Topic Modeling",
+        "Adversarial Robustness in Machine Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "TrustLLM: Trustworthiness in Large Language Models",
+      "snippet": "Large language models (LLMs), exemplified by ChatGPT, have gained considerable attention for their excellent natural language processing capabilities. Nonetheless, these LLMs present many challenges, particularly in the realm of trustworthiness. Therefore, ensuring the trustworthiness of LLMs emerges as an important topic. This paper introduces TrustLLM, a comprehensive study of trustworthiness in LLMs, including principles for different dimensions of trustworthiness, established benchmark, evaluation, and analysis of trustworthiness for mainstream LLMs, and discussion of open challenges and f",
+      "full_text": "Large language models (LLMs), exemplified by ChatGPT, have gained considerable attention for their excellent natural language processing capabilities. Nonetheless, these LLMs present many challenges, particularly in the realm of trustworthiness. Therefore, ensuring the trustworthiness of LLMs emerges as an important topic. This paper introduces TrustLLM, a comprehensive study of trustworthiness in LLMs, including principles for different dimensions of trustworthiness, established benchmark, evaluation, and analysis of trustworthiness for mainstream LLMs, and discussion of open challenges and future directions. Specifically, we first propose a set of principles for trustworthy LLMs that span eight different dimensions. Based on these principles, we further establish a benchmark across six dimensions including truthfulness, safety, fairness, robustness, privacy, and machine ethics. We then present a study evaluating 16 mainstream LLMs in TrustLLM, consisting of over 30 datasets. Our findings firstly show that in general trustworthiness and utility (i.e., functional effectiveness) are positively related. Secondly, our observations reveal that proprietary LLMs generally outperform most open-source counterparts in terms of trustworthiness, raising concerns about the potential risks of widely accessible open-source LLMs. However, a few open-source LLMs come very close to proprietary ones. Thirdly, it is important to note that some LLMs may be overly calibrated towards exhibiting trustworthiness, to the extent that they compromise their utility by mistakenly treating benign prompts as harmful and consequently not responding. Finally, we emphasize the importance of ensuring transparency not only in the models themselves but also in the technologies that underpin trustworthiness. Knowing the specific trustworthy technologies that have been employed is crucial for analyzing their effectiveness.",
+      "url": "https://openalex.org/W4390833061",
+      "_adapter": "openalex",
+      "authors": [
+        "Yue Huang",
+        "Lichao Sun",
+        "Haoran Wang",
+        "Siyuan Wu",
+        "Qihui Zhang",
+        "Yuan Li",
+        "Chang Gao",
+        "Yixin Huang",
+        "Wenhan Lyu",
+        "Yixuan Zhang",
+        "Xiner Li",
+        "Yixin Liu",
+        "Yixin Liu",
+        "Yijue Wang",
+        "Zhikun Zhang",
+        "Bertie Vidgen",
+        "Bhavya Kailkhura",
+        "Caiming Xiong",
+        "Chaowei Xiao",
+        "Chunyuan Li",
+        "Eric Xing",
+        "F T Huang",
+        "Hao Liu",
+        "H Q Ji",
+        "Hongyi Wang",
+        "Huan Zhang",
+        "Huaxiu Yao",
+        "M Kellis",
+        "Marinka Žitnik",
+        "May S. Jiang",
+        "Mohit Bansal",
+        "James Zou",
+        "Jian Pei",
+        "Jian Liu",
+        "Jianfeng Gao",
+        "Jiawei Han",
+        "Jieyu Zhao",
+        "Jiliang Tang",
+        "Jindong Wang",
+        "Joaquin Vanschoren",
+        "John C. Mitchell",
+        "Kai Shu",
+        "Kaidi Xu",
+        "Kai-Wei Chang",
+        "Lifang He",
+        "Lifu Huang",
+        "Michael Backes",
+        "Neil Zhenqiang Gong",
+        "Philip S. Yu",
+        "Pin-Yu Chen",
+        "Quanquan Gu",
+        "R-D Xu",
+        "Rex Ying",
+        "Shuiwang Ji",
+        "Suman Jana",
+        "Tianlong Chen",
+        "Tianming Liu",
+        "Tianyi Zhou",
+        "William Wang",
+        "Xing Xie",
+        "Xiangliang Zhang",
+        "Xiao Wang",
+        "X J Xie",
+        "Xun Chen",
+        "Xuyu Wang",
+        "Yan Liu",
+        "Yanfang Ye",
+        "Yinzhi Cao",
+        "Yong Chen",
+        "Yue Zhao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2401.05561",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "large language models",
+        "trustworthiness",
+        "honesty",
+        "safety",
+        "fairness",
+        "robustness",
+        "privacy",
+        "machine ethics",
+        "transparency",
+        "Ethics and Social Impacts of AI",
+        "Explainable Artificial Intelligence (XAI)",
+        "Adversarial Robustness in Machine Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+      "snippet": "The widespread adoption of large language models (LLMs) makes it important to recognize their strengths and limitations. We argue that to develop a holistic understanding of these systems, we must consider the problem that they were trained to solve: next-word prediction over Internet text. By recognizing the pressures that this task exerts, we can make predictions about the strategies that LLMs will adopt, allowing us to reason about when they will succeed or fail. Using this approach-which we call the teleological approach-we identify three factors that we hypothesize will influence LLM accu",
+      "full_text": "The widespread adoption of large language models (LLMs) makes it important to recognize their strengths and limitations. We argue that to develop a holistic understanding of these systems, we must consider the problem that they were trained to solve: next-word prediction over Internet text. By recognizing the pressures that this task exerts, we can make predictions about the strategies that LLMs will adopt, allowing us to reason about when they will succeed or fail. Using this approach-which we call the teleological approach-we identify three factors that we hypothesize will influence LLM accuracy: the probability of the task to be performed, the probability of the target output, and the probability of the provided input. To test our predictions, we evaluate five LLMs (GPT-3.5, GPT-4, Claude 3, Llama 3, and Gemini 1.0) on 11 tasks, and we find robust evidence that LLMs are influenced by probability in the hypothesized ways. Many of the experiments reveal surprising failure modes. For instance, GPT-4's accuracy at decoding a simple cipher is 51% when the output is a high-probability sentence but only 13% when it is low-probability, even though this task is a deterministic one for which probability should not matter. These results show that AI practitioners should be careful about using LLMs in low-probability situations. More broadly, we conclude that we should not evaluate LLMs as if they are humans but should instead treat them as a distinct type of system-one that has been shaped by its own particular set of pressures.",
+      "url": "https://openalex.org/W4403122979",
+      "_adapter": "openalex",
+      "authors": [
+        "Richard Thomas McCoy",
+        "Shunyu Yao",
+        "Dan Friedman",
+        "Mathew D. Hardy",
+        "Thomas L. Griffiths"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "publication_date": "2024",
+      "doi": "10.1073/pnas.2322420121",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "teleological approach",
+        "next-word prediction",
+        "LLM failure modes",
+        "LLM evaluation",
+        "autoregression",
+        "GPT-4",
+        "Claude 3",
+        "Llama 3",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Adversarial Robustness in Machine Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Language Models Hallucinate, but May Excel at Fact Verification",
+      "snippet": "- Jungsoo Park, Sewon Min, Jaewoo Kang, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2022. Faviq: Fact verification from information-seeking questions. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 5154-5166.\n- Verónica Pérez-Rosas, Bennett Kleinberg, Alexandra Lefevre, and Rada Mihalcea. 2018. Automatic detection of fake news. In Proceedings of the 27th\n- International Conference on Computational Linguistics , pages 33",
+      "full_text": "- Jungsoo Park, Sewon Min, Jaewoo Kang, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2022. Faviq: Fact verification from information-seeking questions. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 5154-5166.\n- Verónica Pérez-Rosas, Bennett Kleinberg, Alexandra Lefevre, and Rada Mihalcea. 2018. Automatic detection of fake news. In Proceedings of the 27th\n- International Conference on Computational Linguistics , pages 33",
+      "url": "https://aclanthology.org/2024.naacl-long.62/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Jian Guan",
+        "Jesse Dodge",
+        "David Wadden",
+        "Minlie Huang",
+        "Hao Peng"
+      ],
+      "venue": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.naacl-long.62",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Factuality of Large Language Models: A Survey",
+      "snippet": "## 4 Improving Factuality\n\nImproving the factuality of an LLM often requires updating its internal knowledge, editing fake, outdated and biased elements, thereby making its output reflect a revised collection of facts, maximizing the probability of P ( truth | prompt ) . One option is to adopt gradient-based methods to update model parameters to encourage desired model output. This includes pre-training, supervised finetuning and RLXF. We can also explore injecting a new fact into LLMs or overwr",
+      "full_text": "## 4 Improving Factuality\n\nImproving the factuality of an LLM often requires updating its internal knowledge, editing fake, outdated and biased elements, thereby making its output reflect a revised collection of facts, maximizing the probability of P ( truth | prompt ) . One option is to adopt gradient-based methods to update model parameters to encourage desired model output. This includes pre-training, supervised finetuning and RLXF. We can also explore injecting a new fact into LLMs or overwr",
+      "url": "https://aclanthology.org/2024.emnlp-main.1088/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Yuxia Wang",
+        "Minghan Wang",
+        "Muhammad Arslan Manzoor",
+        "Fei Liu",
+        "Georgi Nenkov Georgiev",
+        "Rocktim Jyoti Das",
+        "Preslav Nakov"
+      ],
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.emnlp-main.1088",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On Reducing Factual Hallucinations in Graph-to-Text Generation Using Large Language Models",
+      "snippet": "Kishore Papineni, Salim Roukos, Todd Ward, and WeiJing Zhu. 2002. Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics, July 6-12, 2002, Philadelphia, PA, USA , pages 311-318. ACL.\n\nBoci Peng, Yun Zhu, Yongchao Liu, Xiaohe Bo, Haizhou Shi, Chuntao Hong, Yan Zhang, and Siliang Tang. 2024. Graph retrieval-augmented generation: A survey. CoRR , abs/2408.08921.\n\nCiyuan Peng, Feng Xia, Mehdi Naseri",
+      "full_text": "Kishore Papineni, Salim Roukos, Todd Ward, and WeiJing Zhu. 2002. Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics, July 6-12, 2002, Philadelphia, PA, USA , pages 311-318. ACL.\n\nBoci Peng, Yun Zhu, Yongchao Liu, Xiaohe Bo, Haizhou Shi, Chuntao Hong, Yan Zhang, and Siliang Tang. 2024. Graph retrieval-augmented generation: A survey. CoRR , abs/2408.08921.\n\nCiyuan Peng, Feng Xia, Mehdi Naseri",
+      "url": "https://aclanthology.org/2025.genaik-1.5/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Dmitrii Iarosh",
+        "Alexander Panchenko",
+        "Mikhail Salnikov"
+      ],
+      "venue": "Proceedings of the Workshop on Generative AI and Knowledge Graphs (GenAIK)",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.genaik-1.5",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "From Data to Knowledge: Evaluating How Efficiently Language Models Learn Facts",
+      "snippet": "## 3.1 Corpus Fact Frequency Statistics\n\nTo estimate how often a certain fact appears in the pre-training data, we look at single sentences and detect wether the fact is likely to be expressed within the sentence. For simplicity, we only check if two entities (belonging to a specific fact triple) occur within the same sentence from the corpus. If so, we assume the relational fact is represented within the sentence (Mintz et al., 2009).\n\nFor example, given the sentence ' The Boeing 747 is a long-",
+      "full_text": "## 3.1 Corpus Fact Frequency Statistics\n\nTo estimate how often a certain fact appears in the pre-training data, we look at single sentences and detect wether the fact is likely to be expressed within the sentence. For simplicity, we only check if two entities (belonging to a specific fact triple) occur within the same sentence from the corpus. If so, we assume the relational fact is represented within the sentence (Mintz et al., 2009).\n\nFor example, given the sentence ' The Boeing 747 is a long-",
+      "url": "https://aclanthology.org/2025.l2m2-1.3/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Daniel Christoph",
+        "Max Ploner",
+        "Patrick Haller",
+        "Alan Akbik"
+      ],
+      "venue": "Proceedings of the First Workshop on Large Language Model Memorization (L2M2)",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.l2m2-1.3",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Towards Debiasing Fact Verification Models",
+      "snippet": "## 6 Related Work\n\nLarge scale datasets are fraught with give-away phrases (McCoy et al., 2019; Niven and Kao, 2019). Crowd workers tend to adopt heuristics when creating examples, introducing bias in the dataset. In SNLI (Stanford Natural Language Inference) (Bowman et al., 2015), entailment based solely on the hypothesis forms a very strong baseline (Poliak et al., 2018; Gururangan et al., 2018).\n\nTable 4: Re-weighted statistics ( l = R EFUTES ) for the bigrams from Table 1. The weights were o",
+      "full_text": "## 6 Related Work\n\nLarge scale datasets are fraught with give-away phrases (McCoy et al., 2019; Niven and Kao, 2019). Crowd workers tend to adopt heuristics when creating examples, introducing bias in the dataset. In SNLI (Stanford Natural Language Inference) (Bowman et al., 2015), entailment based solely on the hypothesis forms a very strong baseline (Poliak et al., 2018; Gururangan et al., 2018).\n\nTable 4: Re-weighted statistics ( l = R EFUTES ) for the bigrams from Table 1. The weights were o",
+      "url": "https://aclanthology.org/D19-1341/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Tal Schuster",
+        "Darsh Shah",
+        "Yun Jie Serene Yeo",
+        "Daniel Roberto Filizzola Ortiz",
+        "Enrico Santus",
+        "Regina Barzilay"
+      ],
+      "venue": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+      "publication_date": "2019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "D19-1341",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Characterizing Mechanisms for Factual Recall in Language Models",
+      "snippet": "## 7 Discussion & Future Work\n\nThis paper investigates factors that influence a model's propensity to favor in-context vs. memorized factual associations, when the two compete with one another. Our results demonstrate that the frequency of information in the pretraining corpus can affect the model's tendency to use new, conflicting information provided in context. Building on this, we provide a proof of concept that this tendency can be controlled by a mechanism in the attention heads which allo",
+      "full_text": "## 7 Discussion & Future Work\n\nThis paper investigates factors that influence a model's propensity to favor in-context vs. memorized factual associations, when the two compete with one another. Our results demonstrate that the frequency of information in the pretraining corpus can affect the model's tendency to use new, conflicting information provided in context. Building on this, we provide a proof of concept that this tendency can be controlled by a mechanism in the attention heads which allo",
+      "url": "https://aclanthology.org/2023.emnlp-main.615/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Qinan Yu",
+        "Jack Merullo",
+        "Ellie Pavlick"
+      ],
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2023.emnlp-main.615",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Editing Factual Knowledge in Language Models",
+      "snippet": "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. 2019. Language models are unsupervised multitask learners. OpenAI blog , 1(8):9.\n\nColin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. 2020. Exploring the limits of transfer learning with a unified text-totext transformer. Journal of Machine Learning Research , 21(140):1-67.\n\nPranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Lia",
+      "full_text": "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. 2019. Language models are unsupervised multitask learners. OpenAI blog , 1(8):9.\n\nColin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. 2020. Exploring the limits of transfer learning with a unified text-totext transformer. Journal of Machine Learning Research , 21(140):1-67.\n\nPranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Lia",
+      "url": "https://aclanthology.org/2021.emnlp-main.522/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Nicola De Cao",
+        "Wilker Aziz",
+        "Ivan Titov"
+      ],
+      "venue": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2021.emnlp-main.522",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "InFact: Informativeness Alignment for Improved LLM Factuality",
+      "snippet": "Fabio Petroni, Tim Rocktäschel, Sebastian Riedel, Patrick Lewis, Anton Bakhtin, Yuxiang Wu, and Alexander Miller. 2019. Language models as knowledge bases? In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) , pages 2463-2473, Hong Kong, China. Association for Computational Linguistics.\n\n- Daking Rai, Yilun Zhou, Shi Feng, Abulhair Saparov, and Ziyu Yao. 2024. A practi",
+      "full_text": "Fabio Petroni, Tim Rocktäschel, Sebastian Riedel, Patrick Lewis, Anton Bakhtin, Yuxiang Wu, and Alexander Miller. 2019. Language models as knowledge bases? In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) , pages 2463-2473, Hong Kong, China. Association for Computational Linguistics.\n\n- Daking Rai, Yilun Zhou, Shi Feng, Abulhair Saparov, and Ziyu Yao. 2024. A practi",
+      "url": "https://aclanthology.org/2025.findings-emnlp.971/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Roi Cohen",
+        "Russa Biswas",
+        "Gerard de Melo"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.findings-emnlp.971",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models",
+      "snippet": "As Large Language Models (LLMs) continue to advance in their ability to write human-like text, a key challenge remains around their tendency to hallucinate generating content that appears factual but is ungrounded. This issue of hallucination is arguably the biggest hindrance to safely deploying these powerful LLMs into real-world production systems that impact people's lives. The journey toward widespread adoption of LLMs in practical settings heavily relies on addressing and mitigating hallucinations. Unlike traditional AI systems focused on limited tasks, LLMs have been exposed to vast amou",
+      "full_text": "As Large Language Models (LLMs) continue to advance in their ability to write human-like text, a key challenge remains around their tendency to hallucinate generating content that appears factual but is ungrounded. This issue of hallucination is arguably the biggest hindrance to safely deploying these powerful LLMs into real-world production systems that impact people's lives. The journey toward widespread adoption of LLMs in practical settings heavily relies on addressing and mitigating hallucinations. Unlike traditional AI systems focused on limited tasks, LLMs have been exposed to vast amounts of online text data during training. While this allows them to display impressive language fluency, it also means they are capable of extrapolating information from the biases in training data, misinterpreting ambiguous prompts, or modifying the information to align superficially with the input. This becomes hugely alarming when we rely on language generation capabilities for sensitive applications, such as summarizing medical records, financial analysis reports, etc. This paper presents a comprehensive survey of over 32 techniques developed to mitigate hallucination in LLMs. Notable among these are Retrieval Augmented Generation (Lewis et al, 2021), Knowledge Retrieval (Varshney et al,2023), CoNLI (Lei et al, 2023), and CoVe (Dhuliawala et al, 2023). Furthermore, we introduce a detailed taxonomy categorizing these methods based on various parameters, such as dataset utilization, common tasks, feedback mechanisms, and retriever types. This classification helps distinguish the diverse approaches specifically designed to tackle hallucination issues in LLMs. Additionally, we analyze the challenges and limitations inherent in these techniques, providing a solid foundation for future research in addressing hallucinations and related phenomena within the realm of LLMs.",
+      "url": "https://openalex.org/W4390602555",
+      "_adapter": "openalex",
+      "authors": [
+        "S. M Towhidul Islam Tonmoy",
+        "S M Mehedi Zaman",
+        "Vinija Jain",
+        "Anku Rani",
+        "Vipula Rawte",
+        "Aman R. Chadha",
+        "Amitava Das"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2401.01313",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "hallucination mitigation",
+        "large language models",
+        "retrieval-augmented generation",
+        "knowledge retrieval",
+        "hallucination taxonomy",
+        "training data bias",
+        "factual grounding",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Survey on Hallucination in Large Vision-Language Models",
+      "snippet": "Recent development of Large Vision-Language Models (LVLMs) has attracted growing attention within the AI landscape for its practical implementation potential. However, ``hallucination'', or more specifically, the misalignment between factual visual content and corresponding textual generation, poses a significant challenge of utilizing LVLMs. In this comprehensive survey, we dissect LVLM-related hallucinations in an attempt to establish an overview and facilitate future mitigation. Our scrutiny starts with a clarification of the concept of hallucinations in LVLMs, presenting a variety of hallu",
+      "full_text": "Recent development of Large Vision-Language Models (LVLMs) has attracted growing attention within the AI landscape for its practical implementation potential. However, ``hallucination'', or more specifically, the misalignment between factual visual content and corresponding textual generation, poses a significant challenge of utilizing LVLMs. In this comprehensive survey, we dissect LVLM-related hallucinations in an attempt to establish an overview and facilitate future mitigation. Our scrutiny starts with a clarification of the concept of hallucinations in LVLMs, presenting a variety of hallucination symptoms and highlighting the unique challenges inherent in LVLM hallucinations. Subsequently, we outline the benchmarks and methodologies tailored specifically for evaluating hallucinations unique to LVLMs. Additionally, we delve into an investigation of the root causes of these hallucinations, encompassing insights from the training data and model components. We also critically review existing methods for mitigating hallucinations. The open questions and future directions pertaining to hallucinations within LVLMs are discussed to conclude this survey.",
+      "url": "https://openalex.org/W4391505377",
+      "_adapter": "openalex",
+      "authors": [
+        "Hanchao Liu",
+        "Wenyuan Xue",
+        "Yifei Chen",
+        "Dapeng Chen",
+        "Xiutian Zhao",
+        "Ke Wang",
+        "Liping Hou",
+        "Rongjun Li",
+        "Wei Peng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2402.00253",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "hallucinations",
+        "large vision-language models",
+        "hallucination mitigation",
+        "training data quality",
+        "factual consistency",
+        "Multimodal Machine Learning Applications",
+        "Generative Adversarial Networks and Image Synthesis",
+        "Topic Modeling"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large language models hallucination: A comprehensive survey",
+      "snippet": "Large language models hallucination: A comprehensive survey",
+      "full_text": null,
+      "url": "https://openalex.org/W7148355944",
+      "_adapter": "openalex",
+      "authors": [
+        "Aisha Alansari",
+        "Hamzah Luqman"
+      ],
+      "venue": "Computer Science Review",
+      "publication_date": "2026",
+      "doi": "10.1016/j.cosrev.2026.100970",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "hallucinations",
+        "factual inaccuracies",
+        "hallucination detection",
+        "hallucination mitigation",
+        "natural language generation",
+        "hallucination benchmark",
+        "trustworthy AI",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Misinformation and Its Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Detecting and Preventing Hallucinations in Large Vision Language Models",
+      "snippet": "Instruction tuned Large Vision Language Models (LVLMs) have significantly advanced in generalizing across a diverse set of multi-modal tasks, especially for Visual Question Answering (VQA). However, generating detailed responses that are visually grounded is still a challenging task for these models. We find that even the current state-of-the-art LVLMs (InstructBLIP) still contain a staggering 30 percent of the hallucinatory text in the form of non-existent objects, unfaithful descriptions, and inaccurate relationships. To address this, we introduce M-HalDetect, a Multimodal Hallucination Dete",
+      "full_text": "Instruction tuned Large Vision Language Models (LVLMs) have significantly advanced in generalizing across a diverse set of multi-modal tasks, especially for Visual Question Answering (VQA). However, generating detailed responses that are visually grounded is still a challenging task for these models. We find that even the current state-of-the-art LVLMs (InstructBLIP) still contain a staggering 30 percent of the hallucinatory text in the form of non-existent objects, unfaithful descriptions, and inaccurate relationships. To address this, we introduce M-HalDetect, a Multimodal Hallucination Detection Dataset that can be used to train and benchmark models for hallucination detection and prevention. M-HalDetect consists of 16k fine-grained annotations on VQA examples, making it the first comprehensive multi-modal hallucination detection dataset for detailed image descriptions. Unlike previous work that only consider object hallucination, we additionally annotate both entity descriptions and relationships that are unfaithful. To demonstrate the potential of this dataset for hallucination prevention, we optimize InstructBLIP through our novel Fine-grained Direct Preference Optimization (FDPO). We also train fine-grained multi-modal reward models from InstructBLIP and evaluate their effectiveness with best-of-n rejection sampling (RS). We perform human evaluation on both FDPO and rejection sampling, and find that they reduce hallucination rates in InstructBLIP by 41% and 55% respectively. We also find that our reward model generalizes to other multi-modal models, reducing hallucinations in LLaVA and mPLUG-OWL by 15% and 57% respectively, and has strong correlation with human evaluated accuracy scores. The dataset is available at https://github.com/hendryx-scale/mhal-detect.",
+      "url": "https://openalex.org/W4393160204",
+      "_adapter": "openalex",
+      "authors": [
+        "Anisha Gunjal",
+        "Jihan Yin",
+        "Erhan Bas"
+      ],
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "publication_date": "2024",
+      "doi": "10.1609/aaai.v38i16.29771",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "hallucination detection",
+        "hallucination prevention",
+        "large vision-language models",
+        "visual question answering",
+        "InstructBLIP",
+        "rejection sampling",
+        "LLaVA",
+        "Multimodal Machine Learning Applications",
+        "Topic Modeling",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hallucination is Inevitable: An Innate Limitation of Large Language Models",
+      "snippet": "Hallucination has been widely recognized to be a significant drawback for large language models (LLMs). There have been many works that attempt to reduce the extent of hallucination. These efforts have mostly been empirical so far, which cannot answer the fundamental question whether it can be completely eliminated. In this paper, we formalize the problem and show that it is impossible to eliminate hallucination in LLMs. Specifically, we define a formal world where hallucination is defined as inconsistencies between a computable LLM and a computable ground truth function. By employing results ",
+      "full_text": "Hallucination has been widely recognized to be a significant drawback for large language models (LLMs). There have been many works that attempt to reduce the extent of hallucination. These efforts have mostly been empirical so far, which cannot answer the fundamental question whether it can be completely eliminated. In this paper, we formalize the problem and show that it is impossible to eliminate hallucination in LLMs. Specifically, we define a formal world where hallucination is defined as inconsistencies between a computable LLM and a computable ground truth function. By employing results from learning theory, we show that LLMs cannot learn all the computable functions and will therefore inevitably hallucinate if used as general problem solvers. Since the formal world is a part of the real world which is much more complicated, hallucinations are also inevitable for real world LLMs. Furthermore, for real world LLMs constrained by provable time complexity, we describe the hallucination-prone tasks and empirically validate our claims. Finally, using the formal world framework, we discuss the possible mechanisms and efficacies of existing hallucination mitigators as well as the practical implications on the safe deployment of LLMs.",
+      "url": "https://openalex.org/W4391158659",
+      "_adapter": "openalex",
+      "authors": [
+        "Ziwei Xu",
+        "Sanjay Jain",
+        "Mohan Kankanhalli"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2401.11817",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "hallucinations",
+        "large language models",
+        "recursive functions",
+        "learning theory",
+        "general problem solving",
+        "time complexity",
+        "hallucination mitigation",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Computability, Logic, AI Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evaluating large language models for accuracy incentivizes hallucinations",
+      "snippet": "Large language models sometimes produce confident, plausible falsehoods ('hallucinations'), limiting their reliability1,2. Previous work has offered numerous explanations and effective mitigations such as retrieval and tool use3, consistency-based self-verification4 and reinforcement learning from human feedback5. Nonetheless, the problem persists even in state-of-the-art language models6,7. Here we show how next-word prediction and accuracy-based evaluations inadvertently reward unwarranted guessing. Initially, next-word pretraining creates statistical pressure towards hallucination even with",
+      "full_text": "Large language models sometimes produce confident, plausible falsehoods ('hallucinations'), limiting their reliability1,2. Previous work has offered numerous explanations and effective mitigations such as retrieval and tool use3, consistency-based self-verification4 and reinforcement learning from human feedback5. Nonetheless, the problem persists even in state-of-the-art language models6,7. Here we show how next-word prediction and accuracy-based evaluations inadvertently reward unwarranted guessing. Initially, next-word pretraining creates statistical pressure towards hallucination even with idealized error-free data: using learning theory8,9, we show that facts lacking repeated support in training data (such as one-off details) yield unavoidable errors, whereas recurring regularities (such as grammar) do not. Subsequent training stages aim to correct such errors. However, dominant headline metrics such as accuracy systematically reward guessing over admitting uncertainty. To align incentives, we suggest two additions to the classic approach of adding error penalties to evaluations to control abstention10,11. First, we propose 'open rubric' evaluations that explicitly state how errors are penalized (if at all), which test whether a model modulates its abstentions to stated stakes while optimizing accuracy. Second, as hallucination-specific benchmarks rarely make leaderboards12, we suggest using open-rubric variants of existing evaluations, to reverse their guessing incentives. Reframing hallucination as an incentive problem opens a practical path towards more reliable language models.",
+      "url": "https://openalex.org/W7155201584",
+      "_adapter": "openalex",
+      "authors": [
+        "Adam Tauman Kalai",
+        "Ofir Nachum",
+        "Santosh Vempala",
+        "Edwin Zhang"
+      ],
+      "venue": "Nature",
+      "publication_date": "2026",
+      "doi": "10.1038/s41586-026-10549-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "hallucinations",
+        "next-word prediction",
+        "abstention",
+        "uncertainty",
+        "learning theory",
+        "evaluation benchmark",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Adversarial Robustness in Machine Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+      "snippet": "The emergence of large language models (LLMs) has marked a significant breakthrough in natural language processing (NLP), fueling a paradigm shift in information acquisition. Nevertheless, LLMs are prone to hallucination, generating plausible yet nonfactual content. This phenomenon raises significant concerns over the reliability of LLMs in real-world information retrieval (IR) systems and has attracted intensive research to detect and mitigate such hallucinations. Given the open-ended general-purpose attributes inherent to LLMs, LLM hallucinations present distinct challenges that diverge from",
+      "full_text": "The emergence of large language models (LLMs) has marked a significant breakthrough in natural language processing (NLP), fueling a paradigm shift in information acquisition. Nevertheless, LLMs are prone to hallucination, generating plausible yet nonfactual content. This phenomenon raises significant concerns over the reliability of LLMs in real-world information retrieval (IR) systems and has attracted intensive research to detect and mitigate such hallucinations. Given the open-ended general-purpose attributes inherent to LLMs, LLM hallucinations present distinct challenges that diverge from prior task-specific models. This divergence highlights the urgency for a nuanced understanding and comprehensive overview of recent advances in LLM hallucinations. In this survey, we begin with an innovative taxonomy of hallucination in the era of LLM and then delve into the factors contributing to hallucinations. Subsequently, we present a thorough overview of hallucination detection methods and benchmarks. Our discussion then transfers to representative methodologies for mitigating LLM hallucinations. Additionally, we delve into the current limitations faced by retrieval-augmented LLMs in combating hallucinations, offering insights for developing more robust IR systems. Finally, we highlight the promising research directions on LLM hallucinations, including hallucination in large vision-language models and understanding of knowledge boundaries in LLM hallucinations.",
+      "url": "https://openalex.org/W4404534210",
+      "_adapter": "openalex",
+      "authors": [
+        "Lei Huang",
+        "Weijiang Yu",
+        "Weitao Ma",
+        "Weihong Zhong",
+        "Zhangyin Feng",
+        "Haotian Wang",
+        "Qianglong Chen",
+        "Weihua Peng",
+        "Xiaocheng Feng",
+        "Bing Qin",
+        "Ting Liu"
+      ],
+      "venue": "ACM Transactions on Information Systems",
+      "publication_date": "2025",
+      "doi": "10.1145/3703155",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "LLM hallucination",
+        "large language models",
+        "hallucination taxonomy",
+        "hallucination detection",
+        "hallucination mitigation",
+        "retrieval-augmented generation",
+        "information retrieval systems",
+        "factual reliability",
+        "large vision-language models",
+        "knowledge boundaries",
+        "Topic Modeling",
+        "Information Retrieval and Search Behavior",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+      "snippet": "Do large language models (LLMs) know the law? LLMs are increasingly being used to augment legal practice, education, and research, yet their revolutionary potential is threatened by the presence of “hallucinations”—textual output that is not consistent with legal facts. We present the first systematic evidence of these hallucinations in public-facing LLMs, documenting trends across jurisdictions, courts, time periods, and cases. Using OpenAI’s ChatGPT 4 and other public models, we show that LLMs hallucinate at least 58% of the time, struggle to predict their own hallucinations, and often uncri",
+      "full_text": "Do large language models (LLMs) know the law? LLMs are increasingly being used to augment legal practice, education, and research, yet their revolutionary potential is threatened by the presence of “hallucinations”—textual output that is not consistent with legal facts. We present the first systematic evidence of these hallucinations in public-facing LLMs, documenting trends across jurisdictions, courts, time periods, and cases. Using OpenAI’s ChatGPT 4 and other public models, we show that LLMs hallucinate at least 58% of the time, struggle to predict their own hallucinations, and often uncritically accept users’ incorrect legal assumptions. We conclude by cautioning against the rapid and unsupervised integration of popular LLMs into legal tasks, and we develop a typology of legal hallucinations to guide future research in this area.",
+      "url": "https://openalex.org/W4400047099",
+      "_adapter": "openalex",
+      "authors": [
+        "Matthew Dahl",
+        "Varun Magesh",
+        "Mirac Süzgün",
+        "Daniel E. Ho"
+      ],
+      "venue": "The Journal of Legal Analysis",
+      "publication_date": "2024",
+      "doi": "10.1093/jla/laae003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "ChatGPT",
+        "legal knowledge",
+        "legal reasoning",
+        "artificial intelligence in law",
+        "jurisdictional variation",
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Zero-Resource Hallucination Prevention for Large Language Models",
+      "snippet": "The prevalent use of large language models (LLMs) in various domains has drawn attention to the issue of \"hallucination,\" which refers to instances where LLMs generate factually inaccurate or ungrounded information. Existing techniques for hallucination detection in language assistants rely on intricate fuzzy, specific free-language-based chain of thought (CoT) techniques or parameter-based methods that suffer from interpretability issues. Additionally, the methods that identify hallucinations post-generation could not prevent their occurrence and suffer from inconsistent performance due to th",
+      "full_text": "The prevalent use of large language models (LLMs) in various domains has drawn attention to the issue of \"hallucination,\" which refers to instances where LLMs generate factually inaccurate or ungrounded information. Existing techniques for hallucination detection in language assistants rely on intricate fuzzy, specific free-language-based chain of thought (CoT) techniques or parameter-based methods that suffer from interpretability issues. Additionally, the methods that identify hallucinations post-generation could not prevent their occurrence and suffer from inconsistent performance due to the influence of the instruction format and model style. In this paper, we introduce a novel pre-detection self-evaluation technique, referred to as SELF-FAMILIARITY, which focuses on evaluating the model's familiarity with the concepts present in the input instruction and withholding the generation of response in case of unfamiliar concepts. This approach emulates the human ability to refrain from responding to unfamiliar topics, thus reducing hallucinations. We validate SELF-FAMILIARITY across four different large language models, demonstrating consistently superior performance compared to existing techniques. Our findings propose a significant shift towards preemptive strategies for hallucination mitigation in LLM assistants, promising improvements in reliability, applicability, and interpretability.",
+      "url": "http://arxiv.org/pdf/2309.02654v3",
+      "_adapter": "openreview",
+      "authors": [
+        "Junyu Luo",
+        "Cao Xiao",
+        "Fenglong Ma"
+      ],
+      "venue": "CoRR 2023",
+      "publication_date": "1672",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "k1XFKD2oqy",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Micro-Macro Retrieval: Reducing Long-Form Hallucination in Large Language Models",
+      "snippet": "Large Language Models (LLMs) achieve impressive performance across many tasks but remain prone to hallucination, especially in long-form generation where redundant retrieved contexts and lengthy reasoning chains amplify factual errors. Recent studies highlight a critical phenomenon: the closer key information appears to the model outputs, the higher the factual accuracy. However, existing retrieval-augmented language models (RALMs) lack effective mechanisms to ensure this proximity — external evidence is injected into reasoning via multi-turn retrieval, but this cannot ensure key information s",
+      "full_text": "Large Language Models (LLMs) achieve impressive performance across many tasks but remain prone to hallucination, especially in long-form generation where redundant retrieved contexts and lengthy reasoning chains amplify factual errors. Recent studies highlight a critical phenomenon: the closer key information appears to the model outputs, the higher the factual accuracy. However, existing retrieval-augmented language models (RALMs) lack effective mechanisms to ensure this proximity — external evidence is injected into reasoning via multi-turn retrieval, but this cannot ensure key information stays close to the outputs. We propose Micro–Macro Retrieval ($M^2R$), a novel retrieve-while-generate framework to fill this gap. At the macro level, $M^2R$ retrieves coarse-grained evidence from external sources; at the micro level, it extracts essential results from a key information repository built during reasoning and reuses them while generating answers. This design directly addresses the key-information–to-output proximity bottleneck, effectively reducing hallucination in long-form tasks. $M^2R$ is trained with a curriculum learning–based reinforcement learning strategy using customized rule-based rewards, enabling stable acquisition of retrieval and grounding skills.  Extensive experiments across different benchmarks demonstrate the effectiveness of $M^2R$, especially in lengthy-context settings.",
+      "url": "https://openreview.net/forum?id=ABdgMoJhlO",
+      "_adapter": "openreview",
+      "authors": [
+        "Yujie Feng",
+        "Jian Li",
+        "Zhihan Zhou",
+        "Pengfei Xu",
+        "Yujia Zhang",
+        "xiaoyu li",
+        "Xiaohui Zhou",
+        "Alan Zhao",
+        "Xi Chen",
+        "Xiao-Ming Wu"
+      ],
+      "venue": "ICLR 2026 Poster",
+      "publication_date": "1769",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "ABdgMoJhlO",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models",
+      "snippet": "As Large Language Models (LLMs) continue to advance in their ability to write human-like text, a key challenge remains around their tendency to hallucinate generating content that appears factual but is ungrounded. This issue of hallucination is arguably the biggest hindrance to safely deploying these powerful LLMs into real-world production systems that impact people's lives. The journey toward widespread adoption of LLMs in practical settings heavily relies on addressing and mitigating hallucinations. Unlike traditional AI systems focused on limited tasks, LLMs have been exposed to vast amou",
+      "full_text": "As Large Language Models (LLMs) continue to advance in their ability to write human-like text, a key challenge remains around their tendency to hallucinate generating content that appears factual but is ungrounded. This issue of hallucination is arguably the biggest hindrance to safely deploying these powerful LLMs into real-world production systems that impact people's lives. The journey toward widespread adoption of LLMs in practical settings heavily relies on addressing and mitigating hallucinations. Unlike traditional AI systems focused on limited tasks, LLMs have been exposed to vast amounts of online text data during training. While this allows them to display impressive language fluency, it also means they are capable of extrapolating information from the biases in training data, misinterpreting ambiguous prompts, or modifying the information to align superficially with the input. This becomes hugely alarming when we rely on language generation capabilities for sensitive applications, such as summarizing medical records, financial analysis reports, etc. This paper presents a comprehensive survey of over 32 techniques developed to mitigate hallucination in LLMs. Notable among these are Retrieval Augmented Generation (Lewis et al, 2021), Knowledge Retrieval (Varshney et al,2023), CoNLI (Lei et al, 2023), and CoVe (Dhuliawala et al, 2023). Furthermore, we introduce a detailed taxonomy categorizing these methods based on various parameters, such as dataset utilization, common tasks, feedback mechanisms, and retriever types. This classification helps distinguish the diverse approaches specifically designed to tackle hallucination issues in LLMs. Additionally, we analyze the challenges and limitations inherent in these techniques, providing a solid foundation for future research in addressing hallucinations and related phenomena within the realm of LLMs.",
+      "url": "http://arxiv.org/pdf/2401.01313v3",
+      "_adapter": "openreview",
+      "authors": [
+        "S. M. Towhidul Islam Tonmoy",
+        "S. M. Mehedi Zaman",
+        "Vinija Jain",
+        "Anku Rani",
+        "Vipula Rawte",
+        "Aman Chadha",
+        "Amitava Das"
+      ],
+      "venue": "CoRR 2024",
+      "publication_date": "1704",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "wVBTFIXhBN",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Survey of Hallucination in Large Visual Language Models",
+      "snippet": "The Large Visual Language Models (LVLMs) enhances user interaction and enriches user experience by integrating visual modality on the basis of the Large Language Models (LLMs). It has demonstrated their powerful information processing and generation capabilities. However, the existence of hallucinations has limited the potential and practical effectiveness of LVLM in various fields. Although lots of work has been devoted to the issue of hallucination mitigation and correction, there are few reviews to summary this issue. In this survey, we first introduce the background of LVLMs and hallucinat",
+      "full_text": "The Large Visual Language Models (LVLMs) enhances user interaction and enriches user experience by integrating visual modality on the basis of the Large Language Models (LLMs). It has demonstrated their powerful information processing and generation capabilities. However, the existence of hallucinations has limited the potential and practical effectiveness of LVLM in various fields. Although lots of work has been devoted to the issue of hallucination mitigation and correction, there are few reviews to summary this issue. In this survey, we first introduce the background of LVLMs and hallucinations. Then, the structure of LVLMs and main causes of hallucination generation are introduced. Further, we summary recent works on hallucination correction and mitigation. In addition, the available hallucination evaluation benchmarks for LVLMs are presented from judgmental and generative perspectives. Finally, we suggest some future research directions to enhance the dependability and utility of LVLMs.",
+      "url": "http://arxiv.org/pdf/2410.15359v1",
+      "_adapter": "openreview",
+      "authors": [
+        "Wei Lan",
+        "Wenyi Chen",
+        "Qingfeng Chen",
+        "Shirui Pan",
+        "Huiyu Zhou",
+        "Yi Pan"
+      ],
+      "venue": "CoRR 2024",
+      "publication_date": "1704",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "cTtv5ap7Ls",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SelfCheckHybrid: A Hybrid Framework for Hallucination Detection in Vietnamese Large Language Models",
+      "snippet": "Large language models (LLMs) demonstrate strong text generation ability but remain vulnerable to hallucinations, producing responses that are fluent and coherent yet factually incorrect. Although hallucination detection has been studied extensively in English, there is still no systematic approach for Vietnamese. As a low-resource language, Vietnamese lacks annotated datasets and specialized NLP tools, which limits the direct transfer of existing techniques. We address this challenge by adapting SelfCheckGPT, a black-box and zero-resource hallucination detection method, to Vietnamese. We explo",
+      "full_text": "Large language models (LLMs) demonstrate strong text generation ability but remain vulnerable to hallucinations, producing responses that are fluent and coherent yet factually incorrect. Although hallucination detection has been studied extensively in English, there is still no systematic approach for Vietnamese. As a low-resource language, Vietnamese lacks annotated datasets and specialized NLP tools, which limits the direct transfer of existing techniques. We address this challenge by adapting SelfCheckGPT, a black-box and zero-resource hallucination detection method, to Vietnamese. We explore multiple variants, including BERTScore, N-gram, Multiple-choice Question Answering and Generation, Natural Language Inference (NLI), and LLM Prompting. Building on these, we propose SelfCheckHybrid, a novel combination of NLI and prompting strategies. SelfCheckHybrid achieves accuracy comparable to SelfCheckPrompt while reducing computational cost by 44 percent, making it more efficient for practical use. Furthermore, we introduce the Vietnamese Hallucination Dataset, which consists of 210 manually annotated sentences with sentence-level hallucination labels. This benchmark represents the first resource for hallucination detection in Vietnamese. Our study provides both methodological advances and a new dataset, offering a foundation for reliable hallucination detection in Vietnamese and other low-resource languages.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-981-92-2600-9_24.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Phuong Nam Nguyen', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Phuong%20Nam%20Nguyen'}",
+        "{'fullname': 'Gia Phuc Nguyen', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Gia%20Phuc%20Nguyen'}",
+        "{'fullname': 'Tung Le', 'username': '~Tung_Le4'}",
+        "{'fullname': 'Huy Tien Nguyen', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Huy%20Tien%20Nguyen'}"
+      ],
+      "venue": "Crossref",
+      "publication_date": "1798",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "0Zv50OHUlf",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Coarse-to-Fine Highlighting: Reducing Knowledge Hallucination in Large Language Models",
+      "snippet": "Generation of plausible but incorrect factual information, often termed hallucination, has attracted significant research interest. Retrieval-augmented language model (RALM) -- which enhances models with up-to-date knowledge -- emerges as a promising method to reduce hallucination. However, existing RALMs may instead exacerbate hallucination when retrieving lengthy contexts. To address this challenge, we propose COFT, a novel \\textbf{CO}arse-to-\\textbf{F}ine highligh\\textbf{T}ing method to focus on different granularity-level key texts, thereby avoiding getting lost in lengthy contexts. Specif",
+      "full_text": "Generation of plausible but incorrect factual information, often termed hallucination, has attracted significant research interest. Retrieval-augmented language model (RALM) -- which enhances models with up-to-date knowledge -- emerges as a promising method to reduce hallucination. However, existing RALMs may instead exacerbate hallucination when retrieving lengthy contexts. To address this challenge, we propose COFT, a novel \\textbf{CO}arse-to-\\textbf{F}ine highligh\\textbf{T}ing method to focus on different granularity-level key texts, thereby avoiding getting lost in lengthy contexts. Specifically, COFT consists of three components: \\textit{recaller}, \\textit{scorer}, and \\textit{selector}. First, \\textit{recaller} applies a knowledge graph to extract potential key entities in a given context. Second, \\textit{scorer} measures the importance of each entity by calculating its contextual weight. Finally, \\textit{selector} selects high contextual weight entities with a dynamic threshold algorithm and highlights the corresponding paragraphs, sentences, or words in a coarse-to-fine manner. Extensive experiments on the knowledge hallucination benchmark demonstrate the effectiveness of COFT, leading to a superior performance over $30\\%$ in the F1 score metric. Moreover, COFT also exhibits remarkable versatility across various long-form tasks, such as reading comprehension and question answering.",
+      "url": "https://arxiv.org/pdf/2410.15116v1",
+      "_adapter": "openreview",
+      "authors": [
+        "Qitan Lv",
+        "Jie Wang",
+        "Hanzhu Chen",
+        "Bin Li",
+        "Yongdong Zhang",
+        "Feng Wu"
+      ],
+      "venue": "CoRR 2024",
+      "publication_date": "1704",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "MprtewYrbZ",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Coarse-to-Fine Highlighting: Reducing Knowledge Hallucination in Large Language Models",
+      "snippet": "Generation of plausible but incorrect factual information, often termed hallucination, has attracted significant research interest. Retrieval-augmented language model (RALM)---which enhances models with up-to-date knowledge---emerges as a promising method to reduce hallucination. However, existing RALMs may instead exacerbate hallucination when retrieving lengthy contexts. To address this challenge, we propose COFT, a novel **CO**arse-to-**F**ine highligh**T**ing method to focus on different granularity-level key texts, thereby avoiding getting lost in lengthy contexts. Specifically, COFT cons",
+      "full_text": "Generation of plausible but incorrect factual information, often termed hallucination, has attracted significant research interest. Retrieval-augmented language model (RALM)---which enhances models with up-to-date knowledge---emerges as a promising method to reduce hallucination. However, existing RALMs may instead exacerbate hallucination when retrieving lengthy contexts. To address this challenge, we propose COFT, a novel **CO**arse-to-**F**ine highligh**T**ing method to focus on different granularity-level key texts, thereby avoiding getting lost in lengthy contexts. Specifically, COFT consists of three components: *recaller*, *scorer*, and *selector*. First, *recaller* applies a knowledge graph to extract potential key entities in a given context. Second, *scorer* measures the importance of each entity by calculating its contextual weight. Finally, *selector* selects high contextual weight entities with a dynamic threshold algorithm and highlights the corresponding paragraphs, sentences, or words in a coarse-to-fine manner. Extensive experiments on knowledge hallucination benchmark demonstrate the effectiveness of COFT, leading to a superior performance over 30% in F1 score metric. Moreover, COFT also exhibits remarkable versatility across various long-form tasks, such as reading comprehension and question answering.",
+      "url": "https://openreview.net/forum?id=JCG0KTPVYy",
+      "_adapter": "openreview",
+      "authors": [
+        "Qitan Lv",
+        "Jie Wang",
+        "Hanzhu Chen",
+        "Bin Li",
+        "Yongdong Zhang",
+        "Feng Wu"
+      ],
+      "venue": "ICML 2024 Poster",
+      "publication_date": "1714",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "JCG0KTPVYy",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Attention Calibration for Reducing Hallucination in Large Vision-Language Models",
+      "snippet": "Large Vision-Language Models (LVLMs) exhibit impressive multimodal reasoning capabilities but remain highly susceptible to object hallucination, where models generate responses that are not factually aligned with the visual content. Recent works attribute this issue to an inherent bias of LVLMs where vision token attention map has spurious focus on certain positions, and propose to mitigate this issue by reordering visual tokens. However, we find that different LVLMs exhibit different correlations between attention and spatial position, which makes the existing static solution difficult to gen",
+      "full_text": "Large Vision-Language Models (LVLMs) exhibit impressive multimodal reasoning capabilities but remain highly susceptible to object hallucination, where models generate responses that are not factually aligned with the visual content. Recent works attribute this issue to an inherent bias of LVLMs where vision token attention map has spurious focus on certain positions, and propose to mitigate this issue by reordering visual tokens. However, we find that different LVLMs exhibit different correlations between attention and spatial position, which makes the existing static solution difficult to generalize to other LVLMs. To begin with, we investigate the attention bias introduced by image tokens through a toy experiment, in which a blank image is fed into the model to capture its position-dependent bias. We then remove this bias from the original attention map, which already leads to a substantial reduction in hallucinations. This proof of concept validates the core intuition behind attention calibration. Building upon this insight, we propose Dynamic Attention Calibration (DAC)—a lightweight, plug-and-play module that leverages contrastive learning to dynamically enforce positional invariance. Unlike static baselines, DAC adapts to different models and inputs in a robust and learnable manner, offering a generalizable solution to mitigate attention-related hallucinations in LVLMs. Comprehensive experiments across multiple benchmarks demonstrate that DAC significantly reduces object hallucination while improving general multimodal alignment. Our method achieves state-of-the-art performance across diverse LVLM architectures on various metrics.",
+      "url": "https://openreview.net/forum?id=HPxkDRdgMO",
+      "_adapter": "openreview",
+      "authors": [
+        "Younan Zhu",
+        "Linwei Tao",
+        "Minjing Dong",
+        "Chang Xu"
+      ],
+      "venue": "ICLR 2026 Conference Withdrawn Submission",
+      "publication_date": "1757",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "HPxkDRdgMO",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Tutorial Proposal: Hallucination in Large Language Models",
+      "snippet": "## 3.2. Detection, Benchmarks and Metrics\n\nSeveral works discuss hallucination detection techniques involving self-contradiction or others (Manakul et al., 2023; Mündler et al., 2023; Zhang et al., 2023a). Some recent works such as (Li et al., 2023; Rawte et al., 2023a) have constructed large-scale hallucination benchmarks. Furthermore, a metric to evaluate LLM hallucination called Hallucination Vulnerability Index (HVI) is introduced in (Rawte et al., 2023a).\n\n## 3.3. Mitigation techniques\n\nUp",
+      "full_text": "## 3.2. Detection, Benchmarks and Metrics\n\nSeveral works discuss hallucination detection techniques involving self-contradiction or others (Manakul et al., 2023; Mündler et al., 2023; Zhang et al., 2023a). Some recent works such as (Li et al., 2023; Rawte et al., 2023a) have constructed large-scale hallucination benchmarks. Furthermore, a metric to evaluate LLM hallucination called Hallucination Vulnerability Index (HVI) is introduced in (Rawte et al., 2023a).\n\n## 3.3. Mitigation techniques\n\nUp",
+      "url": "https://aclanthology.org/2024.lrec-tutorials.11/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Vipula Rawte",
+        "Aman Chadha",
+        "Amit Sheth",
+        "Amitava Das"
+      ],
+      "venue": "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): Tutorial Summaries",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.lrec-tutorials.11",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Troubling Emergence of Hallucination in Large Language Models - An Extensive Definition, Quantification, and Prescriptive Remediations",
+      "snippet": "## 6 Hallucination Mitigation Strategies\n\nThus far, two classes of approaches have been proposed to address the issue of hallucination: (i) preventing LLMs from hallucinating, which involves implementing strategies during the training and/or generation processes; (ii) mitigating hallucination after generation. (Manakul et al., 2023) introduced another taxonomy of classification, categorizing methods into black-box and gray-box . Factuality checks during and/or after generation without relying on",
+      "full_text": "## 6 Hallucination Mitigation Strategies\n\nThus far, two classes of approaches have been proposed to address the issue of hallucination: (i) preventing LLMs from hallucinating, which involves implementing strategies during the training and/or generation processes; (ii) mitigating hallucination after generation. (Manakul et al., 2023) introduced another taxonomy of classification, categorizing methods into black-box and gray-box . Factuality checks during and/or after generation without relying on",
+      "url": "https://aclanthology.org/2023.emnlp-main.155/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Vipula Rawte",
+        "Swagata Chakraborty",
+        "Agnibh Pathak",
+        "Anubhav Sarkar",
+        "S.M Towhidul Islam Tonmoy",
+        "Aman Chadha",
+        "Amit Sheth",
+        "Amitava Das"
+      ],
+      "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2023.emnlp-main.155",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Comprehensive Survey of Hallucination in Large Language, Image, Video and Audio Foundation Models",
+      "snippet": "## 2 Hallucination in Large Language Models\n\nDespite the progress of LLMs, a notable challenge persists in their proneness to hallucinate, impeding their practical implementation. For instance, the illustration in Figure 3 exemplifies the generated response by the LLM, showing indications of hallucination.\n\n## 2.1 Hallucination Detection and Mitigation\n\nDetecting hallucinations in LLMs is crucial for ensuring the credibility and reliability of their results, especially in scenarios requiring fac",
+      "full_text": "## 2 Hallucination in Large Language Models\n\nDespite the progress of LLMs, a notable challenge persists in their proneness to hallucinate, impeding their practical implementation. For instance, the illustration in Figure 3 exemplifies the generated response by the LLM, showing indications of hallucination.\n\n## 2.1 Hallucination Detection and Mitigation\n\nDetecting hallucinations in LLMs is crucial for ensuring the credibility and reliability of their results, especially in scenarios requiring fac",
+      "url": "https://aclanthology.org/2024.findings-emnlp.685/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Pranab Sahoo",
+        "Prabhash Meharia",
+        "Akash Ghosh",
+        "Sriparna Saha",
+        "Vinija Jain",
+        "Aman Chadha"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.findings-emnlp.685",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Zero-Resource Hallucination Prevention for Large Language Models",
+      "snippet": "- for knowledge-intensive nlp tasks. Advances in Neural Information Processing Systems , 33:9459-9474.\n- Junyi Li, Xiaoxue Cheng, Wayne Xin Zhao, Jian-Yun Nie, and Ji-Rong Wen. 2023. Halueval: A largescale hallucination evaluation benchmark for large language models. arXiv e-prints , pages arXiv-2305.\n- Xinyu Lian, Yinfang Chen, Runxiang Cheng, Jie Huang, Parth Thakkar, and Tianyin Xu. 2023. Configuration validation with large language models. arXiv preprint arXiv:2310.09690 .\n- Stephanie Lin,",
+      "full_text": "- for knowledge-intensive nlp tasks. Advances in Neural Information Processing Systems , 33:9459-9474.\n- Junyi Li, Xiaoxue Cheng, Wayne Xin Zhao, Jian-Yun Nie, and Ji-Rong Wen. 2023. Halueval: A largescale hallucination evaluation benchmark for large language models. arXiv e-prints , pages arXiv-2305.\n- Xinyu Lian, Yinfang Chen, Runxiang Cheng, Jie Huang, Parth Thakkar, and Tianyin Xu. 2023. Configuration validation with large language models. arXiv preprint arXiv:2310.09690 .\n- Stephanie Lin,",
+      "url": "https://aclanthology.org/2024.findings-emnlp.204/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Junyu Luo",
+        "Cao Xiao",
+        "Fenglong Ma"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.findings-emnlp.204",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Dawn After the Dark: An Empirical Study on Factuality Hallucination in Large Language Models",
+      "snippet": "## 7 Related Work\n\nHallucination has been a fundamental challenge in LLMs, receiving extensive attention in existing literature (Huang et al., 2023; Ji et al., 2023a; Zhang et al., 2023b; Li et al., 2023a). We discuss them in two aspects: source/detection and mitigation.\n\nHallucination Source and Detection. To understand and detect the hallucination in LLMs, several studies focus on using the LLM itself as the tool to study the hallucinated content. For LLMs with access to their internal states,",
+      "full_text": "## 7 Related Work\n\nHallucination has been a fundamental challenge in LLMs, receiving extensive attention in existing literature (Huang et al., 2023; Ji et al., 2023a; Zhang et al., 2023b; Li et al., 2023a). We discuss them in two aspects: source/detection and mitigation.\n\nHallucination Source and Detection. To understand and detect the hallucination in LLMs, several studies focus on using the LLM itself as the tool to study the hallucinated content. For LLMs with access to their internal states,",
+      "url": "https://aclanthology.org/2024.acl-long.586/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Junyi Li",
+        "Jie Chen",
+        "Ruiyang Ren",
+        "Xiaoxue Cheng",
+        "Xin Zhao",
+        "Jian-Yun Nie",
+        "Ji-Rong Wen"
+      ],
+      "venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.acl-long.586",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Developing a Reliable, Fast, General-Purpose Hallucination Detection and Mitigation Service",
+      "snippet": "## 1 Introduction\n\nIn the rapidly evolving landscape of natural language processing (NLP), large language models (LLMs) have marked a significant leap forward, unlocking new horizons of capabilities and potentials. However, alongside their remarkable advancements, LLMs bring forth substantial challenges, with \"hallucination\" standing out as a particularly problematic issue. Hallucination in this context refers to instances when an LLM produces output that is either factually incorrect or not anc",
+      "full_text": "## 1 Introduction\n\nIn the rapidly evolving landscape of natural language processing (NLP), large language models (LLMs) have marked a significant leap forward, unlocking new horizons of capabilities and potentials. However, alongside their remarkable advancements, LLMs bring forth substantial challenges, with \"hallucination\" standing out as a particularly problematic issue. Hallucination in this context refers to instances when an LLM produces output that is either factually incorrect or not anc",
+      "url": "https://aclanthology.org/2025.naacl-industry.72/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Song Wang",
+        "Xun Wang",
+        "Jie Mei",
+        "Yujia Xie",
+        "Si-Qing Chen",
+        "Wayne Xiong"
+      ],
+      "venue": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 3: Industry Track)",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.naacl-industry.72",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Alleviating Hallucinations of Large Language Models through Induced Hallucinations",
+      "snippet": "- falsehoods. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 3214-3252.\n- Alisa Liu, Maarten Sap, Ximing Lu, Swabha Swayamdipta, Chandra Bhagavatula, Noah A. Smith, and Yejin Choi. 2021. DExperts: Decoding-time controlled text generation with experts and anti-experts. In Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Languag",
+      "full_text": "- falsehoods. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 3214-3252.\n- Alisa Liu, Maarten Sap, Ximing Lu, Swabha Swayamdipta, Chandra Bhagavatula, Noah A. Smith, and Yejin Choi. 2021. DExperts: Decoding-time controlled text generation with experts and anti-experts. In Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Languag",
+      "url": "https://aclanthology.org/2025.findings-naacl.459/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Yue Zhang",
+        "Leyang Cui",
+        "V. W.",
+        "Shuming Shi"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.findings-naacl.459",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Diving into Mitigating Hallucinations from a Vision Perspective for Large Vision-Language Models",
+      "snippet": "- the IEEE/CVF Conference on Computer Vision and Pattern Recognition , pages 24185-24198.\n- Yuxin Fang, Quan Sun, Xinggang Wang, Tiejun Huang, Xinlong Wang, and Yue Cao. 2024. Eva-02: A visual representation for neon genesis. Image and Vision Computing , 149:105171.\n- Chaoyou Fu, Peixian Chen, Yunhang Shen, Yulei Qin, Mengdan Zhang, Xu Lin, Jinrui Yang, Xiawu Zheng, Ke Li, Xing Sun, Yunsheng Wu, and Rongrong Ji. 2024. Mme: A comprehensive evaluation benchmark for multimodal large language mode",
+      "full_text": "- the IEEE/CVF Conference on Computer Vision and Pattern Recognition , pages 24185-24198.\n- Yuxin Fang, Quan Sun, Xinggang Wang, Tiejun Huang, Xinlong Wang, and Yue Cao. 2024. Eva-02: A visual representation for neon genesis. Image and Vision Computing , 149:105171.\n- Chaoyou Fu, Peixian Chen, Yunhang Shen, Yulei Qin, Mengdan Zhang, Xu Lin, Jinrui Yang, Xiawu Zheng, Ke Li, Xing Sun, Yunsheng Wu, and Rongrong Ji. 2024. Mme: A comprehensive evaluation benchmark for multimodal large language mode",
+      "url": "https://aclanthology.org/2025.findings-emnlp.936/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Weihang Wang",
+        "Xinhao Li",
+        "Ziyue Wang",
+        "Yan Pang",
+        "Jielei Zhang",
+        "Peiyi Li",
+        "Qiang Zhang",
+        "Longwen Gao"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.findings-emnlp.936",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CompactifAI: Large Language Models Don't Actually Have To Be Large",
+      "snippet": "Introduction The sizes of large language models (LLMs) have been steadily increasing over the last few years. OpenAI's GPT-1 started off with 117 million parameters, which increased to 1.5 billion in GPT-2, and then 175 billion in GPT-3.5. The most recent GPT-4 was rumoured to have over a trillion parameters.",
+      "full_text": "Introduction The sizes of large language models (LLMs) have been steadily increasing over the last few years. OpenAI's GPT-1 started off with 117 million parameters, which increased to 1.5 billion in GPT-2, and then 175 billion in GPT-3.5. The most recent GPT-4 was rumoured to have over a trillion parameters.",
+      "url": "https://doi.org/10.59350/mn7pe-zhx56",
+      "_adapter": "crossref",
+      "authors": [
+        "Amanda Kau"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.59350/mn7pe-zhx56",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CompactifAI: Large Language Models Don't Actually Have To Be Large",
+      "snippet": "Introduction The sizes of large language models (LLMs) have been steadily increasing over the last few years. OpenAI's GPT-1 started off with 117 million parameters, which increased to 1.5 billion in GPT-2, and then 175 billion in GPT-3.5. The most recent GPT-4 was rumoured to have over a trillion parameters.",
+      "full_text": "Introduction The sizes of large language models (LLMs) have been steadily increasing over the last few years. OpenAI's GPT-1 started off with 117 million parameters, which increased to 1.5 billion in GPT-2, and then 175 billion in GPT-3.5. The most recent GPT-4 was rumoured to have over a trillion parameters.",
+      "url": "https://doi.org/10.59350/48z8j-xx148",
+      "_adapter": "crossref",
+      "authors": [
+        "Amanda Kau"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.59350/48z8j-xx148",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CompactifAI: Large Language Models Don’t Actually Have To Be Large",
+      "snippet": "A novel compression technique ensuring comparable performance with 70% less parameters",
+      "full_text": "A novel compression technique ensuring comparable performance with 70% less parameters",
+      "url": "https://doi.org/10.59350/mn7pe-zhx",
+      "_adapter": "crossref",
+      "authors": [
+        "Amanda Kau"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.59350/mn7pe-zhx",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Convincing Teams That They Have What It Takes",
+      "snippet": "Convincing Teams That They Have What It Takes",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781544354217.n6",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Quality Implementation: Leveraging Collective Efficacy to Make “What Works” Actually Work",
+      "publication_date": "2020",
+      "doi": "10.4135/9781544354217.n6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Would You Do If You Had a Million Dollars and Didn’t Have to Work? Deciding What You Want to Be When You Grow Up",
+      "snippet": "What Would You Do If You Had a Million Dollars and Didn’t Have to Work? Deciding What You Want to Be When You Grow Up",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9798400666995.ch-002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "How Women Can Make It Work",
+      "publication_date": "2011",
+      "doi": "10.5040/9798400666995.ch-002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists have found how to make people hallucinate, and how to measure what they see",
+      "snippet": "Scientists have found how to make people hallucinate, and how to measure what they see",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.tdey3mryh",
+      "_adapter": "crossref",
+      "authors": [
+        "Joel Pearson"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.tdey3mryh",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Humans (Including Legal Designers) Actually Make Decisions",
+      "snippet": "How Humans (Including Legal Designers) Actually Make Decisions",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781509955404.ch-004",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Making Laws That Work",
+      "publication_date": "2022",
+      "doi": "10.5040/9781509955404.ch-004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Well, well, well",
+      "snippet": "Well, well, well",
+      "full_text": null,
+      "url": "https://doi.org/10.26481/dis.20251110vs",
+      "_adapter": "crossref",
+      "authors": [
+        "Vinidhra Shankar"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.26481/dis.20251110vs",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",
+      "snippet": "As ever larger language models grow more ubiquitous, it is crucial to consider their environmental impact. Characterised by extreme size and resource use, recent generations of models have been criticised for their voracious appetite for compute, and thus significant carbon footprint. Although reporting of carbon impact has grown more common in machine learning papers, this reporting is usually limited to compute resources used strictly for training. In this work, we propose a holistic assessment of the footprint of an extreme-scale language model, Noor. Noor is an ongoing project aiming to de",
+      "full_text": "As ever larger language models grow more ubiquitous, it is crucial to consider their environmental impact. Characterised by extreme size and resource use, recent generations of models have been criticised for their voracious appetite for compute, and thus significant carbon footprint. Although reporting of carbon impact has grown more common in machine learning papers, this reporting is usually limited to compute resources used strictly for training. In this work, we propose a holistic assessment of the footprint of an extreme-scale language model, Noor. Noor is an ongoing project aiming to develop the largest multi-task Arabic language models -- with up to 13B parameters -- leveraging zero-shot generalisation to enable a wide range of downstream tasks via natural language instructions. We assess the total carbon bill of the entire project: starting with data collection and storage costs, including research and development budgets, pretraining costs, future serving estimates, and other exogenous costs necessary for this international cooperation. Notably, we find that inference costs and exogenous factors can have a significant impact on total budget. Finally, we discuss pathways to reduce the carbon footprint of extreme-scale models.",
+      "url": "https://arxiv.org/abs/2610.00223v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Imad Lakim",
+        "Ebtesam Almazrouei",
+        "Ibrahim Abu Alhaol",
+        "Merouane Debbah",
+        "Julien Launay"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-22",
+      "doi": "10.18653/v1/2022.bigscience-1.8",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.00223v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large language models have learned to use language",
+      "snippet": "Acknowledging that large language models have learned to use language can open doors to breakthrough language science. Achieving these breakthroughs may require abandoning some long-held ideas about how language knowledge is evaluated and reckoning with the difficult fact that we have entered a post-Turing test era.",
+      "full_text": "Acknowledging that large language models have learned to use language can open doors to breakthrough language science. Achieving these breakthroughs may require abandoning some long-held ideas about how language knowledge is evaluated and reckoning with the difficult fact that we have entered a post-Turing test era.",
+      "url": "https://arxiv.org/abs/2512.12447v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gary Lupyan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-13",
+      "doi": "10.1017/S0140525X26104804",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.12447v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Enhancing Human-Like Responses in Large Language Models",
+      "snippet": "This paper explores the advancements in making large language models (LLMs) more human-like. We focus on techniques that enhance natural language understanding, conversational coherence, and emotional intelligence in AI systems. The study evaluates various approaches, including fine-tuning with diverse datasets, incorporating psychological principles, and designing models that better mimic human reasoning patterns. Our findings demonstrate that these enhancements not only improve user interactions but also open new possibilities for AI applications across different domains. Future work will ad",
+      "full_text": "This paper explores the advancements in making large language models (LLMs) more human-like. We focus on techniques that enhance natural language understanding, conversational coherence, and emotional intelligence in AI systems. The study evaluates various approaches, including fine-tuning with diverse datasets, incorporating psychological principles, and designing models that better mimic human reasoning patterns. Our findings demonstrate that these enhancements not only improve user interactions but also open new possibilities for AI applications across different domains. Future work will address the ethical implications and potential biases introduced by these human-like attributes.",
+      "url": "https://arxiv.org/abs/2501.05032v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ethem Yağız Çalık",
+        "Talha Rüzgar Akkuş"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.05032v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Language Models Lack Understanding of Character Composition of Words",
+      "snippet": "Large language models (LLMs) have demonstrated remarkable performances on a wide range of natural language tasks. Yet, LLMs' successes have been largely restricted to tasks concerning words, sentences, or documents, and it remains questionable how much they understand the minimal units of text, namely characters. In this paper, we examine contemporary LLMs regarding their ability to understand character composition of words, and show that most of them fail to reliably carry out even the simple tasks that can be handled by humans with perfection. We analyze their behaviors with comparison to to",
+      "full_text": "Large language models (LLMs) have demonstrated remarkable performances on a wide range of natural language tasks. Yet, LLMs' successes have been largely restricted to tasks concerning words, sentences, or documents, and it remains questionable how much they understand the minimal units of text, namely characters. In this paper, we examine contemporary LLMs regarding their ability to understand character composition of words, and show that most of them fail to reliably carry out even the simple tasks that can be handled by humans with perfection. We analyze their behaviors with comparison to token level performances, and discuss the potential directions for future research.",
+      "url": "https://arxiv.org/abs/2405.11357v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew Shin",
+        "Kunitake Kaneko"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.11357v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Deep Transfer Learning & Beyond: Transformer Language Models in Information Systems Research",
+      "snippet": "AI is widely thought to be poised to transform business, yet current perceptions of the scope of this transformation may be myopic. Recent progress in natural language processing involving transformer language models (TLMs) offers a potential avenue for AI-driven business and societal transformation that is beyond the scope of what most currently foresee. We review this recent progress as well as recent literature utilizing text mining in top IS journals to develop an outline for how future IS research can benefit from these new techniques. Our review of existing IS literature reveals that sub",
+      "full_text": "AI is widely thought to be poised to transform business, yet current perceptions of the scope of this transformation may be myopic. Recent progress in natural language processing involving transformer language models (TLMs) offers a potential avenue for AI-driven business and societal transformation that is beyond the scope of what most currently foresee. We review this recent progress as well as recent literature utilizing text mining in top IS journals to develop an outline for how future IS research can benefit from these new techniques. Our review of existing IS literature reveals that suboptimal text mining techniques are prevalent and that the more advanced TLMs could be applied to enhance and increase IS research involving text data, and to enable new IS research topics, thus creating more value for the research community. This is possible because these techniques make it easier to develop very powerful custom systems and their performance is superior to existing methods for a wide range of tasks and applications. Further, multilingual language models make possible higher quality text analytics for research in multiple languages. We also identify new avenues for IS research, like language user interfaces, that may offer even greater potential for future IS research.",
+      "url": "https://arxiv.org/abs/2110.08975v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ross Gruetzemacher",
+        "David Paradice"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.08975v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality",
+      "snippet": "In this study, we delve into the validity of conventional personality questionnaires in capturing the human-like personality traits of Large Language Models (LLMs). Our objective is to assess the congruence between the personality traits LLMs claim to possess and their demonstrated tendencies in real-world scenarios. By conducting an extensive examination of LLM outputs against observed human response patterns, we aim to understand the disjunction between self-knowledge and action in LLMs.",
+      "full_text": "In this study, we delve into the validity of conventional personality questionnaires in capturing the human-like personality traits of Large Language Models (LLMs). Our objective is to assess the congruence between the personality traits LLMs claim to possess and their demonstrated tendencies in real-world scenarios. By conducting an extensive examination of LLM outputs against observed human response patterns, we aim to understand the disjunction between self-knowledge and action in LLMs.",
+      "url": "https://arxiv.org/abs/2402.14679v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yiming Ai",
+        "Zhiwei He",
+        "Ziyin Zhang",
+        "Wenhong Zhu",
+        "Hongkun Hao",
+        "Kai Yu",
+        "Lingjun Chen",
+        "Rui Wang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.14679v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reducing Cultural Hallucination in Non-English Languages Via Prompt Engineering for Large Language Models",
+      "snippet": "<p>Advancements in prompt engineering offer significant potential for mitigating cultural hallucinations in large language models (LLMs). The strategic formulation of prompts, when combined with deep cultural and linguistic insights, enhances the accuracy and cultural sensitivity of LLMs, particularly in non-English contexts. This paper explores the application of prompt engineering across three major LLMs—OpenAI ChatGPT, Google Gemini, and Anthropic Claude—demonstrating how tailored prompts can effectively reduce cultural biases and improve user interaction. Through case studies and comparati",
+      "full_text": "<p>Advancements in prompt engineering offer significant potential for mitigating cultural hallucinations in large language models (LLMs). The strategic formulation of prompts, when combined with deep cultural and linguistic insights, enhances the accuracy and cultural sensitivity of LLMs, particularly in non-English contexts. This paper explores the application of prompt engineering across three major LLMs—OpenAI ChatGPT, Google Gemini, and Anthropic Claude—demonstrating how tailored prompts can effectively reduce cultural biases and improve user interaction. Through case studies and comparative analysis, the research identifies best practices and provides strategic recommendations for further development. The findings emphasize the importance of continuous innovation and ethical considerations in AI to ensure inclusivity and respect for cultural diversity in global technology applications.</p>",
+      "url": "https://doi.org/10.31219/osf.io/4hzya",
+      "_adapter": "crossref",
+      "authors": [
+        "Kanato SATO",
+        "Haruto Kaneko",
+        "Mei Fujimura"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.31219/osf.io/4hzya",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rethinking Visual Attention for Reducing Hallucination in Large Vision–Language Models",
+      "snippet": "Large Vision–Language Models (LVLMs) have achieved strong performance in multimodal understanding and generation. However, they remain prone to hallucination, where generated content deviates from the visual input, reducing output reliability. We analyze the attention mechanism and identify two key issues in visual information use. The model exhibits insufficient overall attention to visual tokens and weak or dispersed attention to semantically relevant regions, limiting effective visual grounding. We propose a tuning-free attention intervention method applied at inference time. In the encodin",
+      "full_text": "Large Vision–Language Models (LVLMs) have achieved strong performance in multimodal understanding and generation. However, they remain prone to hallucination, where generated content deviates from the visual input, reducing output reliability. We analyze the attention mechanism and identify two key issues in visual information use. The model exhibits insufficient overall attention to visual tokens and weak or dispersed attention to semantically relevant regions, limiting effective visual grounding. We propose a tuning-free attention intervention method applied at inference time. In the encoding stage, we apply a structured rescaling to the attention logits associated with visual tokens, introducing a structural bias in the visual subspace. In the decoding stage, we filter attention heads based on their response magnitudes and perform weighted aggregation using their global response intensities. This design reinforces salient visual evidence while suppressing weak or diffuse attention patterns. Experiments on CHAIR and POPE show that our method reduces hallucination without additional training. On the CHAIR benchmark, it reduces the sentence-level metric by 15.5% and the instance-level metric by 5.7% on average, while consistently improving performance across multiple LVLMs and maintaining strong results on general multimodal benchmarks such as MME.",
+      "url": "https://doi.org/10.3390/app16094143",
+      "_adapter": "crossref",
+      "authors": [
+        "Xuewen Li",
+        "Yuan Liu"
+      ],
+      "venue": "Applied Sciences",
+      "publication_date": "2026",
+      "doi": "10.3390/app16094143",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Draft-Ground-Verify-Revise Framework for Reducing Hallucination in Large Language Models",
+      "snippet": "Large language models (LLMs) often generate fluent but factually unsupported or logically invalid text: failure modes broadly referred to as hallucination. A variety of approaches have been proposed to mitigate hallucination, ranging from careful benchmark design, preference modeling, and fine-tuning (e.g., RLHF) to post-hoc grounding via retrieval-augmented generation (RAG) or chain-of-verification. Prior work primarily considers these approaches as competing options, but we posit that they should be viewed as complementary stages in a coherent system for reliable LLM-based reasoning. We intr",
+      "full_text": "Large language models (LLMs) often generate fluent but factually unsupported or logically invalid text: failure modes broadly referred to as hallucination. A variety of approaches have been proposed to mitigate hallucination, ranging from careful benchmark design, preference modeling, and fine-tuning (e.g., RLHF) to post-hoc grounding via retrieval-augmented generation (RAG) or chain-of-verification. Prior work primarily considers these approaches as competing options, but we posit that they should be viewed as complementary stages in a coherent system for reliable LLM-based reasoning. We introduce the Draft-Ground-Verify-Revise (DGVR) framework that unifies these approaches under a single umbrella. Crucially, we find that the verification step within DGVR needs to distinguish between two types of hallucinations: claims that are unsupported by external facts and invalid inferences that follow logically from true premises. With these distinctions in place, we show precisely how DGVR explains both the limitations of hallucination in RLHF-aligned models and the shortcomings of retrieval-only approaches such as RAG. Lastly, we identify the open problems in developing practical systems based on the DGVR framework. In particular, we highlight the need for decomposition of claims into atomic statements, development of dual-subchecker verifiers, and calibrated abstention from answer generation.",
+      "url": "https://doi.org/10.67698/pjpcr.2026.005",
+      "_adapter": "crossref",
+      "authors": [
+        "Syed Mubashir"
+      ],
+      "venue": "Princeton Journal of Pre-Collegiate Research",
+      "publication_date": "2026",
+      "doi": "10.67698/pjpcr.2026.005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Application of Reinforcement Learning in Reducing the Hallucination Problem of Large Language Models",
+      "snippet": "This paper presents a comprehensive review on the application of reinforcement learning (RL) in addressing hallucination issues in large language models (LLMs), and systematically organizes mainstream approaches, evaluation criteria, current advancements, and existing challenges. This paper focuses on methodologies including prompt optimization, reward mechanism refinement, and feedback quality enhancement, which collectively improve model output accuracy through the integration of RL with human feedback and external verification. The evaluation criteria are categorized into three dimensions: ",
+      "full_text": "This paper presents a comprehensive review on the application of reinforcement learning (RL) in addressing hallucination issues in large language models (LLMs), and systematically organizes mainstream approaches, evaluation criteria, current advancements, and existing challenges. This paper focuses on methodologies including prompt optimization, reward mechanism refinement, and feedback quality enhancement, which collectively improve model output accuracy through the integration of RL with human feedback and external verification. The evaluation criteria are categorized into three dimensions: functional and factual consistency, alignment and reliability, as well as specialized hallucination detection and assessment benchmarks, each of which is thoroughly examined. While optimized models have demonstrated significant progress in specific tasks, persistent challenges remain, including inconsistent evaluation standards, insufficient benchmark coverage, incomplete mitigation of foundational model hallucinations, and limited generalizability of optimization methods. This review aims to provide valuable insights for future researches, which facilitate further development of RL-based approaches to alleviate hallucination in LLMs.",
+      "url": "https://doi.org/10.54254/2755-2721/2025.ld28161",
+      "_adapter": "crossref",
+      "authors": [
+        "Yuchen Liu"
+      ],
+      "venue": "Applied and Computational Engineering",
+      "publication_date": "2025",
+      "doi": "10.54254/2755-2721/2025.ld28161",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Analysis of Hallucination in Large Language Models",
+      "snippet": "Hallucination, the generation of fluent text that is unfaithful to a source or unsupported by verifiable facts, remains a central obstacle to the dependable use of large language models (LLMs). This paper is a literature-based analytical review of research published between 2020 and 2026 on how hallucination is defined, why it occurs, how it is detected and how it is mitigated. It draws on work from ACL, EMNLP, NeurIPS, ICML, ACM and Nature, and it separates three kinds of statement: findings established in the cited studies, the author's analysis of those findings, and proposals for future re",
+      "full_text": "Hallucination, the generation of fluent text that is unfaithful to a source or unsupported by verifiable facts, remains a central obstacle to the dependable use of large language models (LLMs). This paper is a literature-based analytical review of research published between 2020 and 2026 on how hallucination is defined, why it occurs, how it is detected and how it is mitigated. It draws on work from ACL, EMNLP, NeurIPS, ICML, ACM and Nature, and it separates three kinds of statement: findings established in the cited studies, the author's analysis of those findings, and proposals for future research. The review consolidates a two-axis taxonomy (factuality versus faithfulness; intrinsic versus extrinsic error), organises causes across data, training, alignment and decoding, and compares four families of detection method (sampling consistency, uncertainty estimation, retrieval-based verification, internal-state probing) and four families of mitigation (retrieval augmentation, decoding-time intervention, training-time methods, self-verification). The analysis argues that detectors are mostly validated as stand-alone classifiers against benchmark-specific labels, while mitigation studies report end-task metrics, so the literature says little about whether detector scores are dependable enough to drive downstream decisions such as abstention or retrieval. This is stated as a research gap, with a testable protocol for closing it. No original experiments were conducted and no new empirical results are reported.",
+      "url": "https://doi.org/10.2139/ssrn.7732763",
+      "_adapter": "crossref",
+      "authors": [
+        "Muhammad Amaan Dar"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7732763",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Language Models in Chemistry: Opportunities, Limitations, and Hallucination Risks",
+      "snippet": "Large language models (LLMs) have moved quickly from general-purpose text tools to components of chemical research workflows. They are now used to extract data from the literature, propose synthesis routes, write analysis code, predict properties from few examples, and control laboratory instruments through tool-augmented agents. These capabilities create real opportunities, particularly for researchers and institutions with limited access to specialist software and training. They also carry risks that are specific to chemistry. Chemical information is dense with symbols, units, stoichiometry,",
+      "full_text": "Large language models (LLMs) have moved quickly from general-purpose text tools to components of chemical research workflows. They are now used to extract data from the literature, propose synthesis routes, write analysis code, predict properties from few examples, and control laboratory instruments through tool-augmented agents. These capabilities create real opportunities, particularly for researchers and institutions with limited access to specialist software and training. They also carry risks that are specific to chemistry. Chemical information is dense with symbols, units, stoichiometry, and safety-critical numbers, and LLMs generate fluent text whether or not it is correct. This perspective reviews the main opportunities for LLMs in chemistry, the technical limitations that constrain them, and a taxonomy of hallucination types with examples of how each can cause harm in a laboratory or research setting. It then proposes a practical verification framework for everyday users, a set of reporting practices for authors, and a short research agenda. The central argument is that LLMs are most valuable in chemistry when they are treated as fallible assistants wrapped in verification tools, such as cheminformatics libraries, databases, and physical measurement, and not as sources of chemical truth.",
+      "url": "https://doi.org/10.26434/chemrxiv.15011834/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Evalasting Michael Chukwuemeka"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.26434/chemrxiv.15011834/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Intent Hallucination in Large Language Models: A Systematic Review of Instruction Following, Detection, And Mitigation Techniques",
+      "snippet": "Intent Hallucination in Large Language Models: A Systematic Review of Instruction Following, Detection, And Mitigation Techniques",
+      "full_text": null,
+      "url": "https://doi.org/10.64643/ijirt.208736-459",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "International Journal of Innovative Research in Technology",
+      "publication_date": "2026",
+      "doi": "10.64643/ijirt.208736-459",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hallucination in Large Language Models and Two Effective Alleviation Pathways",
+      "snippet": "&lt;strong&gt; An Introduction to Retrieval Augmented Generation (RAG) and Knowledge Graph &lt;/strong&gt; Author Qingqin Fang (ORCID: 0009–0003–5348–4264) &lt;strong&gt; Introduction &lt;/strong&gt; Large Language Models (LLMs) have transformed the landscape of natural language processing, demonstrating exceptional proficiency in generating text that closely resembles human language.",
+      "full_text": "&lt;strong&gt; An Introduction to Retrieval Augmented Generation (RAG) and Knowledge Graph &lt;/strong&gt; Author Qingqin Fang (ORCID: 0009–0003–5348–4264) &lt;strong&gt; Introduction &lt;/strong&gt; Large Language Models (LLMs) have transformed the landscape of natural language processing, demonstrating exceptional proficiency in generating text that closely resembles human language.",
+      "url": "https://doi.org/10.59350/g73v1-rq310",
+      "_adapter": "crossref",
+      "authors": [
+        "Qingqin Fang"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.59350/g73v1-rq310",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hallucination Detection with Small Language Models",
+      "snippet": "Since the introduction of ChatGPT, large language models (LLMs) have demonstrated significant utility in various tasks, such as answering questions through retrieval-augmented generation. Context can be retrieved using a vectorized database, serving as a foundation for LLMs to generate responses. However, hallucinations in responses can undermine the reliability of LLMs in practical applications, and they are not easily detectable in the absence of ground truth, particularly in question-and-answer scenarios. This paper proposes a framework that integrates multiple small language models to veri",
+      "full_text": "Since the introduction of ChatGPT, large language models (LLMs) have demonstrated significant utility in various tasks, such as answering questions through retrieval-augmented generation. Context can be retrieved using a vectorized database, serving as a foundation for LLMs to generate responses. However, hallucinations in responses can undermine the reliability of LLMs in practical applications, and they are not easily detectable in the absence of ground truth, particularly in question-and-answer scenarios. This paper proposes a framework that integrates multiple small language models to verify responses generated by LLMs using the retrieved context from a vectorized database. By breaking down the responses into individual sentences and utilizing the probability of generating \"Yes\" tokens from the outputs of multiple models for a given set of questions, responses, and relevant context, hallucinations can be detected. The proposed framework is validated through experiments with real datasets comprising over 100 sets of questions, answers, and contexts, including responses with fully and partially correct sentences. The results demonstrate a 10\\% improvement in F1 scores for detecting correct responses compared to hallucinations, indicating that multiple small language models can be effectively employed for answer verification, providing a scalable and efficient solution for both academic and practical applications.",
+      "url": "https://arxiv.org/abs/2506.22486v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ming Cheung"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.22486v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "THaMES: An End-to-End Tool for Hallucination Mitigation and Evaluation in Large Language Models",
+      "snippet": "Hallucination, the generation of factually incorrect content, is a growing challenge in Large Language Models (LLMs). Existing detection and mitigation methods are often isolated and insufficient for domain-specific needs, lacking a standardized pipeline. This paper introduces THaMES (Tool for Hallucination Mitigations and EvaluationS), an integrated framework and library addressing this gap. THaMES offers an end-to-end solution for evaluating and mitigating hallucinations in LLMs, featuring automated test set generation, multifaceted benchmarking, and adaptable mitigation strategies. It autom",
+      "full_text": "Hallucination, the generation of factually incorrect content, is a growing challenge in Large Language Models (LLMs). Existing detection and mitigation methods are often isolated and insufficient for domain-specific needs, lacking a standardized pipeline. This paper introduces THaMES (Tool for Hallucination Mitigations and EvaluationS), an integrated framework and library addressing this gap. THaMES offers an end-to-end solution for evaluating and mitigating hallucinations in LLMs, featuring automated test set generation, multifaceted benchmarking, and adaptable mitigation strategies. It automates test set creation from any corpus, ensuring high data quality, diversity, and cost-efficiency through techniques like batch processing, weighted sampling, and counterfactual validation. THaMES assesses a model's ability to detect and reduce hallucinations across various tasks, including text generation and binary classification, applying optimal mitigation strategies like In-Context Learning (ICL), Retrieval Augmented Generation (RAG), and Parameter-Efficient Fine-tuning (PEFT). Evaluations of state-of-the-art LLMs using a knowledge base of academic papers, political news, and Wikipedia reveal that commercial models like GPT-4o benefit more from RAG than ICL, while open-weight models like Llama-3.1-8B-Instruct and Mistral-Nemo gain more from ICL. Additionally, PEFT significantly enhances the performance of Llama-3.1-8B-Instruct in both evaluation tasks.",
+      "url": "https://arxiv.org/abs/2409.11353v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mengfei Liang",
+        "Archish Arun",
+        "Zekun Wu",
+        "Cristian Munoz",
+        "Jonathan Lutch",
+        "Emre Kazim",
+        "Adriano Koshiyama",
+        "Philip Treleaven"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.11353v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do language models learn facts? Dynamics, curricula and hallucinations",
+      "snippet": "Large language models accumulate vast knowledge during pre-training, yet the dynamics governing this acquisition remain poorly understood. This work investigates the learning dynamics of language models on a synthetic factual recall task, uncovering three key findings: First, language models learn in three phases, exhibiting a performance plateau before acquiring precise factual knowledge. Mechanistically, this plateau coincides with the formation of attention-based circuits that support recall. Second, the training data distribution significantly impacts learning dynamics, as imbalanced distr",
+      "full_text": "Large language models accumulate vast knowledge during pre-training, yet the dynamics governing this acquisition remain poorly understood. This work investigates the learning dynamics of language models on a synthetic factual recall task, uncovering three key findings: First, language models learn in three phases, exhibiting a performance plateau before acquiring precise factual knowledge. Mechanistically, this plateau coincides with the formation of attention-based circuits that support recall. Second, the training data distribution significantly impacts learning dynamics, as imbalanced distributions lead to shorter plateaus. Finally, hallucinations emerge simultaneously with knowledge, and integrating new knowledge into the model through fine-tuning is challenging, as it quickly corrupts its existing parametric memories. Our results emphasize the importance of data distribution in knowledge acquisition and suggest novel data scheduling strategies to accelerate neural network training.",
+      "url": "https://arxiv.org/abs/2503.21676v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nicolas Zucchet",
+        "Jörg Bornschein",
+        "Stephanie Chan",
+        "Andrew Lampinen",
+        "Razvan Pascanu",
+        "Soham De"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-03-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2503.21676v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:16:40+0100"
+}

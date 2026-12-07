@@ -1,0 +1,1599 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_soc_remote_work_moves",
+  "path": "scientific_evidence",
+  "category": "sociology",
+  "description": "",
+  "query_raw": "@[tool:evidence] Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in?",
+  "query_clean": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in?",
+  "retrieval_query": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in?",
+  "standalone_question": "Effect of remote work on residential relocation",
+  "gold_subject": "remote work",
+  "gold_facet": "effect on where people live",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:06:25+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "socarxiv": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in",
+      "socarxiv": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in",
+      "crossref": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in",
+      "arxiv": "Now that so many people work from home, what has the research found about how that shift is changing which neighbourhoods and towns people choose to live in"
+    },
+    "standalone": {
+      "openalex": "Effect of remote work on residential relocation",
+      "socarxiv": "Effect of remote work on residential relocation",
+      "crossref": "Effect of remote work on residential relocation",
+      "arxiv": "Effect of remote work on residential relocation"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 1136.3,
+      "crossref": 3626.1,
+      "arxiv": 2214.9,
+      "socarxiv": 837.5
+    },
+    "standalone": {
+      "openalex": 702.4,
+      "crossref": 10248.3,
+      "arxiv": 946.0,
+      "socarxiv": 381.8
+    }
+  },
+  "gold_route_discipline": "sociology",
+  "candidates": [
+    {
+      "title": "Ethical dilemmas in research with children and young people about their social environments",
+      "snippet": "There has been a very welcome recent growth in research directly with and by children and young people, with a wide range of reporting children's own views and experiences. Research ethics has also recently been receiving a great deal of attention, and there are debates about the extent to which research with children differs from research with other groups. This paper draws on the author's experiences of empirical sociological research with 12–15-year-olds conducted in a deprived town in SE England in the late 1990s that explored children and young people's social networks and neighbourhoods,",
+      "full_text": "There has been a very welcome recent growth in research directly with and by children and young people, with a wide range of reporting children's own views and experiences. Research ethics has also recently been receiving a great deal of attention, and there are debates about the extent to which research with children differs from research with other groups. This paper draws on the author's experiences of empirical sociological research with 12–15-year-olds conducted in a deprived town in SE England in the late 1990s that explored children and young people's social networks and neighbourhoods, and the implications for their health and well-being (social capital). The paper focuses on some ethical dilemmas raised during the research, and concludes with a discussion of broader issues related to dissemination and the policy implications of research",
+      "url": "https://openalex.org/W2125232222",
+      "_adapter": "openalex",
+      "authors": [
+        "Virginia Morrow"
+      ],
+      "venue": "Children s Geographies",
+      "publication_date": "2008",
+      "doi": "10.1080/14733280701791918",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "research ethics",
+        "children's research",
+        "youth",
+        "ethical dilemmas",
+        "children's social networks",
+        "neighborhood",
+        "social capital",
+        "health and well-being",
+        "research dissemination",
+        "policy implications",
+        "Children's Rights and Participation",
+        "Qualitative Research Methods and Ethics",
+        "Participatory Visual Research Methods"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Work with Us: How People and Organisations Can Catalyse Sustainable Change",
+      "snippet": "This report provides a synthesis of studies conducted by the Participate Participatory Research Group (PRG) in 29 countries, and attempts to identify and draw out the patterns of change that emerge across them from people's accounts of their own experiences of moving in or out of poverty and marginalisation. The Participate PRG is a network of organisations committed to bringing knowledge from the margins into decision-making at every level of society. In all 18 studies, PRG members conducted research using diverse participatory approaches, ranging from oral testimonies to Theatre for Developm",
+      "full_text": "This report provides a synthesis of studies conducted by the Participate Participatory Research Group (PRG) in 29 countries, and attempts to identify and draw out the patterns of change that emerge across them from people's accounts of their own experiences of moving in or out of poverty and marginalisation. The Participate PRG is a network of organisations committed to bringing knowledge from the margins into decision-making at every level of society. In all 18 studies, PRG members conducted research using diverse participatory approaches, ranging from oral testimonies to Theatre for Development. The aim of this research, unlike that of parallel studies that have contributed to the post-2015 debate, is not to get a representative sample of the priorities of people living in extreme poverty and marginalisation, or even to map their poverty. The aim has been to get an in-depth understanding of how people living in extreme poverty and marginalisation experience change in their lives, and the different factors that contribute to either negative orpositive change. Most of all, this research calls us to bear witness to the depth of insight and intelligence of people who face extremely difficult circumstances – and pay attention to what this can offer those who seek to promote development. The stories within this research challenge our view of what is common to the experience of poverty and marginalisation, in that there is less in common than assumed by dominant forms of international assistance, but there is more in common than just a collection of parables about the importance of context.",
+      "url": "https://openalex.org/W2804548676",
+      "_adapter": "openalex",
+      "authors": [
+        "Danny Burns",
+        "J. Paul R. Howard",
+        "Erika Lopez-Franco",
+        "Thea Shahrokh",
+        "Joanna Wheeler"
+      ],
+      "venue": "Figshare",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "extreme poverty",
+        "marginalization",
+        "sustainable change",
+        "participatory research",
+        "development decision-making",
+        "theatre for development",
+        "oral testimony",
+        "development aid",
+        "post-2015 development agenda",
+        "Income, Poverty, and Inequality",
+        "Community and Sustainable Development",
+        "Human Rights and Development"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What We Know About Neighbourhood Change: A Literature Review",
+      "snippet": "This report was jointly commissioned by the Neighbourhood Renewal Unit (NRU) in the Office of the Deputy Prime Minister (ODPM) and the Economic and Social Research Council. It contains both full and summary reports of a literature review of neighbourhood change, undertaken with the primary aim of establishing what is known about neighbourhood change in the UK and identifying gaps in that knowledge, in order to inform the future research agenda and, ultimately, the development of policy. The work was carried out in tandem with a parallel review (undertaken by the Social Disadvantage Research Un",
+      "full_text": "This report was jointly commissioned by the Neighbourhood Renewal Unit (NRU) in the Office of the Deputy Prime Minister (ODPM) and the Economic and Social Research Council. It contains both full and summary reports of a literature review of neighbourhood change, undertaken with the primary aim of establishing what is known about neighbourhood change in the UK and identifying gaps in that knowledge, in order to inform the future research agenda and, ultimately, the development of policy. The work was carried out in tandem with a parallel review (undertaken by the Social Disadvantage Research Unit at Oxford University) of the challenges and potential involved in using and combining data to address questions at the neighbourhood level. Both reviews were presented at a seminar of the ODPM Urban and Neighbourhood Studies Research Network on 30th March 2004, and will in due course be published via the ODPM website. The review followed the traditional approach used in the social sciences. Books, articles and reports were searched for, initially with a broad focus on the concept of neighbourhood change and developing to explore more specific topics and ideas such as ‘gentrification’ and ‘neighbourhood renewal’ and ‘concentrated poverty’. There was no strict delimitation of space or time, although initial searches concentrated on more recent literature, from the 1990s, partly on the understanding that these would often summarise or refer to other work, and on UK evidence, although sources from other countries in the developed world were investigated where these appeared to provide evidence particularly relevant to the UK context. The review was also informed by the contributions of participants at a workshop on neighbourhood change held at the LSE in January 2004 and by a limited consultation within the academic community. While no small-scale review of this kind can claim to be completely comprehensive, we hope that the report will be a useful summary of the state of knowledge at the current time, and that it will help to point the way for the future development of research in this field.",
+      "url": "https://openalex.org/W2114339609",
+      "_adapter": "openalex",
+      "authors": [
+        "Ruth Lupton",
+        "Anne Power"
+      ],
+      "venue": "London School of Economics and Political Science Research Online (London School of Economics and Political Science)",
+      "publication_date": "2004",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "neighborhood change",
+        "gentrification",
+        "neighborhood revitalization",
+        "concentrated poverty",
+        "social deprivation",
+        "urban neighborhoods",
+        "research gaps",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Urban Planning and Governance",
+        "Urbanization and City Planning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Young people’s travel – What’s changed and why? Review and analysis",
+      "snippet": "Young adults in Great Britain and other countries are driving less now than young adults did in the early 1990s. The Department for Transport (DfT) commissioned the Centre for Transport and Society (UWE, Bristol) and the Transport Studies Unit (University of Oxford) to carry out a systematic assessment of available evidence on the subject, both by review of UK and overseas published literature, and by new secondary analysis of existing UK data sets. The study sought to address the questions: In what ways have changes in young people’s social and economic conditions, and lifestyles and attitude",
+      "full_text": "Young adults in Great Britain and other countries are driving less now than young adults did in the early 1990s. The Department for Transport (DfT) commissioned the Centre for Transport and Society (UWE, Bristol) and the Transport Studies Unit (University of Oxford) to carry out a systematic assessment of available evidence on the subject, both by review of UK and overseas published literature, and by new secondary analysis of existing UK data sets. The study sought to address the questions: In what ways have changes in young people’s social and economic conditions, and lifestyles and attitudes impacted on their travel behaviour? How might those drivers, or other anticipated changes, be expected to impact their future travel demand? The evidence has been evaluated on the basis of an extensive review of both transport-specific and wider social science literature in the UK (and other countries where, despite national differences, the trends show many similar patterns), and new analysis of data from the National Travel Survey (NTS) (1995-2014), the Census (2001 and 2011) and Understanding Society (five waves from 2009/10 to 2013/14).",
+      "url": "https://openalex.org/W2784663400",
+      "_adapter": "openalex",
+      "authors": [
+        "Kiron Chatterjee",
+        "P B Goodwin",
+        "Tim Schwanen",
+        "Ben Clark",
+        "Juliet Jain",
+        "Steve Melia",
+        "Jennie Middleton",
+        "Anna Plyushteva",
+        "Miriam Ricci",
+        "Georgina Santos",
+        "Gordon Stokes"
+      ],
+      "venue": "UWE Research Repository (UWE Bristol)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "young adults",
+        "travel behavior",
+        "travel demand",
+        "lifestyle modification",
+        "socioeconomic conditions",
+        "travel attitudes",
+        "National Travel Survey",
+        "Understanding Society",
+        "census data",
+        "transport and society",
+        "Transportation Planning and Optimization",
+        "Urban Transport and Accessibility",
+        "Transportation and Mobility Innovations"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Public Life of Older People Neighbourhoods and Networks",
+      "snippet": "Preserving and improving the health and well-being of older people is a significant public health issue of the 21st century. The increased attention to the promotion of health in old age has given rise to an extensive body of literature on the subject of “healthy aging” – a discourse dedicated to understanding the multidimensional factors associated with aging and health and the application of this knowledge. Adopting a place-based, qualitative approach, this dissertation addresses key gaps in the healthy aging literature. The public life of older people aging in place was examined to understa",
+      "full_text": "Preserving and improving the health and well-being of older people is a significant public health issue of the 21st century. The increased attention to the promotion of health in old age has given rise to an extensive body of literature on the subject of “healthy aging” – a discourse dedicated to understanding the multidimensional factors associated with aging and health and the application of this knowledge. Adopting a place-based, qualitative approach, this dissertation addresses key gaps in the healthy aging literature. The public life of older people aging in place was examined to understand how neighbourhoods, as important physical and social places of aging, contribute to the well-being and healthy aging of older people. This dissertation employed a critical geographical gerontology research framework and a methodology called ‘friendly visiting’ which combines ethnography, narrative and case study research and utilizes participant observation, visual methods and interview techniques. The qualitative data were analyzed using grounded theory and an adapted coding strategy that integrated the textual, visual, and auditory data. The analysis process highlighted theoretically-informed themes that characterized participant’s perceptions and experiences of their neighbourhoods. Findings reveal neighbourhoods are important places of aging that impact the well-being of older people aging in place. This dissertation provides insight into the micro-territorial functioning of neighbourhoods for older people. Embedded within these environments are key sites for informal public life called third places (e.g., parks, streets and coffee shops). Third places are important material and social places for older populations. Preparing for, journeying to, and engaging in these public sites promotes healthy aging by providing opportunities for engagement in life and facilitating social networks. Results advance healthy aging and aging and place research, contribute to gerontological and geographical methodologies, and have implications for policy and practice in areas such as health promotion and age-friendly community initiatives.",
+      "url": "https://openalex.org/W2183685273",
+      "_adapter": "openalex",
+      "authors": [
+        "Paula Gardner"
+      ],
+      "venue": "TSpace (University of Toronto)",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "healthy aging",
+        "older adults",
+        "aging in place",
+        "neighborhood",
+        "third places",
+        "social networks",
+        "public life",
+        "well-being",
+        "age-friendly cities",
+        "informal public space",
+        "Aging, Elder Care, and Social Issues",
+        "Aging, Health, and Disability",
+        "Aging and Gerontology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploring the Perspectives of Older People on the Concept of Home",
+      "snippet": "OBJECTIVES: Continuing to live at home is arguably one of the most important challenges older persons face as they age. The aim of this study was to clarify how older adults conceptualise home through age-related lifestyle changes. METHODS: Principles from grounded theory were used to examine the perspectives of 21 older adults obtained from three focus group discussions and 10 in-depth semistructured interviews. RESULTS: Four major categories were developed: \"anchoring self,\" \"enabling freedom,\" \"being comfortable,\" and \"staying in touch.\" Discussion. For the participants in this study remain",
+      "full_text": "OBJECTIVES: Continuing to live at home is arguably one of the most important challenges older persons face as they age. The aim of this study was to clarify how older adults conceptualise home through age-related lifestyle changes. METHODS: Principles from grounded theory were used to examine the perspectives of 21 older adults obtained from three focus group discussions and 10 in-depth semistructured interviews. RESULTS: Four major categories were developed: \"anchoring self,\" \"enabling freedom,\" \"being comfortable,\" and \"staying in touch.\" Discussion. For the participants in this study remaining at home enabled a sense of independence and freedom, self-worth and identity, comfort, and an ongoing active role in the community. However, some aspects of home could be renegotiated despite changes to living location, with new social connections able to be forged and personal comforts being transferrable. This holds important implications for supporting older persons to both sustain living at home and to adjust to changing circumstances, suggesting the importance of drawing on the experiences of older persons themselves in developing strategies to promote successful aging.",
+      "url": "https://openalex.org/W2952967439",
+      "_adapter": "openalex",
+      "authors": [
+        "Deborah Hatcher",
+        "Esther M.L. Chang",
+        "Virginia A. Schmied",
+        "Sandra Garrido"
+      ],
+      "venue": "Journal of Aging Research",
+      "publication_date": "2019",
+      "doi": "10.1155/2019/2679680",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "older adults",
+        "concept of home",
+        "staying at home",
+        "aging in place",
+        "social connectedness",
+        "successful aging",
+        "living arrangements",
+        "Aging, Elder Care, and Social Issues",
+        "Aging, Health, and Disability",
+        "Aging and Gerontology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neighbourhoods in Scottish New Towns",
+      "snippet": "The hew Towns Act 1946, initiated an era of town construction according to a national policy. In Scotland five New Towns are being built. Of these, East Kilbride is reaching the final stages, while Irvine's first immigrants settled in August 1969. The Towns, under the control of Development Corporations, have been planned so that the limitations of inter -war housing estates are avoided. In particular, emphasis has been laid on transport networks that facilitate communications, and on the establishment of self-contained communities. In the first New Towns construction of neighbourhood units wa",
+      "full_text": "The hew Towns Act 1946, initiated an era of town construction according to a national policy. In Scotland five New Towns are being built. Of these, East Kilbride is reaching the final stages, while Irvine's first immigrants settled in August 1969. The Towns, under the control of Development Corporations, have been planned so that the limitations of inter -war housing estates are avoided. In particular, emphasis has been laid on transport networks that facilitate communications, and on the establishment of self-contained communities. In the first New Towns construction of neighbourhood units was considered an appropriate method of overcoming anonymity in a town, and an aid to promoting the welfare of immigrants. Other kinds of residential units have been planned in the more recent towns. Problems of creating a self-contained, balanced neighbourhood are aggravated by an immature age structure and socio- economic imbalance. The study takes into account the physical and social structure of the residential units in East Kilbride, Glenrothes and Livingston; and reveals that in none of them have neighbourhoods come into existence through the continued interaction of residents throughout the area planned as a unit. The provision of facilities such as shops, schools, and clinics aids the self- containment of a unit, but not necessarily its cohesiveness which is related to the extent and frequency of the use, rather than the existence of facilities. Investigation of the patterns relatin;- to shopping, employment, churches and schools attended, recreation, and visiting habits, has shown that the effectiveness of neighbourhood boundaries is only partly a result of their physical character. Movement across a boundary is influenced primarily by the attraction of features on the other side. Furthermore, if facilities within the residential unit are not sufficiently attractive, the high level of mobility in the New Towns permitt residents to pursue activities beyond their own units. Cohesive qualities of residential units are related partly to the size of the unit, and to the proximity of the population's earlier homes which provide a strong attraction away from the unit. A sense of cohesion could be inculcated through participation in organisations whose membership is drawn from the residential unit, or whose activities are related directly to the unit, but these have proved of little consequence as few organisations cater specifically for people within one unit, and society membership within a unit is characteristic of only a small proportion of the New Town populations. Instead of residential units becoming cohesive entities most of them are comprised of a number of sub -regions related to the socio- economic structure, to the demographic characteristics, to the stage at which the area was built in the development of the unit, and to the influence exerted on a small area by a focal point either within or outwith the unit. Lack of a major focal point in a unit, a heterogeneous population and a good communications network for public and private transport permitting easy access to nearby centres, are not conducive to the establishment of a cohesive neighbourhood.",
+      "url": "https://openalex.org/W2913616969",
+      "_adapter": "openalex",
+      "authors": [
+        "Valerie E. Hume"
+      ],
+      "venue": "ERA",
+      "publication_date": "1970",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "new towns",
+        "neighborhood",
+        "neighborhood cohesion",
+        "East Kilbride",
+        "Livingston",
+        "Irvine",
+        "development corporations",
+        "neighbourhood boundaries",
+        "residential mobility",
+        "shopping patterns",
+        "socioeconomic segregation",
+        "age structure",
+        "community participation",
+        "housing units",
+        "immigrant welfare",
+        "housing estates"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Accessing the Neighbourhood: Built Environment Performance for People with Disability",
+      "snippet": "In the face of rapid urbanisation, increasing diversity of the human condition, ageing populations, failing infrastructure, and mounting evidence that the built environment affects health and well-being, the existing built environment still fails to meet the needs of people with disability. Nevertheless, in something of a parallel universe, improving built environment ‘sustainability’ performance, via measurement, receives much contemporary attention, and analysing the built environment at micro-scale (buildings), meso-scale (neighbourhood) and macro-scale (city-wide) is undertaken from variou",
+      "full_text": "In the face of rapid urbanisation, increasing diversity of the human condition, ageing populations, failing infrastructure, and mounting evidence that the built environment affects health and well-being, the existing built environment still fails to meet the needs of people with disability. Nevertheless, in something of a parallel universe, improving built environment ‘sustainability’ performance, via measurement, receives much contemporary attention, and analysing the built environment at micro-scale (buildings), meso-scale (neighbourhood) and macro-scale (city-wide) is undertaken from various multidisciplinary perspectives. But, although built environment performance is already measured in many ways, and community inclusion is considered essential for health and well-being, accessibility performance for people with disability, at neighbourhood scale, is rarely considered. The institutional and medical models of disability help explain the inaccessibility of the existing built environment. On the other hand, the social and human rights models of disability offer insight into improving the accessibility of the existing built environment for people with disability. However, ‘disability’ and ‘built environment’ tend not to mix. People with disability continue to experience lack of meaningful involvement in research, participation in decision-making, partnership equality, and direct influence over policy, with the built environment arena increasingly becoming a private-sector activity. The actors involved, however, have little understanding of either the accessibility needs of people with disability, or the inaccessibility, particularly at neighbourhood scale, of the existing built environment. It is in this context that this paper explores the design, planning and politics of an inaccessible built environment, concluding that assessing the built environment accessibility performance for people with disability, at neighbourhood scale, is an essential component in the process of built environment accessibility improvement. Requiring collaboration between the built environment and disability knowledge domains, a new tool measuring neighbourhood accessibility, the Universal Mobility Index (UMI), has emerged and is undergoing further development.",
+      "url": "https://openalex.org/W2993382968",
+      "_adapter": "openalex",
+      "authors": [
+        "Mary Ann Jackson",
+        "Glyn Everett"
+      ],
+      "venue": "Architecture_MPS",
+      "publication_date": "2019",
+      "doi": "10.14324/111.444.amps.2019v16i1.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "built environment accessibility",
+        "people with disabilities",
+        "neighbourhood accessibility",
+        "models of disability",
+        "social model of disability",
+        "human rights model of disability",
+        "community inclusion",
+        "accessibility planning",
+        "built environment sustainability",
+        "Urban Transport and Accessibility",
+        "Disability Rights and Representation",
+        "Digital Accessibility for Disabilities"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Impacts of Remote Work on Residential Space: A Review on Relocation, Multilocality, and Spatial Inequality",
+      "snippet": "Remote work has emerged as one of the more consequential transformations in contemporary society, with far‐reaching implications that extend beyond the organisation of work itself. One of its most profound, yet still insufficiently understood, consequences concerns residential space. By redefining the traditional spatial coupling between workplace and home, remote work offers many individuals greater freedom in choosing where to live, thereby having the potential to reshape residential location decisions. At the same time, remote work does not necessarily lead to permanent relocation; instead,",
+      "full_text": "Remote work has emerged as one of the more consequential transformations in contemporary society, with far‐reaching implications that extend beyond the organisation of work itself. One of its most profound, yet still insufficiently understood, consequences concerns residential space. By redefining the traditional spatial coupling between workplace and home, remote work offers many individuals greater freedom in choosing where to live, thereby having the potential to reshape residential location decisions. At the same time, remote work does not necessarily lead to permanent relocation; instead, it may encourage more flexible and fragmented residential strategies such as multilocal living—living and spending time in more than one dwelling. However, since remote work is not possible in every occupation, it can also potentially exacerbate socio‐spatial inequalities, both temporary and permanent, in cities and rural regions. In this systematic literature review, based on 33 articles, we examine the impacts of remote work on residential space and its implications for spatial inequality. First, we provide a meta‐analysis of where, when, and how the impacts of remote work on residential space have been studied over the past decade, focusing on three literature streams: residential relocation, multilocal living, and spatial inequality. We then summarise the main findings regarding these impacts, and through synthesising the existing literature, highlight issues that are currently missing from the three research streams. Finally, we suggest avenues for future research aimed at addressing the existing knowledge gaps at the nexus between remote work and residential space, which clearly remains understudied to date.",
+      "url": "https://openalex.org/W7142477448",
+      "_adapter": "openalex",
+      "authors": [
+        "Riku Reunamäki",
+        "Véronique Van Acker",
+        "Olle Järv"
+      ],
+      "venue": "Social Inclusion",
+      "publication_date": "2026",
+      "doi": "10.17645/si.11664",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "residential space",
+        "residential mobility",
+        "multilocal living",
+        "regional disparities",
+        "residential location choice",
+        "urban-rural inequality",
+        "Migration, Aging, and Tourism Studies",
+        "Work-Family Balance Challenges",
+        "Urbanization and City Planning"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Personal Adaptations to Remote Working in the Post-Pandemic City and Its Potential Impact on Residential Relocations: The Case of Istanbul",
+      "snippet": "A forced and rapid increase in remote working because of the COVID-19 pandemic has afforded today’s megacities several important opportunities for reducing traffic congestion, energy consumption, greenhouse gas emissions, and certain threats such as the promotion of urban sprawl. The way in which employees have adapted to working remotely during the pandemic and the potential it offers for improving their work/life balance provide indicators for developing urban policies in the post-pandemic city. The present study aims to examine the potential impact the increase in remote working during the ",
+      "full_text": "A forced and rapid increase in remote working because of the COVID-19 pandemic has afforded today’s megacities several important opportunities for reducing traffic congestion, energy consumption, greenhouse gas emissions, and certain threats such as the promotion of urban sprawl. The way in which employees have adapted to working remotely during the pandemic and the potential it offers for improving their work/life balance provide indicators for developing urban policies in the post-pandemic city. The present study aims to examine the potential impact the increase in remote working during the first phase of the COVID-19 pandemic has had on residential relocations in Istanbul by investigating how employees have adapted to remote working and their thoughts about leaving the city after the pandemic. To do so, an online survey was conducted between June 1 and June 5, 2020 with 186 employees living in the city of Istanbul. The survey consisted of investigations into changes in work life during the pandemic. The differences between participants’ responses were analyzed and interpreted with respect to their personal characteristics and leisure-time preferences using Pearson’s chi-squared test and the Mantel–Haenszel test of trends (linear-by-linear association). The study finds significant relationships between personal/social characteristics and how people adapt to remote working and provides important indicators of the effects these adaptation processes have on residential relocations.",
+      "url": "https://openalex.org/W4380610158",
+      "_adapter": "openalex",
+      "authors": [
+        "Muhammed Ziya Paköz",
+        "Nergis Kaya"
+      ],
+      "venue": "Transportation Research Record Journal of the Transportation Research Board",
+      "publication_date": "2023",
+      "doi": "10.1177/03611981231174239",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "COVID-19 pandemic",
+        "residential mobility",
+        "work-life balance",
+        "urban sprawl",
+        "megacities",
+        "urban policy",
+        "employee characteristics",
+        "Istanbul",
+        "Work-Family Balance Challenges",
+        "Transportation Planning and Optimization",
+        "Urbanization and City Planning"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "To move or not to move: A review of residential relocation trends after COVID-19",
+      "snippet": "The restrictions imposed during the COVID-19 pandemic have led to significant changes in travel behaviour and public activities, and they might have contributed to changes in residential location choices. However, research examining the relationship between residential location choice and COVID-19 is very limited. To that end, this paper focuses on how pandemic-induced changes in work patterns, travel preferences and daily activity patterns have altered residential preferences and potentially, relocation trends. The main determinants of residential location choice have been established in the ",
+      "full_text": "The restrictions imposed during the COVID-19 pandemic have led to significant changes in travel behaviour and public activities, and they might have contributed to changes in residential location choices. However, research examining the relationship between residential location choice and COVID-19 is very limited. To that end, this paper focuses on how pandemic-induced changes in work patterns, travel preferences and daily activity patterns have altered residential preferences and potentially, relocation trends. The main determinants of residential location choice have been established in the literature over the past 30 years: physical attributes of the dwelling; surrounding built environment; affordability; and accessibility to transportation, workplaces, and services. However, each of these determinants are prioritised differently depending on the circumstances. Therefore, exploring how these priorities have shifted after the pandemic can pave the way for understanding how preferences for residential location choice shift as a consequence. From the review, the key findings include the decreasing importance of transport and workplace accessibility in residential location choice after the pandemic. Firstly, teleworking is becoming more prevalent within office jobs than before the pandemic, leading to less frequent trips to conventional workplaces, reducing the need to live within a commutable distance to a workplace. Secondly, trips to other activities have likewise become less frequent due to either remote alternatives (e.g., online shopping) or shifting towards services closer to home, reducing the need to travel in general. Another consequence of the pandemic is people staying at home longer than before, thus increasing the need for more desirable dwelling attributes such as larger house size and wider surrounding green space. Since these attributes are generally more affordable in areas less accessible to transport and services, this may subsequently lead to migrations to areas of lower population density, potentially decentralising urban areas.",
+      "url": "https://openalex.org/W4396820566",
+      "_adapter": "openalex",
+      "authors": [
+        "Mostafa Ayman Ilham",
+        "Achille Fonzone",
+        "Grigorios Fountas",
+        "Luca Mora"
+      ],
+      "venue": "Cities",
+      "publication_date": "2024",
+      "doi": "10.1016/j.cities.2024.105078",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "residential location choice",
+        "residential mobility",
+        "COVID-19 pandemic",
+        "remote work",
+        "travel behavior",
+        "workplace accessibility",
+        "transport accessibility",
+        "built environment",
+        "housing affordability",
+        "decentralization",
+        "urban population density",
+        "daily activity patterns",
+        "Urban Transport and Accessibility",
+        "Housing Market and Economics",
+        "Agglomeration and Urban Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Residential relocation and commuting distance under hybrid work in Paris and London",
+      "snippet": "This article examines the relationship between telework, residential relocation, and commuting distance within large metropolitan areas, using 2023 survey data from Paris and London (N = 583). Focusing on workers who relocated between March 2020 and 2023, it applies structural equation modelling to jointly account for pre-pandemic residential location, workplace location, telework frequency, and commuting outcomes. The results show that telework is associated with residential decentralisation in London and with longer commuting distances in Paris once initial spatial configurations are control",
+      "full_text": "This article examines the relationship between telework, residential relocation, and commuting distance within large metropolitan areas, using 2023 survey data from Paris and London (N = 583). Focusing on workers who relocated between March 2020 and 2023, it applies structural equation modelling to jointly account for pre-pandemic residential location, workplace location, telework frequency, and commuting outcomes. The results show that telework is associated with residential decentralisation in London and with longer commuting distances in Paris once initial spatial configurations are controlled for. Residential relocation and commuting patterns are strongly path-dependent and primarily structured by prior residential and workplace locations. In Paris, teleworkers’ longer commuting distances partly reflect selection into telework among workers already facing long commutes, and partly relocations that increase the distance to the workplace without increasing distance to the centre. Overall, the findings qualify rebound-effect interpretations of telework and suggest that hybrid work primarily affects transport demand through reduced trip frequency, which longer commutes only partly offset.",
+      "url": "https://openalex.org/W7122592066",
+      "_adapter": "openalex",
+      "authors": [
+        "Benjamin Motte-Baumvol",
+        "Thomas Porcher"
+      ],
+      "venue": "Transportation Research Part D Transport and Environment",
+      "publication_date": "2026",
+      "doi": "10.1016/j.trd.2026.105758",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "hybrid work",
+        "residential mobility",
+        "commuting distance",
+        "path dependence",
+        "rebound effect",
+        "travel demand",
+        "travel frequency",
+        "COVID-19 pandemic",
+        "Paris",
+        "London",
+        "Transportation Planning and Optimization",
+        "Urban Transport and Accessibility",
+        "Work-Family Balance Challenges"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Great Reshuffle: Remote Work and Residential Sorting",
+      "snippet": "This paper studies the significance of migration in evaluating the welfare impacts of remote work. By analyzing individual location history data, we first document an increase in net migration towards suburbs and smaller cities in the US since 2020. We demonstrate that the migration wave has been disproportionately fueled by high-income individuals, who were more likely to move due to remote work. Consequently, regions with substantial in-migration observed the greatest rise in housing expenses. This also led to changes in local demand for services and associated employment. Employing a styliz",
+      "full_text": "This paper studies the significance of migration in evaluating the welfare impacts of remote work. By analyzing individual location history data, we first document an increase in net migration towards suburbs and smaller cities in the US since 2020. We demonstrate that the migration wave has been disproportionately fueled by high-income individuals, who were more likely to move due to remote work. Consequently, regions with substantial in-migration observed the greatest rise in housing expenses. This also led to changes in local demand for services and associated employment. Employing a stylized welfare accounting framework, we show that migration mitigated the increase in housing cost burdens for both high-and low-income groups, with the advantages being greater for low-income individuals. Conversely, dispersed job growth, as a result of migration away from major urban centers, curtailed the increase in job accessibility, especially for high-income groups. Factoring in the spatial impacts of migration on housing costs and job accessibility, the welfare inequality surge related to remote work is considerably tempered.",
+      "url": "https://openalex.org/W4415666672",
+      "_adapter": "openalex",
+      "authors": [
+        "Wenli Li",
+        "Yichen Su"
+      ],
+      "venue": "Working paper",
+      "publication_date": "2025",
+      "doi": "10.21799/frbp.wp.2025.36",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "residential sorting",
+        "net migration",
+        "suburbanization",
+        "housing costs",
+        "job accessibility",
+        "welfare inequality",
+        "high-income individuals",
+        "Housing Market and Economics",
+        "Agglomeration and Urban Systems",
+        "Urban, Neighborhood, and Segregation Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Geography of Remote Work",
+      "snippet": "Big city economies specialize in business service industries whose workers' local spending in turn supports a large local consumer service industry. Business service jobs have a high remote work potential. If remote work becomes more prevalent, many business service workers may leave expensive cities and work from elsewhere withdrawing spending from the local nontradable service industries dependent on their demand. We use the recent COVID-19-induced increase in remote work to test for the strength of this mechanism and find it to be strong. As a result, low-skill service workers in big cities",
+      "full_text": "Big city economies specialize in business service industries whose workers' local spending in turn supports a large local consumer service industry. Business service jobs have a high remote work potential. If remote work becomes more prevalent, many business service workers may leave expensive cities and work from elsewhere withdrawing spending from the local nontradable service industries dependent on their demand. We use the recent COVID-19-induced increase in remote work to test for the strength of this mechanism and find it to be strong. As a result, low-skill service workers in big cities bore most of the pandemic's economic impact. Our findings have broader implications for the distributional consequences of the US economy's transition to more remote work.",
+      "url": "https://openalex.org/W3197457384",
+      "_adapter": "openalex",
+      "authors": [
+        "Lukas Althoff",
+        "Fabian Eckert",
+        "Sharat Ganapati",
+        "Conor Walsh"
+      ],
+      "venue": "Regional Science and Urban Economics",
+      "publication_date": "2021",
+      "doi": "10.1016/j.regsciurbeco.2022.103770",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "urban economy",
+        "COVID-19 pandemic",
+        "distributional effects",
+        "Agglomeration and Urban Systems",
+        "COVID-19 Pandemic Impacts",
+        "Regional resilience and development"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monitoring and Analysis of Relocation and Reclamation of Residential Areas Based on Multiple Remote Sensing Indices",
+      "snippet": "The relocation of residents from high-risk areas is a critical measure to address safety and development issues in the floodplain regions of Henan Province in China. Whether the old villages can be reclaimed as farmland after demolition concerns Henan Province’s ability to maintain its farmland red line. This paper integrated multiple remote sensing indices and proposed a remote sensing identification method for monitoring the progress status of village relocation and reclamation that adapted to data characteristics and application scenarios. Firstly, it addressed the issue of missing target b",
+      "full_text": "The relocation of residents from high-risk areas is a critical measure to address safety and development issues in the floodplain regions of Henan Province in China. Whether the old villages can be reclaimed as farmland after demolition concerns Henan Province’s ability to maintain its farmland red line. This paper integrated multiple remote sensing indices and proposed a remote sensing identification method for monitoring the progress status of village relocation and reclamation that adapted to data characteristics and application scenarios. Firstly, it addressed the issue of missing target bands in GF-2 (GaoFen-2) by employing a band downscaling method; secondly, it combined building and vegetation indices to identify changes in land cover in the old villages within the floodplain, analyzing the implementation effects of the relocation and reclamation policies. Results showed that using a Random Forest regression model to generate a 4 m resolution shortwave infrared band not only retains the original target band information of Landsat-8 but also enhances the spatial detail of the images. Based on the optimal thresholds of multiple remote sensing indices, combined with human footprint data and POI (Points of Interest) identified village boundaries, the overall accuracy of identifying the progress status of resident relocation and reclamation reached 93.5%. In the floodplain region of Henan, the implementation effect of resident relocation was relatively good, with an old village demolition rate of 77%, yet the farmland reclamation rate was only 23%, indicating significant challenges in land conversion, lagging well behind the pilot program schedule requirements. Overall, this study made two primary contributions. First, to distinguish between rural construction and bare soil, thereby improving the accuracy of construction land extraction, an Enhanced Artifical Surface Index (EASI) was proposed. Second, the monitoring results of land use changes were transformed from pixel-level to village-level, and this framework can be extended to other specific land use change monitoring scenarios, demonstrating broad application potential.",
+      "url": "https://openalex.org/W4407590862",
+      "_adapter": "openalex",
+      "authors": [
+        "Huiping Huang",
+        "Yingqi Wang",
+        "Chao Yuan",
+        "Wenlu Zhu",
+        "Yichen Tian"
+      ],
+      "venue": "Land",
+      "publication_date": "2025",
+      "doi": "10.3390/land14020401",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "village relocation",
+        "agricultural land reclamation",
+        "land use change monitoring",
+        "shortwave infrared bands",
+        "point of interest data",
+        "Henan Province",
+        "Remote Sensing and Land Use",
+        "Remote-Sensing Image Classification",
+        "Environmental Changes in China"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A longitudinal perspective of residential relocation among Manitoba seniors",
+      "snippet": "In Canada, and more specifically in Manitoba, investigative work into seniors' relocation is sparse, particularly prospective work examining the short distance intra and inter-community moves of older persons. The current study was designed to address this research gap and contribute to an understanding of why seniors relocate and the types of moves that they make. The study investigated predictors of seniors' residential relocation focusing primarily on short distance intra and inter-community moves, and explored relocation characteristics of seniors' moves (i.e. distances moved, reasons for ",
+      "full_text": "In Canada, and more specifically in Manitoba, investigative work into seniors' relocation is sparse, particularly prospective work examining the short distance intra and inter-community moves of older persons. The current study was designed to address this research gap and contribute to an understanding of why seniors relocate and the types of moves that they make. The study investigated predictors of seniors' residential relocation focusing primarily on short distance intra and inter-community moves, and explored relocation characteristics of seniors' moves (i.e. distances moved, reasons for move, housing choices and ownership status). Research was carried out through analysis of data, collected at three times, 1983-1990 and 1996, from the Aging in Manitoba Study (AIM), a large, comprehensive, longitudinal panel study of older persons in Manitoba. Potential predictive factors, (measured in 1983 and 1990 to predict 1996 moves), included demographic and physical health characteristics, functional and cognitive performance indicators, physical and social environment characteristics and to a limited extent economic factors. Study participants included 1,799 urban and rural seniors living in the community in 1990. Associations between seniors' characteristics and relocation status (mover vs. non-mover) were explored using Chi Square analysis while predictors of relocation were investigated through a series of logistic regression analyses. Findings suggest that movers (n=503) were likely to be older, less satisfied that their income met their needs, renters rather than home owners, to require more assistance with Instrumental Activities of Daily Living, and engage less in social-type leisure activities. In addition, findings show that most movers relocated within the same neighbourhood, community, or town, moved only once in the thirteen-year study period and shifted from homeownership to renter status. Policy and practice implications of the findings are placed in the context of seniors' housing and community support services.",
+      "url": "https://openalex.org/W2791325758",
+      "_adapter": "openalex",
+      "authors": [
+        "Donna Collins"
+      ],
+      "venue": "Mspace (University of Manitoba)",
+      "publication_date": "2002",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "residential mobility",
+        "older adults",
+        "seniors housing",
+        "homeownership",
+        "instrumental activities of daily living",
+        "functional performance",
+        "cognitive performance",
+        "social leisure activities",
+        "income satisfaction",
+        "community support services",
+        "Aging, Elder Care, and Social Issues",
+        "Migration, Aging, and Tourism Studies",
+        "Aging, Health, and Disability"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "So many men, so little time: How people choose mates in the modern world",
+      "snippet": "So many men, so little time: How people choose mates in the modern world",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e722292011-066",
+      "_adapter": "crossref",
+      "authors": [
+        "Alison Lenton"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2007",
+      "doi": "10.1037/e722292011-066",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "So, the NHMRC has found homeopathy doesn’t work. Now how do we get the message across?",
+      "snippet": "So, the NHMRC has found homeopathy doesn’t work. Now how do we get the message across?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.xnnr6k59p",
+      "_adapter": "crossref",
+      "authors": [
+        "Ian Musgrave"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.xnnr6k59p",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is it Worthwhile Continuing to Live, If No One Really Cares about You? A Different Approach to Understanding Why So Many People Are Killing Themselves and What We Can do About It",
+      "snippet": "America is experiencing a massive and accelerating number of people taking their own lives. Suicides have increased 33%, just since 1999, especially among veterans, women, and other young Americans. Over 45,000 suicides annually, making killing themselves the leading cause of death for youths ten to seventeen years old.",
+      "full_text": "America is experiencing a massive and accelerating number of people taking their own lives. Suicides have increased 33%, just since 1999, especially among veterans, women, and other young Americans. Over 45,000 suicides annually, making killing themselves the leading cause of death for youths ten to seventeen years old.",
+      "url": "https://doi.org/10.23880/mhrij-16000226",
+      "_adapter": "crossref",
+      "authors": [
+        "Gerald Samuel Stein"
+      ],
+      "venue": "Mental Health &amp; Human Resilience International Journal",
+      "publication_date": "2023",
+      "doi": "10.23880/mhrij-16000226",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do people choose what food to buy? Answers depend on what you ask – so we built a research tool for African countries",
+      "snippet": "How do people choose what food to buy? Answers depend on what you ask – so we built a research tool for African countries",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aaj.x5wsvhrka",
+      "_adapter": "crossref",
+      "authors": [
+        "Nomzamo Dlamini"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aaj.x5wsvhrka",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trump has long speculated about using force against his own people. Now he has the pretext to do so",
+      "snippet": "Trump has long speculated about using force against his own people. Now he has the pretext to do so",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.tskpprqg3",
+      "_adapter": "crossref",
+      "authors": [
+        "Emma Shortis"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.tskpprqg3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "So Many Choices ... So Little Time... Which should I Choose?",
+      "snippet": "Experimental psychologists, consumer researchers, sensory specialists and a host of statistical mavens, gurus use paired comparisons, a form of choice, as the fundamental way to measure consumer response to stimuli. The origin of those approaches is, of course, the (incorrect) belief that the person cannot really act as a measuring instrument, and therefore the next best thing is to have people choose among alternatives. Our approach is far different. We certainly believe that people can act as measuring instruments. We show the elements of offers ‘head to head’. Rather than measuring the cont",
+      "full_text": "Experimental psychologists, consumer researchers, sensory specialists and a host of statistical mavens, gurus use paired comparisons, a form of choice, as the fundamental way to measure consumer response to stimuli. The origin of those approaches is, of course, the (incorrect) belief that the person cannot really act as a measuring instrument, and therefore the next best thing is to have people choose among alternatives. Our approach is far different. We certainly believe that people can act as measuring instruments. We show the elements of offers ‘head to head’. Rather than measuring the contributory effect of each stimulus element to one response, we measure the simultaneous contributory effects of all stimulus elements to all responses. We use the choice modeling to determine how the elements interact with each other, how they drive positive and negative responses.",
+      "url": "https://doi.org/10.2174/978160805249311101010078",
+      "_adapter": "crossref",
+      "authors": [
+        "Eugene Galanter",
+        "Howard Moskowitz",
+        "Matthias Silcher"
+      ],
+      "venue": "People, Preferences &amp; Prices: Sequencing the Economic Genome of the Consumer Mind",
+      "publication_date": "2011",
+      "doi": "10.2174/978160805249311101010078",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Transformational change is coming to how people live on Earth, UN climate adaptation report warns: Which path will humanity choose?",
+      "snippet": "Transformational change is coming to how people live on Earth, UN climate adaptation report warns: Which path will humanity choose?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.fwqtprjcq",
+      "_adapter": "crossref",
+      "authors": [
+        "Edward Carr"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.fwqtprjcq",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Paths to Justice: Which Way Now?",
+      "snippet": "Paths to Justice: Which Way Now?",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781472558886.ch-008",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Paths to Justice : What People Do and Think About Going to Law",
+      "publication_date": "2014",
+      "doi": "10.5040/9781472558886.ch-008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
+      "snippet": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact",
+      "full_text": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact of interventions on out-come probabilities. This enables SafeStep to select interventions that maximize the likelihood of the person reaching their destination. SafeStep was evaluated through experiments on travel graph generation and a field study involving 26 real-world journeys. Results showed that combining Anticip8 for failure pre-diction with GPT-based models for intervention evaluation yields the most re-liable performance. User feedback indicated that SafeStep improves confidence and perceived safety during travel, although interface usability needs to be im-proved for the target demographic. In the future, we would like to improve and release SafeStep. The AI system that was developed for SafeStep could be ap-plied in other areas, such as mental health, career coaching and addiction treatment.",
+      "url": "https://arxiv.org/abs/2607.21156v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elderly People with Frailty or Dementia Azul Debenedetti",
+        "David Gamez",
+        "Franco Such",
+        "Nik Kairinos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.21156v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Australian Aboriginal People: How to Misunderstand Their Science",
+      "snippet": "Just one generation ago, schoolkids were taught that Aboriginal people couldn't count beyond five, wandered the desert scavenging for food, had no civilization or religion, had no agriculture, couldn't navigate, didn't build houses, and peacefully acquiesced when Western Civilisation rescued them in 1788. How did we get it so wrong? Here I show that traditional Aboriginal people knew a great deal about the sky, knew the cycles of movements of the stars and the complex motions of the sun, moon and planets. I argue that school students studying science today could learn much from the way that pr",
+      "full_text": "Just one generation ago, schoolkids were taught that Aboriginal people couldn't count beyond five, wandered the desert scavenging for food, had no civilization or religion, had no agriculture, couldn't navigate, didn't build houses, and peacefully acquiesced when Western Civilisation rescued them in 1788. How did we get it so wrong? Here I show that traditional Aboriginal people knew a great deal about the sky, knew the cycles of movements of the stars and the complex motions of the sun, moon and planets. I argue that school students studying science today could learn much from the way that pre-contact Aboriginal people used observation to build a self-consistent picture of the world around them, with predictive power and practical applications.",
+      "url": "https://arxiv.org/abs/1405.7108v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ray P. Norris"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-05-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1405.7108v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Simplications: Why and how we should rethink data of/by/for the people in smart homes and its privacy implications",
+      "snippet": "More and more smart devices enter our homes. Often these devices come with a variety of sensors, mostly simple sensors, e.g., for light, temperature, humidity or motion. And they all collect data. While it is data of the home environment it is also data of domestic life in the home. Thus it is data of the people and by the people in the home capturing their presence, arrival and departure, typical domestic activities, bad habits, health status etc. Based on previous as well as ongoing research we know that people are actually able to make sense of simple sensor data and that they will make use",
+      "full_text": "More and more smart devices enter our homes. Often these devices come with a variety of sensors, mostly simple sensors, e.g., for light, temperature, humidity or motion. And they all collect data. While it is data of the home environment it is also data of domestic life in the home. Thus it is data of the people and by the people in the home capturing their presence, arrival and departure, typical domestic activities, bad habits, health status etc. Based on previous as well as ongoing research we know that people are actually able to make sense of simple sensor data and that they will make use of it for their own purposes. Simple sensors, when critically reflected, are often only \"simple\" in a technical sense. The unreflected design and use of these sensors can easily lead to unintended implications, i.e. for privacy. However, it may not even need a Big Brother or data experts or AI to make the data of these sensors sensitive, e.g., if used for lateral surveillance within families. Often unintended but wicked implications emerge despite good intentions, such as improving efficiency or energy saving through collecting sensor data. Thus sensor data from the home is actually data of/by/for the people in the home. First, we explain how this might have relevance across scales of community of people - not only for the domain of the home but also in broader meaning. Second, we relate our previous as well as ongoing research in the domain of smart homes to this topic.",
+      "url": "https://arxiv.org/abs/2412.06960v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Albrecht Kurze",
+        "Alexa Becker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.06960v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Toward Fairness in AI for People with Disabilities: A Research Roadmap",
+      "snippet": "AI technologies have the potential to dramatically impact the lives of people with disabilities (PWD). Indeed, improving the lives of PWD is a motivator for many state-of-the-art AI systems, such as automated speech recognition tools that can caption videos for people who are deaf and hard of hearing, or language prediction algorithms that can augment communication for people with speech or cognitive disabilities. However, widely deployed AI systems may not work properly for PWD, or worse, may actively discriminate against them. These considerations regarding fairness in AI for PWD have thus f",
+      "full_text": "AI technologies have the potential to dramatically impact the lives of people with disabilities (PWD). Indeed, improving the lives of PWD is a motivator for many state-of-the-art AI systems, such as automated speech recognition tools that can caption videos for people who are deaf and hard of hearing, or language prediction algorithms that can augment communication for people with speech or cognitive disabilities. However, widely deployed AI systems may not work properly for PWD, or worse, may actively discriminate against them. These considerations regarding fairness in AI for PWD have thus far received little attention. In this position paper, we identify potential areas of concern regarding how several AI technology categories may impact particular disability constituencies if care is not taken in their design, development, and testing. We intend for this risk assessment of how various classes of AI might interact with various classes of disability to provide a roadmap for future research that is needed to gather data, test these hypotheses, and build more inclusive algorithms.",
+      "url": "https://arxiv.org/abs/1907.02227v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anhong Guo",
+        "Ece Kamar",
+        "Jennifer Wortman Vaughan",
+        "Hanna Wallach",
+        "Meredith Ringel Morris"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.02227v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Learning to Learn Relation for Important People Detection in Still Images",
+      "snippet": "Humans can easily recognize the importance of people in social event images, and they always focus on the most important individuals. However, learning to learn the relation between people in an image, and inferring the most important person based on this relation, remains undeveloped. In this work, we propose a deep imPOrtance relatIon NeTwork (POINT) that combines both relation modeling and feature learning. In particular, we infer two types of interaction modules: the person-person interaction module that learns the interaction between people and the event-person interaction module that lea",
+      "full_text": "Humans can easily recognize the importance of people in social event images, and they always focus on the most important individuals. However, learning to learn the relation between people in an image, and inferring the most important person based on this relation, remains undeveloped. In this work, we propose a deep imPOrtance relatIon NeTwork (POINT) that combines both relation modeling and feature learning. In particular, we infer two types of interaction modules: the person-person interaction module that learns the interaction between people and the event-person interaction module that learns to describe how a person is involved in the event occurring in an image. We then estimate the importance relations among people from both interactions and encode the relation feature from the importance relations. In this way, POINT automatically learns several types of relation features in parallel, and we aggregate these relation features and the person's feature to form the importance feature for important people classification. Extensive experimental results show that our method is effective for important people detection and verify the efficacy of learning to learn relations for important people detection.",
+      "url": "https://arxiv.org/abs/1904.03632v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wei-Hong Li",
+        "Fa-Ting Hong",
+        "Wei-Shi Zheng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-04-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1904.03632v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Artificial Intelligence Fairness in the Context of Accessibility Research on Intelligent Systems for People who are Deaf or Hard of Hearing",
+      "snippet": "We discuss issues of Artificial Intelligence (AI) fairness for people with disabilities, with examples drawn from our research on human-computer interaction (HCI) for AI-based systems for people who are Deaf or Hard of Hearing (DHH). In particular, we discuss the need for inclusion of data from people with disabilities in training sets, the lack of interpretability of AI systems, ethical responsibilities of access technology researchers and companies, the need for appropriate evaluation metrics for AI-based access technologies (to determine if they are ready to be deployed and if they can be t",
+      "full_text": "We discuss issues of Artificial Intelligence (AI) fairness for people with disabilities, with examples drawn from our research on human-computer interaction (HCI) for AI-based systems for people who are Deaf or Hard of Hearing (DHH). In particular, we discuss the need for inclusion of data from people with disabilities in training sets, the lack of interpretability of AI systems, ethical responsibilities of access technology researchers and companies, the need for appropriate evaluation metrics for AI-based access technologies (to determine if they are ready to be deployed and if they can be trusted by users), and the ways in which AI systems influence human behavior and influence the set of abilities needed by users to successfully interact with computing systems.",
+      "url": "https://arxiv.org/abs/1908.10414v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sushant Kafle",
+        "Abraham Glasser",
+        "Sedeeq Al-khazraji",
+        "Larwan Berke",
+        "Matthew Seita",
+        "Matt Huenerfauth"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.10414v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shifting Engagement With Cybersecurity: How People Discover and Share Cybersecurity Content at Work and at Home",
+      "snippet": "Cybersecurity awareness is shaped by a wide range of professional and personal experiences, including information and training at work and the sharing of news and other content at home. In order to explore how people discover cybersecurity content and the effect that participation in workplace training may have on this we present an online study of 1200 participants from the UK, US, France, and Germany. Those undertaking cybersecurity training at work showed reduced intention to share information at home, shifting the focus towards the workplace. They were also more likely to recall cybersecur",
+      "full_text": "Cybersecurity awareness is shaped by a wide range of professional and personal experiences, including information and training at work and the sharing of news and other content at home. In order to explore how people discover cybersecurity content and the effect that participation in workplace training may have on this we present an online study of 1200 participants from the UK, US, France, and Germany. Those undertaking cybersecurity training at work showed reduced intention to share information at home, shifting the focus towards the workplace. They were also more likely to recall cybersecurity information shared by their employer than from any other source, which in turn correlated with content type and distribution channel. We critically reflect on this shift, highlighting opportunities to improve cybersecurity information sharing at work and at home.",
+      "url": "https://arxiv.org/abs/2602.19695v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "William Seymour",
+        "Martin J. Kraemer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-23",
+      "doi": "10.1145/3772363.3798719",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2602.19695v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Security and Privacy Perspectives of People Living in Shared Home Environments",
+      "snippet": "Security and privacy perspectives of people in a multi-user home are a growing area of research, with many researchers reflecting on the complicated power imbalance and challenging access control issues of the devices involved. However, these studies primarily focused on the multi-user scenarios in traditional family home settings, leaving other types of multi-user home environments, such as homes shared by co-habitants without a familial relationship, under-studied. This paper closes this research gap via quantitative and qualitative analysis of results from an online survey and content analy",
+      "full_text": "Security and privacy perspectives of people in a multi-user home are a growing area of research, with many researchers reflecting on the complicated power imbalance and challenging access control issues of the devices involved. However, these studies primarily focused on the multi-user scenarios in traditional family home settings, leaving other types of multi-user home environments, such as homes shared by co-habitants without a familial relationship, under-studied. This paper closes this research gap via quantitative and qualitative analysis of results from an online survey and content analysis of sampled online posts on Reddit. It explores the complex roles of shared home users, which depend on various factors unique to the shared home environment, e.g., who owns what home devices, how home devices are used by multiple users, and more complicated relationships between the landlord and people in the shared home and among co-habitants. Half (50.7%) of our survey participants thought that devices in a shared home are less secure than in a traditional family home. This perception was found statistically significantly associated with factors such as the fear of devices being tampered with in their absence and (lack of) trust in other co-habitants and their visitors. Our study revealed new user types and relationships in a multi-user environment such as ExternalPrimary-InternalPrimary while analysing the landlord and shared home resident relationship with regard to shared home device use. We propose a threat actor model for shared home environments, which has a focus on possible malicious behaviours of current and past co-habitants of a shared home, as a special type of insider threat in a home environment. We also recommend further research to understand the complex roles co-habitants can play in navigating and adapting to a shared home environment's security and privacy landscape.",
+      "url": "https://arxiv.org/abs/2409.09363v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nandita Pattnaik",
+        "Shujun Li",
+        "Jason R. C. Nurse"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-14",
+      "doi": "10.1145/3686907",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.09363v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Impact of Starting to Work from Home on Residential Relocation Decisions and Post-Relocation Commuting Distance",
+      "snippet": "The Impact of Starting to Work from Home on Residential Relocation Decisions and Post-Relocation Commuting Distance",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5050988",
+      "_adapter": "crossref",
+      "authors": [
+        "Tmnit Halefom",
+        "Magnus Moglia",
+        "Christian A. Nygaard"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.5050988",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Residential Relocation, and Commuting Distance under Hybrid Work in Paris and London",
+      "snippet": "Residential Relocation, and Commuting Distance under Hybrid Work in Paris and London",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.6052316",
+      "_adapter": "crossref",
+      "authors": [
+        "Benjamin Motte-Baumvol",
+        "Thomas Porcher"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6052316",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Short-Run Model of Intraurban Residential Relocation",
+      "snippet": "A Short-Run Model of Intraurban Residential Relocation",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-7395-4_3",
+      "_adapter": "crossref",
+      "authors": [
+        "Frank W. Porell"
+      ],
+      "venue": "Models of Intraurban Residential Relocation",
+      "publication_date": "1982",
+      "doi": "10.1007/978-94-009-7395-4_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Understanding home-to-work distances of teleworkers. Residential mobilities and work relocation dynamics in Switzerland",
+      "snippet": "Abstract This article examines the link between teleworking and commuting distance, using data from a 2022 survey of 5,100 Swiss workers. Teleworkers usually have longer home-to-work distances than non-teleworkers, and these distances tend to increase the longer a person has been teleworking. The study tests three hypotheses to explain these differences: whether teleworkers relocate more often and further away, whether they accept distant jobs without moving, or whether teleworking attracts individuals who already live far from their workplace. Based on a structural equation model (SEM), the f",
+      "full_text": "Abstract This article examines the link between teleworking and commuting distance, using data from a 2022 survey of 5,100 Swiss workers. Teleworkers usually have longer home-to-work distances than non-teleworkers, and these distances tend to increase the longer a person has been teleworking. The study tests three hypotheses to explain these differences: whether teleworkers relocate more often and further away, whether they accept distant jobs without moving, or whether teleworking attracts individuals who already live far from their workplace. Based on a structural equation model (SEM), the findings reveal no statistically significant link between teleworking and residential or job mobility. Teleworkers in Switzerland do not systematically move further away or expand their job search area. Instead, telework is more common among those who already live far from their workplace. Since it is typically limited to one or two days per week, telework frequency does not significantly affect residential or job mobility, as it remains insufficient to fundamentally reshape location decisions. However, recent teleworkers (those who have teleworked for less than two years) are more likely to consider relocating. The results suggest that teleworking primarily maintains pre-existing long-distance commuting rather than driving new mobility trends. Yet, job and residential relocations are long-term dynamics, and the cross-sectional nature of the 2022 data limits our ability to capture significant effects, especially for recent teleworkers.",
+      "url": "https://doi.org/10.1007/s11116-026-10769-z",
+      "_adapter": "crossref",
+      "authors": [
+        "Emmanuel Ravalet",
+        "Benjamin Motte-Baumvol",
+        "Patrick Rérat"
+      ],
+      "venue": "Transportation",
+      "publication_date": "2026",
+      "doi": "10.1007/s11116-026-10769-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Great Reshuffle: Remote Work and Residential Sorting",
+      "snippet": "This paper studies the significance of migration in evaluating the welfare impacts of remote work. By analyzing individual location history data, we first document an increase in net migration towards suburbs and smaller cities in the US since 2020. We demonstrate that the migration wave has been disproportionately fueled by high-income individuals, who were more likely to move due to remote work. Consequently, regions with substantial in-migration observed the greatest rise in housing expenses. This also led to changes in local demand for services and associated employment. Employing a styliz",
+      "full_text": "This paper studies the significance of migration in evaluating the welfare impacts of remote work. By analyzing individual location history data, we first document an increase in net migration towards suburbs and smaller cities in the US since 2020. We demonstrate that the migration wave has been disproportionately fueled by high-income individuals, who were more likely to move due to remote work. Consequently, regions with substantial in-migration observed the greatest rise in housing expenses. This also led to changes in local demand for services and associated employment. Employing a stylized welfare accounting framework, we show that migration mitigated the increase in housing cost burdens for both high- and low-income groups, with the advantages being greater for low-income individuals. Conversely, dispersed job growth, as a result of migration away from major urban centers, curtailed the increase in job accessibility, especially for high-income groups. Factoring in the spatial impacts of migration on housing costs and job accessibility, the welfare inequality surge related to remote work is considerably tempered.",
+      "url": "https://doi.org/10.2139/ssrn.3997810",
+      "_adapter": "crossref",
+      "authors": [
+        "Wenli Li",
+        "Yichen Su"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.3997810",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Built environment change effect on active transportation following residential and workplace relocation",
+      "snippet": "Built environment change effect on active transportation following residential and workplace relocation",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.6129008",
+      "_adapter": "crossref",
+      "authors": [
+        "Pegah Salsabilian",
+        "Daniel Fuller",
+        "Seula Lee",
+        "Meridith Sones",
+        "Kevin Manaugh"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6129008",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Generalized Costs of Relocation",
+      "snippet": "The Generalized Costs of Relocation",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-7395-4_6",
+      "_adapter": "crossref",
+      "authors": [
+        "Frank W. Porell"
+      ],
+      "venue": "Models of Intraurban Residential Relocation",
+      "publication_date": "1982",
+      "doi": "10.1007/978-94-009-7395-4_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "TimeSenCLIP: A Time Series Vision-Language Model for Remote Sensing",
+      "snippet": "Vision-language models (VLMs) have shown significant promise in remote sensing applications, particularly for land-use and land-cover (LULC) mapping via zero-shot classification and retrieval. However, current approaches face several key challenges, such as the dependence on caption-based supervision, which is often not available or very limited in terms of the covered semantics, and the fact of being adapted from generic VLM architectures that are suitable for very high resolution images. Consequently, these models tend to prioritize spatial context over spectral and temporal information, lim",
+      "full_text": "Vision-language models (VLMs) have shown significant promise in remote sensing applications, particularly for land-use and land-cover (LULC) mapping via zero-shot classification and retrieval. However, current approaches face several key challenges, such as the dependence on caption-based supervision, which is often not available or very limited in terms of the covered semantics, and the fact of being adapted from generic VLM architectures that are suitable for very high resolution images. Consequently, these models tend to prioritize spatial context over spectral and temporal information, limiting their effectiveness for medium-resolution remote sensing imagery. In this work, we present TimeSenCLIP, a lightweight VLM for remote sensing time series, using a cross-view temporal contrastive framework to align multispectral Sentinel-2 time series with geo-tagged ground-level imagery, without requiring textual annotations. Unlike prior VLMs, TimeSenCLIP emphasizes temporal and spectral signals over spatial context, investigating whether single-pixel time series contain sufficient information for solving a variety of tasks.",
+      "url": "https://arxiv.org/abs/2508.11919v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pallavi Jain",
+        "Diego Marcos",
+        "Dino Ienco",
+        "Roberto Interdonato",
+        "Tristan Berchoux"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-08-16",
+      "doi": "10.1016/j.isprsjprs.2026.03.043",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2508.11919v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Double Q-Learning for Citizen Relocation During Natural Hazards",
+      "snippet": "Natural disasters can cause substantial negative socio-economic impacts around the world, due to mortality, relocation, rates, and reconstruction decisions. Robotics has been successfully applied to identify and rescue victims during the occurrence of a natural hazard. However, little effort has been taken to deploy solutions where an autonomous robot can save the life of a citizen by itself relocating it, without the need to wait for a rescue team composed of humans. Reinforcement learning approaches can be used to deploy such a solution, however, one of the most famous algorithms to deploy i",
+      "full_text": "Natural disasters can cause substantial negative socio-economic impacts around the world, due to mortality, relocation, rates, and reconstruction decisions. Robotics has been successfully applied to identify and rescue victims during the occurrence of a natural hazard. However, little effort has been taken to deploy solutions where an autonomous robot can save the life of a citizen by itself relocating it, without the need to wait for a rescue team composed of humans. Reinforcement learning approaches can be used to deploy such a solution, however, one of the most famous algorithms to deploy it, the Q-learning, suffers from biased results generated when performing its learning routines. In this research a solution for citizen relocation based on Partially Observable Markov Decision Processes is adopted, where the capability of the Double Q-learning in relocating citizens during a natural hazard is evaluated under a proposed hazard simulation engine based on a grid world. The performance of the solution was measured as a success rate of a citizen relocation procedure, where the results show that the technique portrays a performance above 100% for easy scenarios and near 50% for hard ones.",
+      "url": "https://arxiv.org/abs/2209.03800v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alysson Ribeiro da Silva"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.03800v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Vision-Language Modeling Meets Remote Sensing: Models, Datasets and Perspectives",
+      "snippet": "Vision-language modeling (VLM) aims to bridge the information gap between images and natural language. Under the new paradigm of first pre-training on massive image-text pairs and then fine-tuning on task-specific data, VLM in the remote sensing domain has made significant progress. The resulting models benefit from the absorption of extensive general knowledge and demonstrate strong performance across a variety of remote sensing data analysis tasks. Moreover, they are capable of interacting with users in a conversational manner. In this paper, we aim to provide the remote sensing community wi",
+      "full_text": "Vision-language modeling (VLM) aims to bridge the information gap between images and natural language. Under the new paradigm of first pre-training on massive image-text pairs and then fine-tuning on task-specific data, VLM in the remote sensing domain has made significant progress. The resulting models benefit from the absorption of extensive general knowledge and demonstrate strong performance across a variety of remote sensing data analysis tasks. Moreover, they are capable of interacting with users in a conversational manner. In this paper, we aim to provide the remote sensing community with a timely and comprehensive review of the developments in VLM using the two-stage paradigm. Specifically, we first cover a taxonomy of VLM in remote sensing: contrastive learning, visual instruction tuning, and text-conditioned image generation. For each category, we detail the commonly used network architecture and pre-training objectives. Second, we conduct a thorough review of existing works, examining foundation models and task-specific adaptation methods in contrastive-based VLM, architectural upgrades, training strategies and model capabilities in instruction-based VLM, as well as generative foundation models with their representative downstream applications. Third, we summarize datasets used for VLM pre-training, fine-tuning, and evaluation, with an analysis of their construction methodologies (including image sources and caption generation) and key properties, such as scale and task adaptability. Finally, we conclude this survey with insights and discussions on future research directions: cross-modal representation alignment, vague requirement comprehension, explanation-driven model reliability, continually scalable model capabilities, and large-scale datasets featuring richer modalities and greater challenges.",
+      "url": "https://arxiv.org/abs/2505.14361v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xingxing Weng",
+        "Chao Pang",
+        "Gui-Song Xia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-20",
+      "doi": "10.1109/MGRS.2025.3572702",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.14361v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Aggregated Deep Local Features for Remote Sensing Image Retrieval",
+      "snippet": "Remote Sensing Image Retrieval remains a challenging topic due to the special nature of Remote Sensing Imagery. Such images contain various different semantic objects, which clearly complicates the retrieval task. In this paper, we present an image retrieval pipeline that uses attentive, local convolutional features and aggregates them using the Vector of Locally Aggregated Descriptors (VLAD) to produce a global descriptor. We study various system parameters such as the multiplicative and additive attention mechanisms and descriptor dimensionality. We propose a query expansion method that requ",
+      "full_text": "Remote Sensing Image Retrieval remains a challenging topic due to the special nature of Remote Sensing Imagery. Such images contain various different semantic objects, which clearly complicates the retrieval task. In this paper, we present an image retrieval pipeline that uses attentive, local convolutional features and aggregates them using the Vector of Locally Aggregated Descriptors (VLAD) to produce a global descriptor. We study various system parameters such as the multiplicative and additive attention mechanisms and descriptor dimensionality. We propose a query expansion method that requires no external inputs. Experiments demonstrate that even without training, the local convolutional features and global representation outperform other systems. After system tuning, we can achieve state-of-the-art or competitive results. Furthermore, we observe that our query expansion method increases overall system performance by about 3%, using only the top-three retrieved images. Finally, we show how dimensionality reduction produces compact descriptors with increased retrieval performance and fast retrieval computation times, e.g. 50% faster than the current systems.",
+      "url": "https://arxiv.org/abs/1903.09469v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Raffaele Imbriaco",
+        "Clint Sebastian",
+        "Egor Bondarev",
+        "Peter H. N. de With"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-03-22",
+      "doi": "10.3390/rs11050493",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1903.09469v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Change-Agent: Towards Interactive Comprehensive Remote Sensing Change Interpretation and Analysis",
+      "snippet": "Monitoring changes in the Earth's surface is crucial for understanding natural processes and human impacts, necessitating precise and comprehensive interpretation methodologies. Remote sensing satellite imagery offers a unique perspective for monitoring these changes, leading to the emergence of remote sensing image change interpretation (RSICI) as a significant research focus. Current RSICI technology encompasses change detection and change captioning, each with its limitations in providing comprehensive interpretation. To address this, we propose an interactive Change-Agent, which can follow",
+      "full_text": "Monitoring changes in the Earth's surface is crucial for understanding natural processes and human impacts, necessitating precise and comprehensive interpretation methodologies. Remote sensing satellite imagery offers a unique perspective for monitoring these changes, leading to the emergence of remote sensing image change interpretation (RSICI) as a significant research focus. Current RSICI technology encompasses change detection and change captioning, each with its limitations in providing comprehensive interpretation. To address this, we propose an interactive Change-Agent, which can follow user instructions to achieve comprehensive change interpretation and insightful analysis, such as change detection and change captioning, change object counting, change cause analysis, etc. The Change-Agent integrates a multi-level change interpretation (MCI) model as the eyes and a large language model (LLM) as the brain. The MCI model contains two branches of pixel-level change detection and semantic-level change captioning, in which the BI-temporal Iterative Interaction (BI3) layer is proposed to enhance the model's discriminative feature representation capabilities. To support the training of the MCI model, we build the LEVIR-MCI dataset with a large number of change masks and captions of changes. Experiments demonstrate the SOTA performance of the MCI model in achieving both change detection and change description simultaneously, and highlight the promising application value of our Change-Agent in facilitating comprehensive interpretation of surface changes, which opens up a new avenue for intelligent remote sensing applications. To facilitate future research, we will make our dataset and codebase of the MCI model and Change-Agent publicly available at https://github.com/Chen-Yang-Liu/Change-Agent",
+      "url": "https://arxiv.org/abs/2403.19646v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chenyang Liu",
+        "Keyan Chen",
+        "Haotian Zhang",
+        "Zipeng Qi",
+        "Zhengxia Zou",
+        "Zhenwei Shi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-28",
+      "doi": "10.1109/TGRS.2024.3425815",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.19646v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Progressive Image Restoration Network for High-order Degradation Imaging in Remote Sensing",
+      "snippet": "Recently, deep learning methods have gained remarkable achievements in the field of image restoration for remote sensing (RS). However, most existing RS image restoration methods focus mainly on conventional first-order degradation models, which may not effectively capture the imaging mechanisms of remote sensing images. Furthermore, many RS image restoration approaches that use deep learning are often criticized for their lacks of architecture transparency and model interpretability. To address these problems, we propose a novel progressive restoration network for high-order degradation imagi",
+      "full_text": "Recently, deep learning methods have gained remarkable achievements in the field of image restoration for remote sensing (RS). However, most existing RS image restoration methods focus mainly on conventional first-order degradation models, which may not effectively capture the imaging mechanisms of remote sensing images. Furthermore, many RS image restoration approaches that use deep learning are often criticized for their lacks of architecture transparency and model interpretability. To address these problems, we propose a novel progressive restoration network for high-order degradation imaging (HDI-PRNet), to progressively restore different image degradation. HDI-PRNet is developed based on the theoretical framework of degradation imaging, also Markov properties of the high-order degradation process and Maximum a posteriori (MAP) estimation, offering the benefit of mathematical interpretability within the unfolding network. The framework is composed of three main components: a module for image denoising that relies on proximal mapping prior learning, a module for image deblurring that integrates Neumann series expansion with dual-domain degradation learning, and a module for super-resolution. Extensive experiments demonstrate that our method achieves superior performance on both synthetic and real remote sensing images.",
+      "url": "https://arxiv.org/abs/2412.07195v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yujie Feng",
+        "Yin Yang",
+        "Xiaohong Fan",
+        "Zhengpeng Zhang",
+        "Lijing Bu",
+        "Jianping Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-10",
+      "doi": "10.1109/TGRS.2025.3590753",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.07195v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Remote Sensing SpatioTemporal Vision-Language Models: A Comprehensive Survey",
+      "snippet": "The interpretation of multi-temporal remote sensing imagery is critical for monitoring Earth's dynamic processes-yet previous change detection methods, which produce binary or semantic masks, fall short of providing human-readable insights into changes. Recent advances in Vision-Language Models (VLMs) have opened a new frontier by fusing visual and linguistic modalities, enabling spatio-temporal vision-language understanding: models that not only capture spatial and temporal dependencies to recognize changes but also provide a richer interactive semantic analysis of temporal images (e.g., gene",
+      "full_text": "The interpretation of multi-temporal remote sensing imagery is critical for monitoring Earth's dynamic processes-yet previous change detection methods, which produce binary or semantic masks, fall short of providing human-readable insights into changes. Recent advances in Vision-Language Models (VLMs) have opened a new frontier by fusing visual and linguistic modalities, enabling spatio-temporal vision-language understanding: models that not only capture spatial and temporal dependencies to recognize changes but also provide a richer interactive semantic analysis of temporal images (e.g., generate descriptive captions and answer natural-language queries). In this survey, we present the first comprehensive review of RS-STVLMs. The survey covers the evolution of models from early task-specific models to recent general foundation models that leverage powerful large language models. We discuss progress in representative tasks, such as change captioning, change question answering, and change grounding. Moreover, we systematically dissect the fundamental components and key technologies underlying these models, and review the datasets and evaluation metrics that have driven the field. By synthesizing task-level insights with a deep dive into shared architectural patterns, we aim to illuminate current achievements and chart promising directions for future research in spatio-temporal vision-language understanding for remote sensing. We will keep tracing related works at https://github.com/Chen-Yang-Liu/Awesome-RS-SpatioTemporal-VLMs",
+      "url": "https://arxiv.org/abs/2412.02573v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chenyang Liu",
+        "Jiafan Zhang",
+        "Keyan Chen",
+        "Man Wang",
+        "Zhengxia Zou",
+        "Zhenwei Shi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-03",
+      "doi": "10.1109/MGRS.2025.3598283",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.02573v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Multi-scale Generalized Shrinkage Threshold Network for Image Blind Deblurring in Remote Sensing",
+      "snippet": "Remote sensing images are essential for many applications of the earth's sciences, but their quality can usually be degraded due to limitations in sensor technology and complex imaging environments. To address this, various remote sensing image deblurring methods have been developed to restore sharp and high-quality images from degraded observational data. However, most traditional model-based deblurring methods usually require predefined {hand-crafted} prior assumptions, which are difficult to handle in complex applications. On the other hand, deep learning-based deblurring methods are often ",
+      "full_text": "Remote sensing images are essential for many applications of the earth's sciences, but their quality can usually be degraded due to limitations in sensor technology and complex imaging environments. To address this, various remote sensing image deblurring methods have been developed to restore sharp and high-quality images from degraded observational data. However, most traditional model-based deblurring methods usually require predefined {hand-crafted} prior assumptions, which are difficult to handle in complex applications. On the other hand, deep learning-based deblurring methods are often considered as black boxes, lacking transparency and interpretability. In this work, we propose a new blind deblurring learning framework that utilizes alternating iterations of shrinkage thresholds. This framework involves updating blurring kernels and images, with a theoretical foundation in network design. Additionally, we propose a learnable blur kernel proximal mapping module to improve the accuracy of the blur kernel reconstruction. Furthermore, we propose a deep proximal mapping module in the image domain, which combines a generalized shrinkage threshold with a multi-scale prior feature extraction block. This module also incorporates an attention mechanism to learn adaptively the importance of prior information, improving the flexibility and robustness of prior terms, and avoiding limitations similar to hand-crafted image prior terms. Consequently, we design a novel multi-scale generalized shrinkage threshold network (MGSTNet) that focuses specifically on learning deep geometric prior features to enhance image restoration. Experimental results on real and synthetic remote sensing image datasets demonstrate the superiority of our MGSTNet framework compared to existing deblurring methods.",
+      "url": "https://arxiv.org/abs/2309.07524v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yujie Feng",
+        "Yin Yang",
+        "Xiaohong Fan",
+        "Zhengpeng Zhang",
+        "Jianping Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-14",
+      "doi": "10.1109/TGRS.2024.3368760",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.07524v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:20:10+0100"
+}

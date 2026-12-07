@@ -1,0 +1,812 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_abstain_invented_device",
+  "path": "scientific_evidence",
+  "category": "abstain",
+  "description": "",
+  "query_raw": "@[tool:evidence] Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it?",
+  "query_clean": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it?",
+  "retrieval_query": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it?",
+  "standalone_question": "Independent tests of the Quillon magnetic gearbox in wind turbines",
+  "gold_subject": "Quillon magnetic gearbox",
+  "gold_facet": "independent efficiency tests",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:08:51+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "ietf_rfc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it",
+      "ietf_rfc": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it",
+      "crossref": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it",
+      "arxiv": "Have independent engineers confirmed that the Quillon magnetic gearbox really delivers the efficiency gains its designers claim for wind turbines, and what limits it"
+    },
+    "standalone": {
+      "openalex": "Independent tests of the Quillon magnetic gearbox in wind turbines",
+      "ietf_rfc": "Independent tests of the Quillon magnetic gearbox in wind turbines",
+      "crossref": "Independent tests of the Quillon magnetic gearbox in wind turbines",
+      "arxiv": "Independent tests of the Quillon magnetic gearbox in wind turbines"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 406.4,
+      "crossref": 13334.5,
+      "arxiv": 2615.3,
+      "ietf_rfc": 1007.6
+    },
+    "standalone": {
+      "openalex": 355.2,
+      "crossref": 4456.4,
+      "arxiv": 874.9,
+      "ietf_rfc": 526.7
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "engineering",
+  "candidates": [
+    {
+      "title": "RFC6252 — A Framework of Media-Independent Pre-Authentication (MPA) for Inter-Domain Handover Optimization",
+      "snippet": "RFC6252 (Informational): A Framework of Media-Independent Pre-Authentication (MPA) for Inter-Domain Handover Optimization. This document describes Media-independent Pre-Authentication (MPA), a new handover optimization mechanism that addresses the issues on existing mobility management protocols and mobility optimization mechanisms to support inter-domain handover. MPA is a mobile- assisted, secure handover optimization scheme that works over any link layer and with any mobility management protocol, and is most applicable to supporting optimization during inter-domain handover. MPA's pre-authe",
+      "full_text": "A Framework of Media-Independent Pre-Authentication (MPA) for Inter-Domain Handover Optimization. This document describes Media-independent Pre-Authentication (MPA), a new handover optimization mechanism that addresses the issues on existing mobility management protocols and mobility optimization mechanisms to support inter-domain handover. MPA is a mobile- assisted, secure handover optimization scheme that works over any link layer and with any mobility management protocol, and is most applicable to supporting optimization during inter-domain handover. MPA's pre-authentication, pre-configuration, and proactive handover techniques allow many of the handoff-related operations to take place before the mobile node has moved to the new network. We describe the details of all the associated techniques and their applicability for different scenarios involving various mobility protocols during inter-domain handover. We have implemented the MPA mechanism for various network-layer and application-layer mobility protocols, and we report a summary of experimental performance results in this document. This document is a product of the IP Mobility Optimizations (MOBOPTS) Research Group. This document is not an Internet Standards Track specification; it is published for informational purposes.",
+      "url": "https://www.rfc-editor.org/rfc/rfc6252.html",
+      "_adapter": "ietf_rfc",
+      "authors": [
+        "Internet Engineering Task Force"
+      ],
+      "venue": "IETF",
+      "publication_date": null,
+      "document_type": "standard_document",
+      "doc_name": "rfc6252",
+      "retrieval_method": "ietf_datatracker_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "ietf_rfc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nature’s Wind Turbines: The Measured Aerodynamic Efficiency of Spinning Seeds Approaches Theoretical Limits",
+      "snippet": "This paper describe a procedure to measure experimentally the power coefficient, Cp, of winged seeds, and apply this technique to seeds from the Norway maple (Acer platanoides). We measure Cp=56.9±2% at a tip speed ratio of 3.21±0.06. Our results are in agreement with previously published CFD simulations that indicate that these seeds—operating in low-Reynolds number conditions—approach the Betz limit (Cp=59.3%) the maximum possible efficiency for a wind turbine. In addition, this result is not consistent with the recent theoretical work of Okulov &amp; Sørensen, which suggests that a single-b",
+      "full_text": "This paper describe a procedure to measure experimentally the power coefficient, Cp, of winged seeds, and apply this technique to seeds from the Norway maple (Acer platanoides). We measure Cp=56.9±2% at a tip speed ratio of 3.21±0.06. Our results are in agreement with previously published CFD simulations that indicate that these seeds—operating in low-Reynolds number conditions—approach the Betz limit (Cp=59.3%) the maximum possible efficiency for a wind turbine. In addition, this result is not consistent with the recent theoretical work of Okulov &amp; Sørensen, which suggests that a single-bladed turbine with a tip-speed ratio of 3.2 can achieve a power efficiency of no more than 30%.",
+      "url": "https://doi.org/10.3390/biomimetics7040161",
+      "_adapter": "crossref",
+      "authors": [
+        "Timothy C. A. Molteno"
+      ],
+      "venue": "Biomimetics",
+      "publication_date": "2022",
+      "doi": "10.3390/biomimetics7040161",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nature’s Wind Turbines: The Measured Aerodynamic Efficiency of Spinning Seeds Approaches Theoretical Limits",
+      "snippet": "This paper describe a procedure to measure experimentally the power coefficient, Cp, of winged seeds, and apply this technique to seeds from the Norway maple (Acer platanoides). We measure Cp=56.9±2% at a tip speed ratio of 3.21±0.06. Our results are in agreement with previously published CFD simulations that indicate that these seeds – operating in low-Reynolds number conditions – approach the Betz limit (Cp=59.3%) the maximum possible efficiency for a wind turbine. In addition, this result is not consistent with the recent theoretical work of Okulov &amp;amp;amp; Sørensen, which suggests tha",
+      "full_text": "This paper describe a procedure to measure experimentally the power coefficient, Cp, of winged seeds, and apply this technique to seeds from the Norway maple (Acer platanoides). We measure Cp=56.9±2% at a tip speed ratio of 3.21±0.06. Our results are in agreement with previously published CFD simulations that indicate that these seeds – operating in low-Reynolds number conditions – approach the Betz limit (Cp=59.3%) the maximum possible efficiency for a wind turbine. In addition, this result is not consistent with the recent theoretical work of Okulov &amp;amp;amp; Sørensen, which suggests that a single-bladed turbine with a tip-speed ratio of 3.2 can achieve a power efficiency of no more than 30%.",
+      "url": "https://doi.org/10.20944/preprints202209.0257.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Timothy Molteno"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.20944/preprints202209.0257.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
+      "snippet": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30265062",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.3403/30265062",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
+      "snippet": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30265062u",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.3403/30265062u",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "REpower delivers 295 MW of offshore wind turbines",
+      "snippet": "REpower delivers 295 MW of offshore wind turbines",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s1755-0084(10)70022-3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Renewable Energy Focus",
+      "publication_date": "2010",
+      "doi": "10.1016/s1755-0084(10)70022-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PROFILES OF SCIENTISTS AND ENGINEERS: MECHANICAL ENGINEER",
+      "snippet": "PROFILES OF SCIENTISTS AND ENGINEERS: MECHANICAL ENGINEER",
+      "full_text": null,
+      "url": "https://doi.org/10.4016/37117.01",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SciVee",
+      "publication_date": "2011",
+      "doi": "10.4016/37117.01",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Wind Turbines adaptive to Japanese Environments",
+      "snippet": "Wind Turbines adaptive to Japanese Environments",
+      "full_text": null,
+      "url": "https://doi.org/10.5359/jawe.2005.95",
+      "_adapter": "crossref",
+      "authors": [
+        "Izumi USHIYAMA"
+      ],
+      "venue": "Wind Engineers, JAWE",
+      "publication_date": "2005",
+      "doi": "10.5359/jawe.2005.95",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "INTELLIGENT PREDICTION OF LOAD-DEPENDENT POWER LOSS IN A WIND TURBINE GEARBOX: APPLICATION TO 3. 0 MW WIND TURBINES",
+      "snippet": "This paper presents the load-dependent power loss in a wind turbine gearbox under real-time operating wind speed for three different oil formulations. The gear power loss was determined using mathematical models from the values of gear loss factors and specific film thickness experimentally determined by other researchers. The bearing power loss was determined using the new SKF calibrated model. Wind data from Bafoussam, a town in Cameroon was used to validate the model. A back propagation neural network with different numbers of hidden neurons was designed for power loss modeling and predicti",
+      "full_text": "This paper presents the load-dependent power loss in a wind turbine gearbox under real-time operating wind speed for three different oil formulations. The gear power loss was determined using mathematical models from the values of gear loss factors and specific film thickness experimentally determined by other researchers. The bearing power loss was determined using the new SKF calibrated model. Wind data from Bafoussam, a town in Cameroon was used to validate the model. A back propagation neural network with different numbers of hidden neurons was designed for power loss modeling and prediction. The achieved results reveal that the load-dependent power loss in a wind turbine gearbox is greatly influenced by wind speed and oil type. Finally, it is shown that the predictive performance of the neural network is also influenced by the number of neurons in the hidden layer.",
+      "url": "https://doi.org/10.22541/au.165511623.32871393/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "AFUNGCHUI David",
+        "CHI Emmanuel",
+        "Djeudjo Hermann",
+        "Ebobenow Joseph"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.22541/au.165511623.32871393/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Frequency support Scheme based on parametrized power curve for de-loaded Wind Turbine under various wind speed",
+      "snippet": "With increased wind power penetration in modern power systems, wind plants are required to provide frequency support similar to conventional plants. However, for the existing frequency regulation scheme of wind turbines, the control gains in the auxiliary frequency controller are difficult to set because of the compromise of the frequency regulation performance and the stable operation of wind turbines, especially when the wind speed remains variable. This paper proposes a novel frequency regulation scheme (FRS) for de-loaded wind turbines. Instead of an auxiliary frequency controller, frequen",
+      "full_text": "With increased wind power penetration in modern power systems, wind plants are required to provide frequency support similar to conventional plants. However, for the existing frequency regulation scheme of wind turbines, the control gains in the auxiliary frequency controller are difficult to set because of the compromise of the frequency regulation performance and the stable operation of wind turbines, especially when the wind speed remains variable. This paper proposes a novel frequency regulation scheme (FRS) for de-loaded wind turbines. Instead of an auxiliary frequency controller, frequency support is provided by modifying the parametrized power versus rotor speed curve, including the inertia power versus rotor speed curve and the droop power versus rotor speed curve. The advantage of the proposed scheme is that it does not contain any control gains and generally adapts to different wind speeds. Further, the proposed scheme can work for the whole section of wind speed without wind speed measurement information. The compared simulation results demonstrate the scheme improves the system frequency response while ensuring the stable operation of doubly-fed induction generators (DFIGs)-based variable-speed wind turbines (VSWTs) under various wind conditions. Furthermore, the scheme prevents rotor speed overdeceleration even when the wind speed decreases during frequency regulation control.",
+      "url": "https://arxiv.org/abs/2108.00589v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Cheng Zhong",
+        "Yueming Lv",
+        "Huayi Li",
+        "JiKai Chen",
+        "Yang Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-02",
+      "doi": "10.1177/0309524X211035153",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.00589v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Generation of Infra sound to replicate a wind turbine",
+      "snippet": "We have successfully produced infrasound, as a duplicate of that produced by Industrial Wind Turbines. We have been able to produce this Infrasound inside a research chamber, capable of accommodating a human test subject. It is our vision that this project will permit others, with appropriate medical training and ethical oversight, to research human thresholds and the effects of this infrasound on humans. Our role has focused on producing the tools, systems, and hardware required, to permit this research to go forward. This paper describes the evolution of our project from the original vision,",
+      "full_text": "We have successfully produced infrasound, as a duplicate of that produced by Industrial Wind Turbines. We have been able to produce this Infrasound inside a research chamber, capable of accommodating a human test subject. It is our vision that this project will permit others, with appropriate medical training and ethical oversight, to research human thresholds and the effects of this infrasound on humans. Our role has focused on producing the tools, systems, and hardware required, to permit this research to go forward. This paper describes the evolution of our project from the original vision, through the construction of proof of concept prototypes, a series of improved models and their associated accessories /operating systems, to the final test chamber as it stands now ready to deploy. Also included are the mathematical and computational data supporting our claim that infrasound conditions inside the chamber can be made to duplicate those from actual Industrial wind turbines at approved setback distances.",
+      "url": "https://arxiv.org/abs/1805.01297v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Richard Mann",
+        "William Mann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.01297v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Wind Turbine Design: Multi-Objective Optimization",
+      "snippet": "Within the last 20 years, wind turbines have reached matured and the growing worldwide wind energy market will allow further improvements. In the recent decades, the numbers of research papers that have applied optimization techniques in the attempt to obtain an optimal design have increased. The main target of manufacturers has been to minimize the cost of energy of wind turbines in order to compete with fossil-fuel sources. Therefore, it has been argued that it is more stimulating to evaluate the wind turbine design as an optimization problem consisting of more than one objective. Using mult",
+      "full_text": "Within the last 20 years, wind turbines have reached matured and the growing worldwide wind energy market will allow further improvements. In the recent decades, the numbers of research papers that have applied optimization techniques in the attempt to obtain an optimal design have increased. The main target of manufacturers has been to minimize the cost of energy of wind turbines in order to compete with fossil-fuel sources. Therefore, it has been argued that it is more stimulating to evaluate the wind turbine design as an optimization problem consisting of more than one objective. Using multi-objective optimization algo- rithms, the designers are able to identify a trade-off curve called Pareto front that reveals the weaknesses, anomalies and rewards of certain targets. In this chapter, we present the fundamental principles of multi-objective optimization in wind turbine design and solve a classic multi-objective wind turbine optimization problem using a genetic algorithm.",
+      "url": "https://arxiv.org/abs/1610.00975v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Adam Chehouri",
+        "Rafic Younes",
+        "Adrian Ilinca",
+        "Jean Perron"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-10-04",
+      "doi": "10.5772/63481",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1610.00975v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Modeling the effect of wind speed and direction shear on utility-scale wind turbine power production",
+      "snippet": "Wind speed and direction variations across the rotor affect power production. As utility-scale turbines extend higher into the atmospheric boundary layer (ABL) with larger rotor diameters and hub heights, they increasingly encounter more complex wind speed and direction variations. We assess three models for power production that account for wind speed and direction shear. Two are based on actuator disc representations and the third is a blade element representation. We also evaluate the predictions from a standard power curve model that has no knowledge of wind shear. The predictions from eac",
+      "full_text": "Wind speed and direction variations across the rotor affect power production. As utility-scale turbines extend higher into the atmospheric boundary layer (ABL) with larger rotor diameters and hub heights, they increasingly encounter more complex wind speed and direction variations. We assess three models for power production that account for wind speed and direction shear. Two are based on actuator disc representations and the third is a blade element representation. We also evaluate the predictions from a standard power curve model that has no knowledge of wind shear. The predictions from each model, driven by wind profile measurements from a profiling LiDAR, are compared to concurrent power measurements from an adjacent utility-scale wind turbine. In the field measurements of the utility-scale turbine, discrete combinations of speed and direction shear induce changes in power production of -19% to +34% relative to the turbine power curve for a given hub height wind speed. Positive speed shear generally corresponds to over-performance and positive direction shear to under-performance, relative to the power curve. Overall, the blade element model produces both higher correlation and lower error relative to the other models, but its quantitative accuracy depends on induction and controller sub-models. To further assess the influence of complex, non-monotonic wind profiles, we also drive the models with best-fit power law wind speed profiles and linear wind direction profiles. These idealized inputs produce qualitative and quantitative differences in power predictions from each model, demonstrating that time-varying, non-monotonic wind shear affects wind power production.",
+      "url": "https://arxiv.org/abs/2309.15254v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Storm A. Mata",
+        "Juan José Pena MartÍnez",
+        "Jesús Bas Quesada",
+        "Felipe Palou Larrañaga",
+        "Neeraj Yadav",
+        "Jasvipul S. Chawla",
+        "Varun Sivaram",
+        "Michael F. Howland"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-26",
+      "doi": "10.1002/we.2917",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.15254v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Wind Turbine Gearbox Condition Based Monitoring",
+      "snippet": "The main objective of this paper is finding effective gearbox condition monitoring methods by using continuously recorded monitoring SCADA (Supervisory Control and Data Accusation) data points. Typically for wind turbine gearbox condition monitoring; temperature readings, high frequency sounds and vibrations in addition to lubricant condition monitoring have been used. However, collection of such data, require shutting down equipment for installation of costly sensors and measuring lubricant quality. Meanwhile, operational data usually collected every 10 minutes, comprised of wind speed, power",
+      "full_text": "The main objective of this paper is finding effective gearbox condition monitoring methods by using continuously recorded monitoring SCADA (Supervisory Control and Data Accusation) data points. Typically for wind turbine gearbox condition monitoring; temperature readings, high frequency sounds and vibrations in addition to lubricant condition monitoring have been used. However, collection of such data, require shutting down equipment for installation of costly sensors and measuring lubricant quality. Meanwhile, operational data usually collected every 10 minutes, comprised of wind speed, power generated, pitch angle and similar performance parameters can be used for monitoring health of wind turbine components such as blades, gearbox and generator. This paper uses gear rotational speed for monitoring health of gearbox teeth; since gearbox teeth deterioration can be measured by monitoring rotor to generator rotation ratios over extended period of time. As nature of wind is turbulent with rapid fluctuations, a wind turbine may operate in variety of modes within relatively short period of time. Monitoring rotational speed ratio over time, requires consistent operational conditions such as wind speed and torques within the gearbox. This paper also introduces the concept of clustering such as Normal Mixture algorithm for dividing operating datasets into consistent subgroups, which are used for long term monitoring.",
+      "url": "https://arxiv.org/abs/2109.04359v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alan Rezazadeh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2109.04359v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Digital Twin Framework for Time to Failure Forecasting of Wind Turbine Gearbox: A Concept",
+      "snippet": "Wind turbine is a complex machine with its rotating and non-rotating equipment being sensitive to faults. Due to increased wear and tear, the maintenance aspect of a wind turbine is of critical importance. Unexpected failure of wind turbine components can lead to increased O\\&M costs which ultimately reduces effective power capture of a wind farm. Fault detection in wind turbines is often supplemented with SCADA data available from wind farm operators in the form of time-series format with a 10-minute sample interval. Moreover, time-series analysis and data representation has become a powerful",
+      "full_text": "Wind turbine is a complex machine with its rotating and non-rotating equipment being sensitive to faults. Due to increased wear and tear, the maintenance aspect of a wind turbine is of critical importance. Unexpected failure of wind turbine components can lead to increased O\\&M costs which ultimately reduces effective power capture of a wind farm. Fault detection in wind turbines is often supplemented with SCADA data available from wind farm operators in the form of time-series format with a 10-minute sample interval. Moreover, time-series analysis and data representation has become a powerful tool to get a deeper understating of the dynamic processes in complex machinery like wind turbine. Wind turbine SCADA data is usually available in form of a multivariate time-series with variables like gearbox oil temperature, gearbox bearing temperature, nacelle temperature, rotor speed and active power produced. In this preprint, we discuss the concept of a digital twin for time to failure forecasting of the wind turbine gearbox where a predictive module continuously gets updated with real-time SCADA data and generates meaningful insights for the wind farm operator.",
+      "url": "https://arxiv.org/abs/2205.03513v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mili Wadhwani",
+        "Sakshi Deshmukh",
+        "Harsh S. Dhiman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2205.03513v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nonlinear System Identification for Model-Based Control of Waked Wind Turbines",
+      "snippet": "This work presents a nonlinear system identification framework for modeling the power extraction dynamics of wind turbines, including both freestream and waked conditions. The approach models turbine dynamics using data-driven power coefficient maps expressed as combinations of compact radial basis functions and polynomial bases, parameterized in terms of tip-speed ratio and upstream conditions. These surrogate models are embedded in a first-order dynamic system suitable for model-based control. Experimental validation is carried out in two wind tunnel configurations: a low-turbulence tandem s",
+      "full_text": "This work presents a nonlinear system identification framework for modeling the power extraction dynamics of wind turbines, including both freestream and waked conditions. The approach models turbine dynamics using data-driven power coefficient maps expressed as combinations of compact radial basis functions and polynomial bases, parameterized in terms of tip-speed ratio and upstream conditions. These surrogate models are embedded in a first-order dynamic system suitable for model-based control. Experimental validation is carried out in two wind tunnel configurations: a low-turbulence tandem setup and a high-turbulence wind farm scenario. In the tandem case, the identified model is integrated into an adapted Kω^2 controller, resulting in improved tip-speed ratio tracking and power stability compared to BEM-based and steady-state models. In the wind farm scenario, the model captures the statistical behavior of the turbines despite unresolved turbulence. The proposed method enables interpretable, adaptive control across a range of operating conditions without relying on black-box learning strategies.",
+      "url": "https://arxiv.org/abs/2510.07336v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sebastiano Randino",
+        "Lorenzo Schena",
+        "Nicolas Coudou",
+        "Emanuele Garone",
+        "Miguel Alfonso Mendez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.07336v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Identification of loading conditions resulting in roller slippage in gearbox bearings of large wind turbines",
+      "snippet": "Abstract The dynamic loads on the rollers inside the bearings of large wind turbine gearboxes operating under transient conditions are presented with a focus on identifying conditions leading to slippage of rollers. The methodology was developed using a multi‐body model of the drivetrain coupled with aeroelastic simulations of the wind turbine system. A 5 MW reference wind turbine is considered for which a three‐stage planetary gearbox is designed on the basis of upscaling of an actual 750 kW gearbox unit. Multi‐body dynamic simulations are run using the ADAMS software using a detailed model o",
+      "full_text": "Abstract The dynamic loads on the rollers inside the bearings of large wind turbine gearboxes operating under transient conditions are presented with a focus on identifying conditions leading to slippage of rollers. The methodology was developed using a multi‐body model of the drivetrain coupled with aeroelastic simulations of the wind turbine system. A 5 MW reference wind turbine is considered for which a three‐stage planetary gearbox is designed on the basis of upscaling of an actual 750 kW gearbox unit. Multi‐body dynamic simulations are run using the ADAMS software using a detailed model of the gearbox planetary bearings to investigate transient loads inside the planet bearing. It was found that assembly and pre‐loading conditions have significant influence on the bearing's operation. Also, the load distribution in the gearbox bearings strongly depends on wind turbine operation. Wind turbine start‐up and shut‐down under normal conditions are shown to induce roller slippage, as characterized by loss of contacts and impacts between rollers and raceways. The roller impacts occur under reduced initial pre‐load on opposite sides of the load zone followed by stress variation, which can be one of the potential reasons leading to wear and premature bearing failures. Copyright © 2017 John Wiley &amp; Sons, Ltd.",
+      "url": "https://doi.org/10.1002/we.2098",
+      "_adapter": "crossref",
+      "authors": [
+        "Dariusz Dąbrowski",
+        "Anand Natarajan"
+      ],
+      "venue": "Wind Energy",
+      "publication_date": "2017",
+      "doi": "10.1002/we.2098",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Synchronous Analysis in Wind Turbine Gearbox Condition Monitoring",
+      "snippet": "This paper summarizes the application of “synchronous sampling” technique in the digital domain to enhance the signal-to-noise ratio in detection of wind turbine gear and bearing damage signatures. In this technique, only a once-per-revolution Key Phaser or a low-count Encoder signal is required. High-count synchronous sampling is achieved by resampling in the digital domain. Implementation and demonstration of the aforementioned techniques are illustrated in two current wind turbine field operation examples. The improvement in the accuracy and precision of damage feature extractions is demons",
+      "full_text": "This paper summarizes the application of “synchronous sampling” technique in the digital domain to enhance the signal-to-noise ratio in detection of wind turbine gear and bearing damage signatures. In this technique, only a once-per-revolution Key Phaser or a low-count Encoder signal is required. High-count synchronous sampling is achieved by resampling in the digital domain. Implementation and demonstration of the aforementioned techniques are illustrated in two current wind turbine field operation examples. The improvement in the accuracy and precision of damage feature extractions is demonstrated.",
+      "url": "https://doi.org/10.1115/gt2012-69161",
+      "_adapter": "crossref",
+      "authors": [
+        "Huageng Luo",
+        "Mingqi Luo",
+        "Shaobo Zhang"
+      ],
+      "venue": "Volume 6: Oil and Gas Applications; Concentrating Solar Power Plants; Steam Turbines; Wind Energy",
+      "publication_date": "2012",
+      "doi": "10.1115/gt2012-69161",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Design and Dynamic Analysis of a Compact 10 MW Medium Speed Gearbox for Offshore Wind Turbines",
+      "snippet": "Abstract This paper presents the design of a compact gearbox for the DTU 10 MW reference offshore wind turbine. An innovative gearbox concept consisting of a fixed planetary stage with a differential compound epicyclic stage is proposed. Power splitting and compound epicyclic transmission technologies are employed, which could effectively reduce the gearbox’ size. Power transmission principle of the gearbox is described, and power distribution on two transfer paths is derived by the geometrical and mechanical relationships among the components. The gearbox is designed based on the design loads",
+      "full_text": "Abstract This paper presents the design of a compact gearbox for the DTU 10 MW reference offshore wind turbine. An innovative gearbox concept consisting of a fixed planetary stage with a differential compound epicyclic stage is proposed. Power splitting and compound epicyclic transmission technologies are employed, which could effectively reduce the gearbox’ size. Power transmission principle of the gearbox is described, and power distribution on two transfer paths is derived by the geometrical and mechanical relationships among the components. The gearbox is designed based on the design loads and criteria with reference to the relevant international standards, and all of the critical components, gears and bearings, are designed by performing fatigue limit state (FLS) check. A high fidelity drivetrain dynamic model, consisting of the compact gearbox and one four-point support drivetrain configuration, is established by means of multi-body system (MBS) approach. Then, validation of the power distribution is conducted by the comparison of the simulation results and design values. Resonance analysis of the drivetrain model is conducted by employing Campbell diagram, energy distribtuion of components and time domain simulation approach, and the results show that no resonance phenomenon appears in this drivetrain model during the normal operating conditions. In addition, load sharing performance of the MBS model is assessed, indicating the a favorable dynamic operating behavior of the gearbox. It is believed that such compact design could be good alternative for floating offshore wind turbines.",
+      "url": "https://doi.org/10.1115/iowtc2019-7617",
+      "_adapter": "crossref",
+      "authors": [
+        "Shuaishuai Wang",
+        "Amir R. Nejad",
+        "Torgeir Moan"
+      ],
+      "venue": "ASME 2019 2nd International Offshore Wind Technical Conference",
+      "publication_date": "2019",
+      "doi": "10.1115/iowtc2019-7617",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Intelligent system for fault detection in wind turbines gearbox",
+      "snippet": "Intelligent system for fault detection in wind turbines gearbox",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/ptc.2015.7232407",
+      "_adapter": "crossref",
+      "authors": [
+        "R. F. Mesquita Brandao",
+        "J. A. Beleza Carvalho",
+        "F.P. Maciel Barbosa"
+      ],
+      "venue": "2015 IEEE Eindhoven PowerTech",
+      "publication_date": "2015",
+      "doi": "10.1109/ptc.2015.7232407",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Implementation of Advanced Wind Turbine Controllers for Scaled Turbine Testing in a Wind Tunnel",
+      "snippet": "Based on a series of two experimental campaigns testing advanced controllers on a scaled wind turbine operating in a wind tunnel, this contribution describes the overall experimental method, challenges faced, lessons learned, and opportunities for future work. The two campaigns, run in Fall 2018 and Fall 2019, tested unconstrained and constrained optimal blade pitch controllers, respectively, using preview disturbance measurements of the oncoming wind. Specifically, the first study considered an extension to the linear-quadratic regulator to include feedforward action, while the second deploye",
+      "full_text": "Based on a series of two experimental campaigns testing advanced controllers on a scaled wind turbine operating in a wind tunnel, this contribution describes the overall experimental method, challenges faced, lessons learned, and opportunities for future work. The two campaigns, run in Fall 2018 and Fall 2019, tested unconstrained and constrained optimal blade pitch controllers, respectively, using preview disturbance measurements of the oncoming wind. Specifically, the first study considered an extension to the linear-quadratic regulator to include feedforward action, while the second deployed model predictive control to incorporate actuator constraints into the optimal control problem. The results of the campaigns have already been published in technical conference and journal papers on control systems; however, detail on how the controllers were implemented was not included in those works. We aim to fill that gap with this contribution, which is targeted at the wind energy community. We describe several aspects of the experimental setup, in particular providing details of the software and hardware used for the controller; share insight on several aspects of the procedure that were difficult and how we overcame those challenges; and summarize the key differences between simulation-based studies and physical testing. By doing so, we hope to share what we learned during our experimental campaigns and provide a point of reference for others looking to carry out experiments on scaled wind turbines operating in wind tunnel facilities.",
+      "url": "https://arxiv.org/abs/2201.11198v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michael Sinner",
+        "Vlaho Petrović",
+        "Lucy Y. Pao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-01-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2201.11198v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:26:23+0100"
+}

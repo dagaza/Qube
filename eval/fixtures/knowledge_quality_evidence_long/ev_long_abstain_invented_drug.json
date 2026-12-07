@@ -1,0 +1,1686 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_abstain_invented_drug",
+  "path": "scientific_evidence",
+  "category": "abstain",
+  "description": "",
+  "query_raw": "@[tool:evidence] What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications?",
+  "query_clean": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications?",
+  "retrieval_query": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications?",
+  "standalone_question": "Efficacy of Velnorastat for migraine prevention",
+  "gold_subject": "Velnorastat",
+  "gold_facet": "migraine prevention efficacy",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:07:32+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "cdc": 3,
+    "clinicaltrials_gov": 3,
+    "openfda": 3,
+    "openalex": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "cdc": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "clinicaltrials_gov": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "openfda": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "openalex": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "crossref": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "arxiv": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications",
+      "europe_pmc": "What have the latest clinical trials found about how well Velnorastat works for preventing migraine attacks compared with the older preventive medications"
+    },
+    "standalone": {
+      "pubmed": "Efficacy of Velnorastat for migraine prevention",
+      "cdc": "Efficacy of Velnorastat for migraine prevention",
+      "clinicaltrials_gov": "Efficacy of Velnorastat for migraine prevention",
+      "openfda": "Efficacy of Velnorastat for migraine prevention",
+      "openalex": "Efficacy of Velnorastat for migraine prevention",
+      "europe_pmc": "Efficacy of Velnorastat for migraine prevention",
+      "crossref": "Efficacy of Velnorastat for migraine prevention",
+      "arxiv": "Efficacy of Velnorastat for migraine prevention"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 405.6,
+      "cdc": 5788.2,
+      "clinicaltrials_gov": 259.1,
+      "openfda": 1018.5,
+      "openalex": 364.9,
+      "europe_pmc": 29366.2,
+      "crossref": 7458.8,
+      "arxiv": 1670.9
+    },
+    "standalone": {
+      "pubmed": 958.1,
+      "cdc": 5138.0,
+      "clinicaltrials_gov": 254.9,
+      "openfda": 862.8,
+      "openalex": 305.5,
+      "europe_pmc": 10382.7,
+      "crossref": 9906.0,
+      "arxiv": 982.0
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "nice"
+    ],
+    "standalone": [
+      "nice"
+    ]
+  },
+  "gold_route_discipline": "biomedical",
+  "candidates": [
+    {
+      "title": "LGBTQIA+ Quality of Life Study All Responses",
+      "snippet": "Dataset description",
+      "full_text": "Dataset description",
+      "url": "https://data.cdc.gov/d/34qp-i76m",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-02-23",
+      "document_type": "government_publication",
+      "dataset_id": "34qp-i76m",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prescription Monitoring Program (PMP) Public Use Data",
+      "snippet": "Washington’s PMP was created (RCW 70.225 (2007)) to improve patient care and prevent harmful effects with using controlled substance prescription drugs by collecting dispensing records for Schedule II, III, IV and V drugs, and by making the information available to medical providers and pharmacists as a patient care tool. Program rules, WAC 246-470, took effect August 27, 2011. The program started data collection from all dispensers October 7, 2011. This public data only includes dispensations starting from January 1, 2012 to the latest data available.\n\nUnder RCW 70.225.040(5)(a), the departme",
+      "full_text": "Washington’s PMP was created (RCW 70.225 (2007)) to improve patient care and prevent harmful effects with using controlled substance prescription drugs by collecting dispensing records for Schedule II, III, IV and V drugs, and by making the information available to medical providers and pharmacists as a patient care tool. Program rules, WAC 246-470, took effect August 27, 2011. The program started data collection from all dispensers October 7, 2011. This public data only includes dispensations starting from January 1, 2012 to the latest data available.\n\nUnder RCW 70.225.040(5)(a), the department is authorized to publish public data after removing information that could be used directly or indirectly to identify individual patients, requestors, dispensers, prescribers, and persons who received prescriptions from dispensers. The data available here are de-identified, and exclude patient, prescriber, and dispenser related information in alignment with program rules WAC 246-470-080. No requestor information is available here.\n\nPrescriptions excluded from the PMP include those dispensed outside of WA State, those prescribed for less than or equal to 24 hours, those administered or given to a patient in the hospital, and those dispensed from a Department of Corrections pharmacy (unless an offender is released with a prescription), an Opioid Treatment Program, and some federally operated pharmacies (Indian Health Services and Veterans Affairs report voluntarily since 2015). \n\nFurther information on collection and management of PMP data at DOH can be found at https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/prescription-monitoring-program-pmp/data.",
+      "url": "https://data.cdc.gov/d/8y5c-ekcc",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-10-23",
+      "document_type": "government_publication",
+      "dataset_id": "8y5c-ekcc",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Community Survey: 2023 Survey Data",
+      "snippet": "The City of Bloomington contracted with National Research Center, Inc. to conduct the 2023 Bloomington Community Survey. This is the fourth time a scientific citywide survey has been completed covering resident opinions on service delivery satisfaction by the City of Bloomington and quality of life issues.\n<br>\nThe 2023 survey received responses from 367 households (from a scientific sample of 3,000) and an additional 557 residents completed the opt-in survey. Read more at: <a href=\"https://bton.in/LWVOR\">bton.in/LWVOR</a>.",
+      "full_text": "The City of Bloomington contracted with National Research Center, Inc. to conduct the 2023 Bloomington Community Survey. This is the fourth time a scientific citywide survey has been completed covering resident opinions on service delivery satisfaction by the City of Bloomington and quality of life issues.\n<br>\nThe 2023 survey received responses from 367 households (from a scientific sample of 3,000) and an additional 557 residents completed the opt-in survey. Read more at: <a href=\"https://bton.in/LWVOR\">bton.in/LWVOR</a>.",
+      "url": "https://data.cdc.gov/d/4ubv-ujpm",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2023-08-03",
+      "document_type": "government_publication",
+      "dataset_id": "4ubv-ujpm",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "National Community Based Survey of Supports for Healthy Eating and Active Living  (CBS HEAL)",
+      "snippet": "Community-Based Survey of Supports for Healthy Eating and Active Living (CBS HEAL) is a CDC survey of a nationally representative sample of U.S. municipalities to better understand existing community-level policies and practices that support healthy eating and active living. The survey collects information about policies such as nutrition standards, incentives for healthy food retail, bike/pedestrian-friendly design, and Complete Streets. About 2,000 municipalities respond to the survey. Participating municipalities receive a report that allows them to compare their policies and practices with",
+      "full_text": "Community-Based Survey of Supports for Healthy Eating and Active Living (CBS HEAL) is a CDC survey of a nationally representative sample of U.S. municipalities to better understand existing community-level policies and practices that support healthy eating and active living. The survey collects information about policies such as nutrition standards, incentives for healthy food retail, bike/pedestrian-friendly design, and Complete Streets. About 2,000 municipalities respond to the survey. Participating municipalities receive a report that allows them to compare their policies and practices with other municipalities of similar geography, population size, and urban status.\n\nThe CBS HEAL survey was first administered in 2014 and was administered again in 2021. Data is provided in multiple formats for download including as a SAS file. A methods report and a SAS program for formatting the data are also provided.",
+      "url": "https://data.cdc.gov/d/8hus-y5nc",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-22",
+      "document_type": "government_publication",
+      "dataset_id": "8hus-y5nc",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
+      "snippet": "Local Law 84 of 2009 (LL84) requires annual energy and water benchmarking data to be submitted by owners of buildings with more than 50,000 square feet. This data is collected via the Environmental Protection Agency's (EPA) <a href=\"https://www.energystar.gov/buildings/tools-and-resources/portfolio-manager-0\">Portfolio Manager website</a>\r\n\r\nEach property is identified by it's EPA assigned property ID, and can contain one or more tax lots identified by one or more BBLs (Borough, Block, Lot) or one or more buildings identified by one or more building identification numbers (BIN)\r\n\r\nPlease visit",
+      "full_text": "Local Law 84 of 2009 (LL84) requires annual energy and water benchmarking data to be submitted by owners of buildings with more than 50,000 square feet. This data is collected via the Environmental Protection Agency's (EPA) <a href=\"https://www.energystar.gov/buildings/tools-and-resources/portfolio-manager-0\">Portfolio Manager website</a>\r\n\r\nEach property is identified by it's EPA assigned property ID, and can contain one or more tax lots identified by one or more BBLs (Borough, Block, Lot) or one or more buildings identified by one or more building identification numbers (BIN)\r\n\r\nPlease visit <a href=\"https://www1.nyc.gov/site/buildings/codes/benchmarking.page\">DOB's Benchmarking and Energy Efficiency Rating page</a>\r\n for additional information.",
+      "url": "https://data.cdc.gov/d/5zyy-y8am",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-18",
+      "document_type": "government_publication",
+      "dataset_id": "5zyy-y8am",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Real-World Use of the Remote Electrical Neuromodulation Wearable for Migraine Management: Pilot Study Demonstrating Positive Patient Outcomes.",
+      "snippet": "Migraine imposes a substantial burden on both individuals and health care systems. Many patients benefit little from pharmacological treatments. The remote electrical neuromodulation (REN) wearable is a prescribed noninvasive, nonpharmacological, Food and Drug Administration-cleared wearable device for acute and/or preventive migraine treatment. Real-world evidence from members of Kaiser Permanente Hawaii, United States, was collected 3 months after initiating treatment with the REN wearable (Nerivio [Theranica USA Inc]). The primary endpoint was the Patient Global Impression of Change score. ",
+      "full_text": "Migraine imposes a substantial burden on both individuals and health care systems. Many patients benefit little from pharmacological treatments. The remote electrical neuromodulation (REN) wearable is a prescribed noninvasive, nonpharmacological, Food and Drug Administration-cleared wearable device for acute and/or preventive migraine treatment. Real-world evidence from members of Kaiser Permanente Hawaii, United States, was collected 3 months after initiating treatment with the REN wearable (Nerivio [Theranica USA Inc]). The primary endpoint was the Patient Global Impression of Change score. Secondary endpoints included scores of ≥ 4 on the Treatment Satisfaction and Tolerability Questionnaire; 2-hour posttreatment efficacy treatment responder status; reduction in rescue medication use; and safety. Post-hoc subanalysis compared the 3 most prevalent races in the cohort (White, Native Hawaiian/Pacific Islander, and Asian/Asian American) with a focus on Native Hawaiian/Pacific Islanders who are largely underrepresented in studies. Patients (n = 102; age 48.2 ± 14.0 years; 84.3% female) completed 2121 treatments. Improvement in the Patient Global Impression of Change score was reported by 82.6% of patients. High satisfaction, effectiveness, and tolerability were reported by 78.3%, 82.6%, and 93.5% of patients, respectively. Two-hour efficacy demonstrated 73.3% pain relief, 36.0% pain freedom, 67.6% functional disability relief, and 48.6% functional disability freedom. Freedom from photophobia, phonophobia, and nausea/vomiting was reported by 45.5%, 42.9%, and 91.7% of patients, respectively. In 77.4% of treatments, REN was used without any prescribed medications. A single nonserious, device-related adverse event (0.98%) was reported. No differences were observed among the 3 racial groups for any outcome. This pilot study demonstrated high patient-reported improvement, avoidance of prescribed rescue medications, and a favorable safety profile for REN therapy in residents of Hawaii living with migraine, including Native Hawaiian/Pacific Islanders. REN is an effective and well-tolerated migraine therapy, supporting its inclusion in medical coverage plans.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43128091/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Canonico, Monique M",
+        "Kircher, Kristen A"
+      ],
+      "venue": "The Permanente journal",
+      "publication_date": "2026-Dec",
+      "doi": "10.7812/TPP/26.089",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43128091",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Riboflavin and migraine prophylaxis: A narrative review of current evidence 2026.",
+      "snippet": "In this narrative review, we summarize the existing evidence regarding the prevention of migraine with riboflavin supplementation. Riboflavin (vitamin B2) is a water-soluble vitamin that acts as a cofactor in the electron transport chain, the process by which the mitochondrion produces adenosine triphosphate from glucose. Deficient mitochondrial energy metabolism is thought to be involved in migraine pathophysiology, as well as other neurological disorders. The addition of high-dose riboflavin may increase the efficiency of the electron transport chain, improving this brain energy deficit. Var",
+      "full_text": "In this narrative review, we summarize the existing evidence regarding the prevention of migraine with riboflavin supplementation. Riboflavin (vitamin B2) is a water-soluble vitamin that acts as a cofactor in the electron transport chain, the process by which the mitochondrion produces adenosine triphosphate from glucose. Deficient mitochondrial energy metabolism is thought to be involved in migraine pathophysiology, as well as other neurological disorders. The addition of high-dose riboflavin may increase the efficiency of the electron transport chain, improving this brain energy deficit. Various studies have examined whether riboflavin supplementation prevents migraine. We searched Medline for all-time publications regarding riboflavin and migraine. Search terms were \"riboflavin\" or \"vitamin B2\" and \"migraine\" or \"headache.\" Riboflavin supplementation is likely effective at decreasing migraine frequency in adults and children, with demonstrated noninferiority to established preventives. Evidence is mixed regarding its ability to decrease severity, attack duration, and disability. It is unlikely that riboflavin reduces the use of acute medications. When adverse effects did occur, diarrhea and vomiting, and urinary effects such as polyuria and discoloration, were common. No serious adverse effects were reported in any study. Most studies with two dosage arms found the benefits to be equivalent, so it is possible that a dose less than the commonly used 400 mg daily is maximally effective. Three months was commonly chosen as a study end point, but some studies saw benefits in the first or second month. Riboflavin is an effective migraine preventive with an excellent safety profile and very low cost, which should be considered for use in appropriate patients. Limitations of the included studies typically included small sample sizes and some open-label designs. Furthermore, the ability to draw conclusions regarding efficacy is mostly limited to individuals experiencing two to eight migraine attacks per month. Directions for future research should include a large randomized controlled trial including multiple dosage tiers, comparison of daily and twice-daily regimens, and preclinical studies to gain a better understanding of the brain energy deficit and mitochondrial mechanisms underlying migraine. © 2026 American Headache Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43121054/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Striegel, Hayley",
+        "Piccinin, Meghan",
+        "Spiegler, Kevin M",
+        "Cohen, Fred"
+      ],
+      "venue": "Headache",
+      "publication_date": "2026-Dec",
+      "doi": "10.1111/head.70262",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43121054",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prescription or supplement: What do clinicians use for first-line migraine prevention in children and adolescents?",
+      "snippet": "This cross-sectional survey study aimed to explore pediatric clinicians' preferences around recommending supplements vs. prescription medications for first-line migraine prevention in children and adolescents. Despite migraine being common in children and adolescents, it is unknown what first-line migraine preventive therapy in this population should be. Pill-based therapy is the most accessible and feasible first-line therapy, but most oral medications have not been demonstrated to be superior to placebo in trials in youth and can have more side effects. Supplements have some evidence for eff",
+      "full_text": "This cross-sectional survey study aimed to explore pediatric clinicians' preferences around recommending supplements vs. prescription medications for first-line migraine prevention in children and adolescents. Despite migraine being common in children and adolescents, it is unknown what first-line migraine preventive therapy in this population should be. Pill-based therapy is the most accessible and feasible first-line therapy, but most oral medications have not been demonstrated to be superior to placebo in trials in youth and can have more side effects. Supplements have some evidence for efficacy and effectiveness and may be safer, though few studies have directly compared prescription medications versus supplements. An online survey was sent out to clinicians through email and other routes. Participants answered questions about which migraine preventive therapies they recommend as first-line in children and adolescents, and about the factors that influence their clinical decision-making process. Data were collected between April 24th and June 4th, 2026, and included both quantitative data as well as free-text responses. Of 201 respondents, 151 provided analyzable data. When asked what treatment(s) they recommended to the last 100 youth started on their first preventive for migraine, clinicians reported they recommended supplements to a median (interquartile range (IQR)) of 50% (25-80), a prescription medication to a median of 25% (10-50), both to 10% (0-25), a neuromodulation device to 0% (0-10), and cognitive behavioral therapy to 5% (0-20). Nearly all clinicians believe that patients start recommended supplements and medications at least half the time (140/149 supplements; 141/145 medications), but fewer clinicians believe that patients consistently start recommended devices (55/128) and cognitive behavioral therapy (39/139). Many clinicians reported that patient/caregiver preference toward supplement, younger age, low headache frequency, and low headache disability are factors that push them toward supplements; patient/caregiver preference toward medication, high headache frequency, and high disability push many clinicians toward medication. When using a supplement, clinicians often choose riboflavin and magnesium together, but most report tailoring medication based on patient characteristics. Clinicians often use prescription medications and supplements as first-line therapy for migraine prevention in children and adolescents. Future randomized, controlled trials are needed to compare the efficacy and safety of these pill-based treatment strategies. © 2026 The Author(s). Headache: The Journal of Head and Face Pain published by Wiley Periodicals LLC on behalf of American Headache Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43102260/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gelfand, Amy A",
+        "Powers, Scott W",
+        "Patterson Gentile, Carlyn",
+        "Hershey, Andrew D",
+        "Marquez de Prado, Blanca",
+        "Shapiro, Hannah F J",
+        "Chamberlin, Leigh A",
+        "Szperka, Christina L"
+      ],
+      "venue": "Headache",
+      "publication_date": "2026-Nov",
+      "doi": "10.1111/head.70270",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43102260",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine: Final results from a phase 3, open-label extension study.",
+      "snippet": "AimTo report on the three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine from the phase 3, 156-week, open-label safety extension study in participants with chronic migraine (CM) or episodic migraine (EM) who had a prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments.MethodsThis was a 156-week, long-term, open-label extension (OLE) safety study in adult participants with either CM or EM who completed the lead-in PROGRESS or ELEVATE trials, respectiv",
+      "full_text": "AimTo report on the three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine from the phase 3, 156-week, open-label safety extension study in participants with chronic migraine (CM) or episodic migraine (EM) who had a prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments.MethodsThis was a 156-week, long-term, open-label extension (OLE) safety study in adult participants with either CM or EM who completed the lead-in PROGRESS or ELEVATE trials, respectively. The primary outcome was safety and tolerability of atogepant. Clinical efficacy and functional outcomes were prespecified exploratory analyses. Clinical efficacy endpoints were change from baseline (CFB) in mean monthly migraine days (MMDs), mean monthly headache days (MHDs), mean monthly acute medication use days, and responder rates (CFB ≥ 50%, ≥ 75% or 100% reduction in MMDs). Functional outcomes included CFB in Activity Impairment in Migraine-Diary domain score and Migraine-Specific Quality of Life Questionnaire version 2.1 for 156 weeks. All participants received atogepant 60 mg once daily.ResultsOf 596 participants, 595 (PROGRESS, N = 325; ELEVATE, N = 270) were treated and included in the safety population, and 529 (PROGRESS, N = 285; ELEVATE, N = 244) were included in the modified intention-to-treat population. The mean duration of atogepant exposure was 808.1 days. Overall, 63.2% (376/595) of participants completed the 3-year open-label treatment period. Treatment-emergent adverse events (TEAEs) occurred in 83.2% (495/595) of participants. Common TEAEs (≥ 10%) were COVID-19 (33.6%, 200/595) and nasopharyngitis (15.5%, 92/595). Serious TEAEs occurred in 8.7% (52/595) of participants, including one death attributed to asphyxia from a house fire, and none were related to atogepant. TEAEs leading to study treatment discontinuation occurred in 6.7% (40/595) of participants. Alanine aminotransferase/aspartate aminotransferase ≥ 3× the upper limit of normal occurred in three participants; none met Hy's Law. Improvements in clinical efficacy and functional outcomes observed during the lead-in studies were maintained through 156 weeks. Post-baseline potentially clinically significant (PCS) weight loss of ≥ 7% from lead-in study baseline at any visit was reported in 37.2% (220/592) of participants, whereas 16.7% (99/592) reported PCS weight gain of ≥ 7%.ConclusionsIn this 3-year OLE study, atogepant was safe and well tolerated over three years for the preventive treatment of migraine in participants with CM and EM who had prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments. Overall safety results were consistent with the known safety profile of atogepant. No new safety signals were identified. Improvements in clinical efficacy and functional outcomes were maintained through 156 weeks.Trial RegistrationClinicalTrials.gov NCT04686136; EudraCT Identifier 2020-002470-27.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43100057/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ashina, Messoud",
+        "Ashina, Sait",
+        "Tassorelli, Cristina",
+        "Goadsby, Peter J",
+        "Cho, Soo-Jin",
+        "Man, Rebeka",
+        "Guo, Hua",
+        "Cohen, Eric B",
+        "Nagy, Krisztian",
+        "Gandhi, Pranav",
+        "Smith, Jonathan H"
+      ],
+      "venue": "Cephalalgia : an international journal of headache",
+      "publication_date": "2026-Nov",
+      "doi": "10.1177/03331024261500983",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43100057",
+      "publication_types": [
+        "Journal Article",
+        "Clinical Trial, Phase III",
+        "Multicenter Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Female",
+        "Male",
+        "Adult",
+        "Treatment Outcome",
+        "Middle Aged",
+        "Pyridines",
+        "Piperidines",
+        "Pyrroles",
+        "Spiro Compounds"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Resistant and Refractory Migraine: Updated Consensus Definitions and Management.",
+      "snippet": "Resistant and refractory migraine are high burden migraine disease states that persist despite evidence-based preventive treatment. This review summarizes the 2025 international consensus definitions, presents a structured clinical reassessment before classification, and reviews management strategies and evidence gaps. Under the consensus definition, resistant migraine requires that at least three preventive categories have been addressed, including at least one due to inadequate efficacy. Refractory migraine requires that all evidence-based categories have been addressed. Among these, onabotu",
+      "full_text": "Resistant and refractory migraine are high burden migraine disease states that persist despite evidence-based preventive treatment. This review summarizes the 2025 international consensus definitions, presents a structured clinical reassessment before classification, and reviews management strategies and evidence gaps. Under the consensus definition, resistant migraine requires that at least three preventive categories have been addressed, including at least one due to inadequate efficacy. Refractory migraine requires that all evidence-based categories have been addressed. Among these, onabotulinumtoxinA, a calcitonin gene-related peptide pathway inhibitor, and at least two additional categories must have been ineffective despite adequate trials. Other categories may be considered addressed because of intolerance or an absolute contraindication. Both definitions require two of three disease burden criteria: disability, at least eight monthly migraine days, or daily headache between migraine attacks. It also defines probable refractory and treatment-responsive migraine. Before classification, clinicians should confirm the phenotype and baseline state, reconsider secondary headache and comorbidity contributions, audit preventive trials, and optimize acute and bridge treatment. Most treatment evidence predates the consensus definitions or uses less stringent criteria. For resistant migraine, management should prioritize completion of remaining evidence-based preventive categories. Refractory migraine may require re-evaluation of prior trials, within-category switching, rational combination therapy, individualized time-limited off-label trials, investigational options, behavioral treatment, and multidisciplinary care. These definitions remain consensus-derived and are not included in the International Classification of Headache Disorders, 3rd edition. Prospective studies using these criteria are needed for validation and to define epidemiology, prognosis, mechanisms, biomarkers, and treatment response. © 2026. The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43086492/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Robblee, Jennifer"
+      ],
+      "venue": "Current pain and headache reports",
+      "publication_date": "2026-Nov",
+      "doi": "10.1007/s11916-026-01575-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43086492",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Consensus",
+        "Drug Resistance"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Amlodipine for Migraine Prevention Among Patients in a Headache Clinic.",
+      "snippet": "Amlodipine has not been extensively studied for migraine prevention. We aim to evaluate the efficacy and safety of amlodipine use for migraine prevention in a tertiary headache center. A retrospective observational cohort study was conducted at the University of Vermont Health Headache Clinic. Eligible patients included adults with a diagnosis of migraine who were prescribed amlodipine for migraine prevention. Data were collected at amlodipine initiation and after amlodipine initiation, at the next follow-up visit. The primary outcome was change in monthly headache days before and after amlodi",
+      "full_text": "Amlodipine has not been extensively studied for migraine prevention. We aim to evaluate the efficacy and safety of amlodipine use for migraine prevention in a tertiary headache center. A retrospective observational cohort study was conducted at the University of Vermont Health Headache Clinic. Eligible patients included adults with a diagnosis of migraine who were prescribed amlodipine for migraine prevention. Data were collected at amlodipine initiation and after amlodipine initiation, at the next follow-up visit. The primary outcome was change in monthly headache days before and after amlodipine initiation. Secondary outcomes included change in severe headache days per month and reported adverse effects. A total of 128 patients met eligibility criteria. The median amlodipine dose at initiation and follow-up was 2.5 and 10 mg, respectively. The median change in monthly headache days from baseline to follow-up was 6 days (P<0.001), and median change in monthly severe headache days was 3 days (P<0.001). A total of 82.81% (n=106) of patients were still taking amlodipine at follow-up. Overall, 68.87% had a reduction in headache days, including 48.11% who had at least a 50% reduction. Side effects occurred in 32.81% of patients, most commonly peripheral edema, with 10.94% of patients who started amlodipine discontinuing therapy due to side effects. Amlodipine was found to be well tolerated and demonstrated potential benefit for migraine prevention in this small group of patients requiring specialty headache care. Larger prospective studies with diverse populations should be completed to confirm these findings. Copyright © 2026 Wolters Kluwer Health, LLC. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43084808/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Vadlamani, Kavita",
+        "To, Jason",
+        "Kennedy, Amanda G",
+        "Sprouse-Blum, Adam S",
+        "Emery, Jonathan",
+        "Wilcox, Marie Michele",
+        "MacDougall, Julie"
+      ],
+      "venue": "Clinical neuropharmacology",
+      "publication_date": "2026-Nov",
+      "doi": "10.1097/WNF.0000000000000711",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43084808",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Integrating Evidence Generation and Commercialization in Digital Medicine: A Narrative Review.",
+      "snippet": "Digital medicine requires evaluation of clinical effects, delivery conditions, and the resources needed for use in practice. This narrative review examines how evidence requirements differ across clinical evaluation, regulatory authorization, purchasing, implementation, and postmarket assessment, using digital therapeutics as the principal illustrative application. Targeted searches of public literature and regulatory sources were supplemented with searches for additional studies of digital care delivery, economic outcomes, and implementation. Sources were selected for relevance to a defined e",
+      "full_text": "Digital medicine requires evaluation of clinical effects, delivery conditions, and the resources needed for use in practice. This narrative review examines how evidence requirements differ across clinical evaluation, regulatory authorization, purchasing, implementation, and postmarket assessment, using digital therapeutics as the principal illustrative application. Targeted searches of public literature and regulatory sources were supplemented with searches for additional studies of digital care delivery, economic outcomes, and implementation. Sources were selected for relevance to a defined evidence question; no systematic study enumeration or quantitative pooling was undertaken. Published examples include aphasia rehabilitation, migraine prevention, major depressive disorder, schizophrenia, digital pain care, insomnia-related primary care costs, and implementation of substance use disorder treatment. The synthesis distinguishes randomized treatment effects from exploratory analyses, engagement from clinical benefit, regulatory status from purchasing evidence, and observed resource use from modeled economic consequences. The examples show why comparator choice, analysis population, human support, software version, and follow-up duration matter when translating findings to a different setting. A nonsignificant primary analysis remains distinct from a favorable supportive analysis, and low uptake in routine care identifies an implementation problem without independently resolving efficacy. Original tables and conceptual figures organize these distinctions using established evidence-planning, implementation, economic, and measurement frameworks. The review does not rank products or establish that an evidence strategy causes commercial success. Evidence generation can inform commercialization when claims remain traceable to the intervention studied, the comparison performed, and the uncertainty that remains for the intended decision maker. Copyright © 2026, Lakhan et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43066240/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lakhan, Shaheen E"
+      ],
+      "venue": "Cureus",
+      "publication_date": "2026-Oct",
+      "doi": "10.7759/cureus.118294",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43066240",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Study on the Effects and Active Components of Smilax glabra in Treating Migraine.",
+      "snippet": "Migraine remains the second largest cause of disability globally, accounting for 5.6% of the global disease burden and significantly affecting individuals during their peak productive years of age 25-39. Given that the clinical efficacy of current drugs is often suboptimal and accompanied by adverse reactions, there is an urgent need to develop safer treatments with definite curative effects. Although a large number of clinical studies show that Smilax glabra is effective in treating migraine, this application is not recorded in traditional Chinese medicine books, and research reports on its a",
+      "full_text": "Migraine remains the second largest cause of disability globally, accounting for 5.6% of the global disease burden and significantly affecting individuals during their peak productive years of age 25-39. Given that the clinical efficacy of current drugs is often suboptimal and accompanied by adverse reactions, there is an urgent need to develop safer treatments with definite curative effects. Although a large number of clinical studies show that Smilax glabra is effective in treating migraine, this application is not recorded in traditional Chinese medicine books, and research reports on its active ingredients and modern pharmacological mechanisms are lacking. This study utilized network pharmacological analysis and brain tissue chemical detection to identify the active components of Smilacis Glabrae Rhizoma in preventing and treating migraine. The analgesic effects of Smilax glabra Roxb., astilbin, and astilbin vesicles were further evaluated through writhing induced by acetic acid and heat-stimulated pain threshold tests in mice, as well as their impact on migraine model animals. Results from network pharmacology identified astilbin as a key active component, a finding supported by the detection of a characteristic peak of astilbin in brain tissue. Experimental data revealed that Smilax glabra Roxb., astilbin, and astilbin vesicles significantly reduced the writhing times induced by acetic acid, increased heat-stimulation pain thresholds, and reduced head scratching frequency in migraine model mice. Additionally, these treatments reduced serum NO and CGRP levels while improving 5-HT levels in the brain tissue of the model animals. This research constitutes the first study of the therapeutic effects of Smilax glabra Roxb. and its active components on migraine, confirming that astilbin is an active ingredient that treats migraine by reducing NO and CGRP levels and increasing 5-HT levels. Thieme. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43057324/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chen, Nuo",
+        "Liu, Yanqing",
+        "Yu, Siwen",
+        "Yan, Jingsong",
+        "Chang, Mingxiang",
+        "Li, Hanmin"
+      ],
+      "venue": "Planta medica",
+      "publication_date": "2026-Nov",
+      "doi": "10.1055/a-3007-0883",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43057324",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficacy of Do-It-Yourself Air Filtration Units in Reducing Exposure to Simulated Respiratory Aerosols",
+      "snippet": "Our investigation examined the efficacy of Do-It-Yourself (DIY) air filtration units in reducing recipient exposure to simulated respiratory aerosols within a mock classroom. Seven commercially available box style fans were evaluated using five performance parameters. Two fans with the highest and lowest airflow rates were subsequently evaluated in two DIY unit configurations using either 2.5 or 5 cm deep minimum efficiency reporting value (MERV) 13 filters. DIY air filtration units were tested with the central HVAC system set at 2 air changes/hour (ACH) to represent a classroom with low venti",
+      "full_text": "Our investigation examined the efficacy of Do-It-Yourself (DIY) air filtration units in reducing recipient exposure to simulated respiratory aerosols within a mock classroom. Seven commercially available box style fans were evaluated using five performance parameters. Two fans with the highest and lowest airflow rates were subsequently evaluated in two DIY unit configurations using either 2.5 or 5 cm deep minimum efficiency reporting value (MERV) 13 filters. DIY air filtration units were tested with the central HVAC system set at 2 air changes/hour (ACH) to represent a classroom with low ventilation. Results of the investigation provide a better understanding of DIY units and their potential to reduce exposure to infectious aerosols that can transmit SARS-CoV-2 and other diseases.\n\nNon-Endorsement Disclaimer:\nMention of any company or product does not constitute endorsement by the National Institute for Occupational Safety and Health (NIOSH), Centers for Disease Control and Prevention (CDC).",
+      "url": "https://data.cdc.gov/d/g7ty-3t6s",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-09",
+      "document_type": "government_publication",
+      "dataset_id": "g7ty-3t6s",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Physician perceptions of primary prevention: qualitative base for the conceptual shaping of a practice intervention tool",
+      "snippet": "Background\n          A practice intervention must have its basis in an understanding of the physician and practice to secure its benefit and relevancy. We used a formative process to characterize primary care physician attitudes, needs, and practice obstacles regarding primary prevention. The characterization will provide the conceptual framework for the development of a practice tool to facilitate routine delivery of primary preventive care.\n        \n        \n          Methods\n          A focus group of primary care physician Opinion Leaders was audio-taped, transcribed, and qualitatively ana",
+      "full_text": "Background\n          A practice intervention must have its basis in an understanding of the physician and practice to secure its benefit and relevancy. We used a formative process to characterize primary care physician attitudes, needs, and practice obstacles regarding primary prevention. The characterization will provide the conceptual framework for the development of a practice tool to facilitate routine delivery of primary preventive care.\n        \n        \n          Methods\n          A focus group of primary care physician Opinion Leaders was audio-taped, transcribed, and qualitatively analyzed to identify emergent themes that described physicians' perceptions of prevention in daily practice.\n        \n        \n          Results\n          The conceptual worth of primary prevention, including behavioral counseling, was high, but its practice was significantly countered by the predominant clinical emphasis on and rewards for secondary care. In addition, lack of health behavior training, perceived low self-efficacy, and patient resistance to change were key deterrents to primary prevention delivery. Also, the preventive focus in primary care is not on cancer, but on predominant chronic nonmalignant conditions.\n        \n        \n          Conclusions\n          The success of the future practice tool will be largely dependent on its ability to \"fit\" primary prevention into the clinical culture of diagnoses and treatment sustained by physicians, patients, and payers. The tool's message output must be formatted to facilitate physician delivery of patient-tailored behavioral counseling in an accurate, confident, and efficacious manner. Also, the tool's health behavior messages should be behavior-specific, not disease-specific, to draw on shared risk behaviors of numerous diseases and increase the likelihood of perceived salience and utility of the tool in primary care.",
+      "url": "https://data.cdc.gov/d/5xsy-x88t",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "5xsy-x88t",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is clopidogrel superior to aspirin in secondary prevention of vascular disease?",
+      "snippet": "The cornerstone in clinical evidence of the relative efficacy of thienopyridines (clopidogrel, ticlopidine) versus aspirin in the secondary prevention of vascular disease is the Clopidogrel versus Aspirin in Patients at Risk of Ischaemic Events trial. This trial showed a modest benefit in the reduction of vascular events by clopidogrel. The results differed according to qualifying disorder: myocardial infarction, -3.7%; ischaemic stroke, +7.3%; and peripheral arterial disease, +23.8% (P = 0.042). Similar results were found for ticlopidine after brain ischaemia. The safety of clopidogrel appear",
+      "full_text": "The cornerstone in clinical evidence of the relative efficacy of thienopyridines (clopidogrel, ticlopidine) versus aspirin in the secondary prevention of vascular disease is the Clopidogrel versus Aspirin in Patients at Risk of Ischaemic Events trial. This trial showed a modest benefit in the reduction of vascular events by clopidogrel. The results differed according to qualifying disorder: myocardial infarction, -3.7%; ischaemic stroke, +7.3%; and peripheral arterial disease, +23.8% (P = 0.042). Similar results were found for ticlopidine after brain ischaemia. The safety of clopidogrel appears to be similar to that of aspirin and better than that of ticlopidine. However, the recent report of thrombotic thrombocytopenic purpura in association with clopidogrel causes concern.",
+      "url": "https://data.cdc.gov/d/6q9r-2cbd",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "6q9r-2cbd",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Treatment of established postoperative nausea and vomiting: a quantitative systematic review",
+      "snippet": "Background\n          The relative efficacy of antiemetics for the treatment of postoperative nausea and vomiting (PONV) is poorly understood.\n        \n        \n          Methods\n          Systematic search (MEDLINE, Embase, Cochrane Library, bibliographies, any language, to 8.2000) for randomised comparisons of antiemetics with any comparator for the treatment of established PONV. Dichotomous data on prevention of further nausea and vomiting, and on side effects were combined using a fixed effect model.\n        \n        \n          Results\n          In seven trials (1,267 patients), 11 differen",
+      "full_text": "Background\n          The relative efficacy of antiemetics for the treatment of postoperative nausea and vomiting (PONV) is poorly understood.\n        \n        \n          Methods\n          Systematic search (MEDLINE, Embase, Cochrane Library, bibliographies, any language, to 8.2000) for randomised comparisons of antiemetics with any comparator for the treatment of established PONV. Dichotomous data on prevention of further nausea and vomiting, and on side effects were combined using a fixed effect model.\n        \n        \n          Results\n          In seven trials (1,267 patients), 11 different antiemetics were tested without placebos; these data were not further analysed. Eighteen trials (3,809) had placebo controls. Dolasetron 12.5–100 mg, granisetron 0.1–3 mg, tropisetron 0.5–5 mg, and ondansetron 1–8 mg prevented further vomiting with little evidence of dose-responsiveness; with all regimens, absolute risk reductions compared with placebo were 20%–30%. The anti-nausea effect was less pronounced. Headache was dose-dependent. Results on propofol were contradictory. The NK1 antagonist GR205171, isopropyl alcohol vapor, metoclopramide, domperidone, and midazolam were tested in one trial each with a limited number of patients.\n        \n        \n          Conclusions\n          Of 100 vomiting surgical patients receiving a 5-HT3 receptor antagonist, 20 to 30 will stop vomiting who would not have done so had they received a placebo; less will profit from the anti-nausea effect. There is a lack of evidence for a clinically relevant dose-response; minimal effective doses may be used. There is a discrepancy between the plethora of trials on prevention of PONV and the paucity of trials on treatment of established symptoms. Valid data on the therapeutic efficacy of classic antiemetics, which have been used for decades, are needed.",
+      "url": "https://data.cdc.gov/d/8fz5-edhc",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "8fz5-edhc",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficacy of Do-It-Yourself Air Filtration Units in Reducing Exposure to Simulated Respiratory Aerosols",
+      "snippet": "Our investigation examined the efficacy of Do-It-Yourself (DIY) air filtration units in reducing recipient exposure to simulated respiratory aerosols within a mock classroom. Seven commercially available box style fans were evaluated using five performance parameters. Two fans with the highest and lowest airflow rates were subsequently evaluated in two DIY unit configurations using either 2.5 or 5 cm deep minimum efficiency reporting value (MERV) 13 filters. DIY air filtration units were tested with the central HVAC system set at 2 air changes/hour (ACH) to represent a classroom with low venti",
+      "full_text": "Our investigation examined the efficacy of Do-It-Yourself (DIY) air filtration units in reducing recipient exposure to simulated respiratory aerosols within a mock classroom. Seven commercially available box style fans were evaluated using five performance parameters. Two fans with the highest and lowest airflow rates were subsequently evaluated in two DIY unit configurations using either 2.5 or 5 cm deep minimum efficiency reporting value (MERV) 13 filters. DIY air filtration units were tested with the central HVAC system set at 2 air changes/hour (ACH) to represent a classroom with low ventilation. Results of the investigation provide a better understanding of DIY units and their potential to reduce exposure to infectious aerosols that can transmit SARS-CoV-2 and other diseases.\n\nNon-Endorsement Disclaimer:\nMention of any company or product does not constitute endorsement by the National Institute for Occupational Safety and Health (NIOSH), Centers for Disease Control and Prevention (CDC).",
+      "url": "https://data.cdc.gov/d/3hdm-pu3k",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "3hdm-pu3k",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Treating patients with low high-density lipoprotein cholesterol: choices, issues and opportunities",
+      "snippet": "Three clinical trials have recently focused on the benefits of lipid-regulating therapy in populations with normocholesterolaemia and low high-density lipoprotein (HDL)-cholesterol. Two secondary prevention studies (Veterans Affairs HDL-Cholesterol Intervention Trial [VA-HIT] and Bezafibrate Infarction Prevention [BIP] trial) testified to the efficacy of fibrates in decreasing cardiovascular events, particularly in patients with coexisting risk factors, including hypertriglyceridaemia. The Air Force/Texas Coronary Atherosclerosis Prevention Study (AFCAPS/TexCAPS) demonstrated that a statin cou",
+      "full_text": "Three clinical trials have recently focused on the benefits of lipid-regulating therapy in populations with normocholesterolaemia and low high-density lipoprotein (HDL)-cholesterol. Two secondary prevention studies (Veterans Affairs HDL-Cholesterol Intervention Trial [VA-HIT] and Bezafibrate Infarction Prevention [BIP] trial) testified to the efficacy of fibrates in decreasing cardiovascular events, particularly in patients with coexisting risk factors, including hypertriglyceridaemia. The Air Force/Texas Coronary Atherosclerosis Prevention Study (AFCAPS/TexCAPS) demonstrated that a statin could decrease acute coronary events in patients with isolated low HDL-cholesterol in a primary prevention setting. The absolute risk reduction in coronary events in the VA-HIT study compares favourably with those reported from the statin-based Cholesterol and Recurrent Events (CARE) and Long-term Intervention with Pravastatin in Ischaemic Disease (LIPID) trials. The absolute risk reduction in AFCAPS-TexCAPS is similar to that in West of Scotland Coronary Pravastatin Study (WOSCOPS). Recommendations are given concerning lifestyle and pharmacological management of low HDL-cholesterol. Optimal management also requires review of current treatment targets for HDL-cholesterol and triglycerides levels.",
+      "url": "https://data.cdc.gov/d/qpwq-raqc",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "qpwq-raqc",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficacy of Portable Air Cleaners and Masking for Reducing Indoor Exposure to Simulated Exhaled SARS-CoV-2 Aerosols — United States, 2021",
+      "snippet": "SARS-CoV-2 can be spread by droplets and aerosols expelled by infected people when they cough, talk, sing, or exhale. To reduce exposure to these droplets and aerosols while indoors, CDC recommends measures including physical distancing, universal mask wearing, and room ventilation. Ventilation systems can be supplemented with portable air cleaners to remove infectious material from the air more quickly and provide greater protection. We conducted a case study using respiratory simulators to examine the efficacy of portable High Efficiency Particulate Air (HEPA) air cleaners and universal mask",
+      "full_text": "SARS-CoV-2 can be spread by droplets and aerosols expelled by infected people when they cough, talk, sing, or exhale. To reduce exposure to these droplets and aerosols while indoors, CDC recommends measures including physical distancing, universal mask wearing, and room ventilation. Ventilation systems can be supplemented with portable air cleaners to remove infectious material from the air more quickly and provide greater protection. We conducted a case study using respiratory simulators to examine the efficacy of portable High Efficiency Particulate Air (HEPA) air cleaners and universal masking at reducing exposure to simulated exhaled aerosol particles from an infected meeting participant in a conference room. We found that, in a room with good air mixing, the use of two HEPA air cleaners meeting the EPA recommended Clean Air Delivery Rate (CADR) reduced the overall exposure by up to 65%, and that the combination of the HEPA air cleaners and universal masking reduced exposure by up to 90%. The air cleaners were most effective when they were close to the aerosol source. Our results demonstrate that portable HEPA cleaners can be an effective method to reduce exposure to airborne particles while meeting indoors, especially in combination with universal masking.",
+      "url": "https://data.cdc.gov/d/pndy-eyhw",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "pndy-eyhw",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Differential clinical efficacy of anti-CD4 monoclonal antibodies in rat adjuvant arthritis is paralleled by differential influence on NF-κB binding activity and TNF-α secretion of T cells",
+      "snippet": "The aim of this study was to analyze the differential effects of three anti-CD4 monoclonal antibodies (mAbs) (with distinct epitope specifities) in the treatment of rat adjuvant arthritis (AA) and on T-cell function and signal transduction. Rat AA was preventively treated by intraperitoneal injection of the anti-CD4 mAbs W3/25, OX35, and RIB5/2 (on days -1, 0, 3, and 6, i.e. 1 day before AA induction, on the day of induction [day 0], and thereafter). The effects on T-cell reactivity in vivo (delayed-type hypersensitivity), ex vivo (ConA-induced proliferation), and in vitro (mixed lymphocyte cu",
+      "full_text": "The aim of this study was to analyze the differential effects of three anti-CD4 monoclonal antibodies (mAbs) (with distinct epitope specifities) in the treatment of rat adjuvant arthritis (AA) and on T-cell function and signal transduction. Rat AA was preventively treated by intraperitoneal injection of the anti-CD4 mAbs W3/25, OX35, and RIB5/2 (on days -1, 0, 3, and 6, i.e. 1 day before AA induction, on the day of induction [day 0], and thereafter). The effects on T-cell reactivity in vivo (delayed-type hypersensitivity), ex vivo (ConA-induced proliferation), and in vitro (mixed lymphocyte culture) were assessed. The in vitro effects of anti-CD4 preincubation on T-cell receptor (TCR)/CD3-induced cytokine production and signal transduction were also analyzed. While preventive treatment with OX35 and W3/25 significantly ameliorated AA from the onset, treatment with RIB5/2 even accelerated the onset of AA by approximately 2 days (day 10), and ameliorated the arthritis only in the late phase (day 27). Differential clinical effects at the onset of AA were paralleled by a differential influence of the mAbs on T-cell functions, i.e. in comparison with OX35 and W3/25, the 'accelerating' mAb RIB5/2 failed to increase the delayed-type hypersentivity (DTH) to Mycobacterium tuberculosis, increased the in vitro tumor necrosis factor (TNF)-α secretion, and more strongly induced NF-κB binding activity after anti-CD4 preincubation and subsequent TCR/CD3-stimulation. Depending on their epitope specificity, different anti-CD4 mAbs differentially influence individual proinflammatory functions of T cells. This fine regulation may explain the differential efficacy in the treatment of AA and may contribute to the understanding of such treatments in other immunopathologies.",
+      "url": "https://data.cdc.gov/d/ivqz-7wqf",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "ivqz-7wqf",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Have Clinical Trials Taught Us About Brain Health?",
+      "snippet": "What Have Clinical Trials Taught Us About Brain Health?",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4559095",
+      "_adapter": "crossref",
+      "authors": [
+        "Keon-Joo Lee",
+        "Hee-Joon Bae"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4559095",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "If You Have Cancer: What You Should Know About Clinical Trials",
+      "snippet": "If You Have Cancer: What You Should Know About Clinical Trials",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e408532005-001",
+      "_adapter": "crossref",
+      "authors": [
+        "National Cancer Institute"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2013",
+      "doi": "10.1037/e408532005-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Corrigendum to “Guidelines for controlled trials of preventive treatment of migraine attacks in episodic migraine in adults”",
+      "snippet": "Corrigendum to “Guidelines for controlled trials of preventive treatment of migraine attacks in episodic migraine in adults”",
+      "full_text": null,
+      "url": "https://doi.org/10.1177/0333102420952270",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Cephalalgia",
+      "publication_date": "2020",
+      "doi": "10.1177/0333102420952270",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "snippet": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15710/v1/review4",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15710/v1/review4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Two Preventive Migraine Medications Found Not More Effective Than Placebo for Children",
+      "snippet": "Two Preventive Migraine Medications Found Not More Effective Than Placebo for Children",
+      "full_text": null,
+      "url": "https://doi.org/10.1097/01.nt.0000511207.75922.63",
+      "_adapter": "crossref",
+      "authors": [
+        "Ed Susman"
+      ],
+      "venue": "Neurology Today",
+      "publication_date": "2016",
+      "doi": "10.1097/01.nt.0000511207.75922.63",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "snippet": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15710/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15710/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "snippet": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15710/v1/review5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15710/v1/review5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "snippet": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15710/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15710/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Enhancing Longitudinal Clinical Trial Efficiency with Digital Twins and Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM)",
+      "snippet": "Clinical trials are critical in advancing medical treatments but often suffer from immense time and financial burden. Advances in statistical methodologies and artificial intelligence (AI) present opportunities to address these inefficiencies. Here we introduce Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM) as an advantageous combination of prognostic covariate adjustment (PROCOVA) and Mixed Models for Repeated Measures (MMRM). PROCOVA-MMRM utilizes time-matched prognostic scores generated from AI models to enhance the precision of treatment effect estimators f",
+      "full_text": "Clinical trials are critical in advancing medical treatments but often suffer from immense time and financial burden. Advances in statistical methodologies and artificial intelligence (AI) present opportunities to address these inefficiencies. Here we introduce Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM) as an advantageous combination of prognostic covariate adjustment (PROCOVA) and Mixed Models for Repeated Measures (MMRM). PROCOVA-MMRM utilizes time-matched prognostic scores generated from AI models to enhance the precision of treatment effect estimators for longitudinal continuous outcomes, enabling reductions in sample size and enrollment times. We first provide a description of the background and implementation of PROCOVA-MMRM, followed by two case study reanalyses where we compare the performance of PROCOVA-MMRM versus the unadjusted MMRM. These reanalyses demonstrate significant improvements in statistical power and precision in clinical indications with unmet medical need, specifically Alzheimer's Disease (AD) and Amyotrophic Lateral Sclerosis (ALS). We also explore the potential for sample size reduction with the prospective implementation of PROCOVA-MMRM, finding that the same or better results could have been achieved with fewer participants in these historical trials if the enhanced precision provided by PROCOVA-MMRM had been prospectively leveraged. We also confirm the robustness of the statistical properties of PROCOVA-MMRM in a variety of realistic simulation scenarios. Altogether, PROCOVA-MMRM represents a rigorous method of incorporating advances in the prediction of time-matched prognostic scores generated by AI into longitudinal analysis, potentially reducing both the cost and time required to bring new treatments to patients while adhering to regulatory standards.",
+      "url": "https://arxiv.org/abs/2404.17576v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jessica L. Ross",
+        "Arman Sabbaghi",
+        "Run Zhuang",
+        "Daniele Bertolini",
+        "the Alzheimer's Disease Cooperative Study",
+        "Alzheimer's Disease Neuroimaging Initiative",
+        "the Critical Path for Alzheimer's Disease Database",
+        "the European Prevention of Alzheimer's Disease",
+        "Consortium",
+        "the Pooled Resource Open-Access ALS Clinical Trials Consortium"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.17576v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Leveraging contact network structure in the design of cluster randomized trials",
+      "snippet": "Background: In settings where proof-of-principle trials have succeeded but the effectiveness of different forms of implementation remains uncertain, trials that not only generate information about intervention effects but also provide public health benefit would be useful. Cluster randomized trials (CRT) capture both direct and indirect intervention effects; the latter depends heavily on contact networks within and across clusters. We propose a novel class of connectivity-informed trial designs that leverages information about such networks in order to improve public health impact and preserve",
+      "full_text": "Background: In settings where proof-of-principle trials have succeeded but the effectiveness of different forms of implementation remains uncertain, trials that not only generate information about intervention effects but also provide public health benefit would be useful. Cluster randomized trials (CRT) capture both direct and indirect intervention effects; the latter depends heavily on contact networks within and across clusters. We propose a novel class of connectivity-informed trial designs that leverages information about such networks in order to improve public health impact and preserve ability to detect intervention effects. Methods: We consider CRTs in which the order of enrollment is based on the total number of ties between individuals across clusters (based either on the total number of inter-cluster connections or on connections only to untreated clusters). We include options analogous both to traditional Parallel and Stepped Wedge designs. We also allow for control clusters to be \"held-back\" from re-randomization for some period. We investigate the performance epidemic control and power to detect vaccine effect performance of these designs by simulating vaccination trials during an SEIR-type epidemic using a network-structured agent-based model. Results: In our simulations, connectivity-informed designs have lower peak infectiousness than comparable traditional designs and reduce cumulative incidence by 20%, but with little impact on time to end of epidemic and reduced power to detect differences in incidence across clusters. However even a brief \"holdback\" period restores most of the power lost compared to traditional approaches. Conclusion: Incorporating information about cluster connectivity in design of CRTs can increase their public health impact, especially in acute outbreak settings, with modest cost in power to detect an effective intervention.",
+      "url": "https://arxiv.org/abs/1610.09926v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guy Harling",
+        "Rui Wang",
+        "Jukka-Pekka Onnela",
+        "Victor De Gruttola"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-10-28",
+      "doi": "10.1177/1740774516673355",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1610.09926v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Small-Sample Behavior of Novel Phase I Cancer Trial Designs",
+      "snippet": "Novel dose-finding designs, using estimation to assign the best estimated maximum- tolerated-dose (MTD) at each point in the experiment, most commonly via Bayesian techniques, have recently entered large-scale implementation in Phase I cancer clinical trials. We examine the small-sample behavior of these \"Bayesian Phase I\" (BP1) designs, and also of non-Bayesian designs sharing the same main \"long-memory\" traits (hereafter: LMP1s). For all LMP1s examined, the number of cohorts treated at the true MTD (denoted here as n*) was highly variable between numerical runs drawn from the same toxicity-t",
+      "full_text": "Novel dose-finding designs, using estimation to assign the best estimated maximum- tolerated-dose (MTD) at each point in the experiment, most commonly via Bayesian techniques, have recently entered large-scale implementation in Phase I cancer clinical trials. We examine the small-sample behavior of these \"Bayesian Phase I\" (BP1) designs, and also of non-Bayesian designs sharing the same main \"long-memory\" traits (hereafter: LMP1s). For all LMP1s examined, the number of cohorts treated at the true MTD (denoted here as n*) was highly variable between numerical runs drawn from the same toxicity-threshold distribution, especially when compared with \"up-and-down\" (U&D) short-memory designs. Further investigation using the same set of thresholds in permuted order, produced a nearly-identical magnitude of variability in n*. Therefore, this LMP1 behavior is driven by a strong sensitivity to the order in which toxicity thresholds appear in the experiment. We suggest that the sensitivity is related to LMP1's tendency to \"settle\" early on a specific dose level - a tendency caused by the repeated likelihood-based \"winner-takes-all\" dose assignment rule, which grants the early cohorts a disproportionately large influence upon experimental trajectories. Presently, U&D designs offer a simpler and more stable alternative, with roughly equivalent MTD estimation performance. A promising direction for combining the two approaches is briefly discussed (note: the '3+3' protocol is not a U&D design).",
+      "url": "https://arxiv.org/abs/1202.4962v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Assaf P. Oron",
+        "Peter D. Hoff"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-02-22",
+      "doi": "10.1177/1740774512469311",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1202.4962v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "UNIMIB at TREC 2021 Clinical Trials Track",
+      "snippet": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a k",
+      "full_text": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a keyword extraction method with a standard retrieval process based on the BM25 model and a decision-theoretic relevance model that exploits the characteristics of this particular search task. The obtained results show that the proposed keyword extraction method improves 84% of the queries over the TREC's median NDCG@10 measure when combined with either traditional or decision-theoretic relevance models. Moreover, regarding RPEC@10, the employed decision-theoretic model improves 85% of the queries over the reported TREC's median value.",
+      "url": "https://arxiv.org/abs/2207.13514v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Georgios Peikos",
+        "Oscar Espitia",
+        "Gabriella Pasi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-07-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2207.13514v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ongoing Vaccine and Monoclonal Antibody HIV Prevention Efficacy Trials and Considerations for Sequel Efficacy Trial Designs",
+      "snippet": "Four randomized placebo-controlled efficacy trials of a candidate vaccine or passively infused monoclonal antibody for prevention of HIV-1 infection are underway (HVTN 702 in South African men and women; HVTN 705 in sub-Saharan African women; HVTN 703/HPTN 081 in sub-Saharan African women; HVTN 704/HPTN 085 in U.S., Peruvian, Brazilian, and Swiss men or transgender persons who have sex with men). Several challenges are posed to the optimal design of the sequel efficacy trials, including: (1) how to account for the evolving mosaic of effective prevention interventions that may be part of the tr",
+      "full_text": "Four randomized placebo-controlled efficacy trials of a candidate vaccine or passively infused monoclonal antibody for prevention of HIV-1 infection are underway (HVTN 702 in South African men and women; HVTN 705 in sub-Saharan African women; HVTN 703/HPTN 081 in sub-Saharan African women; HVTN 704/HPTN 085 in U.S., Peruvian, Brazilian, and Swiss men or transgender persons who have sex with men). Several challenges are posed to the optimal design of the sequel efficacy trials, including: (1) how to account for the evolving mosaic of effective prevention interventions that may be part of the trial design or standard of prevention; (2) how to define viable and optimal sequel trial designs depending on the primary efficacy results and secondary 'correlates of protection' results of each of the ongoing trials; and (3) how to define the primary objective of sequel efficacy trials if HIV-1 incidence is expected to be very low in all study arms such that a standard trial design has a steep opportunity cost. After summarizing the ongoing trials, I discuss statistical science considerations for sequel efficacy trial designs, both generally and specifically to each trial listed above. One conclusion is that the results of 'correlates of protection' analyses, which ascertain how different host immunological markers and HIV-1 viral features impact HIV-1 risk and prevention efficacy, have an important influence on sequel trial design. This influence is especially relevant for the monoclonal antibody trials because of the focused pre-trial hypothesis that potency and coverage of serum neutralization constitutes a surrogate endpoint for HIV-1 infection... (see manuscript for the full abstract)",
+      "url": "https://arxiv.org/abs/1906.08409v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter B. Gilbert"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-06-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1906.08409v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Negative Spillover: A Potential Source of Bias in Pragmatic Clinical Trials",
+      "snippet": "Pragmatic clinical trials evaluate the effectiveness of health interventions in real-world settings. Negative spillover can arise in a pragmatic trial if the study intervention affects how scarce resources are allocated between patients in the intervention and comparison groups. This can harm patients assigned to the control group and lead to overestimation of treatment effect. While this type of negative spillover is often addressed in trials of social welfare and public health interventions, there is little recognition of this source of bias in the medical literature. In this article, I exam",
+      "full_text": "Pragmatic clinical trials evaluate the effectiveness of health interventions in real-world settings. Negative spillover can arise in a pragmatic trial if the study intervention affects how scarce resources are allocated between patients in the intervention and comparison groups. This can harm patients assigned to the control group and lead to overestimation of treatment effect. While this type of negative spillover is often addressed in trials of social welfare and public health interventions, there is little recognition of this source of bias in the medical literature. In this article, I examine what causes negative spillover and how it may have led clinical trial investigators to overestimate the effect of patient navigation, AI-based physiological alarms, and elective induction of labor. I also suggest ways to detect negative spillover and design trials that avoid this potential source of bias.",
+      "url": "https://arxiv.org/abs/2309.10978v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sean Mann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-20",
+      "doi": "10.1186/s13063-024-08675-9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.10978v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Implications of mappings between ICD clinical diagnosis codes and Human Phenotype Ontology terms",
+      "snippet": "Objective: Integrating EHR data with other resources is essential in rare disease research due to low disease prevalence. Such integration is dependent on the alignment of ontologies used for data annotation. The International Classification of Diseases (ICD) is used to annotate clinical diagnoses; the Human Phenotype Ontology (HPO) to annotate phenotypes. Although these ontologies overlap in biomedical entities described, the extent to which they are interoperable is unknown. We investigate how well aligned these ontologies are and whether such alignments facilitate EHR data integration. Mate",
+      "full_text": "Objective: Integrating EHR data with other resources is essential in rare disease research due to low disease prevalence. Such integration is dependent on the alignment of ontologies used for data annotation. The International Classification of Diseases (ICD) is used to annotate clinical diagnoses; the Human Phenotype Ontology (HPO) to annotate phenotypes. Although these ontologies overlap in biomedical entities described, the extent to which they are interoperable is unknown. We investigate how well aligned these ontologies are and whether such alignments facilitate EHR data integration. Materials and Methods: We conducted an empirical analysis of the coverage of mappings between ICD and HPO. We interpret this mapping coverage as a proxy for how easily clinical data can be integrated with research ontologies such as HPO. We quantify how exhaustively ICD codes are mapped to HPO by analyzing mappings in the UMLS Metathesaurus. We analyze the proportion of ICD codes mapped to HPO within a real-world EHR dataset. Results and Discussion: Our analysis revealed that only 2.2% of ICD codes have direct mappings to HPO in UMLS. Within our EHR dataset, less than 50% of ICD codes have mappings to HPO terms. ICD codes that are used frequently in EHR data tend to have mappings to HPO; ICD codes that represent rarer medical conditions are seldom mapped. Conclusion: We find that interoperability between ICD and HPO via UMLS is limited. While other mapping sources could be incorporated, there are no established conventions for what resources should be used to complement UMLS.",
+      "url": "https://arxiv.org/abs/2407.08874v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Amelia LM Tan",
+        "Rafael S Gonçalves",
+        "William Yuan",
+        "Gabriel A Brat",
+        "The Consortium for Clinical Characterization of COVID-19 by EHR",
+        "Robert Gentleman",
+        "Isaac S Kohane"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.08874v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "158 Efficacy and safety of rimegepant for the prevention of migraine in Japan",
+      "snippet": "158 Efficacy and safety of rimegepant for the prevention of migraine in Japan",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/jnnp-2025-abn.158",
+      "_adapter": "crossref",
+      "authors": [
+        "Matsumori Yasuhiko",
+        "Kitamura Shigekazu",
+        "Yamamoto Toshimasa",
+        "Ishikawa Tomofumi",
+        "Hiroki Hiroki",
+        "Thiry Alexandra",
+        "Croop Robert",
+        "Fullerton Terence",
+        "Sakai Fumihiko",
+        "Takeshima Takao"
+      ],
+      "venue": "158 Efficacy and safety of rimegepant for the prevention of migraine in Japan",
+      "publication_date": "2025",
+      "doi": "10.1136/jnnp-2025-abn.158",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Early Use of Erenumab Shows Efficacy in Management of Migraine Prevention",
+      "snippet": "Early Use of Erenumab Shows Efficacy in Management of Migraine Prevention",
+      "full_text": null,
+      "url": "https://doi.org/10.1097/01.tpm.0001026468.85420.d3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Topics in Pain Management",
+      "publication_date": "2024",
+      "doi": "10.1097/01.tpm.0001026468.85420.d3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "124 Fremanezumab for episodic migraine prevention in children and adolescents: efficacy outcomes from a randomised trial",
+      "snippet": "124 Fremanezumab for episodic migraine prevention in children and adolescents: efficacy outcomes from a randomised trial",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/jnnp-2025-abn.124",
+      "_adapter": "crossref",
+      "authors": [
+        "Hershey Andrew D",
+        "Szperka Christina L",
+        "Fredericks Mark",
+        "Barash Steve",
+        "Garnett Sally",
+        "Bryson Juline",
+        "Kessler Yoel",
+        "Erez Tamar",
+        "Carmeli Schwartz Yael"
+      ],
+      "venue": "124 Fremanezumab for episodic migraine prevention in children and adolescents: efficacy outcomes from a randomised trial",
+      "publication_date": "2025",
+      "doi": "10.1136/jnnp-2025-abn.124",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Early onset of efficacy with erenumab for migraine prevention in Japanese patients: Analysis of two randomized, double-blind, placebo-controlled studies\"",
+      "snippet": "Review for \"Early onset of efficacy with erenumab for migraine prevention in Japanese patients: Analysis of two randomized, double-blind, placebo-controlled studies\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/brb3.2526/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1002/brb3.2526/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prevention of migraine: beta blockers and amine agonists: efficacy",
+      "snippet": "Abstract Migraine is one of the most frequent neurological disorders, affecting up to 15% of the general population. Patients with frequent migraine attacks require not only management of individual episodes, but also prophylactic treatment. Beta-blockers, flunarizine, and valporic acid have been established as first-line agents for the prophylaxis of migraine attacks. Among the beta-blockers propranolol and metoprolol are best documented and hence deserve preferential use. On the other hand, it appears that other beta-blockers, perhaps with the exception of those with intrinsic sympathomimeti",
+      "full_text": "Abstract Migraine is one of the most frequent neurological disorders, affecting up to 15% of the general population. Patients with frequent migraine attacks require not only management of individual episodes, but also prophylactic treatment. Beta-blockers, flunarizine, and valporic acid have been established as first-line agents for the prophylaxis of migraine attacks. Among the beta-blockers propranolol and metoprolol are best documented and hence deserve preferential use. On the other hand, it appears that other beta-blockers, perhaps with the exception of those with intrinsic sympathomimetic activity, can be equally effective. Uncertainties regarding the relative merits of various treatment modalities are largely caused by lack of adherence to specific requirements for clinical trials on migraine prophylaxis.",
+      "url": "https://doi.org/10.1093/oso/9780198528449.003.0010",
+      "_adapter": "crossref",
+      "authors": [
+        "H -C Diener",
+        "V Limmroth"
+      ],
+      "venue": "Preventive Pharmacotherapy of Headache Disorders",
+      "publication_date": "2004",
+      "doi": "10.1093/oso/9780198528449.003.0010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficacy, Safety, and Tolerability of Atogepant for the Prevention of Chronic Migraine",
+      "snippet": "Efficacy, Safety, and Tolerability of Atogepant for the Prevention of Chronic Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.31525/ct1-nct03855137",
+      "_adapter": "crossref",
+      "authors": [
+        "Kernel Networks Inc."
+      ],
+      "venue": "Case Medical Research",
+      "publication_date": "2019",
+      "doi": "10.31525/ct1-nct03855137",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Topiramate in the prevention and treatment of migraine: efficacy, safety and patient preference",
+      "snippet": "Topiramate in the prevention and treatment of migraine: efficacy, safety and patient preference",
+      "full_text": null,
+      "url": "https://doi.org/10.2147/ndt.s6459",
+      "_adapter": "crossref",
+      "authors": [
+        "Mark Obermann",
+        "Naegel"
+      ],
+      "venue": "Neuropsychiatric Disease and Treatment",
+      "publication_date": "2009",
+      "doi": "10.2147/ndt.s6459",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The efficacy of homoeopathic migraine complex on migraine headaches",
+      "snippet": "The purpose of this investigation was to evaluate the efficacy of a Homoeopathic Migraine complex, consisting of Iris Versicolor, Spigelia Anthelmia and Sanguinaria Canadensis, in the treatment of migraine headaches, in terms of the patients perception with respect to the frequency, severity and duration of the migraine attacks, to determine what role the Homoeopathic Migraine complex plays in the management of migraine headaches.",
+      "full_text": "The purpose of this investigation was to evaluate the efficacy of a Homoeopathic Migraine complex, consisting of Iris Versicolor, Spigelia Anthelmia and Sanguinaria Canadensis, in the treatment of migraine headaches, in terms of the patients perception with respect to the frequency, severity and duration of the migraine attacks, to determine what role the Homoeopathic Migraine complex plays in the management of migraine headaches.",
+      "url": "https://doi.org/10.51415/10321/2816",
+      "_adapter": "crossref",
+      "authors": [
+        "Claudia Aleotti"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.51415/10321/2816",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Migraine generator network and spreading depression dynamics as neuromodulation targets in episodic migraine",
+      "snippet": "Migraine is a common disabling headache disorder characterized by recurrent episodes sometimes preceded or accompanied by focal neurological symptoms called aura. The relation between two subtypes, migraine without aura (MWoA) and migraine with aura (MWA), is explored with the aim to identify targets for neuromodulation techniques. To this end, a dynamically regulated control system is schematically reduced to a network of the trigeminal nerve, which innervates the cranial circulation, an associated descending modulatory network of brainstem nuclei, and parasympathetic vasomotor efferents. Thi",
+      "full_text": "Migraine is a common disabling headache disorder characterized by recurrent episodes sometimes preceded or accompanied by focal neurological symptoms called aura. The relation between two subtypes, migraine without aura (MWoA) and migraine with aura (MWA), is explored with the aim to identify targets for neuromodulation techniques. To this end, a dynamically regulated control system is schematically reduced to a network of the trigeminal nerve, which innervates the cranial circulation, an associated descending modulatory network of brainstem nuclei, and parasympathetic vasomotor efferents. This extends the idea of a migraine generator region in the brainstem to a larger network and is still simple and explicit enough to open up possibilities for mathematical modeling in the future. In this study, it is suggested that the migraine generator network (MGN) is driven and may therefore respond differently to different spatio-temporal noxious input in the migraine subtypes MWA and MWoA. The noxious input is caused by a cortical perturbation of homeostasis, known as spreading depression (SD). The MGN might even trigger SD in the first place by a failure in vasomotor control. As a consequence, migraine is considered as an inherently dynamical disease to which a linear course from upstream to downstream events would not do justice. Minimally invasive and noninvasive neuromodulation techniques are briefly reviewed and their rational is discussed in the context of the proposed mechanism.",
+      "url": "https://arxiv.org/abs/1303.2256v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A. Dahlem"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-03-09",
+      "doi": "10.1063/1.4813815",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1303.2256v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Understanding migraine using dynamical network biomarkers",
+      "snippet": "Background: Mathematical modeling approaches are becoming ever more established in clinical neuroscience. They provide insight that is key to understand complex interactions of network phenomena, in general, and interactions within the migraine generator network, in particular. Purpose: In this study, two recent modeling studies on migraine are set in the context of premonitory symptoms that are easy to confuse for trigger factors. This causality confusion is explained, if migraine attacks are initiated by a transition caused by a tipping point. Conclusion: We need to characterize the involved",
+      "full_text": "Background: Mathematical modeling approaches are becoming ever more established in clinical neuroscience. They provide insight that is key to understand complex interactions of network phenomena, in general, and interactions within the migraine generator network, in particular. Purpose: In this study, two recent modeling studies on migraine are set in the context of premonitory symptoms that are easy to confuse for trigger factors. This causality confusion is explained, if migraine attacks are initiated by a transition caused by a tipping point. Conclusion: We need to characterize the involved neuronal and autonomic subnetworks and their connections during all parts of the migraine cycle if we are ever to understand migraine. We predict that mathematical models have the potential to dismantle large and correlated fluctuations in such subnetworks as a dynamical network biomarker of migraine.",
+      "url": "https://arxiv.org/abs/1404.6126v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A. Dahlem",
+        "Jürgen Kurths",
+        "Michel D. Ferrari",
+        "Kazuyuki Aihara",
+        "Marten Scheffer",
+        "Arne May"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-04-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1404.6126v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Sympathetic Nervous System Theory of Migraine",
+      "snippet": "Migraine (MGR) ranks first among diseases in terms of years of lost healthy life in young adult and adult women. Currently, there is no theory of MGR. This paper presents a complete theory of migraine that explains its etiology, symptoms, pathology, and treatment. Migraine involves partially saturated (usually chronically high) sympathetic nervous system (SNS) activity, mainly due to higher sensitivity of the metabolic sensors that recruit it. MGR headache occurs when SNS activity is desensitized or excessive, resulting in hyperexcitability of baroreceptors, oxidative stress, and activation of",
+      "full_text": "Migraine (MGR) ranks first among diseases in terms of years of lost healthy life in young adult and adult women. Currently, there is no theory of MGR. This paper presents a complete theory of migraine that explains its etiology, symptoms, pathology, and treatment. Migraine involves partially saturated (usually chronically high) sympathetic nervous system (SNS) activity, mainly due to higher sensitivity of the metabolic sensors that recruit it. MGR headache occurs when SNS activity is desensitized or excessive, resulting in hyperexcitability of baroreceptors, oxidative stress, and activation of pain pathways via TRPV1 channels and CGRP. The theory is supported by overwhelming evidence, and explains the properties of current MGR treatments.",
+      "url": "https://arxiv.org/abs/2408.06780v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ari Rappoport"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.06780v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Transient localized wave patterns and their application to migraine",
+      "snippet": "Transient dynamics is pervasive in the human brain and poses challenging problems both in mathematical tractability and clinical observability. We investigate statistical properties of transient cortical wave patterns with characteristic forms (shape, size, duration) in a canonical reaction-diffusion model with mean field inhibition. The patterns are formed by a ghost near a saddle-node bifurcation in which a stable traveling wave (node) collides with its critical nucleation mass (saddle). Similar patterns have been observed with fMRI in migraine. Our results support the controversial idea tha",
+      "full_text": "Transient dynamics is pervasive in the human brain and poses challenging problems both in mathematical tractability and clinical observability. We investigate statistical properties of transient cortical wave patterns with characteristic forms (shape, size, duration) in a canonical reaction-diffusion model with mean field inhibition. The patterns are formed by a ghost near a saddle-node bifurcation in which a stable traveling wave (node) collides with its critical nucleation mass (saddle). Similar patterns have been observed with fMRI in migraine. Our results support the controversial idea that waves of cortical spreading depression (SD) have a causal relationship with the headache phase in migraine and therefore occur not only in migraine with aura (MA) but also in migraine without aura (MO), i.e., in the two major migraine subforms. We suggest a congruence between the prevalence of MO and MA with the statistical properties of the traveling waves' forms, according to which (i) activation of nociceptive mechanisms relevant for headache is dependent upon a sufficiently large instantaneous affected cortical area anti-correlated to both SD duration and total affected cortical area such that headache would be less severe in MA than in MO (ii) the incidence of MA is reflected in the distance to the saddle-node bifurcation, and (iii) the contested notion of MO attacks with silent aura is resolved. We briefly discuss model-based control and means by which neuromodulation techniques may affect pathways of pain formation.",
+      "url": "https://arxiv.org/abs/1211.0628v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus A Dahlem",
+        "Thomas M Isele"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-11-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1211.0628v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Generalizable Natural Language Processing Framework for Migraine Reporting from Social Media",
+      "snippet": "Migraine is a high-prevalence and disabling neurological disorder. However, information migraine management in real-world settings could be limited to traditional health information sources. In this paper, we (i) verify that there is substantial migraine-related chatter available on social media (Twitter and Reddit), self-reported by migraine sufferers; (ii) develop a platform-independent text classification system for automatically detecting self-reported migraine-related posts, and (iii) conduct analyses of the self-reported posts to assess the utility of social media for studying this probl",
+      "full_text": "Migraine is a high-prevalence and disabling neurological disorder. However, information migraine management in real-world settings could be limited to traditional health information sources. In this paper, we (i) verify that there is substantial migraine-related chatter available on social media (Twitter and Reddit), self-reported by migraine sufferers; (ii) develop a platform-independent text classification system for automatically detecting self-reported migraine-related posts, and (iii) conduct analyses of the self-reported posts to assess the utility of social media for studying this problem. We manually annotated 5750 Twitter posts and 302 Reddit posts. Our system achieved an F1 score of 0.90 on Twitter and 0.93 on Reddit. Analysis of information posted by our 'migraine cohort' revealed the presence of a plethora of relevant information about migraine therapies and patient sentiments associated with them. Our study forms the foundation for conducting an in-depth analysis of migraine-related information using social media data.",
+      "url": "https://arxiv.org/abs/2212.12454v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yuting Guo",
+        "Swati Rajwal",
+        "Sahithi Lakamana",
+        "Chia-Chun Chiang",
+        "Paul C. Menell",
+        "Adnan H. Shahid",
+        "Yi-Chieh Chen",
+        "Nikita Chhabra",
+        "Wan-Ju Chao",
+        "Chieh-Ju Chao",
+        "Todd J. Schwedt",
+        "Imon Banerjee",
+        "Abeed Sarker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-12-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2212.12454v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Canada Protocol: an ethical checklist for the use of Artificial Intelligence in Suicide Prevention and Mental Health",
+      "snippet": "Introduction: To improve current public health strategies in suicide prevention and mental health, governments, researchers and private companies increasingly use information and communication technologies, and more specifically Artificial Intelligence and Big Data. These technologies are promising but raise ethical challenges rarely covered by current legal systems. It is essential to better identify, and prevent potential ethical risks. Objectives: The Canada Protocol - MHSP is a tool to guide and support professionals, users, and researchers using AI in mental health and suicide prevention.",
+      "full_text": "Introduction: To improve current public health strategies in suicide prevention and mental health, governments, researchers and private companies increasingly use information and communication technologies, and more specifically Artificial Intelligence and Big Data. These technologies are promising but raise ethical challenges rarely covered by current legal systems. It is essential to better identify, and prevent potential ethical risks. Objectives: The Canada Protocol - MHSP is a tool to guide and support professionals, users, and researchers using AI in mental health and suicide prevention. Methods: A checklist was constructed based upon ten international reports on AI and ethics and two guides on mental health and new technologies. 329 recommendations were identified, of which 43 were considered as applicable to Mental Health and AI. The checklist was validated, using a two round Delphi Consultation. Results: 16 experts participated in the first round of the Delphi Consultation and 8 participated in the second round. Of the original 43 items, 38 were retained. They concern five categories: \"Description of the Autonomous Intelligent System\" (n=8), \"Privacy and Transparency\" (n=8), \"Security\" (n=6), \"Health-Related Risks\" (n=8), \"Biases\" (n=8). The checklist was considered relevant by most users, and could need versions tailored to each category of target users.",
+      "url": "https://arxiv.org/abs/1907.07493v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carl-Maria Mörch",
+        "Abhishek Gupta",
+        "Brian L. Mishara"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-17",
+      "doi": "10.1016/j.artmed.2020.101934",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.07493v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Steady-state visual evoked potentials and phase synchronization in migraine",
+      "snippet": "We investigate phase synchronization in EEG recordings from migraine patients. We use the analytic signal technique, based on the Hilbert transform, and find that migraine brains are characterized by enhanced alpha band phase synchronization in presence of visual stimuli. Our findings show that migraine patients have an overactive regulatory mechanism that renders them more sensitive to external stimuli.",
+      "full_text": "We investigate phase synchronization in EEG recordings from migraine patients. We use the analytic signal technique, based on the Hilbert transform, and find that migraine brains are characterized by enhanced alpha band phase synchronization in presence of visual stimuli. Our findings show that migraine patients have an overactive regulatory mechanism that renders them more sensitive to external stimuli.",
+      "url": "https://arxiv.org/abs/physics/0404023v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "L. Angelini",
+        "M. De Tommaso",
+        "M. Guido",
+        "K. Hu",
+        "P. Ch. Ivanov",
+        "D. Marinazzo",
+        "G. Nardulli",
+        "L. Nitti",
+        "M. Pellicoro",
+        "C. Pierro",
+        "S. Stramaglia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-04-05",
+      "doi": "10.1103/PhysRevLett.93.038103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0404023v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:26:52+0100"
+}

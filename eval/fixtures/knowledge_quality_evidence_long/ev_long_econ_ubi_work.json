@@ -1,0 +1,2353 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_econ_ubi_work",
+  "path": "scientific_evidence",
+  "category": "economics",
+  "description": "",
+  "query_raw": "@[tool:evidence] What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash?",
+  "query_clean": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash?",
+  "retrieval_query": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash?",
+  "standalone_question": "Labour supply effects of universal basic income experiments",
+  "gold_subject": "universal basic income",
+  "gold_facet": "effect on work",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:06:05+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "repec": 3,
+    "world_bank": 3,
+    "oecd": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash",
+      "repec": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash",
+      "world_bank": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash",
+      "oecd": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash",
+      "crossref": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash",
+      "arxiv": "What have the largest recent UBI experiments found about whether people work less with unconditional monthly cash"
+    },
+    "standalone": {
+      "openalex": "Labour supply effects of universal basic income experiments",
+      "repec": "Labour supply effects of universal basic income experiments",
+      "world_bank": "Labour supply effects of universal basic income experiments",
+      "oecd": "Labour supply effects of universal basic income experiments",
+      "crossref": "Labour supply effects of universal basic income experiments",
+      "arxiv": "Labour supply effects of universal basic income experiments"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 741.5,
+      "crossref": 3668.0,
+      "arxiv": 1433.5,
+      "repec": 211.6,
+      "world_bank": 138.9,
+      "oecd": 107.0
+    },
+    "standalone": {
+      "openalex": 742.8,
+      "crossref": 4095.7,
+      "arxiv": 16487.5,
+      "repec": 204.5,
+      "world_bank": 108.1,
+      "oecd": 98.2
+    }
+  },
+  "gold_route_discipline": "economics",
+  "candidates": [
+    {
+      "title": "Unconditional Cash and Breastfeeding, Child Care, and Maternal Employment among Families with Young Children Residing in Poverty",
+      "snippet": "Poverty interferes with parents' breastfeeding, child-care, and employment options and ability to meet their parenting goals. This study-the first randomized controlled trial of early childhood poverty reduction in the United States-investigates how increased economic resources affect 1,000 low-income US mothers' breastfeeding, child-care, and employment practices and the ability to meet their intentions for these practices in the first year of their infant's life. The likelihood and length of breastfeeding, use of nonparental child care, and maternal employment did not statistically differ am",
+      "full_text": "Poverty interferes with parents' breastfeeding, child-care, and employment options and ability to meet their parenting goals. This study-the first randomized controlled trial of early childhood poverty reduction in the United States-investigates how increased economic resources affect 1,000 low-income US mothers' breastfeeding, child-care, and employment practices and the ability to meet their intentions for these practices in the first year of their infant's life. The likelihood and length of breastfeeding, use of nonparental child care, and maternal employment did not statistically differ among mothers who received a high ($333) or low ($20) monthly unconditional cash gift. The higher monthly cash gift, however, delayed the starting age of child care by almost 1 month and increased mothers' ability to meet their breastfeeding intentions reported at birth.",
+      "url": "https://openalex.org/W4398194297",
+      "_adapter": "openalex",
+      "authors": [
+        "Laura Stilwell",
+        "Maritza Morales-Gracia",
+        "Katherine Magnuson",
+        "Lisa A. Gennetian",
+        "Maria Sauval",
+        "Nathan A. Fox",
+        "Sarah Halpern‐Meekin",
+        "Hirokazu Yoshikawa",
+        "Kimberly G. Noble"
+      ],
+      "venue": "Social Service Review",
+      "publication_date": "2024",
+      "doi": "10.1086/729364",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unconditional cash transfers",
+        "early childhood poverty",
+        "breastfeeding",
+        "child care",
+        "maternal employment",
+        "low-income mothers",
+        "infant care",
+        "parenting intentions",
+        "poverty reduction",
+        "Poverty, Education, and Child Welfare",
+        "Gender, Labor, and Family Dynamics",
+        "Breastfeeding Practices and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evaluating a ‘UBI Plus’ Intervention: A Needs-based Analysis of WorkFREE",
+      "snippet": "As pilots in Universal Basic Income (UBI) pilots proliferate, there is increasing recognition that cash alone may not be enough to support envisioned transformation. Consequently, recent years have seen pilots in 'UBI Plus' - combinations of unconditional cash transfers with other social interventions. In this article, we present a mixed-methods needs-based evaluation of WorkFREE, a major UBI Plus pilot. Between 2020 and 2024, WorkFREE brought together UK and Indian researchers, a local NGO, and over 1,400 slum residents (295 households) in city name, India. WorkFREE participants received mont",
+      "full_text": "As pilots in Universal Basic Income (UBI) pilots proliferate, there is increasing recognition that cash alone may not be enough to support envisioned transformation. Consequently, recent years have seen pilots in 'UBI Plus' - combinations of unconditional cash transfers with other social interventions. In this article, we present a mixed-methods needs-based evaluation of WorkFREE, a major UBI Plus pilot. Between 2020 and 2024, WorkFREE brought together UK and Indian researchers, a local NGO, and over 1,400 slum residents (295 households) in city name, India. WorkFREE participants received monthly unconditional cash transfers for eighteen months whilst participating in regular needs-focused 'Plus meetings'. This article's authors oversaw the design, implementation, and evaluation of WorkFREE both as a research project and pilot intervention. Locating human needs at an essential layer of existence and experience, we conducted all stages and aspects of our work using a needs-based approach. In this article, we use Manfred Max-Neef's (1991) framework of fundamental human needs to evaluate WorkFREE's UBI Plus pilot through a combination of quantitative data from three household surveys conducted over eighteen months and qualitative data conducted with participants over two years. We find compelling evidence that points to the synergic power of UBI Plus in supporting participants to more effectively and extensively meet not just their material, but also their psychological and relational needs. We recognise limits to our model and implementation - particularly with regard to responding to social, especially gendered, difference - but see enough evidence to advocate for UBI Plus and for needs-based approaches to research and social interventions.",
+      "url": "https://openalex.org/W7134805290",
+      "_adapter": "openalex",
+      "authors": [
+        "Joel Lazarus",
+        "Sarath Davala",
+        "Maria Franchi",
+        "Neil Howard",
+        "Nick Langridge",
+        "Santosh K. Malviya",
+        "Vibhor Mathur"
+      ],
+      "venue": "Social Indicators Research",
+      "publication_date": "2026",
+      "doi": "10.1007/s11205-026-03806-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "unconditional cash transfers",
+        "fundamental human needs",
+        "Max-Neef",
+        "slum dwellers",
+        "social intervention",
+        "psychological needs",
+        "relational needs",
+        "gendered difference",
+        "Poverty, Education, and Child Welfare",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Bolsa Família Case: a road to the Unconditional Basic Income",
+      "snippet": "The theory of the Unconditional Basic Income (UBI) has been debated for centuries (Suplicy, 2006). However, one of the major obstacles to the implementation of the UBI is lack of empirical testing. Basic Income pilots have been put into practice in recent years around the world (Standing, 2013). Conditional Cash Transfer (CCT) programs that resemble the UBI, to a certain degree, as is the case of the Bolsa Família (BF), have also been implemented. This project is internationally considered as an example of success in combating historical poverty and inequality in Brazil. Observing what lessons",
+      "full_text": "The theory of the Unconditional Basic Income (UBI) has been debated for centuries (Suplicy, 2006). However, one of the major obstacles to the implementation of the UBI is lack of empirical testing. Basic Income pilots have been put into practice in recent years around the world (Standing, 2013). Conditional Cash Transfer (CCT) programs that resemble the UBI, to a certain degree, as is the case of the Bolsa Família (BF), have also been implemented. This project is internationally considered as an example of success in combating historical poverty and inequality in Brazil. Observing what lessons may be learned from the Brazilian experience, the present work thus aims to analyze the Bolsa Família program so that contributionsto current UBI studies may also be considered. To achieve this end, based on the theoretical foundations of the UBI (Van Parijs, 1991, 1995, 1997, 2000, 2003, 2004, 2005, Mckay, 2001, Vanderborght, 2005, 2006, Standing, 2013, Pettit, 2007, Purdy, 1988, Merrill and Neves, 2021), some central topics are addressed, namely: (i) Freedom, (ii) Labor, (iii) Politics and (iv) Feminism. In addition, existing Basic Income projects are taken into account (Widerquist, 2019; Suplicy, 2006). Subsequently, the present study focuses on the Bolsa Família experience, narrating the genesis of the program, as well as its implementation and evolution over the years, which makes it possible to look into how the Brazilian socioeconomic indexes (Campello et al, 2013; Neri, 2018) have been affected since the creation of this Income Transfer policy. The main developments of the Bolsa Família project are then analyzed from the theoretical perspective of the UBI with a focus on the aforementioned topics, that is, Freedom, Labor, Politics and Feminism. From a preliminary stance, it may be observed that the Bolsa Família was enhanced especially up until 2013, when the Brazilian trade balance was going through a thriving moment of positive economic rates. However, upon reaching a period of crisis and unemployment, there were multiple setbacks in socioeconomic achievements obtained between 2003 and 2013. Hence, this work suggests that, if there were greater investments in quality public services, alongside investments in consumerism brought about by the BF, socioeconomic fluctuations would not have affected the beneficiaries of the CCT so strongly. Nevertheless, without intending to be an end in itself, the present work aims to engage and encourage the debate on setting up a functional and improved Unconditional Basic Income project.",
+      "url": "https://openalex.org/W4312972024",
+      "_adapter": "openalex",
+      "authors": [
+        "Thiago Monteiro de Souza"
+      ],
+      "venue": "Dialética eBooks",
+      "publication_date": "2022",
+      "doi": "10.48021/978-65-252-6209-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bolsa Família",
+        "unconditional basic income",
+        "conditional cash transfers",
+        "poverty reduction",
+        "income inequality",
+        "freedom",
+        "labor",
+        "politics",
+        "feminism",
+        "Brazilian trade balance",
+        "unemployment",
+        "social policy",
+        "Poverty, Education, and Child Welfare",
+        "Social Policy and Social Work in Brazil",
+        "Social Policy and Reform Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal Cash Transfers and Labor Market Outcomes",
+      "snippet": "One major criticism of Universal Basic Income is that unconditional cash transfers discourage recipients from working. Evidence to date has largely relied on targeted and/or conditional transfer programs. However, it is difficult to draw conclusions from such programs because universal transfers may induce a positive demand shock by distributing cash to a large portion of the population, which may in turn offset any negative labor supply responses. We estimate the causal effects of universal cash transfers on short‐run labor market activity by exploiting the timing and variation in size of a l",
+      "full_text": "One major criticism of Universal Basic Income is that unconditional cash transfers discourage recipients from working. Evidence to date has largely relied on targeted and/or conditional transfer programs. However, it is difficult to draw conclusions from such programs because universal transfers may induce a positive demand shock by distributing cash to a large portion of the population, which may in turn offset any negative labor supply responses. We estimate the causal effects of universal cash transfers on short‐run labor market activity by exploiting the timing and variation in size of a long‐running unconditional and universal transfer: Alaska's Permanent Fund Dividend. We find evidence of both a positive labor demand and negative labor supply response to the transfers. Small negative effects on the number of hours worked are found for women, especially those with young children. In contrast, we find an increase in the probability of employment for males in the months following the distribution. Altogether, a $1,000 increase in the per‐person disbursement leads to a 0.8 percent labor market contraction on an annual basis.",
+      "url": "https://openalex.org/W4311781714",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew J. Bibler",
+        "Mouhcine Guettabi",
+        "Matthew Reimer"
+      ],
+      "venue": "Journal of Policy Analysis and Management",
+      "publication_date": "2022",
+      "doi": "10.1002/pam.22455",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal cash transfers",
+        "universal basic income",
+        "labor supply",
+        "labor demand",
+        "labor market outcomes",
+        "Alaska Permanent Fund Dividend",
+        "employment probability",
+        "working hours",
+        "gender differences",
+        "working mothers",
+        "demand shocks",
+        "unconditional transfers",
+        "Gender, Labor, and Family Dynamics",
+        "Labor market dynamics and wage inequality",
+        "Poverty, Education, and Child Welfare"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unconditional basic income challenged by social justice : history, concept, experiment",
+      "snippet": "Le revenu de base inconditionnel à l’épreuve de la justice sociale : histoire, concept, expérimentation Cette thèse s'intéresse au revenu de base tel que formulé et développé par l'économiste et philosophe Philippe Van Parijs. A travers plusieurs méthodes complémentaires telles que l'histoire de la pensée économique, la philosophie économique et l'économie expérimentale, nous cherchons à étudier plusieurs enjeux du revenu de base. Dans un premier chapitre, nous démontrons la complexité du concept et cherchons à apporter une meilleure lecture de ce qu'est le revenu de base, et notamment comment",
+      "full_text": "Le revenu de base inconditionnel à l’épreuve de la justice sociale : histoire, concept, expérimentation Cette thèse s'intéresse au revenu de base tel que formulé et développé par l'économiste et philosophe Philippe Van Parijs. A travers plusieurs méthodes complémentaires telles que l'histoire de la pensée économique, la philosophie économique et l'économie expérimentale, nous cherchons à étudier plusieurs enjeux du revenu de base. Dans un premier chapitre, nous démontrons la complexité du concept et cherchons à apporter une meilleure lecture de ce qu'est le revenu de base, et notamment comment se structure la recherche scientifique qui l'étudie. Le deuxième chapitre vise à étudier la théorie de la justice de Van Parijs axée sur le revenu de base, afin d'examiner si cette proposition, tant sur le plan théorique qu'expérimental, peut répondre à la critique éthique avançant que le revenu de base déresponsabilise les individus du fait de son inconditionnalité. Enfin, dans le dernier chapitre, nous testons en laboratoire, à travers un protocole original, si la théorie de Van Parijs se retrouve dans les choix individuels et notamment si le maximin est à même de justifier le revenu de base, comme l'avance Van Parijs.",
+      "url": "https://openalex.org/W7152632952",
+      "_adapter": "openalex",
+      "authors": [
+        "Eva Jacob"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2025",
+      "doi": "10.70675/d66f2210z5f1cz49a2zb1dfzf47a42f0ecb1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "unconditional basic income",
+        "Philippe Van Parijs",
+        "social justice",
+        "maximin",
+        "history of economic thought",
+        "economic philosophy",
+        "experimental economics",
+        "laboratory experiments",
+        "deindividuation",
+        "Political Philosophy and Ethics",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unconditional basic income as an instrument for reducing income inequalities. The case of Poland",
+      "snippet": "Unconditional basic income (UBI) is the income allotted to all members of society individually, without the need to work. The right to this income and its level are unconditional and independent of the size and structure of households. In addition, the unconditional income is paid regardless of the income of citizens from other sources. The aim of this paper is to provide a theoretical and an empirical analysis of the UBI, with particular emphasis on the genesis and the effects of introducing this mechanism. The research was based on the analysis of economics literature and empirical results. ",
+      "full_text": "Unconditional basic income (UBI) is the income allotted to all members of society individually, without the need to work. The right to this income and its level are unconditional and independent of the size and structure of households. In addition, the unconditional income is paid regardless of the income of citizens from other sources. The aim of this paper is to provide a theoretical and an empirical analysis of the UBI, with particular emphasis on the genesis and the effects of introducing this mechanism. The research was based on the analysis of economics literature and empirical results. In the empirical part, the effects of the UBI pilot program implemented in various high and low economically developed countries have been taken into account. In particular, the effects of the Family 500+ program introduced in Poland have been presented, which is widely identified with the UBI program.",
+      "url": "https://openalex.org/W2938224699",
+      "_adapter": "openalex",
+      "authors": [
+        "Piotr Misztal"
+      ],
+      "venue": "Acta Oeconomica",
+      "publication_date": "2019",
+      "doi": "10.1556/032.2019.69.1.4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unconditional basic income",
+        "income inequality",
+        "Poland",
+        "social policy",
+        "income redistribution",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "AI: UBI Income Portfolio Adjustment to Technological Transformation",
+      "snippet": "Positive and normative claims that artificial intelligence (AI) will or should lead to adoption of a universal basic income policy (UBI) remain insufficiently empirically grounded to merit serious consideration. Long-term trends in individual/familial income portfolio adjustment (IPA) to business, economic, and technological change (BETC) point to continued incremental changes in the ways that individuals/families achieve life goals, not a fundamental structural break necessitating radical policy changes that may not be desirable in any event. Moreover, if AI proves a more rapid disruptor than",
+      "full_text": "Positive and normative claims that artificial intelligence (AI) will or should lead to adoption of a universal basic income policy (UBI) remain insufficiently empirically grounded to merit serious consideration. Long-term trends in individual/familial income portfolio adjustment (IPA) to business, economic, and technological change (BETC) point to continued incremental changes in the ways that individuals/families achieve life goals, not a fundamental structural break necessitating radical policy changes that may not be desirable in any event. Moreover, if AI proves a more rapid disruptor than anticipated, UBI-like payments can be made quickly, as recent bailouts and fiscal stimuli demonstrate.",
+      "url": "https://openalex.org/W3195476532",
+      "_adapter": "openalex",
+      "authors": [
+        "Aleksandra Przegalińska",
+        "Robert Eric Wright"
+      ],
+      "venue": "Frontiers in Human Dynamics",
+      "publication_date": "2021",
+      "doi": "10.3389/fhumd.2021.725516",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "artificial intelligence",
+        "universal basic income",
+        "technological change",
+        "income distribution",
+        "household income",
+        "economic disruption",
+        "fiscal stimulus",
+        "policy evaluation",
+        "Labor market dynamics and wage inequality",
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unconditional basic income as a source of social growth – selected issues",
+      "snippet": "Purpose: The aim of this article is to analyze the proposal of unconditional basic income (UBI) in the context of social inequalities and to elucidate the fundamental aspects of this concept. The analysis of the UBI concept is conducted without reference to the sources of financing for this solution.Design/methodology/approach: The primary research methods employed are a literature review and the observation of reality. Findings: The implementation of unconditional basic income, as envisioned by Klaus Schwab, is projected to lead to a significant increase in social inequality. Research limitat",
+      "full_text": "Purpose: The aim of this article is to analyze the proposal of unconditional basic income (UBI) in the context of social inequalities and to elucidate the fundamental aspects of this concept. The analysis of the UBI concept is conducted without reference to the sources of financing for this solution.Design/methodology/approach: The primary research methods employed are a literature review and the observation of reality. Findings: The implementation of unconditional basic income, as envisioned by Klaus Schwab, is projected to lead to a significant increase in social inequality. Research limitations/implications:To avert the potential negative outcomes, it is essential to initiate a robust discourse and develop a comprehensive system with detailed solutions. It is recommended to engage not only economists, lawyers, and policymakers but also entrepreneurs and trade unions, ensuring that the resulting concept is as optimal as possible. Practical implications: (if applicable) What outcomes and implications for practice, applications and consequences are identified? How will the research impact upon the business or enterprise? What changes to practice should be made as a result of this research? What is the commercial or economic impact? Not all papers will have practical implications. Social implications: (if applicable) What will be the impact on society of this research? How will it influence public attitudes? How will it influence (corporate) social responsibility or environmental issues? How could it inform public or industry policy? How might it affect quality of life? Not all papers will have social implications.Originality/value: This article contributes to the academic discourse by evaluating the concept of unconditional basic income in relation to social inequality.",
+      "url": "https://openalex.org/W4402340322",
+      "_adapter": "openalex",
+      "authors": [
+        "Sławomir Jankiewicz"
+      ],
+      "venue": "Scientific Papers of Silesian University of Technology Organization and Management Series",
+      "publication_date": "2024",
+      "doi": "10.29119/1641-3466.2024.200.11",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unconditional basic income",
+        "social inequality",
+        "social growth",
+        "Klaus Schwab",
+        "social policy",
+        "financing of basic income",
+        "stakeholder engagement",
+        "trade unions",
+        "Social Policy and Reform Studies",
+        "Social Issues and Policies",
+        "Political Philosophy and Ethics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "5.1.2_GNB.TOTA.AID.ADPP.HUM — International aid disbursed to total education, ADPP (Humana People to People) to Guinea Bissau (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.2_GNB.TOTA.AID.ADPP.HUM",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.2_GNB.TOTA.AID.ADPP.HUM",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "5.1.3_TJK.TOTA.AID.OPENS — International aid disbursed to total education, Open Society Foundations to Tajikistan (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.3_TJK.TOTA.AID.OPENS",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.3_TJK.TOTA.AID.OPENS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
+      "snippet": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "full_text": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "url": "https://data.worldbank.org/indicator/1.1_YOUTH.LITERACY.RATE",
+      "_adapter": "world_bank",
+      "authors": [
+        "Source of information: UNESCO Institute for Statistics (www.uis.unesco.org). Please refer to its website for country-specific details on the specific national data sources and method used."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.1_YOUTH.LITERACY.RATE",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Atkin.0.5 — Atkinson, A(.5)",
+      "snippet": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "full_text": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "url": "https://data.worldbank.org/indicator/3.0.Atkin.0.5",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Atkin.0.5",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Atkin.1 — Atkinson, A(1)",
+      "snippet": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "full_text": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "url": "https://data.worldbank.org/indicator/3.0.Atkin.1",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Atkin.1",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Atkin.2 — Atkinson, A(2)",
+      "snippet": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "full_text": "Atkinson (1970) proposed this class of inequality measures with  a weighting parameter ε which measures aversion to inequality. As ε rises, the index becomes more sensitive to transfers at the lower end of the distribution and less sensitive to transfers at the top. The limit case, ε→0, the index reflects the Function of Rawls which only takes account of transfers to the very lowest income group; at the other extreme, when ε=0, we obtain the linear utility function. This ranks distributions solely according to total income.",
+      "url": "https://data.worldbank.org/indicator/3.0.Atkin.2",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Atkin.2",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Rate75-25 — Rate 75/25",
+      "snippet": "The decile dispersion ratio presents the ratio of the average income of the richest 25 percent by that of the poorest 25 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "full_text": "The decile dispersion ratio presents the ratio of the average income of the richest 25 percent by that of the poorest 25 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "url": "https://data.worldbank.org/indicator/3.0.Rate75-25",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Rate75-25",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Rate90-10 — Rate 90/10",
+      "snippet": "The decile dispersion ratio presents the ratio of the average income of the richest 10 percent by that of the poorest 10 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "full_text": "The decile dispersion ratio presents the ratio of the average income of the richest 10 percent by that of the poorest 10 percent. This ratio expresses the income of the top quantile as multiples of that of the poorest quantile. However, it ignores information about incomes in the middle of the income distribution and doesn’t use information about the distribution of income within the top and bottom deciles or percentiles.",
+      "url": "https://data.worldbank.org/indicator/3.0.Rate90-10",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Rate90-10",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B11 — Workers living with less than the national poverty line by worker formality",
+      "snippet": "Workers living with less than the national poverty line by worker formality",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B11&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B11",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B12 — Workers living with less than the international poverty line by worker formality, gender and status in employment",
+      "snippet": "Workers living with less than the international poverty line by worker formality, gender and status in employment",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B12&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B12",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B10 — Households with workers living with less than international poverty line by household formality",
+      "snippet": "Households with workers living with less than international poverty line by household formality",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B10&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B10",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B28 — Population living with less than the international poverty line by household formality and gender",
+      "snippet": "Population living with less than the international poverty line by household formality and gender",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B28&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B28",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_BEL — Earnings of workers relative to the earnings of workers with below upper secondary educational attainment, by age group, gender and educational attainment level",
+      "snippet": "Earnings of workers relative to the earnings of workers with below upper secondary educational attainment, by age group, gender and educational attainment level",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_EARN_REL_BEL&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_EARN_REL_BEL",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_UPPER — Earnings of workers relative to the earnings of workers with upper secondary educational attainment, by age group, gender and educational attainment level",
+      "snippet": "Earnings of workers relative to the earnings of workers with upper secondary educational attainment, by age group, gender and educational attainment level",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_EARN_REL_UPPER&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_EARN_REL_UPPER",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_DEMO@DF_MOBILITY — Population mobility within the country - Regions",
+      "snippet": "Population mobility within the country - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_DEMO@DF_MOBILITY&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_DEMO@DF_MOBILITY",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_YAD — Earnings of workers relative to the earnings of 25-34 year-olds, by age group, gender and educational attainment level",
+      "snippet": "Earnings of workers relative to the earnings of 25-34 year-olds, by age group, gender and educational attainment level",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_EARN_REL_YAD&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_EARN_REL_YAD",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is There Empirical Evidence on How the Implementation of a Universal Basic Income (UBI) Affects Labour Supply? A Systematic Review",
+      "snippet": "The objective of this article is to determine, as conclusively as possible, if the implementation of a Universal Basic Income (UBI) would lead to a significant reduction in the working age population labour supply. If this were true, implementation of a UBI may not be sustainable. To do this, we will compile empirical evidence from studies over the last few decades on the effects of implementation of a UBI on employment. We apply the PRISMA methodology to better judge their validity, which ensures maximum reliability of the results by avoiding biases and making the work reproducible. Given tha",
+      "full_text": "The objective of this article is to determine, as conclusively as possible, if the implementation of a Universal Basic Income (UBI) would lead to a significant reduction in the working age population labour supply. If this were true, implementation of a UBI may not be sustainable. To do this, we will compile empirical evidence from studies over the last few decades on the effects of implementation of a UBI on employment. We apply the PRISMA methodology to better judge their validity, which ensures maximum reliability of the results by avoiding biases and making the work reproducible. Given that the methodologies used in these studies are diverse, they are reviewed to contextualize the results taking into account the possible limitations detected in these methodologies. While many authors have been writing about this issue citing experiences or experiments, the added value of this article is that it performs a systematic review following a widely tested scientific methodology. Over 1200 documents that discuss the UBI/employment relationship have been reviewed. We found a total of 50 empirical cases, of which 18 were selected, and 38 studies with contrasted empirical evidence on this relationship. The results speak for themselves: Despite a detailed search, we have not found any evidence of a significant reduction in labour supply. Instead, we found evidence that labour supply increases globally among adults, men and women, young and old, and the existence of some insignificant and functional reductions to the system such as a decrease in workers from the following categories: Children, the elderly, the sick, those with disabilities, women with young children to look after, or young people who continued studying. These reductions do not reduce the overall supply since it is largely offset by increased supply from other members of the community.",
+      "url": "https://openalex.org/W3082690747",
+      "_adapter": "openalex",
+      "authors": [
+        "Manuela Adelaida de Paz Báñez",
+        "María José Asensio Coto",
+        "Celia Sánchez López",
+        "María-Teresa Aceytuno"
+      ],
+      "venue": "Sustainability",
+      "publication_date": "2020",
+      "doi": "10.3390/su12229459",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "labor supply",
+        "employment effects",
+        "working-age population",
+        "women with young children",
+        "disabled workers",
+        "older workers",
+        "Labor market dynamics and wage inequality",
+        "Gender, Labor, and Family Dynamics",
+        "Social Policy and Reform Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal Basic Income and the Labour Market: A Microeconomic Analysis with Evidence from International Experiments",
+      "snippet": "Universal Basic Income (UBI) has gained increasing attention as a potential policy response to labour market risks arising from automation, precarious employment and rising income inequality. Despite growing interest, its labour market effects remain highly contested, particularly regarding work incentives and employment outcomes. This paper examines the impact of UBI on labour market behaviour from a microeconomic perspective, integrating labour—leisure choice, life-cycle consumption and occupational choice into a unified analytical framework. Using evidence from major international UBI-relat",
+      "full_text": "Universal Basic Income (UBI) has gained increasing attention as a potential policy response to labour market risks arising from automation, precarious employment and rising income inequality. Despite growing interest, its labour market effects remain highly contested, particularly regarding work incentives and employment outcomes. This paper examines the impact of UBI on labour market behaviour from a microeconomic perspective, integrating labour—leisure choice, life-cycle consumption and occupational choice into a unified analytical framework. Using evidence from major international UBI-related experiments and programmes—including the Finnish basic income experiment, the Alaska Permanent Fund Dividend, long-term cash transfer programmes in Kenya, and the Stockton Economic Empowerment Demonstration in the United States—we employ a Difference-in-Differences (DID) approach to identify the causal effects of UBI on labour supply, entrepreneurship, income and employment quality. The empirical results indicate that UBI leads to a small and short-run reduction in labour supply, consistent with income effects predicted by the labour—leisure model. At the same time, UBI significantly increases entrepreneurial activity and improves income outcomes, reflecting its role as a risk-buffering mechanism. Moreover, evidence suggests that stable income support facilitates human capital investment and enhances long-run labour market quality. Overall, the findings imply that UBI does not simply weaken work incentives but may contribute to a more dynamic and resilient labour market through structural and intertemporal channels.",
+      "url": "https://openalex.org/W7127038019",
+      "_adapter": "openalex",
+      "authors": [
+        "Bofan Ren"
+      ],
+      "venue": "Advances in Economics Management and Political Sciences",
+      "publication_date": "2026",
+      "doi": "10.54254/2754-1169/2026.ld31635",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "labor supply",
+        "work incentives",
+        "entrepreneurship",
+        "income effects",
+        "human capital investment",
+        "job quality",
+        "risk buffering",
+        "automation",
+        "precarious employment",
+        "income inequality",
+        "cash transfers",
+        "life-cycle consumption",
+        "career choice",
+        "Finland basic income experiment",
+        "Alaska Permanent Fund Dividend"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The basic income experiment 2017–2018 in Finland: preliminary results",
+      "snippet": "Prime Minister Juha Sipilä's Government set customer orientation of services as one of the strategic objectives of the Governmental Programme. To achieve this goal, Sipilä’s government decided to launch a basic income experiment during its term. By experimenting with basic income, Sipilä’s government tried to find out whether the introduction of a basic income could make the social security system in Finland more inclusive and further increase the labour supply. The Ministry of Social Affairs and Health and Kela - The Social Insurance Institution of Finland have agreed on the assessment of the",
+      "full_text": "Prime Minister Juha Sipilä's Government set customer orientation of services as one of the strategic objectives of the Governmental Programme. To achieve this goal, Sipilä’s government decided to launch a basic income experiment during its term. By experimenting with basic income, Sipilä’s government tried to find out whether the introduction of a basic income could make the social security system in Finland more inclusive and further increase the labour supply. The Ministry of Social Affairs and Health and Kela - The Social Insurance Institution of Finland have agreed on the assessment of the basic income experiment. The assessment of the basic income experiment is carried out by Kela, together with the VATT Institute for Economic Research, the University of Turku, the University of Helsinki, the La-bour Institute for Economic Research, the Finnish Association for Mental Health and Tänk. The scientific director of the research project is Programme Director (SRC) Olli Kangas, from the University of Turku, and the administrative director is Research Professor Jaana Martikainen, from Kela. The Basic Income Experiment Evaluation Project studies the effects of basic income, utilizing both registry, survey and interview data. The research results of the subprojects will be reported in stages during the evaluation research project running from 2019 to 2020. This report is the first research publication presenting the effects of the basic income experiment in Finland. It includes a preliminary register-based statistical analysis of the employment effects of the experiment for 2017. An analysis based on survey data examines the impact of the experiment on the wellbeing of the basic income recipients",
+      "url": "https://openalex.org/W2913727317",
+      "_adapter": "openalex",
+      "authors": [
+        "Olli E. Kangas",
+        "Signe Jauhiainen",
+        "Miska Simanainen",
+        "Minna Ylikännö"
+      ],
+      "venue": "UTUPub (University of Turku)",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "basic income",
+        "basic income experiments",
+        "Finland",
+        "employment effects",
+        "labor supply",
+        "social security",
+        "well-being",
+        "social policy evaluation",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality",
+        "Employment and Welfare Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal Basic Income, Labor Supply and Income Inequality",
+      "snippet": "The notion of a Universal Basic Income (UBI), an unconditional lump-sum transfer to everyone in the society, has a long tradition in the fields of philosophy and economics. The proposal has again received interest due to concerns regarding technological progression and the complexity of current social insurance schemes. However, opponents of the UBI continues to worry about the costs of such a universal income support and the negative impacts it might have on labor supply. The purpose of this master thesis is to analyze the impacts of introducing a tax and income support reform based upon Atki",
+      "full_text": "The notion of a Universal Basic Income (UBI), an unconditional lump-sum transfer to everyone in the society, has a long tradition in the fields of philosophy and economics. The proposal has again received interest due to concerns regarding technological progression and the complexity of current social insurance schemes. However, opponents of the UBI continues to worry about the costs of such a universal income support and the negative impacts it might have on labor supply. The purpose of this master thesis is to analyze the impacts of introducing a tax and income support reform based upon Atkinson's (1995) Universal Basic Income and Flat Tax (UBI/FT) proposal on labor supply and income inequality in Norway. Using a structural empirical labor supply model, I assess the effects of hypothetical tax-benefit reforms assuming policy-invariant preferences and job opportunities. Four variations of the UBI/FT proposal are investigated, with various levels of basic income and flat tax rate on income. The level of the basic income is set in accordance with the basic amount in the Norwegian National Insurance scheme (\"Grunnbeløp\") while the flat tax was set according to the standard tax rate on labor and capital income as of 2011. By maintaining a flat income tax rate at 28 percent, the study shows positive effects on labor supply from implementing a universal basic income. In fact, the results indicate that an increased basic income only has a negative effect on labor supply for women belonging to the lowest 25 percent of the income distribution.I find that single individuals are more responsive than married couples, and that lower-income household respond more than those with higher incomes. The reform has positive effects on disposable income as both labor income and government transfers increase. The increase in income leads to increased government revenue from payroll taxes and value added tax. However, as the UBI leads to a massive increase in government transfers, total net tax revenues decrease substantially when the flat tax is kept constant at 28 percent. This motivates the assessment of an alternative UBI/FT proposal under the constraint of fiscal neutrality. When increasing the flat tax rate on income, aggregated labor supply is found to decrease, with the decrease in labor supply being greater the greater the flat tax rate on income. The combination of a more generous basic income and an increased flat tax on income reduces income inequality substantially. The distributional impacts show that a relative high level of basic income is needed to reduce income inequality in Norway, if a flat tax replaces the current progressive taxation of income. Finally, given the nature of labor supply responses, there is a good case for introducing progressive taxation on income as a supplement to the UBI/FT proposal.",
+      "url": "https://openalex.org/W2908946113",
+      "_adapter": "openalex",
+      "authors": [
+        "Henrik Svensli"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "universal basic income",
+        "labor supply",
+        "income inequality",
+        "flat tax",
+        "tax and benefit reform",
+        "tax neutrality",
+        "progressive taxation",
+        "transfer payments",
+        "disposable income",
+        "Norway",
+        "gender differences in labor supply",
+        "Gender, Labor, and Family Dynamics",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is Funding a Large Universal Basic Income Feasible? A Quantitative Analysis of UBI with Endogenous Labour Supply",
+      "snippet": "This article addresses a key point of contention in the ongoing UBI debate: given the way labour supply responds to tax changes, is it possible to fund a large UBI using income taxes? Using recent empirical estimates and quantitative tools from the public economics literature, we assess what level of UBI may be funded given the fall in labour supply that could be induced by the required larger taxes. Despite a prevalent belief that a large UBI would be fiscally irresponsible, we find that it is possible to fund a large annual UBI over £11,000 per person, that it could be funded through a 45% f",
+      "full_text": "This article addresses a key point of contention in the ongoing UBI debate: given the way labour supply responds to tax changes, is it possible to fund a large UBI using income taxes? Using recent empirical estimates and quantitative tools from the public economics literature, we assess what level of UBI may be funded given the fall in labour supply that could be induced by the required larger taxes. Despite a prevalent belief that a large UBI would be fiscally irresponsible, we find that it is possible to fund a large annual UBI over £11,000 per person, that it could be funded through a 45% flat tax, but that increasing taxes on the most affluent alone would be insufficient. Our findings highlight an important tension: a large UBI is possible, but it requires large tax rates, including for those at the bottom of the income distribution.",
+      "url": "https://openalex.org/W3112100689",
+      "_adapter": "openalex",
+      "authors": [
+        "Maitreesh Ghatak",
+        "Xavier Jaravel"
+      ],
+      "venue": "LSE Public Policy Review",
+      "publication_date": "2020",
+      "doi": "10.31389/lseppr.9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "fiscal feasibility",
+        "labor supply",
+        "income tax",
+        "flat tax",
+        "tax rates",
+        "wealth tax",
+        "endogenous labor supply",
+        "public finance",
+        "Economic and Fiscal Studies",
+        "Social Policy and Reform Studies",
+        "Politics, Economics, and Education Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Moves to a basic income-flat tax system in Australia: implications for the distribution of income and supply of labour",
+      "snippet": "Problems with work disincentives and poverty traps apparent in the Australian tax-transfer system have led to a renewed debate about the advantages of universal benefits relative to means-tested benefits. This paper examines the implications of moving to a system where benefits are universal and the marginal tax rate schedule is simplified to a constant rate, refered to as a basic income — flat tax system. The Melbourne Institute Tax Transfer Simulator(MITTS), a behavioural micro-simulation model of the Australian tax-transfer system is used to examine the distributional, labour supply and gov",
+      "full_text": "Problems with work disincentives and poverty traps apparent in the Australian tax-transfer system have led to a renewed debate about the advantages of universal benefits relative to means-tested benefits. This paper examines the implications of moving to a system where benefits are universal and the marginal tax rate schedule is simplified to a constant rate, refered to as a basic income — flat tax system. The Melbourne Institute Tax Transfer Simulator(MITTS), a behavioural micro-simulation model of the Australian tax-transfer system is used to examine the distributional, labour supply and government expenditure effects of moving to a basic income—flat tax system. Providing basic income levels that coincide with current benefit rates is costly, with a marginal tax rate of over fifty percent required for revenue neutrality. Such a system, while equitable, is found to reduce labour supply. If a version to inequality is high, this system is found to be socialy optimal, even after reductions in labour supply. Decreases in the marginal tax rate improve work incentives and increase the supply of labour, but increase inequality and impose a significant cost burden on government. A decline in the level of basic income of at least half is required to fund a reduction in the marginal tax rate to thirty percent. While the distortions to behaviour are minimal with this final system, it is extremely inequitable and social welfare reducing, even after a counting for changes in labour supply.",
+      "url": "https://openalex.org/W1507815671",
+      "_adapter": "openalex",
+      "authors": [
+        "Rosanna Scutella"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2004",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "basic income",
+        "flat tax",
+        "universal basic income",
+        "tax and transfer system",
+        "marginal tax rates",
+        "labor supply",
+        "work incentives",
+        "poverty trap",
+        "means-tested benefits",
+        "income distribution",
+        "inequality",
+        "government spending",
+        "revenue neutrality",
+        "social welfare (welfare economics)",
+        "Australia",
+        "Economic and Fiscal Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Labour supply and taxes",
+      "snippet": "In this paper we provide an overview of the literature relating labour supply to taxes and welfare benefits with a focus on presenting the empirical consensus. We begin with a basic continuous hours model, where individuals have completely free choice over their hours of work. We then consider fixed costs of work, the complications introduced by the benefits system, dynamic aspects of labour supply and we place the analysis in the context of the family. The key conclusion of this work is that in order to estimate the impact of tax reform and be able to generalise results, a structural approach",
+      "full_text": "In this paper we provide an overview of the literature relating labour supply to taxes and welfare benefits with a focus on presenting the empirical consensus. We begin with a basic continuous hours model, where individuals have completely free choice over their hours of work. We then consider fixed costs of work, the complications introduced by the benefits system, dynamic aspects of labour supply and we place the analysis in the context of the family. The key conclusion of this work is that in order to estimate the impact of tax reform and be able to generalise results, a structural approach that takes account of many of these issues is desirable. We then discuss the 'new Tax Responsiveness' literature which uses the response of taxable income to the marginal tax rate as a summary statistic of the behavioural response to taxation. Underlying this approach is the unsatisfactory nature of using hours as a proxy for labour effort for those with high levels of autonomy on the job and who already work long hours, such as the self employed or senior executives. After discussing relevant theory we then provide a summary of empirical estimates and the methodology underlying the studies. Our conclusion is that hours of work are relatively inelastic for men, but are a little more responsive for married women and lone mothers. On the other hand, participation is quite sensitive to taxation and benefits for women. Within this paper we present new estimates from a discrete participation model for both married and single men based on the numerous reforms over the past two decades in the UK. We find that the participation of low education men is somewhat more responsive to incentives than previously thought. For men with high levels of education, participation is virtually unresponsive; here the literature on taxable income suggests that there may be significant welfare costs of taxation, although much of this seems to be a result of shifting income and consumption to non-taxable forms as opposed to actual reductions in work effort.",
+      "url": "https://openalex.org/W2123813847",
+      "_adapter": "openalex",
+      "authors": [
+        "Costas Meghir",
+        "David Phillips"
+      ],
+      "venue": "Working paper series - Institute for Fiscal Studies/Working papers",
+      "publication_date": "2008",
+      "doi": "10.1920/wp.ifs.2008.0804",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "labor supply",
+        "taxation",
+        "welfare benefits",
+        "working hours",
+        "tax responsiveness",
+        "marginal tax rates",
+        "labor force participation",
+        "female labor supply",
+        "single mothers",
+        "self-employment",
+        "tax reform",
+        "Gender, Labor, and Family Dynamics",
+        "Economic and Fiscal Studies",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal Basic Income in the Developing World",
+      "snippet": "Should developing countries give all of their citizens enough money to live on? Interest in this idea has grown enormously in recent years, reflecting both positive results from a number of existing cash transfer programs and dissatisfaction with the perceived limitations of piecemeal, targeted approaches to reducing extreme poverty. We discuss what we know (and what we do not) about three questions: what recipients would likely do with the incremental income, whether this would unlock further economic growth, and whether giving the money to everyone (as opposed to targeting it) would be wise.",
+      "full_text": "Should developing countries give all of their citizens enough money to live on? Interest in this idea has grown enormously in recent years, reflecting both positive results from a number of existing cash transfer programs and dissatisfaction with the perceived limitations of piecemeal, targeted approaches to reducing extreme poverty. We discuss what we know (and what we do not) about three questions: what recipients would likely do with the incremental income, whether this would unlock further economic growth, and whether giving the money to everyone (as opposed to targeting it) would be wise.",
+      "url": "https://openalex.org/W3123452675",
+      "_adapter": "openalex",
+      "authors": [
+        "Abhijit Banerjee",
+        "Paul Niehaus",
+        "Tavneet Suri"
+      ],
+      "venue": "Annual Review of Economics",
+      "publication_date": "2019",
+      "doi": "10.1146/annurev-economics-080218-030229",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "developing countries",
+        "cash transfers",
+        "extreme poverty",
+        "targeted transfers",
+        "economic growth",
+        "poverty reduction",
+        "Poverty, Education, and Child Welfare",
+        "Income, Poverty, and Inequality",
+        "International Development and Aid"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What did we learn from the North American income maintenance experiments? : new data and evidence on household behavior and labor supply",
+      "snippet": "What did we learn from the North American income maintenance experiments? : new data and evidence on household behavior and labor supply. Working paper series / CLEF, Canadian Labour Economics Forum ; WP #91 — 2025 — Mincome, Two-parent families, New Jersey, Gary (Ind.), Seattle (Wash.), Denver (Colo.)",
+      "full_text": null,
+      "url": "https://clef.uwaterloo.ca/wp-content/uploads/2025/10/CLEF-091-2025.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Riddell, Chris",
+        "Riddell, William Craig"
+      ],
+      "venue": "Working paper series / CLEF, Canadian Labour Economics Forum ; WP #91",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10015464303",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson)",
+      "snippet": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson). [Wellington] : New Zealand House of Representatives — 2008 — Geldpolitik, Monetary policy, Inflationssteuerung, Inflation targeting, Wirkungsanalyse, Impact assessment",
+      "full_text": null,
+      "url": "http://www.parliament.nz/NR/rdonlyres/51084E05-C9EC-4C7F-889B-5F1F52A5A8CC/93817/DBSCH_SCR_4210_6281.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Chauvel, Charles"
+      ],
+      "venue": "[Wellington] : New Zealand House of Representatives",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10003784077",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "repec",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.1.90usd — Poverty Headcount ($1.90 a day)",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2011 PPP) below the poverty line.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2011 PPP) below the poverty line.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.1.90usd",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.1.90usd",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.2.5usd — Poverty Headcount ($2.50 a day)",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.2.5usd",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.2.5usd",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.Mid10to50 — Middle Class ($10-50 a day) Headcount",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.Mid10to50",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.Mid10to50",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.Ofcl — Official Moderate Poverty Rate-National",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income below the official poverty line developed by each country.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income below the official poverty line developed by each country.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.Ofcl",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of data from National Statistical Offices."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.Ofcl",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.Poor4uds — Poverty Headcount ($4 a day)",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.Poor4uds",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.Poor4uds",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.HCount.Vul4to10 — Vulnerable ($4-10 a day) Headcount",
+      "snippet": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "full_text": "The poverty headcount index measures the proportion of the population with daily per capita income (in 2005 PPP) below the poverty line.",
+      "url": "https://data.worldbank.org/indicator/1.0.HCount.Vul4to10",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.HCount.Vul4to10",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.PGap.1.90usd — Poverty Gap ($1.90 a day)",
+      "snippet": "The poverty gap captures the mean aggregate income or consumption shortfall relative to the poverty line across the entire population. It measures the total resources needed to bring all the poor to the level of the poverty line (averaged over the total population).",
+      "full_text": "The poverty gap captures the mean aggregate income or consumption shortfall relative to the poverty line across the entire population. It measures the total resources needed to bring all the poor to the level of the poverty line (averaged over the total population).",
+      "url": "https://data.worldbank.org/indicator/1.0.PGap.1.90usd",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.PGap.1.90usd",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.0.PGap.2.5usd — Poverty Gap ($2.50 a day)",
+      "snippet": "The poverty gap captures the mean aggregate income or consumption shortfall relative to the poverty line across the entire population. It measures the total resources needed to bring all the poor to the level of the poverty line (averaged over the total population).",
+      "full_text": "The poverty gap captures the mean aggregate income or consumption shortfall relative to the poverty line across the entire population. It measures the total resources needed to bring all the poor to the level of the poverty line (averaged over the total population).",
+      "url": "https://data.worldbank.org/indicator/1.0.PGap.2.5usd",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.0.PGap.2.5usd",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_EGDNA_SOCDEM@DF_SOCIODEMOGRAPHIC_LABOUR — Population in the National Accounts: distribution of people in income quintiles by labour market status",
+      "snippet": "Population in the National Accounts: distribution of people in income quintiles by labour market status",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EGDNA_SOCDEM@DF_SOCIODEMOGRAPHIC_LABOUR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_EGDNA_SOCDEM@DF_SOCIODEMOGRAPHIC_LABOUR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_FUA_LAB@DF_LABOUR — Labour market - FUAs",
+      "snippet": "Labour market - FUAs",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_FUA_LAB@DF_LABOUR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_FUA_LAB@DF_LABOUR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_LA_LABOUR_DDOWN@DF_EMPLOYMENT_DDOWN — Employment by age group and sex - Local Areas",
+      "snippet": "Employment by age group and sex - Local Areas",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_LA_LABOUR_DDOWN@DF_EMPLOYMENT_DDOWN&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_LA_LABOUR_DDOWN@DF_EMPLOYMENT_DDOWN",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO@DF_INC — Income - Regions",
+      "snippet": "Income - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_INC&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_INC",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO@DF_LPR — Labour productivity by main economic activity - Regions",
+      "snippet": "Labour productivity by main economic activity - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_LPR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_LPR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_LPR_ROPI — Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_LPR_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_LPR_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_LAB@DF_LEVELS — Labour indicators levels - Regions",
+      "snippet": "Labour indicators levels - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_LAB@DF_LEVELS&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_LAB@DF_LEVELS",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_REG_LAB@DF_RATES — Labour indicators rates - Regions",
+      "snippet": "Labour indicators rates - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_LAB@DF_RATES&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_LAB@DF_RATES",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists have found carbon dioxide on Pluto’s largest moon – offering clues about how it formed",
+      "snippet": "Scientists have found carbon dioxide on Pluto’s largest moon – offering clues about how it formed",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.fqqf6c3hk",
+      "_adapter": "crossref",
+      "authors": [
+        "Brad Tucker"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.fqqf6c3hk",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "We don’t know whether most medical treatments work, and we know even less about whether they cause harm – new study",
+      "snippet": "We don’t know whether most medical treatments work, and we know even less about whether they cause harm – new study",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.qyn3ydgwp",
+      "_adapter": "crossref",
+      "authors": [
+        "Jeremy Howick"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/ab.qyn3ydgwp",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Online Learning for Less-Prepared Students",
+      "snippet": "Online Learning for Less-Prepared Students",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203095959-15",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Learning Online",
+      "publication_date": "2014",
+      "doi": "10.4324/9780203095959-15",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Student Perspectives: Courtroom Behavior",
+      "snippet": "Student Perspectives: Courtroom Behavior",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781506373157",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2017",
+      "doi": "10.4135/9781506373157",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "4.1. People work less",
+      "snippet": "4.1. People work less",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/404167531452",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/404167531452",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What young people have to say about sex work? An exploration",
+      "snippet": "What young people have to say about sex work? An exploration",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.sexol.2022.09.004",
+      "_adapter": "crossref",
+      "authors": [
+        "P. Swathisha",
+        "S. Deb"
+      ],
+      "venue": "Sexologies",
+      "publication_date": "2022",
+      "doi": "10.1016/j.sexol.2022.09.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortchanged",
+      "snippet": "Shortchanged",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/acprof:oso/9780195367690.001.0001",
+      "_adapter": "crossref",
+      "authors": [
+        "Mariko Lin Chang"
+      ],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.1093/acprof:oso/9780195367690.001.0001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Who Has What?",
+      "snippet": "Who Has What?",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/acprof:oso/9780195367690.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "Mariko Lin Chang"
+      ],
+      "venue": "Shortchanged",
+      "publication_date": "2010",
+      "doi": "10.1093/acprof:oso/9780195367690.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A graph for which the second largest distance eigenvalue is less than $\\frac{-3+\\sqrt{5}}{2}$ is chordal",
+      "snippet": "Let $G$ be a connected graph with vertex set $V(G)$. The distance, $d_G(u,v)$, between vertices $u$ and $v$ in $G$ is defined as the length of a shortest path between $u$ and $v$ in $G$. The distance matrix of $G$ is the matrix $D(G)=(d_G(u,v))_{u,v\\in V(G)}$. The second largest distance eigenvalue of $G$ is the second largest one in the spectrum of $D(G)$. We show that any connected graph with the second largest distance eigenvalue less than $\\frac{-3+\\sqrt{5}}{2}$ is chordal, and characterize those bicyclic graphs and split graphs with the second largest distance eigenvalue less than $-\\frac",
+      "full_text": "Let $G$ be a connected graph with vertex set $V(G)$. The distance, $d_G(u,v)$, between vertices $u$ and $v$ in $G$ is defined as the length of a shortest path between $u$ and $v$ in $G$. The distance matrix of $G$ is the matrix $D(G)=(d_G(u,v))_{u,v\\in V(G)}$. The second largest distance eigenvalue of $G$ is the second largest one in the spectrum of $D(G)$. We show that any connected graph with the second largest distance eigenvalue less than $\\frac{-3+\\sqrt{5}}{2}$ is chordal, and characterize those bicyclic graphs and split graphs with the second largest distance eigenvalue less than $-\\frac{1}{2}$.",
+      "url": "https://arxiv.org/abs/2307.00917v5",
+      "_adapter": "arxiv",
+      "authors": [
+        "Haiyan Guo",
+        "Bo Zhou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-07-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2307.00917v5",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
+      "snippet": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact",
+      "full_text": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact of interventions on out-come probabilities. This enables SafeStep to select interventions that maximize the likelihood of the person reaching their destination. SafeStep was evaluated through experiments on travel graph generation and a field study involving 26 real-world journeys. Results showed that combining Anticip8 for failure pre-diction with GPT-based models for intervention evaluation yields the most re-liable performance. User feedback indicated that SafeStep improves confidence and perceived safety during travel, although interface usability needs to be im-proved for the target demographic. In the future, we would like to improve and release SafeStep. The AI system that was developed for SafeStep could be ap-plied in other areas, such as mental health, career coaching and addiction treatment.",
+      "url": "https://arxiv.org/abs/2607.21156v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elderly People with Frailty or Dementia Azul Debenedetti",
+        "David Gamez",
+        "Franco Such",
+        "Nik Kairinos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.21156v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Continuous Cash-Overlay Filters for a Static Growth--Defensive Risk Sleeve: Slow-Tail Compensation, V-Shape Crash Brakes, Walk-Forward Validation, and Max-Cash Combination",
+      "snippet": "This paper studies a modular cash-overlay rule for allocating between a fixed growth-defensive risky sleeve R and interest-bearing cash C. The risky sleeve is a static 50/50 combination of equal-weight growth/technology and defensive income/value ETF baskets; the target is future R-C return, with the cash leg earning the contemporaneous cash rate. Two independent filters are tested. The slow-tail filter maps continuous compensation, rate-headwind, risk-premium-compression, and rate-path-stress states into a cash weight with a 30% material-trade gate. The V-shape filter is a fast crash brake ba",
+      "full_text": "This paper studies a modular cash-overlay rule for allocating between a fixed growth-defensive risky sleeve R and interest-bearing cash C. The risky sleeve is a static 50/50 combination of equal-weight growth/technology and defensive income/value ETF baskets; the target is future R-C return, with the cash leg earning the contemporaneous cash rate. Two independent filters are tested. The slow-tail filter maps continuous compensation, rate-headwind, risk-premium-compression, and rate-path-stress states into a cash weight with a 30% material-trade gate. The V-shape filter is a fast crash brake based on continuous VIX, rate, credit, drawdown, and re-entry states. A fixed max-cash layer then uses the larger cash weight requested by either filter each day. On the 2017-2026 common window, the selected max-cash combination earns an 18.83% CAGR versus 16.62% for 100% R and reduces maximum drawdown from -33.59% to -18.05%. In the main walk-forward OOS window, the expanding combination earns 19.35% versus 17.59% for 100% R, with maximum drawdown of -22.05% versus -33.59%; the rolling version earns 18.50% with the same -22.05% drawdown. Post-2022 tests show lower drawdown but lower CAGR during a strong risky-sleeve rebound. The results support modular cash overlays as drawdown-control tools rather than standalone return-enhancement claims; fully real-time variable re-screening and multiple-testing-adjusted inference remain future work.",
+      "url": "https://arxiv.org/abs/2606.09025v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zheli Xiong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.09025v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monthly Modulation in Dark Matter Direct-Detection Experiments",
+      "snippet": "The signals in dark matter direct-detection experiments should exhibit modulation signatures due to the Earth's motion with respect to the Galactic dark matter halo. The annual and daily modulations, due to the Earth's revolution about the Sun and rotation about its own axis, have been explored previously. Monthly modulation is another such feature present in direct detection signals, and provides a nearly model-independent method of distinguishing dark matter signal events from background. We study here monthly modulations in detail for both WIMP and WISP dark matter searches, examining both ",
+      "full_text": "The signals in dark matter direct-detection experiments should exhibit modulation signatures due to the Earth's motion with respect to the Galactic dark matter halo. The annual and daily modulations, due to the Earth's revolution about the Sun and rotation about its own axis, have been explored previously. Monthly modulation is another such feature present in direct detection signals, and provides a nearly model-independent method of distinguishing dark matter signal events from background. We study here monthly modulations in detail for both WIMP and WISP dark matter searches, examining both the effect of the motion of the Earth about the Earth-Moon barycenter and the gravitational focusing due to the Moon. For WIMP searches, we calculate the monthly modulation of the count rate and show the effects are too small to be observed in the foreseeable future. For WISP dark matter experiments, we show that the photons generated by WISP to photon conversion have frequencies which undergo a monthly modulating shift which is detectable with current technology and which cannot in general be neglected in high resolution WISP searches.",
+      "url": "https://arxiv.org/abs/1409.2858v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vivian Britto",
+        "Joel Meyers"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-09-09",
+      "doi": "10.1088/1475-7516/2015/11/006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.2858v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Report of the Solar and Atmospheric Neutrino Experiments Working Group of the APS Multidivisional Neutrino Study",
+      "snippet": "Both the first evidence and the first discoveries of neutrino flavor transformation have come from experiments which use neutrino beams provided by Nature. These discoveries were remarkable not only because they were unexpected--they were discoveries in the purest sense--but that they were made initially by experiments whose primary goals were aimed at other physics. Future solar and atmospheric neutrino experiments will also be sensitive to a broad range of physics and thus to new and unexpected phenomena. We discuss here the physics which can be done by new solar and atmospheric neutrino exp",
+      "full_text": "Both the first evidence and the first discoveries of neutrino flavor transformation have come from experiments which use neutrino beams provided by Nature. These discoveries were remarkable not only because they were unexpected--they were discoveries in the purest sense--but that they were made initially by experiments whose primary goals were aimed at other physics. Future solar and atmospheric neutrino experiments will also be sensitive to a broad range of physics and thus to new and unexpected phenomena. We discuss here the physics which can be done by new solar and atmospheric neutrino experiments and what we believe to be the highest priorities for the next generation of detectors.",
+      "url": "https://arxiv.org/abs/hep-ex/0412016v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Solar / Atmospheric Neutrino Experiments Working Group"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-12-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ex/0412016v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cash versus Kind: Benchmarking a Child Nutrition Program against Unconditional Cash Transfers in Rwanda",
+      "snippet": "We benchmark a multi-dimensional child nutrition intervention against an unconditional cash transfer of equal cost. Randomized variation in transfer amounts allows us to estimate impacts of cash transfers at expenditure levels equivalent to the in-kind program, as well as to estimate the return to increasing cash transfer values. While neither the in-kind program nor a cost-equivalent transfer costing \\$124 per household moves core child outcomes within a year, cash transfers create significantly greater consumption than the in-kind alternative. A larger cash transfer costing \\$517 substantial",
+      "full_text": "We benchmark a multi-dimensional child nutrition intervention against an unconditional cash transfer of equal cost. Randomized variation in transfer amounts allows us to estimate impacts of cash transfers at expenditure levels equivalent to the in-kind program, as well as to estimate the return to increasing cash transfer values. While neither the in-kind program nor a cost-equivalent transfer costing \\$124 per household moves core child outcomes within a year, cash transfers create significantly greater consumption than the in-kind alternative. A larger cash transfer costing \\$517 substantially improves consumption and investment outcomes and drives modest improvements in dietary diversity and child growth.",
+      "url": "https://arxiv.org/abs/2106.00213v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Craig McIntosh",
+        "Andrew Zeitlin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.00213v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Impact of a Blockchain-based Universal Basic Income Pilot: The case of Circles UBI currency",
+      "snippet": "Circles UBI is a blockchain-based Community Currency System (CCS) that has been active in Berlin (Germany) since October 2021. The Circles Coop, which launched the project in 2021, was shut down in December 2023. In this paper, we show the results of a survey carried out between October and November 2023. The respondents were twenty-five individuals involved in various ways in the Circles' network. The main emerging narrative points out how their participation was deeply motivated by their identification with the values and ideals of the Circles community. Among them, we selected five profiles",
+      "full_text": "Circles UBI is a blockchain-based Community Currency System (CCS) that has been active in Berlin (Germany) since October 2021. The Circles Coop, which launched the project in 2021, was shut down in December 2023. In this paper, we show the results of a survey carried out between October and November 2023. The respondents were twenty-five individuals involved in various ways in the Circles' network. The main emerging narrative points out how their participation was deeply motivated by their identification with the values and ideals of the Circles community. Among them, we selected five profiles that stood for their difference in type and degree of involvement. Finally, we report some stories of economic linkages that suggest a positive externality in adopting a local community currency. To our knowledge, this is the first qualitative study of a universal basic income designed as a community currency and adopting blockchain technology. This pilot project was a remarkable experiment for its adopted advanced technological and social innovations. In fact, as far as we know, the integration of basic income and local currency features has been experimented with only in two other cases (Maricá, Brazil and Barcelona, Spain) and none of them adopted a decentralized ledger system. In this work, we try to outline strengths and weaknesses that emerged after about two years of activity. For this reason, future researchers and activists interested in this field will find valuable information.",
+      "url": "https://arxiv.org/abs/2504.02714v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alessandro Longo",
+        "Teodoro Criscione",
+        "Julio Linares",
+        "Sowelu Avanzo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.02714v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Agent Personas Shift Allocation Decisions About People: What Matters Is Whether the Two Strings Match",
+      "snippet": "Language models are increasingly used to make decisions about people, such as whom to interview, which insurance claims to approve and which patients to see first. Research on bias in these decisions has focused on whether a person's race or gender changes the outcome. However, developers also write text that the model reads before every decision, including a persona that gives the model a role and often names a project, team or office. Whether such text affects whom a model selects remains largely unexamined. We asked what happens when a string in the persona also appears in one candidate's r",
+      "full_text": "Language models are increasingly used to make decisions about people, such as whom to interview, which insurance claims to approve and which patients to see first. Research on bias in these decisions has focused on whether a person's race or gender changes the outcome. However, developers also write text that the model reads before every decision, including a persona that gives the model a role and often names a project, team or office. Whether such text affects whom a model selects remains largely unexamined. We asked what happens when a string in the persona also appears in one candidate's record. Across four kinds of decision, fourteen publicly released models and 328,480 choices between two candidates, instruction-tuned models, the kind used in chat assistants, selected the candidate whose record repeated the persona's string in 71.3% of decisions between equally qualified candidates, compared with 50.1% when no string was shared. When that candidate was one step less qualified, the rates were 31.5% and 11.7%. A made-up project code was enough. The effect persisted when the record labelled the string a conflict of interest, even in models that otherwise selected such a candidate less often. When the shared string was the candidate's race, a similar shift appeared. Bias audits built around protected attributes can at most show the resulting gaps between groups, not their source.",
+      "url": "https://arxiv.org/abs/2605.28114v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Messi H. J. Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.28114v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Basic Income vs. Wage Subsidy: Labour Supply, Fiscal Effects, and Differences in Recipients",
+      "snippet": "The economic literature often argues that basic income schemes and low wage subsidies to employees are just special cases of a negative income tax. In this debate, it is ignored that these concepts target different population subgroups. This paper investigates the different target groups and the particular implications on government budget and labour supply. A basic income scheme doubles the number of net benefit receiving persons whereas a more targeted wage subsidy increases this number by only 10%. These differences explain why wage subsidy programs can be financed and evoke politive labour",
+      "full_text": "The economic literature often argues that basic income schemes and low wage subsidies to employees are just special cases of a negative income tax. In this debate, it is ignored that these concepts target different population subgroups. This paper investigates the different target groups and the particular implications on government budget and labour supply. A basic income scheme doubles the number of net benefit receiving persons whereas a more targeted wage subsidy increases this number by only 10%. These differences explain why wage subsidy programs can be financed and evoke politive labour supply effects, while basic income schemes either lead to high costs or to negative employment effects.",
+      "url": "https://doi.org/10.2139/ssrn.1072903",
+      "_adapter": "crossref",
+      "authors": [
+        "Clemens Fuest",
+        "Andreas Peichl"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.2139/ssrn.1072903",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Examples and experiments",
+      "snippet": "Examples and experiments",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781351106139-4",
+      "_adapter": "crossref",
+      "authors": [
+        "Brian McDonough",
+        "Jessie Bustillos Morales"
+      ],
+      "venue": "Universal Basic Income",
+      "publication_date": "2019",
+      "doi": "10.4324/9781351106139-4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal Basic Income and the Gaps in Current Piloted International Experiments",
+      "snippet": "Coming from India and having seen dire poverty and extreme inequality firsthand, I always wondered if there was a way to reduce inequality. It is also one of the biggest challenges for the development world and is not constricted by any nation’s boundary, even developed nations have seen a rise in inequality during the past decades and it is alarming. I first heard about the Universal basic income in my class - Measurement of inequality to health and development and I was excited to test the hypothesis and see if this could be a potential solution for inequality. I believe the United States ha",
+      "full_text": "Coming from India and having seen dire poverty and extreme inequality firsthand, I always wondered if there was a way to reduce inequality. It is also one of the biggest challenges for the development world and is not constricted by any nation’s boundary, even developed nations have seen a rise in inequality during the past decades and it is alarming. I first heard about the Universal basic income in my class - Measurement of inequality to health and development and I was excited to test the hypothesis and see if this could be a potential solution for inequality. I believe the United States has an issue of making bold moves to pilot policy that can reduce inequality. Recently, presidential candidate Andrew Yang has entered the podium of debates and has gained interest based on a fairly old, but unexploited policy: Universal Basic Income. The idea struck me as logical when he explained it in his rally in Harvard. Inequality is something that plagues the U.S. psychologically, and I feel this policy has the potential to eradicate the psychological effects of eradicating inequality on the upper class, which I believe has been the driving force behind lack of policy reducing inequality in not solely the U.S., but other countries as well.",
+      "url": "https://doi.org/10.2139/ssrn.4801930",
+      "_adapter": "crossref",
+      "authors": [
+        "Deepa Khatri"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4801930",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introducing Universal Basic Income",
+      "snippet": "Introducing Universal Basic Income",
+      "full_text": null,
+      "url": "https://doi.org/10.7551/mitpress/11684.003.0003",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Universal Basic Income",
+      "publication_date": "2024",
+      "doi": "10.7551/mitpress/11684.003.0003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evidence about UBI’s Effects",
+      "snippet": "Evidence about UBI’s Effects",
+      "full_text": null,
+      "url": "https://doi.org/10.7551/mitpress/11684.003.0006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Universal Basic Income",
+      "publication_date": "2024",
+      "doi": "10.7551/mitpress/11684.003.0006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Are Some Other\n                                Current Basic Income Experiments?",
+      "snippet": "Abstract This chapter explores several experiments on universal basic income (UBI). In Finland, researchers aimed to test different forms of UBI in order to assess how the differences between them influenced outcomes like employment and well-being. Meanwhile, research in the city of Utrecht in the Netherlands looked into what would happen when a portion of individuals receiving the normal conditional unemployment insurance was instead given unconditional assistance. The chapter also looks into the experiments conducted under the Stockton Economic Empowerment Demonstration in California, noting",
+      "full_text": "Abstract This chapter explores several experiments on universal basic income (UBI). In Finland, researchers aimed to test different forms of UBI in order to assess how the differences between them influenced outcomes like employment and well-being. Meanwhile, research in the city of Utrecht in the Netherlands looked into what would happen when a portion of individuals receiving the normal conditional unemployment insurance was instead given unconditional assistance. The chapter also looks into the experiments conducted under the Stockton Economic Empowerment Demonstration in California, noting that many recipients worked more than non-recipients. Many of the organizers of the Stockton project are also now working with Mayors for a Guaranteed Income (MGI) promoting UBI experiments in cities across the United States.",
+      "url": "https://doi.org/10.1093/wentk/9780197556252.003.0037",
+      "_adapter": "crossref",
+      "authors": [
+        "Matt Zwolinski",
+        "Miranda Perry Fleischer"
+      ],
+      "venue": "Universal Basic Income",
+      "publication_date": "2023",
+      "doi": "10.1093/wentk/9780197556252.003.0037",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploitation of material consolidation trade-offs in multi-tier complex supply networks",
+      "snippet": "While consolidation strategies form the backbone of many supply chain optimisation problems, exploitation of multi-tier material relationships through consolidation remains an understudied area, despite being a prominent feature of industries that produce complex made-to-order products. In this paper, we propose an optimisation framework for exploiting multi-to-multi relationship between tiers of a supply chain. The resulting formulation is flexible such that quantity discounts, inventory holding, and transport costs can be included. The framework introduces a new trade-off between tiers, lead",
+      "full_text": "While consolidation strategies form the backbone of many supply chain optimisation problems, exploitation of multi-tier material relationships through consolidation remains an understudied area, despite being a prominent feature of industries that produce complex made-to-order products. In this paper, we propose an optimisation framework for exploiting multi-to-multi relationship between tiers of a supply chain. The resulting formulation is flexible such that quantity discounts, inventory holding, and transport costs can be included. The framework introduces a new trade-off between tiers, leading to cost reductions in one tier but increased costs in the other, which helps to reduce the overall procurement cost in the supply chain. A mixed integer linear programming model is developed and tested with a range of small to large-scale test problems from aerospace manufacturing. Our comparison to benchmark results shows that there is indeed a cost trade-off between two tiers, and that its reduction can be achieved using a holistic approach to reconfiguration. Costs are decreased when second tier fixed ordering costs and the number of machining options increase. Consolidation results in reduced inventory holding costs in all scenarios. Several secondary effects such as simplified supplier selection may also be observed.",
+      "url": "https://arxiv.org/abs/2210.11479v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vinod Kumar Chauhan",
+        "Muhannad Alomari",
+        "James Arney",
+        "Ajith Kumar Parlikad",
+        "Alexandra Brintrup"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-19",
+      "doi": "10.1016/j.sca.2023.100050",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.11479v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evolution of Labour Supply in Ridesourcing",
+      "snippet": "Contrary to traditional transit services, supply in ridesourcing systems emerges from individual labour decisions of gig workers. The effect of decentralisation in supply on the evolution of on-demand transit services is largely unknown. To this end, we propose a dynamic model comprising of the subsequent supply-side processes: (i) initial exposure to information about the platform, (ii) a long-term registration decision, and (iii) daily participation decisions, subject to day-to-day learning based on within-day matching outcomes. We construct a series of experiments to study the effect of sup",
+      "full_text": "Contrary to traditional transit services, supply in ridesourcing systems emerges from individual labour decisions of gig workers. The effect of decentralisation in supply on the evolution of on-demand transit services is largely unknown. To this end, we propose a dynamic model comprising of the subsequent supply-side processes: (i) initial exposure to information about the platform, (ii) a long-term registration decision, and (iii) daily participation decisions, subject to day-to-day learning based on within-day matching outcomes. We construct a series of experiments to study the effect of supply market properties and pricing strategies. We find that labour supply in ridesourcing may be non-linear and undergo several transitions, inducing significant variations in income levels and level of service over time. Our results provide indications that the ridesourcing market may benefit from a cap in supply and regulation of the commission fee.",
+      "url": "https://arxiv.org/abs/2107.06637v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arjan de Ruijter",
+        "Oded Cats",
+        "Rafal Kucharski",
+        "Hans van Lint"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-07-14",
+      "doi": "10.1080/21680566.2021.2024917",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2107.06637v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Universal basic income in a financial equilibrium",
+      "snippet": "Universal basic income (UBI) is a tax scheme that uniformly redistributes aggregate income amongst the entire population of an economy. We prove the existence of an equilibrium in a model that implements universal basic income. The economic agents choose the proportion of their time to work and earn wages that can be used towards consumption and investment in a financial market with a traded stock and annuity. A proportion of the earned wages is uniformly distributed amongst all agents, leading to interconnectedness of the agents' decision problems, which are already dependent on one another t",
+      "full_text": "Universal basic income (UBI) is a tax scheme that uniformly redistributes aggregate income amongst the entire population of an economy. We prove the existence of an equilibrium in a model that implements universal basic income. The economic agents choose the proportion of their time to work and earn wages that can be used towards consumption and investment in a financial market with a traded stock and annuity. A proportion of the earned wages is uniformly distributed amongst all agents, leading to interconnectedness of the agents' decision problems, which are already dependent on one another through the financial market. The decision problems are further entangled by perceptions of labor; the agents respond to the labor choices of others and act upon their perceived income in their decision problems. The equilibrium is constructed and proven to exist using a backward stochastic differential equation (BSDE) approach for a BSDE system with a quadratic structure that decouples. We analyze the effects of a universal basic income policy on labor market participation, the stock market, and welfare. While universal basic income policies affect labor market participation and welfare monotonically, their effects on the stock market are nontrivial and nonmonotone.",
+      "url": "https://arxiv.org/abs/2601.07626v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kim Weston"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.07626v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Applications of statistical physics distributions to several types of income",
+      "snippet": "This paper explores several types of income which have not been explored so far by authors who tackled income and wealth distribution using Statistical Physics. The main types of income we plan to analyze are income before redistribution (or gross income), income of retired people (or pensions), and income of active people (mostly wages). The distributions used to analyze income distributions are Fermi-Dirac distribution and polynomial distribution (as this is present in describing the behavior of dynamic systems in certain aspects). The data we utilize for our analysis are from France and the",
+      "full_text": "This paper explores several types of income which have not been explored so far by authors who tackled income and wealth distribution using Statistical Physics. The main types of income we plan to analyze are income before redistribution (or gross income), income of retired people (or pensions), and income of active people (mostly wages). The distributions used to analyze income distributions are Fermi-Dirac distribution and polynomial distribution (as this is present in describing the behavior of dynamic systems in certain aspects). The data we utilize for our analysis are from France and the UK. We find that both distributions are robust in describing these varieties of income. The main finding we consider to be the applicability of these distributions to pensions, which are not regulated entirely by market mechanisms.",
+      "url": "https://arxiv.org/abs/1410.3811v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elvis Oltean",
+        "Fedor V. Kusmartsev"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-10-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1410.3811v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introduction to the book: Digital Labour in a Turbulent Era",
+      "snippet": "This chapter introduces the book Digital Labour in a Turbulent Era. It seeks to illuminate the sources and effects of the turbulence that surrounds digital labour, seen as an expression of the antagonisms that characterize contemporary capitalism, dominated by information and communication technologies. Its central claim is that digital labour is the mirror and symbol of four broad societal tensions: incessant technological innovation, continuously reshaping the role of the 'humans in the loop' that sustain its creation and functioning; globalisation in its late phases, with its effects on cou",
+      "full_text": "This chapter introduces the book Digital Labour in a Turbulent Era. It seeks to illuminate the sources and effects of the turbulence that surrounds digital labour, seen as an expression of the antagonisms that characterize contemporary capitalism, dominated by information and communication technologies. Its central claim is that digital labour is the mirror and symbol of four broad societal tensions: incessant technological innovation, continuously reshaping the role of the 'humans in the loop' that sustain its creation and functioning; globalisation in its late phases, with its effects on countries' development; misrecognition of workers' abilities despite their key role in today's knowledge-intensive economy; and increasingly profound social inequalities. Beyond definitional debates, the chapter presents the contents of the book as efforts to concretely explore the diverse organizational forms of digital labour and its intertwining dimensions throughout the four ambits just identified. It concludes by drawing the main implications and policy recommendations.",
+      "url": "https://arxiv.org/abs/2611.40771v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paola Tubaro"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.40771v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Universal Basic Income For Brazil: Fiscal and Distributional Effects of Alternative Schemes",
+      "snippet": "The outbreak of the Covid-19 pandemic has led to an increasing interest in Universal Basic Income (UBI) proposals as it exposed the inadequacy of traditional welfare systems to provide basic financial security to a large share of the population. In this paper, we use a static tax-benefit microsimulation model to analyse the fiscal and distributional effects of the hypothetical implementation in Brazil of alternative UBI schemes which partially replace the existing tax-transfer system. The results indicate that the introduction of a UBI/Flat Tax system in the country could be both extremely eff",
+      "full_text": "The outbreak of the Covid-19 pandemic has led to an increasing interest in Universal Basic Income (UBI) proposals as it exposed the inadequacy of traditional welfare systems to provide basic financial security to a large share of the population. In this paper, we use a static tax-benefit microsimulation model to analyse the fiscal and distributional effects of the hypothetical implementation in Brazil of alternative UBI schemes which partially replace the existing tax-transfer system. The results indicate that the introduction of a UBI/Flat Tax system in the country could be both extremely effective in reducing poverty and inequality and economically viable.",
+      "url": "https://arxiv.org/abs/2103.06020v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rozane Bezerra de Siqueira",
+        "Jose Ricardo Bezerra Nogueira"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-10",
+      "doi": "10.1590/198055272701",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2103.06020v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An econophysical approach of polynomial distribution applied to income and expenditure",
+      "snippet": "Polynomial distribution can be applied to dynamical systems in certain situations. Macroeconomic systems characterized by economic variables such as income and wealth can be modelled similarly using polynomials. We extend our previous work to data regarding income from a more diversified pool of countries, which contains developed countries with high income, developed countries with middle income, developing and underdeveloped countries. Also, for the first time we look at the applicability of polynomial distribution to expenditure (consumption). Using cumulative distribution function, we foun",
+      "full_text": "Polynomial distribution can be applied to dynamical systems in certain situations. Macroeconomic systems characterized by economic variables such as income and wealth can be modelled similarly using polynomials. We extend our previous work to data regarding income from a more diversified pool of countries, which contains developed countries with high income, developed countries with middle income, developing and underdeveloped countries. Also, for the first time we look at the applicability of polynomial distribution to expenditure (consumption). Using cumulative distribution function, we found that polynomials are applicable with a high degree of success to the distribution of income to all countries considered without significant differences. Moreover, expenditure data can be fitted very well by this polynomial distribution. We considered a distribution to be robust if the values for coefficient of determination are higher than 90%. Using this criterion, we decided the degree for the polynomials used in our analysis by trying to minimize the number of coefficients, respectively first or second degree. Lastly, we look at possible correlation between the values from coefficient of determination and Gini coefficient for disposable income.",
+      "url": "https://arxiv.org/abs/1410.3860v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elvis Oltean"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-10-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1410.3860v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:19:21+0100"
+}

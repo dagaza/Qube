@@ -1,0 +1,2027 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_bio_ant_fungus",
+  "path": "scientific_evidence",
+  "category": "biology",
+  "description": "",
+  "query_raw": "@[tool:evidence] What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour?",
+  "query_clean": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour?",
+  "retrieval_query": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour?",
+  "standalone_question": "How Ophiocordyceps fungi manipulate ant behaviour",
+  "gold_subject": "ant-manipulating fungus",
+  "gold_facet": "mechanism of behavioural control",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T14:58:34+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "arxiv": 3,
+    "pubmed": 3,
+    "uniprot": 3,
+    "pdb": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "biorxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "arxiv": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "pubmed": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "uniprot": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "pdb": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "europe_pmc": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "crossref": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour",
+      "biorxiv": "What is actually known about the fungus that takes over ants and makes them climb up plants before it kills them, and how does it control their behaviour"
+    },
+    "standalone": {
+      "openalex": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "crossref": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "arxiv": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "pubmed": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "pdb": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "uniprot": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "europe_pmc": "How Ophiocordyceps fungi manipulate ant behaviour",
+      "biorxiv": "How Ophiocordyceps fungi manipulate ant behaviour"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 875.7,
+      "crossref": 4711.2,
+      "arxiv": 2224.2,
+      "pubmed": 442.6,
+      "biorxiv": 4027.0,
+      "uniprot": 2980.4,
+      "pdb": 791.5,
+      "europe_pmc": 25019.5
+    },
+    "standalone": {
+      "openalex": 799.5,
+      "crossref": 8030.9,
+      "arxiv": 808.0,
+      "pubmed": 1171.0,
+      "biorxiv": 10650.6,
+      "uniprot": 216.1,
+      "pdb": 364.6,
+      "europe_pmc": 8440.8
+    }
+  },
+  "gold_route_discipline": "biology",
+  "candidates": [
+    {
+      "title": "Ant-pollinator interactions in Turnera velutina: ecological costs and evolutionary consequences for the ant-plant pollination",
+      "snippet": "Ant-plants recruit ants to defend them against herbivores, but most of them also require pollinator for successful seed set. Interactions between patrolling ants and pollinators on ant-plants have received relatively little attention. Negative ant-pollinator interactions are expected for several reasons. First, ants and pollinators benefit from plant investment in different functions (defence and reproduction, respectively) which can lead to plant trade-offs. Second, although more aggressive ants are likely to be better defenders, they may also deter pollinators, affecting plant fitness. Howev",
+      "full_text": "Ant-plants recruit ants to defend them against herbivores, but most of them also require pollinator for successful seed set. Interactions between patrolling ants and pollinators on ant-plants have received relatively little attention. Negative ant-pollinator interactions are expected for several reasons. First, ants and pollinators benefit from plant investment in different functions (defence and reproduction, respectively) which can lead to plant trade-offs. Second, although more aggressive ants are likely to be better defenders, they may also deter pollinators, affecting plant fitness. However, ant-plants may have mechanisms to manage ant-pollinator interactions, maximising the benefits from their services whilst minimising the costs. I used field experiments to investigate the ecological costs and evolutionary consequences of ant patrolling for the pollination biology of a facultative ant-plant, the Mexican endemic Turnera velutina (Passifloraceae), addressing the following questions: a) Which are the most aggressive and best ant defenders of T. velutina? b) Is there direct (pollinator deterrence) or indirect (nectar trade-offs) ant-pollinator conflict? c) What are the ecological costs and evolutionary consequences of myrmecophily for the host plant pollination and mating system? d) Do ant-plants have adaptations to cope with both mutualists, avoiding conflict? Answers: a) Cephalotes sp. ants was detected as parasitic non-defenders, and the remaining ant species were ranked as: Capmponotus planatus < Crematogaster sp. < Paratrechina longicornis < Brachymyrmex sp. < Dorymyrmex bicolor. b) I found evidence for direct but not for indirect conflict. c) Ant patrolling affected pollinator visit duration, pollen loads, out-crossing rates, and male fitness, leading to negative effects on pollinator foraging efficiency, but such changes had positive effects for plant fitness increasing outcrossing and male fitness. d) Extrafloral nectar also serves to bribe ants away from reproductive structures during the crucial pollination period, reducing the probability of ant-occupation of flowers, reducing ant-pollinator conflict, and increasing plant reproductive success.",
+      "url": "https://openalex.org/W2945553776",
+      "_adapter": "openalex",
+      "authors": [
+        "Nora Villamil"
+      ],
+      "venue": "ERA",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "myrmecophily",
+        "ant-plant mutualism",
+        "extrafloral nectar",
+        "outcrossing",
+        "male fitness",
+        "plant reproductive success",
+        "Cephalotes",
+        "Passifloraceae",
+        "Plant and animal studies",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect-Plant Interactions and Control"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fungal behaviour: a new frontier in behavioural ecology",
+      "snippet": "As human beings, behaviours make up our everyday lives. What we do from the moment we wake up to the moment we go back to sleep at night can all be classified and studied through the concepts of behavioural ecology. The same applies to all vertebrates and, to some extent, invertebrates. Fungi are, in most people's eyes perhaps, the eukaryotic multicellular organisms with which we humans share the least commonalities. However, they still express behaviours, and we argue that we could obtain a better understanding of their lives - although they are very different from ours - through the lens of ",
+      "full_text": "As human beings, behaviours make up our everyday lives. What we do from the moment we wake up to the moment we go back to sleep at night can all be classified and studied through the concepts of behavioural ecology. The same applies to all vertebrates and, to some extent, invertebrates. Fungi are, in most people's eyes perhaps, the eukaryotic multicellular organisms with which we humans share the least commonalities. However, they still express behaviours, and we argue that we could obtain a better understanding of their lives - although they are very different from ours - through the lens of behavioural ecology. Moreover, insights from fungal behaviour may drive a better understanding of behavioural ecology in general.",
+      "url": "https://openalex.org/W3174433735",
+      "_adapter": "openalex",
+      "authors": [
+        "Kristin Aleklett",
+        "Lynne Boddy"
+      ],
+      "venue": "Trends in Ecology & Evolution",
+      "publication_date": "2021",
+      "doi": "10.1016/j.tree.2021.05.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "behavioral ecology",
+        "fungi",
+        "animal behavior",
+        "fungal life history",
+        "Mycorrhizal Fungi and Plant Interactions",
+        "Animal Behavior and Reproduction",
+        "Fungal and yeast genetics research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Gradient Affects the Foraging Decisions of Leaf Cutting Ants at the Food Source",
+      "snippet": "The eusocial insects have long held the fascination of scientists for their co-operative behaviour, which can range from a small group of workers, to millions strong colonies, such as those found in the leaf cutting ant, Atta cephalotes. Though decades of research have allowed us some insight into their organisation and methods, there are many things that have gone unexplained. One of these is the mystery of why Atta consistently takes leaf loads back to the nest that are significantly smaller than would be optimal, when they should in theory optimise leaf transport rate. While compelling evid",
+      "full_text": "The eusocial insects have long held the fascination of scientists for their co-operative behaviour, which can range from a small group of workers, to millions strong colonies, such as those found in the leaf cutting ant, Atta cephalotes. Though decades of research have allowed us some insight into their organisation and methods, there are many things that have gone unexplained. One of these is the mystery of why Atta consistently takes leaf loads back to the nest that are significantly smaller than would be optimal, when they should in theory optimise leaf transport rate. While compelling evidence has been presented to suggest that it is at least in part to do with how the leaves are processed inside the nest, here I present evidence to suggest that gradient is another key factor. This is a factor which has been explored only very cursorily up until now in leaf cutting ants, with experiments investigating it being extremely limited in scope, suffer from potential methodological errors or deal with grass cutting ants, which share many traits with leaf cutting ants, but have adapted to face different challenges. Upon a thorough examination of the effects of gradient, it was discovered that A. cephalotes favour a cautious, but more reliable method of transport. At almost every point, their behaviour shows the importance of maintaining grip on steep and vertical gradients to the point where it is prioritised over everything else, including speed and load size. While it may seem paradoxical to suggest that smaller loads, carried slower might result in a higher overall rate of leaf collection, a fast, but reckless approach might result in a high proportion of unsuccessful foraging trips, each of which costs energy and time. As a result, by increasing their success, rather than speed, they minimise wasted effort, loss of workers and potentially, have a higher rate of leaf collection over time. This aspect of leaf cutting ant behaviour shows that leaf cutting ants can change their priorities at the feeding site to best maximise transport success at an individual level, which demonstrates previously unappreciated plasticity and a new lens through which to view future investigations into ant foraging behaviour.",
+      "url": "https://openalex.org/W3121067529",
+      "_adapter": "openalex",
+      "authors": [
+        "Butler, Sam"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.46289/uysd1256",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Atta cephalotes",
+        "leaf-cutting ants",
+        "foraging behavior",
+        "gradient",
+        "load size",
+        "behavioral plasticity",
+        "eusocial insects",
+        "foraging efficiency",
+        "Insect and Arachnid Ecology and Behavior",
+        "Metaheuristic Optimization Algorithms Research",
+        "Evacuation and Crowd Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pathogens, parasites, and parasitoids of ants: a synthesis of parasite biodiversity and epidemiological traits",
+      "snippet": "1. Abstract Ants are among the most ecologically successful organisms on Earth, with a global distribution and diverse nesting and foraging ecologies. Ants are also social organisms, living in crowded, dense colonies that can range up to millions of individuals. Understanding the ecological success of the ants requires understanding how they have mitigated one of the major costs of social living-infection by parasitic organisms. Additionally, the ecological diversity of ants suggests that they may themselves harbor a diverse, and largely unknown, assemblage of parasites. As a first step, we ne",
+      "full_text": "1. Abstract Ants are among the most ecologically successful organisms on Earth, with a global distribution and diverse nesting and foraging ecologies. Ants are also social organisms, living in crowded, dense colonies that can range up to millions of individuals. Understanding the ecological success of the ants requires understanding how they have mitigated one of the major costs of social living-infection by parasitic organisms. Additionally, the ecological diversity of ants suggests that they may themselves harbor a diverse, and largely unknown, assemblage of parasites. As a first step, we need to know the taxonomic and functional diversity of the parasitic organisms infecting ants. To that end, we provide a comprehensive review of the parasitic organisms infecting ants by collecting all extant records. We synthesize major patterns in parasite ecology by categorizing how parasites encounter their ant hosts, whether they require host death as a developmental necessity, and how they transmit to future hosts. We report 1,415 records of parasitic organisms infecting ants, the majority of which come from order Diptera (34.8%), phylum Fungi (25.6%), and order Hymenoptera (25.1%). Most parasitic organisms infecting ants are parasitoids (89.6%), requiring the death of their host as developmental necessity and most initially encounter their hosts in the extranidal environment (68.6%). Importantly, though most parasitic organisms infecting ants only need a single host to complete their life cycle (89.2%), the vast majority need to leave the nest before transmission to the next ant host can occur (88.3%), precluding ant-to-ant transmission within the nest. With respect to the host, we only found records for 9 out of 17 extant ant sub-families, and for 82 out of the currently recognized 334 ant genera. Though there is likely bias in the records reported, both host and parasite ecological traits and evolutionary histories underlie the pattern of ant-parasite association reported here. This work provides a foundation for future work that will begin to untangle the ecological drivers of ant-parasite relationships and the evolutionary implications thereof.",
+      "url": "https://openalex.org/W2887480076",
+      "_adapter": "openalex",
+      "authors": [
+        "Lauren E. Quevillon",
+        "David Peter Hughes"
+      ],
+      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "publication_date": "2018",
+      "doi": "10.1101/384495",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ants",
+        "ant parasites",
+        "parasitoids",
+        "parasite diversity",
+        "parasite transmission",
+        "social insects",
+        "Diptera",
+        "fungi",
+        "Hymenoptera",
+        "host-parasite coevolution",
+        "ant genera",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Parasite Biology and Host Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Spider-Ant Associations: An Updated Review of Myrmecomorphy, Myrmecophily, and Myrmecophagy in Spiders",
+      "snippet": "This paper provides a summary of the extensive theoretical and empirical work that has been carried out in recent years testing the adaptational significance of various spider-ant associations. Hundreds of species of spiders have evolved close relationships with ants and can be classified as myrmecomorphs, myrmecophiles, or myrmecophages. Myrmecomorphs are Batesian mimics. Their close morphological and behavioral resemblance to ants confers strong survival advantages against visually hunting predators. Some species of spiders have become integrated into the ant society as myrmecophiles or symb",
+      "full_text": "This paper provides a summary of the extensive theoretical and empirical work that has been carried out in recent years testing the adaptational significance of various spider-ant associations. Hundreds of species of spiders have evolved close relationships with ants and can be classified as myrmecomorphs, myrmecophiles, or myrmecophages. Myrmecomorphs are Batesian mimics. Their close morphological and behavioral resemblance to ants confers strong survival advantages against visually hunting predators. Some species of spiders have become integrated into the ant society as myrmecophiles or symbionts. These spider myrmecophiles gain protection against their own predators, live in an environment with a stable climate, and are typically surrounded by abundant food resources. The adaptations by which this integration is made possible are poorly known, although it is hypothesized that most spider myrmecophiles are chemical mimics and some are even phoretic on their hosts. The third type of spider-ant association discussed is myrmecophagy—or predatory specialization on ants. A table of known spider myrmecophages is provided as is information on their biology and hunting strategies. Myrmecophagy provides these predators with an essentially unlimited food supply and may even confer other protections to the spiders.",
+      "url": "https://openalex.org/W2007834905",
+      "_adapter": "openalex",
+      "authors": [
+        "Paula E. Cushing"
+      ],
+      "venue": "Psyche A Journal of Entomology",
+      "publication_date": "2012",
+      "doi": "10.1155/2012/151989",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "myrmecophily",
+        "myrmecophagy",
+        "Batesian mimicry",
+        "chemical mimicry",
+        "phoresy",
+        "ant symbionts",
+        "ant predation",
+        "predator protection",
+        "Spider Taxonomy and Behavior Studies",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ant colonies: building complex organizations with minuscule brains and no leaders",
+      "snippet": "Thus far the articles in the series JOD calls the “Organization Zoo” have employed the notion of a “zoo” metaphorically to describe an array of human institutions. Here we take the term literally to consider the design of the most complex organizations in the living world beside those of humans, a favorite of insect zoos around the world: ant colonies. We consider individuality and group identity in the functioning of ant organizations; advantages of a flat organization without hierarchies or leaders; self-organization; direct and indirect communication; job specialization; labor coordination;",
+      "full_text": "Thus far the articles in the series JOD calls the “Organization Zoo” have employed the notion of a “zoo” metaphorically to describe an array of human institutions. Here we take the term literally to consider the design of the most complex organizations in the living world beside those of humans, a favorite of insect zoos around the world: ant colonies. We consider individuality and group identity in the functioning of ant organizations; advantages of a flat organization without hierarchies or leaders; self-organization; direct and indirect communication; job specialization; labor coordination; and the role of errors in innovation. The likely value and limitations of comparing ant and human organizations are briefly examined.",
+      "url": "https://openalex.org/W3127049418",
+      "_adapter": "openalex",
+      "authors": [
+        "Mark W. Moffett",
+        "Simon Garnier",
+        "Kathleen M. Eisenhardt",
+        "Nathan Furr",
+        "Massimo Warglien",
+        "Costanza Sartoris",
+        "William C. Ocasio",
+        "Thorbjørn Knudsen",
+        "Lars A. Bach",
+        "Joachim Offenberg"
+      ],
+      "venue": "Journal of Organization Design",
+      "publication_date": "2021",
+      "doi": "10.1007/s41469-021-00093-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ant colonies",
+        "self-organization",
+        "decentralized leadership",
+        "flat organizations",
+        "group identity",
+        "individuality",
+        "division of labor",
+        "communication",
+        "organizational design",
+        "Insect and Arachnid Ecology and Behavior",
+        "Modular Robots and Swarm Intelligence",
+        "Complex Systems and Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Interspecific Eavesdropping on Ant Chemical Communication",
+      "snippet": "Chemical communication is a fundamental, highly complex component of social insect societies. Ants in particular employ a remarkable diversity of chemical signals to maintain social cohesion among nestmates, gain essential resources through coordinated foraging, and warn of danger. Although the chemicals used can be functionally specific, they are vulnerable to exploitation by eavesdropping natural enemies (e.g., parasitoids, predators, parasites) and other associates (e.g., myrmecophiles). Ant nests are nutrient hotspots due to their collection of resources warranting keen defense systems; ye",
+      "full_text": "Chemical communication is a fundamental, highly complex component of social insect societies. Ants in particular employ a remarkable diversity of chemical signals to maintain social cohesion among nestmates, gain essential resources through coordinated foraging, and warn of danger. Although the chemicals used can be functionally specific, they are vulnerable to exploitation by eavesdropping natural enemies (e.g., parasitoids, predators, parasites) and other associates (e.g., myrmecophiles). Ant nests are nutrient hotspots due to their collection of resources warranting keen defense systems; yet the heavily-defended hideouts are frequently invaded. Many organisms exploit ant species, but how they locate hosts—including what host-derived cues are used—is still poorly understood. Here, we review current knowledge about how ant chemical communication systems can be exploited by unintended receivers. We take a case study approach and illustrate the diversity of ant associates and host traits that may predispose ants to exploitation. We identify knowledge gaps by reviewing host systems and listing: 1) the types of associates (e.g., fly, wasp, beetle) where eavesdropping is likely occurring, organized by the host communication system that is being exploited; 2) the ant parasites that exploit trail pheromones; and 3) the experimentally-determined chemicals (i.e., alarm/defensive pheromones), used by eavesdroppers. At least 25 families of arthropods (10 orders) potentially eavesdrop on ant communication systems and nearly 20 host ant species are vulnerable to trail parasite ant species. We also propose future research that will improve our understanding of community assembly by examining host traits (e.g., latitude, nest characteristics, trail system) that influence their susceptibility to eavesdropping associates.",
+      "url": "https://openalex.org/W3012347799",
+      "_adapter": "openalex",
+      "authors": [
+        "Rachelle M. M. Adams",
+        "Rachel L. Wells",
+        "Stephen P. Yanoviak",
+        "Christopher J. Frost",
+        "Eduardo Gonçalves Paterson Fox"
+      ],
+      "venue": "Frontiers in Ecology and Evolution",
+      "publication_date": "2020",
+      "doi": "10.3389/fevo.2020.00024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ant chemical communication",
+        "eavesdropping",
+        "pheromone trails",
+        "alarm pheromone",
+        "ant parasites",
+        "myrmecophiles",
+        "parasitoids",
+        "predators",
+        "host defense",
+        "community assembly",
+        "host traits",
+        "social insects",
+        "Insect and Arachnid Ecology and Behavior",
+        "Insect Pheromone Research and Control",
+        "Hymenoptera taxonomy and phylogeny"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Grip, slip, petals, and pollinators: Linking the biomechanics, behaviour and ecology of interactions between bees and plants",
+      "snippet": "The ability to grip on petal surfaces is of crucial importance for the interactions between bees and flowers. In this thesis, I explore the biomechanics of attachment and morphological diversity of bee attachment devices, linking this to the behavioural ecology of bee interactions with flowers. Attachment devices come in two main kinds: claws or spines, and adhesive pads. Claw functioning is poorly described, particularly in terms of how their performance depends on body size, claw geometry, and surface roughness. Claw attachment performance was investigated using several insect species, each ",
+      "full_text": "The ability to grip on petal surfaces is of crucial importance for the interactions between bees and flowers. In this thesis, I explore the biomechanics of attachment and morphological diversity of bee attachment devices, linking this to the behavioural ecology of bee interactions with flowers. Attachment devices come in two main kinds: claws or spines, and adhesive pads. Claw functioning is poorly described, particularly in terms of how their performance depends on body size, claw geometry, and surface roughness. Claw attachment performance was investigated using several insect species, each covering a large range of body masses. Weight-specific attachment forces decreased with body size, with claw sharpness seemingly playing a role. In bees there is considerable interspecific variation in tarsal claw morphology. This variation, and arolia presence/absence, was categorised for the large bee family Apidae. Cleft/bifid claws were shown to be present in the majority of the Apidae, often with differences between sexes and clades. Using $\\textit{Bombus terrestris}$, there was no evidence that cleft claws are important for pollen collection; however, I found that the inner tooth of cleft claws can act as a backup if the main tooth breaks. Although this may be one function of cleft claws, there are clearly other unresolved functions well worth further exploration. Investigations were undertaken to explore how petal surface roughness affects bee foraging behaviour. Lab-based foraging trials on $\\textit{B. terrestris}$ visiting artificial flowers varying in slope, surface texture and sugar reward revealed a trade-off between the biomechanical difficulty of visiting and handling the ‘flowers’ and the quality of the reward offered. Flowers that were difficult to grip were often avoided even if they offered a higher reward. To further investigate reward preferences of bees, the effect of sucrose concentration on honey stomach offloading times was also explored. Although the majority of petals do have a rough surface, some have slippery petals. In the field, bumblebees avoided landing on slippery hollyhock petals in favour of the easy-to-grip staminal column. In contrast, honey bees, which are smaller and have larger adhesive pads, landed on both the staminal column and the petals. Slippery petals may be an adaptation to increase contact with plant reproductive structures. Grip is also important to allow the honey bee parasite $\\textit{Varroa destructor}$ to climb on to their host. Attachment forces experiments found that $\\textit{V. destructor}$ could support >300 times their body mass on honey bees, giving them strong attachment even when bees attempt to remove them through grooming. A grooming-based device for treating $\\textit{V. destructor}$ was tested in an apiary trial. The device was ineffective, providing valuable information for beekeepers considering using this product. In summary, this thesis improves our understanding of the biomechanics of attachment as well as identifying several important aspects of grip in bee-plant interactions.",
+      "url": "https://openalex.org/W2799685560",
+      "_adapter": "openalex",
+      "authors": [
+        "Jonathan G. Pattrick"
+      ],
+      "venue": "Apollo (University of Cambridge)",
+      "publication_date": "2017",
+      "doi": "10.17863/cam.22834",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "tarsal claws",
+        "arolia",
+        "adhesive pads",
+        "body size scaling",
+        "surface roughness",
+        "honey bee foraging",
+        "sucrose reward",
+        "Varroa destructor",
+        "parasitic mites",
+        "plant-pollinator interactions",
+        "Apidae",
+        "Bombus terrestris",
+        "Plant and animal studies",
+        "Insect and Arachnid Ecology and Behavior",
+        "Adhesion, Friction, and Surface Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracting the Sampling Behaviour of Stochastic Linear Periodic Event-Triggered Control Systems",
+      "snippet": "Recently, there have been efforts towards understanding the sampling behaviour of event-triggered control (ETC), for obtaining metrics on its sampling performance and predicting its sampling patterns. Finite-state abstractions, capturing the sampling behaviour of ETC systems, have proven promising in this respect. So far, such abstractions have been constructed for non-stochastic systems. Here, inspired by this framework, we abstract the sampling behaviour of stochastic narrow-sense linear periodic ETC (PETC) systems via Interval Markov Chains (IMCs). Particularly, we define functions over seq",
+      "full_text": "Recently, there have been efforts towards understanding the sampling behaviour of event-triggered control (ETC), for obtaining metrics on its sampling performance and predicting its sampling patterns. Finite-state abstractions, capturing the sampling behaviour of ETC systems, have proven promising in this respect. So far, such abstractions have been constructed for non-stochastic systems. Here, inspired by this framework, we abstract the sampling behaviour of stochastic narrow-sense linear periodic ETC (PETC) systems via Interval Markov Chains (IMCs). Particularly, we define functions over sequences of state-measurements and interevent times that can be expressed as discounted cumulative sums of rewards, and compute bounds on their expected values by constructing appropriate IMCs and equipping them with suitable rewards. Finally, we argue that our results are extendable to more general forms of functions, thus providing a generic framework to define and study various ETC sampling indicators.",
+      "url": "https://arxiv.org/abs/2103.13839v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Giannis Delimpaltadakis",
+        "Luca Laurenti",
+        "Manuel Mazo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-25",
+      "doi": "10.1109/CDC45484.2021.9683751",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2103.13839v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mathematical Modeling on Obligate Mutualism: Interactions between leaf-cutter ants and their fungus garden",
+      "snippet": "We propose a simple mathematical model by applying Michaelis-Menton equations of enzyme kinetics to study the mutualistic interaction between the leaf cutter ant and its fungus garden at the early stage of colony expansion. We derive the sufficient conditions on the extinction and coexistence of these two species. In addition, we give a region of initial condition that leads to the extinction of two species when the model has an interior attractor. Our global analysis indicates that the division of labor by workers ants and initial conditions are two important {factors} that determine whether ",
+      "full_text": "We propose a simple mathematical model by applying Michaelis-Menton equations of enzyme kinetics to study the mutualistic interaction between the leaf cutter ant and its fungus garden at the early stage of colony expansion. We derive the sufficient conditions on the extinction and coexistence of these two species. In addition, we give a region of initial condition that leads to the extinction of two species when the model has an interior attractor. Our global analysis indicates that the division of labor by workers ants and initial conditions are two important {factors} that determine whether leaf cutter ants colonies and their fungus garden survive and grow can exist or not. We validate the model by doing the comparing between model simulations and data on fungal and ant colony growth rates under laboratory conditions. We perform sensitive analysis and parameter estimation of the model based on the experimental data to gain more biological insights on the ecological interactions between leaf cutter ants and their fungus garden. Finally, we give conclusions and {discuss} potential future {work}.",
+      "url": "https://arxiv.org/abs/1102.2296v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yun Kang",
+        "Michael Makiyama",
+        "Rebecca Clark",
+        "Jennifer Fewell"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-02-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1102.2296v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
+      "snippet": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $Δa/g = κ(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant g",
+      "full_text": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $Δa/g = κ(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant gap and propose a modified torsion balance experiment where $q/m$ is treated as a controlled variable. Such an experiment could test whether gravitational acceleration depends on electric charge, probing physics in genuinely new parameter space. This work exemplifies how theoretical minimalism can reveal overlooked opportunities in fundamental physics.",
+      "url": "https://arxiv.org/abs/2601.16325v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Renato Vieira dos Santos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.16325v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The STARFLAG handbook on collective animal behaviour: Part I, empirical methods",
+      "snippet": "The most startling examples of collective animal behaviour are provided by very large and cohesive groups moving in three dimensions. Paradigmatic examples are bird flocks, fish schools and insect swarms. However, because of the sheer technical difficulty of obtaining 3D data, empirical studies conducted to date have only considered loose groups of a few tens of animals. Moreover, these studies were very seldom conducted in the field. Recently the STARFLAG project achieved the 3D reconstruction of thousands of birds under field conditions, thus opening the way to a new generation of quantitati",
+      "full_text": "The most startling examples of collective animal behaviour are provided by very large and cohesive groups moving in three dimensions. Paradigmatic examples are bird flocks, fish schools and insect swarms. However, because of the sheer technical difficulty of obtaining 3D data, empirical studies conducted to date have only considered loose groups of a few tens of animals. Moreover, these studies were very seldom conducted in the field. Recently the STARFLAG project achieved the 3D reconstruction of thousands of birds under field conditions, thus opening the way to a new generation of quantitative studies of collective animal behaviour. Here, we review the main technical problems in 3D data collection of large animal groups and we outline some of the methodological solutions adopted by the STARFLAG project. In particular, we explain how to solve the stereoscopic correspondence - or matching - problem, which was the major bottleneck of all 3D studies in the past.",
+      "url": "https://arxiv.org/abs/0802.1668v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrea Cavagna",
+        "Irene Giardina",
+        "Alberto Orlandi",
+        "Giorgio Parisi",
+        "Andrea Procaccini",
+        "Massimiliano Viale",
+        "Vladimir Zdravkovic"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-02-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0802.1668v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The STARFLAG handbook on collective animal behaviour: Part II, three-dimensional analysis",
+      "snippet": "The study of collective animal behaviour must progress through a comparison between the theoretical predictions of numerical models and data coming from empirical observations. To this aim it is important to develop methods of three-dimensional (3D) analysis that are at the same time informative about the structure of the group and suitable to empirical data. In fact, empirical data are considerably noisier than numerical data, and they are subject to several constraints. We review here the tools of analysis used by the STARFLAG project to characterise the 3D structure of large flocks of starl",
+      "full_text": "The study of collective animal behaviour must progress through a comparison between the theoretical predictions of numerical models and data coming from empirical observations. To this aim it is important to develop methods of three-dimensional (3D) analysis that are at the same time informative about the structure of the group and suitable to empirical data. In fact, empirical data are considerably noisier than numerical data, and they are subject to several constraints. We review here the tools of analysis used by the STARFLAG project to characterise the 3D structure of large flocks of starlings in the field. We show how to avoid the most common pitfalls i the quantitative analysis of 3D animal groups, with particular attention to the problem of the bias introduced by the border of the group. By means of practical examples, we demonstrate that neglecting border effects gives rise to artefacts when studying the 3D structure of a group. Moreover, we show that mathematical rigour is essential to distinguish important biological properties from trivial geometric features of animal groups.",
+      "url": "https://arxiv.org/abs/0802.1674v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrea Cavagna",
+        "Irene Giardina",
+        "Alberto Orlandi",
+        "Giorgio Parisi",
+        "Andrea Procaccini"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-02-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0802.1674v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Control-Oriented Notion of Finite State Approximation",
+      "snippet": "We consider the problem of approximating discrete-time plants with finite-valued sensors and actu- ators by deterministic finite memory systems for the purpose of certified-by-design controller synthesis. Building on ideas from robust control, we propose a control-oriented notion of finite state approximation for these systems, demonstrate its relevance to the control synthesis problem, and discuss its key features.",
+      "full_text": "We consider the problem of approximating discrete-time plants with finite-valued sensors and actu- ators by deterministic finite memory systems for the purpose of certified-by-design controller synthesis. Building on ideas from robust control, we propose a control-oriented notion of finite state approximation for these systems, demonstrate its relevance to the control synthesis problem, and discuss its key features.",
+      "url": "https://arxiv.org/abs/1105.3788v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Danielle C. Tarraf"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-05-19",
+      "doi": "10.1109/TAC.2012.2199180",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1105.3788v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Passive iFIR Filters for Data-Driven Control",
+      "snippet": "We consider the design of a new class of passive iFIR controllers given by the parallel action of an integrator and a finite impulse response filter. iFIRs are more expressive than PID controllers but retain their features and simplicity. The paper provides a model-free data-driven design for passive iFIR controllers based on virtual reference feedback tuning. Passivity is enforced through constrained optimization (three different formulations are discussed). The proposed design does not rely on large datasets or accurate plant models.",
+      "full_text": "We consider the design of a new class of passive iFIR controllers given by the parallel action of an integrator and a finite impulse response filter. iFIRs are more expressive than PID controllers but retain their features and simplicity. The paper provides a model-free data-driven design for passive iFIR controllers based on virtual reference feedback tuning. Passivity is enforced through constrained optimization (three different formulations are discussed). The proposed design does not rely on large datasets or accurate plant models.",
+      "url": "https://arxiv.org/abs/2403.06640v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zixing Wang",
+        "Yongkang Huo",
+        "Fulvio Forni"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-11",
+      "doi": "10.1109/LCSYS.2024.3408065",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.06640v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Quantum-Compliant Formulation for Network Epidemic Control",
+      "snippet": "We deal with controlling the spread of an epidemic disease on a network by isolating one or multiple locations by banning people from leaving them. To this aim, we build on the susceptible-infected-susceptible and the susceptible-infected-removed discrete-time network models, encapsulating a control action that captures mobility bans via removing links from the network. Then, we formulate the problem of optimally devising a control policy based on mobility bans that trades-off the burden on the healthcare system and the social and economic costs associated with interventions. The binary nature",
+      "full_text": "We deal with controlling the spread of an epidemic disease on a network by isolating one or multiple locations by banning people from leaving them. To this aim, we build on the susceptible-infected-susceptible and the susceptible-infected-removed discrete-time network models, encapsulating a control action that captures mobility bans via removing links from the network. Then, we formulate the problem of optimally devising a control policy based on mobility bans that trades-off the burden on the healthcare system and the social and economic costs associated with interventions. The binary nature of mobility bans hampers the possibility to solve the control problem with standard optimization methods, yielding a NP-hard problem. Here, this is tackled by deriving a Quadratic Unconstrained Binary Optimization (QUBO) formulation of the control problem, and leveraging the growing potentialities of quantum computing to efficiently solve it.",
+      "url": "https://arxiv.org/abs/2509.00337v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lorenzo Zino",
+        "Mattia Boggio",
+        "Deborah Volpe",
+        "Giacomo Orlandi",
+        "Giovanna Turvani",
+        "Carlo Novara"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-08-30",
+      "doi": "10.1109/CDC57313.2025.11312245",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.00337v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Program Abstracts from The GSA 2021 Annual Scientific Meeting, \"Disruption to Transformation: Aging in the \"New Normal\"\".",
+      "snippet": "Program Abstracts from The GSA 2021 Annual Scientific Meeting, \"Disruption to Transformation: Aging in the \"New Normal\"\".",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/geroni/igab046",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2021-12-17",
+      "doi": "10.1093/geroni/igab046",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "34926835",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstract Book: 25th Congress of the European Hematology Association Virtual Edition, 2020",
+      "snippet": "Abstract Book: 25th Congress of the European Hematology Association Virtual Edition, 2020",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/8901205",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2020-06-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "14th Congress of the European Hematology Association, Berlin, Germany, June 4–7, 2009",
+      "snippet": "14th Congress of the European Hematology Association, Berlin, Germany, June 4–7, 2009",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/2707164",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2009-07-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior",
+      "snippet": "Ophiocordyceps fungi manipulate ant behaviour as a transmission strategy. Conspicuous changes in the daily timing of disease phenotypes suggest that Ophiocordyceps and other manipulators could be hijacking the host clock. We discuss the available data that support the notion that Ophiocordyceps fungi could be hijacking ant host clocks and consider how altering daily behavioural rhythms could benefit the fungal infection cycle. By reviewing time-course transcriptomics data for the parasite and the host, we argue that Ophiocordyceps has a light-entrainable clock that might drive daily expression",
+      "full_text": "Ophiocordyceps fungi manipulate ant behaviour as a transmission strategy. Conspicuous changes in the daily timing of disease phenotypes suggest that Ophiocordyceps and other manipulators could be hijacking the host clock. We discuss the available data that support the notion that Ophiocordyceps fungi could be hijacking ant host clocks and consider how altering daily behavioural rhythms could benefit the fungal infection cycle. By reviewing time-course transcriptomics data for the parasite and the host, we argue that Ophiocordyceps has a light-entrainable clock that might drive daily expression of candidate manipulation genes. Moreover, ant rhythms are seemingly highly plastic and involved in behavioural division of labour, which could make them susceptible to parasite hijacking. To provisionally test whether the expression of ant behavioural plasticity and rhythmicity genes could be affected by fungal manipulation, we performed a gene co-expression network analysis on ant time-course data and linked it to available behavioural manipulation data. We found that behavioural plasticity genes reside in the same modules as those affected during fungal manipulation. These modules showed significant connectivity with rhythmic gene modules, suggesting that Ophiocordyceps could be indirectly affecting the expression of those genes as well.",
+      "url": "https://openalex.org/W4210648815",
+      "_adapter": "openalex",
+      "authors": [
+        "Charissa de Bekker",
+        "Biplabendu Das"
+      ],
+      "venue": "Parasite Immunology",
+      "publication_date": "2022",
+      "doi": "10.1111/pim.12909",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "circadian rhythm",
+        "time-course transcriptomics",
+        "light entrainment",
+        "behavioral plasticity",
+        "gene co-expression network",
+        "fungal parasitism",
+        "temporal gene expression",
+        "Insect and Arachnid Ecology and Behavior",
+        "Circadian rhythm and melatonin",
+        "Entomopathogenic Microorganisms in Pest Control"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The First of Us: Ophiocordyceps use a novel scramblase-binding peptide to manipulate zombie ants",
+      "snippet": "Parasite-adaptive manipulation of behavior is a widespread natural phenomenon. While Ophiocordyceps zombie fungi are well-known for hijacking ant behavior to increase their fitness, functionally characterizing the biomolecules involved in behavior manipulation remains difficult in these non-model organisms. To circumvent this problem, we have adopted the powerful genetics toolbox of Caenorhabditis elegans to identify molecular targets and neurophysiological effects of candidate Ophiocordyceps effectors. With this approach, we discovered a novel cysteine-rich, small secreted fungal peptide that",
+      "full_text": "Parasite-adaptive manipulation of behavior is a widespread natural phenomenon. While Ophiocordyceps zombie fungi are well-known for hijacking ant behavior to increase their fitness, functionally characterizing the biomolecules involved in behavior manipulation remains difficult in these non-model organisms. To circumvent this problem, we have adopted the powerful genetics toolbox of Caenorhabditis elegans to identify molecular targets and neurophysiological effects of candidate Ophiocordyceps effectors. With this approach, we discovered a novel cysteine-rich, small secreted fungal peptide that binds to well-conserved calcium-dependent scramblase channels in neurons, particularly those associated with sensory tissues. This binding suppressed nematode motor coordination and dampened ant olfactory systems vital for communication. Our findings are the first to directly connect an Ophiocordyceps effector with its extended phenotype, while demonstrating the neuroethological role of Scramblase-1.",
+      "url": "https://openalex.org/W4414259802",
+      "_adapter": "openalex",
+      "authors": [
+        "William C. Beckerson",
+        "Steffen Werner",
+        "Maite Goebbels",
+        "João Jacob Ramalho",
+        "Andrew J. M. Swafford",
+        "Ilia Soroka",
+        "Sinah T Wingert",
+        "Mike Boxem",
+        "Suzan Ruijtenberg",
+        "Greg J. Stephens",
+        "Sander van den Heuvel",
+        "Charissa de Bekker"
+      ],
+      "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "publication_date": "2025",
+      "doi": "10.1101/2025.09.09.674826",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "sensory neurons",
+        "motor coordination",
+        "fungal effectors",
+        "extended phenotype",
+        "neuroethology",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Neurobiology and Insect Physiology Research",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mechanisms Underlying Ophiocordyceps Infection and Behavioral Manipulation of Ants: Unique or Ubiquitous?",
+      "snippet": "Parasite manipulation of host behavior, as an effective strategy to establish transmission, has evolved multiple times across taxa, including fungi. Major strides have been made to propose molecular mechanisms that underlie manipulative parasite-host interactions including the manipulation of carpenter ant behavior by Ophiocordyceps. This research suggests that the secretion of parasite proteins and light-driven biological rhythms are likely involved in the infection and manipulation biology of Ophiocordyceps and other manipulating parasites. Here, we discuss research on Ophiocordyceps conside",
+      "full_text": "Parasite manipulation of host behavior, as an effective strategy to establish transmission, has evolved multiple times across taxa, including fungi. Major strides have been made to propose molecular mechanisms that underlie manipulative parasite-host interactions including the manipulation of carpenter ant behavior by Ophiocordyceps. This research suggests that the secretion of parasite proteins and light-driven biological rhythms are likely involved in the infection and manipulation biology of Ophiocordyceps and other manipulating parasites. Here, we discuss research on Ophiocordyceps considering findings from other (fungal) parasites that either are relatively closely related (e.g., other insect- and plant-infecting Hypocreales) or also manipulate insect behavior (e.g., Entomophthorales). As such, this review aims to put forward this question: Are the mechanisms behind Ophiocordyceps manipulation and infection unique, or did they convergently evolve? From this discussion, we pose functional hypotheses about the infection biology of Ophiocordyceps that will need to be addressed in future studies.",
+      "url": "https://openalex.org/W4402503448",
+      "_adapter": "openalex",
+      "authors": [
+        "Emmeline van Roosmalen",
+        "Charissa de Bekker"
+      ],
+      "venue": "Annual Review of Microbiology",
+      "publication_date": "2024",
+      "doi": "10.1146/annurev-micro-041522-092522",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "controlling behavior",
+        "carpenter ants",
+        "infection biology",
+        "parasite proteins",
+        "convergent evolution",
+        "Hypocreales",
+        "Entomophthorales",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Arachnid Ecology and Behavior",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "There is gold in the graveyard: a new lineage of zombie-ant fungi in the genus Ophiocordyceps (Ophiocordycipitaceae: Hypocreales) from Minas Gerais, Brazil",
+      "snippet": "Ophiocordyceps serves as a key model for studying cryptic fungal diversity and behavioural manipulation of hymenopterous insects. Here, we describe Ophiocordyceps acanthoponerae, a newly discovered species infecting Acanthoponera mucronata (Heteroponerini: Formicidae) in a Brazilian Atlantic rainforest-Cerrado ecotone. Morphological analyses revealed mixed traits characteristic of Ophiocordyceps lineages associated with ants and wasps, including leaf biting behaviour manipulation, dark brown ascostromata covering 360º of the stalk, ascospores producing capilliconidia and hirsutelloid asexual m",
+      "full_text": "Ophiocordyceps serves as a key model for studying cryptic fungal diversity and behavioural manipulation of hymenopterous insects. Here, we describe Ophiocordyceps acanthoponerae, a newly discovered species infecting Acanthoponera mucronata (Heteroponerini: Formicidae) in a Brazilian Atlantic rainforest-Cerrado ecotone. Morphological analyses revealed mixed traits characteristic of Ophiocordyceps lineages associated with ants and wasps, including leaf biting behaviour manipulation, dark brown ascostromata covering 360º of the stalk, ascospores producing capilliconidia and hirsutelloid asexual morphs. Phylogenetic analyses based on four genomic regions (SSU, LSU, TEF and RPB1) placed this species outside the traditional myrmecophilous hirsutelloid clades O. unilateralis and O. kniphofioides, and within a novel clade closely related to the wasp pathogen O. humbertii. This discovery represents the first record of Ophiocordyceps infecting Heteroponerini and highlights an unexplored lineage of manipulative fungi. Our findings expand the known host range for myrmecophilous Ophiocordyceps and underscore the importance of studying fungal diversity in under-sampled ecological niches. Citation: Lima-Santos SJ, Araújo JPM, Feitosa RM, Mendes-Pereira T, Elliot SL, Evans HC (2025). There is gold in the graveyard: a new lineage of zombie-ant fungi in the genus Ophiocordyceps (Ophiocordycipitaceae: Hypocreales) from Minas Gerais, Brazil. Fungal Systematics and Evolution 16: 243-264. doi: 10.3114/fuse.2025.16.14.",
+      "url": "https://openalex.org/W4413241282",
+      "_adapter": "openalex",
+      "authors": [
+        "S.J. Lima-Santos",
+        "João P. M. Araújo",
+        "Rodrigo M. Feitosa",
+        "Thairine Mendes-Pereira",
+        "Simon L. Elliot",
+        "Harry Charles Evans"
+      ],
+      "venue": "Fungal Systematics and Evolution",
+      "publication_date": "2025",
+      "doi": "10.3114/fuse.2025.16.14",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "new species",
+        "ants",
+        "myrmecophily",
+        "behavioural manipulation",
+        "fungal host range",
+        "Minas Gerais",
+        "Ophiocordyceps unilateralis",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant Pathogens and Fungal Diseases",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Six new species of zombie-ant fungi from Yunnan in China",
+      "snippet": "Some Ophiocordyceps species infecting ants are able to manipulate the host behavior. The hosts are manipulated in order to move to location that are advantageous for fungal spore transmission. Ophiocordyceps species that are able to manipulate the ant's behavior are called \"zombie-ant fungi\". They are widespread within tropical forests worldwide, with relatively few reports from subtropical monsoon evergreen broad-leaf forest. Zombie-ant fungi have been described and reported in different countries worldwide. However, there were a few reports from China. This study proposed six new species of ",
+      "full_text": "Some Ophiocordyceps species infecting ants are able to manipulate the host behavior. The hosts are manipulated in order to move to location that are advantageous for fungal spore transmission. Ophiocordyceps species that are able to manipulate the ant's behavior are called \"zombie-ant fungi\". They are widespread within tropical forests worldwide, with relatively few reports from subtropical monsoon evergreen broad-leaf forest. Zombie-ant fungi have been described and reported in different countries worldwide. However, there were a few reports from China. This study proposed six new species of zombie-ant fungi from China based on multi-gene (SSU, LSU, TEF, RPB1 and RPB2) phylogenetic analyses and morphological characteristics. Six novel species of Ophiocordyceps from China were identified as the Ophiocordyceps unilateralis core clade, forming a separate lineage with other species. Six novel species of Ophiocordyceps with hirsutella-like asexual morphs exclusively infecting ants were presented herein, namely, Ophiocordyceps acroasca, Ophiocordyceps bifertilis, Ophiocordyceps subtiliphialida, Ophiocordyceps basiasca, Ophiocordyceps nuozhaduensis and Ophiocordyceps contiispora. Descriptions and illustrations for six taxon were provided. Five of these species were collected from the subtropical monsoon evergreen broad-leaf forest, and one was collected from the rainforest and subtropical monsoon evergreen broad-leaf forest. This work proposes that the same host of Camponotus can be infected by multiple ant pathogenic fungi, while multiple ants of Polyrhachis can be infected by the same pathogenic fungi at the same time. This study contributes towards a better understanding of the evolutionary relationship between hosts and fungi, and provides novel insights into the morphology, distribution, parasitism, and ecology of Ophiocordyceps unilateralis sensu lato. We have provided a method for obtaining living cultures of Ophiocordyceps unilateralis complex species and their asexual morphs based on the living cultures, which is of significant value for further studies of Ophiocordyceps unilateralis complex species in the future.",
+      "url": "https://openalex.org/W4376224032",
+      "_adapter": "openalex",
+      "authors": [
+        "Dexiang Tang",
+        "Ou Huang",
+        "Weiqiu Zou",
+        "Yuanbing Wang",
+        "Yao Wang",
+        "Quanying Dong",
+        "Tao Sun",
+        "Gang Yang",
+        "Hong Yu"
+      ],
+      "venue": "IMA Fungus",
+      "publication_date": "2023",
+      "doi": "10.1186/s43008-023-00114-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "new species",
+        "host manipulation",
+        "Camponotus",
+        "Polyrhachis",
+        "fungal taxonomy",
+        "fungal phylogeny",
+        "fungal culture",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant Pathogens and Fungal Diseases",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Masters of the manipulator: two new hypocrealean genera, Niveomyces (Cordycipitaceae) and Torrubiellomyces (Ophiocordycipitaceae), parasitic on the zombie ant fungus Ophiocordyceps camponoti-floridani",
+      "snippet": "During surveys in central Florida of the zombie-ant fungus Ophiocordyceps camponoti-floridani, which manipulates the behavior of the carpenter ant Camponotus floridanus, two distinct fungal morphotypes were discovered associated with and purportedly parasitic on O. camponoti-floridani. Based on a combination of unique morphology, ecology and phylogenetic placement, we discovered that these morphotypes comprise two novel lineages of fungi. Here, we propose two new genera, Niveomyces and Torrubiellomyces, each including a single species within the families Cordycipitaceae and Ophiocordycipitacea",
+      "full_text": "During surveys in central Florida of the zombie-ant fungus Ophiocordyceps camponoti-floridani, which manipulates the behavior of the carpenter ant Camponotus floridanus, two distinct fungal morphotypes were discovered associated with and purportedly parasitic on O. camponoti-floridani. Based on a combination of unique morphology, ecology and phylogenetic placement, we discovered that these morphotypes comprise two novel lineages of fungi. Here, we propose two new genera, Niveomyces and Torrubiellomyces, each including a single species within the families Cordycipitaceae and Ophiocordycipitaceae, respectively. We generated de novo draft genomes for both new species and performed morphological and multi-loci phylogenetic analyses. The macromorphology and incidence of both new species, Niveomyces coronatus and Torrubiellomyces zombiae, suggest that these fungi are mycoparasites since their growth is observed exclusively on O. camponoti-floridani mycelium, stalks and ascomata, causing evident degradation of their fungal hosts. This work provides a starting point for more studies into fungal interactions between mycopathogens and entomopathogens, which have the potential to contribute towards efforts to battle the global rise of plant and animal mycoses. Citation: Araújo JPM, Lebert BM, Vermeulen S, et al. 2022. Masters of the manipulator: two new hypocrealean general, Niveomyces (Cordycipitaceae) and Torrubiellomyces (Ophiocordycipitaceae), parasitic on the zombie ant fungus Ophiocordyceps camponoti-floridani. Persoonia 49: 171-194. https://doi.org/10.3767/persoonia.2022.49.05.",
+      "url": "https://openalex.org/W4312913190",
+      "_adapter": "openalex",
+      "authors": [
+        "João P. M. Araújo",
+        "Brittany Lebert",
+        "Sophia Vermeulen",
+        "Andreas Brachmann",
+        "Robin A. Ohm",
+        "Harry Charles Evans",
+        "C. Debekker"
+      ],
+      "venue": "Persoonia - Molecular Phylogeny and Evolution of Fungi",
+      "publication_date": "2022",
+      "doi": "10.3767/persoonia.2022.49.05",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Camponotus floridanus",
+        "mycoparasitism",
+        "new fungal genus",
+        "Cordycipitaceae",
+        "Ophiocordycipitaceae",
+        "fungal morphotypes",
+        "entomopathogenic fungi",
+        "de novo genome assembly",
+        "multilocus phylogeny",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant Pathogens and Fungal Diseases",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "28 minutes later: investigating the role of aflatrem-like compounds in Ophiocordyceps parasite manipulation of zombie ants",
+      "snippet": "Coevolutionary relationships between parasites and their hosts can lead to the emergence of diverse phenotypes over time, as seen in Ophiocordyceps fungi that manipulate insect and arachnid behaviour to aid fungal spore transmission. The most conspicuous examples are found in ants of the Camponotini tribe, colloquially known as ‘zombie ants’. While the behaviours induced during infection are well described, their molecular underpinnings remain unknown. Recent genomics and transcriptomics analyses of Ophiocordyceps camponoti-floridani have identified several highly upregulated biomolecules prod",
+      "full_text": "Coevolutionary relationships between parasites and their hosts can lead to the emergence of diverse phenotypes over time, as seen in Ophiocordyceps fungi that manipulate insect and arachnid behaviour to aid fungal spore transmission. The most conspicuous examples are found in ants of the Camponotini tribe, colloquially known as ‘zombie ants’. While the behaviours induced during infection are well described, their molecular underpinnings remain unknown. Recent genomics and transcriptomics analyses of Ophiocordyceps camponoti-floridani have identified several highly upregulated biomolecules produced by the fungus during infection of Camponotus floridanus. Among them is an ergot alkaloid related to the mycotoxin aflatrem, known to cause ‘staggers syndrome’ in cows. Staggering, defined as unsteady movements side to side, is also observed in C. floridanus ants during late-stage infection. To test whether aflatrem-like compounds could be responsible, we injected healthy ants with aflatrem and recorded their behaviour for 30 min. Using both the automated object-tracking software MARGO and manual behavioural quantification, we found that aflatrem reduced ant activity and speed and increased staggering behaviours. To examine underlying transcriptomic changes, we performed RNA-seq on the heads of aflatrem-injected ants, keeping in step with previous transcriptomic work on Ophiocordyceps-manipulated ants. We identified 261 genes that were significantly dysregulated in the aflatrem-injected ants compared to sham-injected controls. When compared with RNA-seq data from Ophiocordyceps-manipulated ants, we found that both groups shared 113 differentially regulated genes. These included sensory neuron membrane protein genes, several odorant-binding protein genes and musculoskeletal genes such as titin and obscurin. Together, these results indicate that aflatrem-like compounds significantly affect neuromuscular and sensory function in C. floridanus. The conservation of staggers phenotype between C. floridanus and Bos taurus suggests that behaviour-manipulating strategies exhibited across the Tree of Life may be more similar in approach, if not widely different in application, than we realize.",
+      "url": "https://openalex.org/W4384301561",
+      "_adapter": "openalex",
+      "authors": [
+        "William C. Beckerson",
+        "Courtney Krider",
+        "Umar A. Mohammad",
+        "Charissa de Bekker"
+      ],
+      "venue": "Animal Behaviour",
+      "publication_date": "2023",
+      "doi": "10.1016/j.anbehav.2023.06.011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps",
+        "ergot alkaloids",
+        "Camponotus floridanus",
+        "behavioural manipulation",
+        "neuromuscular function",
+        "sensory neuron membrane proteins",
+        "odorant-binding proteins",
+        "titin",
+        "obscurin",
+        "mycotoxins",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Arachnid Ecology and Behavior",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hidden Diversity Behind the Zombie-Ant Fungus Ophiocordyceps unilateralis: Four New Species Described from Carpenter Ants in Minas Gerais, Brazil",
+      "snippet": "BACKGROUND: Ophiocordyceps unilateralis (Clavicipitaceae: Hypocreales) is a fungal pathogen specific to ants of the tribe Camponotini (Formicinae: Formicidae) with a pantropical distribution. This so-called zombie or brain-manipulating fungus alters the behaviour of the ant host, causing it to die in an exposed position, typically clinging onto and biting into the adaxial surface of shrub leaves. We (HCE and DPH) are currently undertaking a worldwide survey to assess the taxonomy and ecology of this highly variable species. METHODS: We formally describe and name four new species belonging to t",
+      "full_text": "BACKGROUND: Ophiocordyceps unilateralis (Clavicipitaceae: Hypocreales) is a fungal pathogen specific to ants of the tribe Camponotini (Formicinae: Formicidae) with a pantropical distribution. This so-called zombie or brain-manipulating fungus alters the behaviour of the ant host, causing it to die in an exposed position, typically clinging onto and biting into the adaxial surface of shrub leaves. We (HCE and DPH) are currently undertaking a worldwide survey to assess the taxonomy and ecology of this highly variable species. METHODS: We formally describe and name four new species belonging to the O. unilateralis species complex collected from remnant Atlantic rainforest in the south-eastern region (Zona da Mata) of the State of Minas Gerais, Brazil. Fully illustrated descriptions of both the asexual (anamorph) and sexual (teleomorph) stages are provided for each species. The new names are registered in Index Fungorum (registration.indexfungorum.org) and have received IF numbers. This paper is also a test case for the electronic publication of new names in mycology. CONCLUSIONS: We are only just beginning to understand the taxonomy and ecology of the Ophiocordyceps unilateralis species complex associated with carpenter ants; macroscopically characterised by a single stalk arising from the dorsal neck region of the ant host on which the anamorph occupies the terminal region and the teleomorph occurs as lateral cushions or plates. Each of the four ant species collected--Camponotus rufipes, C. balzani, C. melanoticus and C. novogranadensis--is attacked by a distinct species of Ophiocordyceps readily separated using traditional micromorphology. The new taxa are named according to their ant host.",
+      "url": "https://openalex.org/W2087885364",
+      "_adapter": "openalex",
+      "authors": [
+        "Harry Charles Evans",
+        "Simon L. Elliot",
+        "David Peter Hughes"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2011",
+      "doi": "10.1371/journal.pone.0017024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps unilateralis",
+        "new fungal species",
+        "Camponotini",
+        "carpenter ants",
+        "Camponotus rufipes",
+        "brain manipulation",
+        "fungal taxonomy",
+        "Atlantic Forest",
+        "Minas Gerais",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Plant Pathogens and Fungal Diseases",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "snippet": "Review for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/pim.12909/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1111/pim.12909/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "snippet": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/pim.12909/v1/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1111/pim.12909/v1/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "snippet": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/pim.12909/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1111/pim.12909/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Author response for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "snippet": "Author response for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/pim.12909/v2/response1",
+      "_adapter": "crossref",
+      "authors": [
+        "Charissa de Bekker",
+        "Biplabendu Das"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.1111/pim.12909/v2/response1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Zombie-ant fungi from western Mexico: six new species in the Ophiocordyceps unilateralis complex (Hypocreales: Ascomycota) and a new host association with Cephalotes ants",
+      "snippet": "Table S1. Dataset of the type specimens sampled of the Ophiocordyceps unilateralis complex in western Mexico. &lt;br /&gt;Table S2. Dataset of the hosts of the Ophiocordyceps unilateralis complex in western Mexico indicating COI sequences, entomological collection and locality data.",
+      "full_text": "Table S1. Dataset of the type specimens sampled of the Ophiocordyceps unilateralis complex in western Mexico. &lt;br /&gt;Table S2. Dataset of the hosts of the Ophiocordyceps unilateralis complex in western Mexico indicating COI sequences, entomological collection and locality data.",
+      "url": "https://doi.org/10.3114/persoonia.2025.55.06_supp",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Persoonia - Molecular Phylogeny and Evolution of Fungi",
+      "publication_date": "2025",
+      "doi": "10.3114/persoonia.2025.55.06_supp",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "<i>Ophiocordyceps desmidiospora</i>, a basal lineage within the “Zombie-Ant Fungi” clade",
+      "snippet": "<i>Ophiocordyceps desmidiospora</i>, a basal lineage within the “Zombie-Ant Fungi” clade",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/00275514.2020.1732147",
+      "_adapter": "crossref",
+      "authors": [
+        "Stephen J. Saltamachia",
+        "João P. M. Araújo"
+      ],
+      "venue": "Mycologia",
+      "publication_date": "2020",
+      "doi": "10.1080/00275514.2020.1732147",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving the Job Shop Scheduling Problem with Ant Colony Optimization",
+      "snippet": "The Job Shop Schedule Problem (JSSP) refers to the ability of an agent to allocate tasks that should be executed in a specified time in a machine from a cluster. The task allocation can be achieved from several methods, however, this report it is explored the ability of the Ant Colony Optimization to generate feasible solutions for several JSSP instances. This proposal models the JSSP as a complete graph since disjunct models can prevent the ACO from exploring all the search space. Several instances of the JSSP were used to evaluate the proposal. Results suggest that the algorithm can reach op",
+      "full_text": "The Job Shop Schedule Problem (JSSP) refers to the ability of an agent to allocate tasks that should be executed in a specified time in a machine from a cluster. The task allocation can be achieved from several methods, however, this report it is explored the ability of the Ant Colony Optimization to generate feasible solutions for several JSSP instances. This proposal models the JSSP as a complete graph since disjunct models can prevent the ACO from exploring all the search space. Several instances of the JSSP were used to evaluate the proposal. Results suggest that the algorithm can reach optimum solutions for easy and harder instances with a selection of parameters.",
+      "url": "https://arxiv.org/abs/2209.05284v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alysson Ribeiro da Silva"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.05284v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Artificial Ant Colonies in Digital Image Habitats - A Mass Behaviour Effect Study on Pattern Recognition",
+      "snippet": "Some recent studies have pointed that, the self-organization of neurons into brain-like structures, and the self-organization of ants into a swarm are similar in many respects. If possible to implement, these features could lead to important developments in pattern recognition systems, where perceptive capabilities can emerge and evolve from the interaction of many simple local rules. The principle of the method is inspired by the work of Chialvo and Millonas who developed the first numerical simulation in which swarm cognitive map formation could be explained. From this point, an extended mod",
+      "full_text": "Some recent studies have pointed that, the self-organization of neurons into brain-like structures, and the self-organization of ants into a swarm are similar in many respects. If possible to implement, these features could lead to important developments in pattern recognition systems, where perceptive capabilities can emerge and evolve from the interaction of many simple local rules. The principle of the method is inspired by the work of Chialvo and Millonas who developed the first numerical simulation in which swarm cognitive map formation could be explained. From this point, an extended model is presented in order to deal with digital image habitats, in which artificial ants could be able to react to the environment and perceive it. Evolution of pheromone fields point that artificial ant colonies could react and adapt appropriately to any type of digital habitat. KEYWORDS: Swarm Intelligence, Self-Organization, Stigmergy, Artificial Ant Systems, Pattern Recognition and Perception, Image Segmentation, Gestalt Perception Theory, Distributed Computation.",
+      "url": "https://arxiv.org/abs/cs/0412086v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vitorino Ramos",
+        "Filipe Almeida"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-12-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cs/0412086v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Further travels with my ant",
+      "snippet": "We discuss some properties of a class of cellular automata sometimes called a \"generalized ant\". This system is perhaps most easily understood by thinking of an ant which moves about a lattice in the plane. At each vertex (or \"cell\"), the ant turns right or left, depending on the the state of the cell, and then changes the state of the cell according to certain prescribed rule strings. (This system has been the subject of several Mathematical Entertainments columns in the Mathematical Intelligencer; this article will be a future such column). At various times, the distributions of the states o",
+      "full_text": "We discuss some properties of a class of cellular automata sometimes called a \"generalized ant\". This system is perhaps most easily understood by thinking of an ant which moves about a lattice in the plane. At each vertex (or \"cell\"), the ant turns right or left, depending on the the state of the cell, and then changes the state of the cell according to certain prescribed rule strings. (This system has been the subject of several Mathematical Entertainments columns in the Mathematical Intelligencer; this article will be a future such column). At various times, the distributions of the states of the cells for certain ants is bilaterally symmetric; we categorize a class of ants for which this is the case and give a proof using Truchet tiles.",
+      "url": "https://arxiv.org/abs/math/9501233v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "David Gale",
+        "James Propp",
+        "Scott Sutherland",
+        "Serge Troubetzkoy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1995-01-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "math/9501233v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Ant Based Framework for Preventing DDoS Attack in Wireless Sensor Networks",
+      "snippet": "Security and Privacy are two important parameters that need to be considered when dealing with wireless sensor networks as WSN operate in an unattended environment and carry sensitive information critical to the application. However, applying security techniques that consume minimum resources is still a challenge and this paper makes an attempt to address the same. One of the major attacks in sensor network is denial of service attack that not only diminishes the network capacity but also affects the reliability of information being transmitted. This work is an extension of our previous work w",
+      "full_text": "Security and Privacy are two important parameters that need to be considered when dealing with wireless sensor networks as WSN operate in an unattended environment and carry sensitive information critical to the application. However, applying security techniques that consume minimum resources is still a challenge and this paper makes an attempt to address the same. One of the major attacks in sensor network is denial of service attack that not only diminishes the network capacity but also affects the reliability of information being transmitted. This work is an extension of our previous work which could successfully detect DDoS using ants. However, no emphasis was made towards the prevention mechanism. In this paper an ant-based framework that exploits the significance of stateless and stateful signatures and hence preserving the legtimate packets only, thereby discarding the contaminated packets has been proposed.",
+      "url": "https://arxiv.org/abs/1007.0413v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dimple Juneja",
+        "Neha Arora"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-07-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1007.0413v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Analytical and Numerical Investigation of Ant Behavior Under Crowded Conditions",
+      "snippet": "Swarm intelligence is widely recognized as a powerful paradigm of self-organized optimization, with numerous examples of successful applications in distributed artificial intelligence. However, the role of physical interactions in the organization of traffic flows in ants under crowded conditions has only been studied very recently. The related results suggest new ways of congestion control and simple algorithms for optimal resource usage based on local interactions and, therefore, decentralized control concepts. Here, we present a mathematical analysis of such a concept for an experiment with",
+      "full_text": "Swarm intelligence is widely recognized as a powerful paradigm of self-organized optimization, with numerous examples of successful applications in distributed artificial intelligence. However, the role of physical interactions in the organization of traffic flows in ants under crowded conditions has only been studied very recently. The related results suggest new ways of congestion control and simple algorithms for optimal resource usage based on local interactions and, therefore, decentralized control concepts. Here, we present a mathematical analysis of such a concept for an experiment with two alternative ways with limited capacities between a food source and the nest of an ant colony. Moreover, we carry out microscopic computer simulations for generalized setups, in which ants have more alternatives or the alternative ways are of different lengths. In this way and by variation of interaction parameters, we can get a better idea, how powerful congestion control based on local repulsive interactions may be. Finally, we will discuss potential applications of this design principle to routing in traffic or data networks and machine usage in supply systems.",
+      "url": "https://arxiv.org/abs/0810.4583v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Karsten Peters",
+        "Anders Johansson",
+        "Audrey Dussutour",
+        "Dirk Helbing"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-10-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0810.4583v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On stimulating fungi $Pleurotus~ostreatus$ with Cortisol",
+      "snippet": "Fungi cells are capable of sensing extracellular cues through reception, transduction and response systems which allow them to communicate with their host and adapt to their environment. They display effective regulatory protein expressions which enhance and regulate their response and adaptation to a variety of triggers such as stress, hormones, light, chemicals and host factors. In our recent studies, we have shown that $Pleurotus$ oyster fungi generate electrical potential impulses in the form of spike events as a result of their exposure to environmental, mechanical and chemical triggers, ",
+      "full_text": "Fungi cells are capable of sensing extracellular cues through reception, transduction and response systems which allow them to communicate with their host and adapt to their environment. They display effective regulatory protein expressions which enhance and regulate their response and adaptation to a variety of triggers such as stress, hormones, light, chemicals and host factors. In our recent studies, we have shown that $Pleurotus$ oyster fungi generate electrical potential impulses in the form of spike events as a result of their exposure to environmental, mechanical and chemical triggers, demonstrating that it is possible to discern the nature of stimuli from the fungi electrical responses. Harnessing the power of fungi sensing and intelligent capabilities, we explored the communication protocols of fungi as reporters of human chemical secretions such as hormones, addressing the question if fungi can sense human signals. We exposed $Pleurotus$ oyster fungi to cortisol, directly applied to a surface of a hemp shavings substrate colonised by fungi, and recorded the electrical activity of fungi. The response of fungi to cortisol was also supplementary studied through the application of X-ray to identify changes in the fungi tissue, where receiving cortisol by the substrate can inhibit the flow of calcium and, in turn, reduce its physiological changes. This study could pave the way for future research on adaptive fungal wearables capable for detecting physiological states of humans and biosensors made of living fungi.",
+      "url": "https://arxiv.org/abs/2106.00837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mohammad Mahdi Dehshibi",
+        "Alessandro Chiolerio",
+        "Anna Nikolaidou",
+        "Richard Mayne",
+        "Antoni Gandia",
+        "Mona Ashtari",
+        "Andrew Adamatzky"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-01",
+      "doi": "10.1021/acsbiomaterials.1c00752",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.00837v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Zombie-ant fungi from western Mexico: six new species in the",
+      "snippet": "The myrmecophilous hirsutelloid fungi of the Ophiocordyceps unilateralis complex are common in tropical forests around the world. They are known as zombie-ant fungi because they manipulate the behaviour of ants, since infected ants are forced to move to specific sites in the forest, with optimal environmental conditions for the development of the fungus sporocarp or sporome and the release of the spores. Once there, the ants grab to the substrate with their mandibles, die, and their body becomes a source of nutrients for the fungus. Most of the species of the O. unilateralis complex have been ",
+      "full_text": "The myrmecophilous hirsutelloid fungi of the Ophiocordyceps unilateralis complex are common in tropical forests around the world. They are known as zombie-ant fungi because they manipulate the behaviour of ants, since infected ants are forced to move to specific sites in the forest, with optimal environmental conditions for the development of the fungus sporocarp or sporome and the release of the spores. Once there, the ants grab to the substrate with their mandibles, die, and their body becomes a source of nutrients for the fungus. Most of the species of the O. unilateralis complex have been described from the Neotropics and the East and Southeast Asia. However, it is likely that there are still many unknown species due to the diversity of their hosts and different specific associations. In this study, we describe six new species of the O. unilateralis complex from western Mexico: O. camponoti-striati , O. cephalotiphila , O. deltoroi , O. haraveriensis , O. jaliscana , and O. pseudocamponoti-atricipis , based on morphological characters, phylogenetic analyses of DNA sequences (18S, TEF1 , RPB1 , and RPB2 ), and ecological data. We found the following host associations: one fungus - one ant, two fungi - one ant, and one fungus - two ants. Furthermore, we confirmed the host species of the ant genera Camponotus and Colobopsis ( Formicinae ) based on morphological characters and COI sequences, but we also found two species of Cephalotes ( Myrmicinae ) susceptible to fungal attack, challenging the paradigm that the O. unilateralis complex is a specific parasite of Camponotini ( Formicinae ) ants. This study provides insights into the evolution and host range of the Ophiocordyceps unilateralis complex in Mexico. Citation: Ballesteros-Aguirre CE, Sanjuan T, Ramírez-Cruz V, Villalobos-Arámbula AR, Vásquez-Bolaños M, Guzmán-Dávalos L (2025). Zombie-ant fungi from western Mexico: six new species in the Ophiocordyceps unilateralis complex ( Hypocreales : Ascomycota ) and a new host association with Cephalotes ants. Persoonia 55 : 203-237. doi: 10.3114/persoonia.2025.55.06. © 2025 Naturalis Biodiversity Center & Westerdijk Fungal Biodiversity Institute.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41536591/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ballesteros-Aguirre, C E",
+        "Sanjuan, T",
+        "Ramírez-Cruz, V",
+        "Villalobos-Arámbula, A R",
+        "Vásquez-Bolaños, M",
+        "Guzmán-Dávalos, L"
+      ],
+      "venue": "Persoonia",
+      "publication_date": "2025-Dec",
+      "doi": "10.3114/persoonia.2025.55.06",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41536591",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Integrated taxonomy reveals three novel Ophiocordyceps species (Ophiocordycipitaceae) from China: Morphological convergence and host-specific adaptations in zombie-ant fungi.",
+      "snippet": "The genusOphiocordyceps(Ophiocordycipitaceae, Ascomycota) is a globally distributed group of entomopathogenic fungi, renowned for its complex host interactions, including the \"zombie-ant\" phenomenon. Despite their ecological significance, taxonomic delineation within this genus remains challenging due to morphological convergence and cryptic speciation. This study describes three novel species ofOphiocordyceps-O. jilinensis,O. zongqii, andO. pseudobifertilis-discovered during mycological surveys in subtropical and temperate forests of China. The species were identified through integrated morph",
+      "full_text": "The genusOphiocordyceps(Ophiocordycipitaceae, Ascomycota) is a globally distributed group of entomopathogenic fungi, renowned for its complex host interactions, including the \"zombie-ant\" phenomenon. Despite their ecological significance, taxonomic delineation within this genus remains challenging due to morphological convergence and cryptic speciation. This study describes three novel species ofOphiocordyceps-O. jilinensis,O. zongqii, andO. pseudobifertilis-discovered during mycological surveys in subtropical and temperate forests of China. The species were identified through integrated morphological characterization and multilocus phylogenetic analyses (SSU, LSU,TEF1α,RPB1, andRPB2).Ophiocordyceps jilinensis, parasitizing Curculionidae, exhibits distinct phialide and conidial morphology, forming a unique sub-clade within theHirsutellaclade.Ophiocordyceps zongqiiandO. pseudobifertilis, associated withPolyrhachisants, cluster within theO. unilateraliscomplex but differ in stromatal structure and asexual morphotypes. Phylogenetic results strongly support their classification as new species, highlighting the importance of molecular tools in resolving cryptic diversity. The study also discusses host specificity, behavioral manipulation, and ecological adaptations of these fungi, contributing to the understanding ofOphiocordycepsevolution and host-pathogen dynamics. Specimens were deposited in the Guizhou Medical University Mycological Herbarium (GMB), with ex-type cultures preserved for further research. This work underscores the need for continued exploration of fungal diversity to elucidate evolutionary relationships and ecological roles in natural ecosystems. Copyright © 2025 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40664283/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Guan, Yuhu",
+        "Tang, Dexiang",
+        "Li, Qirui",
+        "Loinheuang, Chanhom",
+        "Zhang, Xu",
+        "Wang, Yao"
+      ],
+      "venue": "Journal of invertebrate pathology",
+      "publication_date": "2025-Sep",
+      "doi": "10.1016/j.jip.2025.108400",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "40664283",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "China",
+        "Hypocreales",
+        "Phylogeny",
+        "Animals",
+        "Host Specificity"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Consequences of \"zombie-making\" and generalist fungal pathogens on carpenter ant microbiota.",
+      "snippet": "The bacterial microbiome of the ant Camponotus floridanus has been well characterized across body regions and maturation levels. However, potential effects of entomopathogens on the gut microbiome, and the fungal communities therein, are yet to be assessed. Additionally, the mycobiome remains often overlooked despite playing a vital role in gut ecology with potential implications for health and infection outcomes. We characterized the effects of two entomopathogens with different infection strategies on the gut micro- and mycobiota of C. floridanus over time; Ophiocordyceps camponoti-floridani",
+      "full_text": "The bacterial microbiome of the ant Camponotus floridanus has been well characterized across body regions and maturation levels. However, potential effects of entomopathogens on the gut microbiome, and the fungal communities therein, are yet to be assessed. Additionally, the mycobiome remains often overlooked despite playing a vital role in gut ecology with potential implications for health and infection outcomes. We characterized the effects of two entomopathogens with different infection strategies on the gut micro- and mycobiota of C. floridanus over time; Ophiocordyceps camponoti-floridani and Beauveria bassiana. Specialist, 'zombie-making' O. camponoti-floridani fungi hijack the behavior of C. floridanus ants over three weeks, leading them to find an elevated position and fix themselves in place with their mandibles. This summiting behavior is adaptive to Ophiocordyceps as the ant transports the fungus to conditions that favor fruiting body development, spore production, dispersal, and transmission. In contrast, the generalist entomopathogen B. bassiana infects and kills the ant within a few days, without the induction of obvious fungus-adaptive behaviors. By comparing healthy ants with Beauveria- and Ophiocordyceps- infected ants we aimed to 1) describe the dynamics of the micro- and mycobiome of C. floridanus during infection , and 2) determine if the effects on gut microbiota are distinctive between fungi that have different infection strategies. While Beauveria did not measurably affect the ant host micro-and mycobiome, Ophiocordyceps did, especially for the mycobiome. Moreover, ants that were sampled during Ophiocordyceps -adaptive summiting behavior had a significantly different micro- and mycobiome composition compared to healthy controls and those sampled before and after manipulation took place. This suggests that the host microbiome might have a role to play in the manipulation strategy of Ophiocordyceps . © 2024 The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39720458/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Vermeulen, Sophia",
+        "Forsman, Anna M",
+        "de Bekker, Charissa"
+      ],
+      "venue": "Current research in insect science",
+      "publication_date": "2025",
+      "doi": "10.1016/j.cris.2024.100102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39720458",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "﻿Morphology, phylogeny and host specificity of two new",
+      "snippet": "Species of the genus Ophiocordyceps , which include species able to manipulate the behaviour of ants, are known as the \"zombie-ant fungi\" and have attracted much attention over the last decade. They are widespread within tropical, subtropical and even temperate forests worldwide, with relatively few reports from subtropical monsoon evergreen broad-leaved forest. Fungal specimens have been collected from China, occurring on ants and producing hirsutella-like anamorphs. Based on a combination of morphological characters, phylogenetic analyses (LSU, SSU, TEF1a , RPB1 and RPB2 ) and ecological dat",
+      "full_text": "Species of the genus Ophiocordyceps , which include species able to manipulate the behaviour of ants, are known as the \"zombie-ant fungi\" and have attracted much attention over the last decade. They are widespread within tropical, subtropical and even temperate forests worldwide, with relatively few reports from subtropical monsoon evergreen broad-leaved forest. Fungal specimens have been collected from China, occurring on ants and producing hirsutella-like anamorphs. Based on a combination of morphological characters, phylogenetic analyses (LSU, SSU, TEF1a , RPB1 and RPB2 ) and ecological data, two new species, Ophiocordycepstortuosa and O.ansiformis , are identified and proposed herein. Ophiocordycepstortuosa and O.ansiformis are recorded on the same species of Colobopsis ant, based on phylogenetic analyses ( COI ), which may be sharing the same host. Ophiocordycepstortuosa and O.ansiformis share the morphological character of producing lanceolate ascospores. They have typical characteristics distinguished from other species. The ascospore of O.tortuosa are tortuously arranged in the ascus and the ascospore of O.ansiformis have a structure like a handle-shape in the middle. Our molecular data also indicate that O.tortuosa and O.ansiformis are clearly distinct from other species. Dexiang Tang, Jing Zhao, Yingling Lu, Zhiqin Wang, Tao Sun, Zuoheng Liu, Hong Yu.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37881189/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Tang, Dexiang",
+        "Zhao, Jing",
+        "Lu, Yingling",
+        "Wang, Zhiqin",
+        "Sun, Tao",
+        "Liu, Zuoheng",
+        "Yu, Hong"
+      ],
+      "venue": "MycoKeys",
+      "publication_date": "2023",
+      "doi": "10.3897/mycokeys.99.107565",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "37881189",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What causes dry lips, and how can you treat them? Does lip balm actually help?",
+      "snippet": "What causes dry lips, and how can you treat them? Does lip balm actually help?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.nrampne9s",
+      "_adapter": "crossref",
+      "authors": [
+        "Christian Moro",
+        "Charlotte Phelps"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.nrampne9s",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Symmetry (The Same Thing Over and Over)",
+      "snippet": "Symmetry (The Same Thing Over and Over)",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315273976-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Barry Cipra"
+      ],
+      "venue": "Misteaks",
+      "publication_date": "2019",
+      "doi": "10.1201/9781315273976-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ultra-processed foods: here’s what the evidence actually says about them",
+      "snippet": "Ultra-processed foods: here’s what the evidence actually says about them",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.gk5457n3c",
+      "_adapter": "crossref",
+      "authors": [
+        "Eric Robinson"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/ab.gk5457n3c",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The “What Did You Expect?” Method",
+      "snippet": "The “What Did You Expect?” Method",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315273976-8",
+      "_adapter": "crossref",
+      "authors": [
+        "Barry Cipra"
+      ],
+      "venue": "Misteaks",
+      "publication_date": "2019",
+      "doi": "10.1201/9781315273976-8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Botany for young people. How plants behave: how they move, climb, employ insects to work for them, &amp;c. Part II",
+      "snippet": "Botany for young people. How plants behave: how they move, climb, employ insects to work for them, &amp;c. Part II",
+      "full_text": null,
+      "url": "https://doi.org/10.5962/bhl.title.118985",
+      "_adapter": "crossref",
+      "authors": [
+        "Asa Gray"
+      ],
+      "venue": null,
+      "publication_date": "1872",
+      "doi": "10.5962/bhl.title.118985",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Botany for young people : Part II.  How plants behave ; how they move, climb, employ insects to work for them, &amp; c",
+      "snippet": "Botany for young people : Part II.  How plants behave ; how they move, climb, employ insects to work for them, &amp; c",
+      "full_text": null,
+      "url": "https://doi.org/10.5962/bhl.title.55610",
+      "_adapter": "crossref",
+      "authors": [
+        "Asa Gray"
+      ],
+      "venue": null,
+      "publication_date": "1872",
+      "doi": "10.5962/bhl.title.55610",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "More Integrals (That’s About the Size of It)",
+      "snippet": "More Integrals (That’s About the Size of It)",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315273976-3",
+      "_adapter": "crossref",
+      "authors": [
+        "Barry Cipra"
+      ],
+      "venue": "Misteaks",
+      "publication_date": "2019",
+      "doi": "10.1201/9781315273976-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Misteaks",
+      "snippet": "Misteaks",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315273976",
+      "_adapter": "crossref",
+      "authors": [
+        "Barry Cipra"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.1201/9781315273976",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Blade-running: an efficient yet simple behaviour to potentially combat summit disease in ants.",
+      "snippet": "<h4>Background</h4>Social systems are attractive targets for parasites. Once infiltrated they are able to manipulate the host to contribute to their further dispersal. A wide array of parasites causes summit disease: driving their host up on elevated points on plants from where propagules are then dispersed. In ants, previous observations suggested the existence of a simple social prophylactic strategy that could help reduce the pathogen's dispersal success through early corpse disposal e.g., in the case of summit-causing pathogenic Pandora fungus.<h4>Results</h4>We experimentally tested the e",
+      "full_text": "<h4>Background</h4>Social systems are attractive targets for parasites. Once infiltrated they are able to manipulate the host to contribute to their further dispersal. A wide array of parasites causes summit disease: driving their host up on elevated points on plants from where propagules are then dispersed. In ants, previous observations suggested the existence of a simple social prophylactic strategy that could help reduce the pathogen's dispersal success through early corpse disposal e.g., in the case of summit-causing pathogenic Pandora fungus.<h4>Results</h4>We experimentally tested the efficiency of prophylactic corpse disposal in a large nest complex by imitating summit diseased ants with the use of fresh uninfected ant corpses and dummies fixed to grass blades. Indeed, ants discovered and disposed of corpses very efficiently, primarily of those close to the nest margin.<h4>Conclusions</h4>We argue that while this behaviour is not necessarily specific to summit disease but rather part of a general sanitary repertoire, its efficiency in removing elevated corpses before sporulation could reduce pathogen transmission and might contribute to the low prevalence observed in our field population.",
+      "url": "https://doi.org/10.1186/s12862-026-02508-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Csata E",
+        "Erős K",
+        "Szabó Á",
+        "Bernadou A",
+        "Rákosy L",
+        "Markó B"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-17",
+      "doi": "10.1186/s12862-026-02508-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41845194",
+      "subject_terms": [
+        "Prophylaxis",
+        "Extended Phenotype",
+        "Social Immunity",
+        "Formica Exsecta",
+        "Corpse",
+        "Pandora Formicae",
+        "Animals",
+        "Ants",
+        "Behavior, Animal",
+        "Social Behavior"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gene Expression Associated With Behaviour Manipulation in Wood Ants Infected With Larval Lancet Fluke, Dicrocoelium dendriticum.",
+      "snippet": "Many ant species show dramatic shifts in behaviour when infected with parasites, but the molecular basis of these behavioural changes is not well understood. An example is the wood ant, Formica aserva, which serves as an intermediate host for the lancet liver fluke, Dicrocoelium dendriticum. Infected ants leave their nests during the cool hours of the day, ascend a flower and then attach themselves to a petal with their mandibles. Attached ants remain affixed to an inflorescence overnight, after which they detach, descend the plant and return to their nest. Unless eaten by a grazing mammal (th",
+      "full_text": "Many ant species show dramatic shifts in behaviour when infected with parasites, but the molecular basis of these behavioural changes is not well understood. An example is the wood ant, Formica aserva, which serves as an intermediate host for the lancet liver fluke, Dicrocoelium dendriticum. Infected ants leave their nests during the cool hours of the day, ascend a flower and then attach themselves to a petal with their mandibles. Attached ants remain affixed to an inflorescence overnight, after which they detach, descend the plant and return to their nest. Unless eaten by a grazing mammal (the obligate next host), infected ants repeat this attach-and-detach cycle for the rest of the summer. We used transcriptomics to decipher the potential molecular mechanisms that underlie this reversible behaviour manipulation. Using naturally infected ants, we recreated the manipulation cycle in the laboratory and then evaluated messenger RNA from ant brains at four contrasting phases of manipulation. Among these phases, we found a total of 1349 transcripts differentially expressed between infected and uninfected ant brains. Many of these transcripts are involved in cell signalling pathways, including odorant, gustatory, vision, circadian rhythm and the production of biogenic monoamines and hormones. Metabolism, protein management and DNA repair functions might also play a role at different phases of manipulation. Our combined results are consistent with the idea that the mechanism(s) leading to the attach/detach/repeat sequence of behaviours of fluke-infected ants is multifaceted, involving much more than temperature-dependent contraction/relaxation of the mandibular muscles.",
+      "url": "https://doi.org/10.1111/mec.70099",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Li CH",
+        "Goater CP",
+        "Wasmuth JD"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-09-09",
+      "doi": "10.1111/mec.70099",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40922639",
+      "subject_terms": [
+        "Trematoda",
+        "Behaviour",
+        "Transcriptome",
+        "Host Manipulation",
+        "Parasite Transmission",
+        "Mechanisms Of Altered Host Behaviour",
+        "Brain",
+        "Animals",
+        "Ants",
+        "Dicrocoelium",
+        "Behavior, Animal",
+        "Sensation",
+        "Gene Expression",
+        "Host-Parasite Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Wherefore the Magic? The Evolutionary Role of Psilocybin in Nature.",
+      "snippet": "Research into psychedelic compounds is in resurgence because of the exciting potential for their use in the treatment of psychiatric and mental health disorders. Despite this revival, remarkably little is known about their evolution. One of the most intriguing psychedelic compounds is psilocybin, the compound found in 'magic' mushrooms and used in ritual ceremonies in North America for generations. Associated with agaricomycete fungi across eight distantly related genera, psilocybin acts in a similar way to the neurotransmitter serotonin, yet how and why natural selection favoured its biosynth",
+      "full_text": "Research into psychedelic compounds is in resurgence because of the exciting potential for their use in the treatment of psychiatric and mental health disorders. Despite this revival, remarkably little is known about their evolution. One of the most intriguing psychedelic compounds is psilocybin, the compound found in 'magic' mushrooms and used in ritual ceremonies in North America for generations. Associated with agaricomycete fungi across eight distantly related genera, psilocybin acts in a similar way to the neurotransmitter serotonin, yet how and why natural selection favoured its biosynthesis remains unclear. Given the resemblance to serotonin, a highly conserved neurotransmitter across invertebrates and vertebrates, modulation of invertebrate behaviour for defence is a likely explanation, but neither this nor alternative hypotheses have ever been formally tested. Here, we show that <i>Drosophila</i> larvae exposed to extracts from <i>Psilocybe</i> mushrooms exhibit reduced survival, pupation rates, and inhibited locomotion. Adults exposed during development show reduced thorax and wing size, along with small but significant deviations from perfect bilateral symmetry in wing venation, indicating developmental stress. However, mutants lacking the serotonin receptor that mediates psilocybin's effects in humans (5HT2A) showed the same response to <i>Psilocybe</i> extracts as wild-type flies. Furthermore, DNA metabarcoding revealed that although <i>Psilocybe semilanceata</i> demonstrates a distinct invertebrate community compared to most other grassland fungi, it overlapped with the non-psychedelic species <i>Mycena epipterygia</i>. This study provides a crucial first step toward understanding the evolutionary role of psilocybin-producing fungi and provides a grounding for future research into the molecular mechanisms, ecological interactions and evolutionary origins of psychedelic compounds in nature.",
+      "url": "https://doi.org/10.1002/ece3.73522",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Matthews Nicholass KJ",
+        "Flis I",
+        "Hanley ME",
+        "Knight ME",
+        "Lane SM",
+        "Littlejohn G",
+        "Thom MDF",
+        "Billington RA",
+        "Boden R",
+        "Cummins R",
+        "Green BJ",
+        "Griffin C",
+        "Jones S",
+        "Salmon D",
+        "Sleep I",
+        "Smirnoff N",
+        "Ellis JS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-22",
+      "doi": "10.1002/ece3.73522",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42037650",
+      "subject_terms": [
+        "Evolution",
+        "Invertebrate",
+        "defence",
+        "Psilocybin"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Circadian rhythms: pervasive, and often times evasive.",
+      "snippet": "Most circadian texts begin by stating that clocks are pervasive throughout the tree of life. Indeed, clock mechanisms have been described from cyanobacteria to humans, representing a notable example of convergent evolution: yet, there are several phyla in animals, protists or within fungi and bacteria, in which homologs of some-or all-known clock components seem to be absent, posing inevitable questions about the evolution of circadian systems. Moreover, as we move away from model organisms, there are several taxa in which core clock elements can be identified at the genomic levels. However, t",
+      "full_text": "Most circadian texts begin by stating that clocks are pervasive throughout the tree of life. Indeed, clock mechanisms have been described from cyanobacteria to humans, representing a notable example of convergent evolution: yet, there are several phyla in animals, protists or within fungi and bacteria, in which homologs of some-or all-known clock components seem to be absent, posing inevitable questions about the evolution of circadian systems. Moreover, as we move away from model organisms, there are several taxa in which core clock elements can be identified at the genomic levels. However, the functional description of those putative clocks has been hard to achieve, as rhythmicity is not observed unless defined abiotic or nutritional cues are provided. The mechanisms 'conditioning' the functionality of clocks remain uncertain, emphasizing the need to delve further into non-model circadian systems. As the absence of evidence is not evidence of absence, the lack of known core-clock homologs or of observable rhythms in a given organism, cannot be an <i>a priori</i> criterion to discard the presence of a functional clock, as rhythmicity may be limited to yet untested experimental conditions or phenotypes. This article seeks to reflect on these topics, highlighting some of the pressing questions awaiting to be addressed.This article is part of the Theo Murphy meeting issue 'Circadian rhythms in infection and immunity'.",
+      "url": "https://doi.org/10.1098/rstb.2023.0477",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Larrondo LF"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-23",
+      "doi": "10.1098/rstb.2023.0477",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "39842475",
+      "subject_terms": [
+        "Evolution",
+        "Circadian rhythms",
+        "Ttfl",
+        "Fungal Clocks",
+        "Conditional Rhythms",
+        "Animals",
+        "Humans",
+        "Circadian Rhythm",
+        "Biological Evolution",
+        "Circadian Clocks"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Using machine learning to predict protein-protein interactions between a zombie ant fungus and its carpenter ant host.",
+      "snippet": "Parasitic fungi produce proteins that modulate virulence, alter host physiology, and trigger host responses. These proteins, classified as a type of \"effector,\" often act via protein-protein interactions (PPIs). The fungal parasite Ophiocordyceps camponoti-floridani (zombie ant fungus) manipulates Camponotus floridanus (carpenter ant) behavior to promote transmission. The most striking aspect of this behavioral change is a summit disease phenotype where infected hosts ascend and attach to an elevated position. Plausibly, interspecific PPIs drive aspects of Ophiocordyceps infection and host man",
+      "full_text": "Parasitic fungi produce proteins that modulate virulence, alter host physiology, and trigger host responses. These proteins, classified as a type of \"effector,\" often act via protein-protein interactions (PPIs). The fungal parasite Ophiocordyceps camponoti-floridani (zombie ant fungus) manipulates Camponotus floridanus (carpenter ant) behavior to promote transmission. The most striking aspect of this behavioral change is a summit disease phenotype where infected hosts ascend and attach to an elevated position. Plausibly, interspecific PPIs drive aspects of Ophiocordyceps infection and host manipulation. Machine learning PPI predictions offer high-throughput methods to produce mechanistic hypotheses on how this behavioral manipulation occurs. Using D-SCRIPT to predict host-parasite PPIs, we found ca. 6000 interactions involving 2083 host proteins and 129 parasite proteins, which are encoded by genes upregulated during manipulated behavior. We identified multiple overrepresentations of functional annotations among these proteins. The strongest signals in the host highlighted neuromodulatory G-protein coupled receptors and oxidation-reduction processes. We also detected Camponotus structural and gene-regulatory proteins. In the parasite, we found enrichment of Ophiocordyceps proteases and frequent involvement of novel small secreted proteins with unknown functions. From these results, we provide new hypotheses on potential parasite effectors and host targets underlying zombie ant behavioral manipulation.",
+      "url": "https://doi.org/10.1038/s41598-023-40764-8",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Will I",
+        "Beckerson WC",
+        "de Bekker C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2023-08-24",
+      "doi": "10.1038/s41598-023-40764-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "37620441",
+      "subject_terms": [
+        "Animals",
+        "Ants",
+        "Peptide Hydrolases",
+        "Endopeptidases",
+        "Behavior Control",
+        "Machine Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:27:07+0100"
+}

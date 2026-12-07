@@ -1,0 +1,1816 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_hum_unwritten_languages",
+  "path": "scientific_evidence",
+  "category": "humanities",
+  "description": "",
+  "query_raw": "@[tool:evidence] How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions?",
+  "query_clean": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions?",
+  "retrieval_query": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions?",
+  "standalone_question": "Reliability of reconstructing the pronunciation of unattested proto-languages",
+  "gold_subject": "reconstructed proto-languages",
+  "gold_facet": "method and reliability",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:07:07+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions",
+      "crossref": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions",
+      "arxiv": "How do linguists work out how languages that were never written down were probably pronounced thousands of years ago, and how reliable are those reconstructions"
+    },
+    "standalone": {
+      "openalex": "Reliability of reconstructing the pronunciation of unattested proto-languages",
+      "crossref": "Reliability of reconstructing the pronunciation of unattested proto-languages",
+      "arxiv": "Reliability of reconstructing the pronunciation of unattested proto-languages"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 764.2,
+      "crossref": 7494.0,
+      "arxiv": 1603.3
+    },
+    "standalone": {
+      "openalex": 614.1,
+      "crossref": 8802.3,
+      "arxiv": 865.2
+    }
+  },
+  "gold_route_discipline": "general_science",
+  "candidates": [
+    {
+      "title": "Language Reconstruction – Applied to the Uralic Languages",
+      "snippet": "After pointing out the shortcomings and methodological weakness of the general theory of linguistic reconstruction, the author disputes the alleged antiquity of Uralic. Proto-Uralic as reconstructed by the scholars seems to be the sum of a set of features belonging to several distinct language families. The paper examines a number of lexical concordances with historically attested languages and comes to the conclusion that the Proto-Uralic word-stock is the result of a sum of borrowings that took place from the most disparate languages: Balto-Slavic, Old Swedish, several Turkic dialects, Mongo",
+      "full_text": "After pointing out the shortcomings and methodological weakness of the general theory of linguistic reconstruction, the author disputes the alleged antiquity of Uralic. Proto-Uralic as reconstructed by the scholars seems to be the sum of a set of features belonging to several distinct language families. The paper examines a number of lexical concordances with historically attested languages and comes to the conclusion that the Proto-Uralic word-stock is the result of a sum of borrowings that took place from the most disparate languages: Balto-Slavic, Old Swedish, several Turkic dialects, Mongolic, Tunguz, Aramaic, Hebrew, Arabic, late Middle Persian dialects, Byzantine Greek and Latin. Yet, other languages may also come into account: Chinese, Caucasian languages as well as languages unknown in present day are possible candidates.A large number of bases of the Uralic wordstock can be easily identified by following a few phonological constraints. The linguistic features of the Uralic daughter-languages seem to show that they originated from a pidgin language spoken along the merchant routes that connected the Silk Road to North-and East-European trade. It is a well-known phenomenon that sometimes, when groups of people speaking different languages come into contact for the first time, a new restricted language system (lingua franca or pidgin) comes into being in order to cater to essential common needs. For this reason, pidgins tend to arise along trade routes. Taking into account the characteristics of the original word-stock as well as the report of the Byzantine Emperor Constantinos Porphyrogennetos, according to which the Magyars learned the language they speak from the Xazars, the place of origin of the Proto-Uralic pidgin is to be identified with the Xazarian Qaγanate. The Xazarian Qaγanate succeeded in gaining full control over the trade in the Caspian and Black Sea regions during the three hundred years 650-950 of our era. The Xazars are known to have established their trade posts from the Talas Valley in Kazakhstan up to the very heart of Sweden. Xazaria was one of the main trade routes in the early Middle Ages, and the most likely place where a new language might have developed. The Uralic languages are very probably the creolised offspring of an ancient pidgin that developed around the Xazarian trade posts and along the trade routes controlled by the Xazars.",
+      "url": "https://openalex.org/W1139677147",
+      "_adapter": "openalex",
+      "authors": [
+        "Paolo Agostini"
+      ],
+      "venue": "Migracijske i etničke teme / Migration and Ethnic Themes",
+      "publication_date": "1999",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Proto-Uralic",
+        "Uralic languages",
+        "language reconstruction",
+        "pidgins",
+        "creolization",
+        "language contact",
+        "lexical borrowing",
+        "Magyars",
+        "historical linguistics methodology",
+        "Linguistics and language evolution",
+        "Turkic and Altaic Linguistics",
+        "Linguistics, Language Diversity, and Identity"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Building Machine Translation Systems for the Next Thousand Languages",
+      "snippet": "In this paper we share findings from our effort to build practical machine translation (MT) systems capable of translating across over one thousand languages. We describe results in three research domains: (i) Building clean, web-mined datasets for 1500+ languages by leveraging semi-supervised pre-training for language identification and developing data-driven filtering techniques; (ii) Developing practical MT models for under-served languages by leveraging massively multilingual models trained with supervised parallel data for over 100 high-resource languages and monolingual datasets for an a",
+      "full_text": "In this paper we share findings from our effort to build practical machine translation (MT) systems capable of translating across over one thousand languages. We describe results in three research domains: (i) Building clean, web-mined datasets for 1500+ languages by leveraging semi-supervised pre-training for language identification and developing data-driven filtering techniques; (ii) Developing practical MT models for under-served languages by leveraging massively multilingual models trained with supervised parallel data for over 100 high-resource languages and monolingual datasets for an additional 1000+ languages; and (iii) Studying the limitations of evaluation metrics for these languages and conducting qualitative analysis of the outputs from our MT models, highlighting several frequent error modes of these types of models. We hope that our work provides useful insights to practitioners working towards building MT systems for currently understudied languages, and highlights research directions that can complement the weaknesses of massively multilingual models in data-sparse settings.",
+      "url": "https://openalex.org/W4280494215",
+      "_adapter": "openalex",
+      "authors": [
+        "Ankur Bapna",
+        "Isaac Rayburn Caswell",
+        "Julia Kreutzer",
+        "Orhan Fırat",
+        "Daan van Esch",
+        "Aditya Siddhant",
+        "Mengmeng Niu",
+        "Pallavi N. Baljekar",
+        "Xavier Garcia",
+        "Wolfgang Macherey",
+        "Theresa Breiner",
+        "Vera Axelrod",
+        "Jason Riesa",
+        "Yuan Cao",
+        "Mia Xu Chen",
+        "Klaus Macherey",
+        "Maxim Krikun",
+        "Pidong Wang",
+        "Alexander Gutkin",
+        "Apurva Shah",
+        "Yanping Huang",
+        "Zhifeng Chen",
+        "Yonghui Wu",
+        "Macduff Hughes"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022",
+      "doi": "10.48550/arxiv.2205.03983",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "machine translation",
+        "low-resource languages",
+        "multilingual machine translation",
+        "language identification",
+        "data filtering",
+        "monolingual data",
+        "evaluation metrics",
+        "error analysis",
+        "Natural Language Processing Techniques",
+        "Topic Modeling",
+        "Speech Recognition and Synthesis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Linguist’s Field Note",
+      "snippet": "Around the word “field” come to crystallise contrasting views, debates, sometimes unnecessary disputes about what should be a specific type of linguistics by its methodologies and its objectives. It appears, however, to be more legitimate to associate it with the manner of being a linguist when, at certain moments, the discovery of a language cannot be dissociated from the discovery of the space where this language is inscribed. The discovery then has to do with techniques, certainly, but also with landscapes, meetings, risks, and (why not?) with adventures, to the point where the linguist get",
+      "full_text": "Around the word “field” come to crystallise contrasting views, debates, sometimes unnecessary disputes about what should be a specific type of linguistics by its methodologies and its objectives. It appears, however, to be more legitimate to associate it with the manner of being a linguist when, at certain moments, the discovery of a language cannot be dissociated from the discovery of the space where this language is inscribed. The discovery then has to do with techniques, certainly, but also with landscapes, meetings, risks, and (why not?) with adventures, to the point where the linguist gets lost. In 1990 Bernard Caron arrived, in the north of Nigeria on the trail of Zaar, a language that was numerically the most important of the group of Chadic languages about which precious little was known. This is the story of his research.",
+      "url": "https://openalex.org/W4214615701",
+      "_adapter": "openalex",
+      "authors": [
+        "Bernard Caron",
+        "Alexander Iwara"
+      ],
+      "venue": null,
+      "publication_date": "2003",
+      "doi": "10.4000/books.ifra.4317",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fieldwork",
+        "Chadic languages",
+        "language documentation",
+        "Historical Linguistics and Language Studies",
+        "Linguistics and Language Studies",
+        "Language and Culture"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gender Dysphoria: How do Specialized Centers Communicate to Potential Patients?",
+      "snippet": "Disorders affecting sexuality have long been taboo subjects and even in present times they are considered highly sensitive issues. In order to reach self-fulfillment, people affected by these disorders must not only go through often long and complex medical and psychological treatments, but also have to struggle against many prejudices. Language has certainly an important role to play in this context: for instance, the debate around the terms “gender identity disorder” and “gender dysphoria” suggests that the choice of proper terms becomes part of the struggle towards recognition and equality.",
+      "full_text": "Disorders affecting sexuality have long been taboo subjects and even in present times they are considered highly sensitive issues. In order to reach self-fulfillment, people affected by these disorders must not only go through often long and complex medical and psychological treatments, but also have to struggle against many prejudices. Language has certainly an important role to play in this context: for instance, the debate around the terms “gender identity disorder” and “gender dysphoria” suggests that the choice of proper terms becomes part of the struggle towards recognition and equality. Terms, however, are not the only relevant aspect in this issue: to be successful, communication on the whole must be geared towards the specific needs of these individuals. In the present study, we analyze the communicative strategies employed on websites of centers specialized in the diagnosis and treatment of gender dysphoria, which may represent one of the first sources of information for those seeking help in these matters. Our analysis has been carried out on Italian, Dutch and German texts with the aim of identifying possible differences between these three language communities in the way of approaching the topic and addressing potential patients.",
+      "url": "https://openalex.org/W2313580898",
+      "_adapter": "openalex",
+      "authors": [
+        "Marella Magris",
+        "Ross, Dolores"
+      ],
+      "venue": "ArTS Archivio della ricerca di Trieste (University of Trieste https://www.units.it/)",
+      "publication_date": "2015",
+      "doi": "10.6092/10446_978-88-89804-28-5_p163",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "gender dysphoria",
+        "medical terminology",
+        "health communication",
+        "specialized treatment centers",
+        "patient information websites",
+        "communication strategies",
+        "language variation",
+        "taboo topics",
+        "Gender Studies in Language",
+        "LGBTQ Health, Identity, and Policy",
+        "Discourse Analysis in Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Voices of America: Accent, Antidiscrimination Law, and a Jurisprudence for the Last Reconstruction",
+      "snippet": "Every person who reads this Article has an accent. Your accent carries the story of who you are-who first held you and talked to you when you were a child, where you have lived, your age, the schools you attended, the languages you know, your ethnicity, whom you admire, your loyalties, your profession, your class position: traces of your life and identity are woven into your pronunciation, your phrasing, your choice of words. Your self is inseparable from your accent.'Someone who tells you they don't like the way you speak is quite likely telling you that they don't like you. Every person has ",
+      "full_text": "Every person who reads this Article has an accent. Your accent carries the story of who you are-who first held you and talked to you when you were a child, where you have lived, your age, the schools you attended, the languages you know, your ethnicity, whom you admire, your loyalties, your profession, your class position: traces of your life and identity are woven into your pronunciation, your phrasing, your choice of words. Your self is inseparable from your accent.'Someone who tells you they don't like the way you speak is quite likely telling you that they don't like you. Every person has an accent-even those who do not communicate with voice. 2 The deaf have an accent in the way they use American Sign Language. An observer familiar with deaf culture can identify Black signing, upper-class signing, \"hearie\" signing, regional signing, teenage signing, \"heavy\" signing,",
+      "url": "https://openalex.org/W2795644229",
+      "_adapter": "openalex",
+      "authors": [
+        "Mari Matsuda"
+      ],
+      "venue": "The Yale Law Journal",
+      "publication_date": "1991",
+      "doi": "10.2307/796694",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "accent",
+        "anti-discrimination law",
+        "speech discrimination",
+        "racial discrimination",
+        "language and identity",
+        "deaf culture",
+        "American Sign Language",
+        "regional accents",
+        "Discrimination and Equality Law",
+        "Law, Rights, and Freedoms",
+        "Linguistic Variation and Morphology"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How enemies are made: towards a theory of ethnic and religious conflicts",
+      "snippet": "\"In popular perception cultural differences or ethnic affiliation are factors that cause conflict or political fragmentation although this is not borne out by historical evidence. This book puts forward an alternative conflict theory. The author develops a decision theory which explains the conditions under which differing types of identification are preferred. Group identification is linked to competition for resources like water, territory, oil, political charges, or other advantages. Rivalry for resources can cause conflicts but it does not explain who takes whose side in a conflict situati",
+      "full_text": "\"In popular perception cultural differences or ethnic affiliation are factors that cause conflict or political fragmentation although this is not borne out by historical evidence. This book puts forward an alternative conflict theory. The author develops a decision theory which explains the conditions under which differing types of identification are preferred. Group identification is linked to competition for resources like water, territory, oil, political charges, or other advantages. Rivalry for resources can cause conflicts but it does not explain who takes whose side in a conflict situation. This book explores possibilities of reducing violent conflicts and ends with a case study, based on personal experience of the author, of conflict resolution.\" -- From book cover.",
+      "url": "https://openalex.org/W1527080967",
+      "_adapter": "openalex",
+      "authors": [
+        "Günther Schlee"
+      ],
+      "venue": "MPG.PuRe (Max Planck Society)",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ethnic conflict",
+        "religious conflict",
+        "conflict theory",
+        "group identification",
+        "resource competition",
+        "decision theory",
+        "political fragmentation",
+        "violent conflict",
+        "conflict resolution",
+        "water conflicts",
+        "territorial disputes",
+        "Political Conflict and Governance",
+        "Social and Intergroup Psychology",
+        "Conflict Management and Negotiation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Playing cards with Cézanne : how the contemporary artists of China copy and recreate",
+      "snippet": "My dissertation investigates the concepts and techniques of “copying” and appropriation in contemporary Chinese art, which, despite its phenomenal growth, has seldom been credited as original. Critics either condemn the Chinese artists’ willingness to appropriate from others as a lack of individuality, or declare it as a peculiarly “Chinese” quality. This paper, instead, argues that the Chinese artists deliberately adopt such “copying” as a visual strategy, in order to reexamine the traditions they “borrowed”, to reflect on their own cultural status in the modern world, and to challenge the co",
+      "full_text": "My dissertation investigates the concepts and techniques of “copying” and appropriation in contemporary Chinese art, which, despite its phenomenal growth, has seldom been credited as original. Critics either condemn the Chinese artists’ willingness to appropriate from others as a lack of individuality, or declare it as a peculiarly “Chinese” quality. This paper, instead, argues that the Chinese artists deliberately adopt such “copying” as a visual strategy, in order to reexamine the traditions they “borrowed”, to reflect on their own cultural status in the modern world, and to challenge the conventional concept of originality--namely, to show that originality is not created by irreducible individuality or mystified inspiration, but by the author’s choice as well as manipulation of contexts. This strategy, I argue, is essential to the proper evaluation and interpretation of contemporary Chinese artworks. The first two chapters of my dissertation focus on laying out the context from which this art grows. I review how the ideas, styles and institutional structures of western modern art were imitated, questioned and redefined by the Chinese artists, from 1978 to the present; I then examine the conceptual complexity of originality and “copying” in the theories of modernism, postmodernism, postcolonialism and in traditional Chinese art. The next two chapters focus on, respectively, calligraphy and photography in contemporary Chinese art, both of which contain the paradox between originality and “copying” in their very nature. The works of four artists, Xu Bing, Qiu Zhijie, Hong Hao and Zhao Bandi, are discussed in details. Xu's site-specific reproduction of “pseudo characters” manage to engage its targeted audiences, psychologically and physically; Qiu's obsessive yet futile copying of a canon of calligraphy returns the act of writing to its essence--a physical pursuit of one's spiritual state of being; Hong's photographic emulation of an ancient masterpiece suggests that painting may excel photography in its ability to portray a grand cityscape; Zhao’s simulacrum of pop culture paradigms enables him to evade political censorship, and to have an substantial yet ironic impact in a broader public sphere. Each of these works has made a unique contribution to the redefinition of artistic originality.",
+      "url": "https://openalex.org/W1721484473",
+      "_adapter": "openalex",
+      "authors": [
+        "Chang Wei Tan"
+      ],
+      "venue": "Texas ScholarWorks (Texas Digital Library)",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "contemporary Chinese art",
+        "appropriations",
+        "copying",
+        "originality",
+        "Xu Bing",
+        "Qiu Zhijie",
+        "calligraphy",
+        "photography",
+        "pseudocharacters",
+        "site-specific art",
+        "postmodernism",
+        "postcolonialism",
+        "modernism",
+        "traditional Chinese art",
+        "political censorship",
+        "simulacra"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ancestor, book, church : how Nigerian literature responds to the missionary encounter",
+      "snippet": "Ancestor, Book, Church reinserts into Nigerian literary history the texts generated by the nineteenth-century Anglican missionary incursion into Yorubaland, in the southwest of today’s Nigeria. I demonstrate how these early texts – in Yoruba and in English, written by Europeans and by Africans – and the histories and modes of thought that they reflect can be used as resources for understanding contemporary African literatures. Thus I argue against those who would dismiss the missionary text as absolutely foreign to and the missionary encounter as strictly an interruption of an “authentic” Afri",
+      "full_text": "Ancestor, Book, Church reinserts into Nigerian literary history the texts generated by the nineteenth-century Anglican missionary incursion into Yorubaland, in the southwest of today’s Nigeria. I demonstrate how these early texts – in Yoruba and in English, written by Europeans and by Africans – and the histories and modes of thought that they reflect can be used as resources for understanding contemporary African literatures. Thus I argue against those who would dismiss the missionary text as absolutely foreign to and the missionary encounter as strictly an interruption of an “authentic” African cultural history. In much of Nigeria during the nineteenth and earlier twentieth centuries the first literacy training was provided by missionaries, whose goal in teaching the ABCs was typically to lead indigenous people away from ancestral beliefs, through books, to the church. Yet this ideal linear sequence is inadequate as a description of what was in practice a complex, dialogical process. Sometimes the education and technologies associated with books enabled writers to reconfigure and revivify ancestral beliefs, to incorporate them into a revised form of Christianity, or to turn towards secularity. In all cases, I argue, literature in Nigeria engaged and engages with the legacy of missionary Christianity. I find evidence for this engagement not only in the contextual and thematic dimensions of literary texts but also, and especially, in a mode of signification exemplified by the English missionaries’ favourite fictional text, The Pilgrim’s Progress, a translation of which was also the first work of extended fiction to be written in Yorubaland. Ancestor, Book, Church reads nineteenth-century missionary texts and twentieth-century literary texts together as instances of the ways that Nigerians think and believe. It builds therefore upon research by anthropologists and scholars of religions, which it presents in the first chapter, and then moves into a literary analysis, informed by postcolonial theory, of the Nigerian writers Samuel Ajayi Crowther, D. O. Fagunwa, Amos Tutuola, and Wole Soyinka.",
+      "url": "https://openalex.org/W2300130377",
+      "_adapter": "openalex",
+      "authors": [
+        "Stephen Ney"
+      ],
+      "venue": "cIRcle (University of British Columbia)",
+      "publication_date": "2010",
+      "doi": "10.14288/1.0071040",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Nigerian literature",
+        "missionary encounters",
+        "Anglican missionaries",
+        "Yorubaland",
+        "missionary Christianity",
+        "literacy",
+        "ancestral beliefs",
+        "The Pilgrim's Progress",
+        "Yoruba literature",
+        "Amos Tutuola",
+        "Wole Soyinka",
+        "postcolonialism",
+        "secularism",
+        "African Christianity",
+        "19th-century literature",
+        "Postcolonial and Cultural Literary Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Proto-Korean-Japanese: A New Reconstruction of the Common Origin of the Japanese and Korean Languages",
+      "snippet": "Even after more than a century of linguistic research, the question of whether the Japanese and Korean languages share a common origin remains unanswered. This dissertation presents evidence for a comprehensive theory that Japanese and Korean descend from the same ancestor language, 'proto-Korean-Japanese'. I employ the Comparative Method of historical linguistics (Campbell 1999, Hock & Joseph, 1996) to propose over 500 Korean-Japanese related words that build on the foundations laid by Martin (1966) and Whitman (1985). I also offer original theories of how the Japanese and Korean grammatical ",
+      "full_text": "Even after more than a century of linguistic research, the question of whether the Japanese and Korean languages share a common origin remains unanswered. This dissertation presents evidence for a comprehensive theory that Japanese and Korean descend from the same ancestor language, 'proto-Korean-Japanese'. I employ the Comparative Method of historical linguistics (Campbell 1999, Hock & Joseph, 1996) to propose over 500 Korean-Japanese related words that build on the foundations laid by Martin (1966) and Whitman (1985). I also offer original theories of how the Japanese and Korean grammatical systems can be traced back to a common proto-Korean-Japanese grammar, and explain how such grammatical correspondences are unlikely to be the result of borrowing or chance. This means that related words and grammatical structures can only be explained as inheritances from the same source language. Finally, I discuss how the most reasonable interpretations of non-linguistic evidence from Korean and Japanese history also point to common linguistic ancestry. Crucially, this dissertation is able to identify a significantly greater number of shared Korean-Japanese words than previous research such as Martin (1966) or Whitman (1985), who have previously underestimated the amount of shift in grammar and meaning that has taken place in both languages. This dissertation thus establishes a strong set of core correspondences in the vocabulary of Japanese to that of Korean, and provides a solid basis for positing common origin for these two languages. University. I would like to thank John Whitman, Prashant Pardeshi, and the National Institute for Japanese Language and Linguistics for their support of my research. In particular, John Whitman's support and encouragement of my research has helped me see that I can make a contribution to the study of Japanese and Korean prehistory. Thanks also to my long-suffering co-conspirators in the Department of East Asian Languages and Literatures at The Ohio State University, as well as to the historical linguists and graduate students of all walks with whom I have shared courses. I must conclude by thanking my family for their support and their unending patience, and in particular my mother Junko, my first language teacher and my source for all things Japanese. Lastly, this dissertation is for my best friend and husband Joshua. Everything means nothing if I ain't got you.",
+      "url": "https://openalex.org/W2620596612",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexander Francis-Ratté"
+      ],
+      "venue": "OhioLink ETD Center (Ohio Library and Information Network)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Japanese language",
+        "Korean language",
+        "language reconstruction",
+        "common origin",
+        "comparative vocabulary",
+        "historical reconstruction",
+        "language contact",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Linguistics, Language Diversity, and Identity"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On a Sound Change in Proto-Turkic",
+      "snippet": "The present paper argues for two radical consonantal changes in Late Proto-Turkic, which can be formulated as *t₁ > g /V_iVr₁/₂ and *d₁ > g /V_iVr₁. Using this new sound law, some lexemes that have the phonemic shape /°VgVr/ or /°VgVz/ in Common Turkic are etymologised as being derived from verbs ending in °t- or °d-. The reconstructed Turkic forms are also partly supported by Mongolic data.",
+      "full_text": "The present paper argues for two radical consonantal changes in Late Proto-Turkic, which can be formulated as *t₁ > g /V_iVr₁/₂ and *d₁ > g /V_iVr₁. Using this new sound law, some lexemes that have the phonemic shape /°VgVr/ or /°VgVz/ in Common Turkic are etymologised as being derived from verbs ending in °t- or °d-. The reconstructed Turkic forms are also partly supported by Mongolic data.",
+      "url": "https://openalex.org/W4324031481",
+      "_adapter": "openalex",
+      "authors": [
+        "Orçun Ünal"
+      ],
+      "venue": "International Journal of Eurasian Linguistics",
+      "publication_date": "2023",
+      "doi": "10.1163/25898833-00420033",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Proto-Turkic",
+        "sound change",
+        "consonant alternation",
+        "etymology",
+        "phonological reconstruction",
+        "Turkic and Altaic Linguistics",
+        "Linguistics and language evolution",
+        "Historical Turkish Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Germanic loanwords in Proto-Slavic : origin and accentuation",
+      "snippet": "This dissertation provides a thorough review of the words belonging to the oldest layer of Germanic loanwords in Proto-Slavic and answers the question of how these words were adapted to the Proto-Slavic accentual system. The dissertation contains a corpus of 78 words that can be regarded as Germanic loanwords in Proto-Slavic. The discussion of the etymology of these words is followed by a comprehensive linguistic analysis of the material, focussing on formal clues for establishing the Germanic donor language of the Slavic forms. It was found that, contrary to earlier ideas, West Germanic loanw",
+      "full_text": "This dissertation provides a thorough review of the words belonging to the oldest layer of Germanic loanwords in Proto-Slavic and answers the question of how these words were adapted to the Proto-Slavic accentual system. The dissertation contains a corpus of 78 words that can be regarded as Germanic loanwords in Proto-Slavic. The discussion of the etymology of these words is followed by a comprehensive linguistic analysis of the material, focussing on formal clues for establishing the Germanic donor language of the Slavic forms. It was found that, contrary to earlier ideas, West Germanic loanwords are more numerous in Proto-Slavic than Gothic loanwords. It turned out that there is even a small number of loanwords from Low German in Proto-Slavic. Research into the accentuation of the loanwords has resulted in the establishment of a distribution of the words over the three Proto-Slavic accent paradigms (a), (b) and (c). It is concluded that accent paradigm (b) was the “default” accent paradigm for Germanic loanwords when they were adapted to the Proto-Slavic phonological system, as opposed to all earlier theories, which assume that Germanic loanwords regularly joined accent paradigm (a). The only loanwords that did not generally take accent paradigm (b) are loanwords with a long vowel in a stressed heavy syllable, which under certain conditions discussed in the dissertation adopted accent paradigm (a).",
+      "url": "https://openalex.org/W2780552981",
+      "_adapter": "openalex",
+      "authors": [
+        "Pronk-Tiethoff Saskia"
+      ],
+      "venue": "Leiden Repository (Leiden University)",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Germanic loanwords",
+        "Proto-Slavic",
+        "loanword adaptation",
+        "accentuation",
+        "etymology",
+        "heavy syllables",
+        "long vowels",
+        "Linguistics and language evolution",
+        "Linguistics, Language Diversity, and Identity",
+        "Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Consonant and vowel gradation in the Proto-Germanic n-stems",
+      "snippet": "Dit proefschrift behandelt de systematische vocaalwisselingen die de Proto-Germaanse nstammen laten zien. Deze vocaalwisselingen blijken rechtstreeks te kunnen worden teruggevoerd op de nominale ablaut van de Indo-Europese oertaal. In dit opzicht zijn de nstammen dan ook vergelijkbaar met de sterke werkwoorden, die immers bekend staan om hun klinkerwisselingen. Verder laat het proefschrift zien dat de ablaut van de n-stammen nauw vervlochten is met een specifiek Germaanse innovatie. Door een klankwet, ook wel bekend als de Wet van Kluge, kregen de naamvallen met de oorspronkelijke nultrap van ",
+      "full_text": "Dit proefschrift behandelt de systematische vocaalwisselingen die de Proto-Germaanse nstammen laten zien. Deze vocaalwisselingen blijken rechtstreeks te kunnen worden teruggevoerd op de nominale ablaut van de Indo-Europese oertaal. In dit opzicht zijn de nstammen dan ook vergelijkbaar met de sterke werkwoorden, die immers bekend staan om hun klinkerwisselingen. Verder laat het proefschrift zien dat de ablaut van de n-stammen nauw vervlochten is met een specifiek Germaanse innovatie. Door een klankwet, ook wel bekend als de Wet van Kluge, kregen de naamvallen met de oorspronkelijke nultrap van het suffix een geminaat, terwijl andere naamvallen ongemoeid bleven. Deze ontwikkeling leidde tot het ontstaan van een type consonantgradatie dat vergelijkbaar is met dat van het S_mi. Een belangrijk inzicht is verder dat deze consonantgradatie niet alleen voor de n-stammen moet worden aangenomen, maar tevens voor de zwakke werkwoorden. De nieuwe afwisseling van enkele en dubbele consonanten in de n-stammen kwam bovenop de reeds bestaande Abstufung der Laute. Dit resulteerde in een verrassend groot aantal wortelvarianten voor elke n-stam. Deze indrukwekkende polymorfie is over het algemeen verkeerd begrepen, en toegeschreven aan __expressiviteit__ of aan de invloed van een verdwenen taal(groep). Dit proefschrift betoogt dat de vormenrijkdom van de n-stammen ontsproten is aan een krachtig samenspel tussen de oude Indo-Europese ablaut en de specifiek Germaanse klankwet die naar Kluge is vernoemd.",
+      "url": "https://openalex.org/W2576234081",
+      "_adapter": "openalex",
+      "authors": [
+        "Guus Kroonen"
+      ],
+      "venue": "Leiden Repository (Leiden University)",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "consonant gradation",
+        "strong verbs",
+        "weak verbs",
+        "gemination",
+        "Linguistics and language evolution",
+        "Syntax, Semantics, Linguistic Variation",
+        "Classical Studies and Philology"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A History of East Baltic through Language Contact",
+      "snippet": "The East Baltic languages, Lithuanian and Latvian, are well known for their conservative phonology with respect to Proto-Indo-European. This has led to a stereotype that these languages have developed in relative isolation without much contact with other languages. In this dissertation, I take a deep dive into the East Baltic lexicon, peeling away the layers of prehistoric borrowings in the process. As well as significant contact events with known languages, like the Russian dialect of Novgorod-Pskov, Gothic and the ancestors of modern Finnish, Sámi and Mordvin, the lexicon also reveals eviden",
+      "full_text": "The East Baltic languages, Lithuanian and Latvian, are well known for their conservative phonology with respect to Proto-Indo-European. This has led to a stereotype that these languages have developed in relative isolation without much contact with other languages. In this dissertation, I take a deep dive into the East Baltic lexicon, peeling away the layers of prehistoric borrowings in the process. As well as significant contact events with known languages, like the Russian dialect of Novgorod-Pskov, Gothic and the ancestors of modern Finnish, Sámi and Mordvin, the lexicon also reveals evidence of contact with unattested languages from which earlier populations must have shifted upon the arrival of the Balts in the Baltic region. The fragments obtained not only shed light on the linguistic features of these lost languages, but also provide a new perspective on the sociolinguistic scenario which led the earlier populations of the region to undergo language shift.",
+      "url": "https://openalex.org/W4389639289",
+      "_adapter": "openalex",
+      "authors": [
+        "Anthony Jakob"
+      ],
+      "venue": "BRILL eBooks",
+      "publication_date": "2023",
+      "doi": "10.1163/9789004686472",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Lithuanian",
+        "Latvian",
+        "language contact",
+        "lexical borrowing",
+        "Proto-Indo-European phonology",
+        "Gothic",
+        "Finnish language",
+        "Sami",
+        "Mordvins",
+        "language shift",
+        "lost languages",
+        "Linguistics and language evolution",
+        "Linguistics, Language Diversity, and Identity",
+        "Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "System PIE : The Primary Phoneme Inventory and Sound Law System for Proto-Indo-European",
+      "snippet": "The Indo-European (IE) sound laws are the best known of all language families. Yet many laws remain incompletely formulated due to a failure in the interpretation of the Old Anatolian laryngeal. The postulation of multiple laryngeals (at least three in the mainstream laryngeal theory) has led to a detour in the reconstruction of Proto-Indo-European (PIE). A single laryngeal PIE *ḫ ≡ Ḫi. ḫ was already discovered by Ladislav Zgusta, however, and subsequently it was confirmed by Johann Tischler. The dissertation studies unexplored properties of PIE *ḫ and demonstrates that it had a voiceless (PIE",
+      "full_text": "The Indo-European (IE) sound laws are the best known of all language families. Yet many laws remain incompletely formulated due to a failure in the interpretation of the Old Anatolian laryngeal. The postulation of multiple laryngeals (at least three in the mainstream laryngeal theory) has led to a detour in the reconstruction of Proto-Indo-European (PIE). A single laryngeal PIE *ḫ ≡ Ḫi. ḫ was already discovered by Ladislav Zgusta, however, and subsequently it was confirmed by Johann Tischler. The dissertation studies unexplored properties of PIE *ḫ and demonstrates that it had a voiceless (PIE *h) and a voiced (PIE *ɦ) variant with glottal fricative articulation. PIE *ḫ appears with PIE *a in diphonemic PIE *ḫa and *aḫ. The solution to the laryngeal problem allows for a clarification of the relationship between PIE *h/ɦ and the rest of the phoneme inventory. This analysis results in the primary phoneme inventory for Proto-Indo-European consisting of PIE *a/ā? *e/ē *h/ɦ *i/y *k/g *l/L *m/M *n/N *o/ō *p/b *r/R *s/z *t/d *u/w. The inventory is minimal: it cannot be reduced and it is sufficient to generate attested IE forms. Accordingly, the import of System PIE for Indo-European linguistics is comparable to mastery of the building blocks of DNA. In addition, the dissertation modernizes the IE sound laws in terms of PIE *h/ɦ. Due to the advanced stage of IE linguistics, no entirely new sound laws are presented, because the yet remaining problems of the traditional sound laws reflect the absence of the comparative interpretation of the Old Anatolian laryngeal. The scientific framework is the comparative method of reconstruction, recognized as a branch of natural science already by August Schleicher. The dissertation contributes to the development of the field by explicating the method by means of predicate calculus, including a formulation of Schleicher s intuitive description of the decision method for IE etymology. As such, System PIE can be digitalized i.e. turned into a programming language that can generate IE data from reconstructions. The most reliable etymological and standard dictionaries are used as the material. While these sources present the data and etymological suggestions, no full comparative conclusions have yet been drawn. As a contribution to this area of the field, the dissertation presents hundreds of new etymologies, which serve as examples of the Proto-Indo-European Lexicon, a digital etymological dictionary of IE languages that will be published at http://pielexicon.hum.helsinki.fi",
+      "url": "https://openalex.org/W1600568570",
+      "_adapter": "openalex",
+      "authors": [
+        "Jouna Olavi Pyysalo"
+      ],
+      "venue": "Helda - University of Helsinki Institutional Repository",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Proto-Indo-European",
+        "phoneme inventory",
+        "sound laws",
+        "laryngeals",
+        "glottal fricative",
+        "comparative reconstruction",
+        "first-order logic",
+        "Schleicher",
+        "etymology",
+        "historical phonology",
+        "comparative analysis",
+        "Linguistics and language evolution",
+        "Phonetics and Phonology Research",
+        "Classical Studies and Philology"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Language, law and loanwords in early medieval Gaul: language contact and studies in Gallo-Romance phonology",
+      "snippet": "This dissertation consistsof an investigation of the historical and sociolinguistic implications of someof the linguistic data that have been preserved from Merovingian Gaul. The datathat was investigated here mainly consisted of Romance and Germanic lexis,which is the outcome of earlier lexical exchange (borrowing) between Germanic,Romance and Celtic. The central aim of this dissertation was to provide anoverview of the linguistic and extra-linguistic factors that were involved inthis lexical exchange, and thereby contribute to our knowledge of theMerovingian vernaculars in particular and Mer",
+      "full_text": "This dissertation consistsof an investigation of the historical and sociolinguistic implications of someof the linguistic data that have been preserved from Merovingian Gaul. The datathat was investigated here mainly consisted of Romance and Germanic lexis,which is the outcome of earlier lexical exchange (borrowing) between Germanic,Romance and Celtic. The central aim of this dissertation was to provide anoverview of the linguistic and extra-linguistic factors that were involved inthis lexical exchange, and thereby contribute to our knowledge of theMerovingian vernaculars in particular and Merovingian society in general. On amore general level, this study provides an overview of how linguistic datamight complement the archaeological and historical frameworks, that are used tounderstand the transition from Roman to Merovingian Gaul. Special attention ispaid to the Merovingian redactions of the Salic Law, both as a uniquehistorical witness to everyday life in post-Roman Gaul as well as being aunique linguistic witness in its preservation of the Old Frankish Malbergglosses. Additionally, this dissertation provides an overview of Pre-Frenchsound change and its relation to Merovingian Latin.",
+      "url": "https://openalex.org/W2996606993",
+      "_adapter": "openalex",
+      "authors": [
+        "Peter Alexander Kerkhof"
+      ],
+      "venue": "Leiden Repository (Leiden University)",
+      "publication_date": "2018",
+      "doi": "10.60602/1887-66116",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Merovingian Gaul",
+        "language contact",
+        "loanwords",
+        "Salic law",
+        "lexical borrowing",
+        "sociolinguistics",
+        "historical linguistics",
+        "Linguistics and language evolution",
+        "Linguistics, Language Diversity, and Identity",
+        "Medieval European Literature and History"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fragments of Languages",
+      "snippet": "The book deals with the concept of fragmentation as applied to languages and their documentation. It focuses in particular on the theoretical and methodological consequences of such a fragmentation for the linguistic analysis and interpretation of texts and, hence, for the reconstruction of languages. Furthermore, by adopting an innovative perspective, the book aims to test the application of the concept of fragmentation to languages which are not commonly included in the categories of ‘Corpussprache’, ‘Trümmersprache’, and ‘Restsprache’. This is the case with diachronic or diatopic varieties ",
+      "full_text": "The book deals with the concept of fragmentation as applied to languages and their documentation. It focuses in particular on the theoretical and methodological consequences of such a fragmentation for the linguistic analysis and interpretation of texts and, hence, for the reconstruction of languages. Furthermore, by adopting an innovative perspective, the book aims to test the application of the concept of fragmentation to languages which are not commonly included in the categories of ‘Corpussprache’, ‘Trümmersprache’, and ‘Restsprache’. This is the case with diachronic or diatopic varieties — of even well-known languages — which are only attested through a limited corpus of texts as well as with endangered languages. In this latter case, not only is the documentation fragmented, but the very linguistic competence of the speakers, due to the reduction of contexts of language use, interference phenomena with majority languages, and consequent presence of semi-speakers.",
+      "url": "https://openalex.org/W7137626049",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Directory of Open access Books (OAPEN Foundation)",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "fragmentation",
+        "language documentation",
+        "endangered languages",
+        "diatopic varieties",
+        "language reconstruction",
+        "language skills",
+        "language contact",
+        "linguistic analysis of texts",
+        "Linguistic and Sociocultural Studies",
+        "Linguistics and Language Studies",
+        "Historical Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Academicians were elected and how they were eliminated",
+      "snippet": "How Academicians were elected and how they were eliminated",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-540-28735-3_52",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Yesterday and Long Ago",
+      "publication_date": "2007",
+      "doi": "10.1007/978-3-540-28735-3_52",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "50 years ago: How prepared were our minds?",
+      "snippet": "50 years ago: How prepared were our minds?",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.biochi.2007.04.007",
+      "_adapter": "crossref",
+      "authors": [
+        "Jean Lindenmnann"
+      ],
+      "venue": "Biochimie",
+      "publication_date": "2007",
+      "doi": "10.1016/j.biochi.2007.04.007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ancient nomads you’ve probably never heard of disappeared from Europe 1,000 years ago. Now, DNA analysis reveals how they lived",
+      "snippet": "Ancient nomads you’ve probably never heard of disappeared from Europe 1,000 years ago. Now, DNA analysis reveals how they lived",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.uc9jg65vf",
+      "_adapter": "crossref",
+      "authors": [
+        "Magdalena Bunbury",
+        "Guido Gnecchi-Ruscone"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.uc9jg65vf",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Foy &amp; Gibson’s 8,100,000 miles of yarn: how Australians were sold ‘fashionable’ (and ‘healthy’) wool 100 years ago",
+      "snippet": "Foy &amp; Gibson’s 8,100,000 miles of yarn: how Australians were sold ‘fashionable’ (and ‘healthy’) wool 100 years ago",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.w49syjshk",
+      "_adapter": "crossref",
+      "authors": [
+        "Lorinda Cramer"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.w49syjshk",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How and Why Do Languages Change and How Do Linguists Know?",
+      "snippet": "How and Why Do Languages Change and How Do Linguists Know?",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781316534793.005",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The History of Spanish",
+      "publication_date": "2018",
+      "doi": "10.1017/9781316534793.005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How to Analyze Texts that Were Burned, Lost, Fragmented, or Never Written",
+      "snippet": "How to Analyze Texts that Were Burned, Lost, Fragmented, or Never Written",
+      "full_text": null,
+      "url": "https://doi.org/10.5250/symploke.21.1-2.0239",
+      "_adapter": "crossref",
+      "authors": [
+        "Sean Braune"
+      ],
+      "venue": "symplokē",
+      "publication_date": "2013",
+      "doi": "10.5250/symploke.21.1-2.0239",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How the Streets Were Made",
+      "snippet": "<p>Chapter 1 examines the history of U.S. housing policy and geographic segregation. Beyond a history of housing segregation, Chapter 1 examines how policy contributed to the conceptualization of Black space as morally deficient. Finally, this chapter establishes a connection between the implementation of U.S. housing policy and the way Black life is depicted in media, marketing, and popular culture.</p>",
+      "full_text": "<p>Chapter 1 examines the history of U.S. housing policy and geographic segregation. Beyond a history of housing segregation, Chapter 1 examines how policy contributed to the conceptualization of Black space as morally deficient. Finally, this chapter establishes a connection between the implementation of U.S. housing policy and the way Black life is depicted in media, marketing, and popular culture.</p>",
+      "url": "https://doi.org/10.5149/northcarolina/9781469660592.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "Yelena Bailey"
+      ],
+      "venue": "How the Streets Were Made",
+      "publication_date": "2020",
+      "doi": "10.5149/northcarolina/9781469660592.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How high will unemployment go? During the Great Depression, 1 in 4 Americans were out of work",
+      "snippet": "How high will unemployment go? During the Great Depression, 1 in 4 Americans were out of work",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.ymv7fax5h",
+      "_adapter": "crossref",
+      "authors": [
+        "Jay Zagorsky"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.ymv7fax5h",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The gauge theory dual of the bilayer XY model with second order Josephson coupling",
+      "snippet": "We formulate a duality transformation for a bilayer XY model where the layers are coupled by second order Josephson effect, which favors inter-layer phase difference of either $0$ or $π$. The model may represent a bilayer superconductor or a spin-1 ferromagnetic Bose gas in the easy-plane limit. The second order Josephson term is mapped to a U(1) gauge field, known to be trivially confining in two dimensions, and we argue that a Coulomb-gas analysis is not applicable to the dual theory. Instead, we appeal to the vast knowledge of gauge theory and infer that the only phase transition out of low",
+      "full_text": "We formulate a duality transformation for a bilayer XY model where the layers are coupled by second order Josephson effect, which favors inter-layer phase difference of either $0$ or $π$. The model may represent a bilayer superconductor or a spin-1 ferromagnetic Bose gas in the easy-plane limit. The second order Josephson term is mapped to a U(1) gauge field, known to be trivially confining in two dimensions, and we argue that a Coulomb-gas analysis is not applicable to the dual theory. Instead, we appeal to the vast knowledge of gauge theory and infer that the only phase transition out of low-temperature ordered phase is an Ising transition driven by condensation of $\\mathbb{Z}_2$ domain wall loops. The domain wall loops can be seen as a surviving vestige of single-layer vortex-anti-vortex pair, heavily deformed by the second order Josephson coupling. A theoretical or computational method that concentrates on point defects would most likely miss out on these excitations and reach erroneous results. Our dual theory offers a clear, intuitive picture of how the second order Josephson coupling induces confinement of vortices and drastically changes the physics.",
+      "url": "https://arxiv.org/abs/2507.19401v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pye Ton How",
+        "Sungkit Yip"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-07-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2507.19401v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Signatures of Nematic Superconductivity in Doped Bi$_2$Se$_3$ under Applied Stress",
+      "snippet": "The $M_x \\text{Bi}_2 \\text{Se}_3$ family are candidates for topological superconductors, where $M$ could be Cu, Sr, or Nb. Two-fold anisotropy has been observed in various experiments, prompting the interpretation that the superconducting state is nematic. However, it has since been recognized in the literature that a two-fold anisotropy in the upper critical field $H_{c2}$ is incompatible with the naïve nematic hypothesis. In this paper we study the Ginzburg-Landau theory of a nematic order parameter coupled with an applied stress, and classify possible phase diagrams. Assuming that the $H_{c",
+      "full_text": "The $M_x \\text{Bi}_2 \\text{Se}_3$ family are candidates for topological superconductors, where $M$ could be Cu, Sr, or Nb. Two-fold anisotropy has been observed in various experiments, prompting the interpretation that the superconducting state is nematic. However, it has since been recognized in the literature that a two-fold anisotropy in the upper critical field $H_{c2}$ is incompatible with the naïve nematic hypothesis. In this paper we study the Ginzburg-Landau theory of a nematic order parameter coupled with an applied stress, and classify possible phase diagrams. Assuming that the $H_{c2}$ puzzle is explained by a pre-existing \"pinning field\", we indicate how a stress can be applied to probe an extended region of the phase diagram, and verify if the superconducting order parameter is indeed nematic. We also explore the Josephson tunneling between the proposed nematic superconducting state and an s-wave superconductor. The externally applied stress is predicted to serve as an on/off switch to the tunneling current, and in certain regime the temperature dependence of the critical current can be markedly different from that between two conventional s-wave superconductors.",
+      "url": "https://arxiv.org/abs/1901.11237v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pye Ton How",
+        "Sung-Kit Yip"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-01-31",
+      "doi": "10.1103/PhysRevB.100.134508",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1901.11237v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Superfluid transition of a ferromagnetic Bose gas",
+      "snippet": "The strongly ferromagnetic spin-1 Bose-Einstein condensate (BEC) has recently been realized with atomic $^{7}$Li. It was predicted that a strong ferromagnetic interaction can drive the normal gas into a magnetized phase at a temperature above the superfluid transition, and $^{7}$Li likely satisfies the criterion. We re-examine this theoretical proposal employing the two-particle-irreducible (2PI) effective potential, and conclude that there exists no stable normal magnetized phase for a dilute ferromagnetic Bose gas. For $^{7}$Li, we predict that the normal gas undergoes a joint first order tr",
+      "full_text": "The strongly ferromagnetic spin-1 Bose-Einstein condensate (BEC) has recently been realized with atomic $^{7}$Li. It was predicted that a strong ferromagnetic interaction can drive the normal gas into a magnetized phase at a temperature above the superfluid transition, and $^{7}$Li likely satisfies the criterion. We re-examine this theoretical proposal employing the two-particle-irreducible (2PI) effective potential, and conclude that there exists no stable normal magnetized phase for a dilute ferromagnetic Bose gas. For $^{7}$Li, we predict that the normal gas undergoes a joint first order transition and jump directly into a state with finite condensate density and magnetization. We estimate the size of the first order jump, and examine how a partial spin polarization in the initial sample affects the first order transition. We propose a qualitative phase diagram at fixed temperature for the trapped gas.",
+      "url": "https://arxiv.org/abs/2401.12541v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pye Ton How",
+        "Sungkit Yip"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.12541v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Single-exposure x-ray dark-field imaging: quantifying sample microstructure using a single-grid setup",
+      "snippet": "The size of the smallest detectable sample feature in an x-ray imaging system is usually restricted by the spatial resolution of the system. This limitation can now be overcome using the diffusive dark-field signal, which is generated by unresolved phase effects or the ultra-small-angle x-ray scattering from unresolved sample microstructures. A quantitative measure of this dark-field signal can be useful in revealing the microstructure size or material for medical diagnosis, security screening and materials science. Recently, we derived a new method to quantify the diffusive dark-field signal ",
+      "full_text": "The size of the smallest detectable sample feature in an x-ray imaging system is usually restricted by the spatial resolution of the system. This limitation can now be overcome using the diffusive dark-field signal, which is generated by unresolved phase effects or the ultra-small-angle x-ray scattering from unresolved sample microstructures. A quantitative measure of this dark-field signal can be useful in revealing the microstructure size or material for medical diagnosis, security screening and materials science. Recently, we derived a new method to quantify the diffusive dark-field signal in terms of a scattering angle using a single-exposure grid-based approach. In this manuscript, we look at the problem of quantifying the sample microstructure size from this single-exposure dark-field signal. We do this by quantifying the diffusive dark-field signal produced by 5 different sizes of polystyrene microspheres, ranging from 1.0 $μ$m to 10.8 $μ$m, to investigate how the strength of the dark-field signal changes with the sample microstructure size, $S$. We also explore the feasibility of performing single-exposure dark-field imaging with a simple equation for the optimal propagation distance given microstructure with a specific size and thickness, and successfully verify this equation with experimental data. Our theoretical model predicts that the dark-field scattering angle is inversely proportional to $\\sqrt{S}$, which is consistent with our experimental data.",
+      "url": "https://arxiv.org/abs/2212.02253v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ying Ying How",
+        "David M. Paganin",
+        "Kaye S. Morgan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-12-02",
+      "doi": "10.1038/s41598-023-37334-3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2212.02253v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Comment on \"Energy conditions in $f(Q)$ gravity\"",
+      "snippet": "In Phys. Rev. D 102, 024057 (2020), the authors studied energy conditions in $f(Q)$ theory following the same path as researchers handled the energy conditions in the curvature-based modified gravity theories, like $f(R)$ or $f(R,G)$ theories. However, the field equations in the $f(Q)$ theory was not expressed as an effective theory in the literature earlier and in the above mentioned paper [1], the authors claimed that the pressure and energy density follow a set of energy condition criteria without showing how they came to this conclusion. In this comment, we express $f(Q)$ theory as an effe",
+      "full_text": "In Phys. Rev. D 102, 024057 (2020), the authors studied energy conditions in $f(Q)$ theory following the same path as researchers handled the energy conditions in the curvature-based modified gravity theories, like $f(R)$ or $f(R,G)$ theories. However, the field equations in the $f(Q)$ theory was not expressed as an effective theory in the literature earlier and in the above mentioned paper [1], the authors claimed that the pressure and energy density follow a set of energy condition criteria without showing how they came to this conclusion. In this comment, we express $f(Q)$ theory as an effective theory in Friedmann-Lemaître-Robertson-Walker (FLRW) universe. And from there, the correct energy conditions are obtained in the traditional (general relativistic) way. Unfortunately, some missing terms in the published work [1] are noticed.",
+      "url": "https://arxiv.org/abs/2208.05779v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Avik De",
+        "Loo Tee How"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-08-10",
+      "doi": "10.1103/PhysRevD.106.048501",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2208.05779v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "In vivo 4D x-ray dark-field lung imaging in mice",
+      "snippet": "X-ray dark-field imaging is well-suited to visualizing the health of the lungs because the alveoli create a strong dark-field signal. However, time-resolved and tomographic (i.e., 4D) dark-field imaging is challenging, since most x-ray dark-field techniques require multiple sample exposures, captured while scanning the position of crystals or gratings. Here, we present the first in vivo 4D x-ray dark-field lung imaging in mice. This was achieved by synchronizing the data acquisition process of a single-exposure grid-based imaging approach with the breath cycle. The short data acquisition time ",
+      "full_text": "X-ray dark-field imaging is well-suited to visualizing the health of the lungs because the alveoli create a strong dark-field signal. However, time-resolved and tomographic (i.e., 4D) dark-field imaging is challenging, since most x-ray dark-field techniques require multiple sample exposures, captured while scanning the position of crystals or gratings. Here, we present the first in vivo 4D x-ray dark-field lung imaging in mice. This was achieved by synchronizing the data acquisition process of a single-exposure grid-based imaging approach with the breath cycle. The short data acquisition time per dark-field projection made this approach feasible for 4D x-ray dark-field imaging by minimizing the motion-blurring effect, the total time required and the radiation dose imposed on the sample. Images were captured from a control mouse and from mouse models of muco-obstructive disease and lung cancer, where a change in the size of the alveoli was expected. This work demonstrates that the 4D dark-field signal provides complementary information that is inaccessible from conventional attenuation-based CT images, in particular, how the size of the alveoli from different parts of the lungs changes throughout a breath cycle, with examples shown across the different models. By quantifying the dark-field signal and relating it to other physical properties of the alveoli, this technique could be used to perform functional lung imaging that allows the assessment of both global and regional lung conditions where the size or expansion of the alveoli is affected.",
+      "url": "https://arxiv.org/abs/2411.14669v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ying Ying How",
+        "Nicole Reyne",
+        "Michelle K. Croughan",
+        "Patricia Cmielewski",
+        "Daniel Batey",
+        "Lucy F. Costello",
+        "Ronan Smith",
+        "Jannis N. Ahlers",
+        "Marian Cholewa",
+        "Magdalena Kolodziej",
+        "Julia Duerr",
+        "Marcus A. Mall",
+        "Marcus J. Kitchen",
+        "Marie-Liesse Asselin-Labat",
+        "David M. Paganin",
+        "Martin Donnelley",
+        "Kaye S. Morgan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.14669v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How to benchmark: the Measure-Explain-Test-Improve loop",
+      "snippet": "I would like to share recommendations on how to do performance benchmarks for the purpose of computer science research evaluation. Research in my field (programming language research) often involves performance considerations, but it is typically not the main tool used to evaluate our research (typically we evaluate via formal statements and their proofs, experience writing large or interesting examples, or systematic comparison of expressivity, feature set, etc.). My impression is that, as a result, we tend to not do our performance evaluation very well. In the present document I will try to ",
+      "full_text": "I would like to share recommendations on how to do performance benchmarks for the purpose of computer science research evaluation. Research in my field (programming language research) often involves performance considerations, but it is typically not the main tool used to evaluate our research (typically we evaluate via formal statements and their proofs, experience writing large or interesting examples, or systematic comparison of expressivity, feature set, etc.). My impression is that, as a result, we tend to not do our performance evaluation very well. In the present document I will try to explain a methodology to do benchmarking correctly (I hope!). People with no former benchmarking experience should be able to build solid performance evaluation as part of their research. I explain the justification for each aspect along the way.",
+      "url": "https://arxiv.org/abs/2605.02233v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gabriel Scherer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.02233v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Set intersection problems: Integrating projection and quadratic programming algorithms",
+      "snippet": "Abstract. The Set Intersection Problem (SIP) is the problem of finding a point in the intersection of convex sets. This problem is typically solved by the method of alternating projections. To accelerate the convergence, the idea of using Quadratic Programming (QP) to project a point onto the intersection of halfspaces generated by the projection process was discussed in earlier papers. This paper looks at how one can integrate projection algorithms together with an active set QP algorithm. As a byproduct of our analysis, we show how to accelerate an SIP algorithm involving box constraints, an",
+      "full_text": "Abstract. The Set Intersection Problem (SIP) is the problem of finding a point in the intersection of convex sets. This problem is typically solved by the method of alternating projections. To accelerate the convergence, the idea of using Quadratic Programming (QP) to project a point onto the intersection of halfspaces generated by the projection process was discussed in earlier papers. This paper looks at how one can integrate projection algorithms together with an active set QP algorithm. As a byproduct of our analysis, we show how to accelerate an SIP algorithm involving box constraints, and how to extend a version of the Algebraic Reconstruction Technique (ART) while preserving finite convergence. Lastly, the warmstart property of active set QP algorithms is a valuable property for the problem of projecting onto the intersection of convex sets.",
+      "url": "https://arxiv.org/abs/1307.0053v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. H. Jeffrey Pang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-06-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1307.0053v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reconstructing Proto-Bantu",
+      "snippet": "Reconstructing Proto-Bantu",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315755946-10",
+      "_adapter": "crossref",
+      "authors": [
+        "Koen Bostoen"
+      ],
+      "venue": "The Bantu Languages",
+      "publication_date": "2019",
+      "doi": "10.4324/9781315755946-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reconstructing the Lenis Feature in Proto-Ẹdoid",
+      "snippet": "Reconstructing the Lenis Feature in Proto-Ẹdoid",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/jall.1980.2.1.39",
+      "_adapter": "crossref",
+      "authors": [
+        "BEN OHI ELUGBE"
+      ],
+      "venue": "Journal of African Languages and Linguistics",
+      "publication_date": "1980",
+      "doi": "10.1515/jall.1980.2.1.39",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Lexical entries in major sentence types of Proto-Indo-European",
+      "snippet": "Lexical entries in major sentence types of Proto-Indo-European",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110867923.157",
+      "_adapter": "crossref",
+      "authors": [
+        "Jurij S. Stepanov"
+      ],
+      "venue": "Reconstructing Languages and Cultures",
+      "publication_date": "1992",
+      "doi": "10.1515/9783110867923.157",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Contributions from new data to the reconstruction of the proto-language",
+      "snippet": "Contributions from new data to the reconstruction of the proto-language",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783110867923.35",
+      "_adapter": "crossref",
+      "authors": [
+        "Karl Horst Schmidt"
+      ],
+      "venue": "Reconstructing Languages and Cultures",
+      "publication_date": "1992",
+      "doi": "10.1515/9783110867923.35",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reconstructing Proto-Nostratic Online",
+      "snippet": "Reconstructing Proto-Nostratic Online",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/1877-0495_ei06",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1163/1877-0495_ei06",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
+      "snippet": "Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
+      "full_text": null,
+      "url": "https://doi.org/10.5325/jj.15238526.14",
+      "_adapter": "crossref",
+      "authors": [
+        "Vit Bubenik"
+      ],
+      "venue": "Ancient Egyptian and Afroasiatic",
+      "publication_date": "2023",
+      "doi": "10.5325/jj.15238526.14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Chapter 8. Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
+      "snippet": "Chapter 8. Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781646022311-011",
+      "_adapter": "crossref",
+      "authors": [
+        "Vit Bubenik"
+      ],
+      "venue": "Ancient Egyptian and Afroasiatic",
+      "publication_date": "2023",
+      "doi": "10.1515/9781646022311-011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reconstructing the Proto-Berber Verb System in Afro-Asiatic Perspective",
+      "snippet": "Reconstructing the Proto-Berber Verb System in Afro-Asiatic Perspective",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-99-5690-6_14",
+      "_adapter": "crossref",
+      "authors": [
+        "Vit Bubenik"
+      ],
+      "venue": "Springer Handbooks in Languages and Linguistics",
+      "publication_date": "2024",
+      "doi": "10.1007/978-981-99-5690-6_14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
+      "snippet": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical",
+      "full_text": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical FIES spectra (GILD; Jönsson et al. in prep.). In order to determine the P abundances from the 16482.92 Angstrom P line, we take special care of the CO($ν=7-4$) blend. We determine the C, N, O abundances from atomic carbon and a range of non-blended molecular lines (CO, CN, OH) which are aplenty in the H band region of K giant stars, assuring an appropriate modelling of the blending CO($ν=7-4$) line. We present [P/Fe] vs [Fe/H] trend for 38 K giant stars in the metallicity range of -1.2 dex $<$ [Fe/H] $<$ 0.4 dex. We find that our trend matches well with the compiled literature sample of prominently dwarf stars and limited number of giant stars. Our trend is found to be higher by $\\sim$ 0.05 - 0.1 dex compared to the theoretical chemical evolution trend in Cescutti et al. 2012 resulting from core collapse supernova (type II) of massive stars with the P yields from Kobayashi et al. (2006) arbitrarily increased by a factor of 2.75. Thus the enhancement factor might need to be $\\sim$ 0.05 - 0.1 dex higher to match our trend. We also find an empirically determined primary behaviour for phosphorus. Furthermore, the phosphorus abundance is found to be elevated by $\\sim$ 0.6 - 0.9 dex in two metal poor s-enriched stars compared to the theoretical chemical evolution trend.",
+      "url": "https://arxiv.org/abs/2210.04940v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "G. Nandakumar",
+        "N. Ryde",
+        "M. Montelius",
+        "B. Thorsbro",
+        "H. Jönsson",
+        "G. Mace",
+        "Lund Observatory",
+        "Department of Astronomy",
+        "Theoretical Physics",
+        "Lund University",
+        "Box 43",
+        "SE-221 00 Lund",
+        "Sweden",
+        "Kapteyn Astronomical Institute",
+        "University of Groningen",
+        "Landleven 12",
+        "NL-9747 AD Groningen",
+        "the Netherlands",
+        "Department of Astronomy",
+        "School of Science",
+        "The University of Tokyo",
+        "7-3-1 Hongo",
+        "Bunkyo-ku",
+        "Tokyo 113-0033",
+        "Japan",
+        "Materials Science",
+        "Applied Mathematics",
+        "Malmö University",
+        "SE-205 06 Malmö",
+        "Sweden",
+        "Department of Astronomy",
+        "McDonald Observatory",
+        "The University of Texas",
+        "Austin",
+        "TX 78712",
+        "USA"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-10",
+      "doi": "10.1051/0004-6361/202244724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.04940v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
+      "snippet": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional en",
+      "full_text": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional energy balance climate model. With the inclusion of this parameterization, our simulations demonstrated that F-dwarf planets require 29% more orbit-averaged flux to thaw out of global water ice cover compared with simulations that solely use a traditional pure water ice-albedo parameterization. When no eccentricity is assumed, and host stars are varied, F-dwarf planets with higher bond albedos relative to their M-dwarf planet counterparts require 30% more orbit-averaged flux to exit a water snowball state. Additionally, the intense heat experienced at periastron aids eccentric planets in exiting a snowball state with a smaller increase in instellation compared with planets on circular orbits; this enables eccentric planets to exhibit warmer conditions along a broad range of instellation. This study emphasizes the significance of incorporating an albedo parameterization for the formation of CO2 ice into climate models to accurately assess the habitability of eccentric planets, as we show that, even at moderate eccentricities, planets with Earth-like atmospheres can reach surface temperatures cold enough for the condensation of CO2 onto their surfaces, as can planets receiving low amounts of instellation on circular orbits.",
+      "url": "https://arxiv.org/abs/2501.11667v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vidya Venkatesan",
+        "Aomawa L. Shields",
+        "Russell Deitrick",
+        "Eric T. Wolf",
+        "Andrew Rushby",
+        "Department of Physics",
+        "Astronomy",
+        "University of California",
+        "Irvine",
+        "California",
+        "USA",
+        "School of Earth",
+        "Ocean Sciences",
+        "University of Victoria",
+        "Victoria",
+        "Canada",
+        "Laboratory for Atmospheric",
+        "Space Physics",
+        "University of Colorado Boulder",
+        "Boulder",
+        "Colorado",
+        "USA",
+        "Sellers Exoplanet Environment Collaboration",
+        "NASA Goddard Space Flight Center",
+        "Greenbelt",
+        "Maryland",
+        "USA",
+        "Blue Marble Space Institute of Science",
+        "Seattle",
+        "Washington",
+        "USA",
+        "Department of Earth",
+        "Planetary Sciences",
+        "Birkbeck University of London",
+        "London",
+        "United Kingdom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-20",
+      "doi": "10.1089/ast.2023.0103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.11667v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
+      "snippet": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We foun",
+      "full_text": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We found that 60% of HF type II bursts, whose upper-frequency cutoff $\\geq$ 300 MHz originate from the western longitudes. Further, our study finds a good correlation $\\sim $ 0.73 between the average shock speed derived from the radio dynamic spectra and the corresponding speed from CME data. Also, we found that analyzed HF type II bursts are associated with wide and fast CMEs located near the solar disk. In addition, we have analyzed the spatio-temporal characteristics of two of these high-frequency type II bursts and compared the derived from radio observations with those derived from multi-spacecraft CME observations from SOHO/LASCO and STEREO coronagraphs.",
+      "url": "https://arxiv.org/abs/2106.09310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. C. Umuhire",
+        "J. Uwamahoro",
+        "K. Sasikumar Raja",
+        "A. Kumar",
+        "C. Monstein",
+        "University of Rwanda",
+        "College of Science",
+        "Technology",
+        "Kigali",
+        "Rwanda",
+        "University of Rwanda",
+        "College of Education",
+        "Rwanda",
+        "Indian Institute of Astrophysics",
+        "II Block",
+        "Koramangala",
+        "Bengaluru - 560 034",
+        "India",
+        "Department of Physics",
+        "University of Helsinki",
+        "P. O. Box 64",
+        "FI-00014 Helsinki",
+        "Finland",
+        "Istituto Ricerche Solari",
+        "Universit della Svizzera italiana",
+        "CH-6605 Locarno-Monti",
+        "Switzerland"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-17",
+      "doi": "10.1016/j.asr.2021.06.029",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.09310v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
+      "snippet": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our",
+      "full_text": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our measurements with the predictions of the GRAZING-F, di-nuclear systems (DNS) and improved quantum molecular dynamics (ImQMD) models. For the observed isotopes of the elements Au, Hg, Tl, Pb and Bi, the measured values of the MNT cross sections are orders of magnitude larger than the predicted values. Furthermore, the various models predict the formation of nuclides near the N=126 shell, which are not observed.",
+      "url": "https://arxiv.org/abs/2007.07837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. V. Desai",
+        "A. Pica",
+        "W. Loveland",
+        "J. S. Barrett",
+        "Department of Chemistry",
+        "Oregon State University",
+        "Corvallis",
+        "Oregon 97331 USA",
+        "E. A. McCutchan",
+        "National Nuclear Data Center",
+        "Brookhaven National Laboratory",
+        "Upton",
+        "New York 11973",
+        "USA",
+        "S. Zhu",
+        "M. P. Carpenter",
+        "J. P. Greene",
+        "T. Lauritsen",
+        "Physics Division",
+        "Argonne National Laboratory",
+        "Argonne",
+        "Illinois 60439 USA",
+        "R. V. F. Janssens",
+        "Department of Physics",
+        "Astronomy",
+        "University of North Carolina at Chapel Hill",
+        "Chapel Hill",
+        "North Carolina 27599 USA",
+        "Triangle Universities Nuclear Laboratory",
+        "Duke University",
+        "Durham",
+        "North Carolina 27708 USA",
+        "B. M. S. Amro",
+        "Dept. of Physics",
+        "University of Massachusetts Lowell",
+        "Lowell MA 01854 USA",
+        "W. B. Walters",
+        "Dept. of Chemistry",
+        "University of Maryland",
+        "College Park",
+        "MD"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-13",
+      "doi": "10.1103/PhysRevC.101.034612",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.07837v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Adaptive Sequential Test Planning for Multi-Mechanism Reliability Qualification via Bayesian Monte Carlo Tree Search",
+      "snippet": "Reliability qualification of advanced semiconductor devices requires sequential stress decisions that balance characterization objectives against multiple competing failure mechanisms. Current practice relies on static test plans derived from population-level acceleration models, which cannot adapt to per-unit variability or real-time degradation observations. This paper presents a closed-loop adaptive test planning framework that formulates reliability qualification as a partially observable sequential decision problem and solves it using Monte Carlo tree search for seed-action simulators (MC",
+      "full_text": "Reliability qualification of advanced semiconductor devices requires sequential stress decisions that balance characterization objectives against multiple competing failure mechanisms. Current practice relies on static test plans derived from population-level acceleration models, which cannot adapt to per-unit variability or real-time degradation observations. This paper presents a closed-loop adaptive test planning framework that formulates reliability qualification as a partially observable sequential decision problem and solves it using Monte Carlo tree search for seed-action simulators (MCTS-SA) coupled with extended Kalman filter (EKF) belief-state estimation. The framework models stochastic, per-device variability in bias temperature instability (BTI), electromigration (EM), and time-dependent dielectric breakdown (TDDB), and treats stress selection as a constrained sequential optimization, i.e., to maximize the probability of successful degradation characterization while respecting catastrophic failure constraints. Under the experimental assumptions used here (discrete stress actions, proxy damage observability, and cumulative degradation without recovery), we believe this to be a novel application of tree-search-based adaptive test planning to multi-mechanism reliability qualification. Across 5,000 planning iterations, the characterization yield (CY) improves from 20% in the first 500 iterations to over 54% in the final 500, with 39% cumulative success, while the best successful test sequence terminates with EM and TDDB damage fractions DEM=0.564 and DTDDB=0.537, well within safety margins. These results demonstrate that sequential Bayesian planning can synthesize damage-aware test policies that significantly outperform non-adaptive strategies for reliability qualification under competing failure modes.",
+      "url": "https://arxiv.org/abs/2608.09622v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Youssef A. Elhagrasy",
+        "Ian Hill",
+        "André Ivanov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-10",
+      "doi": "10.1109/TR.2026.3722801",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.09622v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inverse deformation analysis: an experimental and numerical assessment using the FEniCS Project",
+      "snippet": "In this paper, we develop a framework for solving inverse deformation problems using the FEniCS Project finite element software. We validate our approach with experimental imaging data acquired from a soft silicone beam under gravity. In contrast with inverse iterative algorithms that require multiple solutions of a standard elasticity problem, the proposed method can compute the undeformed configuration by solving only one modified elasticity problem. This modified problem has a complexity comparable to the standard one. The framework is implemented within an open-source pipeline enabling the",
+      "full_text": "In this paper, we develop a framework for solving inverse deformation problems using the FEniCS Project finite element software. We validate our approach with experimental imaging data acquired from a soft silicone beam under gravity. In contrast with inverse iterative algorithms that require multiple solutions of a standard elasticity problem, the proposed method can compute the undeformed configuration by solving only one modified elasticity problem. This modified problem has a complexity comparable to the standard one. The framework is implemented within an open-source pipeline enabling the direct and inverse deformation simulation directly from imaging data. We use the high-level Unified Form Language (UFL) of the FEniCS Project to express the finite element model in variational form and to automatically derive the consistent Jacobian. Consequently, the design of the pipeline is flexible: for example, it allows the modification of the constitutive models by changing a single line of code. We include a complete working example showing the inverse deformation of a beam deformed by gravity as supplementary material.",
+      "url": "https://arxiv.org/abs/2102.13455v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arnaud Mazier",
+        "Alexandre Bilger",
+        "Antonio E. Forte",
+        "Igor Peterlik",
+        "Jack S. Hale",
+        "Stéphane P. A. Bordas",
+        ".",
+        "Institute of Computational Engineering",
+        "Department of Engineering",
+        "University of Luxembourg",
+        "Esch-sur-Alzette",
+        "Luxembourg.",
+        "Harvard University",
+        "Cambridge",
+        "USA.",
+        "Department of Electronics",
+        "Information",
+        "Bioengineering",
+        "Politecnico di Milano",
+        "Milan",
+        "Italy.",
+        "Institute of Computer Science",
+        "Masaryk University",
+        "Czech Republic.",
+        "Institute of Research",
+        "Development Duy Tan University",
+        "Danang",
+        "Vietnam"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-02-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2102.13455v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Probing magnetic ordering in air stable iron-rich van der Waals minerals",
+      "snippet": "In the rapidly expanding field of two-dimensional materials, magnetic monolayers show great promise for the future applications in nanoelectronics, data storage, and sensing. The research in intrinsically magnetic two-dimensional materials mainly focuses on synthetic iodide and telluride based compounds, which inherently suffer from the lack of ambient stability. So far, naturally occurring layered magnetic materials have been vastly overlooked. These minerals offer a unique opportunity to explore air-stable complex layered systems with high concentration of local moment bearing ions. We demon",
+      "full_text": "In the rapidly expanding field of two-dimensional materials, magnetic monolayers show great promise for the future applications in nanoelectronics, data storage, and sensing. The research in intrinsically magnetic two-dimensional materials mainly focuses on synthetic iodide and telluride based compounds, which inherently suffer from the lack of ambient stability. So far, naturally occurring layered magnetic materials have been vastly overlooked. These minerals offer a unique opportunity to explore air-stable complex layered systems with high concentration of local moment bearing ions. We demonstrate magnetic ordering in iron-rich two-dimensional phyllosilicates, focusing on mineral species of minnesotaite, annite, and biotite. These are naturally occurring van der Waals magnetic materials which integrate local moment baring ions of iron via magnesium/aluminium substitution in their octahedral sites. Due to self-inherent capping by silicate/aluminate tetrahedral groups, ultra-thin layers are air-stable. Chemical characterization, quantitative elemental analysis, and iron oxidation states were determined via Raman spectroscopy, wavelength disperse X-ray spectroscopy, X-ray absorption spectroscopy, and X-ray photoelectron spectroscopy. Superconducting quantum interference device magnetometry measurements were performed to examine the magnetic ordering. These layered materials exhibit paramagnetic or superparamagnetic characteristics at room temperature. At low temperature ferrimagnetic or antiferromagnetic ordering occurs, with the critical ordering temperature of 38.7 K for minnesotaite, 36.1 K for annite, and 4.9 K for biotite. In-field magnetic force microscopy on iron bearing phyllosilicates confirmed the paramagnetic response at room temperature, present down to monolayers.",
+      "url": "https://arxiv.org/abs/2304.06533v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Muhammad Zubair Khan",
+        "Oleg E. Peil",
+        "Apoorva Sharma",
+        "Oleksandr Selyshchev",
+        "Sergio Valencia",
+        "Florian Kronast",
+        "Maik Zimmermann",
+        "Muhammad Awais Aslam",
+        "Johann G. Raith",
+        "Christian Teichert",
+        "Dietrich R. T. Zahn",
+        "Georgeta Salvan",
+        "Aleksandar Matković",
+        "Chair of Physics",
+        "Department Physics",
+        "Mechanics",
+        "Electrical engineering",
+        "Montanuniversität Leoben",
+        "8700",
+        "Leoben",
+        "Austria.",
+        "Materials Center Leoben Forschung GmbH",
+        "8700",
+        "Leoben",
+        "Austria.",
+        "Semiconductor Physics",
+        "Chemnitz University of Technology",
+        "D-09107",
+        "Chemnitz",
+        "Germany.",
+        "Department of Spin",
+        "Topology in Quantum Materials",
+        "Helmholtz-Zentrum Berlin",
+        "Albert-Einstein-Str. 15",
+        "D-12489",
+        "Berlin",
+        "Germany.",
+        "Chair of Resource Mineralogy",
+        "Montanuniversität Leoben",
+        "8700",
+        "Leoben",
+        "Austria.",
+        "Centre for Materials",
+        "Architecture",
+        "Integration of Nanomembranes",
+        "Chemnitz University of Technology",
+        "09126",
+        "Chemnitz",
+        "Germany"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.06533v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:21:33+0100"
+}

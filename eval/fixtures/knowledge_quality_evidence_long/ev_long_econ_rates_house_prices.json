@@ -1,0 +1,2303 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_econ_rates_house_prices",
+  "path": "scientific_evidence",
+  "category": "economics",
+  "description": "",
+  "query_raw": "@[tool:evidence] When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages?",
+  "query_clean": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages?",
+  "retrieval_query": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages?",
+  "standalone_question": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+  "gold_subject": "interest rate rises",
+  "gold_facet": "effect on house prices by mortgage type",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:52+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "repec": 3,
+    "world_bank": 3,
+    "oecd": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages",
+      "repec": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages",
+      "world_bank": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages",
+      "oecd": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages",
+      "crossref": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages",
+      "arxiv": "When central banks raise interest rates sharply, how quickly does that usually feed into house prices, and does it differ between countries with fixed and variable mortgages"
+    },
+    "standalone": {
+      "repec": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "world_bank": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "oecd": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "openalex": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "crossref": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
+      "arxiv": "Transmission of interest rate increases to house prices under fixed and variable mortgages"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 788.8,
+      "crossref": 8900.0,
+      "arxiv": 2205.4,
+      "repec": 454.3,
+      "world_bank": 312.7,
+      "oecd": 597.1
+    },
+    "standalone": {
+      "repec": 178.3,
+      "world_bank": 95.8,
+      "oecd": 97.1,
+      "openalex": 785.2,
+      "crossref": 3321.2,
+      "arxiv": 953.4
+    }
+  },
+  "gold_route_discipline": "economics",
+  "candidates": [
+    {
+      "title": "Credit Supply and House Prices: Evidence from Mortgage Market Segmentation",
+      "snippet": "Credit Supply and House Prices: Evidence from Mortgage Market Segmentation",
+      "full_text": null,
+      "url": "https://openalex.org/W3146314936",
+      "_adapter": "openalex",
+      "authors": [
+        "Manuel Adelino",
+        "Antoinette Schoar",
+        "Felipe Severino"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2011",
+      "doi": "10.2139/ssrn.1787252",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "housing prices",
+        "mortgage interest rates",
+        "conforming loan limit",
+        "loan-to-value ratio",
+        "credit supply",
+        "instrument construction",
+        "housing finance",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Financial Markets and Investment Strategies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "New models for South African consumption, house prices, and mortgage and non-mortgage debt",
+      "snippet": "Aggregate consumption typically exceeds 60 per cent of GDP and should be pivotal in central bank policy models. Most use semi-structural macro-models, yet consumption is usually inadequately specified. We use a systems approach to estimate new equations for South African consumption, house prices, mortgage and non-mortgage debt, and income forecasting. A credit-augmented consumption function approach introduces a greater role for uncertainty and a key role for credit conditions, and varies the spendability of different wealth components. This provides new insights into the multiple monetary tr",
+      "full_text": "Aggregate consumption typically exceeds 60 per cent of GDP and should be pivotal in central bank policy models. Most use semi-structural macro-models, yet consumption is usually inadequately specified. We use a systems approach to estimate new equations for South African consumption, house prices, mortgage and non-mortgage debt, and income forecasting. A credit-augmented consumption function approach introduces a greater role for uncertainty and a key role for credit conditions, and varies the spendability of different wealth components. This provides new insights into the multiple monetary transmission mechanisms, from policy interest rates and credit conditions to aggregate demand, including via non-homogeneous household balance sheet items on consumption. Credit conditions for mortgages and for other debt move quite differently from each other, with implications for consumer spending. Non-mortgage debt covers a larger fraction of total household debt than in advanced market economies, affecting household financial vulnerability. Housing market participants tend to extrapolate recent house price changes when forming expectations of capital gains, so positive shocks to housing demand can feed back onto house prices and consumption and extend boom conditions. House prices and debt can overshoot relative to their fundamentals, affecting financial stability. These findings should benefit future policy modelling in South Africa.",
+      "url": "https://openalex.org/W7225206888",
+      "_adapter": "openalex",
+      "authors": [
+        "Janine Aron",
+        "J Muellbauer"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "consumption function",
+        "housing prices",
+        "mortgage debt",
+        "household debt",
+        "credit conditions",
+        "monetary policy transmission",
+        "income prediction",
+        "household balance sheets",
+        "housing demand",
+        "financial stability",
+        "South Africa",
+        "Monetary Policy and Economic Impact",
+        "Housing Market and Economics",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "New models for South African consumption, house prices, and mortgage and non-mortgage debt: Insights for financial stability and monetary transmission",
+      "snippet": "Aggregate consumption typically exceeds 60 per cent of GDP and should be pivotal in central bank policy models. Most use semi-structural macro-models, yet consumption is usually inadequately specified. We use a systems approach to estimate new equations for South African consumption, house prices, mortgage and non-mortgage debt, and income forecasting. A credit-augmented consumption function approach introduces a greater role for uncertainty and a key role for credit conditions, and varies the spendability of different wealth components. This provides new insights into the multiple monetary tr",
+      "full_text": "Aggregate consumption typically exceeds 60 per cent of GDP and should be pivotal in central bank policy models. Most use semi-structural macro-models, yet consumption is usually inadequately specified. We use a systems approach to estimate new equations for South African consumption, house prices, mortgage and non-mortgage debt, and income forecasting. A credit-augmented consumption function approach introduces a greater role for uncertainty and a key role for credit conditions, and varies the spendability of different wealth components. This provides new insights into the multiple monetary transmission mechanisms, from policy interest rates and credit conditions to aggregate demand, including via non-homogeneous household balance sheet items on consumption. Credit conditions for mortgages and for other debt move quite differently from each other, with implications for consumer spending. Non-mortgage debt covers a larger fraction of total household debt than in advanced market economies, affecting household financial vulnerability. Housing market participants tend to extrapolate recent house price changes when forming expectations of capital gains, so positive shocks to housing demand can feed back onto house prices and consumption and extend boom conditions. House prices and debt can overshoot relative to their fundamentals, affecting financial stability. These findings should benefit future policy modelling in South Africa.",
+      "url": "https://openalex.org/W4408033431",
+      "_adapter": "openalex",
+      "authors": [
+        "Janine Aron",
+        "John N. J. Muellbauer"
+      ],
+      "venue": "WIDER Working Paper Series",
+      "publication_date": "2025",
+      "doi": "10.35188/unu-wider/2025/565-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "consumption function",
+        "housing prices",
+        "mortgage debt",
+        "household debt",
+        "credit conditions",
+        "monetary policy transmission",
+        "financial stability",
+        "income prediction",
+        "household balance sheets",
+        "housing demand",
+        "household financial vulnerability",
+        "South Africa",
+        "Monetary Policy and Economic Impact",
+        "Housing Market and Economics",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Drives House Price Cycles? International Experience and Policy Issues",
+      "snippet": "The role of real estate during the global financial and economic crisis has prompted efforts to better incorporate housing and financial channels into macro models, improve housing models, develop macroprudential tools, and reform the financial system. This article provides an overview of major, recent contributions to the literature in relation to earlier research on what drives housing prices and how they affect economic activity. Particularly emphasized are studies, both theoretical and more strongly evidence-based, that connect housing markets with credit markets, house price expectations,",
+      "full_text": "The role of real estate during the global financial and economic crisis has prompted efforts to better incorporate housing and financial channels into macro models, improve housing models, develop macroprudential tools, and reform the financial system. This article provides an overview of major, recent contributions to the literature in relation to earlier research on what drives housing prices and how they affect economic activity. Particularly emphasized are studies, both theoretical and more strongly evidence-based, that connect housing markets with credit markets, house price expectations, financial stability, and the wider economy. The literature reveals much diversity in the international and regional behavior of house prices and the need to improve data tracking key housing supply and demand influences. Also reviewed are studies examining how monetary, macroprudential, and other policies affect house prices and access to housing. This survey is designed to help readers navigate the plethora of recent studies and understand the unsettled issues and avenues for further research. The findings should be of interest to policy makers concerned with financial stability as well as those dealing with the role of housing in the wider economy (JEL E32, E44, E63, G01, G21, R31).",
+      "url": "https://openalex.org/W3199209529",
+      "_adapter": "openalex",
+      "authors": [
+        "John V. Duca",
+        "John N. J. Muellbauer",
+        "Anthony Murphy"
+      ],
+      "venue": "Journal of Economic Literature",
+      "publication_date": "2021",
+      "doi": "10.1257/jel.20201325",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "house price cycles",
+        "housing market",
+        "credit markets",
+        "housing price expectations",
+        "financial stability",
+        "macroprudential policy",
+        "monetary policy",
+        "housing supply and demand",
+        "housing access",
+        "2008 financial crisis",
+        "Housing Market and Economics",
+        "Housing, Finance, and Neoliberalism",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The European Central Bank's Monetary Policy during Its First 20 Years",
+      "snippet": "On June 1, 2018, the European Central Bank (ECB) celebrated its 20th anniversary. This paper provides a comprehensive view of the ECB's monetary policy over these two decades. The first section gives a chronological account of the macroeconomic and monetary policy developments in the euro area since the adoption of the euro in 1999, going through four cyclical phases \"conditioning\" ECB monetary policy. We describe the monetary policy decisions from the ECB's perspective and against the background of its evolving monetary policy strategy and framework. We also highlight a number of the key, cri",
+      "full_text": "On June 1, 2018, the European Central Bank (ECB) celebrated its 20th anniversary. This paper provides a comprehensive view of the ECB's monetary policy over these two decades. The first section gives a chronological account of the macroeconomic and monetary policy developments in the euro area since the adoption of the euro in 1999, going through four cyclical phases \"conditioning\" ECB monetary policy. We describe the monetary policy decisions from the ECB's perspective and against the background of its evolving monetary policy strategy and framework. We also highlight a number of the key, critical issues that were the subject of debate. The second section contains various assessments. We analyze the achievement of the price stability mandate and developments in the ECB's credibility, and we also investigate the ECB's interest rate decisions through the lens of a simple empirical interest rate reaction function. Finally, we present the ECB's framework for thinking about nonstandard monetary policy measures and review the evidence on their effectiveness. One of the main themes of the paper is how the ECB utilized its monetary policy to respond to the challenges posed by the European twin financial and sovereign debt crises and the subsequent slow economic recovery, making use of its relatively wide range of instruments, defining new ones where necessary, and developing the strategic underpinnings of its policy framework.",
+      "url": "https://openalex.org/W2972235788",
+      "_adapter": "openalex",
+      "authors": [
+        "Philipp Hartmann",
+        "Frank Rafael Smets"
+      ],
+      "venue": "Brookings Papers on Economic Activity",
+      "publication_date": "2018",
+      "doi": "10.1353/eca.2018.0026",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "European Central Bank",
+        "monetary policy",
+        "euro area",
+        "monetary policy strategy",
+        "price stability",
+        "central bank credibility",
+        "interest rate reaction function",
+        "quantitative easing",
+        "sovereign debt crisis",
+        "eurozone crisis",
+        "monetary policy framework",
+        "macroeconomic cycles",
+        "Monetary Policy and Economic Impact",
+        "European Monetary and Fiscal Policies",
+        "Global Financial Crisis and Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mortgage Financing in the Housing Boom and Bust",
+      "snippet": "This chapter traces the rapid evolution of mortgage financing from boom to bust and explores two crucial questions surrounding the market's rise and fall. First, why did the lending boom occur in the size and form that it did? Second, why has the foreclosure crisis been both cataclysmic and heterogeneous across geography and loan types? The chapter is organized as follows. Section 4.2 presents a broad set of descriptive statistics and facts regarding the rise and fall of the subprime mortgage market. Section 4.3 addresses the question of why there was a lending boom of this sort. Section 4.4 d",
+      "full_text": "This chapter traces the rapid evolution of mortgage financing from boom to bust and explores two crucial questions surrounding the market's rise and fall. First, why did the lending boom occur in the size and form that it did? Second, why has the foreclosure crisis been both cataclysmic and heterogeneous across geography and loan types? The chapter is organized as follows. Section 4.2 presents a broad set of descriptive statistics and facts regarding the rise and fall of the subprime mortgage market. Section 4.3 addresses the question of why there was a lending boom of this sort. Section 4.4 discusses the “prolonged” foreclosure crisis that prompted a number of policy responses by the government. The chapter concludes with broad perspective on the future of mortgage finance and lessons learned from the last tumultuous decade.",
+      "url": "https://openalex.org/W1560906003",
+      "_adapter": "openalex",
+      "authors": [
+        "Benjamin J. Keys",
+        "Tomasz Piskorski",
+        "Amit Seru",
+        "Vikrant Vig"
+      ],
+      "venue": "University of Chicago Press eBooks",
+      "publication_date": "2013",
+      "doi": "10.7208/chicago/9780226030616.003.0005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mortgage financing",
+        "subprime mortgages",
+        "housing boom and bust",
+        "lending booms",
+        "foreclosure crisis",
+        "housing finance policy",
+        "Housing Market and Economics",
+        "Banking stability, regulation, efficiency",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Kind of Capital Flows Does the IMF Catalyze and When?",
+      "snippet": "What Kind of Capital Flows Does the IMF Catalyze and When?",
+      "full_text": null,
+      "url": "https://openalex.org/W3122015312",
+      "_adapter": "openalex",
+      "authors": [
+        "Javier Díaz Cassou",
+        "Alicia García-Herrero",
+        "Luis Molina"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2006",
+      "doi": "10.2139/ssrn.922263",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "private capital flows",
+        "IMF lending",
+        "foreign direct investment",
+        "cross-border bank lending",
+        "short-term capital flows",
+        "crisis prevention",
+        "crisis resolution",
+        "conditionality",
+        "signaling",
+        "liquidity",
+        "international capital markets",
+        "Global Financial Crisis and Policies",
+        "International Development and Aid",
+        "Economic, financial, and policy analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Is a Useful Central Bank",
+      "snippet": "In November 2010 Norges Bank organised an international symposium on the topic What is a useful central bank? which marked the occasion that Governor Svein Gjedrem by the end of 2010 had fully served the second of his two terms as governor of Norges Bank. This book contains the proceedings from the symposium. We are proud to present articles written by well known international experts and leading policy makers. The contributions to the symposium cover a broad range of issues. Governor Svein Gjedrem set the stage on Wednesday 17 November when he gave the speech Making use of the central bank. T",
+      "full_text": "In November 2010 Norges Bank organised an international symposium on the topic What is a useful central bank? which marked the occasion that Governor Svein Gjedrem by the end of 2010 had fully served the second of his two terms as governor of Norges Bank. This book contains the proceedings from the symposium. We are proud to present articles written by well known international experts and leading policy makers. The contributions to the symposium cover a broad range of issues. Governor Svein Gjedrem set the stage on Wednesday 17 November when he gave the speech Making use of the central bank. The speech was given in Norwegian but the English translation is included as Chapter 1 in this book. On Thursday 18 November five papers were presented on topics ranging from historical perspectives on central banking and lessons from the interwar years to current issues related to central banking in emerging economies, the interaction between fiscal policy and monetary policy and central bank governance. The final session of the symposium offered a two hour panel debate on Where do central banks go from here? The panel consisted of leading academic experts and central bank officials and was moderated by Professor Stefan Gerlach from the Institute of Monetary",
+      "url": "https://openalex.org/W2890827637",
+      "_adapter": "openalex",
+      "authors": [
+        "Zeti Akhtar Aziz",
+        "Michael David Bordo",
+        "Stanley Fischer",
+        "Svein Gjedrem",
+        "Philipp M. Hildebrand",
+        "Stefan Ingves",
+        "Jan Fredrik Qvigstad",
+        "Lars E.O. Svensson",
+        "Gianni Toniolo",
+        "Philip Turner"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "central banking",
+        "central bank role",
+        "monetary policy",
+        "fiscal policy",
+        "central bank governance",
+        "emerging markets",
+        "central banking history",
+        "Norges Bank",
+        "Monetary Policy and Economic Impact",
+        "Global Financial Crisis and Policies",
+        "European Monetary and Fiscal Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson)",
+      "snippet": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson). [Wellington] : New Zealand House of Representatives — 2008 — Geldpolitik, Monetary policy, Inflationssteuerung, Inflation targeting, Wirkungsanalyse, Impact assessment",
+      "full_text": null,
+      "url": "http://www.parliament.nz/NR/rdonlyres/51084E05-C9EC-4C7F-889B-5F1F52A5A8CC/93817/DBSCH_SCR_4210_6281.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Chauvel, Charles"
+      ],
+      "venue": "[Wellington] : New Zealand House of Representatives",
+      "publication_date": "2008",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10003784077",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "repec",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.Cel — Coverage: Mobile Phone",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.Cel",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.Cel",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.Ele — Coverage: Electricity",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.Ele",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.Ele",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.FPS — Coverage: Finished Primary School",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.FPS",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.FPS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.Int — Coverage: Internet",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.Int",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.Int",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.San — Coverage: Sanitation",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.San",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.San",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.Sch — Coverage: School Enrollment",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.Sch",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.Sch",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.cov.Wat — Coverage: Water",
+      "snippet": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "full_text": "The coverage rate is the childhood access rate of a given opportunity used in calculating the Human Opportunities Index (HOI). The coverage rate does not take into account inequality of access between different circumstance groups.",
+      "url": "https://data.worldbank.org/indicator/2.0.cov.Wat",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.cov.Wat",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.0.Gini_nozero — Gini Coefficient (No Zero Income)",
+      "snippet": "The Gini coefficient is most common measure of inequality. It is based on the Lorenz curve, a cumulative frequency curve that compares the distribution of a specific variable (in this case, income) with the uniform distribution that represents equality. The Gini coefficient is bounded by 0 (indicating perfect equality of income) and 1, which means complete inequality. This calculation does not includes observations of 0 income.",
+      "full_text": "The Gini coefficient is most common measure of inequality. It is based on the Lorenz curve, a cumulative frequency curve that compares the distribution of a specific variable (in this case, income) with the uniform distribution that represents equality. The Gini coefficient is bounded by 0 (indicating perfect equality of income) and 1, which means complete inequality. This calculation does not includes observations of 0 income.",
+      "url": "https://data.worldbank.org/indicator/3.0.Gini_nozero",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.Gini_nozero",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAX_PIT@DF_PIT_CENT — Personal income tax (PIT) - central government rates and thresholds",
+      "snippet": "Personal income tax (PIT) - central government rates and thresholds",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAX_PIT@DF_PIT_CENT&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_CENT",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAX_PIT@DF_PIT_SUB_PROG — Personal income tax (PIT) - sub-central rates and thresholds for a progressive system",
+      "snippet": "Personal income tax (PIT) - sub-central rates and thresholds for a progressive system",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAX_PIT@DF_PIT_SUB_PROG&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_SUB_PROG",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_WHT@DF_WHT_STANDARD — Standard withholding tax rates - Corporate tax statistics",
+      "snippet": "Standard withholding tax rates - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_WHT@DF_WHT_STANDARD&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_WHT@DF_WHT_STANDARD",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B28 — Population living with less than the international poverty line by household formality and gender",
+      "snippet": "Population living with less than the international poverty line by household formality and gender",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B28&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B28",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCSA — Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming minimum income and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCSA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCSA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCUB — Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCUB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCUB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_FUA_ENV@DF_GHG — Greenhouse gas emissions - Cities and FUAs",
+      "snippet": "Greenhouse gas emissions - Cities and FUAs",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_FUA_ENV@DF_GHG&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_FUA_ENV@DF_GHG",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_NECR@DF_NECRSREVFOR — Revenue forgone and net effective carbon rates",
+      "snippet": "Revenue forgone and net effective carbon rates",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NECR@DF_NECRSREVFOR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_NECR@DF_NECRSREVFOR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
+      "snippet": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "full_text": "The number of persons aged 15 to 24 years who can both read and write with understanding a short simple statement on their everyday life, divided by the population in that age group. Generally, ‘literacy’ also encompasses ‘numeracy’, the ability to make simple arithmetic calculations. For further country-specific definition details please refer to the source of information, the UNESCO Institute for Statistics (UIS): www.uis.unesco.org",
+      "url": "https://data.worldbank.org/indicator/1.1_YOUTH.LITERACY.RATE",
+      "_adapter": "world_bank",
+      "authors": [
+        "Source of information: UNESCO Institute for Statistics (www.uis.unesco.org). Please refer to its website for country-specific details on the specific national data sources and method used."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1.1_YOUTH.LITERACY.RATE",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Cel — HOI: Mobile Phone",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Cel",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Cel",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Ele — HOI: Electricity",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Ele",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Ele",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.FPS — HOI: Finished Primary School",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.FPS",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.FPS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Int — HOI: Internet",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, household per capita income, number of siblings, presence of both parents in the household, gender of the household head, and urban or rural residence.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Int",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Int",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.all — HOI: Mathematics Proficiency Level 2",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.all",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.all",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.prv — HOI: Mathematics Proficiency Level 2, Private schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.prv",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.prv",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2.0.hoi.Math.pl_2.pub — HOI: Mathematics Proficiency Level 2, Public schools",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_2.pub",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_2.pub",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_N_CP01 — National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 1999",
+      "snippet": "National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 1999",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_N_CP01&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_N_CP01",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_N_TXCP01_NRG — National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 1999",
+      "snippet": "National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 1999",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_N_TXCP01_NRG&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_N_TXCP01_NRG",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP01 — National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 2018",
+      "snippet": "National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 2018",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP01&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP01",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_TXCP01_NRG — National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 2018",
+      "snippet": "National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 2018",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_TXCP01_NRG&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_TXCP01_NRG",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_CBCR@DF_CBCRIII — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
+      "snippet": "Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_CBCR@DF_CBCRIII&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_CBCR@DF_CBCRIII",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_CBCR@DF_CBCRIV — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
+      "snippet": "Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_CBCR@DF_CBCRIV&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_CBCR@DF_CBCRIV",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DSD_CBCR@DF_CBCRVI — Country-by-country reporting (CbCR) - Aggregate totals by the size of the MNE group and by tax jurisdictions - Corporate tax statistics",
+      "snippet": "Country-by-country reporting (CbCR) - Aggregate totals by the size of the MNE group and by tax jurisdictions - Corporate tax statistics",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_CBCR@DF_CBCRVI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_CBCR@DF_CBCRVI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "HOUSE PRICES AND MORTGAGE CREDIT: EMPIRICAL EVIDENCE FOR IRELAND*",
+      "snippet": "In Ireland, real property prices increased at an average of 12 per cent per annum from 1996 to 2002 with residential mortgage credit also increasing substantially. In this paper, the relationship between domestic bank credit and Irish house prices is examined empirically. Using a number of econometric approaches, we find evidence of a long‐run mutually reinforcing relationship. The results are used to underpin a short‐run system of the housing and credit sector. Simulations are then conducted to reveal the response of house prices and credit to once‐off increases in key explanatory variables.",
+      "full_text": "In Ireland, real property prices increased at an average of 12 per cent per annum from 1996 to 2002 with residential mortgage credit also increasing substantially. In this paper, the relationship between domestic bank credit and Irish house prices is examined empirically. Using a number of econometric approaches, we find evidence of a long‐run mutually reinforcing relationship. The results are used to underpin a short‐run system of the housing and credit sector. Simulations are then conducted to reveal the response of house prices and credit to once‐off increases in key explanatory variables.",
+      "url": "https://openalex.org/W1585055200",
+      "_adapter": "openalex",
+      "authors": [
+        "Trevor Fitzpatrick",
+        "Kieran McQuinn"
+      ],
+      "venue": "Manchester School",
+      "publication_date": "2007",
+      "doi": "10.1111/j.1467-9957.2007.01004.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "mortgage credit",
+        "bank lending",
+        "housing market",
+        "credit cycles",
+        "Irish housing market",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mortgage Markets, Collateral Constraints, and Monetary Policy: Do Institutional Factors Matter?",
+      "snippet": "We study the role of institutional characteristics of mortgage markets in affecting the strength and timing of the effects of monetary policy shocks on house prices and consumption in a sample of OECD countries. We document three facts: (1) there is significant divergence in the structure of mortgage markets across the main industrialised countries; (2) at the business cycle frequency, the correlation between consumption and house prices increases with the degree of flexibility/development of mortgage markets; (3) the transmission of monetary policy shocks on consumption and house prices is st",
+      "full_text": "We study the role of institutional characteristics of mortgage markets in affecting the strength and timing of the effects of monetary policy shocks on house prices and consumption in a sample of OECD countries. We document three facts: (1) there is significant divergence in the structure of mortgage markets across the main industrialised countries; (2) at the business cycle frequency, the correlation between consumption and house prices increases with the degree of flexibility/development of mortgage markets; (3) the transmission of monetary policy shocks on consumption and house prices is stronger in countries with more flexible/developed mortgage markets. We then build a two-sector dynamic general equilibrium model with price stickiness and collateral constraints, where the ability of borrowing is endogenously linked to the nominal value of a durable asset (housing). We study how the response of consumption to monetary policy shocks is affected by alternative values of three key institutional parameters: (i) down-payment rate; (ii) mortgage repayment rate; (iii) interest rate mortgage structure (variable vs. fixed interest rate). In line with our empirical evidence, the sensitivity of consumption to monetary policy shocks increases with lower values of (i) and (ii), and is larger under a variable-rate mortgage structure.",
+      "url": "https://openalex.org/W2133585547",
+      "_adapter": "openalex",
+      "authors": [
+        "Alessandro Calza",
+        "Tommaso Monacelli",
+        "Livio Stracca"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "mortgage market",
+        "collateral constraints",
+        "monetary policy transmission",
+        "housing prices",
+        "consumption",
+        "variable-rate mortgages",
+        "fixed-rate mortgages",
+        "price stickiness",
+        "OECD countries",
+        "Monetary Policy and Economic Impact",
+        "Housing Market and Economics",
+        "Economic theories and models"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Houses as ATMs: Mortgage Refinancing and Macroeconomic Uncertainty",
+      "snippet": "Mortgage refinancing activity associated with extraction of home equity contains a strongly countercyclical component consistent with household demand for liquidity. We estimate a structural model of liquidity management featuring countercyclical idiosyncratic labor income uncertainty, long‐ and short‐term mortgages, and realistic borrowing constraints. We empirically evaluate its predictions for households' choices of leverage, liquid assets, and mortgage refinancing using microlevel data. Taking the observed historical paths of house prices, aggregate income, and interest rates as given, the",
+      "full_text": "Mortgage refinancing activity associated with extraction of home equity contains a strongly countercyclical component consistent with household demand for liquidity. We estimate a structural model of liquidity management featuring countercyclical idiosyncratic labor income uncertainty, long‐ and short‐term mortgages, and realistic borrowing constraints. We empirically evaluate its predictions for households' choices of leverage, liquid assets, and mortgage refinancing using microlevel data. Taking the observed historical paths of house prices, aggregate income, and interest rates as given, the model accounts for many salient features in the evolution of balance sheets and consumption in the cross‐section of households over 2001 to 2012.",
+      "url": "https://openalex.org/W2980060437",
+      "_adapter": "openalex",
+      "authors": [
+        "Hui Chen",
+        "Michael Michaux",
+        "Nikolai L. Roussanov"
+      ],
+      "venue": "The Journal of Finance",
+      "publication_date": "2019",
+      "doi": "10.1111/jofi.12842",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "mortgage refinancing",
+        "labor income uncertainty",
+        "credit constraints",
+        "household balance sheets",
+        "housing prices",
+        "interest rates",
+        "household consumption",
+        "macroeconomic uncertainty",
+        "Housing Market and Economics",
+        "Financial Literacy, Pension, Retirement Analysis",
+        "Economic theories and models"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monetary Policy Transmission and House Prices: European Cross-Country Evidence",
+      "snippet": "Monetary Policy Transmission and House Prices: European Cross-Country Evidence",
+      "full_text": null,
+      "url": "https://openalex.org/W1787868390",
+      "_adapter": "openalex",
+      "authors": [
+        "Kai Carstensen",
+        "Oliver Hülsewig",
+        "Timo Wollmershaeuser"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2009",
+      "doi": "10.2139/ssrn.1447256",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "monetary policy transmission",
+        "housing prices",
+        "housing market heterogeneity",
+        "monetary policy shocks",
+        "impulse response",
+        "European countries",
+        "real house prices",
+        "Monetary Policy and Economic Impact",
+        "Housing Market and Economics",
+        "Market Dynamics and Volatility"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "House prices, money, credit, and the macroeconomy",
+      "snippet": "This paper assesses the links between money, credit, house prices, and economic activity in industrialized countries over the last three decades. The analysis is based on a fixed-effects panel vector autoregression, estimated using quarterly data for 17 industrialized countries spanning the period 1970–2006. The main results of the analysis are the following. (i) There is evidence of a significant multidirectional link between house prices, monetary variables, and the macroeconomy. (ii) The link between house prices and monetary variables is found to be stronger over a more recent sub-sample f",
+      "full_text": "This paper assesses the links between money, credit, house prices, and economic activity in industrialized countries over the last three decades. The analysis is based on a fixed-effects panel vector autoregression, estimated using quarterly data for 17 industrialized countries spanning the period 1970–2006. The main results of the analysis are the following. (i) There is evidence of a significant multidirectional link between house prices, monetary variables, and the macroeconomy. (ii) The link between house prices and monetary variables is found to be stronger over a more recent sub-sample from 1985 to 2006. (iii) The effects of shocks to money and credit are found to be stronger when house prices are booming.",
+      "url": "https://openalex.org/W2081668237",
+      "_adapter": "openalex",
+      "authors": [
+        "Charles Goodhart",
+        "Boris Hofmann"
+      ],
+      "venue": "Oxford Review of Economic Policy",
+      "publication_date": "2008",
+      "doi": "10.1093/oxrep/grn009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "money",
+        "credit",
+        "monetary policy",
+        "macroeconomic activity",
+        "housing boom",
+        "monetary policy shocks",
+        "developed countries",
+        "panel vector autoregression",
+        "Monetary Policy and Economic Impact",
+        "Housing Market and Economics",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Demand for residential mortgage loans and house prices in the euro area",
+      "snippet": "This paper explores the determinants of demand for residential mortgage loans in the euro area, with a focus on the house prices–demand for loans nexus. We firstly identify the demand for residential mortgage loans and then empirically assess a model for an unbalanced panel of 13 euro area countries, covering the period 2003Q1–2016Q3. Our results show that the growth of house prices is positively associated with changes in demand for residential mortgage loans. A positive association was also found between GDP growth and changes in demand for mortgage loans. Growth in residential mortgage inte",
+      "full_text": "This paper explores the determinants of demand for residential mortgage loans in the euro area, with a focus on the house prices–demand for loans nexus. We firstly identify the demand for residential mortgage loans and then empirically assess a model for an unbalanced panel of 13 euro area countries, covering the period 2003Q1–2016Q3. Our results show that the growth of house prices is positively associated with changes in demand for residential mortgage loans. A positive association was also found between GDP growth and changes in demand for mortgage loans. Growth in residential mortgage interest rates and changes in bank credit standards for residential mortgage loans are negatively associated with changes in demand for residential mortgage loans. We found that these associations generally became more significant after the start of the subprime mortgage crisis in the U.S. rather than before the crisis.",
+      "url": "https://openalex.org/W3015400089",
+      "_adapter": "openalex",
+      "authors": [
+        "Silvo Dajčman"
+      ],
+      "venue": "Economics & Sociology",
+      "publication_date": "2020",
+      "doi": "10.14254/2071-789x.2020/13-1/3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "residential mortgages",
+        "housing prices",
+        "mortgage demand",
+        "euro area",
+        "mortgage interest rates",
+        "GDP growth",
+        "subprime crisis",
+        "housing finance",
+        "Housing Market and Economics",
+        "Banking stability, regulation, efficiency",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "THE IMPACT OF INTEREST RATES ON MORTGAGE, LEASING DEMAND, HOUSE PRICES AND ARBITRAGE OPPORTUNITY: A CASE STUDY OF PAKISTAN",
+      "snippet": "In this study, it is attempted to study how the interest rates have influence on key real estate market variables, including mortgage rates, leasing demand, house prices and arbitrage opportunities in Pakistan. The dataset used for the research is from 2014 to 2023 and the research employs a Simple Linear Regression (SLR) Model using SPSS software. The inclusion of inflation rates and GDP growth form controls variables to explain what drives the property sector more comprehensively. The findings show that interest rates have a large positive effect on mortgage rates thus changes in monetary po",
+      "full_text": "In this study, it is attempted to study how the interest rates have influence on key real estate market variables, including mortgage rates, leasing demand, house prices and arbitrage opportunities in Pakistan. The dataset used for the research is from 2014 to 2023 and the research employs a Simple Linear Regression (SLR) Model using SPSS software. The inclusion of inflation rates and GDP growth form controls variables to explain what drives the property sector more comprehensively. The findings show that interest rates have a large positive effect on mortgage rates thus changes in monetary policy are directly reflected in borrowing cost. However, interest rates do not explain leasing demand or house prices very well, emphasizing that there are other significant factors influencing lease demand and home prices than interest rates. Also, the study explains how the interest rate has a negative impact on arbitrage opportunities against the prevailing financial theories that higher interest rates diminish the feasibility of the investment in real estate arbitrage. The implications provided by these results are important for policymakers, investors, and financial institutions. However, mortgage markets are responsive to monetary policy while other policies may be needed to control prices of property and leasing trends. The findings also highlight the need for further research incorporating additional economic indicators, behavioural factors, and regional variations in Pakistan’s real estate market.",
+      "url": "https://openalex.org/W4409319171",
+      "_adapter": "openalex",
+      "authors": [
+        "Noman Nazir",
+        "Sohaib Uz Zaman",
+        "Syed Hasnain Alam"
+      ],
+      "venue": "Kashf Journal of Multidisciplinary Research",
+      "publication_date": "2025",
+      "doi": "10.71146/kjmr357",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "interest rates",
+        "mortgage interest rates",
+        "housing prices",
+        "monetary policy",
+        "borrowing costs",
+        "inflation",
+        "GDP growth",
+        "real estate market",
+        "Pakistan",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How does the Low Interest Rate Raise House Prices?",
+      "snippet": "How does the Low Interest Rate Raise House Prices?",
+      "full_text": null,
+      "url": "https://doi.org/10.19172/kreaa.23.1.3",
+      "_adapter": "crossref",
+      "authors": [
+        "Young-Gil Chang"
+      ],
+      "venue": "The Journal of Korea Real Estate Analysists Association",
+      "publication_date": "2017",
+      "doi": "10.19172/kreaa.23.1.3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Does Information Affect the Comovement between Interest Rates and Exchange Rates?",
+      "snippet": "This paper compares the link between exchange rates and interest rates under full information and two alternative asymmetric information approaches. It also distinguishes between cases of expansionary and contractionary depreciations. Full information results are not robust to the presence of informational frictions. For economies exhibiting expansionary or strongly contractionary depreciations, such frictions lead to two optimal deviations from full information outcomes: i) under asymmetric information with signal extraction, the realisation of a relatively less frequent shock leads the centr",
+      "full_text": "This paper compares the link between exchange rates and interest rates under full information and two alternative asymmetric information approaches. It also distinguishes between cases of expansionary and contractionary depreciations. Full information results are not robust to the presence of informational frictions. For economies exhibiting expansionary or strongly contractionary depreciations, such frictions lead to two optimal deviations from full information outcomes: i) under asymmetric information with signal extraction, the realisation of a relatively less frequent shock leads the central bank to behave as if a more likely disturbance had instead taken place; and ii) under asymmetric information without signal extraction, the monetary authority does not react on impact to shocks. Finally, in the case of mildly contractionary depreciations, both asymmetric information models predict a lack of response of the central bank to aggregate demand shocks, as opposed to an offsetting movement in interest rates under full information.",
+      "url": "https://doi.org/10.2139/ssrn.890993",
+      "_adapter": "crossref",
+      "authors": [
+        "Marcelo Sanchez"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.2139/ssrn.890993",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Surviving Low Interest Rates Central Banks in Kosovo and Other Western Balkan Countries",
+      "snippet": "Surviving Low Interest Rates Central Banks in Kosovo and Other Western Balkan Countries",
+      "full_text": null,
+      "url": "https://doi.org/10.5089/9798400241079.018.a001",
+      "_adapter": "crossref",
+      "authors": [
+        "Si Guo"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.5089/9798400241079.018.a001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Do Changing U.S. Interest Rates Affect Banks in the Gulf Cooperation Council (GCC) Countries?",
+      "snippet": "How Do Changing U.S. Interest Rates Affect Banks in the Gulf Cooperation Council (GCC) Countries?",
+      "full_text": null,
+      "url": "https://doi.org/10.5089/9781513519319.001.a001",
+      "_adapter": "crossref",
+      "authors": [
+        "Olumuyiwa Adedeji",
+        "Yacoub Alatrash",
+        "Divya Kirti"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.5089/9781513519319.001.a001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Interest rates and house prices: China",
+      "snippet": "Interest rates and house prices: China",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932609171",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.1787/888932609171",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Do housing prices decrease when interest rates go up? Housing prices and interest rates: understanding the positive correlation across five countries",
+      "snippet": "This paper investigates the relationship between changes in interest rate and house prices from the period 1975 to 2023 in five countries: United States, United Kingdom, China, Germany and Indonesia. Results show that contrary to the paradigm of real estate pricing, housing prices increase with interest rates. Furthermore we find that changes in house prices are independent of monetary policies and interest rate changes set by the central bank. Economically developed nations exhibit a stronger correlation between the two variables. We demonstrate that this is due to the 2008 financial crisis, ",
+      "full_text": "This paper investigates the relationship between changes in interest rate and house prices from the period 1975 to 2023 in five countries: United States, United Kingdom, China, Germany and Indonesia. Results show that contrary to the paradigm of real estate pricing, housing prices increase with interest rates. Furthermore we find that changes in house prices are independent of monetary policies and interest rate changes set by the central bank. Economically developed nations exhibit a stronger correlation between the two variables. We demonstrate that this is due to the 2008 financial crisis, where houses fell by nearly 30%, creating a fear of recession and the resulting policy of low interest rates to encourage investment.",
+      "url": "https://doi.org/10.54097/kr380295",
+      "_adapter": "crossref",
+      "authors": [
+        "Sissi Stahlecker"
+      ],
+      "venue": "Highlights in Business, Economics and Management",
+      "publication_date": "2024",
+      "doi": "10.54097/kr380295",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Figure 15. Some central banks have been forced to sharply increase policy rates",
+      "snippet": "Figure 15. Some central banks have been forced to sharply increase policy rates",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933896525",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.1787/888933896525",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "When Does Monetary Policy Sway House Prices? A Meta-Analysis",
+      "snippet": "<p>Several central banks have leaned against the wind in the housing market by increasing the policy rate preemptively to prevent a bubble. Yet the empirical literature provides mixed results on the impact of short-term interest rates on house prices: the estimated semi-elasticities range from -12 to positive values. To assign a pattern to these differences, we collect 1,447 estimates from 31 individual studies that cover 45 countries and 69 years. We then relate the estimates to 39 characteristics of the financial system, business cycle, and estimation approach. Our main results are threefold",
+      "full_text": "<p>Several central banks have leaned against the wind in the housing market by increasing the policy rate preemptively to prevent a bubble. Yet the empirical literature provides mixed results on the impact of short-term interest rates on house prices: the estimated semi-elasticities range from -12 to positive values. To assign a pattern to these differences, we collect 1,447 estimates from 31 individual studies that cover 45 countries and 69 years. We then relate the estimates to 39 characteristics of the financial system, business cycle, and estimation approach. Our main results are threefold. First, the mean reported estimate is exaggerated by publication bias, because insignificant results are underreported. Second, omission of important variables (liquidity and long-term rates) likewise exaggerates the effects of short-term rates on house prices. Third,  the effects are stronger in countries with more developed mortgage markets and generally later in the cycle when the yield curve is flat and house prices enter an upward spiral.</p>",
+      "url": "https://doi.org/10.31222/osf.io/npeqs",
+      "_adapter": "crossref",
+      "authors": [
+        "Dominika Ehrenbergerova",
+        "Josef Bajzik",
+        "Tomas Havranek"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.31222/osf.io/npeqs",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
+      "snippet": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $Δa/g = κ(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant g",
+      "full_text": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $Δa/g = κ(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant gap and propose a modified torsion balance experiment where $q/m$ is treated as a controlled variable. Such an experiment could test whether gravitational acceleration depends on electric charge, probing physics in genuinely new parameter space. This work exemplifies how theoretical minimalism can reveal overlooked opportunities in fundamental physics.",
+      "url": "https://arxiv.org/abs/2601.16325v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Renato Vieira dos Santos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.16325v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "When Agents Need to Consolidate Memories: What RRR Consolidation Explains, and What It Does Not Explain, in Conversation ESAA",
+      "snippet": "Language-model agents can share conversational history across sessions, but persistence does not guarantee retrieval of current decisions and their provenance. This engineering study presents Memory-TCG, a Conversation ESAA extension inspired by ringing, resonance and renormalization (RRR), and an exploratory synthetic evaluation comparing chronological retrieval, two simplified baselines (B, recency-aware, and B', authority-aware), full RRR, and variants under three output budgets. With 480 facts and 1,024 tokens, full RRR recalled 0.44 of current decisions, versus 0.06 for chronological retr",
+      "full_text": "Language-model agents can share conversational history across sessions, but persistence does not guarantee retrieval of current decisions and their provenance. This engineering study presents Memory-TCG, a Conversation ESAA extension inspired by ringing, resonance and renormalization (RRR), and an exploratory synthetic evaluation comparing chronological retrieval, two simplified baselines (B, recency-aware, and B', authority-aware), full RRR, and variants under three output budgets. With 480 facts and 1,024 tokens, full RRR recalled 0.44 of current decisions, versus 0.06 for chronological retrieval and 0.58 for the oracle ceiling; with 4,096 tokens it recalled all of them. B' and the no-resonance variant matched full RRR in decision recall across all nine scale-budget combinations, as expected when the active decision set and the adapter ordering are the same. The isolated contribution of ringing to decisions was not measured: comparator D1 cuts facts before the graph is built, and the product retains active decisions by rule. Before the output limit, full-RRR conflict F1 was 0.615 at all three scales; after it, at 480 facts and 1,024 tokens, it was 0.000. Reserving 20% of the budget for conflicts raised that F1 to 0.431 in that scenario, at the cost of lowering decision recall from 0.44 to 0.34, and to 0.930 at 4,096 tokens without decision loss. Fixtures are repetitive, comparators are simplified, and the evaluation was not independently replicated; the results support an engineering analysis, not a claim of selectionist superiority.",
+      "url": "https://arxiv.org/abs/2611.15644v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elzo Brito dos Santos Filho"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.15644v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Probing the position-dependent optical energy fluence rate in three-dimensional scattering samples",
+      "snippet": "The accurate determination of the position-dependent energy fluence rate of scattered light (which is proportional to the energy density) is crucial to the understanding of transport in anisotropically scattering and absorbing samples, such as biological tissue, seawater, atmospheric turbulent layers, and light-emitting diodes. While Monte Carlo simulations are precise, their long computation time is not desirable. Common analytical approximations to the radiative transfer equation (RTE) fail to predict light transport and could even give unphysical results. Therefore, we experimentally probe ",
+      "full_text": "The accurate determination of the position-dependent energy fluence rate of scattered light (which is proportional to the energy density) is crucial to the understanding of transport in anisotropically scattering and absorbing samples, such as biological tissue, seawater, atmospheric turbulent layers, and light-emitting diodes. While Monte Carlo simulations are precise, their long computation time is not desirable. Common analytical approximations to the radiative transfer equation (RTE) fail to predict light transport and could even give unphysical results. Therefore, we experimentally probe the position-dependent energy fluence rate of light inside scattering samples where the widely used P1 and P3 approximations to the RTE fail. The samples are three-dimensional (3D) aqueous suspensions of anisotropically scattering and both absorbing and non-absorbing spherical scatterers, namely, microspheres (r = 0.5 um) with and without absorbing dye. To probe the energy fluence rate, we detect the emission of quantum-dot reporter particles that are excited by the incident light and that are contained in a thin capillary. By scanning the capillary through the sample, we access the position dependence. We present a comprehensive discussion of experimental limitations and of both random and systematic errors. Our observations agree well with the Monte Carlo simulations and the P3 approximation of the RTE with a correction for forward scattering. In contrast, the P1 and the P3 approximations deviate increasingly from our observations, ultimately even predicting unphysical negative energies.",
+      "url": "https://arxiv.org/abs/2401.14748v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ozan Akdemir",
+        "Minh Duy Truong",
+        "Alfredo Rates",
+        "Ad Lagendijk",
+        "Willem L. Vos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-26",
+      "doi": "10.1103/PhysRevA.110.033520",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.14748v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Ricci tensor of a gradient Ricci soliton with harmonic Weyl tensor",
+      "snippet": "In this article, we investigate gradient Ricci solitons of dimension $n\\geq4$ with harmonic Weyl tensor. We prove the equivalence of several conditions involving the Ricci eigendistributions, the geometry and the intrinsic Ricci tensor of the level sets of the potential function, the local decomposability of the corresponding net, and local multiply warped product representations. Under the local decomposability assumption, we provide a short proof of Kim's bound on the number of distinct Ricci eigenvalues which does not require the use of specialized moving frames. Combining Kim's theorem wit",
+      "full_text": "In this article, we investigate gradient Ricci solitons of dimension $n\\geq4$ with harmonic Weyl tensor. We prove the equivalence of several conditions involving the Ricci eigendistributions, the geometry and the intrinsic Ricci tensor of the level sets of the potential function, the local decomposability of the corresponding net, and local multiply warped product representations. Under the local decomposability assumption, we provide a short proof of Kim's bound on the number of distinct Ricci eigenvalues which does not require the use of specialized moving frames. Combining Kim's theorem with our equivalence result, we also obtain the remaining geometric conditions without any additional hypothesis.",
+      "url": "https://arxiv.org/abs/2510.11939v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Valter Borges",
+        "Matheus Andrade Ribeiro de Moura Horácio",
+        "João Paulo dos Santos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.11939v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The impact of institutional quality on the relation between FDI and house prices in ASEAN emerging countries",
+      "snippet": "This study investigates the relationship between house prices and capital inflows in ASEAN emerging economies, and the impact of institutional quality on that relation. Using a unique balanced panel data set of six emerging countries in ASEAN from 2009 to 2019, we employ various econometric techniques to examine the impact of foreign direct investment (FDI) on the house price index. Our findings indicate a long-run relationship and Granger causality from FDI to the house price index in these markets, and we also find evidence of co-movement between the stock price index and the house price ind",
+      "full_text": "This study investigates the relationship between house prices and capital inflows in ASEAN emerging economies, and the impact of institutional quality on that relation. Using a unique balanced panel data set of six emerging countries in ASEAN from 2009 to 2019, we employ various econometric techniques to examine the impact of foreign direct investment (FDI) on the house price index. Our findings indicate a long-run relationship and Granger causality from FDI to the house price index in these markets, and we also find evidence of co-movement between the stock price index and the house price index. Additionally, our results suggest that better institutions reduce the impact of FDI on host country housing markets in the context of ASEAN emerging economies. This is one of the first studies to shed light on the role of institutional quality in the effect of FDIs on housing prices in this region.",
+      "url": "https://arxiv.org/abs/2504.13459v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hoang-Anh Le"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-04-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2504.13459v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mortgage-Rate-Adjusted Home Prices",
+      "snippet": "In this paper, we investigate the impact of mortgage rates on home prices, and how the impact may be used to help property purchase discussions at individual buyer level and to adjust home price indices across time. A mortgage-rate-adjusted \"effective price\" is derived to measure near term property price in the presence of (expected) mortgage rate changes. A price-mortgage rate neutrality line is then constructed based on the \"effective price\" to help differentiate various market scenarios in the near term, which can be used by prospective buyers in their \"to-buy or not-to-buy\" deliberations. ",
+      "full_text": "In this paper, we investigate the impact of mortgage rates on home prices, and how the impact may be used to help property purchase discussions at individual buyer level and to adjust home price indices across time. A mortgage-rate-adjusted \"effective price\" is derived to measure near term property price in the presence of (expected) mortgage rate changes. A price-mortgage rate neutrality line is then constructed based on the \"effective price\" to help differentiate various market scenarios in the near term, which can be used by prospective buyers in their \"to-buy or not-to-buy\" deliberations. At the market level, effective home prices allow for neutralization of mortgage rates on the movement of the housing market. An application of the neutralization strategy to the Case-Shiller Home Price Index (HPI) indicates that the U.S. housing market has been considerably affected by the dynamics of mortgage rates in a long run. But mortgage rates do no appear a primary driver of the extraordinary home price increase during the COVID-19 pandemic.",
+      "url": "https://arxiv.org/abs/2207.02896v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Honggao Cao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-07-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2207.02896v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pricing and hedging the prepayment option of mortgages under stochastic housing market activity",
+      "snippet": "Prepayment risk embedded in fixed-rate mortgages forms a significant fraction of a financial institution's exposure. The embedded prepayment option bears the same interest rate risk as an exotic interest rate swap with a suitable stochastic notional. Focusing on penalty-free prepayment because of the contract owner's relocation to a new house, we model the prepayment option value as an European-type interest rate receiver swaption with stochastic maturity matching the stochastic time of relocation. This is a convenient representation since it allows us to compute the prepayment option value in",
+      "full_text": "Prepayment risk embedded in fixed-rate mortgages forms a significant fraction of a financial institution's exposure. The embedded prepayment option bears the same interest rate risk as an exotic interest rate swap with a suitable stochastic notional. Focusing on penalty-free prepayment because of the contract owner's relocation to a new house, we model the prepayment option value as an European-type interest rate receiver swaption with stochastic maturity matching the stochastic time of relocation. This is a convenient representation since it allows us to compute the prepayment option value in terms of well-known pricing formulas for European-type swaptions. We investigate the effect of a stochastic housing market activity as the explanatory variable for the distribution of the relocation time, as opposed to the conventional assumption of a deterministic housing market activity. We prove that the housing market covariance drives the prepayment option price difference between the stochastic setting and its deterministic counterpart. The prepayment option exposure is hedged using market instruments based on Delta-Gamma replication. Furthermore, since the housing market activity is a non-tradable risk factor, we perform non-standard actuarial hedging focusing on controlling the prepayment option exposure yield by risky housing market scenarios.",
+      "url": "https://arxiv.org/abs/2507.08641v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leonardo Perotti",
+        "Lech A. Grzelak",
+        "Cornelis W. Oosterlee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-07-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2507.08641v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Connection Between Monetary Policy and Housing Prices: Public Perception and Expert Communication",
+      "snippet": "We study how the general public perceives the link between monetary policy and housing markets. Using a large-scale, cross-country survey experiment in Austria, Germany, Italy, Sweden, and the United Kingdom, we examine households' understanding of monetary policy, their beliefs about its impact on house prices, and how these beliefs respond to expert information. We find that while most respondents grasp the basic mechanisms of conventional monetary policy and recognize the connection between interest rates and house prices, literacy regarding unconventional monetary policy is very low. Belie",
+      "full_text": "We study how the general public perceives the link between monetary policy and housing markets. Using a large-scale, cross-country survey experiment in Austria, Germany, Italy, Sweden, and the United Kingdom, we examine households' understanding of monetary policy, their beliefs about its impact on house prices, and how these beliefs respond to expert information. We find that while most respondents grasp the basic mechanisms of conventional monetary policy and recognize the connection between interest rates and house prices, literacy regarding unconventional monetary policy is very low. Beliefs about the monetary policy-housing nexus are malleable and respond to information, particularly when it is provided by academic economists rather than central bankers. Monetary policy literacy is strongly related to education, gender, age, and experience in housing and mortgage markets. Our results highlight the central role of housing in how households interpret monetary policy and point to the importance of credible and inclusive communication strategies for effective policy transmission.",
+      "url": "https://arxiv.org/abs/2601.08957v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Philipp Poyntner",
+        "Sofie R. Waltl"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.08957v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Long-Term Debt and Short-Term Rates – Fixed-Rate Mortgages and Monetary Transmission",
+      "snippet": "Long-Term Debt and Short-Term Rates – Fixed-Rate Mortgages and Monetary Transmission",
+      "full_text": null,
+      "url": "https://doi.org/10.5089/9798400296086.001.a001",
+      "_adapter": "crossref",
+      "authors": [
+        "Alessia De Stefani",
+        "Rui Mano"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.5089/9798400296086.001.a001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fixed and Variable-Rate Mortgages, Business Cycles and Monetary Policy",
+      "snippet": "The aim of this paper is twofold. First, I study how the proportion of fixed and variable-rate mortgages in an economy can affect the way shocks are propagated. Second, I analyze optimal implementable simple monetary policy rules and the welfare implications of this proportion. I develop and solve a New Keynesian dynamic stochastic general equilibrium model that features a housing market and a group of constrained individuals who need housing collateral to obtain loans. A given proportion of constrained households borrows at a variable rate, while the rest borrows at a fixed rate. The model pr",
+      "full_text": "The aim of this paper is twofold. First, I study how the proportion of fixed and variable-rate mortgages in an economy can affect the way shocks are propagated. Second, I analyze optimal implementable simple monetary policy rules and the welfare implications of this proportion. I develop and solve a New Keynesian dynamic stochastic general equilibrium model that features a housing market and a group of constrained individuals who need housing collateral to obtain loans. A given proportion of constrained households borrows at a variable rate, while the rest borrows at a fixed rate. The model predicts that in an economy with mostly variable-rate mortgages, an exogenous interest rate shock has larger effects on borrowers than in a fixed-rate economy. Aggregate effects are also larger for the variable-rate economy. For plausible parametrizations, differences are muted by wealth effects on labor supply and by the presence of savers. More persistent shocks, such as inflation target and technology shocks, cause larger aggregate differences. From a normative perspective I find that, in the presence of collateral constraints, the optimal Taylor rule is less aggressive against inflation than in the standard sticky-price model. Furthermore, for given monetary policy, a high proportion of fixed-rate mortgages is welfare enhancing.",
+      "url": "https://doi.org/10.2139/ssrn.1347963",
+      "_adapter": "crossref",
+      "authors": [
+        "Margarita Rubio"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.2139/ssrn.1347963",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inflation and Interest Rate Risks: Variable Interest Rate and Payment Mortgages",
+      "snippet": "Inflation and Interest Rate Risks: Variable Interest Rate and Payment Mortgages",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-2663-9_6",
+      "_adapter": "crossref",
+      "authors": [
+        "Peter Chinloy"
+      ],
+      "venue": "Real Estate: Investment and Financial Strategy",
+      "publication_date": "1988",
+      "doi": "10.1007/978-94-009-2663-9_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monetary Policy Transmission with Adjustable and Fixed-Rate Mortgages: The Role of Credit Supply",
+      "snippet": "Monetary Policy Transmission with Adjustable and Fixed-Rate Mortgages: The Role of Credit Supply",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5022149",
+      "_adapter": "crossref",
+      "authors": [
+        "Fatih Altunok",
+        "Yavuz Arslan",
+        "Steven Ongena"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.5022149",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Who falls behind under interest rate shock? Early evidence from households with variable-rate mortgages",
+      "snippet": "Who falls behind under interest rate shock? Early evidence from households with variable-rate mortgages",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.ememar.2025.101408",
+      "_adapter": "crossref",
+      "authors": [
+        "Katarzyna Kochaniak",
+        "Agnieszka Huterska"
+      ],
+      "venue": "Emerging Markets Review",
+      "publication_date": "2026",
+      "doi": "10.1016/j.ememar.2025.101408",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fixed- and Variable-Rate Mortgages, Business Cycles, and Monetary Policy",
+      "snippet": "Fixed- and Variable-Rate Mortgages, Business Cycles, and Monetary Policy",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/j.1538-4616.2011.00391.x",
+      "_adapter": "crossref",
+      "authors": [
+        "MARGARITA RUBIO"
+      ],
+      "venue": "Journal of Money, Credit and Banking",
+      "publication_date": "2011",
+      "doi": "10.1111/j.1538-4616.2011.00391.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monetary Policy Transmission to Mortgages in a Negative Interest Rate Environment",
+      "snippet": "Do negative policy rates hinder banks’ transmission of monetary policy? To answer this question, we examine the behaviour of Italian mortgage lenders using a novel loan-level dataset. When policy rates turn negative, banks with higher ratios of retail overnight deposits to total assets charge more on new fixed rate mortgages. This suggests that the funding structure of banks may matter for the transmission of negative policy rates, especially for long-maturity illiquid assets. Nevertheless, the aggregate welfare implications for households are small, suggesting that concerns about inefficient ",
+      "full_text": "Do negative policy rates hinder banks’ transmission of monetary policy? To answer this question, we examine the behaviour of Italian mortgage lenders using a novel loan-level dataset. When policy rates turn negative, banks with higher ratios of retail overnight deposits to total assets charge more on new fixed rate mortgages. This suggests that the funding structure of banks may matter for the transmission of negative policy rates, especially for long-maturity illiquid assets. Nevertheless, the aggregate welfare implications for households are small, suggesting that concerns about inefficient monetary policy transmission to households under modestly negative rates are likely overstated.",
+      "url": "https://doi.org/10.2139/ssrn.3117912",
+      "_adapter": "crossref",
+      "authors": [
+        "Adrien Amzallag",
+        "Alessandro Calza",
+        "Dimitris Georgarakos",
+        "João Miguel Soucasaux Meneses e Sousa"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.2139/ssrn.3117912",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Monetary Policy Transmission Through Adjustable-Rate Mortgages in the Euro Area",
+      "snippet": "Monetary Policy Transmission Through Adjustable-Rate Mortgages in the Euro Area",
+      "full_text": null,
+      "url": "https://doi.org/10.5089/9798229033893.001.a001",
+      "_adapter": "crossref",
+      "authors": [
+        "Giovanni Sciacovelli"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.5089/9798229033893.001.a001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PDEs for pricing interest rate derivatives under the new generalized Forward Market Model (FMM)",
+      "snippet": "In this article we derive partial differential equations (PDEs) for pricing interest rate derivatives under the generalized Forward Market Model (FMM) recently presented by A. Lyashenko and F. Mercurio in \\cite{lyashenkoMercurio:Mar2019} to model the dynamics of the Risk Free Rates (RFRs) that are replacing the traditional IBOR rates in the financial industry. Moreover, for the numerical solution of the proposed PDEs formulation, we develop some adaptations of the finite differences methods developed in \\cite{LopezPerezVazquez:sisc} that are very suitable to treat the presence of spatial mixed",
+      "full_text": "In this article we derive partial differential equations (PDEs) for pricing interest rate derivatives under the generalized Forward Market Model (FMM) recently presented by A. Lyashenko and F. Mercurio in \\cite{lyashenkoMercurio:Mar2019} to model the dynamics of the Risk Free Rates (RFRs) that are replacing the traditional IBOR rates in the financial industry. Moreover, for the numerical solution of the proposed PDEs formulation, we develop some adaptations of the finite differences methods developed in \\cite{LopezPerezVazquez:sisc} that are very suitable to treat the presence of spatial mixed derivatives. This work is the first article in the literature where PDE methods are used to value RFR derivatives. Additionally, Monte Carlo-based methods will be designed and the results are compared with those obtained by the numerical solution of PDEs.",
+      "url": "https://arxiv.org/abs/2408.02289v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "J. G. López-Salas",
+        "S. Pérez-Rodríguez",
+        "C. Vázquez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-05",
+      "doi": "10.1016/j.camwa.2024.06.010",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.02289v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Instrument variable detection with graph learning : an application to high dimensional GIS-census data for house pricing",
+      "snippet": "Endogeneity bias and instrument variable validation have always been important topics in statistics and econometrics. In the era of big data, such issues typically combine with dimensionality issues and, hence, require even more attention. In this paper, we merge two well-known tools from machine learning and biostatistics---variable selection algorithms and probablistic graphs---to estimate house prices and the corresponding causal structure using 2010 data on Sydney. The estimation uses a 200-gigabyte ultrahigh dimensional database consisting of local school data, GIS information, census dat",
+      "full_text": "Endogeneity bias and instrument variable validation have always been important topics in statistics and econometrics. In the era of big data, such issues typically combine with dimensionality issues and, hence, require even more attention. In this paper, we merge two well-known tools from machine learning and biostatistics---variable selection algorithms and probablistic graphs---to estimate house prices and the corresponding causal structure using 2010 data on Sydney. The estimation uses a 200-gigabyte ultrahigh dimensional database consisting of local school data, GIS information, census data, house characteristics and other socio-economic records. Using \"big data\", we show that it is possible to perform a data-driven instrument selection efficiently and purge out the invalid instruments. Our approach improves the sparsity of variable selection, stability and robustness in the presence of high dimensionality, complicated causal structures and the consequent multicollinearity, and recovers a sparse and intuitive causal structure. The approach also reveals an efficiency and effectiveness in endogeneity detection, instrument validation, weak instrument pruning and the selection of valid instruments. From the perspective of machine learning, the estimation results both align with and confirms the facts of Sydney house market, the classical economic theories and the previous findings of simultaneous equations modeling. Moreover, the estimation results are consistent with and supported by classical econometric tools such as two-stage least square regression and different instrument tests. All the code may be found at \\url{https://github.com/isaac2math/solar_graph_learning}.",
+      "url": "https://arxiv.org/abs/2007.15769v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ning Xu",
+        "Timothy C. G. Fisher",
+        "Jian Hong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.15769v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploring Drivers of Extreme Housing Prices in Australia",
+      "snippet": "In recent years Australia has observed a growing, unexplained resilience of increasing house price trends. Here, we seek to understand what is driving Australia's indestructible asset using insights from market experts. We construct a differential equation model of house price to develop intuition for its historical behaviour and responsiveness to changes in mortgage rates. Using this model, we identify a point of 'decoupling' between house price and mortgage rate in the system with supply limitations found to be the main driver for this change. From there, modern extreme value techniques are ",
+      "full_text": "In recent years Australia has observed a growing, unexplained resilience of increasing house price trends. Here, we seek to understand what is driving Australia's indestructible asset using insights from market experts. We construct a differential equation model of house price to develop intuition for its historical behaviour and responsiveness to changes in mortgage rates. Using this model, we identify a point of 'decoupling' between house price and mortgage rate in the system with supply limitations found to be the main driver for this change. From there, modern extreme value techniques are implemented on real-world data to investigate how the effectiveness of mortgage rate in moderating extreme house price has changed before and after this historical decoupling. We find that without an increase in the housing supply chain, through either deregulation or reduced competition with government building, an 11\\% increase in mortgage rate will be needed to slow extreme housing costs.",
+      "url": "https://arxiv.org/abs/2604.18605v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Grace Burtenshaw",
+        "Ashley Burtenshaw",
+        "Meagan Carney"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.18605v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pricing and Hedging the No-Negative-Equity Guarantee in Equity-Release Mortgages",
+      "snippet": "We provide a practical superhedging strategy for the pricing and hedging of the No-Negative-Equity-Guarantee (NNEG) found in Equity-Release Mortgages (ERMs), or reverse mortgages, using a discrete-time model. In contrast to many papers on the NNEG and industry practice we work in an incomplete market setting so that deaths and property prices are not independent under most pricing measures. We give theoretical results and numerical illustrations to show that the assumption of market completeness leads to a considerable undervaluation of the NNEG. By introducing an Excess-of-Loss reinsurance as",
+      "full_text": "We provide a practical superhedging strategy for the pricing and hedging of the No-Negative-Equity-Guarantee (NNEG) found in Equity-Release Mortgages (ERMs), or reverse mortgages, using a discrete-time model. In contrast to many papers on the NNEG and industry practice we work in an incomplete market setting so that deaths and property prices are not independent under most pricing measures. We give theoretical results and numerical illustrations to show that the assumption of market completeness leads to a considerable undervaluation of the NNEG. By introducing an Excess-of-Loss reinsurance asset, we show that it is possible to reduce the cost of the superhedge for a portfolio of ERMs with the average cost decreasing rapidly as the number of lives in the portfolio increases. All the hedging assets, with the exception of cash, have a term of one year making the availability of a property hedging asset from over-the-counter derivative providers more realistic. We outline how a practical multi-period ERM pricing and hedging model can be built. Although the prices identified by this model will be higher than prices under the completeness assumption, they are considerably lower than those under the Equivalent Value Test mandated by the UK's Prudential Regulatory Authority.",
+      "url": "https://arxiv.org/abs/2010.02511v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kevin Engelbrecht",
+        "Saul Jacka"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-10-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2010.02511v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pricing Interest Rate Derivatives under Volatility Uncertainty",
+      "snippet": "In this paper, we study the pricing of contracts in fixed income markets under volatility uncertainty in the sense of Knightian uncertainty or model uncertainty. The starting point is an arbitrage-free bond market under volatility uncertainty. The uncertainty about the volatility is modeled by a G-Brownian motion, which drives the forward rate dynamics. The absence of arbitrage is ensured by a drift condition. Such a setting leads to a sublinear pricing measure for additional contracts, which yields either a single price or a range of prices. Similar to the forward measure approach, we define ",
+      "full_text": "In this paper, we study the pricing of contracts in fixed income markets under volatility uncertainty in the sense of Knightian uncertainty or model uncertainty. The starting point is an arbitrage-free bond market under volatility uncertainty. The uncertainty about the volatility is modeled by a G-Brownian motion, which drives the forward rate dynamics. The absence of arbitrage is ensured by a drift condition. Such a setting leads to a sublinear pricing measure for additional contracts, which yields either a single price or a range of prices. Similar to the forward measure approach, we define the forward sublinear expectation to simplify the pricing of cashflows. Under the forward sublinear expectation, we obtain a robust version of the expectations hypothesis, and we show how to price options on forward prices. In addition, we develop pricing methods for contracts consisting of a stream of cashflows, since the nonlinearity of the pricing measure implies that we cannot price a stream of cashflows by pricing each cashflow separately. With these tools, we derive robust pricing formulas for all major interest rate derivatives. The pricing formulas provide a link to the pricing formulas of traditional models without volatility uncertainty and show that volatility uncertainty naturally leads to unspanned stochastic volatility.",
+      "url": "https://arxiv.org/abs/2003.04606v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Julian Hölzermann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.04606v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Forecasting House Prices",
+      "snippet": "This article identifies the factors that drove house prices in 13 advanced countries over the past 35 years. It does so based on Breiman s (2001) random forest model. Shapley values indicate that annual house price growth across countries is explained first and foremost by price momentum, initial valuations (proxied by price to rent ratios) and household credit growth. Partial effects of explanatory variables are also elicited and suggest important non-linearities, for instance as to what concerns the effects of CPI inflation on house price growth. The out-of-sample forecast test reveals that ",
+      "full_text": "This article identifies the factors that drove house prices in 13 advanced countries over the past 35 years. It does so based on Breiman s (2001) random forest model. Shapley values indicate that annual house price growth across countries is explained first and foremost by price momentum, initial valuations (proxied by price to rent ratios) and household credit growth. Partial effects of explanatory variables are also elicited and suggest important non-linearities, for instance as to what concerns the effects of CPI inflation on house price growth. The out-of-sample forecast test reveals that the random forest model delivers 44% lower house price variation root square mean errors (RMSEs) and 45% lower mean absolute errors (MAEs) when compared to an OLS model that uses the same set of 10 pre-determined explanatory variables. Notably, the same model works well for all countries, as the random forest attributes minimal values to country fixed effects.",
+      "url": "https://arxiv.org/abs/2509.21460v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Emanuel Kohlscheen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.21460v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:18:22+0100"
+}

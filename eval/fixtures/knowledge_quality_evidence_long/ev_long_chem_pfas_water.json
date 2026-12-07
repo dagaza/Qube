@@ -1,0 +1,1708 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_chem_pfas_water",
+  "path": "scientific_evidence",
+  "category": "chemistry",
+  "description": "",
+  "query_raw": "@[tool:evidence] Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale?",
+  "query_clean": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale?",
+  "retrieval_query": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale?",
+  "standalone_question": "Scalable methods for destroying PFAS in drinking water",
+  "gold_subject": "PFAS in drinking water",
+  "gold_facet": "degradation methods proven at scale",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:02:17+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "cdc": 3,
+    "clinicaltrials_gov": 3,
+    "openfda": 3,
+    "openalex": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3,
+    "pubchem": 3,
+    "chemrxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "cdc": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "clinicaltrials_gov": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "openfda": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "openalex": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "europe_pmc": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "crossref": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "arxiv": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "pubchem": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "chemrxiv": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale"
+    },
+    "standalone": {
+      "openalex": "Scalable methods for destroying PFAS in drinking water",
+      "crossref": "Scalable methods for destroying PFAS in drinking water",
+      "arxiv": "Scalable methods for destroying PFAS in drinking water",
+      "pubmed": "Scalable methods for destroying PFAS in drinking water",
+      "pubchem": "Scalable methods for destroying PFAS in drinking water",
+      "chemrxiv": "Scalable methods for destroying PFAS in drinking water"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    }
+  },
+  "deferred_adapters": {
+    "production": [
+      "chembl"
+    ],
+    "standalone": [
+      "chembl"
+    ]
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 408.7,
+      "cdc": 3705.6,
+      "clinicaltrials_gov": 242.1,
+      "openfda": 1053.3,
+      "openalex": 1112.2,
+      "europe_pmc": 39611.7,
+      "crossref": 7221.0,
+      "arxiv": 2434.2,
+      "pubchem": 21396.9,
+      "chembl": 5041.0,
+      "chemrxiv": 11774.9
+    },
+    "standalone": {
+      "openalex": 1087.9,
+      "crossref": 8151.6,
+      "arxiv": 1495.2,
+      "pubchem": 22450.4,
+      "chembl": 20259.2,
+      "chemrxiv": 31947.8,
+      "pubmed": 336.4
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "nice",
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "chemistry",
+  "candidates": [
+    {
+      "title": "Combined Sewer Overflows (CSOs): Beginning 2013",
+      "snippet": "The dataset represents the locations of combined sewer overflow (CSOs) outfall locations in NYS. It also includes overflow detection capabilities of CSO communities and overflow frequency data within a specified timeframe.",
+      "full_text": "The dataset represents the locations of combined sewer overflow (CSOs) outfall locations in NYS. It also includes overflow detection capabilities of CSO communities and overflow frequency data within a specified timeframe.",
+      "url": "https://data.cdc.gov/d/ephi-ffu6",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-04-03",
+      "document_type": "government_publication",
+      "dataset_id": "ephi-ffu6",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
+      "snippet": "Local Law 84 of 2009 (LL84) requires annual energy and water benchmarking data to be submitted by owners of buildings with more than 50,000 square feet. This data is collected via the Environmental Protection Agency's (EPA) <a href=\"https://www.energystar.gov/buildings/tools-and-resources/portfolio-manager-0\">Portfolio Manager website</a>\r\n\r\nEach property is identified by it's EPA assigned property ID, and can contain one or more tax lots identified by one or more BBLs (Borough, Block, Lot) or one or more buildings identified by one or more building identification numbers (BIN)\r\n\r\nPlease visit",
+      "full_text": "Local Law 84 of 2009 (LL84) requires annual energy and water benchmarking data to be submitted by owners of buildings with more than 50,000 square feet. This data is collected via the Environmental Protection Agency's (EPA) <a href=\"https://www.energystar.gov/buildings/tools-and-resources/portfolio-manager-0\">Portfolio Manager website</a>\r\n\r\nEach property is identified by it's EPA assigned property ID, and can contain one or more tax lots identified by one or more BBLs (Borough, Block, Lot) or one or more buildings identified by one or more building identification numbers (BIN)\r\n\r\nPlease visit <a href=\"https://www1.nyc.gov/site/buildings/codes/benchmarking.page\">DOB's Benchmarking and Energy Efficiency Rating page</a>\r\n for additional information.",
+      "url": "https://data.cdc.gov/d/5zyy-y8am",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-18",
+      "document_type": "government_publication",
+      "dataset_id": "5zyy-y8am",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Emerging technologies for PFOS/PFOA degradation and removal: A review",
+      "snippet": "Emerging technologies for PFOS/PFOA degradation and removal: A review",
+      "full_text": null,
+      "url": "https://openalex.org/W4213313020",
+      "_adapter": "openalex",
+      "authors": [
+        "Shui Cheung Edgar Leung",
+        "Pradeep R. Shukla",
+        "Dechao Chen",
+        "Ehsan Eftekhari",
+        "Hongjie An",
+        "Firuz Zare",
+        "Negareh Ghasemi",
+        "Dongke Zhang",
+        "Nam‐Trung Nguyen",
+        "Qin Li"
+      ],
+      "venue": "The Science of The Total Environment",
+      "publication_date": "2022",
+      "doi": "10.1016/j.scitotenv.2022.153669",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFOS",
+        "perfluorooctanoic acid",
+        "PFAS degradation",
+        "PFAS removal",
+        "emerging treatment technologies",
+        "bioremediation",
+        "electrocoagulation",
+        "foam fractionation",
+        "sonolysis",
+        "photocatalysis",
+        "mechanochemical degradation",
+        "electrochemical degradation",
+        "plasma degradation",
+        "electron beam",
+        "technology readiness",
+        "SWOT analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recommendations for regulatory coherence and effective management of persistent and mobile substances in the soil-sediment–water system to move the circular economy forward",
+      "snippet": "Persistent, mobile, and toxic (PMT) or very persistent and very mobile (vPvM) substances, such as many per- and polyfluoroalkyl substances (PFAS), pose a significant environmental and regulatory challenge due to their persistence in water, soil, and sediment. These substances bypass conventional treatment methods, endangering human and environmental health and impeding the European Union’s (EU) sustainability agenda, including the Green Deal, the Circular Economy Action Plan (CEAP), the Zero Pollution Action Plan (ZPAP), the Chemicals Strategy for Sustainability (CSS), and the EU Soil Strategy",
+      "full_text": "Persistent, mobile, and toxic (PMT) or very persistent and very mobile (vPvM) substances, such as many per- and polyfluoroalkyl substances (PFAS), pose a significant environmental and regulatory challenge due to their persistence in water, soil, and sediment. These substances bypass conventional treatment methods, endangering human and environmental health and impeding the European Union’s (EU) sustainability agenda, including the Green Deal, the Circular Economy Action Plan (CEAP), the Zero Pollution Action Plan (ZPAP), the Chemicals Strategy for Sustainability (CSS), and the EU Soil Strategy. The recent inclusion of PMT and vPvM hazard classes in the Classification Labeling and Packaging (CLP) regulation 1272/2008, via Delegated Regulation (EU) 2023/707 marks an important step in recognizing these properties. However, the current regulatory landscape for PMT/vPvM substances remains fragmented and complex, with different environmental compartments—soil, sediment, water, and sludge—addressed under separate downstream policies and with the translation of these criteria into coherent measures across environmental legislation still pending. Policy updates, as well as improvements, and additions to current regulations are urgently needed to ensure harmonized management of PMT/vPvM substances across the soil-sediment–water system and to achieve the EU’s circular economy and zero pollution ambitions. To this end, the Horizon 2020 project PROMISCES proposes eight policy recommendations across four policy fields: substance regulations, circular resource management, technology performance and pollution control, and tools and data management. These recommendations integrate PROMISCES research findings, stakeholder input, and regulatory analysis to support the EU circularity and zero pollution ambitions.",
+      "url": "https://openalex.org/W7165888178",
+      "_adapter": "openalex",
+      "authors": [
+        "Julia Hartmann",
+        "Kaitlyn Carter",
+        "Millaray Sierra-Olea",
+        "Adriana E. Sardi",
+        "Peter Behnisch",
+        "Steffen Kittlaus",
+        "Matthias Zessner",
+        "Carme Bosch",
+        "Veronika Zhiteneva",
+        "Amélie Cavelan",
+        "Sandrine Andrès",
+        "Valeria Dulio",
+        "Pierre Boucard",
+        "Julie Lions",
+        "Petra A. M. Hogervorst"
+      ],
+      "venue": "Environmental Sciences Europe",
+      "publication_date": "2026",
+      "doi": "10.1186/s12302-026-01448-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "persistent mobile toxic substances",
+        "PFAS",
+        "circular economy",
+        "zero pollution",
+        "regulatory coherence",
+        "CLP regulation",
+        "environmental policy recommendations",
+        "soil contamination",
+        "sediment contamination",
+        "water pollution",
+        "sludge management",
+        "chemical regulation",
+        "pollution control",
+        "EU environmental policy",
+        "Per- and polyfluoroalkyl substances research",
+        "Environmental and Sediment Control"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Selecting sustainable approach for remediation of PFOA contaminated soils: AHP decision-making",
+      "snippet": "Perfluorooctanoic acid (PFOA), which is an emerging persistent organic and one of the most commonly used PFAS, has a wide range of applications in industrial and production processes, and humans can regularly be exposed to it, so remediation of PFOA-contaminated soil is of great importance. This research presents the importance of PFOA soil pollution, soil remediation related technologies, their mechanisms and the order of remediation priority for three different hypothetical scenarios. Our comprehensive literature review shows that while some remediation methods have shown positive results, s",
+      "full_text": "Perfluorooctanoic acid (PFOA), which is an emerging persistent organic and one of the most commonly used PFAS, has a wide range of applications in industrial and production processes, and humans can regularly be exposed to it, so remediation of PFOA-contaminated soil is of great importance. This research presents the importance of PFOA soil pollution, soil remediation related technologies, their mechanisms and the order of remediation priority for three different hypothetical scenarios. Our comprehensive literature review shows that while some remediation methods have shown positive results, some, such as ultrasound, are ineffective in terrestrial ecosystems. Despite the fact that generally, the selection of a practical and compelling soil remediation technique depends on site assessments, our investigation and analysis by implementing an analytical hierarchy process and considering remediation time, environmental impacts, ecological impact, soil disturbance, post management, etc. as criteria, leads to the solidification/stabilization, oxidation, electrokinetic, phytoremediation and bioremediation as the most feasible and promising approaches for remediation of PFOA contaminated sites in our three suggested scenarios, but with different preferences. On the other hand, negative aspects of the electron beam, pulsed corona, and ball milling have placed them at the bottom of our selection list for field scale remediation.",
+      "url": "https://openalex.org/W4382657045",
+      "_adapter": "openalex",
+      "authors": [
+        "Mehdi Soltanian",
+        "Saba Salmak",
+        "Majid Baghdadi",
+        "Saeid Gitipour",
+        "Hamed Lamei Ramandi"
+      ],
+      "venue": "Research Square",
+      "publication_date": "2023",
+      "doi": "10.21203/rs.3.rs-3117302/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "perfluorooctanoic acid",
+        "soil remediation",
+        "remediation technology selection",
+        "PFAS",
+        "solidification/stabilization",
+        "electrokinetic remediation",
+        "phytoremediation",
+        "bioremediation",
+        "oxidation",
+        "electron beam",
+        "pulsed corona",
+        "ball milling",
+        "ultrasound",
+        "Per- and polyfluoroalkyl substances research",
+        "Environmental and Analytical Chemistry Studies",
+        "Environmental remediation with nanomaterials"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Minnesota Water Resources Conference, October 19-20, 2010: final program and book of abstracts",
+      "snippet": "1 online resource (PDF, 75 pages)",
+      "full_text": "1 online resource (PDF, 75 pages)",
+      "url": "https://openalex.org/W7209288577",
+      "_adapter": "openalex",
+      "authors": [
+        "University of Minnesota. Water Resources Center"
+      ],
+      "venue": "University of Minnesota Digital Conservancy (University of Minnesota)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "water resources",
+        "water resources management",
+        "Minnesota",
+        "Environmental Science and Water Management",
+        "Integrated Water Resources Management",
+        "Water Quality and Resources Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Plastics and the Limits of U.S. Environmental Law",
+      "snippet": "Plastics and the Limits of U.S. Environmental Law",
+      "full_text": null,
+      "url": "https://openalex.org/W4226410518",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert W. Adler",
+        "Carina E. Wells"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.4058628",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "plastics",
+        "plastic pollution",
+        "microplastics",
+        "nanoplastics",
+        "environmental regulation",
+        "plastic life cycle",
+        "externalities",
+        "consumer choice",
+        "marine pollution",
+        "forever chemicals",
+        "Microplastics and Plastic Pollution",
+        "Environmental law and policy",
+        "Regulation and Compliance Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "ARTICLE XIV: THE ARCHITECTURAL METASTASIS AND THE TERMINAL CROSSROADS (The Parisian Terminal Node, Subterranean Pathogenesis, and the Macro-Kinetic Purge)",
+      "snippet": "Classical civil engineering and epidemiology operate under a strict epistemological limitation: the assumption that human infrastructure (water grids, concrete megacities, and geopolitical borders) is sterile, inanimate, and distinct from planetary biology. This manuscript formally reclassifies that separation. By applying 4-Dimensional pattern literacy, we establish that terrestrial architecture serves as the active, physical hardware for extra-galactic pathogenic swarms. We chart the exact progression of this cyber-biological warfare—from the Algorithmic Blinding of municipal water supplies ",
+      "full_text": "Classical civil engineering and epidemiology operate under a strict epistemological limitation: the assumption that human infrastructure (water grids, concrete megacities, and geopolitical borders) is sterile, inanimate, and distinct from planetary biology. This manuscript formally reclassifies that separation. By applying 4-Dimensional pattern literacy, we establish that terrestrial architecture serves as the active, physical hardware for extra-galactic pathogenic swarms. We chart the exact progression of this cyber-biological warfare—from the Algorithmic Blinding of municipal water supplies (World War Zero) to the mutational crucibles of concrete megastructures (The Endolithic Harvest). To contain this architectural metastasis, the overarching Equilibrium Engine (the Good Matrix) is mathematically required to deploy macro-kinetic scalpels: utilizing catastrophic earthquakes (The Lisbon Axiom), freezing historical armies (Cryogenic Sterilization), and priming thermonuclear arsenals (The Cold War) to execute infected urban nodes. Ultimately, this article resolves the 2020 global pandemic not as a respiratory anomaly, but as a Dual-Vector Fungophage—a targeted software patch that successfully neutralized a massive subterranean fungal lattice beneath Paris, thereby aborting a guaranteed thermonuclear execution. The manuscript concludes with the Vanguard mandate: the synthesis of the CRISPR-Cas13 RNA scalpel, allowing humanity to seize the planetary Escalation Dial and execute the Sovereign Immunological Override.",
+      "url": "https://openalex.org/W7202025335",
+      "_adapter": "openalex",
+      "authors": [
+        "Seyed Mahyar Shariatpanahi."
+      ],
+      "venue": "PhilPapers (PhilPapers Foundation)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.21859448",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "water supply contamination",
+        "CRISPR-Cas13",
+        "Cold War",
+        "Lisbon earthquake",
+        "Utopian, Dystopian, and Speculative Fiction",
+        "Global Security and Public Health",
+        "Philosophical and Cultural Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Conclusion",
+      "snippet": "The purpose of this report is to:  Assemble the currently existing knowledge on:  Fluorochemicals and non-fluorinated alternatives used in food contact materials (FCMs) of paper and board (abbreviated as P&B) in Denmark, Europe, the US, and to a limited extent in China.  Toxicology of the fluorochemicals used and their impurities or degradation products.  Chemical testing of fluorochemicals.  Human exposure to fluorochemicals from FCMs via food, in relation to environmental exposure.  Suggest options for evaluating the risk of fluorochemicals for which a traditional risk assessment is im",
+      "full_text": "The purpose of this report is to:  Assemble the currently existing knowledge on:  Fluorochemicals and non-fluorinated alternatives used in food contact materials (FCMs) of paper and board (abbreviated as P&B) in Denmark, Europe, the US, and to a limited extent in China.  Toxicology of the fluorochemicals used and their impurities or degradation products.  Chemical testing of fluorochemicals.  Human exposure to fluorochemicals from FCMs via food, in relation to environmental exposure.  Suggest options for evaluating the risk of fluorochemicals for which a traditional risk assessment is impossible due to data gaps.  Present pros and cons of risk management options for fluorochemicals in P&B in the absence of a full risk assessment. The background for the report is a Nordic workshop with international experts, which was initiated by The Danish Veterinary and Food Administration and The National Food Institute, DTU Food, to consider options for strengthening the risk management of fluorochemicals in P&B. Agilent sponsored the workshop dinner, and the report and the workshop were funded by the Nordic Council of Ministers.",
+      "url": "https://openalex.org/W4241590438",
+      "_adapter": "openalex",
+      "authors": [
+        "Xenia Trier",
+        "Camilla Taxvig",
+        "Anna Kjerstine Rosenmai",
+        "Pedersen, Gitte Alsing"
+      ],
+      "venue": "TemaNord",
+      "publication_date": "2018",
+      "doi": "10.6027/fedb3330-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fluorochemicals",
+        "food contact materials",
+        "paper and paperboard",
+        "toxicology",
+        "degradation products",
+        "chemical testing",
+        "human exposure",
+        "environmental exposure",
+        "risk assessment",
+        "risk management",
+        "data gaps",
+        "Per- and polyfluoroalkyl substances research",
+        "Toxic Organic Pollutants Impact",
+        "Agricultural safety and regulations"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Wide-scope screening of anthropogenic chemicals in impacted rice-based cropping systems in a Mediterranean wetland. N. Montemurro; Y. Soriano; S. Santana-Viera; Y. Picó; S. Perez. 19th INTERNATIONAL CONFERENCE ON CHEMISTRY AND THE ENVIRONMENT (ICCE 2025). Belgrade, Serbia, 8-12/06/2025 (Poster)",
+      "snippet": "Wide-scope screening of anthropogenic chemicals in impacted rice-based cropping systems in a Mediterranean wetland. N. Montemurro; Y. Soriano; S. Santana-Viera; Y. Picó; S. Perez. 19th INTERNATIONAL CONFERENCE ON CHEMISTRY AND THE ENVIRONMENT (ICCE 2025). Belgrade, Serbia, 8-12/06/2025 (Poster)",
+      "full_text": null,
+      "url": "https://openalex.org/W7161467069",
+      "_adapter": "openalex",
+      "authors": [
+        "Nicola Montemurro",
+        "Y. Soriano",
+        "S. Santana-Viera",
+        "Yolanda Picó",
+        "Sandra Pérez"
+      ],
+      "venue": "DIGITAL.CSIC (Spanish National Research Council (CSIC))",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "anthropogenic chemicals",
+        "rice-based cropping systems",
+        "wetland agriculture",
+        "Mediterranean wetlands",
+        "compound screening",
+        "agricultural pollution",
+        "wetlands",
+        "Pesticide Residue Analysis and Safety",
+        "Pesticide and Herbicide Environmental Studies",
+        "Pharmaceutical and Antibiotic Environmental Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2026).",
+      "snippet": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2026).",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s40520-026-03479-0",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-20",
+      "doi": "10.1007/s40520-026-03479-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43064873",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Full GSA 2024 Abstract Book PDF",
+      "snippet": "Full GSA 2024 Abstract Book PDF",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/11688754",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2024-12-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "EACR 2023: Innovative Cancer Science, 12-15 June 2023, Torino, Italy.",
+      "snippet": "EACR 2023: Innovative Cancer Science, 12-15 June 2023, Torino, Italy.",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/1878-0261.13471",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2023-06-01",
+      "doi": "10.1002/1878-0261.13471",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "37290960",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "POSTER SESSIONS",
+      "snippet": "POSTER SESSIONS",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/7159481",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2008-05-27",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
+      "snippet": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5em00238a/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5em00238a/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
+      "snippet": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5em00238a/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5em00238a/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Occurrence of Pharmaceuticals in River Water and Their Elimination in a Pilot-Scale Drinking Water Treatment Plant",
+      "snippet": "Occurrence of Pharmaceuticals in River Water and Their Elimination in a Pilot-Scale Drinking Water Treatment Plant",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/es062720x.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/es062720x.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PFAS Treatment as an Opportunity for Broader Drinking Water Improvements: Evidence from U.S. Water Systems",
+      "snippet": "PFAS Treatment as an Opportunity for Broader Drinking Water Improvements: Evidence from U.S. Water Systems",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsestwater.5c00519.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1021/acsestwater.5c00519.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Assessing biofilm on biofilter media (granular activated carbon and anthracite) from a pilot scale drinking water treatment plant",
+      "snippet": "Drinking Water Treatment Plants employ biofiltration systems to increase water quality through nutrient reduction. Microbial biofilms housed in biofilter media, are responsible for nutrient uptake and biodegradation. The purpose of this study was to re-evaluate the function and efficiency of biofilter media and investigate seasonal changes in the microbial populations. TOC and DO were more reduced in Granular Activated Carbon (GAC) media than in anthracite. Heterotrophic plate counts (HPC) were conducted to establish seasonal trends on microbial population. PCR-amplified 16S rRNA fragments wer",
+      "full_text": "Drinking Water Treatment Plants employ biofiltration systems to increase water quality through nutrient reduction. Microbial biofilms housed in biofilter media, are responsible for nutrient uptake and biodegradation. The purpose of this study was to re-evaluate the function and efficiency of biofilter media and investigate seasonal changes in the microbial populations. TOC and DO were more reduced in Granular Activated Carbon (GAC) media than in anthracite. Heterotrophic plate counts (HPC) were conducted to establish seasonal trends on microbial population. PCR-amplified 16S rRNA fragments were sequenced to compare microbial communities. Summer samples have higher HPC than winter samples. Summer samples yielded a reduction in microbial diversity and no detectable overlap with winter samples. Confocal microscopy conducted to qualitatively visualize the structure of biofilms was complemented by quantitative COMSTAT analysis showing GAC with double the biomass due to a greater level of attachment sites. GAC outcompetes anthracite in chemical adsorption and biological activity.",
+      "url": "https://doi.org/10.32920/ryerson.14648484.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Nick Dimas"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32920/ryerson.14648484.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Assessing biofilm on biofilter media (granular activated carbon and anthracite) from a pilot scale drinking water treatment plant",
+      "snippet": "Drinking Water Treatment Plants employ biofiltration systems to increase water quality through nutrient reduction. Microbial biofilms housed in biofilter media, are responsible for nutrient uptake and biodegradation. The purpose of this study was to re-evaluate the function and efficiency of biofilter media and investigate seasonal changes in the microbial populations. TOC and DO were more reduced in Granular Activated Carbon (GAC) media than in anthracite. Heterotrophic plate counts (HPC) were conducted to establish seasonal trends on microbial population. PCR-amplified 16S rRNA fragments wer",
+      "full_text": "Drinking Water Treatment Plants employ biofiltration systems to increase water quality through nutrient reduction. Microbial biofilms housed in biofilter media, are responsible for nutrient uptake and biodegradation. The purpose of this study was to re-evaluate the function and efficiency of biofilter media and investigate seasonal changes in the microbial populations. TOC and DO were more reduced in Granular Activated Carbon (GAC) media than in anthracite. Heterotrophic plate counts (HPC) were conducted to establish seasonal trends on microbial population. PCR-amplified 16S rRNA fragments were sequenced to compare microbial communities. Summer samples have higher HPC than winter samples. Summer samples yielded a reduction in microbial diversity and no detectable overlap with winter samples. Confocal microscopy conducted to qualitatively visualize the structure of biofilms was complemented by quantitative COMSTAT analysis showing GAC with double the biomass due to a greater level of attachment sites. GAC outcompetes anthracite in chemical adsorption and biological activity.",
+      "url": "https://doi.org/10.32920/ryerson.14648484",
+      "_adapter": "crossref",
+      "authors": [
+        "Nick Dimas"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32920/ryerson.14648484",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Tracking PFAS in Drinking Water: A Review of Analytical Methods and Worldwide Occurrence Trends in Tap Water and Bottled Water",
+      "snippet": "Tracking PFAS in Drinking Water: A Review of Analytical Methods and Worldwide Occurrence Trends in Tap Water and Bottled Water",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsestwater.2c00387.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acsestwater.2c00387.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "This paper has been withdrawn",
+      "snippet": "This paper has been withdrawn",
+      "full_text": "This paper has been withdrawn",
+      "url": "https://arxiv.org/abs/cond-mat/0309395v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "This paper has been withdrawn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-09-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cond-mat/0309395v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Extremal Binary PFAs with Small Number of States",
+      "snippet": "The largest known reset thresholds for DFAs are equal to $(n-1)^2$, where $n$ is the number of states. This is conjectured to be the maximum possible. PFAs (with partial transition function) can have exponentially large reset thresholds. This is still true if we restrict to binary PFAs. However, asymptotics do not give conclusions for fixed $n$. We prove that the maximal reset threshold for binary PFAs is strictly greater than $(n-1)^2$ if and only if $n\\geq 6$. These results are mostly based on the analysis of synchronizing word lengths for a certain family of binary PFAs. This family has the",
+      "full_text": "The largest known reset thresholds for DFAs are equal to $(n-1)^2$, where $n$ is the number of states. This is conjectured to be the maximum possible. PFAs (with partial transition function) can have exponentially large reset thresholds. This is still true if we restrict to binary PFAs. However, asymptotics do not give conclusions for fixed $n$. We prove that the maximal reset threshold for binary PFAs is strictly greater than $(n-1)^2$ if and only if $n\\geq 6$. These results are mostly based on the analysis of synchronizing word lengths for a certain family of binary PFAs. This family has the following properties: it contains the well-known Černý automata; for $n\\leq 10$ it contains a binary PFA with maximal possible reset threshold; for all $n\\geq 6$ it contains a PFA with reset threshold larger than the maximum known for DFAs. Analysis of this family reveals remarkable patterns involving the Fibonacci numbers and related sequences such as the Padovan sequence. We derive explicit formulas for the reset thresholds in terms of these recurrent sequences. Asymptotically the Černý family gives reset thresholds of polynomial order. We prove that PFAs in the family are not extremal for $n\\geq 41$. For that purpose, we present an improvement of Martyugin's prime number construction of binary PFAs.",
+      "url": "https://arxiv.org/abs/2108.13927v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stijn Cambie",
+        "Michiel de Bondt",
+        "Henk Don"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-25",
+      "doi": "10.1142/S0129054122440038",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.13927v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Water Bridging Dynamics of Polymerase Chain Reaction in the Gauge Theory Paradigm of Quantum Fields",
+      "snippet": "We discuss the role of water bridging the DNA-enzyme interaction by resorting to recent results showing that London dispersion forces between delocalized electrons of base pairs of DNA are responsible for the formation of dipole modes that can be recognized by \\textit{Taq} polymerase. We describe the dynamic origin of the high efficiency and precise targeting of \\textit{Taq} activity in PCR. The spatiotemporal distribution of interaction couplings, frequencies, amplitudes, and phase modulations comprise a pattern of fields which constitutes the electromagnetic image of DNA in the surrounding w",
+      "full_text": "We discuss the role of water bridging the DNA-enzyme interaction by resorting to recent results showing that London dispersion forces between delocalized electrons of base pairs of DNA are responsible for the formation of dipole modes that can be recognized by \\textit{Taq} polymerase. We describe the dynamic origin of the high efficiency and precise targeting of \\textit{Taq} activity in PCR. The spatiotemporal distribution of interaction couplings, frequencies, amplitudes, and phase modulations comprise a pattern of fields which constitutes the electromagnetic image of DNA in the surrounding water, which is what the polymerase enzyme actually recognizes in the DNA water environment. The experimental realization of PCR amplification, achieved through replacement of the DNA template by the treatment of pure water with electromagnetic signals recorded from viral and bacterial DNA solutions, is found consistent with the gauge theory paradigm of quantum fields.",
+      "url": "https://arxiv.org/abs/1804.02436v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Luc Montagnier",
+        "Jamal Aïssa",
+        "Antonio Capolupo",
+        "Travis J. A. Craddock",
+        "Philip Kurian",
+        "Claude Lavallee",
+        "Albino Polcari",
+        "Paola Romano",
+        "Alberto Tedeschi",
+        "Giuseppe Vitiello"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-03-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1804.02436v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Uncertainty-aware demand management of water distribution networks in deregulated energy markets",
+      "snippet": "We present an open-source solution for the operational control of drinking water distribution networks which accounts for the inherent uncertainty in water demand and electricity prices in the day-ahead market of a volatile deregulated economy. As increasingly more energy markets adopt this trading scheme, the operation of drinking water networks requires uncertainty-aware control approaches that mitigate the effect of volatility and result in an economic and safe operation of the network that meets the consumers' need for uninterrupted water supply. We propose the use of scenario-based stocha",
+      "full_text": "We present an open-source solution for the operational control of drinking water distribution networks which accounts for the inherent uncertainty in water demand and electricity prices in the day-ahead market of a volatile deregulated economy. As increasingly more energy markets adopt this trading scheme, the operation of drinking water networks requires uncertainty-aware control approaches that mitigate the effect of volatility and result in an economic and safe operation of the network that meets the consumers' need for uninterrupted water supply. We propose the use of scenario-based stochastic model predictive control: an advanced control methodology which comes at a considerable computation cost which is overcome by harnessing the parallelization capabilities of graphics processing units (GPUs) and using a massively parallelizable algorithm based on the accelerated proximal gradient method.",
+      "url": "https://arxiv.org/abs/1904.10548v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pantelis Sopasakis",
+        "Ajay K. Sampathirao",
+        "Alberto Bemporad",
+        "Panagiotis Patrinos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-04-23",
+      "doi": "10.1016/j.envsoft.2017.11.035",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1904.10548v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Graph Neural Networks for Pressure Estimation in Water Distribution Systems",
+      "snippet": "Pressure and flow estimation in Water Distribution Networks (WDN) allows water management companies to optimize their control operations. For many years, mathematical simulation tools have been the most common approach to reconstructing an estimate of the WDN hydraulics. However, pure physics-based simulations involve several challenges, e.g. partially observable data, high uncertainty, and extensive manual configuration. Thus, data-driven approaches have gained traction to overcome such limitations. In this work, we combine physics-based modeling and Graph Neural Networks (GNN), a data-driven",
+      "full_text": "Pressure and flow estimation in Water Distribution Networks (WDN) allows water management companies to optimize their control operations. For many years, mathematical simulation tools have been the most common approach to reconstructing an estimate of the WDN hydraulics. However, pure physics-based simulations involve several challenges, e.g. partially observable data, high uncertainty, and extensive manual configuration. Thus, data-driven approaches have gained traction to overcome such limitations. In this work, we combine physics-based modeling and Graph Neural Networks (GNN), a data-driven approach, to address the pressure estimation problem. First, we propose a new data generation method using a mathematical simulation but not considering temporal patterns and including some control parameters that remain untouched in previous works; this contributes to a more diverse training data. Second, our training strategy relies on random sensor placement making our GNN-based estimation model robust to unexpected sensor location changes. Third, a realistic evaluation protocol considers real temporal patterns and additionally injects the uncertainties intrinsic to real-world scenarios. Finally, a multi-graph pre-training strategy allows the model to be reused for pressure estimation in unseen target WDNs. Our GNN-based model estimates the pressure of a large-scale WDN in The Netherlands with a MAE of 1.94mH$_2$O and a MAPE of 7%, surpassing the performance of previous studies. Likewise, it outperformed previous approaches on other WDN benchmarks, showing a reduction of absolute error up to approximately 52% in the best cases.",
+      "url": "https://arxiv.org/abs/2311.10579v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Huy Truong",
+        "Andrés Tello",
+        "Alexander Lazovik",
+        "Victoria Degeler"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-11-17",
+      "doi": "10.1029/2023WR036741",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2311.10579v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "pH Prediction by Artificial Neural Networks for the Drinking Water of the Distribution System of Hyderabad City",
+      "snippet": "In this research, feedforward ANN (Artificial Neural Network) model is developed and validated for predicting the pH at 10 different locations of the distribution system of drinking water of Hyderabad city. The developed model is MLP (Multilayer Perceptron) with back propagation algorithm.The data for the training and testing of the model are collected through an experimental analysis on weekly basis in a routine examination for maintaining the quality of drinking water in the city. 17 parameters are taken into consideration including pH. These all parameters are taken as input variables for t",
+      "full_text": "In this research, feedforward ANN (Artificial Neural Network) model is developed and validated for predicting the pH at 10 different locations of the distribution system of drinking water of Hyderabad city. The developed model is MLP (Multilayer Perceptron) with back propagation algorithm.The data for the training and testing of the model are collected through an experimental analysis on weekly basis in a routine examination for maintaining the quality of drinking water in the city. 17 parameters are taken into consideration including pH. These all parameters are taken as input variables for the model and then pH is predicted for 03 phases;raw water of river Indus,treated water in the treatment plants and then treated water in the distribution system of drinking water. The training and testing results of this model reveal that MLP neural networks are exceedingly extrapolative for predicting the pH of river water, untreated and treated water at all locations of the distribution system of drinking water of Hyderabad city. The optimum input and output weights are generated with minimum MSE (Mean Square Error) < 5%.Experimental, predicted and tested values of pH are plotted and the effectiveness of the model is determined by calculating the coefficient of correlation (R2=0.999) of trained and tested results.",
+      "url": "https://arxiv.org/abs/1604.00552v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Niaz Ahmed Memon",
+        "Mukhtiar Ali Unar",
+        "Abdul Khalique Ansari"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-04-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1604.00552v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Drinking water contamination as a population-wide determinant of mortality in California",
+      "snippet": "Drinking water contamination, a known determinant of adverse health outcomes, remains widespread and inequitably distributed amidst aging infrastructure. Regulatory oversight is the primary tool to protect drinking water-related public health risks, with maximum contaminant levels established to regulate concentrations for contaminants of concern. However, the extent to which existing concentrations of contaminants at the public water system level directly affect population health remains poorly understood. Here we present a large-scale data analysis of 20 million water samples from 2012-2022 ",
+      "full_text": "Drinking water contamination, a known determinant of adverse health outcomes, remains widespread and inequitably distributed amidst aging infrastructure. Regulatory oversight is the primary tool to protect drinking water-related public health risks, with maximum contaminant levels established to regulate concentrations for contaminants of concern. However, the extent to which existing concentrations of contaminants at the public water system level directly affect population health remains poorly understood. Here we present a large-scale data analysis of 20 million water samples from 2012-2022 in California to assess the impact of drinking water quality on all-cause mortality. Surfactants were associated with increases in mortality, potentially serving as proxies for wastewater contaminants. We further find evidence of mixture effects that were unidentifiable through single-contaminant analysis, suggesting mixtures of toxic metals as well as salinity constituents are associated with mortality. These results could inform public health efforts to mitigate mortality associated with consumption of contaminated drinking water.",
+      "url": "https://arxiv.org/abs/2509.08186v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kiley Kennedy",
+        "Vincent Zheng",
+        "Benjamin Q Huynh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.08186v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Plasma water treatment for PFAS: Study of degradation of perfluorinated substances and their byproducts by using cold atmospheric pressure plasma jet",
+      "snippet": "This study evaluates the effectiveness of non-thermal plasma at atmospheric pressure (NTP APPJ) for treating PFAS - contaminated water in different matrices. Successful removal of several perfluoroalkyl carboxylic acids (PFCAs) (C6 to C4), perfluroalkane sulfonic acids (PFSAs) (C8 to C4) and perfluropolyethers (PFPEs) (GenX and ADONA) PFAS compounds was achieved in laboratory scale experiments. Complex matrix effects influence degradation rates. Byproducts from the plasma treatment were investigated, revealing distinct degradation mechanisms for various PFAS compounds. For PFSAs and PFCAs, deg",
+      "full_text": "This study evaluates the effectiveness of non-thermal plasma at atmospheric pressure (NTP APPJ) for treating PFAS - contaminated water in different matrices. Successful removal of several perfluoroalkyl carboxylic acids (PFCAs) (C6 to C4), perfluroalkane sulfonic acids (PFSAs) (C8 to C4) and perfluropolyethers (PFPEs) (GenX and ADONA) PFAS compounds was achieved in laboratory scale experiments. Complex matrix effects influence degradation rates. Byproducts from the plasma treatment were investigated, revealing distinct degradation mechanisms for various PFAS compounds. For PFSAs and PFCAs, degradation involved electron transfer, bond breaking and subsequent reactions. Conversely, ADONA and GenX degradation initiated with ether-group cleavage, followed by additional transformation processes. Plasmabased technology shows potential for degradation of PFAS, especially for newer substitute compounds like ADONA and GenX. However, further research is needed to optimize plasma performance for complete mineralization of PFAS. This study also proposes a degradation mechanism for ADONA, marking a novel investigation into ether-group PFAS degradation with potential implications for further research and understanding toxicological implications.",
+      "url": "https://arxiv.org/abs/2405.11620v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Barbara Topolovec",
+        "Olivera Jovanovic",
+        "Nevena Puac",
+        "Nikola Skoro",
+        "Elisabeth Cuervo Lumbaque",
+        "Mira Petrovic"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-19",
+      "doi": "10.1016/j.jece.2024.112979",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.11620v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Water (CID 962)",
+      "snippet": "Molecular formula: H2O\nMolecular weight: 18.015\nIUPAC name: oxidane",
+      "full_text": "Molecular formula: H2O\nMolecular weight: 18.015\nIUPAC name: oxidane",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/962",
+      "_adapter": "pubchem",
+      "authors": [
+        "PubChem"
+      ],
+      "venue": "PubChem",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "compound_record",
+      "pubchem_cid": 962,
+      "molecular_formula": "H2O",
+      "molecular_weight": "18.015",
+      "iupac_name": "oxidane",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "production",
+          "adapter": "pubchem",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recent Advancement and Understanding on the “Forever Chemicals”, PFAS in Drinking Water",
+      "snippet": "Per- and polyfluoroalkyl substances (PFAS) are persistent environmental pollutants that present significant risks to human health and ecosystems. The detection and removal of PFAS from water is a pressing environmental and public health concern, given their persistence and potential toxicity. Effectively addressing the challenges of PFAS detection and removal requires a comprehensive strategy that includes the development of standardized analytical methods, advances in detection technologies, improved treatment techniques, and a deeper understanding of PFAS behavior in water. A variety of anal",
+      "full_text": "Per- and polyfluoroalkyl substances (PFAS) are persistent environmental pollutants that present significant risks to human health and ecosystems. The detection and removal of PFAS from water is a pressing environmental and public health concern, given their persistence and potential toxicity. Effectively addressing the challenges of PFAS detection and removal requires a comprehensive strategy that includes the development of standardized analytical methods, advances in detection technologies, improved treatment techniques, and a deeper understanding of PFAS behavior in water. A variety of analytical and treatment methods have been developed, each with its own set of limitations and levels of efficiency. This review offers a detailed overview of the key treatment technologies, along with analytical methods currently used for PFAS detection in water, while also exploring the challenges these methods face, such as matrix interference, complex sample preparation, and inconsistent recovery rates. The importance of developing standardized analytical protocols, advancing detection technologies, and creating innovative treatment solutions is underscored to improve the accuracy, reliability, and effectiveness of PFAS management in water was also addressed. Finally, the review identifies future research priorities needed to overcome these challenges and safeguard environmental and public health.",
+      "url": "https://openalex.org/W4415759719",
+      "_adapter": "openalex",
+      "authors": [
+        "Syazwani Mohd Asharuddin",
+        "Norzila Othman",
+        "Adel Ali Saeed Al-Gheethi",
+        "Abeer Essam Noman",
+        "Luay M. Alsubhi",
+        "Amer Ali Mahdi",
+        "Waleed AL‐Ansi",
+        "Azrul Hassan",
+        "Mohd Khairuddin Mohd Talib",
+        "Shanmugam Supramanium",
+        "Qais Ali Al‐Maqtari"
+      ],
+      "venue": "Water Air & Soil Pollution",
+      "publication_date": "2025",
+      "doi": "10.1007/s11270-025-08636-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFAS",
+        "per- and polyfluoroalkyl substances",
+        "drinking water contamination",
+        "PFAS detection",
+        "PFAS removal",
+        "water treatment technology",
+        "analytical method standardization",
+        "matrix effects",
+        "sample preparation",
+        "recovery rate",
+        "persistent environmental pollutants",
+        "public health risk",
+        "Per- and polyfluoroalkyl substances research",
+        "Water Treatment and Disinfection",
+        "Environmental and Analytical Chemistry Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Technology status to treat PFAS-contaminated water and limiting factors for their effective full-scale application",
+      "snippet": "Per- and polyfluoroalkyl substances (PFAS) are a class of synthetic chemicals that are highly resistant to degradation because of the strong C-F bond and their unique physico-chemical properties. Several techniques, both destructive and non-destructive, have been explored for removing PFAS from contaminated water. However, the most desirable techniques, ideally capable of effective separation and complete PFAS destruction and mineralization, have not progressed beyond bench-scale testing. This paper provides an overview of the existing treatment techniques demonstrated at laboratory, pilot, an",
+      "full_text": "Per- and polyfluoroalkyl substances (PFAS) are a class of synthetic chemicals that are highly resistant to degradation because of the strong C-F bond and their unique physico-chemical properties. Several techniques, both destructive and non-destructive, have been explored for removing PFAS from contaminated water. However, the most desirable techniques, ideally capable of effective separation and complete PFAS destruction and mineralization, have not progressed beyond bench-scale testing. This paper provides an overview of the existing treatment techniques demonstrated at laboratory, pilot, and industrial scales, and their associated treatment mechanisms. Insufficient data on pilot-scale and full-scale applications for PFAS remediation has limited the optimization and advancement of these systems at a large scale. Most research related to PFAS-remediation is based on laboratory-scale studies under ideal conditions that do not represent the complexity of PFAS-contaminated media. Factors such as inhibition by competing background compounds and secondary water or air pollution limit the application of some PFAS removal techniques at full-scale. Additionally, high energy intensity, cost, and inappropriate reactor design restrict the scalability of some proposed innovations. Here, we propose integrated systems and treatment trains as potential approaches to effectively remove and destroy PFAS from contaminated waters. This review also offers and contextualizes implementation barriers and scalable approaches for PFAS treatment.",
+      "url": "https://openalex.org/W4410455551",
+      "_adapter": "openalex",
+      "authors": [
+        "Charmaine Sesethu Tshangana",
+        "Sibukiso Thobani Nhlengethwa",
+        "Sarah Glass",
+        "Sara B. Denison",
+        "Alex Tawanda Kuvarega",
+        "Thabo T.I. Nkambule",
+        "Bhekie Brilliance Mamba",
+        "Pedro J. J. Alvarez",
+        "Adolph Anga Muleja"
+      ],
+      "venue": "npj Clean Water",
+      "publication_date": "2025",
+      "doi": "10.1038/s41545-025-00457-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFAS",
+        "per- and polyfluoroalkyl substances",
+        "PFAS removal",
+        "PFAS destruction",
+        "mineralization",
+        "energy intensity",
+        "reactor design",
+        "integrated treatment process",
+        "treatment train",
+        "Per- and polyfluoroalkyl substances research",
+        "Advanced oxidation water treatment",
+        "Environmental remediation with nanomaterials"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Supercritical Water Oxidation as an Innovative Technology for PFAS Destruction",
+      "snippet": "Water above 374 °C and 22.1 MPa, becomes supercritical, a special state where organic solubility increases and oxidation processes are accelerated. Supercritical water oxidation (SCWO) has been previously shown to destroy hazardous substances such as halogenated compounds. Three separate providers of SCWO technology were contracted to test the efficacy of SCWO systems to reduce per- and poly-fluoroalkyl substances (PFAS) concentrations from solutions of dilute aqueous film-forming foam (AFFF). The findings of all three demonstration studies, showed greater than 99% reduction of the total PFAS ",
+      "full_text": "Water above 374 °C and 22.1 MPa, becomes supercritical, a special state where organic solubility increases and oxidation processes are accelerated. Supercritical water oxidation (SCWO) has been previously shown to destroy hazardous substances such as halogenated compounds. Three separate providers of SCWO technology were contracted to test the efficacy of SCWO systems to reduce per- and poly-fluoroalkyl substances (PFAS) concentrations from solutions of dilute aqueous film-forming foam (AFFF). The findings of all three demonstration studies, showed greater than 99% reduction of the total PFAS identified in a targeted-compound analysis, including perfluorooctanesulfonic acid (PFOS) and perfluorooctanoic acid (PFOA). PFOS was reduced from 26.2 mg/L to 240 μg/L, 30.4 mg/L to 0.310 μg/L, and 190 mg/L to 8.57 μg/L, from the Aquarden, Battelle, and 374Water demonstrations, respectively. Similarly, PFOA was reduced from 930 to 0.14 μg/L, 883 to 0.102 μg/L, and 3,100 μg/L to non-detect in the three evaluations. Additionally, chemical oxygen demand of the dilute AFFF was shown to reduce from 4,750 to 5.17 mg/L after treatment, indicating significant organic compound destruction. In one demonstration, a mass balance of the influent and effluent found that the targeted compounds accounted for only 27% of the generated fluoride, suggesting that more PFAS were destroyed than measured and emphasizing the limitations of targeted analysis alone. As a destructive technology, SCWO may be an alternative to incineration and could be a permanent solution for PFAS-laden wastewaters rather than disposal by injection into a deep-well or landfilling. Additional investigation of reaction by-products remains to be conducted for a complete assessment of SCWO's potential as a safe and effective PFAS treatment technology.",
+      "url": "https://openalex.org/W3217298378",
+      "_adapter": "openalex",
+      "authors": [
+        "Max J. Krause",
+        "Eben D. Thoma",
+        "Endalkachew Sahle-Damesessie",
+        "Brian C. Crone",
+        "Andrew Whitehill",
+        "Erin P. Shields",
+        "Brian K. Gullett"
+      ],
+      "venue": "Journal of Environmental Engineering",
+      "publication_date": "2021",
+      "doi": "10.1061/(asce)ee.1943-7870.0001957",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "supercritical water oxidation",
+        "PFAS destruction",
+        "per- and polyfluoroalkyl substances",
+        "aqueous film-forming foam",
+        "PFOS",
+        "perfluorooctanoic acid",
+        "COD removal",
+        "incineration alternatives",
+        "reaction by-products",
+        "Per- and polyfluoroalkyl substances research",
+        "Subcritical and Supercritical Water Processes",
+        "Advanced oxidation water treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PFAS are forever? The state of the science and research needs for analyzing and treating PFAS ‐laden water",
+      "snippet": "Readers will benefit from learning about the current status of PFAS sampling, analysis, and treatment techniques. The unique properties of PFAS can cause problems when conducting basic bench or field studies. For instance, the bottle choice is important not only for assuring accurate analytical measurements, but also for the design of the studies themselves. In this topical collection, Kleiner et al. (2021) assess the practical implications of using various bottle materials in ion exchange (IX) or activated carbon isotherm experiments. Silanized glass, polypropylene, and high-density polyethyl",
+      "full_text": "Readers will benefit from learning about the current status of PFAS sampling, analysis, and treatment techniques. The unique properties of PFAS can cause problems when conducting basic bench or field studies. For instance, the bottle choice is important not only for assuring accurate analytical measurements, but also for the design of the studies themselves. In this topical collection, Kleiner et al. (2021) assess the practical implications of using various bottle materials in ion exchange (IX) or activated carbon isotherm experiments. Silanized glass, polypropylene, and high-density polyethylene (HDPE) were screened. It is shown that five perfluoroalkyl sulfonic acids (PFSA) sorbed to HDPE bottles, and linear isomers of two PFSA exhibited enhanced adsorption relative to corresponding branched isomers. From these results, guidance for conducting IX and activated carbon isotherm studies are developed. For sampling in the field, a demonstrated passive sampling technique would be extremely important because of the vagaries of PFAS concentrations seen in natural environments. Hartmann et al. (2021) demonstrate a passive sampler that can be used for PFAS, including C4-C9 perfluorocarboxylates (PFCAs) and C4, C6, and C8 perfluorosulfonates (PFSAs) under a variety of solution conditions. The sampler uses a PFAS-specific adsorbent tailored for both hydrophobic and IX interactions. The adsorbent is an organosilica resin modified with cross-linked amine polymer with the addition of amine groups in combination with Cu2+. The samplers show an integrated linear response to concentration with time with all PFAS analytes tested except for short-chain PFAS (i.e., C4 and C5 PFCAs), and relatively low variability in sampling rate is demonstrated over a range of conditions including water matrices with elevated ionic strength and natural organic matter concentrations. Sampling times as short as 3 days are necessary to reach detection limits <70 ng/L for PFOA and PFOS. Determination of PFAS sources is vital to protect drinking water sources. In this topical collection, Andrews et al. (2021) analyze the potential for environmental PFAS releases from contaminated sites, currently active industrial sites, and waste disposal sites. EPA's Enforcement and Compliance History Online (ECHO) database and specific case studies from Michigan and California demonstrate how PFAS source identification programs can provide crucial information for determining PFAS sources and therefore aid in developing effluent guidelines and pretreatment programs. With regard to analytic methods, at the time we started curating this topical issue, the only available EPA Methods were Methods 537.1 and 533 developed for drinking water. These methods have also been widely used for source water assessments because of the lack of ambient water methods. To date, few studies have been published to support expanding the methods to other water matrices. Whitaker et al. (2021) evaluate the performance of these two methods for use with both potable and nonpotable waters. Both methods are found to be generally applicable for the analysis of PFAS in pristine nonpotable water matrices. However, low biased recoveries are notable issues for long-chain PFAS or those that elute late in the reverse-phase column because of surface adsorption loss and the water matrix. Also, there are extraction concerns for those PFAS for which matched isotopically labeled standards are not available. These challenges are successfully resolved or reduced by enhancing post-extraction bottle rinsing and elution procedures. The results of Whitaker et al. (2021) illustrate the challenge of simultaneously analyzing an extensive suite of PFAS with diverse properties. EPA recently published Draft Method 1633 targeting 40 PFAS and applicable to aqueous solids and tissue samples. The method is undoubtedly of great interest to many, albeit beyond the scope of the current collection. Combustion ion chromatography (CIC) has b",
+      "url": "https://openalex.org/W4225609619",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas F. Speth",
+        "Michelle L. Crimi",
+        "Zaid K. Chowdhury",
+        "Eric Dickenson",
+        "Jennifer L. Guelfo",
+        "Detlef R.U. Knappe",
+        "Jinxia Liu",
+        "Andrea Leeson"
+      ],
+      "venue": "AWWA Water Science",
+      "publication_date": "2022",
+      "doi": "10.1002/aws2.1276",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFAS",
+        "perfluorinated compounds",
+        "passive sampling",
+        "sorption",
+        "ion exchange isotherms",
+        "activated carbon adsorption",
+        "perfluorocarboxylates",
+        "perfluorooctanoic acid",
+        "PFOS",
+        "source identification",
+        "industrial wastewater",
+        "drinking water treatment",
+        "PFAS removal",
+        "Per- and polyfluoroalkyl substances research",
+        "Fluoride Effects and Removal",
+        "Environmental remediation with nanomaterials"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Thermal destruction of PFAS during full‐scale reactivation of PFAS‐laden granular activated carbon",
+      "snippet": "Granular activated carbon (GAC) is the most widely used and well‐established treatment technology for the removal of per and polyfluoroalkyl substances (PFAS) contaminants from drinking water and wastewater. After the GAC has reached the end of its useful service life and become “spent carbon,” it is common practice in industry to thermally treat it in a process known as reactivation. The reactivation process volatilizes and destroys adsorbed contaminants at high temperatures and restores the GAC to a near‐virgin state so that it can be reused. Since the advent of PFAS regulatory actions, ques",
+      "full_text": "Granular activated carbon (GAC) is the most widely used and well‐established treatment technology for the removal of per and polyfluoroalkyl substances (PFAS) contaminants from drinking water and wastewater. After the GAC has reached the end of its useful service life and become “spent carbon,” it is common practice in industry to thermally treat it in a process known as reactivation. The reactivation process volatilizes and destroys adsorbed contaminants at high temperatures and restores the GAC to a near‐virgin state so that it can be reused. Since the advent of PFAS regulatory actions, questions have arisen about the effectiveness of the reactivation process for the destruction of PFAS given their high thermal stability and the lack of documented study on this new topic. In light of this, a thorough program of testing was carried out at a full‐scale GAC reactivation facility during the reactivation of a load of GAC known to contain adsorbed PFAS. The facility employs a multihearth Herreschoff furnace and a downstream abatement train that includes a thermal oxidizer, spray quench cooler, dry injection scrubber, and baghouse. All inputs and outputs of the system were tested for targeted PFAS compounds and fluoride (total and as hydrogen fluoride). Under typical operating conditions, the system demonstrated both full removal of PFAS compounds from GAC and >99.99% destruction of PFAS compounds through the furnace and abatement system. Additional key findings include: (1) a large portion of the PFAS destruction occurs in the furnace, before the thermal oxidizer; (2) the fluoride mass balance was close to 61.4%; and (3) emission levels were significantly lower than available public data for PFAS manufacturing emissions.",
+      "url": "https://openalex.org/W4296016130",
+      "_adapter": "openalex",
+      "authors": [
+        "Rebecca DiStefano",
+        "Tony Feliciano",
+        "Richard A. Mimna",
+        "Adam M. Redding",
+        "John Matthis"
+      ],
+      "venue": "Remediation Journal",
+      "publication_date": "2022",
+      "doi": "10.1002/rem.21735",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFAS",
+        "granular activated carbon",
+        "thermal destruction",
+        "thermal oxidizer",
+        "hydrogen fluoride emissions",
+        "PFAS adsorption",
+        "drinking water treatment",
+        "wastewater treatment",
+        "PFAS emissions",
+        "Per- and polyfluoroalkyl substances research",
+        "Industrial Gas Emission Control",
+        "Advanced oxidation water treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Destruction of PFAS in AFFF-impacted fire training pit water, with a continuous hydrothermal alkaline treatment reactor",
+      "snippet": "Destruction of PFAS in AFFF-impacted fire training pit water, with a continuous hydrothermal alkaline treatment reactor",
+      "full_text": null,
+      "url": "https://openalex.org/W4312205855",
+      "_adapter": "openalex",
+      "authors": [
+        "Brian R. Pinkard",
+        "Conrad Austin",
+        "Anmol L. Purohit",
+        "Jianna Li",
+        "Igor  V. Novosselov"
+      ],
+      "venue": "Chemosphere",
+      "publication_date": "2022",
+      "doi": "10.1016/j.chemosphere.2022.137681",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "PFAS destruction",
+        "aqueous film-forming foam",
+        "continuous flow reactor",
+        "sodium hydroxide",
+        "perfluorocarboxylic acids",
+        "perfluorosulfonic acid",
+        "fluorotelomer sulfonates",
+        "defluorination",
+        "military site remediation",
+        "wastewater treatment",
+        "Per- and polyfluoroalkyl substances research",
+        "Advanced oxidation water treatment",
+        "Fluorine in Organic Chemistry"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Endocrine-disrupting substances: I. Relative risks of PFAS in drinking water",
+      "snippet": "Concentrations of per and polyfluorinated alkyl substances (PFAS) in drinking water are significantly lower than in vivo levels of the native target hormone. These concentrations are orders of magnitude lower than the hormone in question, particularly when corrected for transactivation. A pregnant woman can excrete about 7,000 μg/day of total estrogens. A low-dose oral contraceptive pill contains 20 μg estradiol. Soy-based baby formula contains phytoestrogens equivalent to a low-dose oral contraceptive pill. A woman on a low-dose oral hormone replacement therapy consumes about 0.5-2 mg/day of ",
+      "full_text": "Concentrations of per and polyfluorinated alkyl substances (PFAS) in drinking water are significantly lower than in vivo levels of the native target hormone. These concentrations are orders of magnitude lower than the hormone in question, particularly when corrected for transactivation. A pregnant woman can excrete about 7,000 μg/day of total estrogens. A low-dose oral contraceptive pill contains 20 μg estradiol. Soy-based baby formula contains phytoestrogens equivalent to a low-dose oral contraceptive pill. A woman on a low-dose oral hormone replacement therapy consumes about 0.5-2 mg/day of one or more estrogens. The levels of endocrine-disrupting substances (EDSs) exposure by oral, respiratory, or dermal routes have the potential to make removing PFAS from drinking water due to its estrogenic activity divert valuable resources. These levels become even less of a threat when their estrogenic potencies are compared with those of the target hormones present as contaminants in water and even more so when compared with levels commonly present in human tissues. The fact that PFAS constitute a tiny fraction compared to exposure to phytoestrogens makes the effort even more insignificant. If PFAS are to be removed from drinking water, it is not due to their estrogenic activity.",
+      "url": "https://openalex.org/W4327727181",
+      "_adapter": "openalex",
+      "authors": [
+        "Francisco A. Tomei Torres",
+        "Susan J. Masten"
+      ],
+      "venue": "Journal of Water and Health",
+      "publication_date": "2023",
+      "doi": "10.2166/wh.2023.153",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "per- and polyfluoroalkyl substances",
+        "PFAS",
+        "endocrine disruptors",
+        "drinking water contamination",
+        "estrogenic activity",
+        "relative risk",
+        "phytoestrogens",
+        "estradiol",
+        "hormone replacement therapy",
+        "oral contraceptives",
+        "human exposure",
+        "Per- and polyfluoroalkyl substances research",
+        "Effects and risks of endocrine disrupting chemicals",
+        "Water Treatment and Disinfection"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Review of PFAS Destruction Technologies",
+      "snippet": "Per- and polyfluoroalkyl substances (PFASs) are a family of highly toxic emerging contaminants that have caught the attention of both the public and private sectors due to their adverse health impacts on society. The scientific community has been laboriously working on two fronts: (1) adapting already existing and effective technologies in destroying organic contaminants for PFAS remediation and (2) developing new technologies to remediate PFAS. A common characteristic in both areas is the separation/removal of PFASs from other contaminants or media, followed by destruction. The widely adopted",
+      "full_text": "Per- and polyfluoroalkyl substances (PFASs) are a family of highly toxic emerging contaminants that have caught the attention of both the public and private sectors due to their adverse health impacts on society. The scientific community has been laboriously working on two fronts: (1) adapting already existing and effective technologies in destroying organic contaminants for PFAS remediation and (2) developing new technologies to remediate PFAS. A common characteristic in both areas is the separation/removal of PFASs from other contaminants or media, followed by destruction. The widely adopted separation technologies can remove PFASs from being in contact with humans; however, they remain in the environment and continue to pose health risks. On the other hand, the destructive technologies discussed here can effectively destroy PFAS compounds and fully address society's urgent need to remediate this harmful family of chemical compounds. This review reports and compare widely accepted as well as emerging PFAS destruction technologies. Some of the technologies presented in this review are still under development at the lab scale, while others have already been tested in the field.",
+      "url": "https://openalex.org/W4311720000",
+      "_adapter": "openalex",
+      "authors": [
+        "Jay N. Meegoda",
+        "Bruno Bezerra de Souza",
+        "Melissa Monteiro Casarini",
+        "Jitendra A. Kewalramani"
+      ],
+      "venue": "International Journal of Environmental Research and Public Health",
+      "publication_date": "2022",
+      "doi": "10.3390/ijerph192416397",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "per- and polyfluoroalkyl substances",
+        "PFAS destruction",
+        "PFAS remediation",
+        "emerging contaminants",
+        "organic pollutant degradation",
+        "field-scale remediation",
+        "Per- and polyfluoroalkyl substances research",
+        "Advanced oxidation water treatment",
+        "Environmental remediation with nanomaterials"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Artificial-Intelligence-Guided Electrochemical Oxidation for Destroying Per- and Polyfluoroalkyl Substances (PFAS) in Drinking-Water Networks: A Transferable Framework from the United States to Peru",
+      "snippet": "<title>Abstract</title>\n                <p>Per- and polyfluoroalkyl substances (PFAS), colloquially known as \"forever chemicals,\" persist in drinking-water sources worldwide and resist removal by conventional treatment trains. Electrochemical oxidation (EO) on boron-doped diamond (BDD) and related non-active anodes is among the few technologies capable of mineralizing PFAS rather than merely transferring it between phases, but its energy demand and operational optimization remain limiting factors, particularly for chain-length-dependent degradation kinetics. This methodological and technology-",
+      "full_text": "<title>Abstract</title>\n                <p>Per- and polyfluoroalkyl substances (PFAS), colloquially known as \"forever chemicals,\" persist in drinking-water sources worldwide and resist removal by conventional treatment trains. Electrochemical oxidation (EO) on boron-doped diamond (BDD) and related non-active anodes is among the few technologies capable of mineralizing PFAS rather than merely transferring it between phases, but its energy demand and operational optimization remain limiting factors, particularly for chain-length-dependent degradation kinetics. This methodological and technology-transfer article proposes and specifies an Artificial-Intelligence-guided Electrochemical Oxidation (AI-EO) framework for PFAS destruction in drinking-water networks, integrating an XGBoost-LSTM ensemble for real-time prediction and control of operational parameters (current density, flow rate, residence time) with a filter-press BDD/SS316L reactor. We synthesize quantitative degradation-efficiency data reported in the peer-reviewed literature, detail the reactor engineering, instrumentation, chemical reaction pathways, and machine-learning architecture, and construct a quantitative comparison matrix contrasting United States implementation conditions (regulatory limits, energy infrastructure, capital availability) with the Peruvian context. We then derive an evidence-based, four-phase technology-transfer roadmap prioritizing public spaces and critical infrastructure (community kiosks, schools, health posts) in Lima and provincial Empresas Prestadoras de Servicios (EPS). The framework identifies energy intensity, electrode cost, and the absence of a national PFAS monitoring baseline as the principal barriers to adoption in Peru, and proposes solar-hybrid power, locally sourced mixed-metal-oxide (MMO) electrodes, and university-EPS partnerships as mitigation pathways. All cited efficiency data, degradation constants, and regulatory limits are drawn from verifiable, DOI-indexed sources; no primary wet-laboratory results are claimed. The framework is intended as a reproducible engineering and policy blueprint for pilot validation.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-10285281/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "PAUL RICARDO PRUDENCIO GALVEZ"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.21203/rs.3.rs-10285281/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PFAS forensics of drinking water sources",
+      "snippet": "PFAS forensics of drinking water sources",
+      "full_text": null,
+      "url": "https://doi.org/10.31274/cc-20240624-1115",
+      "_adapter": "crossref",
+      "authors": [
+        "Daria Dilparic"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.31274/cc-20240624-1115",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "snippet": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5va00054h/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5va00054h/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "snippet": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5va00054h/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5va00054h/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "snippet": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5va00054h/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5va00054h/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Destroying PFAS with Foam Fractionation and SCWO: A Practical Experience",
+      "snippet": "Destroying PFAS with Foam Fractionation and SCWO: A Practical Experience",
+      "full_text": null,
+      "url": "https://doi.org/10.2175/193864718825159721",
+      "_adapter": "crossref",
+      "authors": [
+        "Trevor Whitson",
+        "Rick Gillespie"
+      ],
+      "venue": "Proceedings of the Water Environment Federation",
+      "publication_date": "2024",
+      "doi": "10.2175/193864718825159721",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Three Essays on the Socioeconomics of Drinking Water PFAS Contamination",
+      "snippet": "Three Essays on the Socioeconomics of Drinking Water PFAS Contamination",
+      "full_text": null,
+      "url": "https://doi.org/10.33915/etd.13141",
+      "_adapter": "crossref",
+      "authors": [
+        "Nabin Babu Khanal"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33915/etd.13141",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Technical Report: Flushing Strategies in Drinking Water Systems",
+      "snippet": "Drinking water supply and distribution systems are critical infrastructure that has to be well maintained for the safety of the public. One important tool in the maintenance of water distribution systems (WDS) is flushing. Flushing is a process carried out in a periodic fashion to clean sediments and other contaminants in the water pipes. Given the different topographies, water composition and supply demand between WDS no single flushing strategy is suitable for all of them. In this report a non-exhaustive overview of optimization methods for flushing in WDS is given. Implementation of optimiz",
+      "full_text": "Drinking water supply and distribution systems are critical infrastructure that has to be well maintained for the safety of the public. One important tool in the maintenance of water distribution systems (WDS) is flushing. Flushing is a process carried out in a periodic fashion to clean sediments and other contaminants in the water pipes. Given the different topographies, water composition and supply demand between WDS no single flushing strategy is suitable for all of them. In this report a non-exhaustive overview of optimization methods for flushing in WDS is given. Implementation of optimization methods for the flushing procedure and the flushing planing are presented. Suggestions are given as a possible option to optimise existing flushing planing frameworks.",
+      "url": "https://arxiv.org/abs/2012.13574v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Margarita Rebolledo",
+        "Sowmya Chandrasekaran",
+        "Thomas Bartz-Beielstein"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.13574v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Peoples Water Data: Enabling Reliable Field Data Generation and Microbial Contamination Screening in Household Drinking Water",
+      "snippet": "Unsafe drinking water remains a major public health concern globally, particularly in low-resource regions where routine microbiological surveillance is limited. Although Escherichia coli is the internationally recognized indicator of fecal contamination, laboratory-based testing is often inaccessible at scale. In this study, we developed and evaluated a two-stage machine-learning framework for predicting E. coli presence in decentralized household point-of-use drinking water in Chennai, India using low-cost physicochemical and contextual indicators. The dataset comprised 3,023 samples collect",
+      "full_text": "Unsafe drinking water remains a major public health concern globally, particularly in low-resource regions where routine microbiological surveillance is limited. Although Escherichia coli is the internationally recognized indicator of fecal contamination, laboratory-based testing is often inaccessible at scale. In this study, we developed and evaluated a two-stage machine-learning framework for predicting E. coli presence in decentralized household point-of-use drinking water in Chennai, India using low-cost physicochemical and contextual indicators. The dataset comprised 3,023 samples collected under the Peoples Water Data initiative; after harmonization, technical cleaning, and outlier screening, 2,207 valid samples were retained. This framework provides a scalable decision-support tool for prioritizing microbiological testing in resource-constrained environments and addresses an important gap in point-of-use contamination risk assessment. Beyond predictive modeling, the present study was conducted within an AI-supported field implementation framework that combined student-facing guidance and real-time QC to improve protocol adherence, traceability, and data reliability in decentralized household water monitoring.",
+      "url": "https://arxiv.org/abs/2604.04240v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Suzan Kagan",
+        "Shira Spigelman",
+        "Sankar Sudhir",
+        "Thalappil Pradeep",
+        "Hadas Mamane"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-05",
+      "doi": "10.1007/s10661-026-16172-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.04240v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:30:41+0100"
+}
