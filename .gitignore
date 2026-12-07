@@ -27,6 +27,10 @@ eval/.lancedb/
 eval/cache/
 # S42 (D107): extracted text of the long-question set's result pages, kept local
 eval/fixtures/knowledge_quality_web_long/pages/
+# Local outputs of tools/evaluate_title_profiles.py (default names, written to the
+# working directory); they can hold chats from the local database
+/title_eval_*.json
+/title_eval_*.txt
 # Local eval runs (regenerate via tools/evaluate_router.py)
 eval/runs/*
 !eval/runs/shadow_policy_baseline_v1/
