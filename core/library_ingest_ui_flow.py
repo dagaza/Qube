@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from urllib.parse import unquote, urlparse
 
+from core.library_source_name import library_source_name
+
 if TYPE_CHECKING:
     from core.database import DatabaseManager
 
@@ -41,6 +43,16 @@ def is_library_ingest_path(path: Path) -> bool:
     return path.suffix.lower() in LIBRARY_INGEST_SUFFIXES
 
 
+def library_file_names(path: Path) -> set[str]:
+    """The names a file may already be in the Library under.
+
+    Its Library name, and its raw file name when that differs: a document added
+    before names were cleaned keeps its line breaks, and adding the file again
+    should offer to replace it rather than add a second copy.
+    """
+    return {library_source_name(path), path.name}
+
+
 def filter_library_ingest_paths(paths: list[Path]) -> list[Path]:
     out: list[Path] = []
     seen: set[str] = set()
@@ -49,7 +61,7 @@ def filter_library_ingest_paths(paths: list[Path]) -> list[Path]:
             continue
         if p.exists() and not p.is_file():
             continue
-        key = p.name
+        key = library_source_name(p)
         if key in seen:
             continue
         seen.add(key)
@@ -115,7 +127,7 @@ def filter_paths_after_duplicate_prompt(
         return list(paths)
     if user_confirmed_overwrite:
         return list(paths)
-    return [p for p in paths if p.name not in existing_names]
+    return [p for p in paths if not (library_file_names(p) & existing_names)]
 
 
 def run_ingest_preflight(
@@ -163,10 +175,10 @@ def run_ingest_preflight(
         return None
 
     existing_files: list[str] = []
-    current_docs = db.get_all_library_document_filenames()
+    current_docs = set(db.get_all_library_document_filenames())
     for p in paths:
-        if p.name in current_docs:
-            existing_files.append(p.name)
+        for name in sorted(library_file_names(p) & current_docs):
+            existing_files.append(name)
 
     if existing_files:
         msg = (
@@ -215,8 +227,8 @@ def build_conversation_ingest_attach_plan(
     paths = filter_library_ingest_paths(paths)
     if not paths:
         return None
-    attach = paths[0].name
-    also = [p.name for p in paths[1:]]
+    attach = library_source_name(paths[0])
+    also = [library_source_name(p) for p in paths[1:]]
     return ConversationIngestAttachPlan(
         session_id=str(session_id or ""),
         attach_basename=attach,

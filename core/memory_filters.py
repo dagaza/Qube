@@ -575,6 +575,19 @@ LIBRARY_EMPTY_SUFFIX: str = (
     "their documents."
 )
 
+# A document attached to the message has no indexed text in the Library (its
+# rows are gone, or could not be read). Before this line, the Library preview's
+# "Document contents not found in vector store." reached the model as SOURCE 1,
+# and it described the document from its file name.
+ATTACHED_DOCUMENT_MISSING_SUFFIX: str = (
+    " IMPORTANT: the user attached a document to this message, but Qube could not "
+    "read its text from their Library, so none of it is provided. Your first "
+    "sentence MUST say that you couldn't read the attached document. Then suggest "
+    "removing it from their Library and adding it again. Do NOT describe, "
+    "summarize or guess what the document contains, not even from its file name. "
+    "Do NOT emit bracket citation tokens such as [1], [2], or [W]."
+)
+
 # Plan S35 (D57): the memory-recall gate found saved memories but kept none.
 MEMORY_INSUFFICIENT_SUFFIX: str = (
     " IMPORTANT: Qube searched the user's saved memories for this question and "

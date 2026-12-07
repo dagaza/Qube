@@ -406,6 +406,23 @@ def parse_attachments(text: str) -> tuple[str, list[ComposerAttachment]]:
     return clean, attachments
 
 
+def collapse_whitespace_outside_tokens(text: str) -> str:
+    """Collapse whitespace runs to one space, leaving ``@[kind:…]`` tokens as they are.
+
+    A token's id is a key: a Library file name can hold a line break, and the
+    file-scoped search matches the stored name exactly.
+    """
+    text = text or ""
+    parts: list[str] = []
+    last = 0
+    for match in _TOKEN_RE.finditer(text):
+        parts.append(re.sub(r"\s+", " ", text[last : match.start()]))
+        parts.append(match.group(0))
+        last = match.end()
+    parts.append(re.sub(r"\s+", " ", text[last:]))
+    return "".join(parts).strip()
+
+
 def strip_tokens_for_display(text: str) -> str:
     """Remove attachment tokens for compact display."""
     from core.composer_skills import strip_skill_tokens

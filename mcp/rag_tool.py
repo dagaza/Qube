@@ -1,4 +1,4 @@
-from rag.store import DocumentStore
+from rag.store import DocumentStore, source_equals_clause
 import logging
 import numpy as np
 
@@ -13,6 +13,10 @@ from core.reindex_state import is_reindex_in_progress
 logger = logging.getLogger("Qube.RAGTool")
 
 MAX_CONTEXT_CHARS = 12000
+
+# A file-scoped search whose document has no indexed text sets this key on its
+# result, so the turn can say the attached document could not be read.
+SCOPED_SOURCE_MISSING_KEY = "scoped_source_missing"
 
 # ============================================================
 # T4.1: HARD semantic-relevance floor for RAG vector hits.
@@ -36,10 +40,6 @@ MAX_CONTEXT_CHARS = 12000
 # never appear in UI sources, and never enter fused ranking.
 # ============================================================
 MIN_RAG_SEMANTIC_SCORE = 0.30
-
-
-def _escape_source_literal(source: str) -> str:
-    return (source or "").replace("'", "''")
 
 
 def _filter_results_by_source(results: list, source_filter: str) -> list:
@@ -74,8 +74,7 @@ def _source_scope_clause(
     source_prefix_filter: str | None,
 ) -> str | None:
     if source_filter:
-        esc = _escape_source_literal(source_filter)
-        return f"source = '{esc}'"
+        return source_equals_clause(source_filter)
     if source_prefix_filter:
         esc = _escape_like_prefix(source_prefix_filter)
         return f"source LIKE '{esc}%'"
@@ -475,25 +474,37 @@ def _rag_search(
                 except Exception as e:
                     logger.warning("[RAG] reconstruct_document failed for %s: %s", source_filter, e)
                     full_text = ""
-                if full_text and full_text.strip():
-                    snippet = full_text.strip()[:MAX_CONTEXT_CHARS]
-                    logger.info(
-                        "[RAG] Using full-document fallback for scoped source %s (%d chars)",
-                        source_filter,
-                        len(snippet),
+                snippet = (full_text or "").strip()[:MAX_CONTEXT_CHARS]
+                if not snippet:
+                    # The scoped document has no rows (or could not be read). Say
+                    # so, and give the model nothing: before this, the Library
+                    # preview's "not found" line reached it as SOURCE 1.
+                    logger.warning(
+                        "[RAG] Scoped source has no indexed text: %r", source_filter
                     )
+                    _offer_shadow(shadow_path, query, shadow_pool, [], top_k=top_k, scoped=scoped)
                     return {
-                        "llm_context": f"--- SOURCE 1: {source_filter} ---\n{snippet}",
-                        "sources": [
-                            {
-                                "id": 1,
-                                "filename": source_filter,
-                                "content": snippet[:2000],
-                                "type": "rag",
-                                "chunk_id": f"{source_filter}::0",
-                            }
-                        ],
+                        "llm_context": "",
+                        "sources": [],
+                        SCOPED_SOURCE_MISSING_KEY: True,
                     }
+                logger.info(
+                    "[RAG] Using full-document fallback for scoped source %s (%d chars)",
+                    source_filter,
+                    len(snippet),
+                )
+                return {
+                    "llm_context": f"--- SOURCE 1: {source_filter} ---\n{snippet}",
+                    "sources": [
+                        {
+                            "id": 1,
+                            "filename": source_filter,
+                            "content": snippet[:2000],
+                            "type": "rag",
+                            "chunk_id": f"{source_filter}::0",
+                        }
+                    ],
+                }
             logger.warning("[RAG] No retrieval results from any channel.")
             _offer_shadow(shadow_path, query, shadow_pool, [], top_k=top_k, scoped=scoped)
             return {

@@ -10,6 +10,7 @@ import copy
 from typing import Any, Callable
 
 from mcp.memory_tool import MAX_MEMORY_CHARS, MAX_MEMORY_RESULTS
+from mcp.rag_tool import SCOPED_SOURCE_MISSING_KEY
 
 # Primary user query list vs sidecar-expanded query list.
 _PRIMARY_QUERY_WEIGHT = 1.0
@@ -125,15 +126,17 @@ def merge_rag_search_results(primary: dict, auxiliary: dict) -> dict:
         if content:
             parts.append(f"--- SOURCE {i}: {fname} ---\n{content}")
 
-    return _carry_gate_state(
-        primary,
-        auxiliary,
-        {
-            "llm_context": "\n\n".join(parts),
-            "sources": merged,
-        },
-        "sources",
-    )
+    out = {
+        "llm_context": "\n\n".join(parts),
+        "sources": merged,
+    }
+    # Both searches share the file scope, so a scoped document with no indexed
+    # text is missing from either; the turn still has to say so.
+    if not merged and (
+        primary.get(SCOPED_SOURCE_MISSING_KEY) or auxiliary.get(SCOPED_SOURCE_MISSING_KEY)
+    ):
+        out[SCOPED_SOURCE_MISSING_KEY] = True
+    return _carry_gate_state(primary, auxiliary, out, "sources")
 
 
 def _carry_gate_state(primary: dict, auxiliary: dict, out: dict, sources_key: str) -> dict:

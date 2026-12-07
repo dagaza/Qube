@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from core.composer_attachments import (
     ComposerAttachment,
+    collapse_whitespace_outside_tokens,
     lift_bare_tool_mentions,
     parse_attachments,
     strip_tokens_for_display,
@@ -41,7 +42,9 @@ def strip_skill_tokens(text: str) -> tuple[tuple[str, ...], str]:
         return ""
 
     remainder = _SKILL_TOKEN_RE.sub(_repl, text or "")
-    remainder = re.sub(r"\s+", " ", remainder).strip()
+    # Routing tokens keep their ids as written: collapsing a line break inside
+    # ``@[file:…]`` sent the file-scoped search to a name the Library never had.
+    remainder = collapse_whitespace_outside_tokens(remainder)
     return tuple(ordered), remainder
 
 
