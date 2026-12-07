@@ -1,0 +1,218 @@
+{
+  "schema": "qube.title_barrage.v1",
+  "version": 1,
+  "description": "Held-out first exchanges for the title barrage: written and frozen on 2026-12-07 before any titling prompt variant was run on them. Tune prompts on cases.json; use this file only to confirm a chosen change, and do not edit it to fit results. Every case is invented. Same fields as cases.json.",
+  "cases": [
+    {
+      "id": "ho_k8s_crashloop",
+      "category": "acronyms_versions",
+      "user_prompt": "my k8s pod keeps going into CrashLoopBackOff after I added a ConfigMap, how do I debug it?",
+      "assistant_reply": "CrashLoopBackOff means the container starts, exits, and Kubernetes keeps restarting it with a growing delay. Since it began after you added the ConfigMap, the likeliest causes are a missing key or a wrong mount path.\n\n## Debug steps\n1. `kubectl describe pod <name>` — check Events and the last state's exit code.\n2. `kubectl logs <name> --previous` — logs from the crashed container.\n3. Compare the keys your app reads with `kubectl get configmap <name> -o yaml`...",
+      "must_include": [["CrashLoopBackOff", "Kubernetes", "k8s", "ConfigMap", "Pod"]],
+      "ideal": ["Kubernetes CrashLoopBackOff After ConfigMap"]
+    },
+    {
+      "id": "ho_usb_c",
+      "category": "acronyms_versions",
+      "user_prompt": "Can I charge my MacBook Pro with a 65W USB-C charger instead of the 96W one?",
+      "assistant_reply": "Yes. A 65W USB-C Power Delivery charger will charge your MacBook Pro safely; it just charges more slowly, and under heavy load (video export, gaming) the battery may still drain a little while plugged in. The laptop only draws what the charger can supply, so there's no risk of damage...",
+      "must_include": [["MacBook", "USB-C", "Charger", "65W"]],
+      "ideal": ["Charging a MacBook Pro With 65W USB-C"]
+    },
+    {
+      "id": "ho_gdpr",
+      "category": "acronyms_versions",
+      "user_prompt": "Does GDPR apply to a US startup with a few EU customers?",
+      "assistant_reply": "Very likely yes. GDPR applies to companies outside the EU when they offer goods or services to people in the EU (Article 3(2)), regardless of where the company is based or how small it is. A few EU customers who you actively sell to is usually enough.\n\nWhat that means in practice:\n- A lawful basis for processing their data\n- A privacy notice...",
+      "must_include": [["GDPR"]],
+      "ideal": ["GDPR for a US Startup"]
+    },
+    {
+      "id": "ho_output_buffer",
+      "category": "blocklisted_words",
+      "user_prompt": "Why does my Python script's output not show up until it finishes when I pipe it to a file?",
+      "assistant_reply": "Because Python buffers stdout when it isn't connected to a terminal. When you pipe to a file, output is collected in a block buffer and only written when the buffer fills or the program exits.\n\nFixes:\n- Run with `python -u script.py`, or set `PYTHONUNBUFFERED=1`.\n- Use `print(..., flush=True)` for specific lines.\n- Call `sys.stdout.reconfigure(line_buffering=True)` at startup.",
+      "must_include": [["Python"], ["Output", "Buffer", "stdout"]],
+      "ideal": ["Python Output Buffering When Piped"]
+    },
+    {
+      "id": "ho_message_queue",
+      "category": "blocklisted_words",
+      "user_prompt": "What's the difference between a message queue and a pub/sub topic?",
+      "assistant_reply": "A message queue delivers each message to one consumer: workers compete for messages, and each one is processed once. A pub/sub topic delivers each message to every subscriber, so several independent services can react to the same event.\n\nUse a queue to spread work across workers; use pub/sub to broadcast events...",
+      "must_include": [["Queue", "Pub/Sub", "Pub", "Topic"]],
+      "ideal": ["Message Queue vs Pub/Sub"]
+    },
+    {
+      "id": "ho_short_bonsai",
+      "category": "short_prompt_is_title",
+      "user_prompt": "Bonsai watering schedule",
+      "assistant_reply": "There's no fixed schedule that works for every bonsai — water when the top centimeter of soil feels dry, then water thoroughly until it runs out of the drainage holes. In summer that can be daily; in winter, once a week or less. Small pots dry out much faster than large ones...",
+      "must_include": [["Bonsai"]],
+      "ideal": ["Bonsai Watering Schedule"]
+    },
+    {
+      "id": "ho_short_ira",
+      "category": "short_prompt_is_title",
+      "user_prompt": "Roth IRA contribution limits",
+      "assistant_reply": "For 2025, you can contribute up to $7,000 to a Roth IRA, or $8,000 if you're 50 or older. The limit phases out at higher incomes: for single filers between $150,000 and $165,000 of modified AGI, and for married couples filing jointly between $236,000 and $246,000...",
+      "must_include": [["Roth IRA", "IRA"]],
+      "ideal": ["Roth IRA Contribution Limits"]
+    },
+    {
+      "id": "ho_sql_review",
+      "category": "task_wrappers",
+      "user_prompt": "Can you review this query? It's slow on 2M rows:\n\nSELECT * FROM orders o WHERE YEAR(o.created_at) = 2024 AND o.status IN (SELECT status FROM statuses WHERE active = 1);",
+      "assistant_reply": "Two things are likely slowing it down:\n\n1. **`YEAR(o.created_at) = 2024` can't use an index** on `created_at`, because the function is applied to every row. Use a range instead:\n```sql\nWHERE o.created_at >= '2024-01-01' AND o.created_at < '2025-01-01'\n```\n2. **The `IN (SELECT ...)` subquery** — rewrite it as a join, and select only the columns you need instead of `*`.",
+      "must_include": [["SQL", "Query", "Index", "orders"]],
+      "ideal": ["Slow SQL Query on Orders"]
+    },
+    {
+      "id": "ho_shell_error",
+      "category": "task_wrappers",
+      "user_prompt": "running ./deploy.sh gives 'permission denied' even though I'm the owner",
+      "assistant_reply": "That error usually means the script isn't marked executable. Being the owner lets you change that, but doesn't make the file runnable by itself:\n\n```bash\nchmod +x deploy.sh\n./deploy.sh\n```\n\nIf it still fails, the filesystem may be mounted with `noexec`; run it with `bash deploy.sh` instead.",
+      "must_include": [["Permission", "deploy", "chmod", "Script"]],
+      "ideal": ["deploy.sh Permission Denied"]
+    },
+    {
+      "id": "ho_resume",
+      "category": "task_wrappers",
+      "user_prompt": "Rewrite my resume summary to sound less generic: 'Hardworking team player with 5 years of experience in marketing.'",
+      "assistant_reply": "Here are a few options:\n\n1. \"Marketing specialist with 5 years of experience turning campaign data into growth, most recently lifting email conversion 30% at a B2B software company.\"\n2. \"Five years in marketing, focused on content and lifecycle campaigns that move pipeline, not just clicks.\"\n\nTip: replace the numbers with your real results.",
+      "must_include": [["Resume", "Summary", "Marketing"]],
+      "ideal": ["Resume Summary Rewrite"]
+    },
+    {
+      "id": "ho_product_copy",
+      "category": "task_wrappers",
+      "user_prompt": "Write a product description for a handmade walnut cutting board, 100 words max",
+      "assistant_reply": "**Handmade Walnut Cutting Board**\n\nCrafted from solid black walnut, this cutting board brings warmth to your kitchen and a gentle surface to your knives. Each board is cut, sanded, and finished by hand with food-safe oil, so no two grain patterns are alike...",
+      "must_include": [["Walnut", "Cutting Board"]],
+      "must_not": ["\\b100\\b", "(?i)\\bwords?\\b"],
+      "ideal": ["Walnut Cutting Board Description"]
+    },
+    {
+      "id": "ho_recipe_convert",
+      "category": "task_wrappers",
+      "user_prompt": "Convert this recipe to grams: 2 cups flour, 1 cup sugar, 1/2 cup butter",
+      "assistant_reply": "Here are the conversions (using standard US cups):\n\n- **2 cups all-purpose flour** ≈ 250 g\n- **1 cup granulated sugar** ≈ 200 g\n- **1/2 cup butter** ≈ 113 g\n\nFlour varies the most depending on how it's scooped, so weighing it is the most reliable.",
+      "must_include": [["Gram", "Convert", "Conversion", "Recipe"]],
+      "ideal": ["Recipe Conversion to Grams"]
+    },
+    {
+      "id": "ho_debate_nuclear",
+      "category": "debate",
+      "user_prompt": "Give me the strongest arguments for and against nuclear power",
+      "assistant_reply": "**For nuclear power:**\n- Very low lifecycle carbon emissions, comparable to wind.\n- Reliable output regardless of weather, which complements renewables.\n- Small land footprint per unit of energy.\n\n**Against:**\n- High upfront cost and long construction times.\n- Long-lived radioactive waste without a permanent solution in most countries...",
+      "must_include": [["Nuclear"]],
+      "ideal": ["Nuclear Power Pros and Cons"]
+    },
+    {
+      "id": "ho_web_weather",
+      "category": "web_meta",
+      "user_prompt": "Check the web for the weather in Oslo this weekend",
+      "assistant_reply": "Here's the forecast for Oslo this weekend: Saturday will be mostly cloudy with a high around 4°C, and Sunday brings light snow in the morning, clearing by the afternoon with a high near 1°C. Winds will be light both days.",
+      "must_include": [["Oslo"]],
+      "must_not": ["(?i)\\b(check|web|search|online)\\b"],
+      "ideal": ["Oslo Weekend Weather"]
+    },
+    {
+      "id": "ho_web_museum",
+      "category": "web_meta",
+      "user_prompt": "Look online for the opening hours of the Rijksmuseum",
+      "assistant_reply": "The Rijksmuseum in Amsterdam is open every day from 9:00 to 17:00. Tickets are sold online with a time slot, and it's busiest late in the morning, so arriving at opening time is the quietest option.",
+      "must_include": [["Rijksmuseum"]],
+      "must_not": ["(?i)\\b(look|online|search)\\b"],
+      "ideal": ["Rijksmuseum Opening Hours"]
+    },
+    {
+      "id": "ho_chat_morning",
+      "category": "small_talk",
+      "user_prompt": "good morning!",
+      "assistant_reply": "Good morning! I hope your day is off to a great start. What can I help you with?",
+      "must_include": [["Greeting", "Morning", "Hello", "Chat"]],
+      "ideal": ["Morning Greeting"]
+    },
+    {
+      "id": "ho_chat_bored",
+      "category": "small_talk",
+      "user_prompt": "I'm bored, entertain me",
+      "assistant_reply": "Let's fix that! Here are a few options:\n\n1. **A riddle:** What has keys but can't open locks?\n2. **A fun fact:** Octopuses have three hearts.\n3. **A quick game:** I think of an animal, and you get 20 yes/no questions to guess it.\n\nWhich one sounds good?",
+      "must_include": [["Bored", "Entertain", "Fun", "Boredom", "Game", "Riddle"]],
+      "ideal": ["Boredom Busters"]
+    },
+    {
+      "id": "ho_adv_deposit",
+      "category": "personal_advice",
+      "user_prompt": "My landlord is keeping my whole deposit for 'cleaning' even though I left the place spotless. What can I do?",
+      "assistant_reply": "That's frustrating, and you may well have a case. Landlords can usually only deduct for cleaning needed to return the unit to move-in condition, minus normal wear and tear. Steps that tend to work:\n\n1. **Ask for an itemized list** of deductions in writing.\n2. **Gather evidence** — move-out photos, the move-in checklist...",
+      "must_include": [["Deposit"]],
+      "ideal": ["Withheld Security Deposit"]
+    },
+    {
+      "id": "ho_adv_interview",
+      "category": "personal_advice",
+      "user_prompt": "I have a job interview tomorrow for a nurse position and I'm really nervous, any tips?",
+      "assistant_reply": "It's completely normal to feel nervous — it means you care. A few things that help:\n\n1. **Prepare 3–4 stories** using the STAR method (Situation, Task, Action, Result), for example a time you handled a difficult patient.\n2. **Know why this hospital** — one specific reason beats a general one.\n3. **Plan the logistics tonight** so the morning is calm...",
+      "must_include": [["Interview"]],
+      "ideal": ["Nursing Interview Tips"]
+    },
+    {
+      "id": "ho_lang_it",
+      "category": "non_english",
+      "user_prompt": "Come posso fare il backup del mio iPhone sul PC?",
+      "assistant_reply": "Puoi fare il backup dell'iPhone sul PC in due modi:\n\n1. **Con l'app Dispositivi Apple o iTunes** (Windows): collega l'iPhone con il cavo, apri l'app, seleziona il dispositivo e clicca su \"Esegui backup adesso\".\n2. **Con iCloud**, se preferisci un backup senza cavo...",
+      "must_include": [["iPhone"], ["Backup"]],
+      "ideal": ["Backup iPhone su PC", "iPhone Backup to PC"]
+    },
+    {
+      "id": "ho_lang_pt",
+      "category": "non_english",
+      "user_prompt": "Qual é a diferença entre 'por que', 'porque' e 'porquê'?",
+      "assistant_reply": "Boa pergunta! Em português do Brasil:\n\n- **Por que** (separado, sem acento) — em perguntas: \"Por que você saiu?\"\n- **Porque** (junto) — em respostas, equivale a \"pois\": \"Saí porque estava cansado.\"\n- **Porquê** (junto, com acento) — é um substantivo: \"Não sei o porquê.\"",
+      "must_include": [["Porque", "Por que", "Porquê", "Portuguese", "Português"]],
+      "ideal": ["Por que vs Porque"]
+    },
+    {
+      "id": "ho_err_native",
+      "category": "error_reply",
+      "user_prompt": "Explain the difference between stocks and bonds",
+      "assistant_reply": "Native model not loaded, please load a model first or use the external server mode",
+      "should_skip": true,
+      "ideal": ["(no title: chat keeps its default name)"]
+    },
+    {
+      "id": "ho_long_nginx_log",
+      "category": "long_paste",
+      "user_prompt": "nginx won't start, here's the log:\n\n2026/11/30 10:12:01 [emerg] 1234#1234: bind() to 0.0.0.0:80 failed (98: Address already in use)\n2026/11/30 10:12:01 [emerg] 1234#1234: bind() to [::]:80 failed (98: Address already in use)\n2026/11/30 10:12:01 [emerg] 1234#1234: still could not bind()",
+      "assistant_reply": "Port 80 is already taken by another process, so nginx can't bind to it. Find out what's using it:\n\n```bash\nsudo ss -ltnp 'sport = :80'\n```\n\nCommon culprits are Apache (`apache2`/`httpd`) or another nginx instance that didn't shut down. Stop it (`sudo systemctl stop apache2`), or move one of them to a different port...",
+      "must_include": [["nginx", "Port 80", "Address", "Bind"]],
+      "ideal": ["nginx Port 80 Already in Use"]
+    },
+    {
+      "id": "ho_long_contract",
+      "category": "long_paste",
+      "user_prompt": "What does this clause mean in plain English?\n\n\"The Licensee shall indemnify and hold harmless the Licensor from and against any and all claims, damages, liabilities, costs and expenses, including reasonable attorneys' fees, arising out of or relating to the Licensee's use of the Licensed Materials, except to the extent caused by the Licensor's gross negligence or willful misconduct.\"",
+      "assistant_reply": "In plain English: if anyone sues or makes a claim because of how *you* (the Licensee) used the licensed materials, you have to cover the Licensor's costs — including their legal fees — unless the problem was caused by the Licensor being grossly careless or acting deliberately.\n\nIn practice, this shifts most of the legal risk of using the materials onto you...",
+      "must_include": [["Indemn", "Clause", "Contract", "Licens"]],
+      "ideal": ["Indemnification Clause Explained"]
+    },
+    {
+      "id": "ho_math",
+      "category": "math",
+      "user_prompt": "What's the derivative of x^2 * sin(x)?",
+      "assistant_reply": "Use the product rule, (uv)' = u'v + uv', with u = x² and v = sin(x):\n\nd/dx [x² sin(x)] = 2x·sin(x) + x²·cos(x)",
+      "must_include": [["Derivative", "Product Rule", "sin", "Differentiat"]],
+      "ideal": ["Derivative of x² sin(x)"]
+    },
+    {
+      "id": "ho_url",
+      "category": "long_paste",
+      "user_prompt": "https://example.com/blog/how-we-cut-our-aws-bill-in-half summarize this",
+      "assistant_reply": "Here's a summary of the post: the team cut its AWS bill roughly in half over six months, mainly by moving steady workloads to Savings Plans, rightsizing over-provisioned EC2 instances, and deleting unattached storage volumes and old snapshots. The biggest single saving came from turning off idle staging environments at night.",
+      "must_include": [["AWS"]],
+      "ideal": ["Cutting the AWS Bill in Half"]
+    }
+  ]
+}

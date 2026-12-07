@@ -402,6 +402,10 @@ TITLE_SYSTEM_PROMPT = (
     "For debate or devil's-advocate prompts, name the neutral TOPIC under "
     "discussion — not one side's thesis, not the assistant's opening sentence. "
     "Do not describe plot, list characters, or write meta commentary. "
+    "Keep specific names as written — products, tools, people, places, acronyms "
+    "and versions ('Should I learn Svelte or Vue first?' → Svelte vs Vue). "
+    "Never use one generic word such as Help or Question: name what the user "
+    "is asking about. "
     "Output exactly one title.\n"
     "Requirements:\n"
     "- 2–6 words\n"
@@ -409,6 +413,12 @@ TITLE_SYSTEM_PROMPT = (
     "- no explanation\n"
     "- no markdown\n"
     "- no quotes"
+)
+# Last line of the title request. "Naming its topic" stops one-word titles such as
+# "Help"; adding a word count here made titles shorter and vaguer (barrage V8).
+TITLE_CLOSING_INSTRUCTION = (
+    "Write the sidebar title for the conversation above, naming its topic. "
+    "Reply with the title only."
 )
 _TITLE_STOPWORDS = frozenset({
     "a", "an", "the", "and", "or", "but", "in", "on", "at", "to", "for", "of",
@@ -536,13 +546,18 @@ def build_title_task_parts(
     *,
     context_mode: str = "full",
 ) -> tuple[str, str]:
-    """System + user content for titling (supports user-only context experiments)."""
+    """System + user content for titling (supports user-only context experiments).
+
+    The exchange is fenced and followed by the instruction, so the model titles
+    the chat instead of answering or continuing it (title barrage, step 5).
+    """
     mode = (context_mode or "full").strip().lower()
     normalized_user = normalize_title_user_prompt(user_prompt)
     if mode in ("user_only", "user-only", "user"):
-        user_content = f"User: {normalized_user[:_TITLE_USER_MAX_CHARS]}"
+        exchange = f"User: {normalized_user[:_TITLE_USER_MAX_CHARS]}"
     else:
-        user_content = format_title_exchange_context(normalized_user, assistant_reply)
+        exchange = format_title_exchange_context(normalized_user, assistant_reply)
+    user_content = f"<conversation>\n{exchange}\n</conversation>\n\n{TITLE_CLOSING_INSTRUCTION}"
     return TITLE_SYSTEM_PROMPT, user_content
 
 
