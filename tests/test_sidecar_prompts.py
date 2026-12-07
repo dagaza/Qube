@@ -516,5 +516,113 @@ class TestSidecarPrompts(unittest.TestCase):
         self.assertIn("Who won the NBA Finals", user_content)
 
 
+def _title(raw: str, user: str, assistant: str = "") -> tuple[str, str]:
+    r = parse_task_output(SidecarTask.title, raw, user_prompt=user, assistant_reply=assistant)
+    return r.parsed.get("title") or "", (r.parsed.get("selection") or {}).get("path") or ""
+
+
+class TestTitlePostProcessing(unittest.TestCase):
+    """Post-processing keeps a valid model title as written (title barrage, step 3)."""
+
+    def test_keeps_acronyms_and_mixed_case(self) -> None:
+        cases = [
+            ("NATO expansion history", "How did NATO grow after 1990?", "NATO Expansion History"),
+            ("TCP vs UDP", "Explique-moi la différence entre TCP et UDP", "TCP vs UDP"),
+            ("iPhone battery drain", "My iPhone battery drains overnight", "iPhone Battery Drain"),
+            ("OCR for scanned PDFs", "How do I extract text from a scanned PDF?", "OCR for Scanned PDFs"),
+            ("Artemis II launch date", "Look online for the latest Artemis II launch date", "Artemis II Launch Date"),
+            ("Python GIL", "Explain Python's GIL like I'm a junior dev", "Python GIL"),
+            ("macOS window tiling", "snap windows to halves of the screen on macOS?", "macOS Window Tiling"),
+            ("unique_ptr vs shared_ptr", "C++ smart pointers: unique_ptr or shared_ptr?", "unique_ptr vs shared_ptr"),
+        ]
+        for raw, user, expected in cases:
+            with self.subTest(raw=raw):
+                title, path = _title(raw, user)
+                self.assertEqual(title, expected)
+                self.assertEqual(path, "model_line")
+
+    def test_keeps_apostrophes_inside_words(self) -> None:
+        for raw, expected in (
+            ("Dragon's Library", "Dragon's Library"),
+            ("Python's GIL", "Python's GIL"),
+            ("Alzheimer’s Disease Causes", "Alzheimer’s Disease Causes"),
+            ("'Sky Color'", "Sky Color"),
+        ):
+            with self.subTest(raw=raw):
+                self.assertEqual(_title(raw, "a question")[0], expected)
+
+    def test_common_topic_words_are_not_banned(self) -> None:
+        cases = [
+            ("Search Engine Optimization", "How do I improve my site's ranking on Google?"),
+            ("User Authentication Storage", "How should I store passwords for user login?"),
+            ("Message Queue Comparison", "Kafka vs RabbitMQ for our event bus?"),
+            ("Python 3.13 New Features", "What's new in Python 3.13?"),
+            ("Extract Text From PDF", "How do I extract text from a scanned PDF?"),
+            ("Novel Title Ideas", "Give me some title ideas for my novel"),
+            ("Pixel Art Platformer Engine", "Which game engine for a 2D platformer?"),
+            ("Web Development Basics", "Where do I start with making websites?"),
+        ]
+        for raw, user in cases:
+            with self.subTest(raw=raw):
+                title, path = _title(raw, user)
+                self.assertEqual(title, raw)
+                self.assertEqual(path, "model_line")
+
+    def test_short_topic_prompt_can_be_its_own_title(self) -> None:
+        cases = [
+            ("Sourdough Starter Tips", "Sourdough starter tips"),
+            ("Taxes", "taxes"),
+            ("taxes", "taxes"),
+            ("Hiking Trails Near Denver", "Best hiking trails near Denver"),
+            ("Rotator Cuff Tear", "@[tool:pubmed] Rotator cuff tear treatments"),
+        ]
+        for raw, user in cases:
+            with self.subTest(raw=raw):
+                title, path = _title(raw, user, "Here are some details.")
+                self.assertEqual(title.lower(), raw.lower())
+                self.assertEqual(path, "model_line")
+
+    def test_still_rejects_copied_requests(self) -> None:
+        title, path = _title(
+            "Tell Me About Black Holes",
+            "tell me about black holes",
+            "Black holes are regions of spacetime where gravity is so strong...",
+        )
+        self.assertNotEqual(path, "model_line")
+        self.assertNotIn("tell me", title.lower())
+
+    def test_strips_decoration_around_the_title(self) -> None:
+        for raw, expected in (
+            ("Rust Borrow Checker.", "Rust Borrow Checker"),
+            ("**Kafka vs RabbitMQ**", "Kafka vs RabbitMQ"),
+            ("Title: Sourdough Basics", "Sourdough Basics"),
+            ("# Docker Compose Networking", "Docker Compose Networking"),
+            ("What's New in Python 3.13?", "What's New in Python 3.13"),
+            ("Moving to Washington D.C.", "Moving to Washington D.C."),
+        ):
+            with self.subTest(raw=raw):
+                self.assertEqual(_title(raw, "a question")[0], expected)
+
+    def test_rejects_meta_commentary_and_cut_off_fragments(self) -> None:
+        for raw in (
+            "The user wants a title about sourdough",
+            "Here is a title",
+            "Taxes a Broad Topic a",
+            "Guide to the",
+        ):
+            with self.subTest(raw=raw):
+                _title_text, path = _title(raw, "Sourdough starter tips?")
+                self.assertNotEqual(path, "model_line")
+
+    def test_web_search_echo_still_rejected(self) -> None:
+        title, path = _title(
+            "Search For Framework Laptop Reviews",
+            "Search the web for reviews of the Framework Laptop 13",
+            "Reviewers generally praise the Framework Laptop 13's repairability.",
+        )
+        self.assertNotEqual(path, "model_line")
+        self.assertFalse(title.lower().startswith("search"))
+
+
 if __name__ == "__main__":
     unittest.main()

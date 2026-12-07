@@ -1,6 +1,7 @@
 import sqlite3
 import uuid
 import json
+from collections.abc import Iterable
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -1428,6 +1429,32 @@ class DatabaseManager:
                 )
                 conn.commit()
                 return True
+        except Exception as e:
+            logger.error(f"Failed to rename session {session_id}: {e}")
+            return False
+
+    def rename_session_if_title_in(
+        self, session_id: str, new_title: str, current_titles: Iterable[str]
+    ) -> bool:
+        """Rename only while the session's title is one of ``current_titles``.
+
+        Automatic titling uses this so a title the user set in the meantime is
+        kept. Returns False when nothing was renamed (title changed, no such
+        session, or a database error).
+        """
+        titles = sorted({str(t) for t in current_titles})
+        if not titles:
+            return False
+        placeholders = ", ".join("?" for _ in titles)
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.execute(
+                    "UPDATE sessions SET title = ?, updated_at = CURRENT_TIMESTAMP "
+                    f"WHERE id = ? AND COALESCE(title, '') IN ({placeholders})",
+                    (new_title, session_id, *titles),
+                )
+                conn.commit()
+                return cursor.rowcount > 0
         except Exception as e:
             logger.error(f"Failed to rename session {session_id}: {e}")
             return False
