@@ -21,6 +21,16 @@ META_JSON_COLUMN = "meta_json"
 VECTOR_DIM = get_mode_spec(DEFAULT_MODE).vector_dim
 
 
+def source_equals_clause(source: str) -> str:
+    """The filter ``source = '<source>'`` with the name quoted as a SQL string.
+
+    Doubling ``'`` is the only escaping a Lance string literal needs: a name with
+    an apostrophe (``Investor's Guide.pdf``) otherwise ends the literal early and
+    the query fails.
+    """
+    return "source = '" + str(source or "").replace("'", "''") + "'"
+
+
 def _schema_for_dim(vector_dim: int) -> pa.Schema:
     return pa.schema([
         pa.field("vector", pa.list_(pa.float32(), int(vector_dim))),
@@ -191,11 +201,10 @@ class DocumentStore:
         dummy = [0.0] * self.vector_dim
         try:
             for src in self.get_all_indexed_sources():
-                esc = str(src).replace("'", "''")
                 rows = (
                     self.table.search(dummy)
                     .limit(50_000)
-                    .where(f"source = '{esc}'")
+                    .where(source_equals_clause(str(src)))
                     .select(["text"])
                     .to_list()
                 )
@@ -243,7 +252,7 @@ class DocumentStore:
             result = (
                 self.table.search([0.0] * self.vector_dim)
                 .limit(1)
-                .where(f"source = '{source}'")
+                .where(source_equals_clause(source))
                 .to_list()
             )
             return len(result) > 0
@@ -254,7 +263,7 @@ class DocumentStore:
         from datetime import timedelta
 
         try:
-            self.table.delete(f'source = "{source_name}"')
+            self.table.delete(source_equals_clause(source_name))
             logger.info(f"Logical delete complete for '{source_name}'.")
             try:
                 if hasattr(self.table, "optimize"):
@@ -269,7 +278,7 @@ class DocumentStore:
 
     def rename_document(self, old_source: str, new_source: str) -> bool:
         try:
-            self.table.update(where=f"source = '{old_source}'", values={"source": new_source})
+            self.table.update(where=source_equals_clause(old_source), values={"source": new_source})
             logger.info(f"Successfully renamed vectors from '{old_source}' to '{new_source}'.")
             return True
         except Exception as e:
@@ -278,7 +287,7 @@ class DocumentStore:
                 records = (
                     self.table.search([0.0] * self.vector_dim)
                     .limit(100000)
-                    .where(f"source = '{old_source}'")
+                    .where(source_equals_clause(old_source))
                     .to_list()
                 )
                 if not records:
@@ -288,7 +297,7 @@ class DocumentStore:
                     r["source"] = new_source
                     r.pop("_distance", None)
                 self.table.add(records)
-                self.table.delete(f"source = '{old_source}'")
+                self.table.delete(source_equals_clause(old_source))
                 logger.info(f"Fallback rename complete for '{new_source}'.")
                 return True
             except Exception as fallback_err:
@@ -301,21 +310,29 @@ class DocumentStore:
         results = (
             self.table.search([0.0] * self.vector_dim)
             .limit(10000)
-            .where(f"source = '{source}'")
+            .where(source_equals_clause(source))
             .to_list()
         )
         results.sort(key=lambda x: x["chunk_id"])
         return results
 
     def reconstruct_document(self, source: str) -> str:
+        """The document's text joined from its chunks; ``""`` when it has none.
+
+        A document with no rows, or a lookup that fails, has no text: callers put
+        this into the model's context, so it must never be the Library preview's
+        "not found" line or an error message.
+        """
         from core.chunking.library_preview import build_library_preview_plain
 
         try:
             results = self._fetch_document_chunks(source)
-            return build_library_preview_plain(results)
         except Exception as e:
             logger.error(f"Failed to reconstruct {source}: {e}")
-            return f"Error loading document: {str(e)}"
+            return ""
+        if not results:
+            return ""
+        return build_library_preview_plain(results)
 
     def reconstruct_document_for_preview(
         self,

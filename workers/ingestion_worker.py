@@ -13,6 +13,7 @@ from core.sidecar_prompts import build_ingest_blurb_sample
 from core.chunking.semantic_ingest import chunk_document_for_precision_ingest
 from core.knowledge.document.builders.library_builder import build_document_from_path
 from core.library_ingest_modes import is_precision_ingest_mode
+from core.library_source_name import library_source_name
 from core.library_pro_features import resolve_import_ingest_mode
 
 logger = logging.getLogger("Qube.RAG")
@@ -67,7 +68,7 @@ class IngestionWorker(QThread):
         
         for i, path in enumerate(self.file_paths):
             try:
-                source = path.name
+                source = library_source_name(path)
                 
                 file_size_kb = round(path.stat().st_size / 1024, 2)
                 
@@ -155,8 +156,8 @@ class IngestionWorker(QThread):
                 self.file_done.emit(f"Indexed: {source}")
 
             except Exception as e:
-                self.error_occurred.emit(f"Failed on {path.name}: {str(e)}")
-                logger.error(f"Ingestion crashed on {path.name}", exc_info=True)
+                self.error_occurred.emit(f"Failed on {library_source_name(path)}: {str(e)}")
+                logger.error(f"Ingestion crashed on {library_source_name(path)}", exc_info=True)
 
             self.progress_update.emit(int((i + 1) / total_files * 100))
 

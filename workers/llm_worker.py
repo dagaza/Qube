@@ -295,7 +295,7 @@ from core.help_corpus_retrieval import (
     match_canonical_answer,
 )
 
-from mcp.rag_tool import rag_search
+from mcp.rag_tool import SCOPED_SOURCE_MISSING_KEY, rag_search
 from mcp.memory_tool import memory_search
 from workers.intent_router import EmbeddingCache
 
@@ -4470,6 +4470,18 @@ class LLMWorker(QThread):
         library_sources_empty = (
             composer_tool == "library" and not all_ui_sources and not retrieval_insufficient
         )
+        # The document attached to this message has no indexed text: the turn
+        # says it couldn't be read, instead of answering from the file's name.
+        attached_document_missing = bool(
+            attachment_file_active
+            and not all_ui_sources
+            and (rag_result or {}).get(SCOPED_SOURCE_MISSING_KEY)
+        )
+        if attached_document_missing:
+            logger.warning(
+                "[LLM Worker] Attached document has no indexed text; "
+                "the reply says it could not be read."
+            )
         composer_help_attached = composer_tool == "help"
         _evidence_bundle = getattr(self, "_turn_evidence_bundle", None)
         if _evidence_bundle is not None:
@@ -4970,6 +4982,7 @@ class LLMWorker(QThread):
             library_insufficient=library_insufficient,
             memory_insufficient=memory_insufficient,
             library_sources_empty=library_sources_empty,
+            attached_document_missing=attached_document_missing,
             prior_web_empty_follow_up=prior_web_empty_follow_up,
             scientific_medical_disclaimer=scientific_medical_disclaimer,
             financial_disclaimer=financial_disclaimer,

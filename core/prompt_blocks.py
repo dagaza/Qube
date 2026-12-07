@@ -33,6 +33,7 @@ from core.memory_filters import (
     RETRIEVAL_INSUFFICIENT_SUFFIX,
     LIBRARY_INSUFFICIENT_SUFFIX,
     LIBRARY_EMPTY_SUFFIX,
+    ATTACHED_DOCUMENT_MISSING_SUFFIX,
     MEMORY_INSUFFICIENT_SUFFIX,
     LIBRARY_AND_MEMORY_INSUFFICIENT_SUFFIX,
     CHAT_FOLLOW_UP_WEB_EMPTY_SUFFIX,
@@ -237,6 +238,7 @@ def build_prompt_blocks(
     library_insufficient: bool = False,
     memory_insufficient: bool = False,
     library_sources_empty: bool = False,
+    attached_document_missing: bool = False,
     prior_web_empty_follow_up: bool = False,
     scientific_medical_disclaimer: bool = False,
     financial_disclaimer: bool = False,
@@ -304,6 +306,12 @@ def build_prompt_blocks(
     elif rag_capability_blocked:
         persona = _BASE_PERSONA
         suffixes.append(RAG_CAPABILITY_DISABLED_SUFFIX)
+    elif attached_document_missing:
+        # The attached document has no indexed text: nothing was searched, so
+        # neither "nothing matched" nor "your documents don't cover this" is true.
+        no_sources = True
+        persona = _BASE_PERSONA
+        suffixes.append(ATTACHED_DOCUMENT_MISSING_SUFFIX)
     elif retrieval_insufficient:
         # S4: sources were found but the relevance gate kept none. Takes
         # precedence over the web-empty wording ("search returned nothing").
