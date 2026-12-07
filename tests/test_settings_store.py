@@ -73,6 +73,24 @@ class TestSettingsStore(unittest.TestCase):
         self.assertEqual(store.get("qube.engine.mode"), "external")
         self.assertTrue(self.user_path.is_file())
 
+    def test_migrate_from_qsettings_skips_hardware_tuning(self) -> None:
+        # A QSettings file frozen in May held 12 GPU layers and 6 threads; a fresh
+        # profile must use the hardware-based defaults instead.
+        legacy = {"engine_mode": "external", "internal_n_gpu_layers": 12, "internal_n_threads": 6}
+        mock_qs = MagicMock()
+        mock_qs.contains.side_effect = lambda key: key in legacy
+        mock_qs.value.side_effect = lambda key: legacy.get(key)
+
+        with patch("PyQt6.QtCore.QSettings", return_value=mock_qs):
+            store = SettingsStore(user_path=self.user_path, schema_path=self.schema_path)
+        self.assertEqual(store.get("qube.engine.mode"), "external")
+        self.assertFalse(store.contains("qube.native.gpuLayers"))
+        self.assertFalse(store.contains("qube.native.cpuThreads"))
+        data = json.loads(self.user_path.read_text(encoding="utf-8"))
+        self.assertNotIn("qube.native.gpuLayers", data)
+        self.assertNotIn("qube.native.cpuThreads", data)
+        mock_qs.value.assert_called_once_with("engine_mode")
+
     def test_reload_from_disk_detects_changes(self) -> None:
         with patch.object(SettingsStore, "_migrate_from_qsettings", return_value=False):
             store = self._store()

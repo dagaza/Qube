@@ -410,6 +410,9 @@ class MainWindow(QMainWindow):
         if self._native_engine is not None:
             self._native_engine.load_finished.connect(self._on_native_model_load_finished_ui)
             self._native_engine.status_update.connect(self._on_native_engine_status_update)
+            self._native_engine.memory_pressure_warning.connect(
+                self._on_native_memory_pressure_warning
+            )
         self._setup_tray()
         self._setup_companion()
         self._start_timers()
@@ -3320,6 +3323,14 @@ class MainWindow(QMainWindow):
         self._sync_native_model_eject_button()
         self._llm_worker.eject_loaded_native_model()
 
+    def _on_native_memory_pressure_warning(self, pressure: object) -> None:
+        """Toast when the model's weights don't fit in free memory (read from disk)."""
+        from core.model_memory_fit import ModelMemoryPressure
+        from core.notification_types import native_model_memory_pressure_event
+
+        if isinstance(pressure, ModelMemoryPressure):
+            self.emit_notification(native_model_memory_pressure_event(pressure))
+
     def _on_native_engine_status_update(self, message: str) -> None:
         msg = str(message or "").strip()
         if msg == "Loading native model…":
@@ -4594,7 +4605,18 @@ class MainWindow(QMainWindow):
     def _update_mini_telemetry(self):
         """Refreshes the sidebar metrics and syncs the main dashboard."""
         # 1. Gather fresh stats
-        ram = int(psutil.virtual_memory().percent)
+        # RAM counts the loaded models' weights that Linux reports as free file cache.
+        from core.model_memory_fit import (
+            loaded_models_file_backed_bytes,
+            ram_gauge_tooltip,
+            read_ram_gauge,
+        )
+
+        ram_gauge = read_ram_gauge(
+            loaded_models_file_backed_bytes(self._native_engine, self._sidecar_worker)
+        )
+        ram = ram_gauge.percent
+        ram_tip = ram_gauge_tooltip(ram_gauge)
         cpu = int(psutil.cpu_percent())
         # Note: Using self._gpu_monitor to match your existing logic
         gpu = int(self._gpu_monitor.get_load()) if self._gpu_monitor else 0
@@ -4604,14 +4626,16 @@ class MainWindow(QMainWindow):
         if hasattr(self, 'side_cpu_lbl'):
             self.side_cpu_lbl.setText(f"CPU {cpu}%")
             self.side_ram_lbl.setText(f"RAM {ram}%")
+            self.side_ram_lbl.setToolTip(ram_tip)
             self.side_gpu_lbl.setText(f"GPU {gpu}%")
-            
+
         # 3. Keep the Advanced Telemetry screen in sync
         # This prevents the sidebar and the main graph from ever showing different numbers
         if self._telemetry_view is not None:
             tv = self._telemetry_view
             tv.live_cpu_lbl.setText(f"CPU: {cpu}%")
             tv.live_ram_lbl.setText(f"RAM: {ram}%")
+            tv.set_ram_tooltip_detail(ram_tip)
             tv.live_gpu_lbl.setText(f"GPU: {gpu}%")
 
     # ------------------------------------------------------------------ #

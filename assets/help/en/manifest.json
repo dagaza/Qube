@@ -1,7 +1,7 @@
 {
   "schema": "qube.help_corpus_manifest.v1",
   "locale": "en",
-  "corpus_version": "1.0.35",
+  "corpus_version": "1.0.36",
   "min_app_version": "1.0.0",
   "max_app_version": null,
   "collection_id": "qube.documentation",
@@ -1486,7 +1486,12 @@
         "vram tuning",
         "gpu slider maximum",
         "slider not full",
-        "inference stack layer cap"
+        "inference stack layer cap",
+        "slow replies",
+        "computer sluggish",
+        "model read from disk",
+        "model may not fit in memory",
+        "memory pressure"
       ],
       "related": [
         "index",

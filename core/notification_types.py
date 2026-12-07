@@ -7,9 +7,12 @@ import uuid
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from core.app_notification_types import AppNotificationRequest
+
+if TYPE_CHECKING:
+    from core.model_memory_fit import ModelMemoryPressure
 
 
 class NotificationSeverity(str, Enum):
@@ -234,6 +237,63 @@ def native_model_reloaded_from_settings_event(
         rate_limit_key="native_hardware_reload",
         rate_limit_sec=3.0,
         icon_name="fa5s.cube",
+    )
+
+
+def _format_duration(seconds: float) -> str:
+    s = max(0, int(round(seconds)))
+    if s < 60:
+        return f"{s} s"
+    return f"{s // 60} min {s % 60} s"
+
+
+def native_model_memory_pressure_event(pressure: ModelMemoryPressure) -> NotificationEvent:
+    """Warn when the native model's weights don't fit in free memory and are read from disk.
+
+    ``predicted`` comes right after a load; ``observed`` after a reply during which the
+    weights were read from disk more than once.
+    """
+    gib = 1024**3
+    name = str(pressure.model_name or "").strip() or "The model"
+    weights_gb = pressure.file_backed_bytes / gib
+    free_gb = max(0, pressure.available_bytes) / gib
+    where = f"about {weights_gb:.1f} GB of its weights in system memory"
+    if not pressure.weights_stay_mapped and pressure.n_layers:
+        cpu_layers = max(0, pressure.n_layers - max(0, pressure.n_gpu_layers))
+        where += f" ({cpu_layers} of {pressure.n_layers} layers on the CPU)"
+    advice = "Close other apps or choose a smaller model"
+    if pressure.discrete_gpu:
+        advice += ", or raise GPU offload layers in Settings → AI & Models"
+    advice += "."
+    if pressure.kind == "observed":
+        title = "Model is being read from disk"
+        body = (
+            f"While answering, Qube read {pressure.disk_read_bytes / gib:.1f} GB from disk "
+            f"in {_format_duration(pressure.elapsed_s)}. {name} keeps {where}, but only "
+            f"{free_gb:.1f} GB is free, so parts of it are dropped and read again for every "
+            f"word. That is why replies are slow and your computer may stall. {advice}"
+        )
+        rate_limit_sec = 900.0
+    else:
+        title = "Model may not fit in memory"
+        body = (
+            f"{name} keeps {where}, but only {free_gb:.1f} GB is free. Parts of it will be "
+            "read from disk again for every word, which makes replies very slow and can "
+            f"make your computer stall. {advice}"
+        )
+        rate_limit_sec = 120.0
+    return NotificationEvent(
+        title=title,
+        body=body,
+        severity=NotificationSeverity.WARNING,
+        category="system",
+        action_label="Open AI & Models",
+        action_id="open_settings_section:ai.models",
+        auto_dismiss_ms=0,
+        dedupe_key=f"native_model_memory_pressure:{pressure.kind}",
+        rate_limit_key=f"native_model_memory_pressure:{pressure.kind}",
+        rate_limit_sec=rate_limit_sec,
+        tray_bump=True,
     )
 
 

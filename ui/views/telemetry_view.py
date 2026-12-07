@@ -20,6 +20,8 @@ from ui.shell_theme import muted_icon_color, telemetry_metric_colors
 
 logger = logging.getLogger("Qube.UI.Telemetry")
 
+_RAM_TOOLTIP = "System memory currently in use, including loaded models' weights."
+
 
 class TelemetryView(QWidget):
     def __init__(self, workers: dict, gpu_monitor, native_engine=None):
@@ -185,8 +187,9 @@ class TelemetryView(QWidget):
             "CPU: 0%", theme_for(is_dark=True).success, "Processor utilization across all cores."
         )
         ram_item, self.live_ram_lbl, self._ram_legend_pill = self._create_legend_item(
-            "RAM: 0%", theme_for(is_dark=True).info, "System memory currently in use."
+            "RAM: 0%", theme_for(is_dark=True).info, _RAM_TOOLTIP
         )
+        self._ram_legend_item = ram_item
         gpu_item, self.live_gpu_lbl, self._gpu_legend_pill = self._create_legend_item(
             "GPU: 0%", theme_for(is_dark=True).accent, "Graphics processor compute utilization."
         )
@@ -673,6 +676,13 @@ class TelemetryView(QWidget):
         layout.addWidget(lbl)
         return container, lbl, pill
 
+    def set_ram_tooltip_detail(self, detail: str) -> None:
+        """RAM legend tooltip, with why it differs from system monitors when it does."""
+        tip = f"{_RAM_TOOLTIP} {detail}" if detail else _RAM_TOOLTIP
+        for widget in (getattr(self, "live_ram_lbl", None), getattr(self, "_ram_legend_item", None)):
+            if widget is not None:
+                widget.setToolTip(tip)
+
     def set_active_session_id(self, session_id: str | None) -> None:
         if hasattr(self, "session_egress_panel"):
             self.session_egress_panel.set_session_id(session_id)
@@ -763,12 +773,25 @@ class TelemetryView(QWidget):
         self._refresh_session_egress_panel()
         self._refresh_web_discovery_snapshot()
 
+        ram_tip = ""
         try:
+            from core.model_memory_fit import (
+                loaded_models_file_backed_bytes,
+                ram_gauge_tooltip,
+                read_ram_gauge,
+            )
+
             cpu = int(psutil.cpu_percent())
-            ram = int(psutil.virtual_memory().percent)
+            sidecar = self.workers.get("sidecar_worker") if getattr(self, "workers", None) else None
+            ram_gauge = read_ram_gauge(
+                loaded_models_file_backed_bytes(self._native_engine, sidecar)
+            )
+            ram = ram_gauge.percent
+            ram_tip = ram_gauge_tooltip(ram_gauge)
         except Exception as e:
             logger.debug("CPU/RAM read failed: %s", e)
             cpu, ram = 0, 0
+        self.set_ram_tooltip_detail(ram_tip)
         try:
             gpu = int(self.gpu_monitor.get_load()) if self.gpu_monitor else 0
         except Exception as e:

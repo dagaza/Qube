@@ -3,7 +3,8 @@ User settings persisted as JSON at ``~/.qube/settings.json``.
 
 Keys use dotted IDs (e.g. ``qube.engine.mode``) described in
 ``assets/config/settings.schema.json``. Legacy Qt ``QSettings`` values are
-imported once when the user file does not yet exist.
+imported once when the user file does not yet exist, except hardware tuning
+(``_LEGACY_KEYS_NOT_IMPORTED``).
 """
 from __future__ import annotations
 
@@ -36,6 +37,15 @@ _LEGACY_TO_DOTTED: dict[str, str] = {
     "audio_input_device_index": "qube.audio.inputDeviceIndex",
     "audio_output_device_index": "qube.audio.outputDeviceIndex",
 }
+
+# Hardware tuning is not imported. It depends on the machine and the model, and Qube
+# stopped writing QSettings when settings.json arrived (2026-05-23), so a fresh
+# profile would take months-old values over the defaults Qube works out from the
+# hardware: e.g. 12 GPU layers instead of full offload on an AMD APU, which left
+# most of a 9B model in the file cache and read from disk for every token.
+_LEGACY_KEYS_NOT_IMPORTED: frozenset[str] = frozenset(
+    {"internal_n_gpu_layers", "internal_n_threads"}
+)
 
 _QSETTINGS_ORG = "Dagaza"
 _QSETTINGS_APP = "Qube"
@@ -179,8 +189,12 @@ class SettingsStore:
 
         qs = QSettings(_QSETTINGS_ORG, _QSETTINGS_APP)
         migrated_any = False
+        not_imported: list[str] = []
         for legacy_key, dotted in _LEGACY_TO_DOTTED.items():
             if not qs.contains(legacy_key):
+                continue
+            if legacy_key in _LEGACY_KEYS_NOT_IMPORTED:
+                not_imported.append(legacy_key)
                 continue
             raw = qs.value(legacy_key)
             if legacy_key == "wakeword_thresholds_json":
@@ -196,6 +210,12 @@ class SettingsStore:
             migrated_any = True
         if migrated_any:
             logger.info("Imported %d preference(s) from QSettings into %s", len(self._overrides), self.user_path)
+        if not_imported:
+            logger.info(
+                "Did not import hardware tuning from QSettings (%s); using defaults for "
+                "this machine",
+                ", ".join(sorted(not_imported)),
+            )
         return migrated_any
 
     def contains(self, key: str) -> bool:
