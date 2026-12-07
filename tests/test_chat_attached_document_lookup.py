@@ -14,6 +14,7 @@ with an apostrophe or a double quote work in every store query (4).
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -279,11 +280,13 @@ def test_library_source_name(raw, clean):
     assert library_source_name(raw) == clean
 
 
+# The path-only tests below create no files: Windows (where CI runs) does not
+# allow a line break in a file name, and these helpers only read the name.
+
+
 def test_the_chat_attach_plan_uses_the_library_name(tmp_path):
     a = tmp_path / BROKEN_NAME
     b = tmp_path / "second\nfile.md"
-    for p in (a, b):
-        p.write_text("text", encoding="utf-8")
     plan = build_conversation_ingest_attach_plan("sid", [a, b])
     assert plan.attach_basename == CLEAN_NAME
     assert plan.also_ingested == ["second file.md"]
@@ -292,12 +295,8 @@ def test_the_chat_attach_plan_uses_the_library_name(tmp_path):
 
 
 def test_two_files_with_the_same_library_name_are_one(tmp_path):
-    (tmp_path / "d1").mkdir()
-    (tmp_path / "d2").mkdir()
     a = tmp_path / "d1" / "a\nb.pdf"
     b = tmp_path / "d2" / "a b.pdf"
-    for p in (a, b):
-        p.write_text("x", encoding="utf-8")
     assert filter_library_ingest_paths([a, b]) == [a]
 
 
@@ -314,6 +313,10 @@ def test_declining_overwrite_skips_a_file_stored_under_its_raw_name(tmp_path):
     assert kept == []
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="Windows file names cannot contain line breaks, so there is no such file to ingest",
+)
 def test_the_ingestion_worker_indexes_under_the_library_name(tmp_path):
     from unittest.mock import MagicMock
 
