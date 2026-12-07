@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-07
+
 ### Added
 - **Developer tools:** A chat-titling barrage (`tools/title_barrage.py`, with 50 invented first exchanges in `eval/fixtures/title_barrage/cases.json`) runs the sidecar's titling the way the app does, checks every title, and records the model's raw output next to the final title, so a bad title can be traced to the model or to the clean-up. `--replay` re-runs only the clean-up on saved outputs, without the model. Your own chats can be added at run time with `--real-db`; their results are written outside the repository only.
 
