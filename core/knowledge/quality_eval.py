@@ -64,8 +64,10 @@ DEFAULT_FIXTURE_BUDGET = 3  # balanced profile max_results
 KEPT_TITLE_CHARS = 120  # reports cut kept titles to this many characters
 # production — the query today's code builds from the turn and history;
 # standalone — the gold standalone question (what S5/S6 aim for);
-# captured — the query string recorded at capture time (S2–S4 baselines).
-QUERY_MODES: tuple[str, ...] = ("production", "standalone", "captured")
+# captured — the query string recorded at capture time (S2–S4 baselines);
+# topic — the pool of the question's topic searched (plan S50, ``--topic-arm``),
+#   ranked against the production query: S50 changes the search, not the gate.
+QUERY_MODES: tuple[str, ...] = ("production", "standalone", "captured", "topic")
 
 # Metrics where larger is better / smaller is better (used by baseline compare).
 HIGHER_IS_BETTER: tuple[str, ...] = (
@@ -261,6 +263,8 @@ def pool_variant(fixture: dict[str, Any], query_mode: str = "production") -> str
     """
     if query_mode == "standalone" and "standalone" in _fixture_variants(fixture):
         return "standalone"
+    if query_mode == "topic" and "topic" in _fixture_variants(fixture):
+        return "topic"
     return "production"
 
 
@@ -738,7 +742,10 @@ def fixture_today(
     A recapture's pool (S24) is dated by the recapture, not the first capture.
     """
     raw = str(fixture.get("captured_at") or "").strip()
-    stage = active_recapture(fixture, pool_variant(fixture, query_mode), as_of, route_arm)
+    variant = pool_variant(fixture, query_mode)
+    if variant == "topic":
+        raw = str((fixture.get("topic") or {}).get("captured_at") or raw).strip()
+    stage = active_recapture(fixture, variant, as_of, route_arm)
     if stage is not None:
         raw = str((fixture["recaptures"][stage] or {}).get("captured_at") or raw).strip()
     if not raw:
@@ -1143,7 +1150,7 @@ def fixture_ranking_query(fixture: dict[str, Any], *, query_mode: str = "product
     """Query the ranker scores against (see ``QUERY_MODES``).
 
     ``standalone`` falls back to the production query when no standalone
-    question exists.
+    question exists; ``topic`` ranks against the production query (plan S50).
     """
     if query_mode == "captured":
         return _captured_query(fixture)
