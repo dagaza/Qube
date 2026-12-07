@@ -122,7 +122,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Nature’s Wind Turbines: The Measured Aerodynamic Efficiency of Spinning Seeds Approaches Theoretical Limits",
@@ -147,7 +148,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Nature’s Wind Turbines: The Measured Aerodynamic Efficiency of Spinning Seeds Approaches Theoretical Limits",
@@ -172,7 +174,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
@@ -200,7 +203,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mechanical vibration. Evaluation of machine vibration by measurements on non-rotating parts",
@@ -228,7 +232,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "REpower delivers 295 MW of offshore wind turbines",
@@ -251,7 +256,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "PROFILES OF SCIENTISTS AND ENGINEERS: MECHANICAL ENGINEER",
@@ -274,7 +280,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Wind Turbines adaptive to Japanese Environments",
@@ -299,7 +306,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "INTELLIGENT PREDICTION OF LOAD-DEPENDENT POWER LOSS IN A WIND TURBINE GEARBOX: APPLICATION TO 3. 0 MW WIND TURBINES",
@@ -332,7 +340,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Frequency support Scheme based on parametrized power curve for de-loaded Wind Turbine under various wind speed",
@@ -367,7 +376,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generation of Infra sound to replicate a wind turbine",
@@ -399,7 +409,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Wind Turbine Design: Multi-Objective Optimization",
@@ -433,7 +444,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Modeling the effect of wind speed and direction shear on utility-scale wind turbine power production",
@@ -471,7 +483,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Wind Turbine Gearbox Condition Based Monitoring",
@@ -502,7 +515,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Digital Twin Framework for Time to Failure Forecasting of Wind Turbine Gearbox: A Concept",
@@ -535,7 +549,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -635,7 +650,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Nonlinear System Identification for Model-Based Control of Waked Wind Turbines",
@@ -670,7 +686,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Identification of loading conditions resulting in roller slippage in gearbox bearings of large wind turbines",
@@ -696,7 +713,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Synchronous Analysis in Wind Turbine Gearbox Condition Monitoring",
@@ -723,7 +741,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Design and Dynamic Analysis of a Compact 10 MW Medium Speed Gearbox for Offshore Wind Turbines",
@@ -750,7 +769,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Intelligent system for fault detection in wind turbines gearbox",
@@ -777,7 +797,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Implementation of Advanced Wind Turbine Controllers for Scaled Turbine Testing in a Wind Tunnel",
@@ -805,7 +826,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:26:23+0100"

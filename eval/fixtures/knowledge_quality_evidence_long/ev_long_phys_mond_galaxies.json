@@ -126,7 +126,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "New Physics at Low Accelerations (MOND): an Alternative to Dark Matter",
@@ -170,7 +171,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "An extensive study of dynamical friction in dwarf galaxies: the role of stars, dark matter, halo profiles and MOND",
@@ -210,7 +212,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "MOND vs. dark matter in light of historical parallels",
@@ -258,7 +261,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Alternative to particle dark matter",
@@ -300,7 +304,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Alternatives to dark matter and dark energy",
@@ -339,7 +344,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Methodological reflections on the MOND/dark matter debate",
@@ -385,7 +391,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Testing galaxy formation and dark matter with low surface brightness galaxies",
@@ -423,7 +430,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "An Interesting Equation Yields the Mond but Does Not Rule Out the Existence of Dark Matter",
@@ -448,7 +456,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Interesting Equation Yields the Mond but Does Not Rule Out the Existence of Dark Matter",
@@ -473,7 +482,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Interesting Equation Leads to the MOND but Does not Rule out the Existence of Dark Matter",
@@ -498,7 +508,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Non-Associative Sedenionic Quantum Gravity: Implications for Galaxy Rotation Curves and Cluster Mass Profiles without Dark Matter or Mond",
@@ -523,7 +534,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Quantum-Corrected Gravity from Non-Associative Gauge Theory: A Preliminary Study of Galaxy Rotation Curves Without Dark Matter or Mond",
@@ -549,7 +561,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An alternative to dark matter: MOND",
@@ -572,7 +585,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Toward a MOND-Like Solution to the Galaxy Dark Matter Problem from Minimum Unruh Temperature and Geometric-Mean CMB Temperature",
@@ -597,7 +611,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Galaxy mass models: MOND versus dark matter haloes",
@@ -623,7 +638,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Severe Challenge to the Modified Newtonian Dynamics Phenomenology in Our Galaxy",
@@ -652,7 +668,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "On the couplings of vector mesons in AdS / QCD",
@@ -682,7 +699,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "On the ongoing experiments looking for higher-order interference: What are they really testing?",
@@ -710,7 +728,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Design of Miniature Waveguides and Diamond Window Assembly for RF Extraction and Vacuum Isolation for the CWA",
@@ -745,7 +764,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Theory of quantum circuits with Abelian symmetries",
@@ -773,7 +793,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fossil imprints of the first generation supernova ejecta in extremely metal-deficient stars",
@@ -802,7 +823,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Positivity bounds in scalar-QED EFT at one-loop level",
@@ -833,7 +855,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Baryon Number Transfer Could Delay Quark–Hadron Transition in Cosmology",
@@ -862,7 +885,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions",
@@ -901,7 +925,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Observational tests and theoretical developments of hybrid MOND dark matter models",
@@ -941,7 +966,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Search for Dark Matter, Einstein's Cosmology and MOND",
@@ -980,7 +1006,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "MOND and the lensing fundamental plane: no need for dark matter on galaxy scales",
@@ -1020,7 +1047,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The MOND paradigm",
@@ -1056,7 +1084,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Observational Tests Capable of Validating a Dark Matter Explanation Without Exotic Matter",
@@ -1081,7 +1110,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Non-Baryonic Dark Matter",
@@ -1106,7 +1136,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "MOND vs. Dark Matter, Part II",
@@ -1129,7 +1160,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Dark Matter, MOND and Cosmology",
@@ -1152,7 +1184,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "MOND vs. Dark Matter, Part II",
@@ -1178,7 +1211,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Lessons from Inflation and Cold Dark Matter",
@@ -1203,7 +1237,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Observational tests of wave VS. particle dark matter predictions for early galaxy formation in the hubble frontier fields",
@@ -1228,7 +1263,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions",
@@ -1257,7 +1293,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Novel Test for MOND: Gravitational Lensing by Disc Galaxies",
@@ -1289,7 +1326,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Constraints on dark energy from H II starburst galaxy apparent magnitude versus redshift data",
@@ -1316,7 +1354,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Dark Energy Survey",
@@ -1347,7 +1386,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Alternatives to Dark Matter (?)",
@@ -1373,7 +1413,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "On the absence of a universal surface density, and a maximum Newtonian acceleration in dark matter haloes: consequences for MOND",
@@ -1406,7 +1447,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Possible Couplings of Dark Matter",
@@ -1437,7 +1479,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Rotation curves in Bose-Einstein Condensate Dark Matter Halos",
@@ -1470,7 +1513,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Synoptic Survey Telescope: Dark Energy Science Collaboration",
@@ -1496,7 +1540,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is MOND an Emergent Effective Law of a Complex Dark Matter Sector?",
@@ -1523,7 +1568,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Direct dark matter detection: the next decade",
@@ -1549,7 +1595,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:17+0100"

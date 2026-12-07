@@ -118,7 +118,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Building Machine Translation Systems for the Next Thousand Languages",
@@ -179,7 +180,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Linguist’s Field Note",
@@ -213,7 +215,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Gender Dysphoria: How do Specialized Centers Communicate to Potential Patients?",
@@ -252,7 +255,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Voices of America: Accent, Antidiscrimination Law, and a Jurisprudence for the Last Reconstruction",
@@ -290,7 +294,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How enemies are made: towards a theory of ethnic and religious conflicts",
@@ -331,7 +336,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Playing cards with Cézanne : how the contemporary artists of China copy and recreate",
@@ -374,7 +380,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ancestor, book, church : how Nigerian literature responds to the missionary encounter",
@@ -417,7 +424,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Proto-Korean-Japanese: A New Reconstruction of the Common Origin of the Japanese and Korean Languages",
@@ -454,7 +462,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "On a Sound Change in Proto-Turkic",
@@ -489,7 +498,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Germanic loanwords in Proto-Slavic : origin and accentuation",
@@ -526,7 +536,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Consonant and vowel gradation in the Proto-Germanic n-stems",
@@ -560,7 +571,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A History of East Baltic through Language Contact",
@@ -601,7 +613,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "System PIE : The Primary Phoneme Inventory and Sound Law System for Proto-Indo-European",
@@ -642,7 +655,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Language, law and loanwords in early medieval Gaul: language contact and studies in Gallo-Romance phonology",
@@ -679,7 +693,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fragments of Languages",
@@ -715,7 +730,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "How Academicians were elected and how they were eliminated",
@@ -738,7 +754,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "50 years ago: How prepared were our minds?",
@@ -763,7 +780,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ancient nomads you’ve probably never heard of disappeared from Europe 1,000 years ago. Now, DNA analysis reveals how they lived",
@@ -789,7 +807,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Foy &amp; Gibson’s 8,100,000 miles of yarn: how Australians were sold ‘fashionable’ (and ‘healthy’) wool 100 years ago",
@@ -814,7 +833,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How and Why Do Languages Change and How Do Linguists Know?",
@@ -837,7 +857,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "How to Analyze Texts that Were Burned, Lost, Fragmented, or Never Written",
@@ -862,7 +883,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How the Streets Were Made",
@@ -887,7 +909,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How high will unemployment go? During the Great Depression, 1 in 4 Americans were out of work",
@@ -912,7 +935,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The gauge theory dual of the bilayer XY model with second order Josephson coupling",
@@ -939,7 +963,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Signatures of Nematic Superconductivity in Doped Bi$_2$Se$_3$ under Applied Stress",
@@ -966,7 +991,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Superfluid transition of a ferromagnetic Bose gas",
@@ -993,7 +1019,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Single-exposure x-ray dark-field imaging: quantifying sample microstructure using a single-grid setup",
@@ -1021,7 +1048,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Comment on \"Energy conditions in $f(Q)$ gravity\"",
@@ -1048,7 +1076,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "In vivo 4D x-ray dark-field lung imaging in mice",
@@ -1090,7 +1119,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How to benchmark: the Measure-Explain-Test-Improve loop",
@@ -1116,7 +1146,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Set intersection problems: Integrating projection and quadratic programming algorithms",
@@ -1142,7 +1173,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Reconstructing Proto-Bantu",
@@ -1167,7 +1199,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Reconstructing the Lenis Feature in Proto-Ẹdoid",
@@ -1192,7 +1225,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Lexical entries in major sentence types of Proto-Indo-European",
@@ -1217,7 +1251,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Contributions from new data to the reconstruction of the proto-language",
@@ -1242,7 +1277,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Reconstructing Proto-Nostratic Online",
@@ -1265,7 +1301,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
@@ -1290,7 +1327,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Chapter 8. Reconstructing Proto-Semitic Nominal and Verbal Systems in the Context of Afroasiatic Languages",
@@ -1315,7 +1353,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Reconstructing the Proto-Berber Verb System in Afro-Asiatic Perspective",
@@ -1340,7 +1379,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
@@ -1401,7 +1441,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
@@ -1475,7 +1516,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
@@ -1536,7 +1578,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
@@ -1588,7 +1631,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
@@ -1654,7 +1698,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Adaptive Sequential Test Planning for Multi-Mechanism Reliability Qualification via Bayesian Monte Carlo Tree Search",
@@ -1682,7 +1727,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inverse deformation analysis: an experimental and numerical assessment using the FEniCS Project",
@@ -1735,7 +1781,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Probing magnetic ordering in air stable iron-rich van der Waals minerals",
@@ -1809,7 +1856,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:21:33+0100"

@@ -153,7 +153,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Simple synthetic data reduces sycophancy in large language models",
@@ -193,7 +194,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A survey on multimodal large language models",
@@ -244,7 +246,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Watermark for Large Language Models",
@@ -285,7 +288,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do large language models have a legal duty to tell the truth?",
@@ -328,7 +332,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Language Model Alignment: A Survey",
@@ -375,7 +380,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "TrustLLM: Trustworthiness in Large Language Models",
@@ -483,7 +489,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
@@ -526,7 +533,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Language Models Hallucinate, but May Excel at Fact Verification",
@@ -557,7 +565,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Factuality of Large Language Models: A Survey",
@@ -590,7 +599,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "On Reducing Factual Hallucinations in Graph-to-Text Generation Using Large Language Models",
@@ -619,7 +629,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "From Data to Knowledge: Evaluating How Efficiently Language Models Learn Facts",
@@ -649,7 +660,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Towards Debiasing Fact Verification Models",
@@ -681,7 +693,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Characterizing Mechanisms for Factual Recall in Language Models",
@@ -710,7 +723,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Editing Factual Knowledge in Language Models",
@@ -739,7 +753,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "InFact: Informativeness Alignment for Improved LLM Factuality",
@@ -768,7 +783,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models",
@@ -811,7 +827,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Survey on Hallucination in Large Vision-Language Models",
@@ -854,7 +871,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Large language models hallucination: A comprehensive survey",
@@ -893,7 +911,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Detecting and Preventing Hallucinations in Large Vision Language Models",
@@ -932,7 +951,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Hallucination is Inevitable: An Innate Limitation of Large Language Models",
@@ -971,7 +991,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Evaluating large language models for accuracy incentivizes hallucinations",
@@ -1011,7 +1032,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
@@ -1061,7 +1083,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
@@ -1099,7 +1122,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Zero-Resource Hallucination Prevention for Large Language Models",
@@ -1128,7 +1152,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Micro-Macro Retrieval: Reducing Long-Form Hallucination in Large Language Models",
@@ -1164,7 +1189,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models",
@@ -1197,7 +1223,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Survey of Hallucination in Large Visual Language Models",
@@ -1229,7 +1256,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "SelfCheckHybrid: A Hybrid Framework for Hallucination Detection in Vietnamese Large Language Models",
@@ -1259,7 +1287,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Coarse-to-Fine Highlighting: Reducing Knowledge Hallucination in Large Language Models",
@@ -1291,7 +1320,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Coarse-to-Fine Highlighting: Reducing Knowledge Hallucination in Large Language Models",
@@ -1323,7 +1353,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Attention Calibration for Reducing Hallucination in Large Vision-Language Models",
@@ -1353,7 +1384,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Tutorial Proposal: Hallucination in Large Language Models",
@@ -1383,7 +1415,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Troubling Emergence of Hallucination in Large Language Models - An Extensive Definition, Quantification, and Prescriptive Remediations",
@@ -1417,7 +1450,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Comprehensive Survey of Hallucination in Large Language, Image, Video and Audio Foundation Models",
@@ -1449,7 +1483,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Zero-Resource Hallucination Prevention for Large Language Models",
@@ -1478,7 +1513,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Dawn After the Dark: An Empirical Study on Factuality Hallucination in Large Language Models",
@@ -1511,7 +1547,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Developing a Reliable, Fast, General-Purpose Hallucination Detection and Mitigation Service",
@@ -1543,7 +1580,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Alleviating Hallucinations of Large Language Models through Induced Hallucinations",
@@ -1573,7 +1611,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Diving into Mitigating Hallucinations from a Vision Perspective for Large Vision-Language Models",
@@ -1607,7 +1646,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "CompactifAI: Large Language Models Don't Actually Have To Be Large",
@@ -1632,7 +1672,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CompactifAI: Large Language Models Don't Actually Have To Be Large",
@@ -1657,7 +1698,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CompactifAI: Large Language Models Don’t Actually Have To Be Large",
@@ -1682,7 +1724,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Convincing Teams That They Have What It Takes",
@@ -1705,7 +1748,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Would You Do If You Had a Million Dollars and Didn’t Have to Work? Deciding What You Want to Be When You Grow Up",
@@ -1728,7 +1772,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists have found how to make people hallucinate, and how to measure what they see",
@@ -1753,7 +1798,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Humans (Including Legal Designers) Actually Make Decisions",
@@ -1776,7 +1822,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Well, well, well",
@@ -1801,7 +1848,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1901,7 +1949,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",
@@ -1936,7 +1985,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large language models have learned to use language",
@@ -1962,7 +2012,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Enhancing Human-Like Responses in Large Language Models",
@@ -1994,7 +2045,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Language Models Lack Understanding of Character Composition of Words",
@@ -2026,7 +2078,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Deep Transfer Learning & Beyond: Transformer Language Models in Information Systems Research",
@@ -2053,7 +2106,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality",
@@ -2091,7 +2145,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Reducing Cultural Hallucination in Non-English Languages Via Prompt Engineering for Large Language Models",
@@ -2118,7 +2173,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Rethinking Visual Attention for Reducing Hallucination in Large Vision–Language Models",
@@ -2144,7 +2200,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Draft-Ground-Verify-Revise Framework for Reducing Hallucination in Large Language Models",
@@ -2169,7 +2226,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Application of Reinforcement Learning in Reducing the Hallucination Problem of Large Language Models",
@@ -2194,7 +2252,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "An Analysis of Hallucination in Large Language Models",
@@ -2219,7 +2278,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Large Language Models in Chemistry: Opportunities, Limitations, and Hallucination Risks",
@@ -2244,7 +2304,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Intent Hallucination in Large Language Models: A Systematic Review of Instruction Following, Detection, And Mitigation Techniques",
@@ -2267,7 +2328,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Hallucination in Large Language Models and Two Effective Alleviation Pathways",
@@ -2292,7 +2354,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Hallucination Detection with Small Language Models",
@@ -2318,7 +2381,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "THaMES: An End-to-End Tool for Hallucination Mitigation and Evaluation in Large Language Models",
@@ -2351,7 +2415,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "How do language models learn facts? Dynamics, curricula and hallucinations",
@@ -2382,7 +2447,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:40+0100"

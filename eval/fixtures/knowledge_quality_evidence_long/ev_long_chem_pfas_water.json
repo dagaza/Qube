@@ -24,7 +24,8 @@
     "crossref": 3,
     "arxiv": 3,
     "pubchem": 3,
-    "chemrxiv": 3
+    "chemrxiv": 3,
+    "chembl": 3
   },
   "adapter_queries": {
     "production": {
@@ -37,7 +38,8 @@
       "crossref": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
       "arxiv": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
       "pubchem": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
-      "chemrxiv": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale"
+      "chemrxiv": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale",
+      "chembl": "Which of the newest methods for breaking down PFAS in drinking water have been proven at treatment-plant scale"
     },
     "standalone": {
       "openalex": "Scalable methods for destroying PFAS in drinking water",
@@ -45,7 +47,8 @@
       "arxiv": "Scalable methods for destroying PFAS in drinking water",
       "pubmed": "Scalable methods for destroying PFAS in drinking water",
       "pubchem": "Scalable methods for destroying PFAS in drinking water",
-      "chemrxiv": "Scalable methods for destroying PFAS in drinking water"
+      "chemrxiv": "Scalable methods for destroying PFAS in drinking water",
+      "chembl": "Scalable methods for destroying PFAS in drinking water"
     }
   },
   "routes": {
@@ -94,14 +97,6 @@
       ]
     }
   },
-  "deferred_adapters": {
-    "production": [
-      "chembl"
-    ],
-    "standalone": [
-      "chembl"
-    ]
-  },
   "adapter_latency_ms": {
     "production": {
       "pubmed": 408.7,
@@ -113,7 +108,7 @@
       "crossref": 7221.0,
       "arxiv": 2434.2,
       "pubchem": 21396.9,
-      "chembl": 5041.0,
+      "chembl": 33093.3,
       "chemrxiv": 11774.9
     },
     "standalone": {
@@ -121,7 +116,7 @@
       "crossref": 8151.6,
       "arxiv": 1495.2,
       "pubchem": 22450.4,
-      "chembl": 20259.2,
+      "chembl": 21720.7,
       "chemrxiv": 31947.8,
       "pubmed": 336.4
     }
@@ -158,7 +153,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
@@ -181,7 +177,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Emerging technologies for PFOS/PFOA degradation and removal: A review",
@@ -233,7 +230,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Recommendations for regulatory coherence and effective management of persistent and mobile substances in the soil-sediment–water system to move the circular economy forward",
@@ -290,7 +288,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Selecting sustainable approach for remediation of PFOA contaminated soils: AHP decision-making",
@@ -337,7 +336,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Minnesota Water Resources Conference, October 19-20, 2010: final program and book of abstracts",
@@ -370,7 +370,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Plastics and the Limits of U.S. Environmental Law",
@@ -411,7 +412,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "ARTICLE XIV: THE ARCHITECTURAL METASTASIS AND THE TERMINAL CROSSROADS (The Parisian Terminal Node, Subterranean Pathogenesis, and the Macro-Kinetic Purge)",
@@ -445,7 +447,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Conclusion",
@@ -489,7 +492,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Wide-scope screening of anthropogenic chemicals in impacted rice-based cropping systems in a Mediterranean wetland. N. Montemurro; Y. Soriano; S. Santana-Viera; Y. Picó; S. Perez. 19th INTERNATIONAL CONFERENCE ON CHEMISTRY AND THE ENVIRONMENT (ICCE 2025). Belgrade, Serbia, 8-12/06/2025 (Poster)",
@@ -530,7 +534,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2026).",
@@ -554,7 +559,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Full GSA 2024 Abstract Book PDF",
@@ -578,7 +584,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "EACR 2023: Innovative Cancer Science, 12-15 June 2023, Torino, Italy.",
@@ -602,7 +609,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "POSTER SESSIONS",
@@ -626,7 +634,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
@@ -650,7 +659,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Emerging investigator series: PFAS drinking water treatment trade-offs: comparing the health burden of GAC treatment to the health benefits of reduced PFAS exposure\"",
@@ -674,7 +684,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Occurrence of Pharmaceuticals in River Water and Their Elimination in a Pilot-Scale Drinking Water Treatment Plant",
@@ -698,7 +709,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "PFAS Treatment as an Opportunity for Broader Drinking Water Improvements: Evidence from U.S. Water Systems",
@@ -722,7 +734,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Assessing biofilm on biofilter media (granular activated carbon and anthracite) from a pilot scale drinking water treatment plant",
@@ -748,7 +761,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Assessing biofilm on biofilter media (granular activated carbon and anthracite) from a pilot scale drinking water treatment plant",
@@ -774,7 +788,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Tracking PFAS in Drinking Water: A Review of Analytical Methods and Worldwide Occurrence Trends in Tap Water and Bottled Water",
@@ -803,7 +818,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "This paper has been withdrawn",
@@ -830,7 +846,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Extremal Binary PFAs with Small Number of States",
@@ -864,7 +881,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Water Bridging Dynamics of Polymerase Chain Reaction in the Gauge Theory Paradigm of Quantum Fields",
@@ -905,7 +923,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Uncertainty-aware demand management of water distribution networks in deregulated energy markets",
@@ -940,7 +959,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Graph Neural Networks for Pressure Estimation in Water Distribution Systems",
@@ -975,7 +995,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "pH Prediction by Artificial Neural Networks for the Drinking Water of the Distribution System of Hyderabad City",
@@ -1009,7 +1030,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Drinking water contamination as a population-wide determinant of mortality in California",
@@ -1043,7 +1065,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Plasma water treatment for PFAS: Study of degradation of perfluorinated substances and their byproducts by using cold atmospheric pressure plasma jet",
@@ -1075,7 +1098,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Water (CID 962)",
@@ -1111,7 +1135,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recent Advancement and Understanding on the “Forever Chemicals”, PFAS in Drinking Water",
@@ -1163,7 +1188,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Technology status to treat PFAS-contaminated water and limiting factors for their effective full-scale application",
@@ -1210,7 +1236,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Supercritical Water Oxidation as an Innovative Technology for PFAS Destruction",
@@ -1255,7 +1282,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "PFAS are forever? The state of the science and research needs for analyzing and treating PFAS ‐laden water",
@@ -1305,7 +1333,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Thermal destruction of PFAS during full‐scale reactivation of PFAS‐laden granular activated carbon",
@@ -1348,7 +1377,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Destruction of PFAS in AFFF-impacted fire training pit water, with a continuous hydrothermal alkaline treatment reactor",
@@ -1392,7 +1422,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Endocrine-disrupting substances: I. Relative risks of PFAS in drinking water",
@@ -1434,7 +1465,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Review of PFAS Destruction Technologies",
@@ -1473,7 +1505,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Artificial-Intelligence-Guided Electrochemical Oxidation for Destroying Per- and Polyfluoroalkyl Substances (PFAS) in Drinking-Water Networks: A Transferable Framework from the United States to Peru",
@@ -1498,7 +1531,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "PFAS forensics of drinking water sources",
@@ -1523,7 +1557,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
@@ -1546,7 +1581,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
@@ -1569,7 +1605,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"PFAS in drinking water, wastewater and surface water in Reykjavik, Iceland\"",
@@ -1592,7 +1629,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Destroying PFAS with Foam Fractionation and SCWO: A Practical Experience",
@@ -1618,7 +1656,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Three Essays on the Socioeconomics of Drinking Water PFAS Contamination",
@@ -1643,7 +1682,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Technical Report: Flushing Strategies in Drinking Water Systems",
@@ -1671,7 +1711,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Peoples Water Data: Enabling Reliable Field Data Generation and Microbial Contamination Screening in Household Drinking Water",
@@ -1701,8 +1742,495 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL5999162",
+      "snippet": "CHEMBL5999162. C20H14F2N4O3; MW 396.35 SMILES: O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "full_text": "CHEMBL5999162. C20H14F2N4O3; MW 396.35 SMILES: O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5999162",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5999162",
+      "molecular_formula": "C20H14F2N4O3",
+      "molecular_weight": "396.35",
+      "canonical_smiles": "O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL295392",
+      "snippet": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "full_text": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL295392",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL295392",
+      "molecular_formula": "C20H29N3O5",
+      "molecular_weight": "391.47",
+      "canonical_smiles": "CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WATER",
+      "snippet": "WATER. Small molecule; H2O; MW 18.02; phase 4.0 SMILES: O",
+      "full_text": "WATER. Small molecule; H2O; MW 18.02; phase 4.0 SMILES: O",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1098659",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1098659",
+      "molecular_formula": "H2O",
+      "molecular_weight": "18.02",
+      "canonical_smiles": "O",
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544774",
+      "snippet": "CHEMBL3544774. Small molecule",
+      "full_text": "CHEMBL3544774. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544774",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544774",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544776",
+      "snippet": "CHEMBL3544776. Small molecule",
+      "full_text": "CHEMBL3544776. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544776",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544776",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544878",
+      "snippet": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "full_text": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544878",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544878",
+      "molecular_formula": "C23H20F3N3O10S",
+      "molecular_weight": "587.49",
+      "canonical_smiles": "NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544777",
+      "snippet": "CHEMBL3544777. Small molecule",
+      "full_text": "CHEMBL3544777. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544777",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544777",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL4303347",
+      "snippet": "CHEMBL4303347. Small molecule; C29H33N3O2; MW 455.60 SMILES: O=CN1CCC(C(=O)NCCN2CCC(=C3c4ccccc4C=Cc4ccccc43)CC2)CC1",
+      "full_text": "CHEMBL4303347. Small molecule; C29H33N3O2; MW 455.60 SMILES: O=CN1CCC(C(=O)NCCN2CCC(=C3c4ccccc4C=Cc4ccccc43)CC2)CC1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL4303347",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL4303347",
+      "molecular_formula": "C29H33N3O2",
+      "molecular_weight": "455.60",
+      "canonical_smiles": "O=CN1CCC(C(=O)NCCN2CCC(=C3c4ccccc4C=Cc4ccccc43)CC2)CC1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DEUTERIUM OXIDE",
+      "snippet": "DEUTERIUM OXIDE. Small molecule; H2O; MW 20.03; phase 2.0 SMILES: [2H]O[2H]",
+      "full_text": "DEUTERIUM OXIDE. Small molecule; H2O; MW 20.03; phase 2.0 SMILES: [2H]O[2H]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1232306",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1232306",
+      "molecular_formula": "H2O",
+      "molecular_weight": "20.03",
+      "canonical_smiles": "[2H]O[2H]",
+      "max_clinical_phase": "2.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "TRITIATED WATER",
+      "snippet": "TRITIATED WATER. Small molecule; H2O; MW 22.03; phase -1.0 SMILES: [3H]O[3H]",
+      "full_text": "TRITIATED WATER. Small molecule; H2O; MW 22.03; phase -1.0 SMILES: [3H]O[3H]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2105800",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2105800",
+      "molecular_formula": "H2O",
+      "molecular_weight": "22.03",
+      "canonical_smiles": "[3H]O[3H]",
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WATER O 15",
+      "snippet": "WATER O 15. Small molecule; H2O; MW 17.02; phase 3.0 SMILES: [15OH2]",
+      "full_text": "WATER O 15. Small molecule; H2O; MW 17.02; phase 3.0 SMILES: [15OH2]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2106489",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2106489",
+      "molecular_formula": "H2O",
+      "molecular_weight": "17.02",
+      "canonical_smiles": "[15OH2]",
+      "max_clinical_phase": "3.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OINTMENT, ROSE WATER",
+      "snippet": "OINTMENT, ROSE WATER. Unknown; phase -1.0",
+      "full_text": "OINTMENT, ROSE WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2107926",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2107926",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ROSE WATER, STRONGER",
+      "snippet": "ROSE WATER, STRONGER. Unknown; phase -1.0",
+      "full_text": "ROSE WATER, STRONGER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2109223",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2109223",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ORANGE FLOWER WATER",
+      "snippet": "ORANGE FLOWER WATER. Unknown; phase -1.0",
+      "full_text": "ORANGE FLOWER WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108552",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108552",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PEPPERMINT WATER",
+      "snippet": "PEPPERMINT WATER. Unknown; phase -1.0",
+      "full_text": "PEPPERMINT WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108554",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108554",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:30:41+0100"
+  "routes_added_at": "2026-12-07T16:16:08+0100"
 }

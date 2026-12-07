@@ -20,7 +20,8 @@
     "chemrxiv": 3,
     "pubmed": 3,
     "crossref": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "chembl": 3
   },
   "adapter_queries": {
     "production": {
@@ -29,7 +30,8 @@
       "chemrxiv": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
       "pubmed": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
       "crossref": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
-      "arxiv": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air"
+      "arxiv": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "chembl": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air"
     },
     "standalone": {
       "openalex": "Thoravexine doping and the humidity stability of perovskite solar cells",
@@ -37,7 +39,8 @@
       "pubmed": "Thoravexine doping and the humidity stability of perovskite solar cells",
       "crossref": "Thoravexine doping and the humidity stability of perovskite solar cells",
       "arxiv": "Thoravexine doping and the humidity stability of perovskite solar cells",
-      "chemrxiv": "Thoravexine doping and the humidity stability of perovskite solar cells"
+      "chemrxiv": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "chembl": "Thoravexine doping and the humidity stability of perovskite solar cells"
     }
   },
   "routes": {
@@ -82,21 +85,13 @@
       ]
     }
   },
-  "deferred_adapters": {
-    "production": [
-      "chembl"
-    ],
-    "standalone": [
-      "chembl"
-    ]
-  },
   "adapter_latency_ms": {
     "production": {
       "openalex": 360.8,
       "crossref": 3931.4,
       "arxiv": 2194.9,
       "pubchem": 17731.5,
-      "chembl": 4435.6,
+      "chembl": 17104.9,
       "chemrxiv": 6899.4,
       "pubmed": 387.5
     },
@@ -105,7 +100,7 @@
       "crossref": 11072.7,
       "arxiv": 1188.6,
       "pubchem": 8170.9,
-      "chembl": 5006.0,
+      "chembl": 27020.7,
       "chemrxiv": 24522.3,
       "pubmed": 864.7
     }
@@ -154,7 +149,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Extending Self-Assembled Monolayer Interface Engineering to Carbon-Based Perovskite Solar Cells.",
@@ -191,7 +187,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Hydrophobic Dilauroyl Peroxide Improves the Electrical Performance and Stability of PTAA in both n-i-p and p-i-n Perovskite Solar Cells.",
@@ -239,7 +236,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Molecular surface n-doping enables 22% efficient and highly stable inverted perovskite solar cells under 60% humidity.",
@@ -277,7 +275,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Air-Processed",
@@ -318,7 +317,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Suppressing the Oxygen/Moisture Effect with 9-Fluorenylmethyl Carbazate to Facilitate Ambient-Fabrication of Stable Perovskite Solar Cells.",
@@ -364,7 +364,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Discovery and Progress of Solid-State Perovskite Solar Cells.",
@@ -395,7 +396,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mixed-ligand ZIF-doped perovskite films toward damp-heat-stable solar cells.",
@@ -434,7 +436,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Molecular Engineering of Spiro-Type Hole-Transporting Materials with N-Heterocycles for Robust Perovskite Photovoltaics.",
@@ -475,7 +478,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fully Methylammonium-Free Stable Formamidinium Lead Iodide Perovskite Solar Cells Processed under Humid Air Conditions",
@@ -498,7 +502,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Double Compatibilization Strategy To Boost the Performance of pin Solar Cells Based on Perovskite Deposited in Humid Ambient Air",
@@ -521,7 +526,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Hot-Air-Assisted Fully Air-Processed Barium Incorporated CsPbI2Br Perovskite Thin Films for Highly Efficient and Stable All-Inorganic Perovskite Solar Cells",
@@ -544,7 +550,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ambient Air Deposition of Perovskite Films for Solar Cells",
@@ -569,7 +576,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Modifying Perovskite Films with Polyvinylpyrrolidone for Ambient-Air-Stable Highly Bendable Solar Cells",
@@ -592,7 +600,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Magnesium-Doped MAPbI3 Perovskite Layers for Enhanced Photovoltaic Performance in Humid Air Atmosphere",
@@ -615,7 +624,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recent Developments in Perovskite Solar Cells",
@@ -642,7 +652,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Air-Processed nButylpyridinium Bromide-Doped CsPbI2Br Perovskite Solar Cells: Stress Relief Energy Level Modulation, and 14.51% Efficiency",
@@ -665,7 +676,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Unraveling the defect landscape of wide-bandgap perovskites from electrical and photoelectrical characterization of thin films and solar cells",
@@ -705,7 +717,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Dynamic electrical behavior of halide perovskite based solar cells",
@@ -742,7 +755,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Radiation hardness and post irradiation regeneration behavior of GaInAsP solar cells",
@@ -778,7 +792,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Measurement of Pressure Dependent Fluorescence Yield of Air: Calibration Factor for UHECR Detectors",
@@ -805,7 +820,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SEP environment in the inner heliosphere from Solar Orbiter and Parker Solar Probe",
@@ -842,7 +858,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Degradation mechanism of CH3NH3PbI3 perovskite materials upon exposure to humid air",
@@ -877,7 +894,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficient indoor p-i-n hybrid perovskite solar cells using low temperature solution processed NiO as hole extraction layers",
@@ -912,7 +930,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1012,7 +1031,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Improving Stability and Performance of Mixed Tin-Lead Perovskite Solar Cells through Doping Engineering",
@@ -1037,7 +1057,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Interfacial Doping of Perovskite Solar Cells",
@@ -1062,7 +1083,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Doping in perovskite nanocrystals, perovskite solar cells with organic carrier transport layers, and Selenium solar cells",
@@ -1087,7 +1109,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abnormal Boost in Photovoltaic Performance and Stability of Perovskite Solar Cells in High Humidity Test Environment",
@@ -1110,7 +1133,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Silane Doping for Efficient Flexible Perovskite Solar Cells with Improved Defect Passivation and Device Stability",
@@ -1133,7 +1157,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Homeopathic Perovskite Solar Cells: Effect of Humidity during Fabrication on the Performance and Stability of the Device",
@@ -1156,7 +1181,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Enhancing Efficiency and Stability of Perovskite Solar Cells through Nb-Doping of TiO2 at Low Temperature",
@@ -1179,7 +1205,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Temperature-Dependent Li+ Diffusion and Its Influence on Doping Profile and Stability of Perovskite Solar Cells",
@@ -1202,7 +1229,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Organic and perovskite solar cells for space applications",
@@ -1243,7 +1271,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CH3NH3PbI3/GeSe bilayer heterojunction solar cell with high performance",
@@ -1274,7 +1303,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Provenance-grouped protocol for evaluating machine learning in perovskite photovoltaics",
@@ -1301,8 +1331,391 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AUTOLOGOUS CD34+ ENRICHED CELL FRACTION THAT CONTAINS CD34+ CELLS TRANSDUCED WITH RETROVIRAL VECTOR THAT ENCODES FOR THE HUMAN ADA CDNA SEQUENCE",
+      "snippet": "AUTOLOGOUS CD34+ ENRICHED CELL FRACTION THAT CONTAINS CD34+ CELLS TRANSDUCED WITH RETROVIRAL VECTOR THAT ENCODES FOR THE HUMAN ADA CDNA SEQUENCE. Unknown; phase 4.0",
+      "full_text": "AUTOLOGOUS CD34+ ENRICHED CELL FRACTION THAT CONTAINS CD34+ CELLS TRANSDUCED WITH RETROVIRAL VECTOR THAT ENCODES FOR THE HUMAN ADA CDNA SEQUENCE. Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315093",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315093",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL5999162",
+      "snippet": "CHEMBL5999162. C20H14F2N4O3; MW 396.35 SMILES: O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "full_text": "CHEMBL5999162. C20H14F2N4O3; MW 396.35 SMILES: O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5999162",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5999162",
+      "molecular_formula": "C20H14F2N4O3",
+      "molecular_weight": "396.35",
+      "canonical_smiles": "O=C(Nc1ccc(F)c(F)c1)N[C@@H]1[C@H]2Oc3ccc(Oc4ccncn4)cc3[C@@H]12",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544774",
+      "snippet": "CHEMBL3544774. Small molecule",
+      "full_text": "CHEMBL3544774. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544774",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544774",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544776",
+      "snippet": "CHEMBL3544776. Small molecule",
+      "full_text": "CHEMBL3544776. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544776",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544776",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544516",
+      "snippet": "CHEMBL3544516. Small molecule; C21H23ClFNO2; MW 375.87 SMILES: OC(CCCN1C=CC(O)(c2ccc(Cl)cc2)CC1)c1ccc(F)cc1",
+      "full_text": "CHEMBL3544516. Small molecule; C21H23ClFNO2; MW 375.87 SMILES: OC(CCCN1C=CC(O)(c2ccc(Cl)cc2)CC1)c1ccc(F)cc1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544516",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544516",
+      "molecular_formula": "C21H23ClFNO2",
+      "molecular_weight": "375.87",
+      "canonical_smiles": "OC(CCCN1C=CC(O)(c2ccc(Cl)cc2)CC1)c1ccc(F)cc1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544777",
+      "snippet": "CHEMBL3544777. Small molecule",
+      "full_text": "CHEMBL3544777. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544777",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544777",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544878",
+      "snippet": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "full_text": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544878",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544878",
+      "molecular_formula": "C23H20F3N3O10S",
+      "molecular_weight": "587.49",
+      "canonical_smiles": "NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL295392",
+      "snippet": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "full_text": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL295392",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL295392",
+      "molecular_formula": "C20H29N3O5",
+      "molecular_weight": "391.47",
+      "canonical_smiles": "CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2)",
+      "snippet": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2). Unknown; phase 4.0",
+      "full_text": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2). Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315097",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315097",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MIXTURE OF MMC AND TA",
+      "snippet": "MIXTURE OF MMC AND TA. Small molecule; C39H49FN4O11; MW 768.84 SMILES: CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C",
+      "full_text": "MIXTURE OF MMC AND TA. Small molecule; C39H49FN4O11; MW 768.84 SMILES: CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL13829",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL13829",
+      "molecular_formula": "C39H49FN4O11",
+      "molecular_weight": "768.84",
+      "canonical_smiles": "CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C(C)=C(N)C3=O)N1C[C@@H]1N[C@@H]12",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL",
+      "snippet": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL. Small molecule; C74H80N2O24; MW 1381.44 SMILES: CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(",
+      "full_text": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL. Small molecule; C74H80N2O24; MW 1381.44 SMILES: CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL411141",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL411141",
+      "molecular_formula": "C74H80N2O24",
+      "molecular_weight": "1381.44",
+      "canonical_smiles": "CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O.COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(C)=O)C[C@@H]3OC1CC(N)C(O)C(C)O1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:26:17+0100"
+  "routes_added_at": "2026-12-07T16:16:44+0100"
 }

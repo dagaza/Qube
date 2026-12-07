@@ -125,7 +125,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Social Media, News Consumption, and Polarization: Evidence from a Field Experiment",
@@ -164,7 +165,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Me, My Echo Chamber, and I: Introspection on Social Media Polarization",
@@ -208,7 +210,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Algorithmic Management of Polarization and Violence on Social Media",
@@ -253,7 +256,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
@@ -293,7 +297,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
@@ -333,7 +338,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social media and affective polarization: does Facebook news use fuel political in- and out-group affect in a multi-party context?",
@@ -372,7 +378,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Internet Use and Political Polarization: A Review",
@@ -410,7 +417,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Social Media Algorithms and Political Polarization",
@@ -455,7 +463,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Social Media Algorithm and Political Polarization",
@@ -495,7 +504,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "How social media shapes polarization",
@@ -537,7 +547,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Reranking partisan animosity in algorithmic social media feeds alters affective polarization",
@@ -577,7 +588,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The IRA, Social Media and Political Polarization in the United States, 2012-2018",
@@ -624,7 +636,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
@@ -691,7 +704,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Political Polarization on Twitter",
@@ -735,7 +749,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
@@ -762,7 +777,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X During a Presidential Debate",
@@ -789,7 +805,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
@@ -816,7 +833,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
@@ -843,7 +861,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "What does the ‘common good’ actually mean? Our research found common ground across the political divide",
@@ -871,7 +890,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Social Media, Participation, and Attitudes",
@@ -897,7 +917,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "To What Extent Does Social Media Contribute to the Political Polarization and Spread of Misinformation Among the General Public?",
@@ -922,7 +943,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Developing a Conceptual Framework for Research on Social Media and Political Polarization",
@@ -947,7 +969,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Topic Shifts as a Proxy for Assessing Politicization in Social Media",
@@ -984,7 +1007,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multitask learning for recognizing stress and depression in social media",
@@ -1016,7 +1040,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Perspective-taking to Reduce Affective Polarization on Social Media",
@@ -1051,7 +1076,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Engaging Politically Diverse Audiences on Social Media",
@@ -1085,7 +1111,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Two Computational Models for Analyzing Political Attention in Social Media",
@@ -1117,7 +1144,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Coordinated Behavior on Social Media in 2019 UK General Election",
@@ -1152,7 +1180,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding Musical Diversity via Online Social Media",
@@ -1186,7 +1215,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Political Detachment Users Receive Various Political Information on Social Media?",
@@ -1213,7 +1243,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Algorithmic Curation and User Engagement: Determining the Effect of Social Media Algorithms on Content Prioritization and User Polarization",
@@ -1238,7 +1269,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "THE IMPACT OF SOCIAL MEDIA ALGORITHMS ON POLITICAL POLARIZATION: A CROSS-CULTURAL PERSPECTIVE",
@@ -1263,7 +1295,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Influence of Social Media Algorithms on Political Polarization and Public Opinion",
@@ -1289,7 +1322,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Algorithmic Intervention: Addressing Social Media Polarization Via Genetic Algorithms",
@@ -1314,7 +1348,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Polarization, Political",
@@ -1337,7 +1372,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How to make friends within polarization? The effect of political perceptions of profile images on social media",
@@ -1362,7 +1398,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Political Polarization in the Digital Age with Pablo Barberá",
@@ -1385,7 +1422,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Recommendation Algorithms on Social Media: Unseen Drivers of Political Opinion",
@@ -1411,7 +1449,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:53+0100"

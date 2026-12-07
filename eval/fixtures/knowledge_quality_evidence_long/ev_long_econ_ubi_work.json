@@ -143,7 +143,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Evaluating a ‘UBI Plus’ Intervention: A Needs-based Analysis of WorkFREE",
@@ -188,7 +189,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Bolsa Família Case: a road to the Unconditional Basic Income",
@@ -230,7 +232,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Universal Cash Transfers and Labor Market Outcomes",
@@ -274,7 +277,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Unconditional basic income challenged by social justice : history, concept, experiment",
@@ -313,7 +317,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Unconditional basic income as an instrument for reducing income inequalities. The case of Poland",
@@ -348,7 +353,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "AI: UBI Income Portfolio Adjustment to Technological Transformation",
@@ -387,7 +393,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Unconditional basic income as a source of social growth – selected issues",
@@ -425,7 +432,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "5.1.2_GNB.TOTA.AID.ADPP.HUM — International aid disbursed to total education, ADPP (Humana People to People) to Guinea Bissau (USD million)",
@@ -449,7 +457,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "5.1.3_TJK.TOTA.AID.OPENS — International aid disbursed to total education, Open Society Foundations to Tajikistan (USD million)",
@@ -473,7 +482,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
@@ -497,7 +507,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Atkin.0.5 — Atkinson, A(.5)",
@@ -521,7 +532,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Atkin.1 — Atkinson, A(1)",
@@ -545,7 +557,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Atkin.2 — Atkinson, A(2)",
@@ -569,7 +582,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Rate75-25 — Rate 75/25",
@@ -593,7 +607,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Rate90-10 — Rate 90/10",
@@ -617,7 +632,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_KIIBIH@DF_B11 — Workers living with less than the national poverty line by worker formality",
@@ -641,7 +657,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_KIIBIH@DF_B12 — Workers living with less than the international poverty line by worker formality, gender and status in employment",
@@ -665,7 +682,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_KIIBIH@DF_B10 — Households with workers living with less than international poverty line by household formality",
@@ -689,7 +707,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_KIIBIH@DF_B28 — Population living with less than the international poverty line by household formality and gender",
@@ -713,7 +732,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_BEL — Earnings of workers relative to the earnings of workers with below upper secondary educational attainment, by age group, gender and educational attainment level",
@@ -737,7 +757,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_UPPER — Earnings of workers relative to the earnings of workers with upper secondary educational attainment, by age group, gender and educational attainment level",
@@ -761,7 +782,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_DEMO@DF_MOBILITY — Population mobility within the country - Regions",
@@ -785,7 +807,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_EAG_LSO_EA@DF_LSO_EARN_REL_YAD — Earnings of workers relative to the earnings of 25-34 year-olds, by age group, gender and educational attainment level",
@@ -809,7 +832,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is There Empirical Evidence on How the Implementation of a Universal Basic Income (UBI) Affects Labour Supply? A Systematic Review",
@@ -849,7 +873,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Universal Basic Income and the Labour Market: A Microeconomic Analysis with Evidence from International Experiments",
@@ -897,7 +922,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The basic income experiment 2017–2018 in Finland: preliminary results",
@@ -938,7 +964,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Universal Basic Income, Labor Supply and Income Inequality",
@@ -979,7 +1006,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Is Funding a Large Universal Basic Income Feasible? A Quantitative Analysis of UBI with Endogenous Labour Supply",
@@ -1024,7 +1052,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Moves to a basic income-flat tax system in Australia: implications for the distribution of income and supply of labour",
@@ -1067,7 +1096,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Labour supply and taxes",
@@ -1109,7 +1139,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Universal Basic Income in the Developing World",
@@ -1148,7 +1179,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "What did we learn from the North American income maintenance experiments? : new data and evidence on household behavior and labor supply",
@@ -1177,7 +1209,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson)",
@@ -1205,7 +1238,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.1.90usd — Poverty Headcount ($1.90 a day)",
@@ -1229,7 +1263,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.2.5usd — Poverty Headcount ($2.50 a day)",
@@ -1253,7 +1288,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.Mid10to50 — Middle Class ($10-50 a day) Headcount",
@@ -1277,7 +1313,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.Ofcl — Official Moderate Poverty Rate-National",
@@ -1301,7 +1338,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.Poor4uds — Poverty Headcount ($4 a day)",
@@ -1325,7 +1363,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.HCount.Vul4to10 — Vulnerable ($4-10 a day) Headcount",
@@ -1349,7 +1388,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.PGap.1.90usd — Poverty Gap ($1.90 a day)",
@@ -1373,7 +1413,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.0.PGap.2.5usd — Poverty Gap ($2.50 a day)",
@@ -1397,7 +1438,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_EGDNA_SOCDEM@DF_SOCIODEMOGRAPHIC_LABOUR — Population in the National Accounts: distribution of people in income quintiles by labour market status",
@@ -1421,7 +1463,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_FUA_LAB@DF_LABOUR — Labour market - FUAs",
@@ -1445,7 +1488,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_LA_LABOUR_DDOWN@DF_EMPLOYMENT_DDOWN — Employment by age group and sex - Local Areas",
@@ -1469,7 +1513,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO@DF_INC — Income - Regions",
@@ -1493,7 +1538,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO@DF_LPR — Labour productivity by main economic activity - Regions",
@@ -1517,7 +1563,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO_ROPI@DF_LPR_ROPI — Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
@@ -1541,7 +1588,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_LAB@DF_LEVELS — Labour indicators levels - Regions",
@@ -1565,7 +1613,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_LAB@DF_RATES — Labour indicators rates - Regions",
@@ -1589,7 +1638,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists have found carbon dioxide on Pluto’s largest moon – offering clues about how it formed",
@@ -1614,7 +1664,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "We don’t know whether most medical treatments work, and we know even less about whether they cause harm – new study",
@@ -1639,7 +1690,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Online Learning for Less-Prepared Students",
@@ -1662,7 +1714,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Student Perspectives: Courtroom Behavior",
@@ -1685,7 +1738,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "4.1. People work less",
@@ -1708,7 +1762,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What young people have to say about sex work? An exploration",
@@ -1734,7 +1789,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shortchanged",
@@ -1759,7 +1815,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Who Has What?",
@@ -1784,7 +1841,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A graph for which the second largest distance eigenvalue is less than $\\frac{-3+\\sqrt{5}}{2}$ is chordal",
@@ -1811,7 +1869,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
@@ -1840,7 +1899,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Continuous Cash-Overlay Filters for a Static Growth--Defensive Risk Sleeve: Slow-Tail Compensation, V-Shape Crash Brakes, Walk-Forward Validation, and Max-Cash Combination",
@@ -1866,7 +1926,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Monthly Modulation in Dark Matter Direct-Detection Experiments",
@@ -1893,7 +1954,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Report of the Solar and Atmospheric Neutrino Experiments Working Group of the APS Multidivisional Neutrino Study",
@@ -1919,7 +1981,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Cash versus Kind: Benchmarking a Child Nutrition Program against Unconditional Cash Transfers in Rwanda",
@@ -1946,7 +2009,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Impact of a Blockchain-based Universal Basic Income Pilot: The case of Circles UBI currency",
@@ -1980,7 +2044,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Agent Personas Shift Allocation Decisions About People: What Matters Is Whether the Two Strings Match",
@@ -2006,7 +2071,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Basic Income vs. Wage Subsidy: Labour Supply, Fiscal Effects, and Differences in Recipients",
@@ -2032,7 +2098,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Examples and experiments",
@@ -2058,7 +2125,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Universal Basic Income and the Gaps in Current Piloted International Experiments",
@@ -2083,7 +2151,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Introducing Universal Basic Income",
@@ -2106,7 +2175,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Evidence about UBI’s Effects",
@@ -2129,7 +2199,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "What Are Some Other\n                                Current Basic Income Experiments?",
@@ -2155,7 +2226,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Exploitation of material consolidation trade-offs in multi-tier complex supply networks",
@@ -2185,7 +2257,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Evolution of Labour Supply in Ridesourcing",
@@ -2214,7 +2287,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Universal basic income in a financial equilibrium",
@@ -2240,7 +2314,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Applications of statistical physics distributions to several types of income",
@@ -2267,7 +2342,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Introduction to the book: Digital Labour in a Turbulent Era",
@@ -2293,7 +2369,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Universal Basic Income For Brazil: Fiscal and Distributional Effects of Alternative Schemes",
@@ -2320,7 +2397,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An econophysical approach of polynomial distribution applied to income and expenditure",
@@ -2346,7 +2424,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:21+0100"

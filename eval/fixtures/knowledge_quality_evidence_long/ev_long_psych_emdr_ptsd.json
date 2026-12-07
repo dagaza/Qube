@@ -152,7 +152,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Time course of eye and head deviation in spatial neglect.",
@@ -204,7 +205,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Spontaneous eye and head position in patients with spatial neglect.",
@@ -253,7 +255,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "I Won’t Do EMDR! The Use of the “Sleeping Dogs” Method to Overcome Children’s Resistance to EMDR Therapy",
@@ -292,7 +295,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Application of EMDR Therapy for Borderline Personality Disorder",
@@ -330,7 +334,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "EMDR Therapy Overview",
@@ -362,7 +367,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "EMDR Therapy Overview",
@@ -396,7 +402,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Eye Movement Desensitization and Reprocessing (EMDR) therapy as a treatment for depression",
@@ -434,7 +441,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How do clients experience intensive EMDR for PTSD? A phenomenological analysis",
@@ -473,7 +481,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "How Eye Movement Desensitization and Reprocessing (EMDR) Trained Therapists Stabilize Clients Prior to Reprocessing with EMDR Therapy",
@@ -509,7 +518,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The effectiveness of EMDR therapy on clients with addictions",
@@ -547,7 +557,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientific Evaluation of EMDR Psychotherapy for the Treatment of Psychological Trauma Summary: Scientific evaluation of EMDR psychotherapy",
@@ -591,7 +602,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Interhemispheric Interaction and Saccadic Horizontal Eye MovementsImplications for Episodic Memory, EMDR, and PTSD",
@@ -629,7 +641,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Trauma‐focused treatment of a client with Complex PTSD and comorbid pathology using EMDR therapy",
@@ -670,7 +683,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Psychological and Brain Connectivity Changes Following Trauma-Focused CBT and EMDR Treatment in Single-Episode PTSD Patients",
@@ -715,7 +729,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Psychotherapies for PTSD: what do they have in common?",
@@ -765,7 +780,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Eye Movements Matter, But Why? Psychophysiological Correlates of EMDR Therapy to Treat Trauma in Timor-Leste",
@@ -808,7 +824,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neurocognitive functioning over the course of trauma‐focused psychotherapy for PTSD: Changes in verbal memory and executive functioning",
@@ -852,7 +869,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The impact of eye movements and tones on disturbing memories involving PTSD and other mental disorders",
@@ -893,7 +911,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The effect of twice-weekly versus once-weekly sessions of either imagery rescripting or eye movement desensitization and reprocessing for adults with PTSD from childhood trauma (IREM-Freq): a study protocol for an international randomized clinical trial.",
@@ -952,7 +971,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A qualitative study of therapists' use of empirically supported techniques for PTSD.",
@@ -988,7 +1008,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How do I manage functional visual loss.",
@@ -1022,7 +1043,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A FLASH OF HOPE: Eye Movement Desensitization and Reprocessing (EMDR) Therapy.",
@@ -1058,7 +1080,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Uses of Energy Psychology Following Catastrophic Events.",
@@ -1093,7 +1116,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Tell me all about it: Narrated memories are less emotional than imagined memories.",
@@ -1134,7 +1158,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Experiences of healthcare and administrative staff working with asylum seekers in the current polycrisis context: a qualitative study.",
@@ -1185,7 +1210,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
@@ -1209,7 +1235,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recognition of the neurobiological insults imposed by complex trauma and the implications for psychotherapeutic interventions.",
@@ -1236,7 +1263,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Cases Illustrating EMDR Treatment of PTSD",
@@ -1260,7 +1288,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "EMDR as therapy for conditions other than PTSD: a systematic review.",
@@ -1287,7 +1316,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "When EMDR Therapy Does Not Work (With Some Therapists)",
@@ -1311,7 +1341,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Tones inferior to eye movements in the EMDR treatment of PTSD",
@@ -1343,7 +1374,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Clinical practice guideline for the treatment of posttraumatic stress disorder (PTSD): Eye movement and desensitization and reprocessing therapy (EMDR)",
@@ -1367,7 +1399,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Does Therapy Work?",
@@ -1391,7 +1424,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Appendix B: EMDR Therapy Summary Sheet and EMDR Therapy Session Form",
@@ -1415,7 +1449,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy",
@@ -1442,7 +1477,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Stutter Diagnosis and Therapy System Based on Deep Learning",
@@ -1473,7 +1509,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Measuring the \"Interaction Gap\" in Drama Therapy with AI",
@@ -1500,7 +1537,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A suggestion for B-10 imaging during boron neutron capture therapy",
@@ -1527,7 +1565,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Usability of a Robot's Realistic Facial Expressions and Peripherals in Autistic Children's Therapy",
@@ -1564,7 +1603,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Proceedings of the SREC (Social Robots in Therapy and Care) Workshop at HRI 2019",
@@ -1596,7 +1636,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "OAR-Weighted Dice Score: A spatially aware, radiosensitivity aware metric for target structure contour quality assessment",
@@ -1626,7 +1667,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Hierarchical HMM for Eye Movement Classification",
@@ -1660,7 +1702,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bridging the Skills Gap: Evaluating an AI-Assisted Provider Platform to Support Care Providers with Empathetic Delivery of Protocolized Therapy",
@@ -1694,7 +1737,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What is the Role of Eye Movements in Eye Movement Desensitization and Reprocessing (EMDR) for Post-Traumatic Stress Disorder (PTSD)? A Review",
@@ -1720,7 +1764,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Case for EMDR Therapy as a Complete Psychotherapy",
@@ -1743,7 +1788,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Eye Movement Desensitization and Reprocessing (EMDR) for PTSD &amp; Trauma in XR Using AI Agents",
@@ -1769,7 +1815,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Trauma-Focused Psychotherapy Research: A Study of the Brief Eclectic Psychotherapy for PTSD Outcomes",
@@ -1794,7 +1841,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Core Psychodynamic Factors in PTSD",
@@ -1822,7 +1870,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "EMDR Phase 1, Client History—Setting the Tone for Trauma-Focused Services",
@@ -1845,7 +1894,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Eye Movement Desensitization and Reprocessing (EMDR) for PTSD &amp;amp; Trauma in XR Using AI Agents",
@@ -1871,7 +1921,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Resources in EMDR and Other Trauma-Focused Psychotherapy: A Review",
@@ -1896,7 +1947,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Measurement of the Flux of Ultrahigh Energy Cosmic Rays from Monocular Observations by the High Resolution Fly's Eye Experiment",
@@ -1922,7 +1974,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Relating Eye-Tracking Measures With Changes In Knowledge on Search Tasks",
@@ -1949,7 +2002,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Synthetic Eye Movement Dataset for Script Reading Detection: Real Trajectory Replay on a 3D Simulator",
@@ -1983,7 +2037,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Study of the Composition of Ultra High Energy Cosmic Rays Using the High Resolution Fly's Eye",
@@ -2009,7 +2064,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Advanced statistical methods for eye movement analysis and modeling: a gentle introduction",
@@ -2035,7 +2091,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Neural Topic Modeling of Psychotherapy Sessions",
@@ -2064,7 +2121,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How do eyes and brain search a randomly structured uninformative scene? Exploiting a basic interplay of attention and memory",
@@ -2092,7 +2150,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:51+0100"

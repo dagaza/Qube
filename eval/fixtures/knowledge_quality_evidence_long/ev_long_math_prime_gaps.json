@@ -113,7 +113,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GAPS BETWEEN PRIMES",
@@ -146,7 +147,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Gaps between primes",
@@ -179,7 +181,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Primes in intervals of bounded length",
@@ -218,7 +221,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Explicit Estimates in the Theory of Prime Numbers",
@@ -254,7 +258,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "$\\rho$ and $\\eta$: Possible Transcendental Numbers and Their Generative Families Arising from the Prime Gap Sequence",
@@ -291,7 +296,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Guidebook of Prime Numbers: I. Introduction",
@@ -325,7 +331,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Humanity's Final Conjecture: Evaluation of AI Innovation Capability Based on Prime Number Distribution",
@@ -365,7 +372,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes",
@@ -399,7 +407,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes in Chebotarev sets",
@@ -438,7 +447,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The \"bounded gaps between primes\" Polymath project - a retrospective",
@@ -474,7 +484,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes in number fields and function fields",
@@ -513,7 +524,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
@@ -551,7 +563,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Small gaps between primes",
@@ -586,7 +599,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Long gaps between primes",
@@ -624,7 +638,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Twin Prime Conjecture… (Best Way)",
@@ -649,7 +664,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Proposed Prime-Separation Conjecture for Consecutive Carmichael Numbers",
@@ -674,7 +690,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Proposed Conjecture on the Product of Two Consecutive Prime Number Gaps",
@@ -699,7 +716,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Proving Goldbach's Strong Conjecture by Analyzing Gaps Between Prime Numbers and their Digits",
@@ -725,7 +743,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prime Numbers and L-Functions",
@@ -750,7 +769,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large gaps between consecutive prime numbers containing square-free numbers and perfect powers of prime numbers",
@@ -776,7 +796,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large gaps between consecutive prime numbers containing perfect k-th powers of prime numbers",
@@ -802,7 +823,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The twin prime conjecture and other curiosities regarding prime numbers",
@@ -827,7 +849,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Matrix Online Characteristic Number and Its applications in Goldbach Conjecture,Polignac Conjecture,the Twin Prime Conjecture",
@@ -853,7 +876,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Possible Solution for Hilbert's Unsolved 8th Problem: Twin Prime Conjecture",
@@ -881,7 +905,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Researches on the Twin Prime Problem",
@@ -907,7 +932,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Negative moments of the gaps between consecutive primes",
@@ -938,7 +964,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Conditional Bounds for Prime Gaps with Applications",
@@ -964,7 +991,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Quantum Computation of Prime Number Functions",
@@ -991,7 +1019,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1091,7 +1120,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "6m Theorem for Prime numbers",
@@ -1119,7 +1149,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded Gaps Between Primes: An Upper Bound of 236",
@@ -1145,7 +1176,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Weil Exponential Sum Bound",
@@ -1168,7 +1200,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded Gaps between Primes",
@@ -1191,7 +1224,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes",
@@ -1216,7 +1250,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes",
@@ -1241,7 +1276,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Acknowledgements",
@@ -1264,7 +1300,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Index",
@@ -1287,7 +1324,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "References",
@@ -1310,7 +1348,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Designing controllers with predefined convergence-time bound using bounded time-varying gains",
@@ -1339,7 +1378,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bounded Gaps Between Products of Distinct Primes",
@@ -1367,7 +1407,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Bounded Gaps Between Primes in Multidimensional Hecke Equidistribution Problems",
@@ -1393,7 +1434,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between prime polynomials with a given primitive root",
@@ -1419,7 +1461,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Bounded gaps between primes in special sequences",
@@ -1447,7 +1490,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "On the law of the iterated logarithm for trigonometric series with bounded gaps II",
@@ -1474,7 +1518,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Additive complements to the primes and large gaps between Romanoff numbers",
@@ -1500,7 +1545,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:17:09+0100"

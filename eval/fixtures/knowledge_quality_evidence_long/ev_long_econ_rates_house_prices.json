@@ -136,7 +136,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "New models for South African consumption, house prices, and mortgage and non-mortgage debt",
@@ -178,7 +179,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "New models for South African consumption, house prices, and mortgage and non-mortgage debt: Insights for financial stability and monetary transmission",
@@ -226,7 +228,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "What Drives House Price Cycles? International Experience and Policy Issues",
@@ -268,7 +271,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The European Central Bank's Monetary Policy during Its First 20 Years",
@@ -311,7 +315,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mortgage Financing in the Housing Boom and Bust",
@@ -350,7 +355,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Kind of Capital Flows Does the IMF Catalyze and When?",
@@ -393,7 +399,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Is a Useful Central Bank",
@@ -440,7 +447,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inquiry into the future monetary policy framework : report of the Finance and Expenditure Committee ; Forty-eighth Parliament (Charles Chauvel MP, Chairperson)",
@@ -473,7 +481,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.Cel — Coverage: Mobile Phone",
@@ -497,7 +506,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.Ele — Coverage: Electricity",
@@ -521,7 +531,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.FPS — Coverage: Finished Primary School",
@@ -545,7 +556,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.Int — Coverage: Internet",
@@ -569,7 +581,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.San — Coverage: Sanitation",
@@ -593,7 +606,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.Sch — Coverage: School Enrollment",
@@ -617,7 +631,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.cov.Wat — Coverage: Water",
@@ -641,7 +656,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Gini_nozero — Gini Coefficient (No Zero Income)",
@@ -665,7 +681,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAX_PIT@DF_PIT_CENT — Personal income tax (PIT) - central government rates and thresholds",
@@ -689,7 +706,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAX_PIT@DF_PIT_SUB_PROG — Personal income tax (PIT) - sub-central rates and thresholds for a progressive system",
@@ -713,7 +731,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_WHT@DF_WHT_STANDARD — Standard withholding tax rates - Corporate tax statistics",
@@ -737,7 +756,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_KIIBIH@DF_B28 — Population living with less than the international poverty line by household formality and gender",
@@ -761,7 +781,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAXBEN_PTR@DF_PTRCCSA — Effective tax rates on taking up work when claiming minimum income and using childcare services",
@@ -785,7 +806,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAXBEN_PTR@DF_PTRCCUB — Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
@@ -809,7 +831,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_FUA_ENV@DF_GHG — Greenhouse gas emissions - Cities and FUAs",
@@ -838,7 +861,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_NECR@DF_NECRSREVFOR — Revenue forgone and net effective carbon rates",
@@ -862,7 +886,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
@@ -885,7 +910,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Cel — HOI: Mobile Phone",
@@ -908,7 +934,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Ele — HOI: Electricity",
@@ -931,7 +958,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.FPS — HOI: Finished Primary School",
@@ -954,7 +982,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Int — HOI: Internet",
@@ -977,7 +1006,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.all — HOI: Mathematics Proficiency Level 2",
@@ -1000,7 +1030,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.prv — HOI: Mathematics Proficiency Level 2, Private schools",
@@ -1023,7 +1054,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.pub — HOI: Mathematics Proficiency Level 2, Public schools",
@@ -1046,7 +1078,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_PRICES@DF_PRICES_N_CP01 — National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 1999",
@@ -1069,7 +1102,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_PRICES@DF_PRICES_N_TXCP01_NRG — National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 1999",
@@ -1092,7 +1126,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_CP01 — National CPI, Growth rate over one year, All countries, Food and non-alcoholic beverages, COICOP 2018",
@@ -1115,7 +1150,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_N_TXCP01_NRG — National CPI, Growth rate over one year, All countries, All items less food and energy, COICOP 2018",
@@ -1138,7 +1174,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_CBCR@DF_CBCRIII — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
@@ -1161,7 +1198,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_CBCR@DF_CBCRIV — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
@@ -1184,7 +1222,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_CBCR@DF_CBCRVI — Country-by-country reporting (CbCR) - Aggregate totals by the size of the MNE group and by tax jurisdictions - Corporate tax statistics",
@@ -1207,7 +1246,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "HOUSE PRICES AND MORTGAGE CREDIT: EMPIRICAL EVIDENCE FOR IRELAND*",
@@ -1244,7 +1284,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mortgage Markets, Collateral Constraints, and Monetary Policy: Do Institutional Factors Matter?",
@@ -1285,7 +1326,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Houses as ATMs: Mortgage Refinancing and Macroeconomic Uncertainty",
@@ -1325,7 +1367,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Monetary Policy Transmission and House Prices: European Cross-Country Evidence",
@@ -1364,7 +1407,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "House prices, money, credit, and the macroeconomy",
@@ -1404,7 +1448,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Demand for residential mortgage loans and house prices in the euro area",
@@ -1442,7 +1487,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "THE IMPACT OF INTEREST RATES ON MORTGAGE, LEASING DEMAND, HOUSE PRICES AND ARBITRAGE OPPORTUNITY: A CASE STUDY OF PAKISTAN",
@@ -1483,7 +1529,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "How does the Low Interest Rate Raise House Prices?",
@@ -1508,7 +1555,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "How Does Information Affect the Comovement between Interest Rates and Exchange Rates?",
@@ -1533,7 +1581,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Surviving Low Interest Rates Central Banks in Kosovo and Other Western Balkan Countries",
@@ -1558,7 +1607,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Do Changing U.S. Interest Rates Affect Banks in the Gulf Cooperation Council (GCC) Countries?",
@@ -1585,7 +1635,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Interest rates and house prices: China",
@@ -1608,7 +1659,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Do housing prices decrease when interest rates go up? Housing prices and interest rates: understanding the positive correlation across five countries",
@@ -1633,7 +1685,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 15. Some central banks have been forced to sharply increase policy rates",
@@ -1656,7 +1709,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "When Does Monetary Policy Sway House Prices? A Meta-Analysis",
@@ -1683,7 +1737,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
@@ -1709,7 +1764,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "When Agents Need to Consolidate Memories: What RRR Consolidation Explains, and What It Does Not Explain, in Conversation ESAA",
@@ -1735,7 +1791,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Probing the position-dependent optical energy fluence rate in three-dimensional scattering samples",
@@ -1765,7 +1822,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Ricci tensor of a gradient Ricci soliton with harmonic Weyl tensor",
@@ -1793,7 +1851,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The impact of institutional quality on the relation between FDI and house prices in ASEAN emerging countries",
@@ -1819,7 +1878,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mortgage-Rate-Adjusted Home Prices",
@@ -1851,7 +1911,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Pricing and hedging the prepayment option of mortgages under stochastic housing market activity",
@@ -1885,7 +1946,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Connection Between Monetary Policy and Housing Prices: Public Perception and Expert Communication",
@@ -1912,7 +1974,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Long-Term Debt and Short-Term Rates – Fixed-Rate Mortgages and Monetary Transmission",
@@ -1939,7 +2002,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Fixed and Variable-Rate Mortgages, Business Cycles and Monetary Policy",
@@ -1965,7 +2029,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Inflation and Interest Rate Risks: Variable Interest Rate and Payment Mortgages",
@@ -1991,7 +2056,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Monetary Policy Transmission with Adjustable and Fixed-Rate Mortgages: The Role of Credit Supply",
@@ -2019,7 +2085,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Who falls behind under interest rate shock? Early evidence from households with variable-rate mortgages",
@@ -2046,7 +2113,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Fixed- and Variable-Rate Mortgages, Business Cycles, and Monetary Policy",
@@ -2072,7 +2140,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Monetary Policy Transmission to Mortgages in a Negative Interest Rate Environment",
@@ -2101,7 +2170,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Monetary Policy Transmission Through Adjustable-Rate Mortgages in the Euro Area",
@@ -2127,7 +2197,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "PDEs for pricing interest rate derivatives under the new generalized Forward Market Model (FMM)",
@@ -2156,7 +2227,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Instrument variable detection with graph learning : an application to high dimensional GIS-census data for house pricing",
@@ -2185,7 +2257,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring Drivers of Extreme Housing Prices in Australia",
@@ -2214,7 +2287,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Pricing and Hedging the No-Negative-Equity Guarantee in Equity-Release Mortgages",
@@ -2242,7 +2316,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Pricing Interest Rate Derivatives under Volatility Uncertainty",
@@ -2269,7 +2344,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Forecasting House Prices",
@@ -2296,7 +2372,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:22+0100"

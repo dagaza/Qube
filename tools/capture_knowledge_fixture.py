@@ -115,12 +115,13 @@ _case_gold_discipline: list[str] = []
 # are captured and its latency measured instead of recorded as an outage. The
 # platform caps every request at ``egress_policy.MAX_USER_TIMEOUT_SEC`` (30 s);
 # the capture lifts that cap for these calls only (``_capture_timeout``). On
-# 2026-12-07 Crossref and arXiv also timed out at their 10 s default, and bioRxiv
-# and ChemRxiv (Europe PMC's host) at 12 s.
+# 2026-12-07 Crossref and arXiv also timed out at their 10 s default, bioRxiv
+# and ChemRxiv (Europe PMC's host) at 12 s, and ChEMBL (the same host) at 20 s.
 CAPTURE_TIMEOUT_S: dict[str, float] = {
     "europe_pmc": 60.0,
     "biorxiv": 60.0,
     "chemrxiv": 60.0,
+    "chembl": 60.0,
     "crossref": 60.0,
     "arxiv": 60.0,
 }

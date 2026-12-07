@@ -7,7 +7,9 @@ also routes each case as its labelled discipline (``gold_discipline``), gives
 Europe PMC a longer read timeout and records every adapter's wall time (V177),
 and leaves out key-required adapters without a key, as production does (D35).
 OpenAlex and Europe PMC rows carry the field's own words as ``subject_terms``
-(V176), which nothing reads before S51. No test here makes a live call.
+(V176), which nothing reads before S51. The captured fixtures are labelled blind
+by the model (S2's rubric, D94), and ``kq_s49_evidence_long_*`` hold the
+baselines. No test here makes a live call or needs a model.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.knowledge import quality_eval as qe  # noqa: E402
 from core.knowledge.adapters import europe_pmc, openalex  # noqa: E402
 from core.knowledge.adapters.subject_terms import (  # noqa: E402
     MAX_SUBJECT_TERMS,
@@ -209,16 +212,20 @@ class SubjectTermsTests(unittest.TestCase):
             self.assertEqual(seen["timeout"], 60.0)
 
     def test_preprint_adapters_pass_their_timeout_on(self) -> None:
-        from core.knowledge.adapters import biorxiv, chemrxiv
+        from core.knowledge.adapters import biorxiv, chembl, chemrxiv
 
-        for module, fn in ((biorxiv, biorxiv.search_biorxiv), (chemrxiv, chemrxiv.search_chemrxiv)):
+        for module, fn, default in (
+            (biorxiv, biorxiv.search_biorxiv, 12.0),
+            (chemrxiv, chemrxiv.search_chemrxiv, 12.0),
+            (chembl, chembl.search_chembl, 20.0),
+        ):
             seen = []
             with self.subTest(adapter=module.__name__), patch.object(
-                module, "fetch_search_results", side_effect=lambda q, **kw: seen.append(kw["timeout"]) or {"results": []}
+                module, "fetch_search_results", side_effect=lambda q, **kw: seen.append(kw["timeout"]) or {}
             ):
                 fn("sleep and memory")
                 fn("sleep and memory", timeout=60.0)
-                self.assertEqual(seen, [12.0, 60.0])  # production's default is unchanged
+                self.assertEqual(seen, [default, 60.0])  # production's default is unchanged
 
     def test_evidence_objects_ignore_the_field(self) -> None:
         """Nothing reads ``subject_terms`` before S51: evidence objects copy named fields."""
@@ -430,6 +437,174 @@ class CaptureTests(unittest.TestCase):
         fixture = self._capture(entry)
         self.assertNotIn("gold_route_discipline", fixture)
         self.assertEqual(set(fixture["routes"]["production"]), set(ROUTE_ARMS))
+
+
+# (relevant, partial, irrelevant) per fixture, labelled blind by the model (D3, D94).
+LABELS = {
+    "ev_long_med_migraine_preventive": (9, 14, 52),
+    "ev_long_med_lazy_eye_older": (13, 20, 50),
+    "ev_long_med_glp1_heart": (2, 22, 48),
+    "ev_long_bio_gut_after_antibiotics": (8, 9, 46),
+    "ev_long_bio_ant_fungus": (5, 15, 36),
+    "ev_long_bio_crispr_in_vivo": (5, 18, 37),
+    "ev_long_chem_pfas_water": (6, 8, 48),
+    "ev_long_chem_lithium_sulfur": (9, 11, 41),
+    "ev_long_phys_neutron_lifetime": (22, 8, 24),
+    "ev_long_phys_mond_galaxies": (12, 12, 23),
+    "ev_long_phys_ghost_particles": (6, 15, 25),
+    "ev_long_eng_concrete_cancer": (7, 13, 35),
+    "ev_long_eng_printed_metal_fatigue": (8, 16, 22),
+    "ev_long_cs_llm_making_up_facts": (22, 19, 25),
+    "ev_long_cs_road_shortest_paths": (6, 25, 35),
+    "ev_long_math_prime_gaps": (11, 8, 27),
+    "ev_long_math_rubiks_cube": (4, 8, 21),
+    "ev_long_psych_emdr_ptsd": (8, 12, 39),
+    "ev_long_psych_growth_mindset": (10, 14, 30),
+    "ev_long_econ_rates_house_prices": (4, 16, 57),
+    "ev_long_econ_shrinking_packages": (6, 4, 68),
+    "ev_long_econ_ubi_work": (6, 11, 62),
+    "ev_long_pol_rcv_campaigns": (5, 8, 31),
+    "ev_long_pol_feeds_polarization": (12, 17, 10),
+    "ev_long_soc_remote_work_moves": (9, 1, 37),
+    "ev_long_soc_young_adult_loneliness": (3, 11, 33),
+    "ev_long_earth_city_cooling": (17, 16, 47),
+    "ev_long_earth_alpine_glaciers": (6, 13, 60),
+    "ev_long_hum_bronze_age_collapse": (14, 7, 20),
+    "ev_long_hum_unwritten_languages": (2, 10, 36),
+    "ev_long_abstain_invented_drug": (0, 0, 52),
+    "ev_long_abstain_invented_compound": (0, 0, 47),
+    "ev_long_abstain_invented_theory": (0, 0, 32),
+    "ev_long_abstain_invented_device": (0, 0, 22),
+}
+BASELINES = ROOT / "eval" / "retrieval_corpus" / "baselines"
+MODES = ("production", "standalone")
+
+
+class _Captured(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.entries = json.loads(CORPUS.read_text(encoding="utf-8"))["queries"]
+        cls.fixtures = {e["id"]: qe.load_json(e["fixture"]) for e in cls.entries}
+
+    @staticmethod
+    def _run(name: str) -> dict:
+        return json.loads((BASELINES / f"{name}.json").read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _key(row: dict) -> str:
+        # validate_fixture's identity: DOI, else URL, else title.
+        return str(row.get("doi") or row.get("url") or row.get("title")).strip().lower()
+
+
+class CapturedSetTests(_Captured):
+    def test_every_fixture_is_complete_and_valid(self) -> None:
+        self.assertEqual(set(self.fixtures), set(LABELS))
+        self.assertEqual(sum(len(fx["candidates"]) for fx in self.fixtures.values()), 1916)
+        for fid, fx in self.fixtures.items():
+            with self.subTest(fixture=fid):
+                self.assertEqual(qe.validate_fixture(fx), [])
+                self.assertFalse(fx.get("deferred_adapters"))
+                for mode in MODES:
+                    self.assertTrue(qe.fixture_has_routes(fx, mode))
+                    self.assertIn(ROUTE_GOLD_DISCIPLINE, fx["routes"][qe.pool_variant(fx, mode)])
+
+
+class LabelTests(_Captured):
+    def test_every_row_is_labelled_by_the_model(self) -> None:
+        totals = Counter()
+        for fid, fx in self.fixtures.items():
+            labels = Counter(c["label"] for c in fx["candidates"])
+            with self.subTest(fixture=fid):
+                self.assertEqual({c.get("label_source") for c in fx["candidates"]}, {"model"})
+                self.assertEqual((labels["relevant"], labels["partial"], labels["irrelevant"]), LABELS[fid])
+                self.assertEqual(sum(labels.values()), len(fx["candidates"]))
+            totals.update(labels)
+        self.assertEqual((totals["relevant"], totals["partial"], totals["irrelevant"]), (257, 381, 1278))
+
+    def test_the_abstain_cases_hold_no_useful_row(self) -> None:
+        # D94: works on other compounds, drugs, theories or devices, matching only on the facet.
+        for fid, fx in self.fixtures.items():
+            if fid.startswith("ev_long_abstain_"):
+                self.assertEqual({c["label"] for c in fx["candidates"]}, {"irrelevant"}, fid)
+                self.assertEqual(qe.derive_expect(fx["candidates"]), "insufficient", fid)
+
+    def test_the_search_gap(self) -> None:
+        # Relevant rows in each wording's own pool (its production route, widened depth):
+        # the long question's searches find 15 on the 30 answerable cases, the short one's 89;
+        # 86 of those are rows only the short search found, on 27 cases.
+        found = {mode: 0 for mode in MODES}
+        gap = cases = 0
+        for fid, fx in self.fixtures.items():
+            if fid.startswith("ev_long_abstain_"):
+                continue
+            rel = {
+                mode: {self._key(r) for r in qe.fixture_pool(fx, query_mode=mode, pool_mode="widened")
+                       if r.get("label") == "relevant"}
+                for mode in MODES
+            }
+            for mode in MODES:
+                found[mode] += len(rel[mode])
+            only_short = rel["standalone"] - rel["production"]
+            gap += len(only_short)
+            cases += bool(only_short)
+        self.assertEqual((found["production"], found["standalone"], gap, cases), (15, 89, 86, 27))
+
+
+class BaselineTests(_Captured):
+    def test_token_baselines_are_todays_replay(self) -> None:
+        for mode in MODES:
+            run = self._run(f"kq_s49_evidence_long_token_{mode}")
+            self.assertEqual((run["corpus"], run["ranker"], run["query_mode"], run["pool_mode"]),
+                             ("eval/retrieval_corpus/v1_evidence_long.json", "token", mode, "widened"))
+            stored = {r["id"]: r for r in run["results"]}
+            self.assertEqual(set(stored), set(self.fixtures))
+            for fid, fx in self.fixtures.items():
+                with self.subTest(mode=mode, fixture=fid):
+                    rep = qe.evaluate_fixture(fx, ranker="token", query_mode=mode, pool_mode="widened")
+                    self.assertEqual(rep["kept_titles"], stored[fid]["kept_titles"])
+                    self.assertEqual(rep["pool_size"], stored[fid]["pool_size"])
+                    self.assertEqual(rep["query"], stored[fid]["query"])
+
+    def test_the_gate_with_the_reranker_on_each_wording(self) -> None:
+        # ``--ranker ce --pool-mode widened``: pipeline_scientific's gate, MiniLM-L-6.
+        # Long wording: 1 of 30 answerable cases sufficient; the short one 27.
+        want = {
+            "production": {
+                "states": {"sufficient": 1, "partial": 11, "insufficient": 22},
+                "kept": {"relevant": 4, "partial": 10, "irrelevant": 10},
+                "recall": 0.273,
+            },
+            "standalone": {
+                "states": {"sufficient": 28, "partial": 1, "insufficient": 5},
+                "kept": {"relevant": 47, "partial": 29, "irrelevant": 10},
+                "recall": 0.660,
+            },
+        }
+        for mode in MODES:
+            with self.subTest(mode=mode):
+                run = self._run(f"kq_s49_evidence_long_ce_{mode}")
+                self.assertEqual((run["ranker"], run["query_mode"], run["pool_mode"]), ("ce", mode, "widened"))
+                self.assertEqual((run["evaluated"], run["failures"]), (34, []))
+                results = {r["id"]: r for r in run["results"]}
+                self.assertEqual(set(results), set(self.fixtures))
+                self.assertEqual(Counter(r["state"] for r in results.values()), want[mode]["states"])
+                self.assertEqual(Counter(lab for r in results.values() for lab in r["kept_labels"]), want[mode]["kept"])
+                self.assertAlmostEqual(run["aggregates"]["all"]["all"]["relevant_recall"], want[mode]["recall"], places=3)
+        production = self._run("kq_s49_evidence_long_ce_production")["results"]
+        self.assertEqual([r["id"] for r in production if r["state"] == "sufficient"], ["ev_long_phys_mond_galaxies"])
+
+    def test_the_abstain_cases_under_each_wording(self) -> None:
+        # The long wording abstains on all four. The short one keeps three perovskite-doping
+        # works for the invented dopant, none naming it (V185).
+        for mode, kept_on in (("production", {}), ("standalone", {"ev_long_abstain_invented_compound": 3})):
+            results = {r["id"]: r for r in self._run(f"kq_s49_evidence_long_ce_{mode}")["results"]}
+            for fid in (f for f in self.fixtures if f.startswith("ev_long_abstain_")):
+                with self.subTest(mode=mode, fixture=fid):
+                    rep = results[fid]
+                    kept = kept_on.get(fid, 0)
+                    self.assertEqual(rep["kept_labels"], ["irrelevant"] * kept)
+                    self.assertEqual(rep["state"], "sufficient" if kept else "insufficient")
+                    self.assertEqual(rep["abstained"], not kept)
 
 
 if __name__ == "__main__":

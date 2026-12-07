@@ -128,7 +128,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Young people, new media: summary report of the research project 'Children, young people and the changing media environment'",
@@ -172,7 +173,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do we want to share our lives and bodies with robots? A 2000 people survey: A 2000-people survey",
@@ -209,7 +211,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "China’s Youth: Stories of Modern Chinese Young Adults",
@@ -247,7 +250,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Does social media really pose a threat to young people’s well-being?",
@@ -286,7 +290,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Systematic Review on Technology-Supported Interventions to Improve Old-Age Social Wellbeing: Loneliness, Social Isolation, and Connectedness",
@@ -329,7 +334,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Lived Experience of Young Adult Burn Survivors' Use of Social Media",
@@ -370,7 +376,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Thematic Analysis of Young Adults’ Perspectives of Gambling and its Representation on Media",
@@ -406,7 +413,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Loneliness across time and space",
@@ -449,7 +457,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The prevalence of loneliness across 113 countries: systematic review and meta-analysis",
@@ -495,7 +504,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Pathways from Ageism to Loneliness",
@@ -538,7 +548,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migration-related inequalities in loneliness across age groups: a cross-national comparative study in Europe",
@@ -584,7 +595,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social isolation, loneliness and health in old age: a scoping review",
@@ -625,7 +637,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Development of loneliness in midlife and old age: Its nature and correlates.",
@@ -671,7 +684,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Loneliness Prevalence in Different Age Groups in Europe",
@@ -710,7 +724,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Loneliness at Universities: Determinants of Emotional and Social Loneliness among Students",
@@ -756,7 +771,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social media: is it really to blame for young people being lonelier than any other age group?",
@@ -781,7 +797,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Educating young people about social media would be far  more effective than a ban - Finland can show us how",
@@ -807,7 +824,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Online safety: what young people really think about social media, big tech regulation and adults ‘overreacting’",
@@ -832,7 +850,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inference Without Stakes: What Large Language Models Do-and Do Not-Show About Intelligence",
@@ -857,7 +876,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Older adults show a more sustained pattern of effortful listening than young adults",
@@ -886,7 +906,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Love Island – what the show can teach young people about commitment",
@@ -911,7 +932,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Is Alpine Divorce Know All About Viral Breakup Trend That Has Taken Over Social Media",
@@ -936,7 +958,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Rubezahl.ai - Less time dumped into writing about science = more time to actually do science",
@@ -961,7 +984,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
@@ -3818,7 +3842,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
@@ -6455,7 +6480,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Deep Search for Joint Sources of Gravitational Waves and High-Energy Neutrinos with IceCube During the Third Observing Run of LIGO and Virgo",
@@ -8698,7 +8724,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
@@ -10535,7 +10562,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ultralight vector dark matter search using data from the KAGRA O3GK run",
@@ -12363,7 +12391,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Constraints on ultralight bosons from merging binary and remnant black holes observed during the second and third parts of the fourth LIGO-Virgo-KAGRA observing run",
@@ -14199,7 +14228,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-5.0: Tests of General Relativity",
@@ -16049,7 +16079,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Search for Compact Binary Coalescences with Sub-solar Mass Components in Data from the Second Part of LIGO-Virgo-KAGRA's Fourth Observing Run",
@@ -17893,7 +17924,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migration-related inequalities in loneliness across age groups:  A cross-national comparative study in Europe",
@@ -17918,7 +17950,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Loneliness across social groups",
@@ -17943,7 +17976,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Age and gender differences in loneliness during the COVID-19: Analyses on large cross-sectional surveys and emotion diaries",
@@ -17970,7 +18004,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy of Relational Agents for Loneliness Across Age Groups: A Systematic Review and Meta-Analysis",
@@ -18000,7 +18035,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SNS-based Social Network Size, Social Interaction Frequency, and Loneliness Across Age Groups: A Cross-Sectional Moderated Mediation Analysis (Preprint)",
@@ -18025,7 +18061,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Understanding the expression of loneliness on Twitter across age groups and genders",
@@ -18052,7 +18089,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Mortality in cancer patients with congenital anomalies across different age groups: trend analysis and prognostic risk factors",
@@ -18081,7 +18119,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do LLMs Reproduce the Age Gap in Loneliness? Evaluating Survey Simulation against European Survey Data",
@@ -18109,7 +18148,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Semi-Supervised Learning Method for the Identification of Bad Exposures in Large Imaging Surveys",
@@ -18144,7 +18184,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large deviations of Schramm-Loewner evolutions: A survey",
@@ -18170,7 +18211,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Not a Silver Bullet for Loneliness: How Attachment and Age Shape Intimacy with AI Companions",
@@ -18198,7 +18240,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Geometric Constraints in Deep Learning Frameworks: A Survey",
@@ -18225,7 +18268,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Survey of the inverse spectral problem",
@@ -18251,7 +18295,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Survey on log-normally distributed market-technical trend data",
@@ -18278,7 +18323,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "LiDAR-Based Place Recognition For Autonomous Driving: A Survey",
@@ -18306,7 +18352,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:24+0100"

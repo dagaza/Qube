@@ -148,7 +148,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fungal behaviour: a new frontier in behavioural ecology",
@@ -183,7 +184,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Gradient Affects the Foraging Decisions of Leaf Cutting Ants at the Food Source",
@@ -221,7 +223,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Pathogens, parasites, and parasitoids of ants: a synthesis of parasite biodiversity and epidemiological traits",
@@ -263,7 +266,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Spider-Ant Associations: An Updated Review of Myrmecomorphy, Myrmecophily, and Myrmecophagy in Spiders",
@@ -301,7 +305,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ant colonies: building complex organizations with minuscule brains and no leaders",
@@ -349,7 +354,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Interspecific Eavesdropping on Ant Chemical Communication",
@@ -395,7 +401,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Grip, slip, petals, and pollinators: Linking the biomechanics, behaviour and ecology of interactions between bees and plants",
@@ -437,7 +444,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracting the Sampling Behaviour of Stochastic Linear Periodic Event-Triggered Control Systems",
@@ -465,7 +473,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mathematical Modeling on Obligate Mutualism: Interactions between leaf-cutter ants and their fungus garden",
@@ -494,7 +503,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
@@ -520,7 +530,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The STARFLAG handbook on collective animal behaviour: Part I, empirical methods",
@@ -557,7 +568,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The STARFLAG handbook on collective animal behaviour: Part II, three-dimensional analysis",
@@ -592,7 +604,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Control-Oriented Notion of Finite State Approximation",
@@ -618,7 +631,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Passive iFIR Filters for Data-Driven Control",
@@ -646,7 +660,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Quantum-Compliant Formulation for Network Epidemic Control",
@@ -677,7 +692,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Program Abstracts from The GSA 2021 Annual Scientific Meeting, \"Disruption to Transformation: Aging in the \"New Normal\"\".",
@@ -702,7 +718,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstract Book: 25th Congress of the European Hematology Association Virtual Edition, 2020",
@@ -727,7 +744,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "14th Congress of the European Hematology Association, Berlin, Germany, June 4–7, 2009",
@@ -752,7 +770,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior",
@@ -802,7 +821,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The First of Us: Ophiocordyceps use a novel scramblase-binding peptide to manipulate zombie ants",
@@ -855,7 +875,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Mechanisms Underlying Ophiocordyceps Infection and Behavioral Manipulation of Ants: Unique or Ubiquitous?",
@@ -900,7 +921,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "There is gold in the graveyard: a new lineage of zombie-ant fungi in the genus Ophiocordyceps (Ophiocordycipitaceae: Hypocreales) from Minas Gerais, Brazil",
@@ -949,7 +971,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Six new species of zombie-ant fungi from Yunnan in China",
@@ -1001,7 +1024,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Masters of the manipulator: two new hypocrealean genera, Niveomyces (Cordycipitaceae) and Torrubiellomyces (Ophiocordycipitaceae), parasitic on the zombie ant fungus Ophiocordyceps camponoti-floridani",
@@ -1052,7 +1076,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "28 minutes later: investigating the role of aflatrem-like compounds in Ophiocordyceps parasite manipulation of zombie ants",
@@ -1095,7 +1120,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Hidden Diversity Behind the Zombie-Ant Fungus Ophiocordyceps unilateralis: Four New Species Described from Carpenter Ants in Minas Gerais, Brazil",
@@ -1136,7 +1162,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
@@ -1159,7 +1186,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
@@ -1182,7 +1210,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
@@ -1205,7 +1234,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Author response for \"Hijacking time: How Ophiocordyceps fungi could be using ant host clocks to manipulate behavior\"",
@@ -1231,7 +1261,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Zombie-ant fungi from western Mexico: six new species in the Ophiocordyceps unilateralis complex (Hypocreales: Ascomycota) and a new host association with Cephalotes ants",
@@ -1254,7 +1285,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "<i>Ophiocordyceps desmidiospora</i>, a basal lineage within the “Zombie-Ant Fungi” clade",
@@ -1280,7 +1312,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Solving the Job Shop Scheduling Problem with Ant Colony Optimization",
@@ -1306,7 +1339,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Artificial Ant Colonies in Digital Image Habitats - A Mass Behaviour Effect Study on Pattern Recognition",
@@ -1333,7 +1367,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Further travels with my ant",
@@ -1362,7 +1397,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Ant Based Framework for Preventing DDoS Attack in Wireless Sensor Networks",
@@ -1389,7 +1425,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Analytical and Numerical Investigation of Ant Behavior Under Crowded Conditions",
@@ -1418,7 +1455,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "On stimulating fungi $Pleurotus~ostreatus$ with Cortisol",
@@ -1450,7 +1488,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Zombie-ant fungi from western Mexico: six new species in the",
@@ -1492,7 +1531,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Integrated taxonomy reveals three novel Ophiocordyceps species (Ophiocordycipitaceae) from China: Morphological convergence and host-specific adaptations in zombie-ant fungi.",
@@ -1535,7 +1575,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Consequences of \"zombie-making\" and generalist fungal pathogens on carpenter ant microbiota.",
@@ -1568,7 +1609,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "﻿Morphology, phylogeny and host specificity of two new",
@@ -1605,7 +1647,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "What causes dry lips, and how can you treat them? Does lip balm actually help?",
@@ -1631,7 +1674,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Symmetry (The Same Thing Over and Over)",
@@ -1656,7 +1700,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ultra-processed foods: here’s what the evidence actually says about them",
@@ -1681,7 +1726,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The “What Did You Expect?” Method",
@@ -1706,7 +1752,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Botany for young people. How plants behave: how they move, climb, employ insects to work for them, &amp;c. Part II",
@@ -1731,7 +1778,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Botany for young people : Part II.  How plants behave ; how they move, climb, employ insects to work for them, &amp; c",
@@ -1756,7 +1804,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "More Integrals (That’s About the Size of It)",
@@ -1781,7 +1830,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Misteaks",
@@ -1806,7 +1856,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Blade-running: an efficient yet simple behaviour to potentially combat summit disease in ants.",
@@ -1850,7 +1901,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Gene Expression Associated With Behaviour Manipulation in Wood Ants Infected With Larval Lancet Fluke, Dicrocoelium dendriticum.",
@@ -1895,7 +1947,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Wherefore the Magic? The Evolutionary Role of Psilocybin in Nature.",
@@ -1944,7 +1997,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Circadian rhythms: pervasive, and often times evasive.",
@@ -1983,7 +2037,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Using machine learning to predict protein-protein interactions between a zombie ant fungus and its carpenter ant host.",
@@ -2020,7 +2075,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:27:07+0100"

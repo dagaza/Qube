@@ -116,7 +116,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ranked Choice Voting and Youth Voter Turnout: The Roles of Campaign Civility and Candidate Contact",
@@ -159,7 +160,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Reforming Primary Elections: Voters, Campaigns, and the Future of Congressional Politics",
@@ -201,7 +203,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The implementation and effects of ranked choice voting in California cities",
@@ -248,7 +251,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Running toward rankings: Ranked choice voting's impact on candidate entry and descriptive representation",
@@ -292,7 +296,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "RECLAIMING ELECTORAL HOME RULE: INSTANT-RUNOFF VOTING, NEW YORK CITY'S PRIMARY ELECTIONS, AND THE CONSTITUTIONALITY OF ELECTION LAW S. 6-162",
@@ -328,7 +333,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Simple Condorcet Voting Method for Final Four Elections",
@@ -363,7 +369,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Learning, Choice Consistency, and Individual Differences in How People Think Elections Should be Decided",
@@ -399,7 +406,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Using Campaign Communications to Analyze Civility in Ranked Choice Voting Elections",
@@ -437,7 +445,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Depolarizing America with Ranked-Choice Voting",
@@ -476,7 +485,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Civility in Ranked-Choice Voting Elections: Does Evidence Fit the Normative Narrative?",
@@ -514,7 +524,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Demographic Disparities Using Ranked-Choice Voting? Ranking Difficulty, Under-Voting, and the 2020 Democratic Primary",
@@ -548,7 +559,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Gender Polarization in Voting: The Role of Negative Campaigning",
@@ -584,7 +596,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Skyrocketing Numbers: Online Fundraising for Political Campaigns",
@@ -609,7 +622,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "10 Parties, Candidates, and Constituency Campaigns in Canadian Elections",
@@ -632,7 +646,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ignore at Your Peril: Campaigns and the Blogosphere",
@@ -657,7 +672,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Digital Revolution: Campaigns and New Media Communications",
@@ -682,7 +698,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "8 Winning Campaigns",
@@ -705,7 +722,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "9 Losing Campaigns",
@@ -728,7 +746,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Centrist Candidates",
@@ -751,7 +770,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "4 Are Women Candidates as Likely to Win Elections as Male Candidates?",
@@ -774,7 +794,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A City Is a Complex Network",
@@ -800,7 +821,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Does Campaigning on Social Media Make a Difference? Evidence from candidate use of Twitter during the 2015 and 2017 UK Elections",
@@ -831,7 +853,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Drawing a Map of Elections",
@@ -864,7 +887,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Population size and centrality effects on NO2 air pollution across and within European cities",
@@ -892,7 +916,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Simultaneous elections in a polarized society make single-party sweeps more likely",
@@ -919,7 +944,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "High-Multiplicity Election Problems",
@@ -946,7 +972,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "HELP : The Herschel Extragalactic Legacy Project & The Coming of Age of Multi-Wavelength Astrophysics",
@@ -973,7 +1000,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "HELP project - a dreamed-of multiwavelength dataset for SED fitting: the influence of used models for the main physical properties of galaxies",
@@ -1004,7 +1032,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ranked Choice Voting, Campaign Spending, and Independent Expenditures: An Exploratory Comparative Analysis",
@@ -1030,7 +1059,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Voters Evaluate Ideologically Extreme Candidates as Similarly Electable under Ranked Choice Voting and Plurality Voting",
@@ -1055,7 +1085,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Ranked Choice Voting and Election Reform",
@@ -1081,7 +1112,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Ranked Choice Voting in the Family of Electoral Systems",
@@ -1107,7 +1139,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Local Elections and Ranked Choice",
@@ -1133,7 +1166,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Ranked Choice Voting in Canada",
@@ -1158,7 +1192,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Ranked-Choice Voting",
@@ -1181,7 +1216,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Optimal Strategies in Ranked Choice Voting",
@@ -1209,7 +1245,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Monotonicity Failure in Ranked Choice Voting -- Necessary and Sufficient Conditions for 3-Candidate Elections",
@@ -1235,7 +1272,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Comparison of Sequential Ranked-Choice Voting and Single Transferable Vote",
@@ -1264,7 +1302,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Noise Stability of Ranked Choice Voting",
@@ -1290,7 +1329,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Moderating Effect of Instant Runoff Voting",
@@ -1318,7 +1358,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A TESS Dress Rehearsal: Planetary Candidates and Variables from K2 Campaign 17",
@@ -1384,7 +1425,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-Winner Voting with Approval Preferences",
@@ -1411,7 +1453,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Examination of Ranked Choice Voting in the United States, 2004-2022",
@@ -1438,7 +1481,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:19:30+0100"

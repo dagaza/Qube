@@ -120,7 +120,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Travels on the wine-dark sea: trans-regional networks in the Eastern Mediterranean during the Early Iron Age (c.1200-700 B.C.)",
@@ -163,7 +164,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Social change in ‘Phoenicia’ in the late Bronze/early Iron Age transition",
@@ -206,7 +208,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Aegeomania: Modern Reimaginings of the Aegean Bronze Age",
@@ -249,7 +252,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Rethinking early Mediterranean urbanism.",
@@ -287,7 +291,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding Collapse: Ancient History and Modern Myths",
@@ -327,7 +332,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Mycenaean trade with the east Mediterranean",
@@ -370,7 +376,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Breaching the Bronze Wall: Franks at Mamluk and Ottoman Courts and Markets",
@@ -413,7 +420,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Sea Peoples and the Late Bronze Age Transformation",
@@ -443,7 +451,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Environmental Roots of the Late Bronze Age Crisis",
@@ -491,7 +500,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The sea peoples and annales : a contextual study of the Late Bronze Age",
@@ -526,7 +536,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Collapse at the end of the Late Bronze Age in the Aegean",
@@ -564,7 +575,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Bayesian Causal Cascade Model of the Late Bronze Age Collapse",
@@ -603,7 +615,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Establishing the Middle Sea: The Late Bronze Age of Mediterranean Europe (1700–900 BC)",
@@ -661,7 +674,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Systemic Risk and Resilience: The Bronze Age Collapse and Recovery",
@@ -704,7 +718,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Are civilizations destined to collapse? Lessons from the Mediterranean Bronze Age",
@@ -747,7 +762,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Causes of Complex Systems Collapse at the End of the Bronze Age",
@@ -777,7 +793,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Aegean Sea Peoples and Religious Architecture in the Eastern Mediterranean at the Close of the Late Bronze Age",
@@ -807,7 +824,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "SEA PEOPLES IN ETRURIA? ITALIAN CONTACTS WITH THE EASTERN MEDITERRANEAN IN THE LATE BRONZE AGE",
@@ -832,7 +850,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Late Bronze Age migrations in the Mediterranean. Prospects for approaching the problem of Sea Peoples using ancient DNA",
@@ -859,7 +878,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Late Bronze – Iron Age Transition and the Problem of the Sea Peoples Phenomenon in Cilicia",
@@ -884,7 +904,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Weapons and Metals – Interregional Contacts between Italy and the Eastern Mediterranean during the Late Bronze Age",
@@ -910,7 +931,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Unified Theory of the Bronze Age Collapse: The Sea Peoples and the Origin of the Epic Cycle",
@@ -940,7 +962,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Eastern Mediterranean Feasts:",
@@ -965,7 +988,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1070,7 +1094,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Precision Electroweak Measurements on the Z Resonance",
@@ -1108,7 +1133,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Navigation in the Ancient Mediterranean and Beyond",
@@ -1134,7 +1160,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NEMO-\\onde: a submarine station for real-time monitoring of acoustic background installed at 2000 m depth in the Mediterranean Sea",
@@ -1167,7 +1194,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Correlation of the L-mode density limit with edge collisionality",
@@ -1205,7 +1233,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Allies of Atargatis: A VR Game for Healing the Eastern Mediterranean Sea and the Self",
@@ -1232,7 +1261,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
@@ -1298,7 +1328,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP",
@@ -1328,7 +1359,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Raiders, Traders, and Sea Peoples in the Late Bronze Age and Beyond",
@@ -1351,7 +1383,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Mycenae, Aḫḫiyawa, and the Collapse of the Late Bronze Age Order",
@@ -1374,7 +1407,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Role of the Sea Peoples in the Bronze Industry of Palestine/Transjordan in the Late Bronze-Early Iron Age Transition",
@@ -1399,7 +1433,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "3.2 ka BP Megadrought and the Late Bronze Age Collapse",
@@ -1425,7 +1460,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
@@ -1499,7 +1535,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
@@ -1560,7 +1597,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ancient bronze disks, decorations and calendars",
@@ -1586,7 +1624,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
@@ -1638,7 +1677,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
@@ -1704,7 +1744,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:21:14+0100"

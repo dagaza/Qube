@@ -170,7 +170,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Treatment of Migraine Headaches: Medication vs. Natural Approach",
@@ -207,7 +208,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Patients' preference in migraine",
@@ -248,7 +250,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prediction of patient's response to OnabotulinumtoxinA treatment for migraine",
@@ -291,7 +294,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Validation of a self-reported instrument to assess work-related difficulties in patients with migraine: the HEADWORK questionnaire",
@@ -352,7 +356,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Chronic sphenoid sinusitis masquerading itself as migraine - a clinical case",
@@ -387,7 +392,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Development and evaluation of an online hypnosis programme for the treatment of migraine",
@@ -424,7 +430,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 19th European Headache Congress (EHC)",
@@ -469,7 +476,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -569,7 +577,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Enhancing Longitudinal Clinical Trial Efficiency with Digital Twins and Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM)",
@@ -604,7 +613,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
@@ -665,7 +675,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "This paper has been withdrawn",
@@ -691,7 +702,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
@@ -765,7 +777,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
@@ -826,7 +839,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Leveraging contact network structure in the design of cluster randomized trials",
@@ -855,7 +869,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Four Things People Should Know About Migraines",
@@ -888,7 +903,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
@@ -912,7 +928,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Poster Abstracts - NEXUS 2025",
@@ -937,7 +954,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
@@ -962,7 +980,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstract",
@@ -987,7 +1006,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2025).",
@@ -1012,7 +1032,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Full GSA 2025 Abstract Book PDF",
@@ -1037,7 +1058,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 2024 Annual Meeting of the Society of General Internal Medicine",
@@ -1062,7 +1084,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstract",
@@ -1087,7 +1110,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Systematic Review of Pharmacologic Treatment for Migraine Prevention in Adults: Report of the AAN Guidelines Subcommittee and the American Headache Society.",
@@ -1152,7 +1176,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Systematic Review of Pharmacologic Treatment for Migraine Prevention in Adults: Report of the AAN Guidelines Subcommittee and the American Headache Society.",
@@ -1217,7 +1242,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Comparative analysis of real-world acute prescription migraine therapy outcomes: Insights from the HeAD-US study.",
@@ -1268,7 +1294,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Integrating gepants into clinical practice for the acute treatment of migraine.",
@@ -1311,7 +1338,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Botulinum Toxin Type A for the Prevention of Migraines: An Umbrella Review of Systematic Reviews.",
@@ -1357,7 +1385,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Comparative Analysis of Real-World Acute Prescription Migraine Therapy Outcomes: Insights from the HeAD-US Study.",
@@ -1394,7 +1423,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Preventive drug treatments for adults with chronic migraine: a systematic review with economic modelling.",
@@ -1457,7 +1487,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Safety and tolerability of preventive treatment options for chronic migraine.",
@@ -1496,7 +1527,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Helium oxygen mixtures in the intensive care unit",
@@ -1519,7 +1551,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Anti-cytokine therapy in chronic destructive arthritis",
@@ -1542,7 +1575,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Treating patients with low high-density lipoprotein cholesterol: choices, issues and opportunities",
@@ -1565,7 +1599,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is clopidogrel superior to aspirin in secondary prevention of vascular disease?",
@@ -1588,7 +1623,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Physician perceptions of primary prevention: qualitative base for the conceptual shaping of a practice intervention tool",
@@ -1611,7 +1647,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Debate: Does it matter how you lower blood pressure?",
@@ -1634,7 +1671,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fast relapse and high drop out rate of 48 weeks daily interferon monotherapy in HIV-infected patients with chronic hepatitis C",
@@ -1657,7 +1695,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Use of antihypertensive medications in pregnancy and the risk of adverse perinatal outcomes: McMaster Outcome Study of Hypertension In Pregnancy 2 (",
@@ -1680,7 +1719,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy and safety of eptinezumab in patients with chronic migraine",
@@ -1728,7 +1768,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "TEV-48125 for the preventive treatment of chronic migraine: Efficacy at early time points",
@@ -1772,7 +1813,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Preventive Treatment of Migraine",
@@ -1815,7 +1857,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Invited Commentary on Preventive Anti-Migraine Therapy (PAMT)",
@@ -1852,7 +1895,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Migraine",
@@ -1903,7 +1947,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Guidelines of the International Headache Society for controlled trials of preventive treatment of chronic migraine in adults",
@@ -1951,7 +1996,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "CGRP monoclonal antibodies in migraine: an efficacy and tolerability comparison with standard prophylactic drugs",
@@ -1999,7 +2045,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Ineffective acute treatment of episodic migraine is associated with new-onset chronic migraine",
@@ -2040,7 +2087,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fremanezumab for episodic migraine in children and adolescents: the evolving landscape of CGRP-targeted therapies",
@@ -2074,7 +2122,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Global Burden of Migraine: A Narrative Review and Expert Perspective on Disease Burden, Unmet Needs, and Policy Priorities.",
@@ -2115,7 +2164,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migraine: translational challenges, novel therapies and disease modification.",
@@ -2155,7 +2205,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Chronic Migraine Resistance: A Case Report Highlights an Overlooked Factors in Family Medicine Clinics.",
@@ -2189,7 +2240,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migraine: Epidemiology, Risk Factors, Pathophysiology, and Treatment.",
@@ -2232,7 +2284,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Comparative efficacy of AAC and ibuprofen versus lasmiditan, ubrogepant, and rimegepant for the acute treatment of episodic migraine in adults: a systematic review and network meta-analysis.",
@@ -2279,7 +2332,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ongoing Vaccine and Monoclonal Antibody HIV Prevention Efficacy Trials and Considerations for Sequel Efficacy Trial Designs",
@@ -2306,7 +2360,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Renal function changes in chronic hepatitis B patients",
@@ -2337,7 +2392,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Latest Progresses in Developing Wearable Monitoring and Therapy Systems for Managing Chronic Diseases",
@@ -2365,7 +2421,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generalizable Natural Language Processing Framework for Migraine Reporting from Social Media",
@@ -2404,7 +2461,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Sympathetic Nervous System Theory of Migraine",
@@ -2431,7 +2489,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Towards dynamical network biomarkers in neuromodulation of episodic migraine",
@@ -2464,7 +2523,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migraine generator network and spreading depression dynamics as neuromodulation targets in episodic migraine",
@@ -2491,7 +2551,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Why it’s hard to ‘just get over it’ for people who have been traumatized",
@@ -2516,7 +2577,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 3. Characteristics of the bioRxiv preprints published in journals, across the 27 subject collections.",
@@ -2539,7 +2601,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 7. Calculated dimensions of rat and human forebrain cholinergic neurons.",
@@ -2562,7 +2625,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Estimated number of days pupils have been physically active for at least 60 minutes in the last 7 days",
@@ -2585,7 +2649,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Five. Black People “Have Not Been the Ones Who Get Pampered”",
@@ -2608,7 +2673,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 2—figure supplement 1. Saturation curves.",
@@ -2631,7 +2697,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Newer aspects of migraine preventive therapies",
@@ -2657,7 +2724,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Preventive Migraine Treatment: Newer Perspective",
@@ -2683,7 +2751,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Preventive Therapies for Chronic Migraine",
@@ -2707,7 +2776,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Real-World Switch Rates of Injectable Migraine Preventive Therapies in Patients With Chronic Migraine",
@@ -2738,7 +2808,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Established Oral and Newer Preventive Treatments",
@@ -2765,7 +2836,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The effects of acute and preventive migraine therapies in a mouse model of chronic migraine",
@@ -2795,7 +2867,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Preventive CGRP-targeted therapies for chronic migraine with and without medication-overuse headache",
@@ -2823,7 +2896,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Management of Chronic Migraine in Children and Adolescents: A Brief Discussion on Preventive Therapies",
@@ -2851,7 +2925,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100"

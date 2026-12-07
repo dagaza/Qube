@@ -129,7 +129,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Managing the environment",
@@ -164,7 +165,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientific Answers to Misunderstood Things",
@@ -207,7 +209,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Why did India not sign the Nuclear Nonproliferation Treaty?: An Analysis from Realist and Critical Constructivist Perspectives",
@@ -245,7 +248,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Two Independent Studies: Dark Matter in Celestial Bodies and Axions from Betelgeuse",
@@ -285,7 +289,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Change and the politics of certainty",
@@ -327,7 +332,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prince of Networks: Bruno Latour and Metaphysics",
@@ -365,7 +371,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Astrophysics with the Laser Interferometer Space Antenna",
@@ -500,7 +507,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How common is long COVID? Why studies give different answers",
@@ -525,7 +533,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How many species are there, and why do we get two very different answers from same data?",
@@ -550,7 +559,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How many species are there, and why do we get two very different answers from same data?",
@@ -575,7 +585,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Childhood Maltreatment and the Maltreatment Measurement Disagreement",
@@ -598,7 +609,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How the US Supreme Court has become right-wing, and do recent decisions give Democrats hope at the midterms?",
@@ -623,7 +635,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The wild ways of conscious will: what we do, how we do it, and why it has meaning",
@@ -648,7 +661,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Time Has Come For Long-Term Care Reform",
@@ -671,7 +685,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Why Islam has two ways of looking at surrogacy",
@@ -696,7 +711,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Experimental search for an excited neutron state as an explanation of the beam-bottle neutron lifetime discrepancy.",
@@ -732,7 +748,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Improved measurements of neutron lifetime with cold neutron beam at J-PARC",
@@ -799,7 +816,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Experimental Search for Neutron to Mirror Neutron Oscillations as an Explanation of the Neutron Lifetime Anomaly",
@@ -849,7 +867,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A meta-analysis of neutron lifetime measurements",
@@ -892,7 +911,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "An experimental search for an explanation of the difference between beam and bottle neutron lifetime measurements",
@@ -961,7 +981,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron Lifetime Discrepancy as a Sign of a Dark Sector?",
@@ -995,7 +1016,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Measurement of the neutron lifetime by counting trapped protons in a cold neutron beam",
@@ -1042,7 +1064,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Measurements of the Neutron Lifetime",
@@ -1078,7 +1101,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Disagreement between measurements of the neutron lifetime by the ultracold neutron storage method and the beam technique",
@@ -1103,7 +1127,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Discrepancy in Neutron Lifetime Still Unresolved",
@@ -1128,7 +1153,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Pressure-dependent detector effects in beam-based neutron lifetime measurements",
@@ -1153,7 +1179,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron Lifetime Experiments Using the Beam Method: Past, Present, and Future",
@@ -1178,7 +1205,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Phase Space Evolution in Neutron Traps for Measurements of the Neutron Beta-Decay Lifetime",
@@ -1205,7 +1233,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Neutron Lifetime Measurements",
@@ -1230,7 +1259,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Disagreement between measurements of the neutron lifetime by the ultracold neutron storage method and the beam technique",
@@ -1255,7 +1285,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Pressure-dependent detector effects in beam-based neutron lifetime measurements",
@@ -1283,7 +1314,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A meta-analysis of neutron lifetime measurements",
@@ -1312,7 +1344,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Exciting hint toward the solution of the neutron lifetime puzzle",
@@ -1341,7 +1374,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Experimental Search for Neutron to Mirror Neutron Oscillations as an Explanation of the Neutron Lifetime Anomaly",
@@ -1386,7 +1420,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron Lifetime Discrepancy as a Sign of a Dark Sector?",
@@ -1415,7 +1450,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron oscillations for solving neutron lifetime and dark matter puzzles",
@@ -1443,7 +1479,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron lifetime disparity as a state-dependent quantum effect",
@@ -1472,7 +1509,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Evaluating $V_{ud}$ from neutron beta decays",
@@ -1500,7 +1538,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
@@ -4357,7 +4396,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
@@ -6994,7 +7034,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Deep Search for Joint Sources of Gravitational Waves and High-Energy Neutrinos with IceCube During the Third Observing Run of LIGO and Virgo",
@@ -9237,7 +9278,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
@@ -11074,7 +11116,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ultralight vector dark matter search using data from the KAGRA O3GK run",
@@ -12902,7 +12945,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Observation of Gravitational Waves from the Coalescence of a $2.5\\text{-}4.5~M_\\odot$ Compact Object and a Neutron Star",
@@ -14723,7 +14767,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Constraints on ultralight bosons from merging binary and remnant black holes observed during the second and third parts of the fourth LIGO-Virgo-KAGRA observing run",
@@ -16559,7 +16604,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "All-sky Searches for Continuous Gravitational Waves from Isolated Neutron Stars in the Data from the First Part of the Fourth LIGO-Virgo-KAGRA Observing Run",
@@ -18413,7 +18459,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Improved measurements of neutron lifetime with cold neutron beam at J-PARC",
@@ -18469,7 +18516,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Precise Neutron Lifetime Measurement Using Pulsed Neutron Beams at J-PARC",
@@ -18515,7 +18563,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "An experimental search for an explanation of the difference between beam and bottle neutron lifetime measurements",
@@ -18575,7 +18624,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Neutron Lifetime Discrepancy as a Sign of a Dark Sector?",
@@ -18602,7 +18652,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A New Neutron Lifetime Experiment with Cold Neutron Beam Decay in Superfluid Helium-4",
@@ -18628,7 +18679,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Precise Neutron Lifetime Measurement with a Solenoidal Coil",
@@ -18658,7 +18710,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The possible explanation of neutron lifetime beam anomaly",
@@ -18688,7 +18741,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:08+0100"
