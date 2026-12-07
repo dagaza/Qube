@@ -382,6 +382,13 @@ class NativeLlamaEngine(QThread):
         self._active_cmd = None
         self._check_job_disk_reads(cmd)
 
+    def file_backed_weight_bytes(self) -> int:
+        """Weights of the loaded model held in the file cache (0 when none or all on GPU).
+
+        Read by the UI's RAM gauge; a single int written on the engine thread.
+        """
+        return int(self._file_backed_weight_bytes)
+
     def _memory_fit_after_load(self, path: str, n_gpu: int) -> Optional[ModelMemoryPressure]:
         """Record how much of the model sits in the file cache; warn if it won't fit."""
         self._file_backed_weight_bytes = 0

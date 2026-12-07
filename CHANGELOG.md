@@ -3,6 +3,9 @@
 ### Added
 - **Local models:** Qube now warns you when the model doesn't fit in free memory. The weights of layers that run on the CPU are read from the model file through the system's file cache, which RAM figures count as free, so a model can look like it fits and still be read from disk for every word: replies slow to a crawl, CPU and GPU use stays low and the computer stalls. Right after a load, **Model may not fit in memory** appears when free memory can't hold those weights plus about 1 GB. After a reply, **Model is being read from disk** appears when Qube read more from disk than the weights themselves (Linux and macOS). Both say how much memory the model needs, how much is free and what helps; the hardware tuning help page explains it.
 
+### Changed
+- **Telemetry:** On Linux, the **RAM** figure in the sidebar and in **Telemetry** now counts the loaded models' weights. Linux counts the weights of layers that run on the CPU as free memory, because they sit in its file cache, so the figure could read 88% while the model no longer fit and was read from disk. Hover the figure to see how much it adds and what system monitors show; it reaches 100% when the models need more memory than there is. macOS and Windows already count those weights.
+
 ### Fixed
 - **Local models:** A new Qube profile no longer takes **GPU offload layers** and **CPU threads** from the settings that versions before `settings.json` saved. Those values stopped changing in May and overrode the defaults Qube works out from your hardware: a fresh profile on an AMD laptop chip got 12 GPU layers instead of all of them, so most of a 9B model was read from disk for every word. Your other preferences are still brought over.
 

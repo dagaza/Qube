@@ -16,8 +16,12 @@ from core.model_memory_fit import (
     _parse_proc_io_read_bytes,
     estimate_file_backed_weight_bytes,
     job_reads_show_paging,
+    RamGauge,
     load_fit_at_risk,
+    loaded_models_file_backed_bytes,
     process_disk_read_bytes,
+    ram_gauge,
+    ram_gauge_tooltip,
 )
 from core.notification_types import NotificationSeverity, native_model_memory_pressure_event
 
@@ -208,6 +212,95 @@ def test_apple_toast_omits_layer_split() -> None:
     assert "layers on the CPU" not in event.body
 
 
+# --- RAM gauge -------------------------------------------------------------------------
+
+TOTAL_RAM = 28_490_496 * 1024  # 27.2 GiB usable
+
+
+def test_gauge_adds_file_backed_weights_on_linux() -> None:
+    # 2026-12-07: psutil said 88% while 4.3 GiB of weights sat in the file cache.
+    g = ram_gauge(
+        total_bytes=TOTAL_RAM,
+        available_bytes=int(3.3 * GIB),
+        model_file_backed_bytes=int(4.34 * GIB),
+        counts_file_cache_as_available=True,
+    )
+    assert g.system_percent == 88
+    assert g.needed_percent == 104
+    assert g.percent == 100
+    assert g.model_weights_bytes == int(4.34 * GIB)
+
+
+def test_gauge_unchanged_where_os_counts_mapped_pages_as_used() -> None:
+    g = ram_gauge(
+        total_bytes=TOTAL_RAM,
+        available_bytes=int(3.3 * GIB),
+        model_file_backed_bytes=int(4.34 * GIB),
+        counts_file_cache_as_available=False,
+    )
+    assert g.percent == g.system_percent == g.needed_percent == 88
+    assert g.model_weights_bytes == 0
+    assert ram_gauge_tooltip(g) == ""
+
+
+def test_gauge_unchanged_without_file_backed_weights() -> None:
+    g = ram_gauge(
+        total_bytes=TOTAL_RAM,
+        available_bytes=TOTAL_RAM // 2,
+        model_file_backed_bytes=0,
+        counts_file_cache_as_available=True,
+    )
+    assert g.percent == g.system_percent == 50
+    assert ram_gauge_tooltip(g) == ""
+
+
+def test_gauge_with_no_total_is_zero() -> None:
+    assert ram_gauge(
+        total_bytes=0,
+        available_bytes=0,
+        model_file_backed_bytes=GIB,
+        counts_file_cache_as_available=True,
+    ) == RamGauge(0, 0, 0, 0)
+
+
+def test_tooltip_explains_the_difference_and_overcommit() -> None:
+    over = RamGauge(percent=100, system_percent=88, model_weights_bytes=int(4.34 * GIB), needed_percent=104)
+    tip = ram_gauge_tooltip(over)
+    assert "Includes 4.3 GB of model weights" in tip
+    assert "system monitors show 88%" in tip
+    assert "need 104% of RAM" in tip
+    fits = RamGauge(percent=70, system_percent=55, model_weights_bytes=4 * GIB, needed_percent=70)
+    assert "need" not in ram_gauge_tooltip(fits)
+
+
+class _FakeEngine:
+    def __init__(self, n: int) -> None:
+        self._n = n
+
+    def file_backed_weight_bytes(self) -> int:
+        return self._n
+
+
+class _FakeSidecar:
+    def __init__(self, path: str, loaded: bool) -> None:
+        self.active_model_path = path
+        self.model_loaded = loaded
+
+
+def test_loaded_models_counts_native_and_loaded_sidecar(tmp_path) -> None:
+    sidecar_file = tmp_path / "Qwen3-1.7B-Q6_K.gguf"
+    with open(sidecar_file, "wb") as f:
+        f.truncate(1_417_755_200)
+    engine = _FakeEngine(4 * GIB)
+    assert (
+        loaded_models_file_backed_bytes(engine, _FakeSidecar(str(sidecar_file), True))
+        == 4 * GIB + 1_417_755_200
+    )
+    assert loaded_models_file_backed_bytes(engine, _FakeSidecar(str(sidecar_file), False)) == 4 * GIB
+    assert loaded_models_file_backed_bytes(engine, _FakeSidecar(str(tmp_path / "gone.gguf"), True)) == 4 * GIB
+    assert loaded_models_file_backed_bytes(None, None) == 0
+
+
 # --- engine hooks ----------------------------------------------------------------------
 
 
@@ -314,3 +407,10 @@ def test_engine_job_not_tracked_for_load_ops() -> None:
     _loaded(engine)
     _run_job(engine, [0, 100 * GIB], op="load")
     assert seen == []
+
+
+def test_engine_exposes_file_backed_weight_bytes() -> None:
+    engine, _seen = _engine()
+    assert engine.file_backed_weight_bytes() == 0
+    _loaded(engine)
+    assert engine.file_backed_weight_bytes() == int(4.66 * GIB)

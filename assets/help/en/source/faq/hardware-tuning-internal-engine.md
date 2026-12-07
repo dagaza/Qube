@@ -9,7 +9,7 @@
 - Why doesn't the GPU layers slider fill up when I use the maximum for my model?
 - What happens if I set GPU layers higher than my model has?
 - Should I use more layers on Apple Silicon or AMD integrated graphics?
-- Why are replies very slow and my computer sluggish when the RAM figure isn't full?
+- Why are replies very slow and my computer sluggish when system monitors show free memory?
 - What do the **Model may not fit in memory** and **Model is being read from disk** warnings mean?
 
 ## What it is
@@ -86,7 +86,7 @@ Changing threads also triggers a **native model reload** when Internal Engine is
 
 ## When the model doesn't fit in free memory
 
-llama.cpp reads the weights of layers that stay on the **CPU** straight from the `.gguf` file, through the operating system's file cache. On Apple Silicon, all weights stay there, even with GPU offload. The OS counts file cache as memory it can free, so the **RAM figure in Qube and in system monitors does not include those weights**. A model can show 88% RAM used and still not fit.
+llama.cpp reads the weights of layers that stay on the **CPU** straight from the `.gguf` file, through the operating system's file cache. On Apple Silicon, all weights stay there, even with GPU offload. The OS counts file cache as memory it can free, so **system monitors don't include those weights**: a model can show 88% RAM used there and still not fit. On Linux, Qube's **RAM** figure (sidebar and **Telemetry**) adds the loaded models' weights back in. Hover it to see how much it added and what system monitors show; above 100%, parts of the models are read from disk.
 
 When other apps need the memory, the OS drops parts of the model and reads them back from disk for every word. You see:
 
@@ -106,7 +106,7 @@ What helps:
 - **Close other apps** (browsers, editors, containers) before chatting.
 - **Choose a smaller model or quantisation** in **Model Manager**, for example Q4_K_M instead of Q6_K.
 - **Discrete GPU:** raise **GPU offload layers** so fewer weights stay in system memory.
-- **AMD integrated graphics:** GPU layers use system memory too, so they don't free any. Layers on the GPU are never dropped to disk, though, and they count in the RAM figure, so full offload shows the real total.
+- **AMD integrated graphics:** GPU layers use system memory too, so they don't free any. Layers on the GPU are never dropped to disk, though.
 - **Linux without swap:** add a swapfile or zram. The OS can then move idle apps out of memory instead of dropping the model.
 
 The numbers behind each warning are in `~/.qube/logs/qube.log` (search for `[MemoryFit]`).

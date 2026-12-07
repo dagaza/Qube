@@ -36,7 +36,7 @@ A **60-second rolling chart** refreshed about **once per second**:
 | Line | Source | How to read it |
 |------|--------|----------------|
 | **CPU** (green) | `psutil` — all cores | Spikes during embedding, CPU-only inference, or heavy retrieval |
-| **RAM** (blue) | System memory in use | Rises with large **Context limit**, RAG batches, or multiple loaded models |
+| **RAM** (blue) | System memory in use, including loaded models' weights | Rises with large **Context limit**, RAG batches, or multiple loaded models. On Linux it can read higher than system monitors: the system counts model weights in its file cache as free, and Qube doesn't (hover for the numbers) |
 | **GPU** (purple) | NVML / AMD sysfs / Windows perf | **Compute busy %**, not VRAM free/total |
 
 **Interpretation:** If replies are slow but **GPU stays near 0%**, inference may be CPU-bound — try raising **GPU offload layers** (Internal Engine) or check External Server host settings. If **RAM pegs high**, lower **Context limit**, **Chat history**, or model quant size.

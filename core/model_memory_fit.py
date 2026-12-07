@@ -14,11 +14,15 @@ Two checks use this module:
   model's file-backed weights plus a margin;
 * after each generation (observed): if the process read more from disk during one job
   than the model's file-backed weights, weights were dropped and read again.
+
+The RAM gauge (``read_ram_gauge``) adds the loaded models' file-backed weights to the
+system's figure on Linux, so it shows what the models actually need.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import platform
 import sys
 from dataclasses import dataclass
@@ -166,6 +170,99 @@ def discrete_gpu_detected() -> bool:
     except Exception as e:
         logger.debug("GPU kind probe failed: %s", e)
         return False
+
+
+def file_cache_counts_as_available() -> bool:
+    """Linux counts every file-cache page as available, including the model's mapped
+    weights. macOS and Windows count pages a process is using as in use, so their
+    figures already include the weights."""
+    return sys.platform.startswith("linux")
+
+
+@dataclass(frozen=True)
+class RamGauge:
+    """The RAM figure Qube shows: the system's, plus model weights it counts as free."""
+
+    percent: int  # shown, capped at 100
+    system_percent: int  # what the OS (and psutil) reports
+    model_weights_bytes: int  # file-backed weights added to the system figure
+    needed_percent: int  # uncapped; above 100 the models can't all stay in memory
+
+
+def ram_gauge(
+    *,
+    total_bytes: int,
+    available_bytes: int,
+    model_file_backed_bytes: int,
+    counts_file_cache_as_available: bool,
+) -> RamGauge:
+    """Memory in use, counting loaded models' file-backed weights as in use.
+
+    Those weights are resident file cache (inside ``available``) or have already been
+    dropped (nowhere): either way they are missing from ``total - available``, so adding
+    their full size counts each byte once.
+    """
+    total = max(0, int(total_bytes))
+    if total == 0:
+        return RamGauge(0, 0, 0, 0)
+    used = max(0, total - max(0, int(available_bytes)))
+    system_pct = round(100.0 * used / total)
+    weights = max(0, int(model_file_backed_bytes)) if counts_file_cache_as_available else 0
+    needed_pct = round(100.0 * (used + weights) / total)
+    return RamGauge(
+        percent=min(100, needed_pct),
+        system_percent=min(100, system_pct),
+        model_weights_bytes=weights,
+        needed_percent=needed_pct,
+    )
+
+
+def read_ram_gauge(model_file_backed_bytes: int) -> RamGauge:
+    """``ram_gauge`` for this machine now."""
+    import psutil
+
+    vm = psutil.virtual_memory()
+    return ram_gauge(
+        total_bytes=int(vm.total),
+        available_bytes=int(vm.available),
+        model_file_backed_bytes=model_file_backed_bytes,
+        counts_file_cache_as_available=file_cache_counts_as_available(),
+    )
+
+
+def loaded_models_file_backed_bytes(native_engine: object, sidecar_worker: object) -> int:
+    """File-backed weights of the loaded native model and sidecar (CPU only: its whole file)."""
+    total = 0
+    getter = getattr(native_engine, "file_backed_weight_bytes", None)
+    if callable(getter):
+        try:
+            total += max(0, int(getter() or 0))
+        except Exception as e:
+            logger.debug("native file-backed size unavailable: %s", e)
+    if sidecar_worker is not None and getattr(sidecar_worker, "model_loaded", False):
+        path = str(getattr(sidecar_worker, "active_model_path", "") or "")
+        try:
+            total += os.path.getsize(path)
+        except OSError:
+            pass
+    return total
+
+
+def ram_gauge_tooltip(gauge: RamGauge) -> str:
+    """Explain why Qube's RAM figure is higher than system monitors' (empty when equal)."""
+    if gauge.model_weights_bytes <= 0:
+        return ""
+    text = (
+        f"Includes {gauge.model_weights_bytes / GIB:.1f} GB of model weights that the "
+        "system keeps in its file cache and reports as free, so system monitors show "
+        f"{gauge.system_percent}%."
+    )
+    if gauge.needed_percent > 100:
+        text += (
+            f" The loaded models need {gauge.needed_percent}% of RAM: parts of them are "
+            "read from disk, which slows replies."
+        )
+    return text
 
 
 def available_memory_bytes() -> Optional[int]:
