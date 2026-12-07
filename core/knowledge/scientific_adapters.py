@@ -47,33 +47,41 @@ def discipline_ordered_adapters(
     *,
     query: str = "",
     medical_query: bool | None = None,
+    discipline: str | None = None,
 ) -> tuple[str, ...]:
-    """Order enabled adapters by discipline pack."""
-    match = detect_scientific_discipline(query, medical_query=medical_query)
-    preferred = preferred_adapters_for_discipline(match.discipline)
+    """Order enabled adapters by discipline pack.
+
+    ``discipline`` skips detection and routes as that discipline (plan S49: the
+    capture's ``gold_discipline`` arm). Production never passes it.
+    """
+    if discipline:
+        disc = str(discipline)
+    else:
+        disc = detect_scientific_discipline(query, medical_query=medical_query).discipline
+    preferred = preferred_adapters_for_discipline(disc)
 
     pool = enabled
-    if match.discipline not in _PUBMED_ELIGIBLE:
+    if disc not in _PUBMED_ELIGIBLE:
         pool = tuple(aid for aid in enabled if aid != PUBMED_ID)
 
     ordered = [aid for aid in preferred if aid in pool]
     if ordered:
         return tuple(ordered)
 
-    if match.discipline == SCIENTIFIC_DISCIPLINE_BIOMEDICAL:
+    if disc == SCIENTIFIC_DISCIPLINE_BIOMEDICAL:
         return _fallback_from_enabled(pool, _MEDICAL_ADAPTERS)
-    if match.discipline == SCIENTIFIC_DISCIPLINE_BIOLOGY:
+    if disc == SCIENTIFIC_DISCIPLINE_BIOLOGY:
         return _fallback_from_enabled(pool, _BIOLOGY_ADAPTERS)
-    if match.discipline == SCIENTIFIC_DISCIPLINE_CHEMISTRY:
+    if disc == SCIENTIFIC_DISCIPLINE_CHEMISTRY:
         return _fallback_from_enabled(pool, _CHEMISTRY_ADAPTERS)
-    if match.discipline == SCIENTIFIC_DISCIPLINE_PSYCHOLOGY:
+    if disc == SCIENTIFIC_DISCIPLINE_PSYCHOLOGY:
         return _fallback_from_enabled(pool, _PSYCHOLOGY_ADAPTERS)
-    if match.discipline in (
+    if disc in (
         SCIENTIFIC_DISCIPLINE_SOCIOLOGY,
         SCIENTIFIC_DISCIPLINE_POLITICAL_SCIENCE,
     ):
         return _fallback_from_enabled(pool, _SOCIAL_SCIENCE_ADAPTERS)
-    if match.discipline == SCIENTIFIC_DISCIPLINE_PHYSICS:
+    if disc == SCIENTIFIC_DISCIPLINE_PHYSICS:
         return _fallback_from_enabled(pool, _PHYSICS_ADAPTERS)
     return _fallback_from_enabled(pool, _SCHOLARLY_ADAPTERS)
 
@@ -102,22 +110,32 @@ def apply_scientific_adapter_policy(
 ROUTE_PRODUCTION = "production"
 ROUTE_NO_DISCIPLINE = "no_discipline_routing"
 ROUTE_ARMS: tuple[str, ...] = (ROUTE_PRODUCTION, ROUTE_NO_DISCIPLINE)
+# Plan S49: the route of the case's labelled discipline, captured beside the S13
+# arms so S53 can replay routing by meaning. Optional, so not in ``ROUTE_ARMS``.
+ROUTE_GOLD_DISCIPLINE = "gold_discipline"
 
 
 def scientific_adapter_routes(
     enabled: tuple[str, ...],
     *,
     query: str,
+    gold_discipline: str | None = None,
 ) -> dict[str, tuple[str, ...]]:
     """Adapter order per S13 arm, for the eval capture.
 
     ``no_discipline_routing`` routes every query as ``general_science`` (the
-    route an undetected query gets today).
+    route an undetected query gets today). With ``gold_discipline`` (plan S49),
+    ``gold_discipline`` routes the query as that discipline.
     """
-    return {
+    routes = {
         ROUTE_PRODUCTION: apply_scientific_adapter_policy(enabled, query=query),
         ROUTE_NO_DISCIPLINE: discipline_ordered_adapters(enabled, query=""),
     }
+    if gold_discipline:
+        routes[ROUTE_GOLD_DISCIPLINE] = discipline_ordered_adapters(
+            enabled, discipline=gold_discipline
+        )
+    return routes
 
 
 def default_scientific_adapters_for_query(

@@ -6,6 +6,7 @@ import logging
 from typing import Any
 
 from core.knowledge.adapters.query_sanitize import sanitize_api_query
+from core.knowledge.adapters.subject_terms import SUBJECT_TERMS_KEY, openalex_subject_terms
 from core.knowledge.credential_resolver import merge_query_params
 from core.knowledge.http_client import BudgetExhaustedError, knowledge_get
 
@@ -93,6 +94,7 @@ def search_openalex(
             and source_type in {"journal", "conference"}
         )
         excerpt = abstract[:600] if abstract else title
+        terms = openalex_subject_terms(work)
         rows.append(
             {
                 "title": title,
@@ -110,6 +112,7 @@ def search_openalex(
                 "document_type": (
                     "preprint" if is_preprint else "journal_abstract"
                 ),
+                **({SUBJECT_TERMS_KEY: terms} if terms else {}),
             }
         )
     return rows

@@ -104,6 +104,18 @@ _DEFERRED: set[str] = set()
 _last_deferred: list[str] = []
 # Adapters whose host did not answer in the most recent adapter sweep.
 _last_failed: list[str] = []
+# Plan S49: wall time per adapter call (ms) in the most recent scientific sweep,
+# answered or not, so a replay can model production's adapter timeout.
+_last_latency: dict[str, float] = {}
+# Plan S49: the case's labelled discipline (``gold_route_discipline``), routed as
+# its own arm so S53 can replay routing by meaning. Set per case by ``capture_case``.
+_case_gold_discipline: list[str] = []
+# Plan S49 (V177): read timeouts longer than production's, so a slow host's rows
+# are captured and its latency measured instead of recorded as an outage.
+CAPTURE_TIMEOUT_S: dict[str, float] = {"europe_pmc": 60.0}
+# Plan S49: key-required adapters left out without a key, as production leaves
+# them out (S22, D35), in the most recent scientific capture.
+_last_key_skips: list[str] = []
 
 
 # Outcomes that mean the provider did not really answer (vs. a genuine empty SERP).
@@ -177,8 +189,11 @@ def production_query_for(entry: dict[str, Any]) -> str:
 # --- per-path capture -------------------------------------------------------
 
 
-def _scientific_routes(query: str) -> dict[str, list[str]]:
-    """Adapter route per S13 arm; ``production`` is the pipeline's own resolution."""
+def _scientific_routes(query: str, gold_discipline: str | None = None) -> dict[str, list[str]]:
+    """Adapter route per S13 arm; ``production`` is the pipeline's own resolution.
+
+    With ``gold_discipline`` (plan S49) the ``gold_discipline`` arm is added.
+    """
     from core.app_settings import get_knowledge_source_preferences
     from core.knowledge.retrieval_profiles import (
         get_profile_spec,
@@ -195,7 +210,12 @@ def _scientific_routes(query: str) -> dict[str, list[str]]:
     prefs = get_knowledge_source_preferences()
     profile = get_profile_spec(normalize_profile_id("balanced"))
     enabled = get_effective_enabled_adapters(SERVICE_SCIENTIFIC_EVIDENCE, stored_preferences=prefs)
-    routes = {arm: list(ids) for arm, ids in scientific_adapter_routes(enabled, query=query).items()}
+    routes = {
+        arm: list(ids)
+        for arm, ids in scientific_adapter_routes(
+            enabled, query=query, gold_discipline=gold_discipline
+        ).items()
+    }
     routes[ROUTE_PRODUCTION] = list(
         order_adapter_ids(
             tuple(
@@ -231,6 +251,7 @@ def _query_scientific_adapters(
     results: dict[str, list[dict]] = {}
     adapter_queries: dict[str, str] = {}
     _last_failed.clear()
+    _last_latency.clear()
     for aid in adapter_ids:
         fn = get_search_function(aid)
         if fn is None:
@@ -239,11 +260,16 @@ def _query_scientific_adapters(
         _pace(aid)
         begin_turn_http_metrics()
         raised = False
+        kwargs: dict[str, Any] = {"max_results": depth}
+        if aid in CAPTURE_TIMEOUT_S:
+            kwargs["timeout"] = CAPTURE_TIMEOUT_S[aid]
+        started = time.monotonic()
         try:
-            rows = fn(q, max_results=depth) or []
+            rows = fn(q, **kwargs) or []
         except Exception as exc:  # adapter failures are recorded, not fatal
             print(f"    ! {aid} failed: {exc}", file=sys.stderr)
             rows, raised = [], True
+        _last_latency[aid] = round((time.monotonic() - started) * 1000.0, 1)
         failed = failed_sources(snapshot_turn_http_summary())
         if not rows and (raised or failed):
             reason = ", ".join(f"{f['host']}:{f['reason']}" for f in failed) or "raised"
@@ -263,8 +289,15 @@ def _per_adapter_production() -> int:
 
 
 def _capture_scientific(query: str, depth: int) -> tuple[dict[str, list[dict]], dict[str, int], dict[str, str]]:
-    routes = _scientific_routes(query)
+    from core.knowledge.adapter_key_gate import split_keyless
+
+    routes = _scientific_routes(query, _case_gold_discipline[0] if _case_gold_discipline else None)
     union = list(dict.fromkeys(aid for ids in routes.values() for aid in ids))
+    # Plan S49: production never calls a key-required adapter without its key (D35);
+    # calling it here would record a refusal as an outage.
+    runnable, skips = split_keyless(union)
+    _last_key_skips[:] = [str(s["adapter"]) for s in skips]
+    union = list(runnable)
     deferred = [aid for aid in union if aid in _DEFERRED]
     results, adapter_queries = _query_scientific_adapters(
         query, [aid for aid in union if aid not in _DEFERRED], depth
@@ -1507,13 +1540,22 @@ def capture_case(entry: dict[str, Any], *, depth: int) -> dict[str, Any]:
     discovery_provider: dict[str, str] = {}
     routes: dict[str, dict[str, list[str]]] = {}
     deferred_adapters: dict[str, list[str]] = {}
+    adapter_latency_ms: dict[str, dict[str, float]] = {}
+    key_skips: dict[str, list[str]] = {}
     degraded: list[str] = []
+    _case_gold_discipline[:] = [str(entry["gold_route_discipline"])] if entry.get("gold_route_discipline") else []
     for variant, query in variants.items():
         print(f"  [{variant}] {query!r}")
         _last_discovery.update(provider=None, primary=None)
         _last_routes.clear()
         _last_deferred.clear()
+        _last_latency.clear()
+        _last_key_skips.clear()
         results, depths, aq = capturer(query, depth)
+        if _last_latency:
+            adapter_latency_ms[variant] = dict(_last_latency)
+        if _last_key_skips:
+            key_skips[variant] = list(_last_key_skips)
         if _last_routes:
             routes[variant] = {arm: list(ids) for arm, ids in _last_routes.items()}
         if _last_deferred:
@@ -1575,8 +1617,13 @@ def capture_case(entry: dict[str, Any], *, depth: int) -> dict[str, Any]:
         # S13: adapter route per A/B arm (scientific captures only).
         "routes": routes or None,
         "deferred_adapters": deferred_adapters or None,
+        # Plan S49: per-adapter wall time, and the case's labelled discipline.
+        "adapter_latency_ms": adapter_latency_ms or None,
+        "adapters_skipped_no_key": key_skips or None,
+        "gold_route_discipline": _case_gold_discipline[0] if _case_gold_discipline else None,
         "candidates": list(candidates.values()),
     }
+    _case_gold_discipline.clear()
     return {k: v for k, v in fixture.items() if v is not None}
 
 

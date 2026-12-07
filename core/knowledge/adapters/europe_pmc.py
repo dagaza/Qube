@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from core.knowledge.adapters.query_sanitize import sanitize_api_query
+from core.knowledge.adapters.subject_terms import SUBJECT_TERMS_KEY, europe_pmc_subject_terms
 from core.knowledge.http_client import BudgetExhaustedError, knowledge_get
 
 logger = logging.getLogger("Qube.Knowledge.EuropePMC")
@@ -63,6 +64,7 @@ def row_from_europe_pmc_entry(
     source_type = str(entry.get("source") or "").upper()
     is_preprint = source_type == "PPR" or "preprint" in str(entry.get("pubType") or "").lower()
     excerpt = abstract[:600] if abstract else title
+    terms = europe_pmc_subject_terms(entry)
     return {
         "title": title,
         "snippet": excerpt,
@@ -78,6 +80,7 @@ def row_from_europe_pmc_entry(
         "open_access": bool(entry.get("isOpenAccess") in ("Y", True)),
         "document_type": "preprint" if is_preprint else "journal_abstract",
         "pmid": pmid or None,
+        **({SUBJECT_TERMS_KEY: terms} if terms else {}),
     }
 
 
@@ -130,8 +133,12 @@ def search_europe_pmc(
     *,
     max_results: int = 3,
     query_suffix: str = "",
+    timeout: float = 12.0,
 ) -> list[dict[str, Any]]:
-    """Search Europe PMC for scholarly abstracts and preprints."""
+    """Search Europe PMC for scholarly abstracts and preprints.
+
+    ``timeout`` is the read timeout; the eval capture passes a longer one (plan S49).
+    """
     q = sanitize_api_query(query)
     if not q or max_results <= 0:
         return []
@@ -140,6 +147,7 @@ def search_europe_pmc(
         q,
         max_results=max_results,
         query_suffix=query_suffix,
+        timeout=timeout,
     )
     result_list = payload.get("resultList") or {}
     entries = [
