@@ -208,6 +208,18 @@ class SubjectTermsTests(unittest.TestCase):
             europe_pmc.search_europe_pmc("sleep and memory", timeout=60.0)
             self.assertEqual(seen["timeout"], 60.0)
 
+    def test_preprint_adapters_pass_their_timeout_on(self) -> None:
+        from core.knowledge.adapters import biorxiv, chemrxiv
+
+        for module, fn in ((biorxiv, biorxiv.search_biorxiv), (chemrxiv, chemrxiv.search_chemrxiv)):
+            seen = []
+            with self.subTest(adapter=module.__name__), patch.object(
+                module, "fetch_search_results", side_effect=lambda q, **kw: seen.append(kw["timeout"]) or {"results": []}
+            ):
+                fn("sleep and memory")
+                fn("sleep and memory", timeout=60.0)
+                self.assertEqual(seen, [12.0, 60.0])  # production's default is unchanged
+
     def test_evidence_objects_ignore_the_field(self) -> None:
         """Nothing reads ``subject_terms`` before S51: evidence objects copy named fields."""
         from core.knowledge.bundle_builder import build_scientific_evidence_bundle
@@ -288,16 +300,123 @@ class CaptureTests(unittest.TestCase):
                 self.assertTrue(all(isinstance(ms, float) for ms in latency.values()))
         self.assertNotIn("nice", {aid for aid, _ in self.calls})
         for aid, kwargs in self.calls:
-            if aid == "europe_pmc":
-                self.assertEqual(kwargs["timeout"], self.tool.CAPTURE_TIMEOUT_S["europe_pmc"])
-            else:
-                self.assertNotIn("timeout", kwargs)
+            with self.subTest(adapter=aid):
+                self.assertEqual(kwargs.get("timeout"), self.tool.CAPTURE_TIMEOUT_S.get(aid))
         # Adapters only in the gold arm are not in the default (production) pool.
         production_route = set(fixture["routes"]["production"][ROUTE_PRODUCTION])
         for cand in fixture["candidates"]:
             for hit in cand["retrieved"]:
                 self.assertEqual(hit.get("route_added", False), hit["adapter"] not in production_route)
         self.assertEqual(self.tool._case_gold_discipline, [])
+
+    def test_europe_pmc_gets_its_timeout_past_the_platform_cap(self) -> None:
+        from core.knowledge import egress_policy
+
+        cap = egress_policy.MAX_USER_TIMEOUT_SEC
+        seen: dict[str, float] = {}
+
+        def get_fn(aid):
+            def fn(q, **kwargs):
+                seen[aid] = egress_policy.cap_timeout(kwargs.get("timeout"))
+                if aid == "europe_pmc":
+                    raise RuntimeError("read timed out")
+                return []
+
+            return fn
+
+        with patch("core.knowledge.adapters.registry.get_search_function", side_effect=get_fn), \
+                patch.object(self.tool, "_pace", lambda provider: None):
+            self.tool._query_scientific_adapters("neutron lifetime", ["openalex", "europe_pmc"], 3)
+        self.assertEqual(seen["europe_pmc"], self.tool.CAPTURE_TIMEOUT_S["europe_pmc"])
+        self.assertGreater(seen["europe_pmc"], cap)
+        self.assertEqual(seen["openalex"], egress_policy.cap_timeout(None))
+        self.assertEqual(egress_policy.MAX_USER_TIMEOUT_SEC, cap)  # restored, even after a raise
+        self.assertIn("europe_pmc", self.tool._last_failed)
+        self.assertIn("europe_pmc", self.tool._last_latency)
+
+    def test_a_sweep_keeps_production_s_circuit_breaker_out_of_reach(self) -> None:
+        import os
+
+        from core.knowledge.host_scheduler import circuit_failure_threshold
+
+        before = os.environ.get("QUBE_CIRCUIT_FAILURE_THRESHOLD")
+        seen = []
+
+        def get_fn(aid):
+            def fn(q, **kwargs):
+                seen.append(circuit_failure_threshold())
+                raise RuntimeError("read timed out")
+
+            return fn
+
+        with patch("core.knowledge.adapters.registry.get_search_function", side_effect=get_fn), \
+                patch.object(self.tool, "_pace", lambda provider: None):
+            self.tool._query_scientific_adapters("q", ["crossref", "arxiv", "openalex", "pubmed"], 3)
+        self.assertEqual(seen, [self.tool.CAPTURE_CIRCUIT_THRESHOLD] * 4)
+        self.assertEqual(os.environ.get("QUBE_CIRCUIT_FAILURE_THRESHOLD"), before)
+
+    def test_add_routes_fills_a_failed_adapter_and_keeps_the_gold_arm(self) -> None:
+        entry = {
+            "id": "s49_refill", "path": "scientific_evidence", "tool": "evidence",
+            "query": "Which recent experiments measured the lifetime of free neutrons most precisely?",
+            "standalone_question": "Precise measurements of the free neutron lifetime",
+            "gold_route_discipline": "biomedical",
+        }
+        europe_pmc_calls = []
+
+        def get_fn(aid):
+            if aid != "europe_pmc":
+                return self._fake_search(aid)
+
+            def fn(q, **kwargs):
+                europe_pmc_calls.append(q)
+                if len(europe_pmc_calls) == 1:  # the production arm's call fails
+                    raise RuntimeError("read timed out")
+                return [{"title": f"europe_pmc row {len(europe_pmc_calls)}", "url": f"https://example.org/e{len(europe_pmc_calls)}"}]
+
+            return fn
+
+        with patch("core.knowledge.adapters.registry.get_search_function", side_effect=get_fn), \
+                patch("core.knowledge.adapter_key_gate.missing_required_key", side_effect=lambda a: a == "nice"), \
+                patch.object(self.tool, "_pace", lambda provider: None), \
+                patch.object(self.tool, "_scientific_routes", side_effect=self._routes):
+            fixture = self.tool.capture_case(entry, depth=3)
+            self.assertEqual(fixture["deferred_adapters"], {"production": ["europe_pmc"]})
+            self.tool.add_routes(fixture, depth=3)
+        self.assertIn("nice", fixture["routes"]["production"][ROUTE_GOLD_DISCIPLINE])
+        self.assertNotIn("nice", {aid for aid, _ in self.calls})  # the refill skips it too
+        self.assertNotIn("deferred_adapters", fixture)
+        self.assertEqual(len(europe_pmc_calls), 3)  # production failed, standalone, the refill
+        for variant in ("production", "standalone"):
+            with self.subTest(variant=variant):
+                self.assertIn(ROUTE_GOLD_DISCIPLINE, fixture["routes"][variant])
+                self.assertIn("europe_pmc", fixture["adapter_latency_ms"][variant])
+        refilled = [
+            hit for cand in fixture["candidates"] for hit in cand["retrieved"]
+            if hit["adapter"] == "europe_pmc" and hit["query"] == "production"
+        ]
+        self.assertEqual(len(refilled), 1)
+        self.assertTrue(refilled[0]["route_added"])  # Europe PMC is not on this question's route
+
+    def test_add_routes_refills_an_arm_that_returned_nothing(self) -> None:
+        fixture = {
+            "id": "s49_empty_arm", "path": "scientific_evidence", "query_clean": "q", "retrieval_query": "q",
+            "standalone_question": "an invented device's efficiency",
+            "adapter_queries": {"production": {"openalex": "q"}, "standalone": {"openalex": "s"}},
+            "routes": {"standalone": {ROUTE_PRODUCTION: ["openalex", "crossref"], ROUTE_NO_DISCIPLINE: ["openalex", "crossref"]}},
+            "deferred_adapters": {"standalone": ["crossref"]},
+            "candidates": [{"title": "p", "url": "https://example.org/p", "retrieved": [{"query": "production", "adapter": "openalex", "rank": 0}]}],
+        }
+
+        def get_fn(aid):
+            return lambda q, **kwargs: [] if aid == "crossref" else [{"title": "x", "url": "https://example.org/x"}]
+
+        with patch("core.knowledge.adapters.registry.get_search_function", side_effect=get_fn), \
+                patch.object(self.tool, "_pace", lambda provider: None), \
+                patch.object(self.tool, "_scientific_routes", side_effect=self._routes):
+            self.tool.add_routes(fixture, depth=3)
+        self.assertNotIn("deferred_adapters", fixture)  # crossref answered, with no rows
+        self.assertIn("crossref", fixture["adapter_queries"]["standalone"])
 
     def test_real_routes_thread_the_gold_discipline(self) -> None:
         query = "Why do neutron lifetime measurements disagree?"

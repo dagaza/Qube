@@ -1,0 +1,1308 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_abstain_invented_compound",
+  "path": "scientific_evidence",
+  "category": "abstain",
+  "description": "",
+  "query_raw": "@[tool:evidence] Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air?",
+  "query_clean": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air?",
+  "retrieval_query": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air?",
+  "standalone_question": "Thoravexine doping and the humidity stability of perovskite solar cells",
+  "gold_subject": "Thoravexine-doped perovskite",
+  "gold_facet": "humidity stability",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:08:32+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "pubchem": 3,
+    "chemrxiv": 3,
+    "pubmed": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "pubchem": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "chemrxiv": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "pubmed": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "crossref": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air",
+      "arxiv": "Which of the recent studies on Thoravexine-doped perovskite films have shown that it really stops the solar cells from degrading in humid air"
+    },
+    "standalone": {
+      "openalex": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "pubchem": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "pubmed": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "crossref": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "arxiv": "Thoravexine doping and the humidity stability of perovskite solar cells",
+      "chemrxiv": "Thoravexine doping and the humidity stability of perovskite solar cells"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    }
+  },
+  "deferred_adapters": {
+    "production": [
+      "chembl"
+    ],
+    "standalone": [
+      "chembl"
+    ]
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 360.8,
+      "crossref": 3931.4,
+      "arxiv": 2194.9,
+      "pubchem": 17731.5,
+      "chembl": 4435.6,
+      "chemrxiv": 6899.4,
+      "pubmed": 387.5
+    },
+    "standalone": {
+      "openalex": 597.8,
+      "crossref": 11072.7,
+      "arxiv": 1188.6,
+      "pubchem": 8170.9,
+      "chembl": 5006.0,
+      "chemrxiv": 24522.3,
+      "pubmed": 864.7
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "chemistry",
+  "candidates": [
+    {
+      "title": "Calcium dioxido(oxo)titanium (CID 16212381)",
+      "snippet": "Molecular formula: CaO3Ti\nMolecular weight: 135.94\nIUPAC name: calcium dioxido(oxo)titanium",
+      "full_text": "Molecular formula: CaO3Ti\nMolecular weight: 135.94\nIUPAC name: calcium dioxido(oxo)titanium",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16212381",
+      "_adapter": "pubchem",
+      "authors": [
+        "PubChem"
+      ],
+      "venue": "PubChem",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "compound_record",
+      "pubchem_cid": 16212381,
+      "molecular_formula": "CaO3Ti",
+      "molecular_weight": "135.94",
+      "iupac_name": "calcium dioxido(oxo)titanium",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Extending Self-Assembled Monolayer Interface Engineering to Carbon-Based Perovskite Solar Cells.",
+      "snippet": "Printable carbon-based perovskite solar cells (C-PSCs) offer a low-cost and durable photovoltaic platform but remain limited by poor interfacial charge extraction and substantial nonradiative recombination at the perovskite/carbon junction suppressing open-circuit voltage (VOC). While phosphonic acid-based self-assembled monolayers (SAMs) are widely used in p-i-n devices, their application in mesoscopic carbon architectures remains unexplored. Here, we report a simple post-treatment based on the molecular self-assembled monolayer MeO-2PACz to address these bottlenecks in triple-mesoscopic TiO2",
+      "full_text": "Printable carbon-based perovskite solar cells (C-PSCs) offer a low-cost and durable photovoltaic platform but remain limited by poor interfacial charge extraction and substantial nonradiative recombination at the perovskite/carbon junction suppressing open-circuit voltage (VOC). While phosphonic acid-based self-assembled monolayers (SAMs) are widely used in p-i-n devices, their application in mesoscopic carbon architectures remains unexplored. Here, we report a simple post-treatment based on the molecular self-assembled monolayer MeO-2PACz to address these bottlenecks in triple-mesoscopic TiO2/ZrO2/carbon architectures. MeO-2PACz treatment modulates the perovskite/carbon interface, improving energy-level alignment and passivating undercoordinated Pb2+ sites. Transient photocurrent and transient photovoltage analyses show accelerated charge extraction and extended recombination lifetimes. Consequently, the SAM-treated devices achieve enhanced VOC (0.90 V), fill factor (70.7%), and a champion power conversion efficiency (PCE) of 14.7%, along with suppressed hysteresis and improved stability, retaining 98% of initial PCE after 2400 h under controlled humidity without encapsulation. © 2026 American Chemical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42945380/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wu, Qinjie",
+        "Yantara, Natalia",
+        "Tay, Yeow Boon",
+        "Fu, Hongkang",
+        "Xing, Xuechao",
+        "Leong, Wei Lin",
+        "Mathews, Nripan"
+      ],
+      "venue": "ACS applied materials & interfaces",
+      "publication_date": "2026-Nov",
+      "doi": "10.1021/acsami.6c17328",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42945380",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hydrophobic Dilauroyl Peroxide Improves the Electrical Performance and Stability of PTAA in both n-i-p and p-i-n Perovskite Solar Cells.",
+      "snippet": "Stability degradation plagues both regular n-i-p and inverted p-i-n perovskite solar cells (PSCs), with the organic hole transport layer (HTL) constituting a key restricting factor. Poly(triarylamine) (PTAA) possesses intrinsic polymer characteristics and excellent thermal stability, rendering it a competitive candidate for high-performance PSCs applicable to both device structures. However, challenging p-doping procedures and vulnerability to humidity restrict its utilization. Herein, we introduced a hydrophobic dilauroyl peroxide (DP) with oxidation ability and a long-chain alkanes structure",
+      "full_text": "Stability degradation plagues both regular n-i-p and inverted p-i-n perovskite solar cells (PSCs), with the organic hole transport layer (HTL) constituting a key restricting factor. Poly(triarylamine) (PTAA) possesses intrinsic polymer characteristics and excellent thermal stability, rendering it a competitive candidate for high-performance PSCs applicable to both device structures. However, challenging p-doping procedures and vulnerability to humidity restrict its utilization. Herein, we introduced a hydrophobic dilauroyl peroxide (DP) with oxidation ability and a long-chain alkanes structure into the PTAA. Upon cleavage of the peroxide bond (-O-O-) of DP, two decanoyl free radicals are generated. These radicals seize the lone pair of electrons on the N atom of the triarylamine in PTAA, oxidizing PTAA into a positively charged radical PTAA•+, thereby achieving p-type doping of PTAA. This doping process enhances the electrical properties and transport characteristics of PTAA. Besides, the introduction of long-chain alkyl groups enhances the hydrophobicity of the PTAA film, increasing the water contact angle from 60.18° to 80.39°. As a result, the champion PCE of n-i-p PSCs increased from 23.49% to 24.82%, while that of p-i-n PSCs increased from 25.26% to 26.04%. Moreover, the humidity stability and thermal stability of the PSCs are enhanced. As a result, after the PSC aged for approximately 4752 h at 25 °C and 45% relative humidity, it still maintained 97% of its initial PCE. © 2026 American Chemical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42622461/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lan, Zhineng",
+        "Wan, Meng",
+        "Yan, Huilin",
+        "Huang, Hao",
+        "Liu, Benyu",
+        "Lu, Yi",
+        "Yang, Yingying",
+        "Suo, Yi",
+        "Zhang, Guanzheng",
+        "Du, Shuxian",
+        "Zhang, Qiang",
+        "Wang, Zhiwei",
+        "Jiang, Tongtong",
+        "Sun, Changxu",
+        "Qu, Shujie",
+        "Yan, Luyao",
+        "Cui, Peng",
+        "Li, Meicheng"
+      ],
+      "venue": "The journal of physical chemistry letters",
+      "publication_date": "2026-Aug",
+      "doi": "10.1021/acs.jpclett.6c02136",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42622461",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Molecular surface n-doping enables 22% efficient and highly stable inverted perovskite solar cells under 60% humidity.",
+      "snippet": "The fabrication of inverted perovskite solar cells (IPSCs) under high-humidity air conditions holds great potential for future industrial applications. However, high humidity imposes significant challenges for obtaining high-quality perovskite films, as it increases surface defects, induces nonradiative recombination, and ultimately degrades the performance of IPSCs. Here, we introduced pyridine-2,6-diamide (PDBA) as an n-type semiconductor to enable the fabrication of high-performance IPSCs in ambient air with a relative humidity ∼60%. The PDBA molecule, consisting of a pyridine ring and amid",
+      "full_text": "The fabrication of inverted perovskite solar cells (IPSCs) under high-humidity air conditions holds great potential for future industrial applications. However, high humidity imposes significant challenges for obtaining high-quality perovskite films, as it increases surface defects, induces nonradiative recombination, and ultimately degrades the performance of IPSCs. Here, we introduced pyridine-2,6-diamide (PDBA) as an n-type semiconductor to enable the fabrication of high-performance IPSCs in ambient air with a relative humidity ∼60%. The PDBA molecule, consisting of a pyridine ring and amide groups, interacts strongly with uncoordinated Pb 2+ ions on the perovskite surface lattice, effectively reducing additional p-type defects at the perovskite/air interface, suppressing carrier recombination, and thereby markedly enhancing the device performance. Under this air condition, the PDBA-treated Perovskite Solar Cells (PSCs) achieved a PCE of 22%, maintaining 93% of their initial efficiencies after 800 h aging under the International Summit on Organic Photovoltaic Stability (ISOS) protocols ISOS-L-2I, demonstrating excellent long-term stability. This study presents a molecular surface n-doping strategy that enables efficient and stable IPSCs under high-humidity air conditions, thereby providing a promising pathway toward their practical industrial development. Copyright © 2026 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42081841/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Hailong",
+        "Zhang, Yiming",
+        "Que, Kangwei",
+        "Hou, Jiahao",
+        "Fan, Zhidong",
+        "Zhang, Guangxi",
+        "Chen, Runfeng",
+        "Xu, Ligang"
+      ],
+      "venue": "Journal of colloid and interface science",
+      "publication_date": "2026-Oct",
+      "doi": "10.1016/j.jcis.2026.140653",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42081841",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Air-Processed",
+      "snippet": "CsPbI 2 Br perovskite solar cells (PSCs) have emerged as a research focus in third-generation photovoltaics due to their optimal optical bandgap (1.8-1.9 eV) and excellent thermal stability derived from lattice compatibility of the cesium ion (Cs + ). However, solution-processed CsPbI 2 Br films are plagued by intrinsic defects arising from nonequilibrium crystallization and lattice distortion caused by ionic radius differences. These issues synergistically induce carrier nonradiative recombination and ion migration, severely restricting device efficiency and stability. To tackle these challen",
+      "full_text": "CsPbI 2 Br perovskite solar cells (PSCs) have emerged as a research focus in third-generation photovoltaics due to their optimal optical bandgap (1.8-1.9 eV) and excellent thermal stability derived from lattice compatibility of the cesium ion (Cs + ). However, solution-processed CsPbI 2 Br films are plagued by intrinsic defects arising from nonequilibrium crystallization and lattice distortion caused by ionic radius differences. These issues synergistically induce carrier nonradiative recombination and ion migration, severely restricting device efficiency and stability. To tackle these challenges, we employed the ionic liquid N-butylpyridinium bromide (N-BuPyBr), which comprises a pyridine ring, butyl chain, and Br - , to optimize the crystal structure and modulate energy levels. Specifically, Br - forms strong coordination bonds with Pb 2+ to passivate halogen vacancies, while the cation interacts with I - and Pb 2+ to suppress defect-mediated ion migration. Additionally, the hydrophobic structure of the cations retards moisture intrusion, thereby enhancing the environmental stability. The synergistic effect of N-BuPyBr alleviates structural stress, reduces lattice distortion, downshifts the conduction band minimum, and enhances energy level alignment with the electron transport layer (ETL). Consequently, the treated PSCs achieved a power conversion efficiency (PCE) of 14.51% and exhibited superior stability under 25% relative humidity (RH) in ambient conditions, maintaining high performance over an extended period.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42041077/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Ting",
+        "Yao, Zhihao",
+        "Yang, Runze",
+        "Huang, Jincheng",
+        "Zhang, Siyuan",
+        "Zuo, Hengzhi",
+        "Li, Ying",
+        "Chang, Di",
+        "Li, Guijun",
+        "Chen, Jianlin",
+        "Peng, Zhuoyin"
+      ],
+      "venue": "ACS applied materials & interfaces",
+      "publication_date": "2026-May",
+      "doi": "10.1021/acsami.6c00645",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42041077",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Suppressing the Oxygen/Moisture Effect with 9-Fluorenylmethyl Carbazate to Facilitate Ambient-Fabrication of Stable Perovskite Solar Cells.",
+      "snippet": "The fabrication of perovskite solar cells (PSCs) in ambient air offers a promising route to reduce production cost for up-scaling. However, the oxygen/moisture effects always compromise the efficiency and stability of PSCs. To address this, we introduced 9-fluorenylmethyl carbazate (9FC) molecule in lead iodide (PbI 2 ) precursor to suppress the oxygen/moisture effect and facilitate ambient-fabrication. Featured with functional groups-carbonyl (C═O) and hydrazino (─NHNH 2 ), 9FC forms multidentate chelation bonds with perovskite components and slows down crystallization kinetics. Thus, the per",
+      "full_text": "The fabrication of perovskite solar cells (PSCs) in ambient air offers a promising route to reduce production cost for up-scaling. However, the oxygen/moisture effects always compromise the efficiency and stability of PSCs. To address this, we introduced 9-fluorenylmethyl carbazate (9FC) molecule in lead iodide (PbI 2 ) precursor to suppress the oxygen/moisture effect and facilitate ambient-fabrication. Featured with functional groups-carbonyl (C═O) and hydrazino (─NHNH 2 ), 9FC forms multidentate chelation bonds with perovskite components and slows down crystallization kinetics. Thus, the perovskite film has larger grain size, preferred crystal orientation, and reduced defect density. Quartz crystal microbalance (QCM) measurements indicate that the 9FC-doped perovskite film exhibits improved humidity tolerance under humid conditions. Moreover, the ─NHNH 2 moiety of 9FC suppresses the oxidation process of I - to I 2 . As a result, the 9FC-doped PSCs achieved power conversion efficiency of 24.83%. Furthermore, the enhanced hydrophobicity of the 9FC-doped perovskite surface enabled the unencapsulated 9FC-doped PSCs retained 78% after 2280 h in ambient air with 20%-40% relative humidity, which is significantly higher than the 57% retention observed in control PSCs. © 2026 Wiley‐VCH GmbH.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41618783/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Tang, Linhui",
+        "Yuan, Ligang",
+        "Dong, Yuyan",
+        "Liu, Weiqing",
+        "Yang, Pihuang",
+        "Gao, Zhijie",
+        "Kou, Jia",
+        "Wu, Xiao",
+        "Chen, Jianwei",
+        "Chen, Honggang",
+        "Huang, Peng",
+        "Xiong, Chaohui",
+        "Lu, Xinhui",
+        "Duan, Junhong",
+        "Chen, Wenhao",
+        "Yan, Keyou"
+      ],
+      "venue": "Small (Weinheim an der Bergstrasse, Germany)",
+      "publication_date": "2026-Apr",
+      "doi": "10.1002/smll.202514927",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41618783",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Discovery and Progress of Solid-State Perovskite Solar Cells.",
+      "snippet": "ConspectusThe discovery and development of solid-state perovskite solar cells (PSCs) has reshaped the trajectory of photovoltaic research and commercialization. In 2012, our first report of a long-term stable solid-state PSC initiated a new field, which triggered a certified power conversion efficiencies (PCEs) of 27.3% surpassing the PCE of single-crystal silicon solar cell. Today, with the perovskite/Si tandem devices approaching 35%, PSCs have become leading candidates to meet the terawatt-scale demand projected for Net-Zero carbon targets by 2050. Our research has advanced PSCs from fragil",
+      "full_text": "ConspectusThe discovery and development of solid-state perovskite solar cells (PSCs) has reshaped the trajectory of photovoltaic research and commercialization. In 2012, our first report of a long-term stable solid-state PSC initiated a new field, which triggered a certified power conversion efficiencies (PCEs) of 27.3% surpassing the PCE of single-crystal silicon solar cell. Today, with the perovskite/Si tandem devices approaching 35%, PSCs have become leading candidates to meet the terawatt-scale demand projected for Net-Zero carbon targets by 2050. Our research has advanced PSCs from fragile liquid-junction devices to robust solid-state architectures through innovations in materials chemistry, crystal engineering, and device design. The adduct intermediate method emerged as an essential strategy to regulate perovskite crystallization, which is now widely used to make high-quality perovskite films. Compositional engineering further pushed the frontiers, particularly with FA/Cs-based systems that stabilized the photoactive α-phase and achieved >26% PCE. Better understanding the role of A-site organic cation is important to design perovskite compositions. Device stability─long a critical challenge─has been addressed through additive and interface engineering. We demonstrated facet-dependent stability, revealing that the (111) facet resists humid degradation, and developed facet-engineered films with enhanced durability. Interface treatments, including carbazole-based self-assembled monolayers and tailored passivation agents, mitigated non-radiative losses and ion migration. Spiro-MeOTAD, while central to early devices, was stabilized via degassing and photo-doping strategies, while dopant-free hole conducting materials opened alternative routes to thermal robustness. Scalability is equally vibrant for commercialization. We reported kilogram-scale aqueous synthesis of ultrapure FAPbI 3 precursors, reducing impurity-driven traps and enabling inverted devices with >25% PCE and long operational lifetimes. To translate this chemistry into manufacturing, we developed a D-bar coating process that rapidly deposits uniform large-area perovskite films in seconds, demonstrating high throughput with minimal waste. Alongside blade, slot-die, and vapor deposition, these approaches outline practical paths to multi-square-meter PSC modules. Looking forward, PSCs are ready to enter the market, with tandem perovskite/Si devices expected first, followed by high-efficiency single-junctions. Beyond photovoltaics, halide perovskites promise impact across optoelectronics, from light-emitting diodes to photodetectors and memristors. The extraordinary rise of PSCs exemplifies how careful materials design, guided by chemical principles and interfacial understanding, can rapidly transform an energy technology from concept to commercial reality.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41416825/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Park, Nam-Gyu"
+      ],
+      "venue": "Accounts of chemical research",
+      "publication_date": "2026-Jan",
+      "doi": "10.1021/acs.accounts.5c00612",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41416825",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mixed-ligand ZIF-doped perovskite films toward damp-heat-stable solar cells.",
+      "snippet": "Perovskite solar cells (PSCs) are susceptible to environmental factors such as humidity and heat. Here, a mixed-ligand zeolitic imidazolate framework (ML-ZIF) synthesized by partially replacing the 2-methylimidazole (2-MIM) ligand in ZIF-8 with 2-mercaptoimidazole (2-MeIM) is introduced into a perovskite film as a multifunctional additive, which simultaneously modulates the crystallization of perovskite, passivates the bulk phase defects and enhances the damp-heat stability of the devices. In particular, the thiol groups in 2-MeIM strongly coordinate with undercoordinated Pb 2+ ions at grain b",
+      "full_text": "Perovskite solar cells (PSCs) are susceptible to environmental factors such as humidity and heat. Here, a mixed-ligand zeolitic imidazolate framework (ML-ZIF) synthesized by partially replacing the 2-methylimidazole (2-MIM) ligand in ZIF-8 with 2-mercaptoimidazole (2-MeIM) is introduced into a perovskite film as a multifunctional additive, which simultaneously modulates the crystallization of perovskite, passivates the bulk phase defects and enhances the damp-heat stability of the devices. In particular, the thiol groups in 2-MeIM strongly coordinate with undercoordinated Pb 2+ ions at grain boundaries, effectively reducing the density of non-radiative recombination centers. Finally, the optimal ML-ZIF doped PSCs yield a high power conversion efficiency (PCE) of 24.12%, outperforming the control device (21.52%). The enhanced hydrophobicity and thermal conductivity imparted by ML-ZIF doping enable the devices to retain over 90% of their initial PCE after 700 hours at 65% relative humidity and 200 hours at 80 °C, respectively. Consequently, the incorporation of ML-ZIF presents a promising strategy to concurrently address the efficiency and stability challenges, thereby advancing the commercial prospects of PSCs.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41347533/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chang, Shuaikang",
+        "Jin, Zuoming",
+        "Wang, Yu",
+        "Lin, Siyuan",
+        "Han, Xueqian",
+        "Zhang, Liqiang",
+        "Wang, Yuanqiang",
+        "Liang, Jia",
+        "Rui, Yichuan"
+      ],
+      "venue": "Dalton transactions (Cambridge, England : 2003)",
+      "publication_date": "2026-Jan",
+      "doi": "10.1039/d5dt02603b",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41347533",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Molecular Engineering of Spiro-Type Hole-Transporting Materials with N-Heterocycles for Robust Perovskite Photovoltaics.",
+      "snippet": "The use of lithium bis(trifluoromethanesulfonyl)imide (Li-TFSI) for doping of Spiro-OMeTAD is a widely adopted strategy for improving the power conversion efficiency (PCE) of perovskite solar cells (PSCs). However, the migration of lithium ions (Li + ) within the device will pose a threat to device stability. To address this limitation, three hole-transporting materials (HTMs) were designed through the modification of Spiro-OMeTAD. Among them, Spiro-PR26 features a donor-acceptor (D-A) structure using pyrazine group as the electron acceptor (A) and bis(4-methoxyphenyl)amine unit as the electro",
+      "full_text": "The use of lithium bis(trifluoromethanesulfonyl)imide (Li-TFSI) for doping of Spiro-OMeTAD is a widely adopted strategy for improving the power conversion efficiency (PCE) of perovskite solar cells (PSCs). However, the migration of lithium ions (Li + ) within the device will pose a threat to device stability. To address this limitation, three hole-transporting materials (HTMs) were designed through the modification of Spiro-OMeTAD. Among them, Spiro-PR26 features a donor-acceptor (D-A) structure using pyrazine group as the electron acceptor (A) and bis(4-methoxyphenyl)amine unit as the electron donor (D). This molecular design facilitates efficient charge carrier extraction along with a matched energy level. Furthermore, the nitrogen atoms with lone pair electrons in pyrazine exhibit a strong coordination effect, which effectively restricts the migration of Li + and passivates the perovskite defects. As a result, the PSCs based on Spiro-PR26 achieved a champion PCE of 24.32% with excellent stability. Notably, the Spiro-PR26-based device retained 92% of its initial PCE after operating at 40-50% relative humidity (RH) for 1000 h, ranking among the best humidity-stable Spiro-type HTMs. This work delivers helpful revelations for the conception of stabilizing Li-TFSI-doped HTMs.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41331858/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Liang, Aihui",
+        "Zhong, Shen",
+        "Yang, Yonglong",
+        "Liu, Jiaxin",
+        "Chen, Jintao",
+        "Li, Jin",
+        "Xie, Gang",
+        "Liao, Xunfan",
+        "Hua, Yong",
+        "Duan, Chunhui",
+        "Chen, Yiwang"
+      ],
+      "venue": "ACS applied materials & interfaces",
+      "publication_date": "2025-Dec",
+      "doi": "10.1021/acsami.5c19218",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41331858",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fully Methylammonium-Free Stable Formamidinium Lead Iodide Perovskite Solar Cells Processed under Humid Air Conditions",
+      "snippet": "Fully Methylammonium-Free Stable Formamidinium Lead Iodide Perovskite Solar Cells Processed under Humid Air Conditions",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.2c23134.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acsami.2c23134.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Double Compatibilization Strategy To Boost the Performance of pin Solar Cells Based on Perovskite Deposited in Humid Ambient Air",
+      "snippet": "A Double Compatibilization Strategy To Boost the Performance of pin Solar Cells Based on Perovskite Deposited in Humid Ambient Air",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.4c06612.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1021/acsami.4c06612.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hot-Air-Assisted Fully Air-Processed Barium Incorporated CsPbI2Br Perovskite Thin Films for Highly Efficient and Stable All-Inorganic Perovskite Solar Cells",
+      "snippet": "Hot-Air-Assisted Fully Air-Processed Barium Incorporated CsPbI2Br Perovskite Thin Films for Highly Efficient and Stable All-Inorganic Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.nanolett.9b02277.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acs.nanolett.9b02277.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ambient Air Deposition of Perovskite Films for Solar Cells",
+      "snippet": "Ambient Air Deposition of Perovskite Films for Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.29363/nanoge.nipho.2026.016",
+      "_adapter": "crossref",
+      "authors": [
+        "Aurora Rizzo"
+      ],
+      "venue": "Proceedings of the International Conference on Perovskite Thin Film Photovoltaics and Perovskite Photonics and Optoelectronics",
+      "publication_date": "2026",
+      "doi": "10.29363/nanoge.nipho.2026.016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Modifying Perovskite Films with Polyvinylpyrrolidone for Ambient-Air-Stable Highly Bendable Solar Cells",
+      "snippet": "Modifying Perovskite Films with Polyvinylpyrrolidone for Ambient-Air-Stable Highly Bendable Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.8b04236.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acsami.8b04236.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Magnesium-Doped MAPbI3 Perovskite Layers for Enhanced Photovoltaic Performance in Humid Air Atmosphere",
+      "snippet": "Magnesium-Doped MAPbI3 Perovskite Layers for Enhanced Photovoltaic Performance in Humid Air Atmosphere",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.8b06619.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acsami.8b06619.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recent Developments in Perovskite Solar Cells",
+      "snippet": "Recent Developments in Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-14",
+      "_adapter": "crossref",
+      "authors": [
+        "Abhijai Velluva",
+        "Emmanuel Tom",
+        "Ha Thanh Tung"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Air-Processed nButylpyridinium Bromide-Doped CsPbI2Br Perovskite Solar Cells: Stress Relief Energy Level Modulation, and 14.51% Efficiency",
+      "snippet": "Air-Processed nButylpyridinium Bromide-Doped CsPbI2Br Perovskite Solar Cells: Stress Relief Energy Level Modulation, and 14.51% Efficiency",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.6c00645.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1021/acsami.6c00645.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unraveling the defect landscape of wide-bandgap perovskites from electrical and photoelectrical characterization of thin films and solar cells",
+      "snippet": "Understanding and controlling defect states in halide perovskites is critical to advancing their performance in solar cells, yet their complex defect landscape remains elusive. Charged defects in perovskites can migrate under an applied electric field, complicating their characterization by conventional approaches. Here, we integrate current-voltage (IV) and thermal admittance spectroscopy (TAS) with lateral photocurrent methods, including thermal steady-state photocurrent (SSPC) and steady-state photocarrier grating (SSPG), to probe the kinetic and electrical properties of defects in thin fil",
+      "full_text": "Understanding and controlling defect states in halide perovskites is critical to advancing their performance in solar cells, yet their complex defect landscape remains elusive. Charged defects in perovskites can migrate under an applied electric field, complicating their characterization by conventional approaches. Here, we integrate current-voltage (IV) and thermal admittance spectroscopy (TAS) with lateral photocurrent methods, including thermal steady-state photocurrent (SSPC) and steady-state photocarrier grating (SSPG), to probe the kinetic and electrical properties of defects in thin films of vacuum-deposited FA$_{0.7}$Cs$_{0.3}$Pb(I$_{0.9}$Br$_{0.1}$)$_3$ perovskite. The experimental results are interpreted with advanced numerical simulations to account not only for the energy positions of defects in the bandgap but also for their mobilities. The low activation energies observed in the capacitance steps rule out free-carrier trapping and emission as their origin, pointing instead to charged-defect (or ionic) migration. We estimate the free-carrier mobilities and the defect distribution inside the bandgap, along with their capture coefficients. Our results reveal exponential bandtail states arising from dynamic lattice disorder and identify a Gaussian-like defect distribution 0.21~eV from the band edge, which dominates recombination. Donors and acceptors are present at nearly equal concentrations ($\\sim 2 \\times 10^{18}$~cm$^{-3}$). The mobile species responsible for the capacitance steps is one of the dopants, exhibiting an average mobility of $10^{-8}$~cm$^2$~V$^{-1}$~s$^{-1}$ at 300~K with a thermal activation energy of around 0.34~eV.",
+      "url": "https://arxiv.org/abs/2510.19712v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "L. Kopprio",
+        "J. Caram",
+        "S. Le Gall",
+        "F. Ventosinos",
+        "L. Gil-Escrig",
+        "H. J. Bolink",
+        "J. Alvarez",
+        "C. Longeaud",
+        "J-P. Kleider",
+        "J. Schmidt"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-22",
+      "doi": "10.1016/j.solmat.2026.114557",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.19712v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dynamic electrical behavior of halide perovskite based solar cells",
+      "snippet": "A dynamic electrical model is introduced to investigate the hysteretic effects in the I-V characteristics of perovskite based solar cells. By making a simple ansatz for the polarization relaxation, our model is able to reproduce qualitatively and quantitatively detailed features of measured I-V characteristics. Pre-poling effects are discussed, pointing out the differences between initially over- and under-polarized samples. In particular, the presence of the current over-shoot observed in the reverse characteristics is correlated with the solar cell pre-conditioning. Furthermore, the dynamic ",
+      "full_text": "A dynamic electrical model is introduced to investigate the hysteretic effects in the I-V characteristics of perovskite based solar cells. By making a simple ansatz for the polarization relaxation, our model is able to reproduce qualitatively and quantitatively detailed features of measured I-V characteristics. Pre-poling effects are discussed, pointing out the differences between initially over- and under-polarized samples. In particular, the presence of the current over-shoot observed in the reverse characteristics is correlated with the solar cell pre-conditioning. Furthermore, the dynamic hysteresis is analyzed with respect to changing the bias scan rate, the obtained results being consistent with experimentally reported data: the hysteresis amplitude is maximum at intermediate scan rates, while at very slow and very fast ones it becomes negligible. The effects induced by different relaxation time scales are assessed. The proposed dynamic electrical model offers a comprehensive view of the solar cell operation, being a practical tool for future calibration of tentative microscopic descriptions.",
+      "url": "https://arxiv.org/abs/1606.00335v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "George Alexandru Nemnes",
+        "Cristina Besleaga",
+        "Andrei Gabriel Tomulescu",
+        "Ioana Pintilie",
+        "Lucian Pintilie",
+        "Kristinn Torfason",
+        "Andrei Manolescu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-06-01",
+      "doi": "10.1016/j.solmat.2016.09.012",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1606.00335v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Radiation hardness and post irradiation regeneration behavior of GaInAsP solar cells",
+      "snippet": "Recent developments have renewed the demand for solar cells with increased tolerance to radiation damage. To investigate the specific irradiation damage of 1 MeV electron irradiation in GaInAsP lattice matched to InP for varying In and P contents, a simulation based analysis is employed: by fitting the quantum efficiency and open-circuit voltage simultaneously before and after irradiation, the induced changes in lifetime are detected. Furthermore, the reduction of irradiation damage during regeneration under typical satellite operating conditions for GEO missions (60°C and AM0 illumination) is",
+      "full_text": "Recent developments have renewed the demand for solar cells with increased tolerance to radiation damage. To investigate the specific irradiation damage of 1 MeV electron irradiation in GaInAsP lattice matched to InP for varying In and P contents, a simulation based analysis is employed: by fitting the quantum efficiency and open-circuit voltage simultaneously before and after irradiation, the induced changes in lifetime are detected. Furthermore, the reduction of irradiation damage during regeneration under typical satellite operating conditions for GEO missions (60°C and AM0 illumination) is investigated. A clear decrease of the radiation damage is observed after post irradiation regeneration. This regeneration effect is stronger for increasing InP-fraction. It is demonstrated that the irradiation induced defect recombination coefficient for irradiation with 1 MeV electrons after regeneration for 216 hours can be described with a linear function of InP-fraction between 1*10$^{-5}$ cm$^2$/s for GaAs and 7*10$^{-7}$ cm$^2$/s for InP. The results show that GaInAsP is a promising material for radiation hard space solar cells.",
+      "url": "https://arxiv.org/abs/2004.00308v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "R. Lang",
+        "J. Schön",
+        "J. Lefèvre",
+        "B. Boizot",
+        "F. Dimroth",
+        "D. Lackner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-04-01",
+      "doi": "10.1016/j.solmat.2020.110551",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2004.00308v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Measurement of Pressure Dependent Fluorescence Yield of Air: Calibration Factor for UHECR Detectors",
+      "snippet": "In a test experiment at the Final Focus Test Beam of the Stanford Linear Accelerator Center, the fluorescence yield of 28.5 GeV electrons in air and nitrogen was measured. The measured photon yields between 300 and 400 nm at 1 atm and 29 deg C are Y(760 Torr, air) = 4.42 +/- 0.73 and Y(760 Torr, nitrogen) = 29.2 +/- 4.8 photons per electron per meter. Assuming that the fluorescence yield is proportional to the energy deposition of a charged particle traveling through air, good agreement with measurements at lower particle energies is observed.",
+      "full_text": "In a test experiment at the Final Focus Test Beam of the Stanford Linear Accelerator Center, the fluorescence yield of 28.5 GeV electrons in air and nitrogen was measured. The measured photon yields between 300 and 400 nm at 1 atm and 29 deg C are Y(760 Torr, air) = 4.42 +/- 0.73 and Y(760 Torr, nitrogen) = 29.2 +/- 4.8 photons per electron per meter. Assuming that the fluorescence yield is proportional to the energy deposition of a charged particle traveling through air, good agreement with measurements at lower particle energies is observed.",
+      "url": "https://arxiv.org/abs/astro-ph/0506741v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "The Fuorescence in Air from Showers",
+        "Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-06-29",
+      "doi": "10.1016/j.astropartphys.2005.12.008",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0506741v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SEP environment in the inner heliosphere from Solar Orbiter and Parker Solar Probe",
+      "snippet": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles a",
+      "full_text": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles are also accelerated at planetary bow shocks. We will present recent observations of energetic particles by Solar Orbiter and Parker Solar Probe, as well as other spacecraft that allow us to study the acceleration and transport of energetic particles at multiple locations in the inner heliosphere.",
+      "url": "https://arxiv.org/abs/2408.02330v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robert F. Wimmer-Schweingruber",
+        "Javier Rodriguez-Pacheco",
+        "George C. Ho",
+        "Christina M. Cohen",
+        "Glenn M. Mason",
+        "the Solar Orbiter EPD",
+        "Parker Solar Probe ISIS teams"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-05",
+      "doi": "10.1017/S1743921324001698",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.02330v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Degradation mechanism of CH3NH3PbI3 perovskite materials upon exposure to humid air",
+      "snippet": "Low stability of organic-inorganic perovskite (CH3NH3PbI3) solar cells in humid air environments is a serious drawback which could limit practical application of this material severely. In this study, from real-time spectroscopic ellipsometry characterization, the degradation mechanism of ultra-smooth CH3NH3PbI3 layers prepared by a laser evaporation technique is studied. We present evidence that the CH3NH3PbI3 degradation in humid air proceeds by two competing reactions of (i) the PbI2 formation by the desorption of CH3NH3I species and (ii) the generation of a CH3NH3PbI3 hydrate phase by H2O ",
+      "full_text": "Low stability of organic-inorganic perovskite (CH3NH3PbI3) solar cells in humid air environments is a serious drawback which could limit practical application of this material severely. In this study, from real-time spectroscopic ellipsometry characterization, the degradation mechanism of ultra-smooth CH3NH3PbI3 layers prepared by a laser evaporation technique is studied. We present evidence that the CH3NH3PbI3 degradation in humid air proceeds by two competing reactions of (i) the PbI2 formation by the desorption of CH3NH3I species and (ii) the generation of a CH3NH3PbI3 hydrate phase by H2O incorporation. In particular, rapid phase change occurs in the near-surface region and the CH3NH3PbI3 layer thickness reduces rapidly in the initial 1-h air exposure even at a low relative humidity of 40%. After the prolonged air exposure, the CH3NH3PbI3 layer is converted completely to hexagonal platelet PbI2/hydrate crystals that have a distinct atomic-scale multilayer structure with a period of 0.65 nm. We find that conventional x-ray diffraction and optical characterization in the visible region, used commonly in earlier works, are quite insensitive to the surface phase change. Based on results obtained in this work, we discuss the degradation mechanism of CH3NH3PbI3 in humid air.",
+      "url": "https://arxiv.org/abs/1512.03175v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Masaki Shirayama",
+        "Masato Kato",
+        "Tetsuhiko Miyadera",
+        "Takeshi Sugita",
+        "Takemasa Fujiseki",
+        "Shota Hara",
+        "Hideyuki Kadowaki",
+        "Daisuke Murata",
+        "Masayuki Chikamatsu",
+        "Hiroyuki Fujiwara"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-12-10",
+      "doi": "10.1063/1.4943638",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1512.03175v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficient indoor p-i-n hybrid perovskite solar cells using low temperature solution processed NiO as hole extraction layers",
+      "snippet": "Hybrid perovskites have received tremendous attention due to their exceptional photovoltaic and optoelectronic properties. Among the two widely used perovskite solar cell device architectures of n-ip and p-i-n, the latter is interesting in terms of its simplicity of fabrication and lower energy input. However this structure mostly uses PEDOT:PSS as a hole transporting layer which can accelerate the perovskite solar cell degradation. Hence the development of stable, inorganic hole extraction layers (HEL), without compromising the simplicity of device fabrication is crucial in this fast-growing ",
+      "full_text": "Hybrid perovskites have received tremendous attention due to their exceptional photovoltaic and optoelectronic properties. Among the two widely used perovskite solar cell device architectures of n-ip and p-i-n, the latter is interesting in terms of its simplicity of fabrication and lower energy input. However this structure mostly uses PEDOT:PSS as a hole transporting layer which can accelerate the perovskite solar cell degradation. Hence the development of stable, inorganic hole extraction layers (HEL), without compromising the simplicity of device fabrication is crucial in this fast-growing photovoltaic field. Here we demonstrate a low temperature (~100 oC) solution - processed and ultrathin (~ 6 nm) NiO nanoparticle thin films as an efficient HEL for CH3NH3PbI3 based perovskite solar cells. We measure a power conversion efficiency (PCE) of 13.3 % on rigid glass substrates and 8.5 % on flexible substrates. A comparison with PEDOT:PSS based MAPbI3 solar cells (PCE ~ 7.9 %) shows that NiO based solar cells have higher short circuit current density and improved open circuit voltage (1.03V). Apart from the photovoltaic performance under 1 Sun, the efficient hole extraction property of NiO is demonstrated for indoor lighting as well with a PCE of 23.0 % for NiO based CH3NH3PbI2.9Cl0.1 p-i-n solar cells under compact fluorescent lighting. Compared to the perovskite solar cells fabricated on PEDOT:PSS HEL, better shelf-life stability is observed for perovskite solar cells fabricated on NiO HEL. Detailed microstructural and photophysical investigations imply uniform morphology, lower recombination losses, and improved charge transfer properties for CH3NH3PbI3 grown on NiO HEL.",
+      "url": "https://arxiv.org/abs/1909.03838v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lethy Krishnan Jagadamma",
+        "Oskar Blaszczyk",
+        "Muhammad T. Sajjad",
+        "Arvydas Ruseckas",
+        "Ifor D. W. Samuel"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-09-09",
+      "doi": "10.1016/j.solmat.2019.110071",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1909.03838v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Improving Stability and Performance of Mixed Tin-Lead Perovskite Solar Cells through Doping Engineering",
+      "snippet": "Tin-lead metal halide perovskites show promise as a light absorbing material with ideal band gap around (1.2eV-1.4eV) for efficient perovskite solar cells (PSCs) with less toxicity. However, the instability of tin (II) ionic state limits the lifetime of their PSCs which reduces its real-world feasibility. Herein, indium (III) iodide (InI3) is used to modulate Sn-Pb perovskite crystal lattice to improve stability of the film and improve the photovoltaic performance of the corresponding PSC devices. It is found that the indium cation shows an ability to substitute tin (II) vacancies in the perov",
+      "full_text": "Tin-lead metal halide perovskites show promise as a light absorbing material with ideal band gap around (1.2eV-1.4eV) for efficient perovskite solar cells (PSCs) with less toxicity. However, the instability of tin (II) ionic state limits the lifetime of their PSCs which reduces its real-world feasibility. Herein, indium (III) iodide (InI3) is used to modulate Sn-Pb perovskite crystal lattice to improve stability of the film and improve the photovoltaic performance of the corresponding PSC devices. It is found that the indium cation shows an ability to substitute tin (II) vacancies in the perovskite crystal structure resulting in a more stable structure.",
+      "url": "https://doi.org/10.5204/thesis.eprints.254940",
+      "_adapter": "crossref",
+      "authors": [
+        "Saveen Senanayake Senanayake"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.5204/thesis.eprints.254940",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Interfacial Doping of Perovskite Solar Cells",
+      "snippet": "Interfacial Doping of Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781032614182-10",
+      "_adapter": "crossref",
+      "authors": [
+        "Xin Sun"
+      ],
+      "venue": "Defect Passivation and Doping Engineering for Highly Efficient Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781032614182-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Doping in perovskite nanocrystals, perovskite solar cells with organic carrier transport layers, and Selenium solar cells",
+      "snippet": "Doping in perovskite nanocrystals, perovskite solar cells with organic carrier transport layers, and Selenium solar cells",
+      "full_text": null,
+      "url": "https://doi.org/10.32657/10356/147064",
+      "_adapter": "crossref",
+      "authors": [
+        "Wenbo Liu"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32657/10356/147064",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abnormal Boost in Photovoltaic Performance and Stability of Perovskite Solar Cells in High Humidity Test Environment",
+      "snippet": "Abnormal Boost in Photovoltaic Performance and Stability of Perovskite Solar Cells in High Humidity Test Environment",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.jpcc.3c04371.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acs.jpcc.3c04371.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Silane Doping for Efficient Flexible Perovskite Solar Cells with Improved Defect Passivation and Device Stability",
+      "snippet": "Silane Doping for Efficient Flexible Perovskite Solar Cells with Improved Defect Passivation and Device Stability",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.4c00887.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1021/acsami.4c00887.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Homeopathic Perovskite Solar Cells: Effect of Humidity during Fabrication on the Performance and Stability of the Device",
+      "snippet": "Homeopathic Perovskite Solar Cells: Effect of Humidity during Fabrication on the Performance and Stability of the Device",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.jpcc.8b01558.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acs.jpcc.8b01558.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Enhancing Efficiency and Stability of Perovskite Solar Cells through Nb-Doping of TiO2 at Low Temperature",
+      "snippet": "Enhancing Efficiency and Stability of Perovskite Solar Cells through Nb-Doping of TiO2 at Low Temperature",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.7b01063.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acsami.7b01063.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Temperature-Dependent Li+ Diffusion and Its Influence on Doping Profile and Stability of Perovskite Solar Cells",
+      "snippet": "Temperature-Dependent Li+ Diffusion and Its Influence on Doping Profile and Stability of Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsaem.4c03247.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1021/acsaem.4c03247.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Organic and perovskite solar cells for space applications",
+      "snippet": "For almost sixty years, solar energy for space applications has relied on inorganic photovoltaics, evolving from solar cells made of single crystalline silicon to triple junctions based on germanium and III-V alloys. The class of organic-based photovoltaics, which ranges from all-organic to hybrid perovskites, has the potential of becoming a disruptive technology in space applications, thanks to the unique combination of appealing intrinsic properties (e.g. record high specific power, tunable absorption window) and processing possibilities. Here, we report on the launch of the stratospheric mi",
+      "full_text": "For almost sixty years, solar energy for space applications has relied on inorganic photovoltaics, evolving from solar cells made of single crystalline silicon to triple junctions based on germanium and III-V alloys. The class of organic-based photovoltaics, which ranges from all-organic to hybrid perovskites, has the potential of becoming a disruptive technology in space applications, thanks to the unique combination of appealing intrinsic properties (e.g. record high specific power, tunable absorption window) and processing possibilities. Here, we report on the launch of the stratospheric mission OSCAR, which demonstrated for the first time organic-based solar cell operation in extra-terrestrial conditions. This successful maiden flight for organic-based photovoltaics opens a new paradigm for solar electricity in space, from satellites to orbital and planetary space stations.",
+      "url": "https://arxiv.org/abs/1709.01787v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ilaria Cardinaletti",
+        "Tim Vangerven",
+        "Steven Nagels",
+        "Rob Cornelissen",
+        "Dieter Schreurs",
+        "Jaroslav Hruby",
+        "Jelle Vodnik",
+        "Dries Devisscher",
+        "Jurgen Kesters",
+        "Jan DHaen",
+        "Alexis Franquet",
+        "Valentina Spampinato",
+        "Thierry Conard",
+        "Wouter Maes",
+        "Wim Deferme",
+        "Jean V. Manca"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-28",
+      "doi": "10.1016/j.solmat.2018.03.024",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1709.01787v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CH3NH3PbI3/GeSe bilayer heterojunction solar cell with high performance",
+      "snippet": "Perovskite (CH3NH3PbI3) solar cells have made significant advances recently. In this paper, we propose a bilayer heterojunction solar cell comprised of a perovskite layer combining with a IV-VI group semiconductor layer, which can give a conversion efficiency even higher than the conventional perovskite solar cell. Such a scheme uses a property that the semiconductor layer with a direct band gap can be better in absorption of long wavelength light and is complementary to the perovskite layer. We studied the semiconducting layers such as GeSe, SnSe, GeS, and SnS, respectively, and found that Ge",
+      "full_text": "Perovskite (CH3NH3PbI3) solar cells have made significant advances recently. In this paper, we propose a bilayer heterojunction solar cell comprised of a perovskite layer combining with a IV-VI group semiconductor layer, which can give a conversion efficiency even higher than the conventional perovskite solar cell. Such a scheme uses a property that the semiconductor layer with a direct band gap can be better in absorption of long wavelength light and is complementary to the perovskite layer. We studied the semiconducting layers such as GeSe, SnSe, GeS, and SnS, respectively, and found that GeSe is the best, where the optical absorption efficiency in the perovskite/GeSe solar cell is dramatically increased. It turns out that the short circuit current density is enhanced 100% and the power conversion efficiency is promoted 42.7% (to a high value of 23.77%) larger than that in a solar cell with only single perovskite layer. The power conversion efficiency can be further promoted so long as the fill factor and open-circuit voltage are improved. This strategy opens a new way on developing the solar cells with high performance and practical applications.",
+      "url": "https://arxiv.org/abs/1712.01369v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guo-Jiao Hou",
+        "Dong-Lin Wang",
+        "Roshan Ali",
+        "Yu-Rong Zhou",
+        "Zhen-Gang Zhu",
+        "Gang Su"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1712.01369v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Provenance-grouped protocol for evaluating machine learning in perovskite photovoltaics",
+      "snippet": "Machine-learning models for perovskite solar cells are typically evaluated using random data splits, which we show systematically leak information through massive internal duplication. Because nearly two-thirds of curated devices share their exact recipe with another, random splits primarily reward the mere recall of historical data rather than testing true physical generalisation. To solve this, we mapped the institutional provenance of the Perovskite Database and established a rigorous hierarchy of grouped splits that progressively isolate duplicate devices, publications, and institutions. B",
+      "full_text": "Machine-learning models for perovskite solar cells are typically evaluated using random data splits, which we show systematically leak information through massive internal duplication. Because nearly two-thirds of curated devices share their exact recipe with another, random splits primarily reward the mere recall of historical data rather than testing true physical generalisation. To solve this, we mapped the institutional provenance of the Perovskite Database and established a rigorous hierarchy of grouped splits that progressively isolate duplicate devices, publications, and institutions. Benchmarking thirteen models establishes new state-of-the-art performance across all splits and reveals a critical regime shift: while tree ensembles dominate random splits by recognising familiar recipes, their ranking collapses on genuinely unseen institutions and future discoveries, where composition-aware neural architectures excel. Furthermore, feature importance demonstrates that the device architecture and fabrication methodology dictate final efficiency just as strongly as the absorber chemistry. This standardised protocol empowers the community to separate memorisation from true physical discovery.",
+      "url": "https://arxiv.org/abs/2610.12766v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Qiwei Han",
+        "Chi Zhou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.12766v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:26:17+0100"
+}

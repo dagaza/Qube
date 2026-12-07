@@ -1,0 +1,2107 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_cs_road_shortest_paths",
+  "path": "scientific_evidence",
+  "category": "computer_science",
+  "description": "",
+  "query_raw": "@[tool:evidence] How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use?",
+  "query_clean": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use?",
+  "retrieval_query": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use?",
+  "standalone_question": "Speed-up techniques for shortest paths on road networks",
+  "gold_subject": "shortest-path algorithms on road networks",
+  "gold_facet": "speed-ups and practical use",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:16+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "dblp": 3,
+    "openreview": 3,
+    "acl_anthology": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use",
+      "dblp": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use",
+      "openreview": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use",
+      "acl_anthology": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use",
+      "crossref": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use",
+      "arxiv": "How much faster are the newest shortest-path algorithms on continental road networks than plain Dijkstra, and which of them do real mapping services actually use"
+    },
+    "standalone": {
+      "openalex": "Speed-up techniques for shortest paths on road networks",
+      "dblp": "Speed-up techniques for shortest paths on road networks",
+      "openreview": "Speed-up techniques for shortest paths on road networks",
+      "acl_anthology": "Speed-up techniques for shortest paths on road networks",
+      "crossref": "Speed-up techniques for shortest paths on road networks",
+      "arxiv": "Speed-up techniques for shortest paths on road networks"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 536.2,
+      "crossref": 2854.0,
+      "arxiv": 1862.4,
+      "dblp": 175.0,
+      "openreview": 5210.2,
+      "acl_anthology": 1596.6
+    },
+    "standalone": {
+      "openalex": 646.5,
+      "crossref": 7679.2,
+      "arxiv": 799.2,
+      "dblp": 133.6,
+      "openreview": 3170.8,
+      "acl_anthology": 1198.2
+    }
+  },
+  "gold_route_discipline": "computer_science",
+  "candidates": [
+    {
+      "title": "Continuously monitoring alternative shortest paths on road networks",
+      "snippet": "Modern navigation systems do not only provide shortest paths but also some alternative paths to provide more options to the users. This paper is the first to study the problem of continuously reporting alternative paths for a user traveling along a given path. Specifically, given a path P on which a user is traveling, we continuously report to the user k paths from the user's current location on P to the target t. We present several algorithms each improving on the previous based on non-trivial observations and novel optimisations. The proposed algorithms maintain and exploit the previously co",
+      "full_text": "Modern navigation systems do not only provide shortest paths but also some alternative paths to provide more options to the users. This paper is the first to study the problem of continuously reporting alternative paths for a user traveling along a given path. Specifically, given a path P on which a user is traveling, we continuously report to the user k paths from the user's current location on P to the target t. We present several algorithms each improving on the previous based on non-trivial observations and novel optimisations. The proposed algorithms maintain and exploit the previously computed useful information to efficiently update the k alternative paths as the user moves. We provide space and time complexity analysis for each proposed algorithm. We conduct a comprehensive experimental study on large real-world road networks. The results demonstrate that the proposed algorithms are up to several orders of magnitude faster than the straightforward algorithms.",
+      "url": "https://research.monash.edu/en/publications/3147a2b9-4a59-432f-b6c8-e2eff5612405",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Lingxiao Li', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Lingxiao%20Li'}",
+        "{'fullname': 'Muhammad Aamir Cheema', 'username': 'https://orcid.org/0000-0003-2139-9121'}",
+        "{'fullname': 'Mohammed Eunus Ali', 'username': '~Mohammed_Eunus_Ali1'}",
+        "{'fullname': 'Hua Lu', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Hua%20Lu'}",
+        "{'fullname': 'David Taniar', 'username': 'https://orcid.org/0000-0002-8862-3960'}"
+      ],
+      "venue": "Proceedings of the VLDB Endowment",
+      "publication_date": "1577",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "71VKb1uLur",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Faster Algorithms for Mining Shortest-Path Distances from Massive Time-Evolving Graphs",
+      "snippet": "Computing shortest-path distances is a fundamental primitive in the context of graph data mining, since this kind of information is essential in a broad range of prominent applications, which include social network analysis, data routing, web search optimization, database design and route planning. Standard algorithms for shortest paths (e.g., Dijkstra’s) do not scale well with the graph size, as they take more than a second or huge memory overheads to answer a single query on the distance for large-scale graph datasets. Hence, they are not suited to mine distances from big graphs, which are b",
+      "full_text": "Computing shortest-path distances is a fundamental primitive in the context of graph data mining, since this kind of information is essential in a broad range of prominent applications, which include social network analysis, data routing, web search optimization, database design and route planning. Standard algorithms for shortest paths (e.g., Dijkstra’s) do not scale well with the graph size, as they take more than a second or huge memory overheads to answer a single query on the distance for large-scale graph datasets. Hence, they are not suited to mine distances from big graphs, which are becoming the norm in most modern application contexts. Therefore, to achieve faster query answering, smarter and more scalable methods have been designed, the most effective of them based on precomputing and querying a compact representation of the transitive closure of the input graph, called the 2-hop-cover labeling. To use such approaches in realistic time-evolving scenarios, when the managed graph undergoes topological modifications over time, specific dynamic algorithms, carefully updating the labeling as the graph evolves, have been introduced. In fact, recomputing from scratch the 2-hop-cover structure every time the graph changes is not an option, as it induces unsustainable time overheads. While the state-of-the-art dynamic algorithm to update a 2-hop-cover labeling against incremental modifications (insertions of arcs/vertices, arc weights decreases) offers very fast update times, the only known solution for decremental modifications (deletions of arcs/vertices, arc weights increases) is still far from being considered practical, as it requires up to tens of seconds of processing per update in several prominent classes of real-world inputs, as experimentation shows. In this paper, we introduce a new dynamic algorithm to update 2-hop-cover labelings against decremental changes. We prove its correctness, formally analyze its worst-case performance, and assess its effectiveness through an experimental evaluation employing both real-world and synthetic inputs. Our results show that it improves, by up to several orders of magnitude, upon average update times of the only existing decremental algorithm, thus representing a step forward towards real-time distance mining in general, massive time-evolving graphs.",
+      "url": "https://www.mdpi.com/1999-4893/13/8/191/pdf?version=1596555051",
+      "_adapter": "openreview",
+      "authors": [
+        "Mattia D'Emidio"
+      ],
+      "venue": "Algorithms 2020",
+      "publication_date": "1577",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "ehpIrJElzh",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithms for Shortest Path Tour Problem in Large-Scale Road Network",
+      "snippet": "Carpooling route planning becomes an important problem with the growth of low-carbon traffic systems. When each passenger has several potential locations to get on and off the car, the problem will be more challenging. In the paper, we discussed a simplified carpooling route planning problem, namely the Shortest Path Tour Problem (SPTP), whose aim is to find a single-origin single-destination shortest path through an ordered sequence of disjoint node subsets. We propose Stage Dijkstra and Global Dijkstra algorithms to find the optimal shortest path, with the time complexity of \\(O(l(n+m)\\log n",
+      "full_text": "Carpooling route planning becomes an important problem with the growth of low-carbon traffic systems. When each passenger has several potential locations to get on and off the car, the problem will be more challenging. In the paper, we discussed a simplified carpooling route planning problem, namely the Shortest Path Tour Problem (SPTP), whose aim is to find a single-origin single-destination shortest path through an ordered sequence of disjoint node subsets. We propose Stage Dijkstra and Global Dijkstra algorithms to find the optimal shortest path, with the time complexity of \\(O(l(n+m)\\log n)\\) and \\(O(l(n+m)\\log (ln))\\) respectively, where l represents the number of node subsets. To the best of our knowledge, \\(O(l(n+m)\\log n)\\) is the best time complexity of the exact algorithms for SPTP. Experiments conducted on large-scale road networks and synthetic datasets demonstrate the effectiveness and efficiency of our proposed algorithms.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-49193-1_26.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Yucen Gao",
+        "Mingqian Ma",
+        "Jiale Zhang",
+        "Songjian Zhang",
+        "Jun Fang",
+        "Xiaofeng Gao",
+        "Guihai Chen"
+      ],
+      "venue": "COCOON (2) 2023",
+      "publication_date": "1672",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "dav4Lm8ZdU",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Label-constrained shortest path query processing on road networks",
+      "snippet": "Computing the shortest path between two vertices is a fundamental problem in road networks. Most of the existing works assume that the edges in the road networks have no labels, but in many real applications, the edges have labels and label constraints may be placed on the edges appearing on a valid shortest path. Hence, we study the label-constrained shortest path queries in this paper. In order to process such queries efficiently, we adopt an index-based approach and propose a novel index structure, \\(\\textsf{LSD}\\)-\\(\\textsf{Index}\\), based on tree decomposition. With \\(\\textsf{LSD}\\)-\\(\\te",
+      "full_text": "Computing the shortest path between two vertices is a fundamental problem in road networks. Most of the existing works assume that the edges in the road networks have no labels, but in many real applications, the edges have labels and label constraints may be placed on the edges appearing on a valid shortest path. Hence, we study the label-constrained shortest path queries in this paper. In order to process such queries efficiently, we adopt an index-based approach and propose a novel index structure, \\(\\textsf{LSD}\\)-\\(\\textsf{Index}\\), based on tree decomposition. With \\(\\textsf{LSD}\\)-\\(\\textsf{Index}\\), we design efficient query processing and index construction algorithms with good performance guarantees. Moreover, due to the dynamic properties of real-world networks, we also devise index maintenance algorithms that can maintain the index efficiently. To evaluate the performance of proposed methods, we conduct extensive experimental studies using large real road networks including the whole USA road network. Compared with the state-of-the-art approach, the experimental results demonstrate that our algorithm not only achieves up to two orders of magnitude speedup in query processing time but also consumes much less index space. Meanwhile, the experimental results also show that the index can also be efficiently constructed and maintained for dynamic graphs.",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00778-023-00825-w.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Junhua Zhang",
+        "Long Yuan",
+        "Wentao Li",
+        "Lu Qin",
+        "Ying Zhang",
+        "Wenjie Zhang"
+      ],
+      "venue": "VLDB J. 2024",
+      "publication_date": "1704",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "Ln8ZaHRKjh",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Effective shortest travel-time path caching and estimating for location-based services",
+      "snippet": "For location-based services (LBS), the path with the shortest travel time is much more meaningful than the one with the shortest network distance, as it considers the live traffics in road networks. Usually, there are two ways for an LBS provider to provide the shortest travel-time paths for its queries, i.e., computing by itself or retrieving from external Web mapping services. However, both of these two ways are expensive, like costly computation and long latency. To accelerate shortest path query processing, we design an effective cache of shortest travel-time paths for LBS providers in thi",
+      "full_text": "For location-based services (LBS), the path with the shortest travel time is much more meaningful than the one with the shortest network distance, as it considers the live traffics in road networks. Usually, there are two ways for an LBS provider to provide the shortest travel-time paths for its queries, i.e., computing by itself or retrieving from external Web mapping services. However, both of these two ways are expensive, like costly computation and long latency. To accelerate shortest path query processing, we design an effective cache of shortest travel-time paths for LBS providers in this paper. Unlike the conventional path caching techniques, where the caches are only suitable for distance-based paths, our proposed cache is dynamic and can support travel-time-based paths. More importantly, a new cache operation, namely path join, is devised to estimate the path information for a query based on the cached paths, when the cache can not answer the query directly. Experimental results on a real Web mapping service and datasets confirm the effectiveness of the proposed techniques.",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11280-018-0549-2.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Detian Zhang",
+        "An Liu",
+        "Zhixu Li",
+        "Gangyong Jia",
+        "Fei Chen",
+        "Qing Li"
+      ],
+      "venue": "World Wide Web 2019",
+      "publication_date": "1546",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "YIJ8qSLsaU",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Group Processing of Simultaneous Shortest Path Queries in Road Networks",
+      "snippet": "The recent advancement of GPS-enabled mobile technologies and the proliferation of map-based applications are attracting an increasing number of people to use location based services (LBSs). Processing a larger number of simultaneous queries efficiently have become an important research topic in recent years. In this paper, we focus on an important class of LBSs, shortest path queries (SP-queries) in road networks. Given a source and a destination in a road network, an SP-query returns the path from the source to the destination that minimizes the travel time. We particularly focus on batch pr",
+      "full_text": "The recent advancement of GPS-enabled mobile technologies and the proliferation of map-based applications are attracting an increasing number of people to use location based services (LBSs). Processing a larger number of simultaneous queries efficiently have become an important research topic in recent years. In this paper, we focus on an important class of LBSs, shortest path queries (SP-queries) in road networks. Given a source and a destination in a road network, an SP-query returns the path from the source to the destination that minimizes the travel time. We particularly focus on batch processing of simultaneous SP-queries in road networks. Traditional systems that process one query at a time usually provide slow responses, causing the machine to flood with incoming queries. Existing fast solutions for SP-queries require expensive pre-processing steps and are incapable of adapting with the continuous change in traffic on the roads. We propose an efficient group based approach that provides an approximate solution with reduced cost and high accuracy. An important benefit of our approach is that it does not require expensive pre-processing. The key concept is to exploit the path-coherence property of road networks by grouping queries that share substantial common paths in their shortest paths and processing the group in a single pass. Our approach incurs an average relative error of 0.5% and is on average 6 times faster than the straightforward approach that evaluates each SP-query individually.",
+      "url": "https://research.monash.edu/en/publications/1eec2b99-6afd-4d95-8a3c-09f704eb1891",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Radi Muhammad Reza', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Radi%20Muhammad%20Reza'}",
+        "{'fullname': 'Mohammed Eunus Ali', 'username': '~Mohammed_Eunus_Ali1'}",
+        "{'fullname': 'Tanzima Hashem', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Tanzima%20Hashem'}"
+      ],
+      "venue": "Proceedings - 2015 IEEE 16th International Conference on Mobile Data Management, MDM 2015",
+      "publication_date": "1420",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "E5OBLknUeo",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Edge-Based Shortest Path Caching for Location-Based Services",
+      "snippet": "Shortest path queries on road networks are widely used in location-based services (LBS), e.g., finding the shortest route from my home to the airport through Google Maps. However, when there are a large number of path queries arrived concurrently or in a short while, an LBS provider (e.g., Google Maps) has to endure a high workload and then may lead to a long response time to users. Therefore, path caching services are utilized to accelerate large-scale path query processing, which try to store the historical path results and reuse them to answer the coming queries directly. However, most of e",
+      "full_text": "Shortest path queries on road networks are widely used in location-based services (LBS), e.g., finding the shortest route from my home to the airport through Google Maps. However, when there are a large number of path queries arrived concurrently or in a short while, an LBS provider (e.g., Google Maps) has to endure a high workload and then may lead to a long response time to users. Therefore, path caching services are utilized to accelerate large-scale path query processing, which try to store the historical path results and reuse them to answer the coming queries directly. However, most of existing path caches are organized based on nodes of paths; hence, the underlying road network topology is still needed to answer a path query when its querying origin or destination lies on edges. To overcome this limitation, we propose an edge-based shortest path cache in this paper that can efficiently handle queries without needing any road information, which is much more practical in the real world. We achieve this by designing a totally new edge-based path cache structure, an efficient R-tree-based cache lookup algorithm, and a greedy-based cache construction algorithm. Extensive experiments on a real road network and real point-of-interest datasets are conducted, and the results show the efficiency, scalability, and applicability of our proposed caching techniques.",
+      "url": "https://ieeexplore.ieee.org/iel7/8805195/8818298/08818458.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Detian Zhang",
+        "An Liu",
+        "Gaoming Jin",
+        "Qing Li"
+      ],
+      "venue": "ICWS 2019",
+      "publication_date": "1546",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "8iwHz42Mrk",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Advanced Dynamic Programming in Semiring and Hypergraph Frameworks",
+      "snippet": "## 3.2 Dijkstra Algorithm\n\nThe well-known Dijkstra (1959) algorithm can also be viewed as dynamic programming, since it is based on optimal substructure property, and also utilizes the overlapping of sub-problems. Unlike Viterbi, this algorithm does not require the structural property of acyclicity; instead, it requires the algebraic property of superiority of the semiring to ensure the correctness of best-first exploration.\n\n/negationslash\n\n| Algorithm 3 Dijkstra Algorithm. | Algorithm 3 Dijkst",
+      "full_text": "## 3.2 Dijkstra Algorithm\n\nThe well-known Dijkstra (1959) algorithm can also be viewed as dynamic programming, since it is based on optimal substructure property, and also utilizes the overlapping of sub-problems. Unlike Viterbi, this algorithm does not require the structural property of acyclicity; instead, it requires the algebraic property of superiority of the semiring to ensure the correctness of best-first exploration.\n\n/negationslash\n\n| Algorithm 3 Dijkstra Algorithm. | Algorithm 3 Dijkst",
+      "url": "https://aclanthology.org/C08-5001/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Liang Huang"
+      ],
+      "venue": "Coling 2008: Advanced Dynamic Programming in Computational Linguistics: Theory, Algorithms and Applications - Tutorial notes",
+      "publication_date": "2008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "C08-5001",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "LLMAP: LLM-Assisted Multi-Objective Route Planning with User Preferences",
+      "snippet": "## C Further Analysis\n\n## C.1 Time Complexity Analysis\n\nFollowing Algorithm 2, we analyze the time complexity of our MSGS algorithm in detail. Let k = ∣ Y ∣ represent the number of node types, with each node type containing the average m = ∣ V ∣ ∣ Y ∣ nodes. First, enumerating all possible node type orders introduces up to k ! permutations. In addition, exploring subsets of these k node types involves up to 2 k subsets, each potentially requiring ( k -r ) ! permutations for further exploration.",
+      "full_text": "## C Further Analysis\n\n## C.1 Time Complexity Analysis\n\nFollowing Algorithm 2, we analyze the time complexity of our MSGS algorithm in detail. Let k = ∣ Y ∣ represent the number of node types, with each node type containing the average m = ∣ V ∣ ∣ Y ∣ nodes. First, enumerating all possible node type orders introduces up to k ! permutations. In addition, exploring subsets of these k node types involves up to 2 k subsets, each potentially requiring ( k -r ) ! permutations for further exploration.",
+      "url": "https://aclanthology.org/2025.findings-emnlp.416/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Liangqi Yuan",
+        "Dong-Jun Han",
+        "Christopher Brinton",
+        "Sabine Brunswicker"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.findings-emnlp.416",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Geo-mining: Discovery of Road and Transport Networks Using Directional Patterns",
+      "snippet": "## 4 Evaluation\n\nSince our problem definition differs significantly from available related work, it is not possible to make direct comparisons. We selected three different cases (in Nepal, Israel, Wales) where the obtained information can be reliably verified, and applied our framework on these settings. As a development set, we used the Russian rail network.\n\nWehave estimated the quality of our framework using several measures and observations. First, we calculated the precision and quantity of",
+      "full_text": "## 4 Evaluation\n\nSince our problem definition differs significantly from available related work, it is not possible to make direct comparisons. We selected three different cases (in Nepal, Israel, Wales) where the obtained information can be reliably verified, and applied our framework on these settings. As a development set, we used the Russian rail network.\n\nWehave estimated the quality of our framework using several measures and observations. First, we calculated the precision and quantity of",
+      "url": "https://aclanthology.org/D09-1028/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Dmitry Davidov",
+        "Ari Rappoport"
+      ],
+      "venue": "Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "D09-1028",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pretraining and Finetuning Language Models on Geospatial Networks for Accurate Address Matching",
+      "snippet": "## D Haversine Distance\n\nThe Haversine distance (Chopde and Nichat, 2013) is used to calculate the distance between two points on the surface of a sphere, given their latitudes and longitudes. This distance metric is particularly useful in navigation and geography because it accounts for the spherical shape of the Earth. Also known as great circle distance, this formula accurately computes the the shortest path over the Earth's surface, making it essential for navigation and geospatial analysis.",
+      "full_text": "## D Haversine Distance\n\nThe Haversine distance (Chopde and Nichat, 2013) is used to calculate the distance between two points on the surface of a sphere, given their latitudes and longitudes. This distance metric is particularly useful in navigation and geography because it accounts for the spherical shape of the Earth. Also known as great circle distance, this formula accurately computes the the shortest path over the Earth's surface, making it essential for navigation and geospatial analysis.",
+      "url": "https://aclanthology.org/2024.emnlp-industry.58/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Saket Maheshwary",
+        "Arpan Paul",
+        "Saurabh Sohoney"
+      ],
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.emnlp-industry.58",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Placing multi-modal, and multi-lingual Data in the Humanities Domain on the Map: the Mythotopia Geo-tagged Corpus",
+      "snippet": "## 7. Creating routes\n\nIn sightseeing scenarios, specifying a travel itinerary is essential for satisfying the travelers' preferences (e.g., means of transport) and restrictions (e.g., time limitations). However, even in cases of visiting only a few sites, the task of travel planning is challenging, since in most cases the travellers are not familiar with the road network and the local public transportation (Bast et al., 2016; Taylor, Lim, and Chan, 2018; Lopes, Coelho, and Santos, 2016; Tenemaz",
+      "full_text": "## 7. Creating routes\n\nIn sightseeing scenarios, specifying a travel itinerary is essential for satisfying the travelers' preferences (e.g., means of transport) and restrictions (e.g., time limitations). However, even in cases of visiting only a few sites, the task of travel planning is challenging, since in most cases the travellers are not familiar with the road network and the local public transportation (Bast et al., 2016; Taylor, Lim, and Chan, 2018; Lopes, Coelho, and Santos, 2016; Tenemaz",
+      "url": "https://aclanthology.org/2022.lrec-1.306/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Voula Giouli",
+        "Anna Vacalopoulou",
+        "Nikolaos Sidiropoulos",
+        "Christina Flouda",
+        "Athanasios Doupas",
+        "Giorgos Giannopoulos",
+        "Nikos Bikakis",
+        "Vassilis Kaffes",
+        "Gregory Stainhaouer"
+      ],
+      "venue": "Proceedings of the Thirteenth Language Resources and Evaluation Conference",
+      "publication_date": "2022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2022.lrec-1.306",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SpeedE: Euclidean Geometric Knowledge Graph Embedding Strikes Back",
+      "snippet": "## 6.3 Space and Time Efficiency\n\nThis section empirically analyzes SpeedE's space and time efficiency compared to SotA gKGEs.\n\nTime per Epoch. Following the methodology of Wang et al. (2021), Table 5 displays the training time per epoch of SpeedE and SotA gKGEs for WN18RR, FB15k-237, and YAGO3-10 with embedding dimensionality d = 32 , negative sampling size n = 500 , and batch size b = 500 . The times per epoch were recorded on a GeForce RTX 2080 Ti GPU of our internal cluster. The empirical re",
+      "full_text": "## 6.3 Space and Time Efficiency\n\nThis section empirically analyzes SpeedE's space and time efficiency compared to SotA gKGEs.\n\nTime per Epoch. Following the methodology of Wang et al. (2021), Table 5 displays the training time per epoch of SpeedE and SotA gKGEs for WN18RR, FB15k-237, and YAGO3-10 with embedding dimensionality d = 32 , negative sampling size n = 500 , and batch size b = 500 . The times per epoch were recorded on a GeForce RTX 2080 Ti GPU of our internal cluster. The empirical re",
+      "url": "https://aclanthology.org/2024.findings-naacl.6/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Aleksandar Pavlović",
+        "Emanuel Sallinger"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: NAACL 2024",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.findings-naacl.6",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fast Large-Scale Approximate Graph Construction for NLP",
+      "snippet": "For comparing query time among several methods, we evaluate over 447 words (Section 4.2). We report average timing results (averaged over 10 runs and 447 words) to find top 100 nearest neighbors for single query word. The results are shown in third column of Table 7. Comparing first and second rows show that LSH is 87 times faster than computing exact top100 (cosine similarity) nearest neighbors. Comparing second, third, fourth and fifth rows of the table demonstrate that IRP, PLEB and FAST-PL",
+      "full_text": "For comparing query time among several methods, we evaluate over 447 words (Section 4.2). We report average timing results (averaged over 10 runs and 447 words) to find top 100 nearest neighbors for single query word. The results are shown in third column of Table 7. Comparing first and second rows show that LSH is 87 times faster than computing exact top100 (cosine similarity) nearest neighbors. Comparing second, third, fourth and fifth rows of the table demonstrate that IRP, PLEB and FAST-PL",
+      "url": "https://aclanthology.org/D12-1098/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Amit Goyal",
+        "Hal Daumé III",
+        "Raul Guerra"
+      ],
+      "venue": "Proceedings of the 2012 Joint Conference on Empirical Methods in Natural Language Processing and Computational Natural Language Learning",
+      "publication_date": "2012",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "D12-1098",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "LLM-A*: Large Language Model Enhanced Incremental Heuristic Search on Path Planning",
+      "snippet": "## 4.4 Quantitative Analysis\n\nTable 1 presents a comparative analysis of three pathfinding methodologies: the classical A* algo- rithm, an LLM-only approach, and our proposed LLM-A* approach. The A* algorithm serves as the baseline, with an index value of 100 indicating performance equivalent to A*, as outlined in Section 4.3. The methodologies are evaluated on maps 50 × 30 of original map sizes.\n\nThe results demonstrate that LLM-A* significantly enhances both operation and storage efficiencies",
+      "full_text": "## 4.4 Quantitative Analysis\n\nTable 1 presents a comparative analysis of three pathfinding methodologies: the classical A* algo- rithm, an LLM-only approach, and our proposed LLM-A* approach. The A* algorithm serves as the baseline, with an index value of 100 indicating performance equivalent to A*, as outlined in Section 4.3. The methodologies are evaluated on maps 50 × 30 of original map sizes.\n\nThe results demonstrate that LLM-A* significantly enhances both operation and storage efficiencies",
+      "url": "https://aclanthology.org/2024.findings-emnlp.60/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Silin Meng",
+        "Yiwei Wang",
+        "Cheng-Fu Yang",
+        "Nanyun Peng",
+        "Kai-Wei Chang"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.findings-emnlp.60",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Acceleration of Shortest Path and Constrained Shortest Path Computation",
+      "snippet": "Acceleration of Shortest Path and Constrained Shortest Path Computation",
+      "full_text": null,
+      "url": "https://openalex.org/W1866249310",
+      "_adapter": "openalex",
+      "authors": [
+        "Ekkehard Köhler",
+        "Rolf H. Möhring",
+        "Heiko Schilling"
+      ],
+      "venue": "Lecture notes in computer science",
+      "publication_date": "2005",
+      "doi": "10.1007/11427186_13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path computation",
+        "constrained shortest path",
+        "graph preprocessing",
+        "Dijkstra's algorithm",
+        "goal-directed search",
+        "road network",
+        "railway network",
+        "directed graphs",
+        "search space reduction",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "In Transit to Constant Time Shortest-Path Queries in Road Networks",
+      "snippet": "When you drive to somewhere 'far away', you will leave your current location via one of only a few 'important' traffic junctions. Starting from this informal observation, we develop an algorithmic approach-transit node routingthat allows us to reduce quickest-path queries in road networks to a small number of table lookups. We present two implementations of this idea, one based on a simple grid data structure and one based on highway hierarchies. For the road map of the United States, our best query times improve over the best previously published figures by two orders of magnitude. Our result",
+      "full_text": "When you drive to somewhere 'far away', you will leave your current location via one of only a few 'important' traffic junctions. Starting from this informal observation, we develop an algorithmic approach-transit node routingthat allows us to reduce quickest-path queries in road networks to a small number of table lookups. We present two implementations of this idea, one based on a simple grid data structure and one based on highway hierarchies. For the road map of the United States, our best query times improve over the best previously published figures by two orders of magnitude. Our results exhibit various trade-offs between average query time (5 µs to 63 µs), preprocessing time (59 min to 1200 min), and storage overhead (21 bytes/node to 244 bytes/node).",
+      "url": "https://openalex.org/W1528485123",
+      "_adapter": "openalex",
+      "authors": [
+        "Holger Bast",
+        "Stefan Funke",
+        "Domagoj Matijević",
+        "Peter Sanders",
+        "Dominik Schultes"
+      ],
+      "venue": "Society for Industrial and Applied Mathematics eBooks",
+      "publication_date": "2007",
+      "doi": "10.1137/1.9781611972870.5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path queries",
+        "road network",
+        "grid data structures",
+        "preprocessing time",
+        "query response time",
+        "storage overhead",
+        "traffic junctions",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Data Management and Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest path speed up techniques : lower bounds and applications",
+      "snippet": "The widespread proliferation of portable hand held computing devices in the form of mobile phones, rivaling 6 year old desktop computers in raw computational power and outclassing them in terms of communication interfaces and interoperability, gave rise to a plethora of new geospatial applications and services. One of the many roles a modern mobile phone can provide, is the complete substitution of printed maps with added functionality as navigation aid, for self localization, or - with more semantic back-end information - complex routing queries all around the world. With the computer-based c",
+      "full_text": "The widespread proliferation of portable hand held computing devices in the form of mobile phones, rivaling 6 year old desktop computers in raw computational power and outclassing them in terms of communication interfaces and interoperability, gave rise to a plethora of new geospatial applications and services. One of the many roles a modern mobile phone can provide, is the complete substitution of printed maps with added functionality as navigation aid, for self localization, or - with more semantic back-end information - complex routing queries all around the world. With the computer-based compilation of the majority of the worlds' road networks, which are freely available to everyone in the form of OpenStreetMap, vast geospatial databases are to our disposal today. One of the most fundamental questions in such a network is to compute a shortest (or quickest) path between two designated points. This problem was solved by Dijkstra in 1959 in a provably optimal way, but his algorithm, although very elegant and simple in design, does not scale well on continent sized road graphs. Therefore a multitude of alternative approaches for the single-source-single-target shortest path problem and more complicated flavors were devised in the last decade. The motivation for highly efficient algorithms in this field is twofold. On the one hand they enable a real time user experience on a mobile phone, even for complex tasks, on the other hand these approaches scale well when a server back-end is employed, whose task is to server a large number of mobile agents. If used in combination these techniques enable us to compute different shortest path related problems in the order of ten milliseconds on the complete road network of Europe. This constitutes a speedup of more than three magnitudes compared to Dijkstra's approach. This work consists of three main parts, each addressing an exemplary problem in the field of geospatial application which are outlined in the following sections. - Transit Node Constructions Revisited In the first part we reconsider the concept of transit nodes as introduced by Bast et al. Transit nodes are an offline speed up technique which enables very fast point to point shortest path distance computations and are based on a precomputed point to point distance table of a small subsets of nodes - the transit nodes. For the first time we construct instance based lower bounds on the size of transit node sets by interpreting a LP formulation of the problem and its dual and, as a side product, we achieve considerably smaller access node sets which directly improve the query time for non-local queries. We devise an algorithm to construct transit node sets for this theoretic framework and verify their properties with a practical implementation. This result was also published as ''Transit Nodes - Lower Bounds and Refined Construction'' at the 14th Meeting on Algorithm Engineering and Experiments (ALENEX) in 2012. - Applications of speedup Techniques: Path Prediction In the second chapter of this work we work on the path prediction problem - given the path a mobile user has moved along in a road network up to the current moment, predict where the user will move along in the near future. In contrast to known solutions to this problem we will compute our prediction not only based on the geometry of the known path (using extrapolation) or directional information implied by the underlying road network but make explicit use of the structure of the space of shortest paths in the network. Our proposed path prediction algorithm is equally simple but yields extremely accurate predictions at a very low computational cost. This work was published as path of the paper ''Algorithms for Matching and Predicting Trajectories'' in the 13th Meeting on Algorithm Engineering and Experiments (ALENEX) at 2011. - Applications of speedup Techniques: Sequenced Route Queries The third and final chapter considers the problem of a sequenced route query - ",
+      "url": "https://openalex.org/W1959980943",
+      "_adapter": "openalex",
+      "authors": [
+        "Jochen Eisner"
+      ],
+      "venue": "OPUS Publication Server of the University of Stuttgart (University of Stuttgart)",
+      "publication_date": "2013",
+      "doi": "10.18419/opus-3244",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "shortest path algorithms",
+        "transit nodes",
+        "lower bounds",
+        "road network",
+        "linear programming formulation",
+        "access nodes",
+        "Dijkstra's algorithm",
+        "mobile phone navigation",
+        "OpenStreetMap",
+        "query time reduction",
+        "geospatial applications",
+        "shortest path tree",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Preprocessing Speed-Up Techniques Is Hard",
+      "snippet": "Preprocessing Speed-Up Techniques Is Hard",
+      "full_text": null,
+      "url": "https://openalex.org/W1594459318",
+      "_adapter": "openalex",
+      "authors": [
+        "Reinhard Bauer",
+        "Tobias Columbus",
+        "Bastian Katz",
+        "Marcus Krug",
+        "Dorothea Wagner"
+      ],
+      "venue": "Lecture notes in computer science",
+      "publication_date": "2010",
+      "doi": "10.1007/978-3-642-13073-1_32",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path",
+        "road network",
+        "NP-hardness",
+        "computational complexity",
+        "Complexity and Algorithms in Graphs",
+        "Computational Geometry and Mesh Generation",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Faster Batched Shortest Paths in Road Networks",
+      "snippet": "We study the problem of computing batched shortest paths in road networks efficiently. Our focus is on computing paths from a single source to multiple targets (one-to-many queries). We perform a comprehensive experimental comparison of several approaches, including new ones. We conclude that a new extension of PHAST (a recent one-to-all algorithm), called RPHAST, has the best performance in most cases, often by orders of magnitude. When used to compute distance tables (many-to-many queries), RPHAST often outperforms all previous approaches.",
+      "full_text": "We study the problem of computing batched shortest paths in road networks efficiently. Our focus is on computing paths from a single source to multiple targets (one-to-many queries). We perform a comprehensive experimental comparison of several approaches, including new ones. We conclude that a new extension of PHAST (a recent one-to-all algorithm), called RPHAST, has the best performance in most cases, often by orders of magnitude. When used to compute distance tables (many-to-many queries), RPHAST often outperforms all previous approaches.",
+      "url": "https://openalex.org/W2143072141",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Delling",
+        "Andrew V. Goldberg",
+        "Renato F. Werneck"
+      ],
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publication_date": "2011",
+      "doi": "10.4230/oasics.atmos.2011.52",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "road network",
+        "PHAST",
+        "distance tables",
+        "shortest path algorithms",
+        "single-source shortest path",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Data Management and Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest Paths in Road Networks: From Practice to Theory and Back",
+      "snippet": "We illustrate the use of the scientific method in algorithmics by surveying recent developments in route planning on road networks. Several speed-up techniques proposed in the past decade are intuitive, elegant, and very efficient in practice, but lacked a theoretical explanation of their observed performance. By introducing a formal definition of road networks, recent theoretical work closed this gap. It also predicted that a previously untested algorithm should be even faster, which was confirmed by a subsequent implementation.",
+      "full_text": "We illustrate the use of the scientific method in algorithmics by surveying recent developments in route planning on road networks. Several speed-up techniques proposed in the past decade are intuitive, elegant, and very efficient in practice, but lacked a theoretical explanation of their observed performance. By introducing a formal definition of road networks, recent theoretical work closed this gap. It also predicted that a previously untested algorithm should be even faster, which was confirmed by a subsequent implementation.",
+      "url": "https://openalex.org/W2086416434",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Delling",
+        "Andrew V. Goldberg",
+        "Renato F. Werneck"
+      ],
+      "venue": "it - Information Technology",
+      "publication_date": "2011",
+      "doi": "10.1524/itit.2011.0656",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path",
+        "road network",
+        "route planning",
+        "speed-up techniques",
+        "graph algorithms",
+        "algorithm performance prediction",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Computational Geometry and Mesh Generation"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Geometric Speed-Up Techniques for Finding Shortest Paths in Large Sparse Graphs",
+      "snippet": "Geometric Speed-Up Techniques for Finding Shortest Paths in Large Sparse Graphs",
+      "full_text": null,
+      "url": "https://openalex.org/W1561240874",
+      "_adapter": "openalex",
+      "authors": [
+        "Dorothea Wagner",
+        "Thomas Willhalm"
+      ],
+      "venue": "Lecture notes in computer science",
+      "publication_date": "2003",
+      "doi": "10.1007/978-3-540-39658-1_69",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "shortest path queries",
+        "Dijkstra's algorithm",
+        "sparse graphs",
+        "geometric data structures",
+        "graph layout",
+        "data preprocessing",
+        "traffic networks",
+        "search space reduction",
+        "Complexity and Algorithms in Graphs",
+        "Graph Theory and Algorithms",
+        "Computational Geometry and Mesh Generation"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "UniALT for regular language contrained shortest paths on a multi-modal transportation network",
+      "snippet": "Shortest paths on road networks can be efficiently calculated using Dijkstra's algorithm (D). In addition to roads, multi-modal transportation networks include public transportation, bicycle lanes, etc. For paths on this type of network, further constraints, e.g., preferences in using certain modes of transportation, may arise. The regular language constrained shortest path problem deals with this kind of problem. It uses a regular language to model the constraints. The problem can be solved efficiently by using a generalization of Dijkstra's algorithm (D_RegLC). In this paper we propose an ad",
+      "full_text": "Shortest paths on road networks can be efficiently calculated using Dijkstra's algorithm (D). In addition to roads, multi-modal transportation networks include public transportation, bicycle lanes, etc. For paths on this type of network, further constraints, e.g., preferences in using certain modes of transportation, may arise. The regular language constrained shortest path problem deals with this kind of problem. It uses a regular language to model the constraints. The problem can be solved efficiently by using a generalization of Dijkstra's algorithm (D_RegLC). In this paper we propose an adaption of the speed-up technique uniALT, in order to accelerate D_RegLC. We call our algorithm SDALT. We provide experimental results on a realistic multi-modal public transportation network including time-dependent cost functions on arcs. The experiments show that our algorithm performs well, with speed-ups of a factor 2 to 20.",
+      "url": "https://openalex.org/W2147095480",
+      "_adapter": "openalex",
+      "authors": [
+        "Dominik Kirchler",
+        "Leo Liberti",
+        "Thomas Pajor",
+        "Roberto Wolfler Calvo"
+      ],
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publication_date": "2011",
+      "doi": "10.4230/oasics.atmos.2011.64",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Dijkstra's algorithm",
+        "public transport",
+        "mode preference",
+        "shortest path algorithms",
+        "speed-up techniques",
+        "Complexity and Algorithms in Graphs",
+        "Transportation Planning and Optimization",
+        "Graph Theory and Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Distributed Solution for Efficient K Shortest Paths Computation Over Dynamic Road Networks",
+      "snippet": "The problem of identifying the k-shortest paths (KSPs for short) in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner (i.e",
+      "full_text": "The problem of identifying the k-shortest paths (KSPs for short) in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner (i.e., the $(i+1)\\text{th}$ shortest path is generated based on the $i\\text{th}$ shortest path), restricting their scalability and applicability in a distributed setting. We therefore propose KSP-DG, a distributed algorithm for identifying k-shortest paths in a dynamic graph. It is based on partitioning the entire graph into smaller subgraphs, and reduces the problem of determining KSPs into the computation of partial KSPs in relevant subgraphs, which can execute in parallel on a cluster of servers. A distributed two-level index called DTLP is developed to facilitate the efficient identification of relevant subgraphs. A salient feature of DTLP is that it indexes a set of virtual paths that are insensitive to varying traffic conditions in an efficient and compact fashion, leading to very low maintenance cost in dynamic road networks. This is the first treatment of the problem of processing KSP queries over dynamic road networks. Extensive experiments conducted on real road networks confirm the superiority of our proposal over baseline methods.",
+      "url": "https://ieeexplore.ieee.org/iel7/69/10549876/10378872.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "{'fullname': 'Ziqiang Yu'}",
+        "{'fullname': 'Xiaohui Yu', 'username': '~Xiaohui_Yu1'}",
+        "{'fullname': 'Nick Koudas'}",
+        "{'fullname': 'Yueting Chen', 'username': '~Yueting_Chen2'}",
+        "{'fullname': 'Yang Liu'}"
+      ],
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "publication_date": "1704",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "H7vKBgqaXb",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Point-to-point shortest paths on dynamic time-dependent road networks",
+      "snippet": "en The computation of point-to-point shortest paths on time-dependent road networks has many practical applications which are interesting from an industrial point of view. Typically, users are interested in the path leading to their destination which has the smallest travel time among all possible paths; it is natural to model the shortest paths problem on a time-dependent graph, where the arc weights are travel times that depend on the time of day at which the arc is traversed. We study both fully combinatorial methods and mathematical formulation based methods. From a combinatorial point of ",
+      "full_text": "en The computation of point-to-point shortest paths on time-dependent road networks has many practical applications which are interesting from an industrial point of view. Typically, users are interested in the path leading to their destination which has the smallest travel time among all possible paths; it is natural to model the shortest paths problem on a time-dependent graph, where the arc weights are travel times that depend on the time of day at which the arc is traversed. We study both fully combinatorial methods and mathematical formulation based methods. From a combinatorial point of view, if we impose some restrictions on the arc weights, the problem can be solved in polynomial time with the well known Dijkstra's algorithm. However, applying Dijkstra's algorithm on a graph with several millions of vertices and arcs, such as a continental road network, may require several seconds of CPU time. This is not acceptable for real-time industrial applications; therefore, the need for speedup techniques arises. Bidirectional search is a standard technique to speed up computations on static (i.e. non time-dependent) graphs; however, as the arrival time at the destination is unknown, the cost of time-dependent arcs around the target node cannot be evaluated, thus bidirectional search cannot be directly applied on time-dependent networks. We propose an algorithm based on an asymmetric bidirectional search, which allows the extension to the time-dependent case of hierarchical speedup techniques, well known for static graphs. Our method deals efficiently with dynamic scenarios where arcs weights can change, so that we can take into account real-time and forecast traffic information as soon as it becomes available. We achieve average query times for time-dependent shortest paths computations that were previously only possible on dynamic graphs with static arc costs. We discuss the integration of our algorithm with an existing real-world industrial application. For general arc weight functions, the problem is not polynomially solvable; we propose a mathematical programming formulation which is a Mixed-Integer Linear Program (MILP) if the time-dependent arc weights are linear or piecewise linear functions, whereas it is a Mixed-Integer Nonlinear Program (MINLP) if the arc weights are nonlinear functions. We study efficient algorithms for both classes of problems, and test them on benchmark instances taken from the literature, as well as shortest paths instances. We propose new branching strategies within the context of a Branch-and-Bound algorithm for MILPs. Computational experiments show that, by generating good branching decisions, we enumerate on average half the nodes enumerated by traditional strategies. Our approach is also competitive in terms of total computational time. Finally, we present a general-purpose heuristic for MINLPs based on Variable Neighbourhood Search, Local Branching, Sequential Quadratic Programming and Branch-and-Bound. Experiments show the reliability of our heuristic with respect to methods proposed in the literature.",
+      "url": "https://pastel.hal.science/pastel-00005275/document",
+      "_adapter": "openreview",
+      "authors": [
+        "Giacomo Nannicini"
+      ],
+      "venue": "undefined 2009",
+      "publication_date": "1230",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "SaUVUICNJl",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest paths on dynamic graphs",
+      "snippet": "Among the variants of the well-known shortest path problem, those that refer to dynamically changing graphs are theoretically interesting, as well as computationally challenging. Application-wise, there is an industrial need for computing point-to-point shortest paths on large-scale road networks whose arcs are weighted with a travelling time that depends on traffic conditions. We survey recent techniques for dynamic graph weights as well as dynamic graph topology.",
+      "full_text": "Among the variants of the well-known shortest path problem, those that refer to dynamically changing graphs are theoretically interesting, as well as computationally challenging. Application-wise, there is an industrial need for computing point-to-point shortest paths on large-scale road networks whose arcs are weighted with a travelling time that depends on traffic conditions. We survey recent techniques for dynamic graph weights as well as dynamic graph topology.",
+      "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1475-3995.2008.00649.x",
+      "_adapter": "openreview",
+      "authors": [
+        "Giacomo Nannicini",
+        "Leo Liberti"
+      ],
+      "venue": "Int. Trans. Oper. Res. 2008",
+      "publication_date": "1199",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "KGcobRmUzi",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficient Estimation of Time-Dependent Shortest Paths Based on Shortcuts",
+      "snippet": "The shortest path search in the road network in the road network is of great importance in various Intelligent Transportation Systems. However, the commonly used shortest path search algorithms, such as Dijkstra and A * algorithm, are time-consuming due to their complexity, which leads to their poor performance in large-scale road networks. Thus, a new optimization technology is required to solve the path search problem on large-scale road networks. In this paper, the temporal feature of the road network is considered for the shortest path search problem, which is closer to the road network of",
+      "full_text": "The shortest path search in the road network in the road network is of great importance in various Intelligent Transportation Systems. However, the commonly used shortest path search algorithms, such as Dijkstra and A * algorithm, are time-consuming due to their complexity, which leads to their poor performance in large-scale road networks. Thus, a new optimization technology is required to solve the path search problem on large-scale road networks. In this paper, the temporal feature of the road network is considered for the shortest path search problem, which is closer to the road network of the real world. And, an algorithm called Time-Dependent A* With Shortcuts (TDAWS) is proposed to estimate the time-dependent shortest paths. Concretely, the road network is pre-processed offline and partitioned into several regions based on clustering, which captures the spatial pattern of the road network. Then we construct shortcuts contain the shortest paths information to reduce search time and propose two mechanisms called Hop On Directionally (HOD) and Hop-Off Early (HOE) to avoid unnecessary detours. We constructed an extensive experimental study on a road network with real-world taxi trajectory data and compared our approach with existing techniques. The results demonstrated that the time cost of our method is more stable and achieves up to 17 times faster than the precise shortest path searching algorithm with an acceptable extra ratio (about 20%) on the path length.",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-95388-1_2.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Linbo Liao",
+        "Shipeng Yang",
+        "Yongxuan Lai",
+        "Wenhua Zeng",
+        "Fan Yang",
+        "Min Jiang"
+      ],
+      "venue": "ICA3PP (2) 2021",
+      "publication_date": "1609",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "AXwSxWTFkj",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Distributed Solution for Efficient K Shortest Paths Computation over Dynamic Road Networks",
+      "snippet": "The problem of identifying the k-shortest paths KSPs for short in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner, restr",
+      "full_text": "The problem of identifying the k-shortest paths KSPs for short in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner, restricting their scalability and applicability in a distributed setting. We therefore propose KSP-DG, a distributed algorithm for identifying k-shortest paths in a dynamic graph. It is based on partitioning the entire graph into smaller subgraphs, and reduces the problem of determining KSPs into the computation of partial KSPs in relevant subgraphs, which can execute in parallel on a cluster of servers. A distributed two-level index called DTLP is developed to facilitate the efficient identification of relevant subgraphs. A salient feature of DTLP is that it indexes a set of virtual paths that are insensitive to varying traffic conditions in an efficient and compact fashion, leading to very low maintenance cost in dynamic road networks. This is the first treatment of the problem of processing KSP queries over dynamic road networks. Extensive experiments conducted on real road networks confirm the superiority of our proposal over baseline methods.",
+      "url": "https://arxiv.org/pdf/2312.12687v1",
+      "_adapter": "openreview",
+      "authors": [
+        "Ziqiang Yu",
+        "Xiaohui Yu",
+        "Nick Koudas",
+        "Yueting Chen",
+        "Yang Liu"
+      ],
+      "venue": "CoRR 2023",
+      "publication_date": "1703",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "openreview_forum_id": "kjGAvEG7zE",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Accelerating Shortest Path Counting on Road Networks",
+      "snippet": "Counting the number of shortest paths between two query vertices on road networks has a wide range of applications and has recently drawn significant research attention. The state-of-the-art solution builds a tree-based index using the concept of tree decomposition. However, its performance deteriorates when the tree decomposition results in an unbalanced tree and may not perform well when the query vertices are close to each other. This paper aims to improve the efficiency of shortest path counting. We propose a novel indexing scheme that combines hub labeling with a balanced tree hierarchy. ",
+      "full_text": "Counting the number of shortest paths between two query vertices on road networks has a wide range of applications and has recently drawn significant research attention. The state-of-the-art solution builds a tree-based index using the concept of tree decomposition. However, its performance deteriorates when the tree decomposition results in an unbalanced tree and may not perform well when the query vertices are close to each other. This paper aims to improve the efficiency of shortest path counting. We propose a novel indexing scheme that combines hub labeling with a balanced tree hierarchy. This approach significantly reduces the number of visited labels compared to the state-of-the-art solution. Furthermore, we introduce several optimizations to enhance the efficiency of index construction and minimize its size. Extensive experiments conducted on real-world road networks demonstrate that our method achieves up to 4.1 times higher query efficiency and reduces the index size by a factor of 2.35 compared to the state-of-the-art solution.",
+      "url": "https://ieeexplore.ieee.org/iel8/11112833/11112834/11112845.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Zebin Chen",
+        "Kaiyu Chen",
+        "Dong Wen",
+        "Zhengyi Yang",
+        "Wentao Li",
+        "Ying Zhang"
+      ],
+      "venue": "ICDE 2025",
+      "publication_date": "1735",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "zS8PMugSU8",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploiting Graph Structure for Accelerating the Calculation of Shortest Paths in Wordnets",
+      "snippet": "## 2 Finding Paths In a Wordnet\n\nFigure 1: Schematic structure of a general graph. Example taken from Sedgewick (1990).\n\nhours for GermaNet, using a compiler-optimized C implementation on a machine equipped with two AMD Opteron processors. GermaNet, which contains 53,312 synsets 2 in its current release 5, is of moderate size, compared to the Princeton WordNet, which contains more than twice as many synsets. The execution time of 120 hours is acceptable if the wordnet does not change, and the sh",
+      "full_text": "## 2 Finding Paths In a Wordnet\n\nFigure 1: Schematic structure of a general graph. Example taken from Sedgewick (1990).\n\nhours for GermaNet, using a compiler-optimized C implementation on a machine equipped with two AMD Opteron processors. GermaNet, which contains 53,312 synsets 2 in its current release 5, is of moderate size, compared to the Princeton WordNet, which contains more than twice as many synsets. The execution time of 120 hours is acceptable if the wordnet does not change, and the sh",
+      "url": "https://aclanthology.org/C08-1126/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Holger Wunsch"
+      ],
+      "venue": "Proceedings of the 22nd International Conference on Computational Linguistics (Coling 2008)",
+      "publication_date": "2008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "C08-1126",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Sample-Efficient Human Evaluation of Large Language Models via Maximum Discrepancy Competition",
+      "snippet": "## GPT-4-Turbo Response:\n\nThe algorithm exists in many variants; Dijkstra's original variant found the shortest path between two nodes, but a more common variant fixes a single node as the ¨ source¨ node and finds shortest paths from the source to all other nodes in the graph, producing a shortest-path tree.\n\nDijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a graph, which may represent, for example, road networks. It was conceived by computer scientist Edsger",
+      "full_text": "## GPT-4-Turbo Response:\n\nThe algorithm exists in many variants; Dijkstra's original variant found the shortest path between two nodes, but a more common variant fixes a single node as the ¨ source¨ node and finds shortest paths from the source to all other nodes in the graph, producing a shortest-path tree.\n\nDijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a graph, which may represent, for example, road networks. It was conceived by computer scientist Edsger",
+      "url": "https://aclanthology.org/2025.acl-long.535/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Kehua Feng",
+        "Keyan Ding",
+        "Tan Hongzhi",
+        "Kede Ma",
+        "Zhihua Wang",
+        "Shuangquan Guo",
+        "Cheng Yuzhou",
+        "Ge Sun",
+        "Guozhou Zheng",
+        "Qiang Zhang",
+        "Huajun Chen"
+      ],
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.acl-long.535",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hierarchical Phrase-based Translation Representations",
+      "snippet": "## 2.4 Shortest Distance and Path Algorithms\n\nA shortest path in a PDA T is a balanced accepting path with minimal weight and the shortest distance in T is the weight of such a path. We show that when T has a bounded stack, shortest distance and shortest path can be computed in O ( | T | 3 log | T | ) time (assuming T has no negative weights) and O ( | T | 2 ) space.\n\nGiven a state s in T with at least one incoming open parenthesis transition, we denote by C s the set of states that can be reach",
+      "full_text": "## 2.4 Shortest Distance and Path Algorithms\n\nA shortest path in a PDA T is a balanced accepting path with minimal weight and the shortest distance in T is the weight of such a path. We show that when T has a bounded stack, shortest distance and shortest path can be computed in O ( | T | 3 log | T | ) time (assuming T has no negative weights) and O ( | T | 2 ) space.\n\nGiven a state s in T with at least one incoming open parenthesis transition, we denote by C s the set of states that can be reach",
+      "url": "https://aclanthology.org/D11-1127/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Gonzalo Iglesias",
+        "Cyril Allauzen",
+        "William Byrne",
+        "Adrià de Gispert",
+        "Michael Riley"
+      ],
+      "venue": "Proceedings of the 2011 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "D11-1127",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Learning to Exploit Structured Resources for Lexical Inference",
+      "snippet": "## Appendix A Efficient Path-Finding\n\nWe split the search to two phases: we first find all nodes along the shortest paths between x and y , and then reconstruct the actual paths. The first phase ignores edge types, inducing a simpler resource graph, which we represent as a sparse adjacency matrix and manipulate efficiently with matrix operations (Algorithm 1). Once the search space is limited to relevant nodes only, the second phase becomes trivial.\n\n## Algorithm 1 Find Relevant Nodes\n\n```\n1: fu",
+      "full_text": "## Appendix A Efficient Path-Finding\n\nWe split the search to two phases: we first find all nodes along the shortest paths between x and y , and then reconstruct the actual paths. The first phase ignores edge types, inducing a simpler resource graph, which we represent as a sparse adjacency matrix and manipulate efficiently with matrix operations (Algorithm 1). Once the search space is limited to relevant nodes only, the second phase becomes trivial.\n\n## Algorithm 1 Find Relevant Nodes\n\n```\n1: fu",
+      "url": "https://aclanthology.org/K15-1018/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Vered Shwartz",
+        "Omer Levy",
+        "Ido Dagan",
+        "Jacob Goldberger"
+      ],
+      "venue": "Proceedings of the Nineteenth Conference on Computational Natural Language Learning",
+      "publication_date": "2015",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "K15-1018",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Generalized Shortest-Paths Encoders for AMR-to-Text Generation",
+      "snippet": "## 4.1 Floyd-Warshall\n\nThe Floyd-Warshall algorithm solves the all-pairs shortest-paths problem in time O ( n 3 ) . It iteratively relaxes the shortest path between each vertex pair i and j by introducing a new potential intermediate vertex k ∈ [1 , n ] . The shortest pairwise distance using only vertex set { 1 . . . k } is written as d ( k ) ij . At each step k the following update is made:\n\n<!-- formula-not-decoded -->\n\nwhere A = ( a ij ) ∈ R { 0 , 1 } is the adjacency matrix.\n\nThough this pro",
+      "full_text": "## 4.1 Floyd-Warshall\n\nThe Floyd-Warshall algorithm solves the all-pairs shortest-paths problem in time O ( n 3 ) . It iteratively relaxes the shortest path between each vertex pair i and j by introducing a new potential intermediate vertex k ∈ [1 , n ] . The shortest pairwise distance using only vertex set { 1 . . . k } is written as d ( k ) ij . At each step k the following update is made:\n\n<!-- formula-not-decoded -->\n\nwhere A = ( a ij ) ∈ R { 0 , 1 } is the adjacency matrix.\n\nThough this pro",
+      "url": "https://aclanthology.org/2020.coling-main.181/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Lisa Jin",
+        "Daniel Gildea"
+      ],
+      "venue": "Proceedings of the 28th International Conference on Computational Linguistics",
+      "publication_date": "2020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2020.coling-main.181",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ranking and Semi-supervised Classification on Large Scale Graphs Using Map-Reduce",
+      "snippet": "## 3 Distance measures on graphs\n\nMost learning tasks on graphs require some notion of distance or similarity to be defined between the vertices of a graph. The most obvious measure of distance in a graph is the shortest path between the vertices, which is defined as the minimum number of intervening edges between two vertices. This is also known as the geodesic distance. To convert this distance measure to a similarity measure, we take the reciprocal of the shortest-path length. We refer to thi",
+      "full_text": "## 3 Distance measures on graphs\n\nMost learning tasks on graphs require some notion of distance or similarity to be defined between the vertices of a graph. The most obvious measure of distance in a graph is the shortest path between the vertices, which is defined as the minimum number of intervening edges between two vertices. This is also known as the geodesic distance. To convert this distance measure to a similarity measure, we take the reciprocal of the shortest-path length. We refer to thi",
+      "url": "https://aclanthology.org/W09-3209/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Delip Rao",
+        "David Yarowsky"
+      ],
+      "venue": "Proceedings of the 2009 Workshop on Graph-based Methods for Natural Language Processing (TextGraphs-4)",
+      "publication_date": "2009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "W09-3209",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Insights from Network Structure for Text Mining",
+      "snippet": "## 4.5 Path Lengths and Diameter\n\nNext, we describe the properties of the shortest paths between the semantic terms in the SCC. The distance between two nodes in the SCC is measured as the length of the shortest path connecting the terms. The direction of the edges between the terms is taken into consideration. The average distance is the average value of the shortest path lengths over all pairs of nodes in the SCC. The diameter of the SCC is calculated as the maximum distance over all pairs of",
+      "full_text": "## 4.5 Path Lengths and Diameter\n\nNext, we describe the properties of the shortest paths between the semantic terms in the SCC. The distance between two nodes in the SCC is measured as the length of the shortest path connecting the terms. The direction of the edges between the terms is taken into consideration. The average distance is the average value of the shortest path lengths over all pairs of nodes in the SCC. The diameter of the SCC is calculated as the maximum distance over all pairs of",
+      "url": "https://aclanthology.org/P11-1162/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Zornitsa Kozareva",
+        "Eduard Hovy"
+      ],
+      "venue": "Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies",
+      "publication_date": "2011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "P11-1162",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "KnowNet: Building a Large Net of Knowledge from the Web",
+      "snippet": "## Algorithm 1 SSI-Dijkstra Algorithm\n\n/negationslash\n\n```\nSSI (T: list of terms) for each { t ∈ T } do I [ t ] = ∅ if t is monosemous then I [ t ] := the only sense of t else P := P ∪ { t } end if end for repeat P ′ := P for each { t ∈ P } do BestSense := ∅ MaxValue := 0 for each { sense s of t } do W [ s ] := 0 N [ s ] := 0 for each { sense s ′ ∈ I } do w := DijsktraShortestPath ( s, s ′ ) if w > 0 then W [ s ] := W [ s ] + (1 /w ) N [ s ] := N [ s ] + 1 end if end for if N [ s ] > 0 then NewV",
+      "full_text": "## Algorithm 1 SSI-Dijkstra Algorithm\n\n/negationslash\n\n```\nSSI (T: list of terms) for each { t ∈ T } do I [ t ] = ∅ if t is monosemous then I [ t ] := the only sense of t else P := P ∪ { t } end if end for repeat P ′ := P for each { t ∈ P } do BestSense := ∅ MaxValue := 0 for each { sense s of t } do W [ s ] := 0 N [ s ] := 0 for each { sense s ′ ∈ I } do w := DijsktraShortestPath ( s, s ′ ) if w > 0 then W [ s ] := W [ s ] + (1 /w ) N [ s ] := N [ s ] + 1 end if end for if N [ s ] > 0 then NewV",
+      "url": "https://aclanthology.org/C08-1021/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Montse Cuadros",
+        "German Rigau"
+      ],
+      "venue": "Proceedings of the 22nd International Conference on Computational Linguistics (Coling 2008)",
+      "publication_date": "2008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "C08-1021",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Extended Shortest Path Problem - Generalized Dijkstra-Moore and Bellman-Ford Algorithms",
+      "snippet": "Extended Shortest Path Problem - Generalized Dijkstra-Moore and Bellman-Ford Algorithms",
+      "full_text": null,
+      "url": "https://doi.org/10.5220/0006145303060313",
+      "_adapter": "crossref",
+      "authors": [
+        "Maher Helaoui"
+      ],
+      "venue": "Proceedings of the 6th International Conference on Operations Research and Enterprise Systems",
+      "publication_date": "2017",
+      "doi": "10.5220/0006145303060313",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest Path Algorithms: An Evaluation Using Real Road Networks",
+      "snippet": "The classic problem of finding the shortest path over a network has been the target of many research efforts over the years. These research efforts have resulted in a number of different algorithms and a considerable amount of empirical findings with respect to performance. Unfortunately, prior research does not provide a clear direction for choosing an algorithm when one faces the problem of computing shortest paths on real road networks. Most of the computational testing on shortest path algorithms has been based on randomly generated networks, which may not have the characteristics of real ",
+      "full_text": "The classic problem of finding the shortest path over a network has been the target of many research efforts over the years. These research efforts have resulted in a number of different algorithms and a considerable amount of empirical findings with respect to performance. Unfortunately, prior research does not provide a clear direction for choosing an algorithm when one faces the problem of computing shortest paths on real road networks. Most of the computational testing on shortest path algorithms has been based on randomly generated networks, which may not have the characteristics of real road networks. In this paper, we provide an objective evaluation of 15 shortest path algorithms using a variety of real road networks. Based on the evaluation, a set of recommended algorithms for computing shortest paths on real road networks is identified. This evaluation should be particularly useful to researchers and practitioners in operations research, management science, transportation, and Geographic Information Systems.",
+      "url": "https://doi.org/10.1287/trsc.32.1.65",
+      "_adapter": "crossref",
+      "authors": [
+        "F. Benjamin Zhan",
+        "Charles E. Noon"
+      ],
+      "venue": "Transportation Science",
+      "publication_date": "1998",
+      "doi": "10.1287/trsc.32.1.65",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trafforithm - A Traffic-aware Shortest Path Algorithm in Real Road Networks with Traffic Influence Factors",
+      "snippet": "Trafforithm - A Traffic-aware Shortest Path Algorithm in Real Road Networks with Traffic Influence Factors",
+      "full_text": null,
+      "url": "https://doi.org/10.5220/0005350701050112",
+      "_adapter": "crossref",
+      "authors": [
+        "Lin Qi",
+        "Markus Schneider"
+      ],
+      "venue": "Proceedings of the 1st International Conference on Geographical Information Systems Theory, Applications and Management",
+      "publication_date": "2015",
+      "doi": "10.5220/0005350701050112",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Faster Algorithms for Mining Shortest-Path Distances from Massive Time-Evolving Graphs",
+      "snippet": "Computing shortest-path distances is a fundamental primitive in the context of graph data mining, since this kind of information is essential in a broad range of prominent applications, which include social network analysis, data routing, web search optimization, database design and route planning. Standard algorithms for shortest paths (e.g., Dijkstra’s) do not scale well with the graph size, as they take more than a second or huge memory overheads to answer a single query on the distance for large-scale graph datasets. Hence, they are not suited to mine distances from big graphs, which are b",
+      "full_text": "Computing shortest-path distances is a fundamental primitive in the context of graph data mining, since this kind of information is essential in a broad range of prominent applications, which include social network analysis, data routing, web search optimization, database design and route planning. Standard algorithms for shortest paths (e.g., Dijkstra’s) do not scale well with the graph size, as they take more than a second or huge memory overheads to answer a single query on the distance for large-scale graph datasets. Hence, they are not suited to mine distances from big graphs, which are becoming the norm in most modern application contexts. Therefore, to achieve faster query answering, smarter and more scalable methods have been designed, the most effective of them based on precomputing and querying a compact representation of the transitive closure of the input graph, called the 2-hop-cover labeling. To use such approaches in realistic time-evolving scenarios, when the managed graph undergoes topological modifications over time, specific dynamic algorithms, carefully updating the labeling as the graph evolves, have been introduced. In fact, recomputing from scratch the 2-hop-cover structure every time the graph changes is not an option, as it induces unsustainable time overheads. While the state-of-the-art dynamic algorithm to update a 2-hop-cover labeling against incremental modifications (insertions of arcs/vertices, arc weights decreases) offers very fast update times, the only known solution for decremental modifications (deletions of arcs/vertices, arc weights increases) is still far from being considered practical, as it requires up to tens of seconds of processing per update in several prominent classes of real-world inputs, as experimentation shows. In this paper, we introduce a new dynamic algorithm to update 2-hop-cover labelings against decremental changes. We prove its correctness, formally analyze its worst-case performance, and assess its effectiveness through an experimental evaluation employing both real-world and synthetic inputs. Our results show that it improves, by up to several orders of magnitude, upon average update times of the only existing decremental algorithm, thus representing a step forward towards real-time distance mining in general, massive time-evolving graphs.",
+      "url": "https://doi.org/10.3390/a13080191",
+      "_adapter": "crossref",
+      "authors": [
+        "Mattia D’Emidio"
+      ],
+      "venue": "Algorithms",
+      "publication_date": "2020",
+      "doi": "10.3390/a13080191",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "DIJKSTRA-BASED ALGORITHMS FOR THE SHORTEST PATH PROBLEM WITH EDGES OF NEGATIVE LENGTH",
+      "snippet": "DIJKSTRA-BASED ALGORITHMS FOR THE SHORTEST PATH PROBLEM WITH EDGES OF NEGATIVE LENGTH",
+      "full_text": null,
+      "url": "https://doi.org/10.15807/jorsj.56.137",
+      "_adapter": "crossref",
+      "authors": [
+        "Akira Nakayama",
+        "Tsutomu Anazawa"
+      ],
+      "venue": "Journal of the Operations Research Society of Japan",
+      "publication_date": "2013",
+      "doi": "10.15807/jorsj.56.137",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Faster parametric shortest path and minimum‐balance algorithms",
+      "snippet": "Abstract We use Fibonacci heaps to improve a parametric shortest path algorithm of Karp and Orlin, and we combine our algorithm and the method of Schneider and Schneider's minimum‐balance algorithm to obtain a faster minimum‐balance algorithm. For a graph with n vertices and m edges, our parametric shortest path algorithm and our minimum‐balance algorithm both run in O ( nm + n 2 log n ) time, improved from O ( nm log n ) for the parametric shortest path algorithm of Karp and Orlin and O ( n 2 m ) for the minimum‐balance algorithm of Schneider and Schneider. An important application of the par",
+      "full_text": "Abstract We use Fibonacci heaps to improve a parametric shortest path algorithm of Karp and Orlin, and we combine our algorithm and the method of Schneider and Schneider's minimum‐balance algorithm to obtain a faster minimum‐balance algorithm. For a graph with n vertices and m edges, our parametric shortest path algorithm and our minimum‐balance algorithm both run in O ( nm + n 2 log n ) time, improved from O ( nm log n ) for the parametric shortest path algorithm of Karp and Orlin and O ( n 2 m ) for the minimum‐balance algorithm of Schneider and Schneider. An important application of the parametric shortest path algorithm is in finding a minimum mean cycle. Experiments on random graphs suggest that the expected time for finding a minimum mean cycle with our algorithm is O ( n log n + m ).",
+      "url": "https://doi.org/10.1002/net.3230210206",
+      "_adapter": "crossref",
+      "authors": [
+        "Neal E. Young",
+        "Robert E. Tarjant",
+        "James B. Orlin"
+      ],
+      "venue": "Networks",
+      "publication_date": "1991",
+      "doi": "10.1002/net.3230210206",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Much Do Aging Runners Really Slow Down? Maybe Less Than You Think",
+      "snippet": "How Much Do Aging Runners Really Slow Down? Maybe Less Than You Think",
+      "full_text": null,
+      "url": "https://doi.org/10.1287/orms.2018.12.20",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "ORMS News Group",
+      "publication_date": "2018",
+      "doi": "10.1287/orms.2018.12.20",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How much weight do you actually need to lose? It might be a lot less than you think",
+      "snippet": "How much weight do you actually need to lose? It might be a lot less than you think",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.e5nr6ywna",
+      "_adapter": "crossref",
+      "authors": [
+        "Nick Fuller"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.e5nr6ywna",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest-path percolation and structural robustness of quantum internet networks",
+      "snippet": "We study shortest-path percolation on spatial networks that model the quantum internet based on optical fibers. In this process, the removal of paths describes the consumption of the entangled links used for communication. We compare finite and unrestricted path-length bounds for networks whose average degree either increases with system size or remains approximately constant. We show that networks become more robust as the average degree increases, whereas networks with approximately constant average degree exhibit a data collapse for the fixed finite bounds considered. Using Monte Carlo samp",
+      "full_text": "We study shortest-path percolation on spatial networks that model the quantum internet based on optical fibers. In this process, the removal of paths describes the consumption of the entangled links used for communication. We compare finite and unrestricted path-length bounds for networks whose average degree either increases with system size or remains approximately constant. We show that networks become more robust as the average degree increases, whereas networks with approximately constant average degree exhibit a data collapse for the fixed finite bounds considered. Using Monte Carlo sampling of the shortest-path-length distribution, we estimate an equivalent path cost, a finite bound that approximately reproduces the degradation of the network in the unrestricted case. For networks with fixed average degree, this cost grows approximately as the square root of the number of nodes. Increasing the bound beyond this value requires additional computation time without appreciably changing the percolation dynamics. As a complementary result, for Erdős-Rényi random networks, we find an empirical relation between the initial average degree and the approximately common crossing point of the percolation curves for different path-length bounds.",
+      "url": "https://arxiv.org/abs/2611.21855v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Victor H. F. Francheto",
+        "Thomas Peron"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.21855v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Constrained Shortest Path Scheme for Virtual Network Service Management",
+      "snippet": "Virtual network services that span multiple data centers are important to support emerging data-intensive applications in fields such as bioinformatics and retail analytics. Successful virtual network service composition and maintenance requires flexible and scalable 'constrained shortest path management' both in the management plane for virtual network embedding (VNE) or network function virtualization service chaining (NFV-SC), as well as in the data plane for traffic engineering (TE). In this paper, we show analytically and empirically that leveraging constrained shortest paths within recen",
+      "full_text": "Virtual network services that span multiple data centers are important to support emerging data-intensive applications in fields such as bioinformatics and retail analytics. Successful virtual network service composition and maintenance requires flexible and scalable 'constrained shortest path management' both in the management plane for virtual network embedding (VNE) or network function virtualization service chaining (NFV-SC), as well as in the data plane for traffic engineering (TE). In this paper, we show analytically and empirically that leveraging constrained shortest paths within recent VNE, NFV-SC and TE algorithms can lead to network utilization gains (of up to 50%) and higher energy efficiency. The management of complex VNE, NFV-SC and TE algorithms can be, however, intractable for large scale substrate networks due to the NP-hardness of the constrained shortest path problem. To address such scalability challenges, we propose a novel, exact constrained shortest path algorithm viz., 'Neighborhoods Method' (NM). Our NM uses novel search space reduction techniques and has a theoretical quadratic speed-up making it practically faster (by an order of magnitude) than recent branch-and-bound exhaustive search solutions. Finally, we detail our NM-based SDN controller implementation in a real-world testbed to further validate practical NM benefits for virtual network services.",
+      "url": "https://arxiv.org/abs/1808.03031v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dmitrii Chemodanov",
+        "Flavio Esposito",
+        "Prasad Calyam",
+        "Andrei Sukhov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-08-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1808.03031v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cellular Automata Applications in Shortest Path Problem",
+      "snippet": "Cellular Automata (CAs) are computational models that can capture the essential features of systems in which global behavior emerges from the collective effect of simple components, which interact locally. During the last decades, CAs have been extensively used for mimicking several natural processes and systems to find fine solutions in many complex hard to solve computer science and engineering problems. Among them, the shortest path problem is one of the most pronounced and highly studied problems that scientists have been trying to tackle by using a plethora of methodologies and even uncon",
+      "full_text": "Cellular Automata (CAs) are computational models that can capture the essential features of systems in which global behavior emerges from the collective effect of simple components, which interact locally. During the last decades, CAs have been extensively used for mimicking several natural processes and systems to find fine solutions in many complex hard to solve computer science and engineering problems. Among them, the shortest path problem is one of the most pronounced and highly studied problems that scientists have been trying to tackle by using a plethora of methodologies and even unconventional approaches. The proposed solutions are mainly justified by their ability to provide a correct solution in a better time complexity than the renowned Dijkstra's algorithm. Although there is a wide variety regarding the algorithmic complexity of the algorithms suggested, spanning from simplistic graph traversal algorithms to complex nature inspired and bio-mimicking algorithms, in this chapter we focus on the successful application of CAs to shortest path problem as found in various diverse disciplines like computer science, swarm robotics, computer networks, decision science and biomimicking of biological organisms' behaviour. In particular, an introduction on the first CA-based algorithm tackling the shortest path problem is provided in detail. After the short presentation of shortest path algorithms arriving from the relaxization of the CAs principles, the application of the CA-based shortest path definition on the coordinated motion of swarm robotics is also introduced. Moreover, the CA based application of shortest path finding in computer networks is presented in brief. Finally, a CA that models exactly the behavior of a biological organism, namely the Physarum's behavior, finding the minimum-length path between two points in a labyrinth is given.",
+      "url": "https://arxiv.org/abs/1712.05202v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michail-Antisthenis I. Tsompanas",
+        "Nikolaos I. Dourvas",
+        "Konstantinos Ioannidis",
+        "Georgios Ch. Sirakoulis",
+        "Rolf Hoffmann",
+        "Andrew Adamatzky"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-12-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1712.05202v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A parallel algorithm for the constrained shortest path problem on lattice graphs",
+      "snippet": "The edges of a graph are assigned weights and passage times which are assumed to be positive integers. We present a parallel algorithm for finding the shortest path whose total weight is smaller than a pre-determined value. In each step the processing elements are not analyzing the entire graph. Instead they are focusing on a subset of vertices called {\\em active vertices}. The set of active vertices at time $t$ is related to the boundary of the ball $B_t$ of radius $t$ in the first passage percolation metric. Although it is believed that the number of active vertices is an order of magnitude ",
+      "full_text": "The edges of a graph are assigned weights and passage times which are assumed to be positive integers. We present a parallel algorithm for finding the shortest path whose total weight is smaller than a pre-determined value. In each step the processing elements are not analyzing the entire graph. Instead they are focusing on a subset of vertices called {\\em active vertices}. The set of active vertices at time $t$ is related to the boundary of the ball $B_t$ of radius $t$ in the first passage percolation metric. Although it is believed that the number of active vertices is an order of magnitude smaller than the size of the graph, we prove that this need not be the case with an example of a graph for which the active vertices form a large fractal. We analyze an OpenCL implementation of the algorithm on GPU for cubes in $\\mathbb Z^d$.",
+      "url": "https://arxiv.org/abs/1511.06441v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ivan Matic"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-11-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1511.06441v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Empirical Evaluation of BMSSP and Dijkstra's Algorithm for the Lightning Network",
+      "snippet": "Efficient routing is critical for payment channel networks (PCNs) such as the Lightning Network (LN), where shortest-path computations are commonly performed using Dijkstra-based algorithms. Recent theoretical work introduced the Bounded Multi-Source Shortest Path (BMSSP) algorithm, which achieves an asymptotically faster running time than Dijkstra's algorithm on sparse directed graphs. This paper presents an empirical evaluation of BMSSP on real-world LN topology snapshots and compares its performance with a standard Dijkstra implementation written in Rust. Across five LN snapshots and 100 ra",
+      "full_text": "Efficient routing is critical for payment channel networks (PCNs) such as the Lightning Network (LN), where shortest-path computations are commonly performed using Dijkstra-based algorithms. Recent theoretical work introduced the Bounded Multi-Source Shortest Path (BMSSP) algorithm, which achieves an asymptotically faster running time than Dijkstra's algorithm on sparse directed graphs. This paper presents an empirical evaluation of BMSSP on real-world LN topology snapshots and compares its performance with a standard Dijkstra implementation written in Rust. Across five LN snapshots and 100 randomized source-node trials per snapshot, BMSSP consistently exhibited higher runtimes than Dijkstra's algorithm, with statistically significant differences observed in all evaluated datasets. These findings indicate that, for current LN graph sizes and the implementations studied, BMSSP does not provide practical runtime advantages despite its stronger asymptotic guarantees. Rather than demonstrating a routing acceleration technique, this work contributes an LN-specific empirical case study of a recently proposed shortest-path algorithm and highlights the gap between theoretical complexity improvements and practical performance on contemporary payment-channel-network topologies.",
+      "url": "https://arxiv.org/abs/2509.13448v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Danila Valko",
+        "Rohan Paranjpe",
+        "Jorge Marx Gómez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.13448v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "When the path is never shortest: a reality check on shortest path biocomputation",
+      "snippet": "Shortest path problems are a touchstone for evaluating the computing performance and functional range of novel computing substrates. Much has been published in recent years regarding the use of biocomputers to solve minimal path problems such as route optimisation and labyrinth navigation, but their outputs are typically difficult to reproduce and somewhat abstract in nature, suggesting that both experimental design and analysis in the field require standardising. This chapter details laboratory experimental data which probe the path finding process in two single-celled protistic model organis",
+      "full_text": "Shortest path problems are a touchstone for evaluating the computing performance and functional range of novel computing substrates. Much has been published in recent years regarding the use of biocomputers to solve minimal path problems such as route optimisation and labyrinth navigation, but their outputs are typically difficult to reproduce and somewhat abstract in nature, suggesting that both experimental design and analysis in the field require standardising. This chapter details laboratory experimental data which probe the path finding process in two single-celled protistic model organisms, Physarum polycephalum and Paramecium caudatum, comprising a shortest path problem and labyrinth navigation, respectively. The results presented illustrate several of the key difficulties that are encountered in categorising biological behaviours in the language of computing, including biological variability, non-halting operations and adverse reactions to experimental stimuli. It is concluded that neither organism examined are able to efficiently or reproducibly solve shortest path problems in the specific experimental conditions that were tested. Data presented are contextualised with biological theory and design principles for maximising the usefulness of experimental biocomputer prototypes.",
+      "url": "https://arxiv.org/abs/1712.03139v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Richard Mayne"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-12-08",
+      "doi": "10.1007/978-3-319-77510-4_14",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1712.03139v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fast Exact Shortest Path and Distance Queries on Road Networks with Parametrized Costs",
+      "snippet": "We study a scenario for route planning in road networks, where the objective to be optimized may change between every shortest path query. Since this invalidates many of the known speedup techniques for road networks that are based on preprocessing of shortest path structures, we investigate optimizations exploiting solely the topological structure of networks. We experimentally evaluate our technique on a large set of real-world road networks of various data sources. With lightweight preprocessing our technique answers long-distance queries across continental networks significantly faster tha",
+      "full_text": "We study a scenario for route planning in road networks, where the objective to be optimized may change between every shortest path query. Since this invalidates many of the known speedup techniques for road networks that are based on preprocessing of shortest path structures, we investigate optimizations exploiting solely the topological structure of networks. We experimentally evaluate our technique on a large set of real-world road networks of various data sources. With lightweight preprocessing our technique answers long-distance queries across continental networks significantly faster than previous approaches towards the same problem formulation.",
+      "url": "https://arxiv.org/abs/1509.03165v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Julian Dibbelt",
+        "Ben Strasser",
+        "Dorothea Wagner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-09-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.03165v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability",
+      "snippet": "Safety-critical real-time systems must satisfy multiple dependability requirements, notably time predictability and security. In such systems, tasks must complete within bounded and known execution times, typically characterised through Worst-Case Execution Time (WCET) analysis. At the same time, DRAM-based platforms are increasingly sensitive to the RowHammer read-disturbance security vulnerability, which has motivated the development of numerous hardware and software countermeasures in both academia and industry. However, the impact of these defences is generally evaluated in terms of averag",
+      "full_text": "Safety-critical real-time systems must satisfy multiple dependability requirements, notably time predictability and security. In such systems, tasks must complete within bounded and known execution times, typically characterised through Worst-Case Execution Time (WCET) analysis. At the same time, DRAM-based platforms are increasingly sensitive to the RowHammer read-disturbance security vulnerability, which has motivated the development of numerous hardware and software countermeasures in both academia and industry. However, the impact of these defences is generally evaluated in terms of average-case performance, a metric that is insufficient for safetycritical real-time systems, where worst-case behaviour is the primary concern. In this paper, we study the impact of RowHammer countermeasures based on hardware counters on the timing behaviour of real-time systems. We use a Per-Row-Activation-Counter (PRAC) countermeasure as a case study, standardised for recent DDR5 memories, and show that it can introduce significant timing variations. Based on this observation, we introduce JENGA, an attack in which an attacker-controlled task manipulates the internal state of the RowHammer countermeasure mechanism to increase the execution time of a victim real-time task beyond its expected WCET. We implement JENGA in a gem5 and Ramulator 2.0 simulation environment and evaluate its impact on TACLeBench workloads. We show that such an attack can delay tasks up to 200% of their WCET, making the initial timesafety assumptions unsafe. To address this issue, we derive a safe analytical bound that accounts for mitigation-induced delays in WCET analysis for DRAM systems protected by hardware countermeasures, such as PRAC-N.",
+      "url": "https://arxiv.org/abs/2609.01077v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Valentin Abgrall",
+        "Marcello Traiola",
+        "Ruben Salvador",
+        "Maria Méndez Real",
+        "Alessandro Palumbo",
+        "Angeliki Kritikakou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.01077v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Towards effective use of constrained shortest paths in road networks",
+      "snippet": "Towards effective use of constrained shortest paths in road networks",
+      "full_text": null,
+      "url": "https://doi.org/10.14711/thesis-991013340353903412",
+      "_adapter": "crossref",
+      "authors": [
+        "Libin Wang"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.14711/thesis-991013340353903412",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Improved Shortest Path Algorithm for Computing One-to-One Shortest Paths on Road Networks",
+      "snippet": "An Improved Shortest Path Algorithm for Computing One-to-One Shortest Paths on Road Networks",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/icise.2009.279",
+      "_adapter": "crossref",
+      "authors": [
+        "JinFu Leng",
+        "Wen Zeng"
+      ],
+      "venue": "2009 First International Conference on Information Science and Engineering",
+      "publication_date": "2009",
+      "doi": "10.1109/icise.2009.279",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An efficient method to compute shortest paths in real road network",
+      "snippet": "An efficient method to compute shortest paths in real road network",
+      "full_text": null,
+      "url": "https://doi.org/10.14711/thesis-b921745",
+      "_adapter": "crossref",
+      "authors": [
+        "Lijuan Chen"
+      ],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.14711/thesis-b921745",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Speed-Up Techniques for Shortest-Path Computations",
+      "snippet": "Speed-Up Techniques for Shortest-Path Computations",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-540-70918-3_3",
+      "_adapter": "crossref",
+      "authors": [
+        "Dorothea Wagner",
+        "Thomas Willhalm"
+      ],
+      "venue": "Lecture Notes in Computer Science",
+      "publication_date": "2007",
+      "doi": "10.1007/978-3-540-70918-3_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inapproximability results for the inverse shortest paths problem with integer lengths and unique shortest paths",
+      "snippet": "Abstract We study the complexity of two inverse shortest paths (ISP) problems with integer arc lengths and the requirement for uniquely determined shortest paths. Given a collection of paths in a directed graph D = ( V , A ), the task is to find positive integer arc lengths such that the given paths are uniquely determined shortest paths between their respective terminals. In the first problem we seek for arc lengths that minimize the length of the longest of the prescribed paths. In the second problem, the length of the longest arc is to be minimized. We show that it is 𝒩 𝒫 ‐hard to approxima",
+      "full_text": "Abstract We study the complexity of two inverse shortest paths (ISP) problems with integer arc lengths and the requirement for uniquely determined shortest paths. Given a collection of paths in a directed graph D = ( V , A ), the task is to find positive integer arc lengths such that the given paths are uniquely determined shortest paths between their respective terminals. In the first problem we seek for arc lengths that minimize the length of the longest of the prescribed paths. In the second problem, the length of the longest arc is to be minimized. We show that it is 𝒩 𝒫 ‐hard to approximate the minimal longest path length within a factor less than 8/7 or the minimal longest arc length within a factor less than 9/8. This answers the (previously) open question whether these problems are 𝒩 𝒫 ‐hard or not. We also present a simple algorithm that achieves an 𝒪 (∣ V ∣)‐approximation guarantee for both variants. Both ISP problems arise in the planning of telecommunication networks with shortest path routing protocols. Our results imply that it is 𝒩 𝒫 ‐hard to decide whether a given path set can be realized with a real shortest path routing protocol such as OSPF, IS‐IS, or RIP. © 2007 Wiley Periodicals, Inc. NETWORKS, Vol. 50(1), 29–36 2007",
+      "url": "https://doi.org/10.1002/net.20163",
+      "_adapter": "crossref",
+      "authors": [
+        "Andreas Bley"
+      ],
+      "venue": "Networks",
+      "publication_date": "2007",
+      "doi": "10.1002/net.20163",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Point-to-point shortest paths on dynamic time-dependent road networks",
+      "snippet": "Point-to-point shortest paths on dynamic time-dependent road networks",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s10288-010-0121-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Giacomo Nannicini"
+      ],
+      "venue": "4OR",
+      "publication_date": "2010",
+      "doi": "10.1007/s10288-010-0121-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Sketch-based Algorithms for Approximate Shortest Paths in Road Networks",
+      "snippet": "Sketch-based Algorithms for Approximate Shortest Paths in Road Networks",
+      "full_text": null,
+      "url": "https://doi.org/10.1145/3442381.3450083",
+      "_adapter": "crossref",
+      "authors": [
+        "Gaurav Aggarwal",
+        "Sreenivas Gollapudi",
+        "Raghavender",
+        "Ali Kemal Sinop"
+      ],
+      "venue": "Proceedings of the Web Conference 2021",
+      "publication_date": "2021",
+      "doi": "10.1145/3442381.3450083",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest Paths in Microseconds",
+      "snippet": "Computing shortest paths is a fundamental primitive for several social network applications including socially-sensitive ranking, location-aware search, social auctions and social network privacy. Since these applications compute paths in response to a user query, the goal is to minimize latency while maintaining feasible memory requirements. We present ASAP, a system that achieves this goal by exploiting the structure of social networks. ASAP preprocesses a given network to compute and store a partial shortest path tree (PSPT) for each node. The PSPTs have the property that for any two nodes,",
+      "full_text": "Computing shortest paths is a fundamental primitive for several social network applications including socially-sensitive ranking, location-aware search, social auctions and social network privacy. Since these applications compute paths in response to a user query, the goal is to minimize latency while maintaining feasible memory requirements. We present ASAP, a system that achieves this goal by exploiting the structure of social networks. ASAP preprocesses a given network to compute and store a partial shortest path tree (PSPT) for each node. The PSPTs have the property that for any two nodes, each edge along the shortest path is with high probability contained in the PSPT of at least one of the nodes. We show that the structure of social networks enable the PSPT of each node to be an extremely small fraction of the entire network; hence, PSPTs can be stored efficiently and each shortest path can be computed extremely quickly. For a real network with 5 million nodes and 69 million edges, ASAP computes a shortest path for most node pairs in less than 49 microseconds per pair. ASAP, unlike any previous technique, also computes hundreds of paths (along with corresponding distances) between any node pair in less than 100 microseconds. Finally, ASAP admits efficient implementation on distributed programming frameworks like MapReduce.",
+      "url": "https://arxiv.org/abs/1309.0874v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rachit Agarwal",
+        "Matthew Caesar",
+        "P. Brighten Godfrey",
+        "Ben Y. Zhao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-09-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1309.0874v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Higher-order shortest paths in hypergraphs",
+      "snippet": "One of the defining features of complex networks is the connectivity properties that we observe emerging from local interactions. Recently, hypergraphs have emerged as a versatile tool to model networks with non-dyadic, higher-order interactions. Nevertheless, the connectivity properties of real-world hypergraphs remain largely understudied. In this work we introduce path size as a measure to characterise higher-order connectivity and quantify the relevance of non-dyadic ties for efficient shortest paths in a diverse set of empirical networks with and without temporal information. By comparing",
+      "full_text": "One of the defining features of complex networks is the connectivity properties that we observe emerging from local interactions. Recently, hypergraphs have emerged as a versatile tool to model networks with non-dyadic, higher-order interactions. Nevertheless, the connectivity properties of real-world hypergraphs remain largely understudied. In this work we introduce path size as a measure to characterise higher-order connectivity and quantify the relevance of non-dyadic ties for efficient shortest paths in a diverse set of empirical networks with and without temporal information. By comparing our results with simple randomised null models, our analysis presents a nuanced picture, suggesting that non-dyadic ties are often central and are vital for system connectivity, while dyadic edges remain essential to connect more peripheral nodes, an effect which is particularly pronounced for time-varying systems. Our work contributes to a better understanding of the structural organisation of systems with higher-order interactions.",
+      "url": "https://arxiv.org/abs/2502.03020v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Berné L. Nortier",
+        "Simon Dobson",
+        "Federico Battiston"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-02-05",
+      "doi": "10.1103/1mxy-3cnl",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.03020v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Querying Shortest Path on Large Time-Dependent Road Networks with Shortcuts",
+      "snippet": "Querying the shortest path between two vertexes is a fundamental operation in a variety of applications, which has been extensively studied over static road networks. However, in reality, the travel costs of road segments evolve over time, and hence the road network can be modeled as a time-dependent graph. In this paper, we study the shortest path query over large-scale time-dependent road networks. Existing work focuses on a hierarchical partition structure, which makes the index construction and travel cost query inefficient. To improve the efficiency of such queries, we propose a novel ind",
+      "full_text": "Querying the shortest path between two vertexes is a fundamental operation in a variety of applications, which has been extensively studied over static road networks. However, in reality, the travel costs of road segments evolve over time, and hence the road network can be modeled as a time-dependent graph. In this paper, we study the shortest path query over large-scale time-dependent road networks. Existing work focuses on a hierarchical partition structure, which makes the index construction and travel cost query inefficient. To improve the efficiency of such queries, we propose a novel index by decomposing a road network into a tree structure and selecting a set of shortcuts on the tree to speed up the query processing. Specifically, we first formally define a shortcut selection problem over the tree decomposition of the time-dependent road network. This problem, which is proven to be NP-hard, aims to select and build the most effective shortcut set. We first devise a dynamic programming method with exact results to solve the selection problem. To obtain the optimal shortcut set quickly, we design an approximation algorithm that guarantees a 0.5-approximation ratio. Based on the novel tree structure, we devise a shortcut-based algorithm to answer the shortest path query over time-dependent road networks. Finally, we conduct extensive performance studies using large-scale real-world road networks. The results demonstrate that our method can achieve better efficiency and scalability than the state-of-the-art method.",
+      "url": "https://arxiv.org/abs/2303.03720v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zengyang Gong",
+        "Yuxiang Zeng",
+        "Lei Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.03720v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Distributed Processing of k Shortest Path Queries over Dynamic Road Networks",
+      "snippet": "The problem of identifying the k-shortest paths (KSPs for short) in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner (i.e",
+      "full_text": "The problem of identifying the k-shortest paths (KSPs for short) in a dynamic road network is essential to many location-based services. Road networks are dynamic in the sense that the weights of the edges in the corresponding graph constantly change over time, representing evolving traffic conditions. Very often such services have to process numerous KSP queries over large road networks at the same time, thus there is a pressing need to identify distributed solutions for this problem. However, most existing approaches are designed to identify KSPs on a static graph in a sequential manner (i.e., the (i+1)-th shortest path is generated based on the i-th shortest path), restricting their scalability and applicability in a distributed setting. We therefore propose KSP-DG, a distributed algorithm for identifying k-shortest paths in a dynamic graph. It is based on partitioning the entire graph into smaller subgraphs, and reduces the problem of determining KSPs into the computation of partial KSPs in relevant subgraphs, which can execute in parallel on a cluster of servers. A distributed two-level index called DTLP is developed to facilitate the efficient identification of relevant subgraphs. A salient feature of DTLP is that it indexes a set of virtual paths that are insensitive to varying traffic conditions, leading to very low maintenance cost in dynamic road networks. This is the first treatment of the problem of processing KSP queries over dynamic road networks. Extensive experiments conducted on real road networks confirm the superiority of our proposal over baseline methods.",
+      "url": "https://arxiv.org/abs/2004.02580v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ziqiang Yu",
+        "Xiaohui Yu",
+        "Nick Koudas",
+        "Yang Liu",
+        "Yifan Li",
+        "Yueting Chen",
+        "Dingyu Yang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-04-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2004.02580v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Shortest Path and Distance Queries on Road Networks: An Experimental Evaluation",
+      "snippet": "Computing the shortest path between two given locations in a road network is an important problem that finds applications in various map services and commercial navigation products. The state-of-the-art solutions for the problem can be divided into two categories: spatial-coherence-based methods and vertex-importance-based approaches. The two categories of techniques, however, have not been compared systematically under the same experimental framework, as they were developed from two independent lines of research that do not refer to each other. This renders it difficult for a practitioner to ",
+      "full_text": "Computing the shortest path between two given locations in a road network is an important problem that finds applications in various map services and commercial navigation products. The state-of-the-art solutions for the problem can be divided into two categories: spatial-coherence-based methods and vertex-importance-based approaches. The two categories of techniques, however, have not been compared systematically under the same experimental framework, as they were developed from two independent lines of research that do not refer to each other. This renders it difficult for a practitioner to decide which technique should be adopted for a specific application. Furthermore, the experimental evaluation of the existing techniques, as presented in previous work, falls short in several aspects. Some methods were tested only on small road networks with up to one hundred thousand vertices; some approaches were evaluated using distance queries (instead of shortest path queries), namely, queries that ask only for the length of the shortest path; a state-of-the-art technique was examined based on a faulty implementation that led to incorrect query results. To address the above issues, this paper presents a comprehensive comparison of the most advanced spatial-coherence-based and vertex-importance-based approaches. Using a variety of real road networks with up to twenty million vertices, we evaluated each technique in terms of its preprocessing time, space consumption, and query efficiency (for both shortest path and distance queries). Our experimental results reveal the characteristics of different techniques, based on which we provide guidelines on selecting appropriate methods for various scenarios.",
+      "url": "https://arxiv.org/abs/1201.6564v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lingkun Wu",
+        "Xiaokui Xiao",
+        "Dingxiong Deng",
+        "Gao Cong",
+        "Andy Diwen Zhu",
+        "Shuigeng Zhou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-01-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1201.6564v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Collective Shortest Paths for Minimizing Congestion on Temporal Load-Aware Road Networks",
+      "snippet": "Shortest path queries over graphs are usually considered as isolated tasks, where the goal is to return the shortest path for each individual query. In practice, however, such queries are typically part of a system (e.g., a road network) and their execution dynamically affects other queries and network parameters, such as the loads on edges, which in turn affects the shortest paths. We study the problem of collectively processing shortest path queries, where the objective is to optimize a collective objective, such as minimizing the overall cost. We define a temporal load-aware network that dy",
+      "full_text": "Shortest path queries over graphs are usually considered as isolated tasks, where the goal is to return the shortest path for each individual query. In practice, however, such queries are typically part of a system (e.g., a road network) and their execution dynamically affects other queries and network parameters, such as the loads on edges, which in turn affects the shortest paths. We study the problem of collectively processing shortest path queries, where the objective is to optimize a collective objective, such as minimizing the overall cost. We define a temporal load-aware network that dynamically tracks expected loads while satisfying the desirable `first in, first out' property. We develop temporal load-aware extensions of widely used shortest path algorithms, and a scalable collective routing solution that seeks to reduce system-wide congestion through dynamic path reassignment. Experiments illustrate that our collective approach to this NP-hard problem achieves improvements in a variety of performance measures, such as, i) reducing average travel times by up to 63%, ii) producing fairer suggestions across queries, and iii) distributing load across up to 97% of a city's road network capacity. The proposed approach is generalizable, which allows it to be adapted for other concurrent query processing tasks over networks.",
+      "url": "https://arxiv.org/abs/2110.09937v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chris Conlan",
+        "Teddy Cunningham",
+        "Gunduz Vehbi Demirci",
+        "Hakan Ferhatosmanoglu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-19",
+      "doi": "10.1145/3486629.3490691",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.09937v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:16:53+0100"
+}

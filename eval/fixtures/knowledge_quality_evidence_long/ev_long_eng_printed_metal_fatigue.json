@@ -1,0 +1,1725 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_eng_printed_metal_fatigue",
+  "path": "scientific_evidence",
+  "category": "engineering",
+  "description": "",
+  "query_raw": "@[tool:evidence] For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap?",
+  "query_clean": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap?",
+  "retrieval_query": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap?",
+  "standalone_question": "Fatigue performance of additively manufactured metal parts and effective post-processing",
+  "gold_subject": "additively manufactured metal parts",
+  "gold_facet": "fatigue life and post-processing",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:04:44+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "ietf_rfc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap",
+      "ietf_rfc": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap",
+      "crossref": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap",
+      "arxiv": "For metal parts made by 3D printing, how does the fatigue life compare with conventionally machined parts, and what post-processing has been shown to close the gap"
+    },
+    "standalone": {
+      "openalex": "Fatigue performance of additively manufactured metal parts and effective post-processing",
+      "ietf_rfc": "Fatigue performance of additively manufactured metal parts and effective post-processing",
+      "crossref": "Fatigue performance of additively manufactured metal parts and effective post-processing",
+      "arxiv": "Fatigue performance of additively manufactured metal parts and effective post-processing"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 1004.2,
+      "crossref": 2608.3,
+      "arxiv": 2272.7,
+      "ietf_rfc": 481.0
+    },
+    "standalone": {
+      "openalex": 831.7,
+      "crossref": 12307.9,
+      "arxiv": 901.7,
+      "ietf_rfc": 409.8
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "engineering",
+  "candidates": [
+    {
+      "title": "3D printing metal implants in orthopedic surgery: Methods, applications and future prospects",
+      "snippet": "Background: Currently, metal implants are widely used in orthopedic surgeries, including fracture fixation, spinal fusion, joint replacement, and bone tumor defect repair. However, conventional implants are difficult to be customized according to the recipient's skeletal anatomy and defect characteristics, leading to difficulties in meeting the individual needs of patients. Additive manufacturing (AM) or three-dimensional (3D) printing technology, an advanced digital fabrication technique capable of producing components with complex and precise structures, offers opportunities for personalizat",
+      "full_text": "Background: Currently, metal implants are widely used in orthopedic surgeries, including fracture fixation, spinal fusion, joint replacement, and bone tumor defect repair. However, conventional implants are difficult to be customized according to the recipient's skeletal anatomy and defect characteristics, leading to difficulties in meeting the individual needs of patients. Additive manufacturing (AM) or three-dimensional (3D) printing technology, an advanced digital fabrication technique capable of producing components with complex and precise structures, offers opportunities for personalization. Methods: We systematically reviewed the literature on 3D printing orthopedic metal implants over the past 10 years. Relevant animal, cellular, and clinical studies were searched in PubMed and Web of Science. In this paper, we introduce the 3D printing method and the characteristics of biometals and summarize the properties of 3D printing metal implants and their clinical applications in orthopedic surgery. On this basis, we discuss potential possibilities for further generalization and improvement. Results: 3D printing technology has facilitated the use of metal implants in different orthopedic procedures. By combining medical images from techniques such as CT and MRI, 3D printing technology allows the precise fabrication of complex metal implants based on the anatomy of the injured tissue. Such patient-specific implants not only reduce excessive mechanical strength and eliminate stress-shielding effects, but also improve biocompatibility and functionality, increase cell and nutrient permeability, and promote angiogenesis and bone growth. In addition, 3D printing technology has the advantages of low cost, fast manufacturing cycles, and high reproducibility, which can shorten patients' surgery and hospitalization time. Many clinical trials have been conducted using customized implants. However, the use of modeling software, the operation of printing equipment, the high demand for metal implant materials, and the lack of guidance from relevant laws and regulations have limited its further application. Conclusions: There are advantages of 3D printing metal implants in orthopedic applications such as personalization, promotion of osseointegration, short production cycle, and high material utilization. With the continuous learning of modeling software by surgeons, the improvement of 3D printing technology, the development of metal materials that better meet clinical needs, and the improvement of laws and regulations, 3D printing metal implants can be applied to more orthopedic surgeries. The translational potential of this paper: Precision, intelligence, and personalization are the future direction of orthopedics. It is reasonable to believe that 3D printing technology will be more deeply integrated with artificial intelligence, 4D printing, and big data to play a greater role in orthopedic metal implants and eventually become an important part of the digital economy. We aim to summarize the latest developments in 3D printing metal implants for engineers and surgeons to design implants that more closely mimic the morphology and function of native bone.",
+      "url": "https://openalex.org/W4386352195",
+      "_adapter": "openalex",
+      "authors": [
+        "Meng Meng",
+        "Jinzuo Wang",
+        "Huagui Huang",
+        "Xin Liu",
+        "Jing Zhang",
+        "Zhonghai Li"
+      ],
+      "venue": "Journal of Orthopaedic Translation",
+      "publication_date": "2023",
+      "doi": "10.1016/j.jot.2023.08.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "metal implants",
+        "orthopedic surgery",
+        "patient-specific implants",
+        "additive manufacturing",
+        "fracture fixation",
+        "spinal fusion",
+        "joint replacement",
+        "osseointegration",
+        "stress shielding",
+        "biocompatibility",
+        "bone regeneration",
+        "4D printing",
+        "artificial intelligence",
+        "regulatory challenges",
+        "personalized medicine"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Role of metal 3D printing to increase quality and resource-efficiency in the construction sector",
+      "snippet": "Role of metal 3D printing to increase quality and resource-efficiency in the construction sector",
+      "full_text": null,
+      "url": "https://openalex.org/W4200041257",
+      "_adapter": "openalex",
+      "authors": [
+        "Alper Kanyilmaz",
+        "Ali Gökhan Demir",
+        "Martina Chierici",
+        "Filippo Berto",
+        "Leroy Gardner",
+        "Sastry Yagnanna Kandukuri",
+        "Paul E. Kassabian",
+        "Takuya Kinoshita",
+        "Andrea Laurenti",
+        "Ingrid Paoletti",
+        "Anton du Plessis",
+        "Nima Razavi"
+      ],
+      "venue": "Additive manufacturing",
+      "publication_date": "2021",
+      "doi": "10.1016/j.addma.2021.102541",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metal additive manufacturing",
+        "construction industry",
+        "embodied carbon",
+        "resource efficiency",
+        "CO2 emission reduction",
+        "sustainable construction",
+        "process parameters",
+        "productivity",
+        "cost reduction",
+        "Innovations in Concrete and Construction Materials",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3D Printing of Metals",
+      "snippet": "3D printing is rapidly emerging as a key manufacturing technique that is capable of serving a wide spectrum of applications, ranging from engineering to biomedical sectors. Its ability to form both simple and intricate shapes through computer-controlled graphics enables it to create a niche in the manufacturing sector. Key challenges remain, and a great deal of research is required to develop 3D printing technology for all classes of materials including polymers, metals, ceramics, and composites. In view of the growing importance of 3D manufacturing worldwide, this Special Issue aims to seek o",
+      "full_text": "3D printing is rapidly emerging as a key manufacturing technique that is capable of serving a wide spectrum of applications, ranging from engineering to biomedical sectors. Its ability to form both simple and intricate shapes through computer-controlled graphics enables it to create a niche in the manufacturing sector. Key challenges remain, and a great deal of research is required to develop 3D printing technology for all classes of materials including polymers, metals, ceramics, and composites. In view of the growing importance of 3D manufacturing worldwide, this Special Issue aims to seek original articles to further assist in the development of this promising technology from both scientific and technological perspectives. Targeted reviews, including mini-reviews, are also welcome, as they play a crucial role in educating students and young researchers.",
+      "url": "https://openalex.org/W4211229350",
+      "_adapter": "openalex",
+      "authors": [
+        "Manoj Kumar Gupta"
+      ],
+      "venue": "MDPI eBooks",
+      "publication_date": "2019",
+      "doi": "10.3390/books978-3-03921-342-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "metal additive manufacturing",
+        "additive manufacturing",
+        "biomedical applications",
+        "engineering applications",
+        "polymers",
+        "ceramics",
+        "composite materials",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Innovations in Concrete and Construction Materials"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Optimization of 4D/3D printing via machine learning: A systematic review",
+      "snippet": "This systematic review explores the integration of 4D/3D printing technologies with machine learning, shaping a new era of manufacturing innovation. The analysis covers a wide range of research papers, articles, and patents, presenting a multidimensional perspective on the advancements in additive manufacturing. The review underscores machine learning's pivotal role in optimizing 4D/3D printing, addressing aspects like design customization, material selection, process control, and quality assurance. The examination reveals novel techniques enabling the fabrication of intelligent, self-adaptive",
+      "full_text": "This systematic review explores the integration of 4D/3D printing technologies with machine learning, shaping a new era of manufacturing innovation. The analysis covers a wide range of research papers, articles, and patents, presenting a multidimensional perspective on the advancements in additive manufacturing. The review underscores machine learning's pivotal role in optimizing 4D/3D printing, addressing aspects like design customization, material selection, process control, and quality assurance. The examination reveals novel techniques enabling the fabrication of intelligent, self-adaptive structures capable of transformation over time. Additionally, the review investigates the use of predictive algorithms to enhance efficiency, reliability, and sustainability in 4D/3D printing processes. Applications span aerospace, healthcare, architecture, and consumer goods, showcasing the potential to create intricate, personalized, and once-unattainable functional products. The synergy between machine learning and 4D/3D printing is poised to unlock new manufacturing horizons, enabling rapid responses to market demands and sustainability challenges. In summary, this review provides a comprehensive overview of the current state of 4D/3D printing optimization through machine learning, highlighting the transformative potential of this interdisciplinary fusion and offering a roadmap for future research and development. It aims to inspire innovators, researchers, and industries to harness this powerful combination for accelerated evolution in manufacturing processes into the 21st century and beyond.",
+      "url": "https://openalex.org/W4400336400",
+      "_adapter": "openalex",
+      "authors": [
+        "Yakubu Adekunle Alli",
+        "Hazleen Anuar",
+        "Mohd Romainor Manshor",
+        "Christian Emeka Okafor",
+        "Amjad Fakhri Kamarulzaman",
+        "Nürettin Akçakale",
+        "Fatin Nurafiqah Mohd Nazeri",
+        "Mahdi Bodaghi",
+        "Jonghwan Suhr",
+        "Nur Aimi Mohd Nasir"
+      ],
+      "venue": "Hybrid Advances",
+      "publication_date": "2024",
+      "doi": "10.1016/j.hybadv.2024.100242",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "4D printing",
+        "3D printing",
+        "machine learning",
+        "material selection",
+        "process control",
+        "quality assurance",
+        "self-adaptive structures",
+        "shape-changing materials",
+        "predictive algorithms",
+        "personalized production",
+        "sustainable manufacturing",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Machine Learning in Materials Science",
+        "Innovations in Concrete and Construction Materials"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Machine Learning Approaches for FDM-Based 3D Printing: A Literature Review",
+      "snippet": "Three-dimensional (3D) printing has become a widely used manufacturing technology, but predicting the mechanical and physical properties of printed parts remains a critical challenge. In particular, tensile strength, hardness, and surface roughness are essential for assessing product quality and reliability. Addressing this gap requires advanced computational approaches. Machine Learning (ML) algorithms have the potential to enhance automation and provide accurate predictions of product quality in 3D printing. The primary objective of this study is to review, classify, and analyze recent resea",
+      "full_text": "Three-dimensional (3D) printing has become a widely used manufacturing technology, but predicting the mechanical and physical properties of printed parts remains a critical challenge. In particular, tensile strength, hardness, and surface roughness are essential for assessing product quality and reliability. Addressing this gap requires advanced computational approaches. Machine Learning (ML) algorithms have the potential to enhance automation and provide accurate predictions of product quality in 3D printing. The primary objective of this study is to review, classify, and analyze recent research on the application of ML algorithms for predicting mechanical (tensile strength, hardness) and physical (surface roughness) properties in 3D-printed materials. This review aims to identify current research trends, highlight existing gaps in the literature, and propose potential directions for future investigations in this rapidly evolving interdisciplinary field. For this purpose, a literature review was conducted in the Web of Science database using keywords such as “3D printing”, “machine learning”, “tensile strength”, “hardness”, and “roughness. The review systematically examines the material types, ML algorithms, printing parameters, and testing methods reported in the literature, and the frequency of these parameters is visualized through graphs to illustrate research trends. The findings reveal that ML algorithms achieve high accuracy in predicting tensile strength, hardness, and surface roughness, providing valuable insights for process optimization. However, current research still shows limited evidence for direct improvements in efficiency and error reduction, indicating important directions for future work.",
+      "url": "https://openalex.org/W4414258383",
+      "_adapter": "openalex",
+      "authors": [
+        "Elif Aktepe",
+        "Uçman Ergün"
+      ],
+      "venue": "Applied Sciences",
+      "publication_date": "2025",
+      "doi": "10.3390/app151810001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "fused deposition modeling",
+        "machine learning",
+        "tensile strength prediction",
+        "hardness prediction",
+        "surface roughness",
+        "mechanical properties of printed parts",
+        "printing parameters",
+        "process optimization",
+        "quality prediction",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Machine Learning in Materials Science",
+        "Additive Manufacturing Materials and Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Development of a metal 3D printing process for jewelry production utilizing titanium",
+      "snippet": "The purpose of conducting this thesis is to develop a metal 3D printing process for jewellery production utilizing Titanium, Gold, Stainless Steel and Silver and to design a product to be additively manufactured for jewellery production. Possibilities of 3D printing allow the product to be printed successfully. Therefore, the literature review focuses on additive manufacturing methods, which are suitable for metal printing such as powder bed fusion. The literature review consists of six chapters, each chapter explains the process and procedures for 3d metal printing from the design on 3D softw",
+      "full_text": "The purpose of conducting this thesis is to develop a metal 3D printing process for jewellery production utilizing Titanium, Gold, Stainless Steel and Silver and to design a product to be additively manufactured for jewellery production. Possibilities of 3D printing allow the product to be printed successfully. Therefore, the literature review focuses on additive manufacturing methods, which are suitable for metal printing such as powder bed fusion. The literature review consists of six chapters, each chapter explains the process and procedures for 3d metal printing from the design on 3D software to the end of metal printing, The case study part of the thesis is divided into two parts. Part A concentrate on finding proper geometry and parameters for support structure and rings. Part B concentrate on finding proper geometry and parameters for the stainless-steel box. As a result, parameter, mass properties for titanium, gold, silver and stainless steel are mentioned and the cost of metal printed parts are mentioned, in addition of comparison between powder bed fusion machine that is used in the experiment and between the available machines that exciting in the market",
+      "url": "https://openalex.org/W2981347550",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohamed Selim Korium"
+      ],
+      "venue": "LUTPub (LUT University)",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "metal additive manufacturing",
+        "jewelry making",
+        "titanium",
+        "gold",
+        "stainless steel",
+        "silver",
+        "powder bed fusion",
+        "support structures",
+        "rings",
+        "additive manufacturing",
+        "printing parameters",
+        "machine comparison",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Cellular and Composite Structures"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Additive manufacturing: expanding 3D printing horizon in industry 4.0",
+      "snippet": "Additive manufacturing: expanding 3D printing horizon in industry 4.0",
+      "full_text": null,
+      "url": "https://openalex.org/W4283824284",
+      "_adapter": "openalex",
+      "authors": [
+        "Gaurav Prashar",
+        "Hitesh Vasudev",
+        "Dharam Bhuddhi"
+      ],
+      "venue": "International Journal on Interactive Design and Manufacturing (IJIDeM)",
+      "publication_date": "2022",
+      "doi": "10.1007/s12008-022-00956-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "additive manufacturing",
+        "3D printing",
+        "Industry 4.0",
+        "industrial applications of 3D printing",
+        "on-demand manufacturing",
+        "supply chain shortening",
+        "smart manufacturing",
+        "aerospace manufacturing",
+        "consumer goods",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Additive Manufacturing Materials and Processes",
+        "Digital Transformation in Industry"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review—Electropolishing of Additive Manufactured Metal Parts",
+      "snippet": "Most metal AM technologies are rapidly approaching, and in some cases even exceeding the Technology Readiness Level 8, indicating that they are widely available and capable of completing a wide range of projects despite identified process restrictions. Thanks to significant technological progress made in the last decade, more industries are incorporating metal additive manufacturing in their production process to obtain highly customized parts with complex geometries. However, the poor surface finish of AM parts is a major drawback to their aesthetics and functionality. Over the years, differe",
+      "full_text": "Most metal AM technologies are rapidly approaching, and in some cases even exceeding the Technology Readiness Level 8, indicating that they are widely available and capable of completing a wide range of projects despite identified process restrictions. Thanks to significant technological progress made in the last decade, more industries are incorporating metal additive manufacturing in their production process to obtain highly customized parts with complex geometries. However, the poor surface finish of AM parts is a major drawback to their aesthetics and functionality. Over the years, different approaches were proposed to enhance their surface quality, each bearing its limitations. Among the proposed technologies, electropolishing is a strong candidate for improving the surface finish of AM parts. This study aims to review the literature on electropolishing of AM parts. However, to provide a comprehensive study of the different aspects involved, a brief review is also presented on the origin and consequences of the surface properties of AM parts as well as an evaluation of other available post-treatment technologies. Finally, the existing challenges on the way and potential countermeasures to expedite the industrial application of the electropolishing process for post-treatment of AM parts as well as future research avenues are discussed.",
+      "url": "https://openalex.org/W4224240204",
+      "_adapter": "openalex",
+      "authors": [
+        "Zahra Chaghazardi",
+        "Rolf Wüthrich"
+      ],
+      "venue": "Journal of The Electrochemical Society",
+      "publication_date": "2022",
+      "doi": "10.1149/1945-7111/ac6450",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "electropolishing",
+        "metal additive manufacturing",
+        "surface finish",
+        "post-treatment",
+        "surface quality improvement",
+        "Additive Manufacturing Materials and Processes",
+        "Electrodeposition and Electroless Coatings",
+        "Advanced Surface Polishing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Effects of Post-processing on the Surface Finish, Porosity, Residual Stresses, and Fatigue Performance of Additive Manufactured Metals: A Review",
+      "snippet": "Effects of Post-processing on the Surface Finish, Porosity, Residual Stresses, and Fatigue Performance of Additive Manufactured Metals: A Review",
+      "full_text": null,
+      "url": "https://openalex.org/W3183661415",
+      "_adapter": "openalex",
+      "authors": [
+        "Chang Ye",
+        "Chaoyi Zhang",
+        "Jingyi Zhao",
+        "Yalin Dong"
+      ],
+      "venue": "Journal of Materials Engineering and Performance",
+      "publication_date": "2021",
+      "doi": "10.1007/s11665-021-06021-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "additive manufacturing",
+        "post-processing",
+        "metal additive manufacturing",
+        "porosity",
+        "surface finish",
+        "residual stress",
+        "fatigue behavior",
+        "heat treatment",
+        "laser shock peening",
+        "ultrasonic nanocrystal surface modification",
+        "laser polishing",
+        "machining",
+        "Additive Manufacturing Materials and Processes",
+        "Surface Treatment and Residual Stress",
+        "Cellular and Composite Structures"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On the fatigue strength enhancement of additive manufactured AlSi10Mg parts by mechanical and thermal post-processing",
+      "snippet": "On the fatigue strength enhancement of additive manufactured AlSi10Mg parts by mechanical and thermal post-processing",
+      "full_text": null,
+      "url": "https://openalex.org/W2790434787",
+      "_adapter": "openalex",
+      "authors": [
+        "Sara Bagherifard",
+        "Niccolò Beretta",
+        "Stefano Monti",
+        "Martina Riccio",
+        "Michele Bandini",
+        "Mario Guagliano"
+      ],
+      "venue": "Materials & Design",
+      "publication_date": "2018",
+      "doi": "10.1016/j.matdes.2018.02.055",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fatigue strength",
+        "AlSi10Mg",
+        "laser powder bed fusion",
+        "additive manufacturing",
+        "post-processing",
+        "shot peening",
+        "sandblasting",
+        "heat treatment",
+        "surface treatment",
+        "residual stress",
+        "ductility",
+        "surface morphology",
+        "microstructure",
+        "Additive Manufacturing Materials and Processes",
+        "Surface Treatment and Residual Stress",
+        "Cellular and Composite Structures"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Residual Stress in Metal Additive Manufacturing",
+      "snippet": "Additive manufacturing (AM) has been widely used to fabricate functional metal parts in automobile, aerospace, energy, and medical device industries due to its flexible process capacity including complex geometry, functional graded materials, and free usage of tool. For the two major categories of metal additive manufacturing processes include powder bed fusion (PBF) and directed energy deposition (DED), parts are fabricated through melting of feed stock materials in the form of either powders or wires directly from a CAD model. The unique thermal cycle of metal additive manufacturing is chara",
+      "full_text": "Additive manufacturing (AM) has been widely used to fabricate functional metal parts in automobile, aerospace, energy, and medical device industries due to its flexible process capacity including complex geometry, functional graded materials, and free usage of tool. For the two major categories of metal additive manufacturing processes include powder bed fusion (PBF) and directed energy deposition (DED), parts are fabricated through melting of feed stock materials in the form of either powders or wires directly from a CAD model. The unique thermal cycle of metal additive manufacturing is characterized by: (1) rapid heating rate due to high energy intensity with steep temperature gradients; (2) rapid solidification with high cooling rates due to the small volume of melt pool; and (3) melt-back involving simultaneous melting of the top powder layer and re-melting of underlying previously solidified layers. Residual stress caused by the unique thermal cycle in AM is the critical issue for the fabricated metal parts since the steep residual stress gradients generate part distortion which dramatically deteriorate functionality of the end-use parts. This paper comprehensively assessed the current research status on residual stress sources, characteristics, and mitigation. First, the relationship between residual stress and microstructure is highlighted in AM metal parts. Then, the measurement methods and characteristics of residual stress in both as-build metal parts and post-processed ones were summarized. Third, residual stress mitigation and control methods including in-situ and post-process control methods were thoroughly discussed. Furthermore, future work directions are provided in this work.",
+      "url": "https://openalex.org/W2807389414",
+      "_adapter": "openalex",
+      "authors": [
+        "C. Li",
+        "Ziye Liu",
+        "Xiaoying Fang",
+        "Y. B. Guo"
+      ],
+      "venue": "Procedia CIRP",
+      "publication_date": "2018",
+      "doi": "10.1016/j.procir.2018.05.039",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "residual stress",
+        "metal additive manufacturing",
+        "powder bed fusion",
+        "directed energy deposition",
+        "thermal cycling",
+        "part distortion",
+        "microstructure",
+        "residual stress measurement",
+        "residual stress reduction",
+        "post-processing",
+        "in-situ process control",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Welding Techniques and Residual Stresses"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Surface post-treatments for metal additive manufacturing: Progress, challenges, and opportunities",
+      "snippet": "Surface post-treatments for metal additive manufacturing: Progress, challenges, and opportunities",
+      "full_text": null,
+      "url": "https://openalex.org/W3091330969",
+      "_adapter": "openalex",
+      "authors": [
+        "Erfan Maleki",
+        "Sara Bagherifard",
+        "Michele Bandini",
+        "Mario Guagliano"
+      ],
+      "venue": "Additive manufacturing",
+      "publication_date": "2020",
+      "doi": "10.1016/j.addma.2020.101619",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metal additive manufacturing",
+        "surface roughness",
+        "surface defects",
+        "staircase effect",
+        "balling",
+        "spatter",
+        "surface finishing",
+        "fatigue behavior",
+        "wear resistance",
+        "scratch resistance",
+        "dimensional accuracy",
+        "Additive Manufacturing Materials and Processes",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Surface Treatment and Residual Stress"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Improved fatigue strength of additively manufactured Ti6Al4V by surface post processing",
+      "snippet": "A major challenge for additively manufactured structural parts is the low fatigue strength connected to rough as-built surfaces. In this study, Ti6Al4V manufactured with laser powder bed fusion (L-PBF) and electron beam powder bed fusion (E-PBF) have been subjected to five surface processing methods, shot peening, laser shock peening, centrifugal finishing, laser polishing and linishing, in order to increase the fatigue strength. Shot peened and centrifugal finished L-PBF material achieved comparable fatigue strength to machined material. Moreover, the surface roughness alone was found to be a",
+      "full_text": "A major challenge for additively manufactured structural parts is the low fatigue strength connected to rough as-built surfaces. In this study, Ti6Al4V manufactured with laser powder bed fusion (L-PBF) and electron beam powder bed fusion (E-PBF) have been subjected to five surface processing methods, shot peening, laser shock peening, centrifugal finishing, laser polishing and linishing, in order to increase the fatigue strength. Shot peened and centrifugal finished L-PBF material achieved comparable fatigue strength to machined material. Moreover, the surface roughness alone was found to be an insufficient indicator on the fatigue strength since subsurface defects were hidden below smooth surfaces.",
+      "url": "https://openalex.org/W3000646958",
+      "_adapter": "openalex",
+      "authors": [
+        "Magnus Kahlin",
+        "Hans Ansell",
+        "D. Basu",
+        "Annie Kerwin",
+        "Lewis Newton",
+        "Bethan Smith",
+        "Johan J. Moverare"
+      ],
+      "venue": "International Journal of Fatigue",
+      "publication_date": "2020",
+      "doi": "10.1016/j.ijfatigue.2020.105497",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ti-6Al-4V",
+        "fatigue strength",
+        "additive manufacturing",
+        "laser powder bed fusion",
+        "electron beam melting",
+        "shot peening",
+        "laser shock peening",
+        "laser polishing",
+        "surface roughness",
+        "subsurface defects",
+        "Additive Manufacturing Materials and Processes",
+        "Surface Treatment and Residual Stress",
+        "Fatigue and fracture mechanics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Laser polishing for improving fatigue performance of additive manufactured Ti-6Al-4V parts",
+      "snippet": "Laser polishing for improving fatigue performance of additive manufactured Ti-6Al-4V parts",
+      "full_text": null,
+      "url": "https://openalex.org/W3092898231",
+      "_adapter": "openalex",
+      "authors": [
+        "Seung-Jong Lee",
+        "Zabihollah Ahmadi",
+        "Jonathan Pegues",
+        "Masoud Mahjouri‐Samani",
+        "Nima Shamsaei"
+      ],
+      "venue": "Optics & Laser Technology",
+      "publication_date": "2020",
+      "doi": "10.1016/j.optlastec.2020.106639",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "laser polishing",
+        "Ti-6Al-4V",
+        "fatigue life",
+        "additive manufacturing",
+        "laser powder bed fusion",
+        "surface roughness",
+        "residual stress",
+        "stress reduction",
+        "fiber lasers",
+        "post-processing",
+        "alpha-beta titanium alloys",
+        "Additive Manufacturing Materials and Processes",
+        "Surface Treatment and Residual Stress",
+        "Laser Material Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hot isostatic pressing in metal additive manufacturing: X-ray tomography reveals details of pore closure",
+      "snippet": "Hot isostatic pressing (HIP) of additively manufactured metals is a widely adopted and effective method to improve the density and microstructure homogeneity within geometrically-complex metal structures fabricated with laser powder bed fusion (LPBF). The role of pores in the fatigue performance of additively manufactured metal parts is increasingly being recognized as a critical factor and HIP post-processing is now heralded as a method to eliminate pores, especially for high-criticality applications such as in the aerospace industry. Despite the widely reported positive influence on fatigue ",
+      "full_text": "Hot isostatic pressing (HIP) of additively manufactured metals is a widely adopted and effective method to improve the density and microstructure homogeneity within geometrically-complex metal structures fabricated with laser powder bed fusion (LPBF). The role of pores in the fatigue performance of additively manufactured metal parts is increasingly being recognized as a critical factor and HIP post-processing is now heralded as a method to eliminate pores, especially for high-criticality applications such as in the aerospace industry. Despite the widely reported positive influence on fatigue performance and high efficiency of pore closure, examples have been reported in which pores have not been entirely closed or have subsequently re-opened upon heat treatment. A variety of porosity distributions and types of pores may be present in parts produced by LBPF and the effectiveness of pore closure may differ depending on these pore characteristics. In this work, X-ray tomography was employed to provide insights into pore closure efficiency by HIP for an intentional and artificially-induced cavity as well as for a range of typical process-induced pores (lack of fusion, keyhole, contour pores, etc.) in coupon samples of Ti6Al4V. The same samples were imaged non-destructively before and after HIP and aligned carefully for side-by-side viewing. High pore closure efficiency is demonstrated for all types of cavities and pores investigated, but near-surface pores of all types are shown to be problematic to varying degrees, in some cases perforating the superficial surface and creating new external notches. Subsequent heat treatments (annealing after HIP) in some cases resulted in internal pore reopening for previously closed internal pores as well as a new “blistering” effect observed for some near-surface pores, which the authors believe is reported for the first time. Implications of these results for quality control and HIP processing of LPBF parts are discussed. Finally, the utility of using HIP to consolidate intentionally-unmelted powder in order to improve production rates of powder bed fusion has great potential and is preliminarily demonstrated.",
+      "url": "https://openalex.org/W3020872923",
+      "_adapter": "openalex",
+      "authors": [
+        "Anton du Plessis",
+        "Eric W. MacDonald"
+      ],
+      "venue": "Additive manufacturing",
+      "publication_date": "2020",
+      "doi": "10.1016/j.addma.2020.101191",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "hot isostatic pressing",
+        "laser powder bed fusion",
+        "pore closure",
+        "porosity",
+        "Ti-6Al-4V",
+        "X-ray tomography",
+        "lack-of-fusion pores",
+        "keyhole pores",
+        "heat treatment",
+        "annealing",
+        "blistering",
+        "fatigue behavior",
+        "powder consolidation",
+        "quality control",
+        "Additive Manufacturing Materials and Processes",
+        "Cellular and Composite Structures"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fatigue behaviour of additively-manufactured metallic parts",
+      "snippet": "An overview on recent research efforts is presented to obtain an understanding on the fatigue behaviour and failure mechanisms of metallic parts fabricated via powder-based additive manufacturing (AM) processes, including direct energy deposition (DED) and powder bed fusion (PBF) methods, utilizing either laser or electron beam as an energy source. Some challenges inherent to characterizing the mechanical behaviour of AM metals under cyclic loading are discussed, with emphasis on the effects of residual stresses on their fatigue resistance. In addition, an aspect pertaining to the structural i",
+      "full_text": "An overview on recent research efforts is presented to obtain an understanding on the fatigue behaviour and failure mechanisms of metallic parts fabricated via powder-based additive manufacturing (AM) processes, including direct energy deposition (DED) and powder bed fusion (PBF) methods, utilizing either laser or electron beam as an energy source. Some challenges inherent to characterizing the mechanical behaviour of AM metals under cyclic loading are discussed, with emphasis on the effects of residual stresses on their fatigue resistance. In addition, an aspect pertaining to the structural integrity of AM parts relating to their fatigue behaviour at very high cycles is presented and compared with those of the conventionally-manufactured counterparts.",
+      "url": "https://openalex.org/W2774856094",
+      "_adapter": "openalex",
+      "authors": [
+        "Nima Shamsaei",
+        "Jutima Simsiriwong"
+      ],
+      "venue": "Procedia Structural Integrity",
+      "publication_date": "2017",
+      "doi": "10.1016/j.prostr.2017.11.053",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "fatigue behavior",
+        "additive manufacturing",
+        "metal parts",
+        "directed energy deposition",
+        "powder bed fusion",
+        "laser powder bed fusion",
+        "electron beam melting",
+        "residual stress",
+        "fatigue resistance",
+        "high cycle fatigue",
+        "failure mechanisms",
+        "cyclic loading",
+        "structural integrity",
+        "Additive Manufacturing Materials and Processes",
+        "Fatigue and fracture mechanics",
+        "Surface Treatment and Residual Stress"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "for Additive Manufacturing\tPost Processing Methods  Standard Specification for Thermal Post-Processing Metal Parts Made Via Powder Bed Fusion",
+      "snippet": "for Additive Manufacturing\tPost Processing Methods  Standard Specification for Thermal Post-Processing Metal Parts Made Via Powder Bed Fusion",
+      "full_text": null,
+      "url": "https://doi.org/10.1520/f3301-18a",
+      "_adapter": "crossref",
+      "authors": [
+        "F42 Committee"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.1520/f3301-18a",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
+      "snippet": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
+      "full_text": null,
+      "url": "https://doi.org/10.1520/f3301",
+      "_adapter": "crossref",
+      "authors": [
+        "F42 Committee"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.1520/f3301",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
+      "snippet": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
+      "full_text": null,
+      "url": "https://doi.org/10.1520/f3301-18",
+      "_adapter": "crossref",
+      "authors": [
+        "F42 Committee"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.1520/f3301-18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evaluating the Cost of Machined Parts",
+      "snippet": "Evaluating the Cost of Machined Parts",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315382500-33",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Introduction to SOLIDWORKS",
+      "publication_date": "2017",
+      "doi": "10.1201/9781315382500-33",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multifunctional Printing: Incorporating Electronics into 3D Parts Made by Additive Manufacturing",
+      "snippet": "Multifunctional Printing: Incorporating Electronics into 3D Parts Made by Additive Manufacturing",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b18893-12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Additive Manufacturing",
+      "publication_date": "2015",
+      "doi": "10.1201/b18893-12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3D printing pure tungsten parts",
+      "snippet": "3D printing pure tungsten parts",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0026-0657(14)70282-6",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Metal Powder Report",
+      "publication_date": "2014",
+      "doi": "10.1016/s0026-0657(14)70282-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What is ‘levelling up’ and how much progress has been made?",
+      "snippet": "What is ‘levelling up’ and how much progress has been made?",
+      "full_text": null,
+      "url": "https://doi.org/10.1920/ex.ifs.2024.0042",
+      "_adapter": "crossref",
+      "authors": [
+        "Christine Farquharson"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1920/ex.ifs.2024.0042",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Machined PM parts: does the ‘X-Factor’ hold key to success?",
+      "snippet": "Machined PM parts: does the ‘X-Factor’ hold key to success?",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0026-0657(04)00300-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Joe Capus"
+      ],
+      "venue": "Metal Powder Report",
+      "publication_date": "2004",
+      "doi": "10.1016/s0026-0657(04)00300-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "This paper has been withdrawn",
+      "snippet": "This paper has been withdrawn",
+      "full_text": "This paper has been withdrawn",
+      "url": "https://arxiv.org/abs/cond-mat/0309395v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "This paper has been withdrawn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-09-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cond-mat/0309395v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X",
+      "snippet": "A microstructure-sensitive fatigue life prediction framework based on CP-FFT is proposed to study SLM fabricated Hastelloy-X. The microstructure enters in the model through the shape, size and orientation distributions of grains in the RVEs, which are generated from experimental EBSD data. The framework has been applied to specimens built in two different directions with different polycrystalline microstructures and is able to accurately predict their fatigue life, using just two experiments for calibration. The model reproduces the better fatigue performance found experimentally at high stres",
+      "full_text": "A microstructure-sensitive fatigue life prediction framework based on CP-FFT is proposed to study SLM fabricated Hastelloy-X. The microstructure enters in the model through the shape, size and orientation distributions of grains in the RVEs, which are generated from experimental EBSD data. The framework has been applied to specimens built in two different directions with different polycrystalline microstructures and is able to accurately predict their fatigue life, using just two experiments for calibration. The model reproduces the better fatigue performance found experimentally at high stresses for samples built in transverse direction, identifying the origin of this anisotropy in grain aspect ratios.",
+      "url": "https://arxiv.org/abs/2211.08305v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chandrashekhar M. Pilgar",
+        "Ana Fernandez",
+        "Javier Segurado"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.08305v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Interferometer For Exoplanets (LIFE): IV. Ideal kernel-nulling array architectures for a space-based mid-infrared nulling interferometer",
+      "snippet": "Aims: Optical interferometry from space for the purpose of detecting and characterising exoplanets is seeing a revival, specifically from missions such as the proposed Large Interferometer For Exoplanets (LIFE). A default assumption since the design studies of Darwin and TPF-I has been that the Emma X-array configuration is the optimal architecture for this goal. Here, we examine whether new advances in the field of nulling interferometry, such as the concept of kernel nulling, challenge this assumption. Methods: We develop a tool designed to derive the photon-limited signal to noise ratio of ",
+      "full_text": "Aims: Optical interferometry from space for the purpose of detecting and characterising exoplanets is seeing a revival, specifically from missions such as the proposed Large Interferometer For Exoplanets (LIFE). A default assumption since the design studies of Darwin and TPF-I has been that the Emma X-array configuration is the optimal architecture for this goal. Here, we examine whether new advances in the field of nulling interferometry, such as the concept of kernel nulling, challenge this assumption. Methods: We develop a tool designed to derive the photon-limited signal to noise ratio of a large sample of simulated planets for different architecture configurations and beam combination schemes. We simulate four basic configurations: the double Bracewell/X-array, and kernel nullers with three, four and five telescopes respectively. Results: We find that a configuration of five telescopes in a pentagonal shape, using a five aperture kernel nulling scheme, outperforms the X-array design in both search (finding more planets) and characterisation (obtaining better signal, faster) when total collecting area is conserved. This is especially the case when trying to detect Earth twins (temperate, rocky planets in the habitable zone), showing a 23% yield increase over the X-array. On average, we find that a five telescope design receives 1.2 times the signal over the X-array design. Conclusions: With the results of this simulation, we conclude that the Emma X-array configuration may not be the best architecture choice for the upcoming LIFE mission, and that a five telescope design utilising kernel nulling concepts will likely provide better scientific return for the same collecting area, provided that technical solutions for the required achromatic phase shifts can be implemented.",
+      "url": "https://arxiv.org/abs/2201.04891v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jonah T. Hansen",
+        "Michael J. Ireland",
+        "the LIFE Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-01-13",
+      "doi": "10.1051/0004-6361/202243107",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2201.04891v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Interferometer For Exoplanets (LIFE): XIII. The Value of Combining Thermal Emission and Reflected Light for the Characterization of Earth Twins",
+      "snippet": "Following the recommendations to NASA and ESA, the search for life on exoplanets will be a priority in the next decades. Two direct imaging space mission concepts are being developed: the Habitable Worlds Observatory (HWO) and the Large Interferometer for Exoplanets (LIFE). HWO focuses on reflected light spectra in the ultraviolet/visible/near-infrared (UV/VIS/NIR), while LIFE captures the mid-infrared (MIR) emission of temperate exoplanets. We assess the potential of HWO and LIFE in characterizing a cloud-free Earth twin orbiting a Sun-like star at 10 pc, both separately and synergistically, ",
+      "full_text": "Following the recommendations to NASA and ESA, the search for life on exoplanets will be a priority in the next decades. Two direct imaging space mission concepts are being developed: the Habitable Worlds Observatory (HWO) and the Large Interferometer for Exoplanets (LIFE). HWO focuses on reflected light spectra in the ultraviolet/visible/near-infrared (UV/VIS/NIR), while LIFE captures the mid-infrared (MIR) emission of temperate exoplanets. We assess the potential of HWO and LIFE in characterizing a cloud-free Earth twin orbiting a Sun-like star at 10 pc, both separately and synergistically, aiming to quantify the increase in information from joint atmospheric retrievals on a habitable planet. We perform Bayesian retrievals on simulated data from an HWO-like and a LIFE-like mission separately, then jointly, considering the baseline spectral resolutions currently assumed for these concepts and using two increasingly complex noise simulations. HWO would constrain H$_2$O, O$_2$, and O$_3$, in the atmosphere, with ~ 100 K uncertainty on the temperature profile. LIFE would constrain CO$_2$, H$_2$O, O$_3$ and provide constraints on the thermal atmospheric structure and surface temperature (~ 10 K uncertainty). Both missions would provide an upper limit on CH$_4$. Joint retrievals on HWO and LIFE data would accurately define the atmospheric thermal profile and planetary parameters, decisively constrain CO$_2$, H$_2$O, O$_2$, and O$_3$, and weakly constrain CO and CH$_4$. The detection significance is greater or equal to single-instrument retrievals. Both missions provide specific information to characterize a terrestrial habitable exoplanet, but the scientific yield is maximized with synergistic UV/VIS/NIR+MIR observations. Using HWO and LIFE together will provide stronger constraints on biosignatures and life indicators, potentially transforming the search for life in the universe.",
+      "url": "https://arxiv.org/abs/2406.13037v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "E. Alei",
+        "S. P. Quanz",
+        "B. S. Konrad",
+        "E. O. Garvin",
+        "V. Kofman",
+        "A. Mandell",
+        "D. Angerhausen",
+        "P. Mollière",
+        "M. R. Meyer",
+        "T. Robinson",
+        "S. Rugheimer",
+        "the LIFE Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-06-18",
+      "doi": "10.1051/0004-6361/202450320",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2406.13037v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Interferometer For Exoplanets (LIFE): IX. Assessing the Impact of Clouds on Atmospheric Retrievals at Mid-Infrared Wavelengths with a Venus-Twin Exoplanet",
+      "snippet": "The Large Interferometer For Exoplanets (LIFE) initiative aims to develop a space based mid-infrared (MIR) nulling interferometer to measure the thermal emission spectra of temperate terrestrial exoplanets. We investigate how well LIFE could characterize a cloudy Venus-twin exoplanet to: (1) test our retrieval routine on a realistic non-Earth-like MIR spectrum of a known planet, (2) investigate how clouds impact retrievals, (3) refine the LIFE requirements derived in previous Earth-centered studies. We run retrievals for simulated LIFE observations of a Venus-twin exoplanet orbiting a Sun-like",
+      "full_text": "The Large Interferometer For Exoplanets (LIFE) initiative aims to develop a space based mid-infrared (MIR) nulling interferometer to measure the thermal emission spectra of temperate terrestrial exoplanets. We investigate how well LIFE could characterize a cloudy Venus-twin exoplanet to: (1) test our retrieval routine on a realistic non-Earth-like MIR spectrum of a known planet, (2) investigate how clouds impact retrievals, (3) refine the LIFE requirements derived in previous Earth-centered studies. We run retrievals for simulated LIFE observations of a Venus-twin exoplanet orbiting a Sun-like star located 10 pc from the observer. By assuming different models (cloudy and cloud-free) we analyze the performance as a function of the quality of the LIFE observation. This allows us to determine how well atmosphere and clouds are characterizable depending on the quality of the spectrum. Our study shows that the current minimal resolution ($R=50$) and signal-to-noise ($S/N=10$ at $11.2μ$m) requirements for LIFE suffice to characterize the structure and composition of a Venus-like atmosphere above the cloud deck if an adequate model is chosen. However, we cannot infer cloud properties. The accuracy of the retrieved planet radius ($R_{pl}$), equilibrium temperature ($T_{eq}$), and Bond albedo ($A_B$) depend on the choice of model. Generally, a cloud-free model performs best and thus the presence of clouds cannot be inferred. This model dependence of retrieval results emphasizes the importance of developing a community-wide best-practice for atmospheric retrieval studies. If we consider higher quality spectra (especially $S/N=20$), we can infer the presence of clouds and pose first constraints on their structure.",
+      "url": "https://arxiv.org/abs/2303.04727v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "B. S. Konrad",
+        "E. Alei",
+        "S. P. Quanz",
+        "P. Mollière",
+        "D. Angerhausen",
+        "J. J. Fortney",
+        "K. Hakim",
+        "S. Jordan",
+        "D. Kitzmann",
+        "S. Rugheimer",
+        "O. Shorttle",
+        "R. Wordsworth",
+        "the LIFE Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-08",
+      "doi": "10.1051/0004-6361/202245655",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.04727v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Interferometer For Exoplanets (LIFE): V. Diagnostic potential of a mid-infrared space-interferometer for studying Earth analogs",
+      "snippet": "An important future goal in exoplanetology is to detect and characterize potentially habitable planets. Using nulling interferometry, LIFE will allow us to constrain the radius and effective temperature of (terrestrial) exoplanets, as well as provide unique information about their atmospheric structure and composition. We explore the potential of LIFE in characterizing emission spectra of Earth at various stages of its evolution. We perform Bayesian retrievals on simulated spectra of 8 different scenarios, which correspond to cloud-free and cloudy spectra of four different epochs of the evolut",
+      "full_text": "An important future goal in exoplanetology is to detect and characterize potentially habitable planets. Using nulling interferometry, LIFE will allow us to constrain the radius and effective temperature of (terrestrial) exoplanets, as well as provide unique information about their atmospheric structure and composition. We explore the potential of LIFE in characterizing emission spectra of Earth at various stages of its evolution. We perform Bayesian retrievals on simulated spectra of 8 different scenarios, which correspond to cloud-free and cloudy spectra of four different epochs of the evolution of the Earth. Assuming a distance of 10 pc and a Sun-like host star, we simulate observations obtained with LIFE using its simulator LIFEsim, considering all major astrophysical noise sources. With the nominal spectral resolution (R=50) and signal-to-noise ratio (assumed to be S/N=10 at 11.2 $μ$m), we can identify the main spectral features of all the analyzed scenarios (most notably CO$_2$, H$_2$O, O$_3$, CH$_4$). This allows us to distinguish between inhabited and lifeless scenarios. Results suggest that particularly O$_3$ and CH$_4$ yield an improved abundance estimate by doubling the S/N from 10 to 20. We conclude that the baseline requirements for R and S/N are sufficient for LIFE to detect O$_3$ and CH$_4$ in the atmosphere of an Earth-like planet with an abundance of O$_2$ of around 2% in volume mixing ratio. This information is relevant in terms of the LIFE mission planning. We also conclude that cloud-free retrievals of cloudy planets can be used to characterize the atmospheric composition of terrestrial habitable planets, but not the thermal structure of the atmosphere. From the inter-model comparison performed, we deduce that differences in the opacity tables (caused by e.g. a different line wing treatment) may be an important source of systematic errors.",
+      "url": "https://arxiv.org/abs/2204.10041v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Eleonora Alei",
+        "Björn S. Konrad",
+        "Daniel Angerhausen",
+        "John Lee Grenfell",
+        "Paul Mollière",
+        "Sascha P. Quanz",
+        "Sarah Rugheimer",
+        "Fabian Wunderlich",
+        "the LIFE collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-21",
+      "doi": "10.1051/0004-6361/202243760",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2204.10041v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Interferometer For Exoplanets (LIFE): III. Spectral resolution, wavelength range and sensitivity requirements based on atmospheric retrieval analyses of an exo-Earth",
+      "snippet": "Temperate terrestrial exoplanets are likely common objects, but their discovery and characterization is very challenging. Concepts for optimized space missions to overcome these challenges are being studied. The LIFE initiative focuses on the development of a space-based mid-infrared (MIR) nulling interferometer probing the thermal emission of a large sample of exoplanets. We derive first estimates for the signal-to-noise (S/N), spectral resolution (R), and wavelength requirements for LIFE. Using an Earth-twin exoplanet as reference case, we quantify how well planetary/atmospheric properties c",
+      "full_text": "Temperate terrestrial exoplanets are likely common objects, but their discovery and characterization is very challenging. Concepts for optimized space missions to overcome these challenges are being studied. The LIFE initiative focuses on the development of a space-based mid-infrared (MIR) nulling interferometer probing the thermal emission of a large sample of exoplanets. We derive first estimates for the signal-to-noise (S/N), spectral resolution (R), and wavelength requirements for LIFE. Using an Earth-twin exoplanet as reference case, we quantify how well planetary/atmospheric properties can be constrained from MIR spectra of different quality. We simulate LIFE observations of an Earth-twin orbiting a G2V star at 10 pc from the Sun with different levels of exozodiacal dust emissions. We combine a cloud-free 1D radiative transfer model and the nested sampling algorithm to retrieve planetary/atmospheric properties from input spectra of different wavelength coverage, R, and S/N. We find that H2O, CO2, and O3 are detectable if S/N$\\geq$10 (uncertainty $\\leq\\pm1.0$ dex). We find upper limits for N2O (abundance $\\leq10^{-3}$). CO, N2, and O2 are unconstrained in all cases. The limit for a CH4 detection is R $= 50$, S/N $=10$. We further correctly determine the exoplanet radius (uncertainty $\\leq\\pm10\\%$), surface temperature (uncertainty $\\leq\\pm20$K), and surface pressure (uncertainty $\\leq\\pm0.5$ dex). With the current LIFE design, the observation time required to reach the specified S/N amounts to $\\sim7$ weeks with 4x2m apertures. We conclude that a minimum wavelength coverage of $4-18.5μ$m, a R of 50 and an S/N of 10 is required. With the current assumptions, the atmospheric characterization of several Earth-like exoplanets at a distance of 10 pc and within a reasonable amount of observing time will require apertures $\\geq2$ meters.",
+      "url": "https://arxiv.org/abs/2112.02054v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "B. S. Konrad",
+        "E. Alei",
+        "D. Angerhausen",
+        "Ó. Carrión-González",
+        "J. J. Fortney",
+        "J. L. Grenfell",
+        "D. Kitzmann",
+        "P. Mollière",
+        "S. Rugheimer",
+        "F. Wunderlich",
+        "S. P. Quanz",
+        "the LIFE Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-12-03",
+      "doi": "10.1051/0004-6361/202141964",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2112.02054v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Post-Processing of Additively Manufactured Metal Parts",
+      "snippet": "Abstract This article describes post-processing techniques for machining, finishing, heat treating, and deburring used to remove additive manufacturing (AM) metallic workpieces from a base plate and subsequent techniques to enhance printed workpieces. The AM processes include powder bed fusion, binder jetting, and direct energy deposition. The discussion provides information on powder removal, powder recycling and conditioning, part removal, and part enhancement. The mechanism, applications, advantages, and limitations of mechanical, radiation, and chemical-finishing processes as well as the p",
+      "full_text": "Abstract This article describes post-processing techniques for machining, finishing, heat treating, and deburring used to remove additive manufacturing (AM) metallic workpieces from a base plate and subsequent techniques to enhance printed workpieces. The AM processes include powder bed fusion, binder jetting, and direct energy deposition. The discussion provides information on powder removal, powder recycling and conditioning, part removal, and part enhancement. The mechanism, applications, advantages, and limitations of mechanical, radiation, and chemical-finishing processes as well as the properties of the resulting material are also covered.",
+      "url": "https://doi.org/10.31399/asm.hb.v24.a0006570",
+      "_adapter": "crossref",
+      "authors": [
+        "Wayne Hung"
+      ],
+      "venue": "Additive Manufacturing Processes",
+      "publication_date": "2020",
+      "doi": "10.31399/asm.hb.v24.a0006570",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review2)",
+      "snippet": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review2)",
+      "full_text": null,
+      "url": "https://doi.org/10.21956/openreseurope.18265.r43400",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.21956/openreseurope.18265.r43400",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review1)",
+      "snippet": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review1)",
+      "full_text": null,
+      "url": "https://doi.org/10.21956/openreseurope.18265.r43402",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.21956/openreseurope.18265.r43402",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fräsbearbeitung von Additivbauteilen*/Milling of additively manufactured parts – post-processing potential for automation of additively manufactured serial parts",
+      "snippet": "<p>Die Additive Fertigung mittels Laser-Strahlschmelzen eröffnet in Bezug auf Leichtbaukonstruktionen viele Möglichkeiten. Um qualitativ hochwertige Funktionsbauteile zu fertigen, ist jedoch in den meisten Fällen eine spanende Nachbearbeitung erforderlich. Zu deren produktiver Umsetzung wurde im Rahmen des vorliegenden Beitrags eine Prozesskette am Beispiel des Fräsens definiert. Sie wurde zudem auf ihr Automatisierungspotenzial hin analysiert und an ausgewählten Prozessbausteinen wurden Automatisierungsmaßnahmen umgesetzt.</p>\n                  <p>&amp;nbsp;</p>\n                  <p>Additive ",
+      "full_text": "<p>Die Additive Fertigung mittels Laser-Strahlschmelzen eröffnet in Bezug auf Leichtbaukonstruktionen viele Möglichkeiten. Um qualitativ hochwertige Funktionsbauteile zu fertigen, ist jedoch in den meisten Fällen eine spanende Nachbearbeitung erforderlich. Zu deren produktiver Umsetzung wurde im Rahmen des vorliegenden Beitrags eine Prozesskette am Beispiel des Fräsens definiert. Sie wurde zudem auf ihr Automatisierungspotenzial hin analysiert und an ausgewählten Prozessbausteinen wurden Automatisierungsmaßnahmen umgesetzt.</p>\n                  <p>&amp;nbsp;</p>\n                  <p>Additive manufacturing processes like laser beam melting enable many possibilities due to lightweight structures. However, a post-processing is necessary in most cases to produce high quality functional components. A process chain was developed for an efficient realization of the post-processing by milling. This process chain was analyzed for automation potentials and selected process modules were automated.</p>",
+      "url": "https://doi.org/10.37544/1436-4980-2019-06-25",
+      "_adapter": "crossref",
+      "authors": [
+        "C. Häußinger",
+        "M.F. Zäh"
+      ],
+      "venue": "wt Werkstattstechnik online",
+      "publication_date": "2019",
+      "doi": "10.37544/1436-4980-2019-06-25",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Enhancing tensile and fatigue properties of additively manufactured alloys by post-processing heat treatment",
+      "snippet": "Enhancing tensile and fatigue properties of additively manufactured alloys by post-processing heat treatment",
+      "full_text": null,
+      "url": "https://doi.org/10.32657/10356/161340",
+      "_adapter": "crossref",
+      "authors": [
+        "Jayaraj Radhakrishnan"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.32657/10356/161340",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Predicting Inherent Fatigue Scatter of Additively Manufactured Micro-Sized Metal Parts Using Synthetic Surfaces Regenerated by Generative Adversarial Networks",
+      "snippet": "Predicting Inherent Fatigue Scatter of Additively Manufactured Micro-Sized Metal Parts Using Synthetic Surfaces Regenerated by Generative Adversarial Networks",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4727378",
+      "_adapter": "crossref",
+      "authors": [
+        "Reza Talemi"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4727378",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A review on post processing techniques of additively manufactured metal parts for improving the material properties",
+      "snippet": "A review on post processing techniques of additively manufactured metal parts for improving the material properties",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.matpr.2021.03.016",
+      "_adapter": "crossref",
+      "authors": [
+        "K.A. Shiyas",
+        "R. Ramanujam"
+      ],
+      "venue": "Materials Today: Proceedings",
+      "publication_date": "2021",
+      "doi": "10.1016/j.matpr.2021.03.016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A holistic review on fatigue properties of additively manufactured metals",
+      "snippet": "Additive manufacturing (AM) technology is undergoing rapid development and emerging as an advanced technique that can fabricate complex near-net shaped and light-weight metallic parts with acceptable strength and fatigue performance. A number of studies have indicated that the strength or other mechanical properties of AM metals are comparable or even superior to that of conventionally manufactured metals, but the fatigue performance is still a thorny problem that may hinder the replacement of currently used metallic components by AM counterparts when the cyclic loading and thus fatigue failur",
+      "full_text": "Additive manufacturing (AM) technology is undergoing rapid development and emerging as an advanced technique that can fabricate complex near-net shaped and light-weight metallic parts with acceptable strength and fatigue performance. A number of studies have indicated that the strength or other mechanical properties of AM metals are comparable or even superior to that of conventionally manufactured metals, but the fatigue performance is still a thorny problem that may hinder the replacement of currently used metallic components by AM counterparts when the cyclic loading and thus fatigue failure dominates. This article reviews the state-of-art published data on the fatigue properties of AM metals, principally including $S$--$N$ data and fatigue crack growth data. The AM techniques utilized to generate samples in this review include powder bed fusion (e.g., EBM, SLM, DMLS) and directed energy deposition (e.g., LENS, WAAM). Further, the fatigue properties of AM metallic materials that involve titanium alloys, aluminum alloys, stainless steel, nickel-based alloys, magnesium alloys, and high entropy alloys, are systematically overviewed. In addition, summary figures or tables for the published data on fatigue properties are presented for the above metals, the AM techniques, and the influencing factors (manufacturing parameters, e.g., built orientation, processing parameter, and post-processing). The effects of build direction, particle, geometry, manufacturing parameters, post-processing, and heat-treatment on fatigue properties, when available, are provided and discussed. The fatigue performance and main factors affecting the fatigue behavior of AM metals are finally compared and critically analyzed, thus potentially providing valuable guidance for improving the fatigue performance of AM metals.",
+      "url": "https://arxiv.org/abs/2311.07046v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Min Yi",
+        "Wei Tang",
+        "Yiqi Zhu",
+        "Chenguang Liang",
+        "Ziming Tang",
+        "Yan Yin",
+        "Weiwei He",
+        "Shen Sun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2311.07046v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reverse Engineering of Additively Manufactured Parts: Integrating 3D Scanning and Simulation-Driven Distortion Compensation",
+      "snippet": "Reverse engineering can be used to derive a 3D model of an existing physical part when such a model is not readily available. For parts that will be fabricated with subtractive and formative manufacturing processes, existing reverse engineering techniques can be readily applied, but parts produced with additive manufacturing can present new challenges due to the high level of process-induced distortions and unique part attributes. This paper introduces an integrated 3D scanning and process simulation data-driven framework to minimize distortions of reverse-engineered additively manufactured co",
+      "full_text": "Reverse engineering can be used to derive a 3D model of an existing physical part when such a model is not readily available. For parts that will be fabricated with subtractive and formative manufacturing processes, existing reverse engineering techniques can be readily applied, but parts produced with additive manufacturing can present new challenges due to the high level of process-induced distortions and unique part attributes. This paper introduces an integrated 3D scanning and process simulation data-driven framework to minimize distortions of reverse-engineered additively manufactured components. This framework employs iterative finite element simulations to predict geometric distortions to minimize errors between the predicted and measured geometrical deviations of the key dimensional characteristics of the part. The effectiveness of this approach is then demonstrated by reverse engineering two Inconel-718 components manufactured using laser powder bed fusion additive manufacturing. This paper presents a remanufacturing process that combines reverse engineering and additive manufacturing, leveraging geometric feature-based part compensation through process simulation. Our approach can generate both compensated STL and parametric CAD models, eliminating laborious experimentation during reverse engineering. We evaluate the merits of STL-based and CAD-based approaches by quantifying the errors induced at the different steps of the proposed approach and analyzing the influence of varying part geometries. Using the proposed CAD-based method, the average absolute percent error between simulation-predicted distorted dimensions and actual measured dimensions of the manufactured parts was 0.087%, with better accuracy than the STL-based method.",
+      "url": "https://arxiv.org/abs/2509.05857v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jannatul Bushra",
+        "Md Habibor Rahman",
+        "Mohammed Shafae",
+        "Hannah D. Budinoff"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-06",
+      "doi": "10.1108/RPJ-06-2024-0267",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.05857v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MM-Open5x: Practical Conformal Electronics via Multi-Material Multi-Axis Additive Manufacturing",
+      "snippet": "Multi-axis, multi-material additive manufacturing enables the production of conformal electronic systems that are difficult to realise using planar processes and can offer enhanced performance; however, accessibility and reproducibility remain challenging. This paper presents MM-Open5x, an open and low-cost multi-material, multi-axis additive manufacturing workflow for practical conformal electronics. The workflow spans design, simulation, toolpath generation, fabrication, testing, and assembly, and is released alongside complete design files, toolpaths, and representative G-code. Representati",
+      "full_text": "Multi-axis, multi-material additive manufacturing enables the production of conformal electronic systems that are difficult to realise using planar processes and can offer enhanced performance; however, accessibility and reproducibility remain challenging. This paper presents MM-Open5x, an open and low-cost multi-material, multi-axis additive manufacturing workflow for practical conformal electronics. The workflow spans design, simulation, toolpath generation, fabrication, testing, and assembly, and is released alongside complete design files, toolpaths, and representative G-code. Representative case studies demonstrate both the benefits and limitations of multi-axis deposition in practice, explicitly documenting common failure modes, calibration sensitivities, assembly bottlenecks, and material variability. Rather than prescribing an optimal solution, MM-Open5x is presented as a transparent, reproducible foundation upon which a broader community can iterate, extend, and apply conformal electronics workflows across diverse application domains.",
+      "url": "https://arxiv.org/abs/2611.28772v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Iván Revenga Riesco",
+        "Freddie Hong",
+        "Borut Lampret",
+        "Connor Myant",
+        "David Boyle"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.28772v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "5-axis Multi-material Desktop Additive Manufacturing of Conformal Antennas",
+      "snippet": "This paper describes the novel use of low-cost, 5-axis, multi-material additive manufacturing to fabricate functional, complex conformal antennas. Using a customised open source 5-axis desktop printer incorporating conductive filaments, conformal S-band patch and Ultra-Wide Band antennas were fabricated and compared against planar-printed counterparts and electromagnetic simulations. Results show the potential of the approach for superior impedance matching, reduced fabrication time, and cost savings; highlighting the applicability of multi-axis multi-material prototyping of antennas with comp",
+      "full_text": "This paper describes the novel use of low-cost, 5-axis, multi-material additive manufacturing to fabricate functional, complex conformal antennas. Using a customised open source 5-axis desktop printer incorporating conductive filaments, conformal S-band patch and Ultra-Wide Band antennas were fabricated and compared against planar-printed counterparts and electromagnetic simulations. Results show the potential of the approach for superior impedance matching, reduced fabrication time, and cost savings; highlighting the applicability of multi-axis multi-material prototyping of antennas with complex geometries.",
+      "url": "https://arxiv.org/abs/2509.01448v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ivan Revenga Riesco",
+        "Borut Lampret",
+        "Connor Myant",
+        "David Boyle"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.01448v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Machine learning for predicting fatigue properties of additively manufactured materials",
+      "snippet": "Fatigue properties of additively manufactured (AM) materials depend on many factors such as AM processing parameter, microstructure, residual stress, surface roughness, porosities, post-treatments, etc. Their evaluation inevitably requires these factors combined as many as possible, thus resulting in low efficiency and high cost. In recent years, their assessment by leveraging the power of machine learning (ML) has gained increasing attentions. Here, we present a comprehensive overview on the state-of-the-art progress of applying ML strategies to predict fatigue properties of AM materials, as ",
+      "full_text": "Fatigue properties of additively manufactured (AM) materials depend on many factors such as AM processing parameter, microstructure, residual stress, surface roughness, porosities, post-treatments, etc. Their evaluation inevitably requires these factors combined as many as possible, thus resulting in low efficiency and high cost. In recent years, their assessment by leveraging the power of machine learning (ML) has gained increasing attentions. Here, we present a comprehensive overview on the state-of-the-art progress of applying ML strategies to predict fatigue properties of AM materials, as well as their dependence on AM processing and post-processing parameters such as laser power, scanning speed, layer height, hatch distance, built direction, post-heat temperature, etc. A few attempts in employing feedforward neural network (FNN), convolutional neural network (CNN), adaptive network-based fuzzy system (ANFS), support vector machine (SVM) and random forest (RF) to predict fatigue life and RF to predict fatigue crack growth rate are summarized. The ML models for predicting AM materials' fatigue properties are found intrinsically similar to the commonly used ones, but are modified to involve AM features. Finally, an outlook for challenges (i.e., small dataset, multifarious features, overfitting, low interpretability, unable extension from AM material data to structure life) and potential solutions for the ML prediction of AM materials' fatigue properties is provided.",
+      "url": "https://arxiv.org/abs/2304.11828v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Min Yi",
+        "Ming Xue",
+        "Peihong Cong",
+        "Yang Song",
+        "Haiyang Zhang",
+        "Lingfeng Wang",
+        "Liucheng Zhou",
+        "Yinghong Li",
+        "Wanlin Guo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.11828v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Uncertainty quantification of fatigue initiation life for powder bed fusion metal additive manufacturing",
+      "snippet": "Predicting fatigue life with quantified uncertainties is essential for the qualification of critical components produced by laser-based powder bed fusion additive manufacturing. We present a framework that propagates microstructure and defect uncertainties directly to a fatigue initiation life distribution for a specific part. In particular, microstructure and defect characterizations are obtained from electron backscatter diffraction and micro-computed tomography scan data, which in turn inform three physics-based simulations yielding the fatigue-affecting quantities: the elastic energy relea",
+      "full_text": "Predicting fatigue life with quantified uncertainties is essential for the qualification of critical components produced by laser-based powder bed fusion additive manufacturing. We present a framework that propagates microstructure and defect uncertainties directly to a fatigue initiation life distribution for a specific part. In particular, microstructure and defect characterizations are obtained from electron backscatter diffraction and micro-computed tomography scan data, which in turn inform three physics-based simulations yielding the fatigue-affecting quantities: the elastic energy release rate, the surface energy along the crack path, and the fatigue indicator parameter. Accounting for the uncertainties in these quantities and the high correlations among them due to the shared underlying microstructure, we derive a closed-form probability density function for the fatigue initiation life. This provides an analytical distribution instead of conservative deterministic predictions and enables more informed decision making for the qualification and deployment of additively manufactured components. Applying the framework to 316L stainless steel parts produced by an EOS M290 laser powder bed fusion machine, we find that both grain sizes and void distributions influence the fatigue initiation life distribution. Specifically, for a fixed total void volume fraction, larger grain sizes cause a marginal reduction in fatigue initiation life, and a population of many small voids is more favorable for fatigue life than fewer, larger voids of equivalent total volume.",
+      "url": "https://arxiv.org/abs/2609.03163v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yulin Guo",
+        "Veera Sundararaghavan",
+        "Boris Kramer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.03163v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Defect-based characterization of the fatigue behavior of additively manufactured titanium aluminides",
+      "snippet": "The additively manufactured titanium aluminide alloy TNM-B1 was characterized microstructurally and mechanically in the as-built and hot isostatically pressed (HIP) condition. Tensile and constant amplitude tests were performed at room temperature and 800 °C. Using fractographic SEM images, the fracture-inducing defect was identified. With the HIP, defect number and size could be reduced, increasing fatigue strength by 43% to 500 MPa. Using the model approaches of Murakami and Shiozawa, the fatigue life was correlated with the local stress intensity factor and could be described as function of",
+      "full_text": "The additively manufactured titanium aluminide alloy TNM-B1 was characterized microstructurally and mechanically in the as-built and hot isostatically pressed (HIP) condition. Tensile and constant amplitude tests were performed at room temperature and 800 °C. Using fractographic SEM images, the fracture-inducing defect was identified. With the HIP, defect number and size could be reduced, increasing fatigue strength by 43% to 500 MPa. Using the model approaches of Murakami and Shiozawa, the fatigue life was correlated with the local stress intensity factor and could be described as function of the stress amplitude as well as the size and location of fracture-inducing defects.",
+      "url": "https://arxiv.org/abs/2203.02260v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Teschke",
+        "J. Moritz",
+        "J. Tenkamp",
+        "A. Marquardt",
+        "C. Leyens",
+        "F. Walther"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.02260v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:16:29+0100"
+}

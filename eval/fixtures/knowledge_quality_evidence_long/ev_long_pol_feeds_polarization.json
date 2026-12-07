@@ -1,0 +1,1418 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_pol_feeds_polarization",
+  "path": "scientific_evidence",
+  "category": "political_science",
+  "description": "",
+  "query_raw": "@[tool:evidence] Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes?",
+  "query_clean": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes?",
+  "retrieval_query": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes?",
+  "standalone_question": "Effect of social media feed algorithms on political polarization",
+  "gold_subject": "social media feeds",
+  "gold_facet": "effect on political polarization",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:06:18+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes",
+      "crossref": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes",
+      "arxiv": "Is there good evidence that the way social media feeds are designed is actually driving political polarization, or does the research point mostly to other causes"
+    },
+    "standalone": {
+      "openalex": "Effect of social media feed algorithms on political polarization",
+      "crossref": "Effect of social media feed algorithms on political polarization",
+      "arxiv": "Effect of social media feed algorithms on political polarization"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 1158.2,
+      "crossref": 2771.8,
+      "arxiv": 2821.0
+    },
+    "standalone": {
+      "openalex": 819.4,
+      "crossref": 15727.8,
+      "arxiv": 904.6
+    }
+  },
+  "gold_route_discipline": "political_science",
+  "candidates": [
+    {
+      "title": "Social Media, Political Polarization, and Political Disinformation: A Review of the Scientific Literature",
+      "snippet": "Social Media, Political Polarization, and Political Disinformation: A Review of the Scientific Literature",
+      "full_text": null,
+      "url": "https://openalex.org/W2797202416",
+      "_adapter": "openalex",
+      "authors": [
+        "Joshua Aaron Tucker",
+        "Andrew M. Guess",
+        "Pablo Barberá",
+        "Cristian Vaccari",
+        "Alexandra Arons Siegel",
+        "Sergey Sanovich",
+        "Денис Стукал",
+        "Brendan J Nyhan"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2018",
+      "doi": "10.2139/ssrn.3144139",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social media",
+        "political polarization",
+        "political disinformation",
+        "fake news",
+        "rumors",
+        "research gaps",
+        "Misinformation and Its Impacts",
+        "Social Media and Politics",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media, News Consumption, and Polarization: Evidence from a Field Experiment",
+      "snippet": "Does the consumption of ideologically congruent news on social media exacerbate polarization? I estimate the effects of social media news exposure by conducting a large field experiment randomly offering participants subscriptions to conservative or liberal news outlets on Facebook. I collect data on the causal chain of media effects: subscriptions to outlets, exposure to news on Facebook, visits to online news sites, and sharing of posts, as well as changes in political opinions and attitudes. Four main findings emerge. First, random variation in exposure to news on social media substantially",
+      "full_text": "Does the consumption of ideologically congruent news on social media exacerbate polarization? I estimate the effects of social media news exposure by conducting a large field experiment randomly offering participants subscriptions to conservative or liberal news outlets on Facebook. I collect data on the causal chain of media effects: subscriptions to outlets, exposure to news on Facebook, visits to online news sites, and sharing of posts, as well as changes in political opinions and attitudes. Four main findings emerge. First, random variation in exposure to news on social media substantially affects the slant of news sites that individuals visit. Second, exposure to counter-attitudinal news decreases negative attitudes toward the opposing political party. Third, in contrast to the effect on attitudes, I find no evidence that the political leanings of news outlets affect political opinions. Fourth, Facebook’s algorithm is less likely to supply individuals with posts from counter-attitudinal outlets, conditional on individuals subscribing to them. Together, the results suggest that social media algorithms may limit exposure to counter-attitudinal news and thus increase polarization. (JEL C93, D72, L82)",
+      "url": "https://openalex.org/W3134323617",
+      "_adapter": "openalex",
+      "authors": [
+        "Roee Levy"
+      ],
+      "venue": "American Economic Review",
+      "publication_date": "2021",
+      "doi": "10.1257/aer.20191777",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "news consumption",
+        "political polarization",
+        "ideological echo chambers",
+        "Facebook",
+        "algorithmic curation",
+        "political attitudes",
+        "online news sharing",
+        "media influence",
+        "Media Influence and Politics",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Me, My Echo Chamber, and I: Introspection on Social Media Polarization",
+      "snippet": "Homophily - our tendency to surround ourselves with others who share our perspectives and opinions about the world - is both a part of human nature and an organizing principle underpinning many of our digital social networks. However, when it comes to politics or culture, homophily can amplify tribal mindsets and produce \"echo chambers\" that degrade the quality, safety, and diversity of discourse online. While several studies have empirically proven this point, few have explored how making users aware of the extent and nature of their political echo chambers influences their subsequent beliefs",
+      "full_text": "Homophily - our tendency to surround ourselves with others who share our perspectives and opinions about the world - is both a part of human nature and an organizing principle underpinning many of our digital social networks. However, when it comes to politics or culture, homophily can amplify tribal mindsets and produce \"echo chambers\" that degrade the quality, safety, and diversity of discourse online. While several studies have empirically proven this point, few have explored how making users aware of the extent and nature of their political echo chambers influences their subsequent beliefs and actions. In this paper, we introduce Social Mirror, a social network visualization tool that enables a sample of Twitter users to explore the politically-active parts of their social network. We use Social Mirror to recruit Twitter users with a prior history of political discourse to a randomized experiment where we evaluate the effects of different treatments on participants' i) beliefs about their network connections, ii) the political diversity of who they choose to follow, and iii) the political alignment of the URLs they choose to share. While we see no effects on average political alignment of shared URLs, we find that recommending accounts of the opposite political ideology to follow reduces participants» beliefs in the political homogeneity of their network connections but still enhances their connection diversity one week after treatment. Conversely, participants who enhance their belief in the political homogeneity of their Twitter connections have less diverse network connections 2-3 weeks after treatment. We explore the implications of these disconnects between beliefs and actions on future efforts to promote healthier exchanges in our digital public spheres.",
+      "url": "https://openalex.org/W4300918441",
+      "_adapter": "openalex",
+      "authors": [
+        "Nabeel Gillani",
+        "Ann Yuan",
+        "Martin Saveski",
+        "Soroush Vosoughi",
+        "Deb Kumar Roy"
+      ],
+      "venue": "International World Wide Web Conference (WWW)",
+      "publication_date": "2018",
+      "doi": "10.1145/3178876.3186130",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "echo chambers",
+        "homophily",
+        "political polarization",
+        "social network visualization",
+        "Twitter",
+        "political diversity",
+        "social mirror",
+        "online political discourse",
+        "network homogeneity",
+        "public sphere",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Algorithmic Management of Polarization and Violence on Social Media",
+      "snippet": "The Algorithmic Management of Polarization and Violence on Social Media",
+      "full_text": null,
+      "url": "https://openalex.org/W4375827590",
+      "_adapter": "openalex",
+      "authors": [
+        "Jonathan Stray",
+        "Ravi Iyer",
+        "Helena Puig Larrauri"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4429558",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "algorithmic management",
+        "social media",
+        "conflict escalation",
+        "polarization",
+        "online violence",
+        "content moderation",
+        "harassment",
+        "manipulation",
+        "conflict transformation",
+        "peacebuilding",
+        "platform design",
+        "constructive conflict",
+        "destructive conflict",
+        "Social Media and Politics",
+        "Ethics and Social Impacts of AI",
+        "Misinformation and Its Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
+      "snippet": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
+      "full_text": null,
+      "url": "https://openalex.org/W7171972745",
+      "_adapter": "openalex",
+      "authors": [
+        "Carter Bailey"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7207459",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social media",
+        "news sources",
+        "political polarization",
+        "affective polarization",
+        "ideological self-placement",
+        "partisan identity",
+        "age differences",
+        "partisan animosity",
+        "platform design",
+        "democratic politics",
+        "Social Media and Politics",
+        "Media Influence and Politics",
+        "Electoral Systems and Political Participation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
+      "snippet": "Social Media as a Primary News Source with Correlations of Political Polarization Among U.S. Adults",
+      "full_text": null,
+      "url": "https://openalex.org/W7201847037",
+      "_adapter": "openalex",
+      "authors": [
+        "Carter Bailey"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7209038",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social media",
+        "news sources",
+        "political polarization",
+        "affective polarization",
+        "ideological self-placement",
+        "partisan identity",
+        "age differences",
+        "partisan animosity",
+        "platform design",
+        "democratic politics",
+        "Social Media and Politics",
+        "Media Influence and Politics",
+        "Electoral Systems and Political Participation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social media and affective polarization: does Facebook news use fuel political in- and out-group affect in a multi-party context?",
+      "snippet": "Social media and affective polarization: does Facebook news use fuel political in- and out-group affect in a multi-party context?",
+      "full_text": null,
+      "url": "https://openalex.org/W4390704657",
+      "_adapter": "openalex",
+      "authors": [
+        "Patrick F. A. van Erkel",
+        "Peter Van Aelst"
+      ],
+      "venue": "Acta Politica",
+      "publication_date": "2024",
+      "doi": "10.1057/s41269-023-00324-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "affective polarization",
+        "social media",
+        "multiparty system",
+        "intergroup attitudes",
+        "political hostility",
+        "news consumption",
+        "political campaigns",
+        "Flanders",
+        "Social Media and Politics",
+        "Electoral Systems and Political Participation",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Internet Use and Political Polarization: A Review",
+      "snippet": "In this paper, I attempt to provide a comprehensive review of the evidence regarding the relationship between political polarization in the US and internet use. In the first part, I examine whether there has indeed been a rise in political polarization in the US in the last several decades. The remaining second and third parts deal with the relationship between polarization and internet use. I begin, in the second part, by reviewing evidence pertaining to the question of whether internet use plays a causal role in bringing about polarization. I then move, in the third part, to exploring the po",
+      "full_text": "In this paper, I attempt to provide a comprehensive review of the evidence regarding the relationship between political polarization in the US and internet use. In the first part, I examine whether there has indeed been a rise in political polarization in the US in the last several decades. The remaining second and third parts deal with the relationship between polarization and internet use. I begin, in the second part, by reviewing evidence pertaining to the question of whether internet use plays a causal role in bringing about polarization. I then move, in the third part, to exploring the possible means by which internet use might bring about polarization. By analogy to cigarettes and cancer, the second part examines whether cigarette smoking causes cancer, while the third part examines how cigarette smoking causes (or might cause) cancer. One focus, in the third section, is on the most often discussed mechanism of internet-caused polarization: segregated information exposure, which corresponds to claims that polarization is driven by an internet ecosystem characterized by “echo chambers”, “filter bubbles”, and otherwise partisan information consumption and dissemination. The brief summary for each of the three parts is this. First, there is evidence that polarization has been on the rise in the U.S. in the recent decades—but it depends what you measure. When comparing Republican and Democrats, there is strongest evidence for increases in affective polarization and policy-based polarization. Second, most analyses would marshal against a version of reality where the rise in the political polarization in recent decades is mostly accounted for by the dramatic rise in internet use over this same time period. However, one notable, well-conducted, large-scale randomized direct intervention study confirms that de-activating a social media account (Facebook) resulted in significant and non-trivially sized decreases in polarization, specifically related to political opinions and policy preferences (Allcott, Braghieri, Eichmeyer, & Gentzkow, 2019). Finally, the evidence is murkiest regarding how internet use might drive polarization. With regard to polarization via segregated information exposure, claims that partisans inhabit wildly segregated “echo chambers” or “filter bubbles” are largely overstated. Nevertheless, there are significant and meaningful differences in the political content that partisans of different political orientations consume online, comparable to the degree of segregation in national print newspaper readership. Causal evidence linking this differential exposure to political polarization is not as strong as evidence that differential exposure exists. Evidence for other mechanisms of polarization is suggestive but awaits strong empirical confirmation.",
+      "url": "https://openalex.org/W3160112194",
+      "_adapter": "openalex",
+      "authors": [
+        "Sebastian Deri"
+      ],
+      "venue": "PsyArXiv (OSF Preprints)",
+      "publication_date": "2019",
+      "doi": "10.31234/osf.io/u3xyb",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "political polarization",
+        "internet use",
+        "social media",
+        "echo chambers",
+        "filter bubbles",
+        "information segregation",
+        "affective polarization",
+        "American politics",
+        "Social Media and Politics",
+        "Media Influence and Politics",
+        "Electoral Systems and Political Participation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media Algorithms and Political Polarization",
+      "snippet": "This study investigates the relationship between algorithm-driven social media content and the growing phenomenon of political polarization. With social media platforms increasingly relying on personalized algorithms to curate user feeds, concerns have emerged about the creation of ideological echo chambers and the reinforcement of partisan attitudes. This research adopts a mixed-methods approach, combining survey data and semi-structured interviews to examine users’ awareness of algorithmic filtering, exposure to opposing viewpoints, and perceptions of political division. Findings suggest tha",
+      "full_text": "This study investigates the relationship between algorithm-driven social media content and the growing phenomenon of political polarization. With social media platforms increasingly relying on personalized algorithms to curate user feeds, concerns have emerged about the creation of ideological echo chambers and the reinforcement of partisan attitudes. This research adopts a mixed-methods approach, combining survey data and semi-structured interviews to examine users’ awareness of algorithmic filtering, exposure to opposing viewpoints, and perceptions of political division. Findings suggest that while users are moderately aware of how algorithms influence their content exposure, most perceive that their feeds largely reflect their existing beliefs. Moreover, the study identifies a significant association between algorithmic curation and heightened feelings of political division, particularly among frequent consumers of political content. The results contribute to ongoing debates about the societal implications of algorithmic personalization and offer recommendations for enhancing digital media literacy and platform transparency to mitigate polarization effects.",
+      "url": "https://openalex.org/W7213774671",
+      "_adapter": "openalex",
+      "authors": [
+        "Entisar Alobaidi",
+        "Mohamed Mallek",
+        "Fakhri Elfaki"
+      ],
+      "venue": "International Journal of Scientific Research and Management (IJSRM)",
+      "publication_date": "2026",
+      "doi": "10.18535/ijsrm/v14i09.sh03",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media algorithms",
+        "political polarization",
+        "algorithmic personalization",
+        "echo chambers",
+        "partisan attitudes",
+        "political division",
+        "digital media literacy",
+        "platform transparency",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media Algorithm and Political Polarization",
+      "snippet": "Algorithms on social media sites decide what content users see in their feeds. The main purpose of these algorithms is to keep people interested by showing them posts that they are more likely to like, share, or comment on. However, this system can also cause problems in online political discussions. Algorithms often promote content that is emotional, dramatic, or strongly opinionated, because this type of content gets more views. As a result, users might mostly see posts that agree with their existing beliefs. This can lead to echo chambers, where people only hear the same opinions and rarely",
+      "full_text": "Algorithms on social media sites decide what content users see in their feeds. The main purpose of these algorithms is to keep people interested by showing them posts that they are more likely to like, share, or comment on. However, this system can also cause problems in online political discussions. Algorithms often promote content that is emotional, dramatic, or strongly opinionated, because this type of content gets more views. As a result, users might mostly see posts that agree with their existing beliefs. This can lead to echo chambers, where people only hear the same opinions and rarely see things from a different point of view. Over time, this can make politics more divided and make online discussions less open. This study looks at how algorithms on social media affect political polarization. The study starts by looking at research papers, articles, and real-world examples from fields like political science and media studies. These sources help us understand how recommendation systems work and how they might affect the political content people see online. This research goes beyond a simple literature review; it also includes the development of a machine learning model. This model is trained on social media data to find patterns in political posts, how users interact with them, and how opinion-based information spreads. The results show that algorithms designed to maximize engagement often promote more extreme or emotionally charged content because it gets more user interaction. This can strengthen existing beliefs, reduce openness to new ideas, and speed up the spread of misleading information. In addition, the machine learning analysis shows that users who frequently engage with political content tend to see more of the same type of content over time. The research findings indicate that while algorithms contribute to content personalization, their unchecked application could intensify political polarization. To mitigate these potential dangers, the study advocates for increased algorithm transparency, the implementation of more robust regulations for online platforms, and the promotion of digital literacy, thereby enabling users to better understand and critically evaluate the information encountered online.",
+      "url": "https://openalex.org/W7162509715",
+      "_adapter": "openalex",
+      "authors": [
+        "Ankush Sharma, Bhupesh Relan, Chirag, Anuj"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.20409681",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social media algorithms",
+        "political polarization",
+        "echo chambers",
+        "recommender systems",
+        "engagement optimization",
+        "misinformation spread",
+        "algorithmic transparency",
+        "platform regulation",
+        "digital literacy",
+        "content personalization",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How social media shapes polarization",
+      "snippet": "How social media shapes polarization",
+      "full_text": null,
+      "url": "https://openalex.org/W3195910376",
+      "_adapter": "openalex",
+      "authors": [
+        "Jay Joseph Van Bavel",
+        "Steve Rathje",
+        "Elizabeth Harris",
+        "Claire Robertson",
+        "Anni Sternisko"
+      ],
+      "venue": "Trends in Cognitive Sciences",
+      "publication_date": "2021",
+      "doi": "10.1016/j.tics.2021.07.013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "political polarization",
+        "message content",
+        "platform design",
+        "algorithmic curation",
+        "echo chambers",
+        "cognitive processes",
+        "social processes",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reranking partisan animosity in algorithmic social media feeds alters affective polarization",
+      "snippet": "Today, social media platforms hold the sole power to study the effects of feed-ranking algorithms. We developed a platform-independent method that reranks participants' feeds in real time and used this method to conduct a preregistered 10-day field experiment with 1256 participants on X during the 2024 US presidential campaign. Our experiment used a large language model to rerank posts that expressed antidemocratic attitudes and partisan animosity (AAPA). Decreasing or increasing AAPA exposure shifted out-party partisan animosity by more than 2 points on a 100-point feeling thermometer, with n",
+      "full_text": "Today, social media platforms hold the sole power to study the effects of feed-ranking algorithms. We developed a platform-independent method that reranks participants' feeds in real time and used this method to conduct a preregistered 10-day field experiment with 1256 participants on X during the 2024 US presidential campaign. Our experiment used a large language model to rerank posts that expressed antidemocratic attitudes and partisan animosity (AAPA). Decreasing or increasing AAPA exposure shifted out-party partisan animosity by more than 2 points on a 100-point feeling thermometer, with no detectable differences across party lines, providing causal evidence that exposure to AAPA content alters affective polarization. This work establishes a method to study feed algorithms without requiring platform cooperation, enabling independent evaluation of ranking interventions in naturalistic settings.",
+      "url": "https://openalex.org/W4416752539",
+      "_adapter": "openalex",
+      "authors": [
+        "Tiziano Piccardi",
+        "Martin Saveski",
+        "Chenyan Jia",
+        "Jeffrey T. Hancock",
+        "Jeanne L. Tsai",
+        "Michael S. Bernstein"
+      ],
+      "venue": "Science",
+      "publication_date": "2025",
+      "doi": "10.1126/science.adu5584",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "algorithmic curation",
+        "partisan animosity",
+        "affective polarization",
+        "Twitter",
+        "feeling thermometers",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The IRA, Social Media and Political Polarization in the United States, 2012-2018",
+      "snippet": "Russia’s Internet Research Agency (IRA) launched an extended attack on the United States by using computational propaganda to misinform and polarize US voters. This report provides the first major analysis of this attack based on data provided by social media firms to the Senate Select Committee on Intelligence (SSCI). This analysis answers several key questions about the activities of the known IRA accounts. In this analysis, we investigate how the IRA exploited the tools and platforms of Facebook, Instagram, Twitter, and YouTube to impact US users. We identify which aspects of the IRA’s camp",
+      "full_text": "Russia’s Internet Research Agency (IRA) launched an extended attack on the United States by using computational propaganda to misinform and polarize US voters. This report provides the first major analysis of this attack based on data provided by social media firms to the Senate Select Committee on Intelligence (SSCI). This analysis answers several key questions about the activities of the known IRA accounts. In this analysis, we investigate how the IRA exploited the tools and platforms of Facebook, Instagram, Twitter, and YouTube to impact US users. We identify which aspects of the IRA’s campaign strategy got the most traction on social media and the means of microtargeting US voters with particular messages. • Between 2013 and 2018, the IRA’s Facebook, Instagram, and Twitter campaigns reached tens of millions of users in the United States. o Over 30 million users, between 2015 and 2017, shared the IRA’s Facebook and Instagram posts with their friends and family, liking, reacting to, and commenting on them along the way. o Peaks in advertising and organic activity often correspond to important dates in the US political calendar, crises, and international events. o IRA activities focused on the US began on Twitter in 2013 but quickly evolved into a multi-platform strategy involving Facebook, Instagram, and YouTube amongst other platforms. o The most far reaching IRA activity is in organic posting, not advertisements. • Russia's IRA activities were designed to polarize the US public and interfere in elections by: o campaigning for African American voters to boycott elections or follow the wrong voting procedures in 2016, and more recently for Mexican American and Hispanic voters to distrust US institutions; o encouraging extreme right-wing voters to be more confrontational; and o spreading sensationalist, conspiratorial, and other forms of junk political news and misinformation to voters across the political spectrum. • Surprisingly, these campaigns did not stop once Russia's IRA was caught interfering in the 2016 election. Engagement rates increased and covered a widening range of public policy issues, national security issues, and issues pertinent to younger voters. o The highest peak of IRA ad volume on Facebook is in April 2017—the month of the Syrian missile strike, the use of the Mother of All Bombs on ISIS tunnels in eastern Afghanistan, and the release of the tax reform plan. o IRA posts on Instagram and Facebook increased substantially after the election, with Instagram seeing the greatest increase in IRA activity. o The IRA accounts actively engaged with disinformation and practices common to Russian “trolling”. Some posts referred to Russian troll factories that flooded online conversations with posts, others denied being Russian trolls, and some even complained about the platforms’ alleged political biases when they faced account suspension.",
+      "url": "https://openalex.org/W2904943091",
+      "_adapter": "openalex",
+      "authors": [
+        "Philip N. Howard",
+        "Bharath Ganesh",
+        "Dimitra Liotsiou",
+        "John Kelly",
+        "Camille François"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Internet Research Agency",
+        "2016 US presidential election",
+        "political polarization",
+        "disinformation",
+        "computational propaganda",
+        "microtargeting",
+        "social media campaigns",
+        "Facebook",
+        "Instagram",
+        "Twitter",
+        "YouTube",
+        "African American voters",
+        "right-wing voters",
+        "trolling",
+        "Senate Select Committee on Intelligence",
+        "Misinformation and Its Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do social media feed algorithms affect attitudes and behavior in an election campaign?",
+      "snippet": "We investigated the effects of Facebook's and Instagram's feed algorithms during the 2020 US election. We assigned a sample of consenting users to reverse-chronologically-ordered feeds instead of the default algorithms. Moving users out of algorithmic feeds substantially decreased the time they spent on the platforms and their activity. The chronological feed also affected exposure to content: The amount of political and untrustworthy content they saw increased on both platforms, the amount of content classified as uncivil or containing slur words they saw decreased on Facebook, and the amount",
+      "full_text": "We investigated the effects of Facebook's and Instagram's feed algorithms during the 2020 US election. We assigned a sample of consenting users to reverse-chronologically-ordered feeds instead of the default algorithms. Moving users out of algorithmic feeds substantially decreased the time they spent on the platforms and their activity. The chronological feed also affected exposure to content: The amount of political and untrustworthy content they saw increased on both platforms, the amount of content classified as uncivil or containing slur words they saw decreased on Facebook, and the amount of content from moderate friends and sources with ideologically mixed audiences they saw increased on Facebook. Despite these substantial changes in users' on-platform experience, the chronological feed did not significantly alter levels of issue polarization, affective polarization, political knowledge, or other key attitudes during the 3-month study period.",
+      "url": "https://openalex.org/W4385298751",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew M. Guess",
+        "Neil A. Malhotra",
+        "Jennifer Pan",
+        "Pablo Barberá",
+        "Hunt Allcott",
+        "Taylor Brown",
+        "Adriana Crespo-Tenorio",
+        "Drew Dimmery",
+        "Deen Freelon",
+        "Matthew Aaron Gentzkow",
+        "Sandra González‐Bailón",
+        "Edward H. Kennedy",
+        "Young Mie Kim",
+        "David M. J. Lazer",
+        "Devra Coren Moehler",
+        "Brendan J Nyhan",
+        "Carlos Velasco Rivera",
+        "Jaime E. Settle",
+        "Daniel Robert Thomas",
+        "Emily A. Thorson",
+        "Rebekah Tromble",
+        "Arjun S. Wilkins",
+        "Magdalena Wojcieszak",
+        "Beixian Xiong",
+        "Chad Kiewiet de Jonge",
+        "Annie Franco",
+        "Winter Mason",
+        "Natalie Jomini Stroud",
+        "Joshua Aaron Tucker"
+      ],
+      "venue": "Science",
+      "publication_date": "2023",
+      "doi": "10.1126/science.abp9364",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Facebook",
+        "Instagram",
+        "2020 US presidential election",
+        "political campaigns",
+        "political polarization",
+        "affective polarization",
+        "political knowledge",
+        "user engagement",
+        "content exposure",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Political Polarization on Twitter",
+      "snippet": "In this study we investigate how social media shape the networked public sphere and facilitate communication between communities with different political orientations. We examine two networks of political communication on Twitter, comprised of more than 250,000 tweets from the six weeks leading up to the 2010 U.S. congressional midterm elections. Using a combination of network clustering algorithms and manually-annotated data we demonstrate that the network of political retweets exhibits a highly segregated partisan structure, with extremely limited connectivity between left- and right-leaning",
+      "full_text": "In this study we investigate how social media shape the networked public sphere and facilitate communication between communities with different political orientations. We examine two networks of political communication on Twitter, comprised of more than 250,000 tweets from the six weeks leading up to the 2010 U.S. congressional midterm elections. Using a combination of network clustering algorithms and manually-annotated data we demonstrate that the network of political retweets exhibits a highly segregated partisan structure, with extremely limited connectivity between left- and right-leaning users. Surprisingly this is not the case for the user-to-user mention network, which is dominated by a single politically heterogeneous cluster of users in which ideologically-opposed individuals interact at a much higher rate compared to the network of retweets. To explain the distinct topologies of the retweet and mention networks we conjecture that politically motivated individuals provoke interaction by injecting partisan content into information streams whose primary audience consists of ideologically-opposed users. We conclude with statistical evidence in support of this hypothesis.",
+      "url": "https://openalex.org/W4312820073",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Conover",
+        "Jacob Ratkiewicz",
+        "Matthew Francisco",
+        "Bruno Gonçalves",
+        "Filippo Menczer",
+        "Alessandro Flammini"
+      ],
+      "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+      "publication_date": "2021",
+      "doi": "10.1609/icwsm.v5i1.14126",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "political polarization",
+        "Twitter",
+        "retweets",
+        "mentions",
+        "social network topology",
+        "2010 midterm elections",
+        "political communication",
+        "information dissemination",
+        "network clustering",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Complex Network Analysis Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
+      "snippet": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
+      "full_text": null,
+      "url": "https://doi.org/10.3386/w29458",
+      "_adapter": "crossref",
+      "authors": [
+        "Rafael Di Tella",
+        "Ramiro Gálvez",
+        "Ernesto Schargrodsky"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.3386/w29458",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X During a Presidential Debate",
+      "snippet": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X During a Presidential Debate",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5293266",
+      "_adapter": "crossref",
+      "authors": [
+        "Rafael Di Tella",
+        "Ramiro Gálvez",
+        "Ernesto Schargrodsky"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5293266",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
+      "snippet": "We study how variation in social media access (Twitter/X) during a salient political event affects political polarization and stress, and how these exposure effects relate to broader patterns of selection into social media. We conducted a pre-registered laboratory experiment during the 2019 Argentine presidential debate, recruiting both Twitter users and non-users. Twitter users were randomly assigned to one of four conditions: watching the debate with their usual phone access, watching the debate with their phones switched off, watching the debate while interacting with an experimenter-run Tw",
+      "full_text": "We study how variation in social media access (Twitter/X) during a salient political event affects political polarization and stress, and how these exposure effects relate to broader patterns of selection into social media. We conducted a pre-registered laboratory experiment during the 2019 Argentine presidential debate, recruiting both Twitter users and non-users. Twitter users were randomly assigned to one of four conditions: watching the debate with their usual phone access, watching the debate with their phones switched off, watching the debate while interacting with an experimenter-run Twitter account that shared a balanced mix of partisan content, or watching a politically neutral documentary without phones. Non- Twitter participants were randomly assigned to watch the debate or the documentary without phones. Selection comparisons indicate that recruited Twitter users are more polarized than recruited non-users. Causal exposure comparisons within the Twitter-user sample show that two strategies often proposed to reduce political polarization on social media, removing access to the platform and exposing users to counter-attitudinal content, do not reduce polarization and may instead produce mild increases. The latter treatment also significantly increases physiological stress (as measured by salivary cortisol). Further exploratory analyses reveal substantial heterogeneity tied to users’ online political environments. Politically segregated individuals — that is, users embedded in echo chambers — exhibit clear backfire effects when access is removed or cross-ideological interactions are encouraged. In particular, both treatments increase polarization among these users. In addition, when cross-ideological interaction is encouraged, segregated users concentrate a larger share of their Twitter engagement within like-minded networks and show higher cortisol levels. By contrast, non-segregated users show little to no response and closely resemble non-users. Moreover, the selection differences observed between recruited Twitter users and non-users in our sample are concentrated among politically segregated users.",
+      "url": "https://doi.org/10.2139/ssrn.3958645",
+      "_adapter": "crossref",
+      "authors": [
+        "Rafael Di Tella",
+        "Ramiro Gálvez",
+        "Ernesto Schargrodsky"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.2139/ssrn.3958645",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Social Media Exacerbate Political Polarization? Experimental Evidence from Varying Access to Twitter/X during a Presidential Debate",
+      "snippet": "We study how variation in social media access (Twitter/X) during a salient political event affects political polarization and stress, and how these exposure effects relate to broader patterns of selection into social media. We conducted a pre-registered laboratory experiment during the 2019 Argentine presidential debate, recruiting both Twitter users and non-users. Twitter users were randomly assigned to one of four conditions: watching the debate with their usual phone access, watching the debate with their phones switched off, watching the debate while interacting with an experimenter-run Tw",
+      "full_text": "We study how variation in social media access (Twitter/X) during a salient political event affects political polarization and stress, and how these exposure effects relate to broader patterns of selection into social media. We conducted a pre-registered laboratory experiment during the 2019 Argentine presidential debate, recruiting both Twitter users and non-users. Twitter users were randomly assigned to one of four conditions: watching the debate with their usual phone access, watching the debate with their phones switched off, watching the debate while interacting with an experimenter-run Twitter account that shared a balanced mix of partisan content, or watching a politically neutral documentary without phones. Non-Twitter participants were randomly assigned to watch the debate or the documentary without phones. Selection comparisons indicate that recruited Twitter users are more polarized than recruited non-users. Causal exposure comparisons within the Twitter-user sample show that two strategies often proposed to reduce political polarization on social media, removing access to the platform and exposing users to counter-attitudinal content, do not reduce polarization and may instead produce mild increases. The latter treatment also significantly increases physiological stress (as measured by salivary cortisol). Further exploratory analyses reveal substantial heterogeneity tied to users’ online political environments. Politically segregated individuals — that is, users embedded in echo chambers — exhibit clear backfire effects when access is removed or cross-ideological interactions are encouraged. In particular, both treatments increase polarization among these users. In addition, when cross-ideological interaction is encouraged, segregated users concentrate a larger share of their Twitter engagement within like-minded networks and show higher cortisol levels. By contrast, non-segregated users show little to no response and closely resemble non-users. Moreover, the selection differences observed between recruited Twitter users and non-users in our sample are concentrated among politically segregated users.",
+      "url": "https://doi.org/10.2139/ssrn.4721023",
+      "_adapter": "crossref",
+      "authors": [
+        "Rafael Di Tella",
+        "Ramiro H. Gálvez",
+        "Ernesto Schargrodsky"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4721023",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What does the ‘common good’ actually mean? Our research found common ground across the political divide",
+      "snippet": "What does the ‘common good’ actually mean? Our research found common ground across the political divide",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.j4ykadnhc",
+      "_adapter": "crossref",
+      "authors": [
+        "Melissa Wheeler",
+        "Samuel Wilson",
+        "Vlad Demsar",
+        "Naomi Baes"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.j4ykadnhc",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social Media, Participation, and Attitudes",
+      "snippet": "A wide body of evidence shows that the American electorate has become more politically polarized in recent years. There are a wide variety of explanations for this trend, including selective exposure to ideological news sources. This trend corresponds with the increased use of social media for political discussion. There are competing theories regarding whether the spread social media exacerbates or attenuates polarization in the evaluation of political and social groups. The purpose of this chapter is to evaluate these competing claims. This topic is explored using multivariate regression ana",
+      "full_text": "A wide body of evidence shows that the American electorate has become more politically polarized in recent years. There are a wide variety of explanations for this trend, including selective exposure to ideological news sources. This trend corresponds with the increased use of social media for political discussion. There are competing theories regarding whether the spread social media exacerbates or attenuates polarization in the evaluation of political and social groups. The purpose of this chapter is to evaluate these competing claims. This topic is explored using multivariate regression analysis and individual level data from the 2012 American National Election Time Series Study. The findings suggest that social media use actually attenuates rather than drives polarization.",
+      "url": "https://doi.org/10.4018/978-1-4666-9879-6.ch001",
+      "_adapter": "crossref",
+      "authors": [
+        "Justin W. Holmes",
+        "Ramona Sue McNeal"
+      ],
+      "venue": "Advances in Public Policy and Administration",
+      "publication_date": "2016",
+      "doi": "10.4018/978-1-4666-9879-6.ch001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "To What Extent Does Social Media Contribute to the Political Polarization and Spread of Misinformation Among the General Public?",
+      "snippet": "The emergence of social media as a pervasive force in modern society has created both opportunities and challenges for the promotion of democratic values and social progress. On the one hand, social media has enabled individuals around the world to connect with each other, share information, and engage in public debate in ways that were previously unimaginable. It has democratized the dissemination of knowledge and empowered individuals to participate in social and political movements with unprecedented speed and scale.&lt;br&gt;&lt;br&gt;On the other hand, the rise of social media has also gi",
+      "full_text": "The emergence of social media as a pervasive force in modern society has created both opportunities and challenges for the promotion of democratic values and social progress. On the one hand, social media has enabled individuals around the world to connect with each other, share information, and engage in public debate in ways that were previously unimaginable. It has democratized the dissemination of knowledge and empowered individuals to participate in social and political movements with unprecedented speed and scale.&lt;br&gt;&lt;br&gt;On the other hand, the rise of social media has also given rise to concerns about its impact on political polarization and the spread of misinformation among the general public. In particular, social media has been accused of facilitating the spread of \"fake news\" and propaganda, which can distort our understanding of the world and erode the trust in democratic institutions. Moreover, social media has been criticized for its ability to create \"echo chambers\" and \"filter bubbles,\" in which individuals are exposed only to information that confirms their pre-existing beliefs and biases, leading to increased polarization and fragmentation of public discourse.",
+      "url": "https://doi.org/10.2139/ssrn.4364843",
+      "_adapter": "crossref",
+      "authors": [
+        "Albert Tan"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4364843",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Developing a Conceptual Framework for Research on Social Media and Political Polarization",
+      "snippet": "Developing a Conceptual Framework for Research on Social Media and Political Polarization",
+      "full_text": null,
+      "url": "https://doi.org/10.15760/honors.908",
+      "_adapter": "crossref",
+      "authors": [
+        "Audrey Sanders"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.15760/honors.908",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Topic Shifts as a Proxy for Assessing Politicization in Social Media",
+      "snippet": "Politicization is a social phenomenon studied by political science characterized by the extent to which ideas and facts are given a political tone. A range of topics, such as climate change, religion and vaccines has been subject to increasing politicization in the media and social media platforms. In this work, we propose a computational method for assessing politicization in online conversations based on topic shifts, i.e., the degree to which people switch topics in online conversations. The intuition is that topic shifts from a non-political topic to politics are a direct measure of politi",
+      "full_text": "Politicization is a social phenomenon studied by political science characterized by the extent to which ideas and facts are given a political tone. A range of topics, such as climate change, religion and vaccines has been subject to increasing politicization in the media and social media platforms. In this work, we propose a computational method for assessing politicization in online conversations based on topic shifts, i.e., the degree to which people switch topics in online conversations. The intuition is that topic shifts from a non-political topic to politics are a direct measure of politicization -- making something political, and that the more people switch conversations to politics, the more they perceive politics as playing a vital role in their daily lives. A fundamental challenge that must be addressed when one studies politicization in social media is that, a priori, any topic may be politicized. Hence, any keyword-based method or even machine learning approaches that rely on topic labels to classify topics are expensive to run and potentially ineffective. Instead, we learn from a seed of political keywords and use Positive-Unlabeled (PU) Learning to detect political comments in reaction to non-political news articles posted on Twitter, YouTube, and TikTok during the 2022 Brazilian presidential elections. Our findings indicate that all platforms show evidence of politicization as discussion around topics adjacent to politics such as economy, crime and drugs tend to shift to politics. Even the least politicized topics had the rate in which their topics shift to politics increased in the lead up to the elections and after other political events in Brazil -- an evidence of politicization.",
+      "url": "https://arxiv.org/abs/2312.11326v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marcelo Sartori Locatelli",
+        "Pedro Calais",
+        "Matheus Prado Miranda",
+        "João Pedro Junho",
+        "Tomas Lacerda Muniz",
+        "Wagner Meira",
+        "Virgilio Almeida"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-18",
+      "doi": "10.1609/icwsm.v18i1.31366",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.11326v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multitask learning for recognizing stress and depression in social media",
+      "snippet": "Stress and depression are prevalent nowadays across people of all ages due to the quick paces of life. People use social media to express their feelings. Thus, social media constitute a valuable form of information for the early detection of stress and depression. Although many research works have been introduced targeting the early recognition of stress and depression, there are still limitations. There have been proposed multi-task learning settings, which use depression and emotion (or figurative language) as the primary and auxiliary tasks respectively. However, although stress is inextric",
+      "full_text": "Stress and depression are prevalent nowadays across people of all ages due to the quick paces of life. People use social media to express their feelings. Thus, social media constitute a valuable form of information for the early detection of stress and depression. Although many research works have been introduced targeting the early recognition of stress and depression, there are still limitations. There have been proposed multi-task learning settings, which use depression and emotion (or figurative language) as the primary and auxiliary tasks respectively. However, although stress is inextricably linked with depression, researchers face these two tasks as two separate tasks. To address these limitations, we present the first study, which exploits two different datasets collected under different conditions, and introduce two multitask learning frameworks, which use depression and stress as the main and auxiliary tasks respectively. Specifically, we use a depression dataset and a stressful dataset including stressful posts from ten subreddits of five domains. In terms of the first approach, each post passes through a shared BERT layer, which is updated by both tasks. Next, two separate BERT encoder layers are exploited, which are updated by each task separately. Regarding the second approach, it consists of shared and task-specific layers weighted by attention fusion networks. We conduct a series of experiments and compare our approaches with existing research initiatives, single-task learning, and transfer learning. Experiments show multiple advantages of our approaches over state-of-the-art ones.",
+      "url": "https://arxiv.org/abs/2305.18907v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Loukas Ilias",
+        "Dimitris Askounis"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-30",
+      "doi": "10.1016/j.osnem.2023.100270",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.18907v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Perspective-taking to Reduce Affective Polarization on Social Media",
+      "snippet": "The intensification of affective polarization worldwide has raised new questions about how social media platforms might be further fracturing an already-divided public sphere. As opposed to ideological polarization, affective polarization is defined less by divergent policy preferences and more by strong negative emotions towards opposing political groups, and thus arguably poses a formidable threat to rational democratic discourse. We explore if prompting perspective-taking on social media platforms can help enhance empathy between opposing groups as a first step towards reducing affective po",
+      "full_text": "The intensification of affective polarization worldwide has raised new questions about how social media platforms might be further fracturing an already-divided public sphere. As opposed to ideological polarization, affective polarization is defined less by divergent policy preferences and more by strong negative emotions towards opposing political groups, and thus arguably poses a formidable threat to rational democratic discourse. We explore if prompting perspective-taking on social media platforms can help enhance empathy between opposing groups as a first step towards reducing affective polarization. Specifically, we deploy a randomized field experiment through a browser extension to 1,611 participants on Twitter, which enables participants to randomly replace their feeds with those belonging to accounts whose political views either agree with or diverge from their own. We find that simply exposing participants to \"outgroup\" feeds enhances engagement, but not an understanding of why others hold their political views. On the other hand, framing the experience in familiar, empathic terms by prompting participants to recall a disagreement with a friend does not affect engagement, but does increase their ability to understand opposing views. Our findings illustrate how social media platforms might take simple steps that align with business objectives to reduce affective polarization.",
+      "url": "https://arxiv.org/abs/2110.05596v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Saveski",
+        "Nabeel Gillani",
+        "Ann Yuan",
+        "Prashanth Vijayaraghavan",
+        "Deb Roy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.05596v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Engaging Politically Diverse Audiences on Social Media",
+      "snippet": "We study how political polarization is reflected in the social media posts used by media outlets to promote their content online. In particular, we track the Twitter posts of several media outlets over the course of more than three years (566K tweets), and the engagement with these tweets from other users (104M retweets), modeling the relationship between the tweet text and the political diversity of the audience. We build a tool that integrates our model and helps journalists craft tweets that are engaging to a politically diverse audience, guided by the model predictions. To test the real-wo",
+      "full_text": "We study how political polarization is reflected in the social media posts used by media outlets to promote their content online. In particular, we track the Twitter posts of several media outlets over the course of more than three years (566K tweets), and the engagement with these tweets from other users (104M retweets), modeling the relationship between the tweet text and the political diversity of the audience. We build a tool that integrates our model and helps journalists craft tweets that are engaging to a politically diverse audience, guided by the model predictions. To test the real-world impact of the tool, we partner with the PBS documentary series Frontline and run a series of advertising experiments on Twitter. We find that in seven out of the ten experiments, the tweets selected by our model were indeed engaging to a more politically diverse audience, illustrating the effectiveness of our approach.",
+      "url": "https://arxiv.org/abs/2111.02646v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Saveski",
+        "Doug Beeferman",
+        "David McClure",
+        "Deb Roy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-11-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.02646v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Two Computational Models for Analyzing Political Attention in Social Media",
+      "snippet": "Understanding how political attention is divided and over what subjects is crucial for research on areas such as agenda setting, framing, and political rhetoric. Existing methods for measuring attention, such as manual labeling according to established codebooks, are expensive and can be restrictive. We describe two computational models that automatically distinguish topics in politicians' social media content. Our models---one supervised classifier and one unsupervised topic model---provide different benefits. The supervised classifier reduces the labor required to classify content according ",
+      "full_text": "Understanding how political attention is divided and over what subjects is crucial for research on areas such as agenda setting, framing, and political rhetoric. Existing methods for measuring attention, such as manual labeling according to established codebooks, are expensive and can be restrictive. We describe two computational models that automatically distinguish topics in politicians' social media content. Our models---one supervised classifier and one unsupervised topic model---provide different benefits. The supervised classifier reduces the labor required to classify content according to pre-determined topic list. However, tweets do more than communicate policy positions. Our unsupervised model uncovers both political topics and other Twitter uses (e.g., constituent service). These models are effective, inexpensive computational tools for political communication and social media research. We demonstrate their utility and discuss the different analyses they afford by applying both models to the tweets posted by members of the 115th U.S. Congress.",
+      "url": "https://arxiv.org/abs/1909.08189v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Libby Hemphill",
+        "Angela M. Schöpke-Gonzalez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-09-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1909.08189v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Coordinated Behavior on Social Media in 2019 UK General Election",
+      "snippet": "Coordinated online behaviors are an essential part of information and influence operations, as they allow a more effective disinformation's spread. Most studies on coordinated behaviors involved manual investigations, and the few existing computational approaches make bold assumptions or oversimplify the problem to make it tractable. Here, we propose a new network-based framework for uncovering and studying coordinated behaviors on social media. Our research extends existing systems and goes beyond limiting binary classifications of coordinated and uncoordinated behaviors. It allows to expose ",
+      "full_text": "Coordinated online behaviors are an essential part of information and influence operations, as they allow a more effective disinformation's spread. Most studies on coordinated behaviors involved manual investigations, and the few existing computational approaches make bold assumptions or oversimplify the problem to make it tractable. Here, we propose a new network-based framework for uncovering and studying coordinated behaviors on social media. Our research extends existing systems and goes beyond limiting binary classifications of coordinated and uncoordinated behaviors. It allows to expose different coordination patterns and to estimate the degree of coordination that characterizes diverse communities. We apply our framework to a dataset collected during the 2019 UK General Election, detecting and characterizing coordinated communities that participated in the electoral debate. Our work conveys both theoretical and practical implications and provides more nuanced and fine-grained results for studying online information manipulation.",
+      "url": "https://arxiv.org/abs/2008.08370v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leonardo Nizzoli",
+        "Serena Tardelli",
+        "Marco Avvenuti",
+        "Stefano Cresci",
+        "Maurizio Tesconi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.08370v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Understanding Musical Diversity via Online Social Media",
+      "snippet": "Musicologists and sociologists have long been interested in patterns of music consumption and their relation to socioeconomic status. In particular, the Omnivore Thesis examines the relationship between these variables and the diversity of music a person consumes. Using data from social media users of Last.fm and Twitter, we design and evaluate a measure that reasonably captures diversity of musical tastes. We use that measure to explore associations between musical diversity and variables that capture socioeconomic status, demographics, and personal traits such as openness and degree of inter",
+      "full_text": "Musicologists and sociologists have long been interested in patterns of music consumption and their relation to socioeconomic status. In particular, the Omnivore Thesis examines the relationship between these variables and the diversity of music a person consumes. Using data from social media users of Last.fm and Twitter, we design and evaluate a measure that reasonably captures diversity of musical tastes. We use that measure to explore associations between musical diversity and variables that capture socioeconomic status, demographics, and personal traits such as openness and degree of interest in music (into-ness). Our musical diversity measure can provide a useful means for studies of musical preferences and consumption. Also, our study of the Omnivore Thesis provides insights that extend previous survey and interview-based studies.",
+      "url": "https://arxiv.org/abs/1604.02522v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Minsu Park",
+        "Ingmar Weber",
+        "Mor Naaman",
+        "Sarah Vieweg"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-04-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1604.02522v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Do Political Detachment Users Receive Various Political Information on Social Media?",
+      "snippet": "In the election, political parties communicate political information to people through social media. The followers receive the information, but can users who are not followers, political detachment users, receive the information? We focus on political detachment users who do not follow any political parties, and tackle the following research question: do political detachment users receive various political information during the election period? The results indicate that the answer is No. We determined that the political detachment users only receive the information of a few political parties.",
+      "full_text": "In the election, political parties communicate political information to people through social media. The followers receive the information, but can users who are not followers, political detachment users, receive the information? We focus on political detachment users who do not follow any political parties, and tackle the following research question: do political detachment users receive various political information during the election period? The results indicate that the answer is No. We determined that the political detachment users only receive the information of a few political parties.",
+      "url": "https://arxiv.org/abs/1806.10173v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mitsuo Yoshida",
+        "Fujio Toriumi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-06-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.10173v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithmic Curation and User Engagement: Determining the Effect of Social Media Algorithms on Content Prioritization and User Polarization",
+      "snippet": "<p>The data dissemination through social media platforms has become a key medium. Nevertheless, these platforms depend on intricate algorithmic systems to execute various analytical processes and functions, which are fundamental to algorithmic operations. Algorithms go through large chunks of user data and how users behave in order to maximize user engagement. On the other hand, this infrastructure is developed with the intention of keeping the users on the platform for prolonged periods by serving content, ads and videos that are in sync with a user’s interests or likely to get a response. Th",
+      "full_text": "<p>The data dissemination through social media platforms has become a key medium. Nevertheless, these platforms depend on intricate algorithmic systems to execute various analytical processes and functions, which are fundamental to algorithmic operations. Algorithms go through large chunks of user data and how users behave in order to maximize user engagement. On the other hand, this infrastructure is developed with the intention of keeping the users on the platform for prolonged periods by serving content, ads and videos that are in sync with a user’s interests or likely to get a response. The research looks into the algorithmic work of social media — specifically, how algorithms of social media curate, filter and prioritize a content based upon user data. This study builds on work that has begun to explore algorithmic processes on social media platforms, focusing on how algorithms combine user data to curate, filter, and frontage content. The analysis is based on textual analysis of the impacts and the influences.</p>",
+      "url": "https://doi.org/10.31235/osf.io/jtky9_v1",
+      "_adapter": "crossref",
+      "authors": [
+        "emad sarker"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.31235/osf.io/jtky9_v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "THE IMPACT OF SOCIAL MEDIA ALGORITHMS ON POLITICAL POLARIZATION: A CROSS-CULTURAL PERSPECTIVE",
+      "snippet": "The rise of social media platforms has significantly transformed the landscape of political discourse. This article explores the impact of social media algorithms on political polarization, focusing on cross-cultural perspectives. Social media algorithms prioritize content based on user preferences and engagement, often reinforcing existing political beliefs. This creates echo chambers that exacerbate ideological divides. The study examines how algorithms contribute to political polarization in different cultural contexts, with a particular emphasis on Pakistan and Western societies. Through a",
+      "full_text": "The rise of social media platforms has significantly transformed the landscape of political discourse. This article explores the impact of social media algorithms on political polarization, focusing on cross-cultural perspectives. Social media algorithms prioritize content based on user preferences and engagement, often reinforcing existing political beliefs. This creates echo chambers that exacerbate ideological divides. The study examines how algorithms contribute to political polarization in different cultural contexts, with a particular emphasis on Pakistan and Western societies. Through a cross-cultural analysis, the article investigates the role of algorithms in shaping political opinions and behaviors, as well as their impact on democratic processes. The findings highlight the need for algorithmic transparency and regulation to mitigate the negative effects of political polarization.",
+      "url": "https://doi.org/10.71465/gmssrj1",
+      "_adapter": "crossref",
+      "authors": [
+        "Dr. Sarah Ahmed"
+      ],
+      "venue": "Global Media and Social Sciences Research Journal",
+      "publication_date": "2020",
+      "doi": "10.71465/gmssrj1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Influence of Social Media Algorithms on Political Polarization and Public Opinion",
+      "snippet": "Aim of the Study: The study examined the influence of social media algorithms on political polarization and public opinion in Pakistan. The research began by reviewing existing literature on the relationship between social media and political polarization. The study analyzed recent data on the use of social media in Pakistan, with a focus on the events of 9 May 2023, commonly referred to as the \"Black Day.\" Methodology: The paper used survey method to explore the ways in which social media algorithms are shaping political polarization in Pakistan. The study critically analyzed the implications",
+      "full_text": "Aim of the Study: The study examined the influence of social media algorithms on political polarization and public opinion in Pakistan. The research began by reviewing existing literature on the relationship between social media and political polarization. The study analyzed recent data on the use of social media in Pakistan, with a focus on the events of 9 May 2023, commonly referred to as the \"Black Day.\" Methodology: The paper used survey method to explore the ways in which social media algorithms are shaping political polarization in Pakistan. The study critically analyzed the implications of these actions and their potential impact on various aspects of the situation. Findings: The findings revealed that algorithmic curation of content on social media platforms may exacerbate political polarization. It is because algorithms tend to amplify content that is consistent with users' existing beliefs, while suppressing content that is not. This can lead to users becoming increasingly isolated in their own echo chambers, where they are only exposed to information that reinforces their existing views. Conclusion: The paper concluded that the increasing use of social media algorithms is likely to further exacerbate political polarization in the country. However, study suggests that there are steps that can be taken to mitigate these effects, such as greater transparency and regulation.",
+      "url": "https://doi.org/10.71016/oms/2ffw9391",
+      "_adapter": "crossref",
+      "authors": [
+        "Usama Javed",
+        "Umer Javed"
+      ],
+      "venue": "Online Media and Society",
+      "publication_date": "2023",
+      "doi": "10.71016/oms/2ffw9391",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithmic Intervention: Addressing Social Media Polarization Via Genetic Algorithms",
+      "snippet": "Algorithmic Intervention: Addressing Social Media Polarization Via Genetic Algorithms",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4814800",
+      "_adapter": "crossref",
+      "authors": [
+        "Zaka Mustafa"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4814800",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Polarization, Political",
+      "snippet": "Polarization, Political",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781452244723.n407",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Encyclopedia of Social Media and Politics",
+      "publication_date": "2014",
+      "doi": "10.4135/9781452244723.n407",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How to make friends within polarization? The effect of political perceptions of profile images on social media",
+      "snippet": "This paper verifies if social media users may follow or befriend others according to their perception of political ideology based on profile pictures. It consists of two studies involving 375 subjects in Brazil, between 2018 and 2022, a period of increasing political polarization and institutional crisis following the impeachment of a left-wing president and the election of a right-wing populist president. Having as stimuli the profile pictures of 240 young candidates for the Chamber of Deputies of Brazil, participants chose which ones they would befriend on social media. Political perceptions",
+      "full_text": "This paper verifies if social media users may follow or befriend others according to their perception of political ideology based on profile pictures. It consists of two studies involving 375 subjects in Brazil, between 2018 and 2022, a period of increasing political polarization and institutional crisis following the impeachment of a left-wing president and the election of a right-wing populist president. Having as stimuli the profile pictures of 240 young candidates for the Chamber of Deputies of Brazil, participants chose which ones they would befriend on social media. Political perceptions were the strongest predictor of making friends and could double the odds of friendship if the picture was perceived as left-wing. Candidates get more friends when the perceptions are accurate, demonstrating the incentives for people to signal more political cues on social media. Yet extremist attitudes decrease the likelihood of making new friends.",
+      "url": "https://doi.org/10.33774/apsa-2023-b3qm4",
+      "_adapter": "crossref",
+      "authors": [
+        "Francisco Brandao"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.33774/apsa-2023-b3qm4",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Political Polarization in the Digital Age with Pablo Barberá",
+      "snippet": "Political Polarization in the Digital Age with Pablo Barberá",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781526496119",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.4135/9781526496119",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recommendation Algorithms on Social Media: Unseen Drivers of Political Opinion",
+      "snippet": "Social media broadly refers to digital platforms and applications that simulate social interactions online. This study investigates the impact of social media platforms and their algorithms on political interest among users. As social media usage continues to rise, platforms like Facebook and X (formerly Twitter) play increasingly pivotal roles in shaping political discourse. By employing statistical analyses on data collected from over 3,300 participants, this research identifies significant differences in how various social media platforms influence political interest. Findings reveal that m",
+      "full_text": "Social media broadly refers to digital platforms and applications that simulate social interactions online. This study investigates the impact of social media platforms and their algorithms on political interest among users. As social media usage continues to rise, platforms like Facebook and X (formerly Twitter) play increasingly pivotal roles in shaping political discourse. By employing statistical analyses on data collected from over 3,300 participants, this research identifies significant differences in how various social media platforms influence political interest. Findings reveal that moderate Facebook users demonstrate decreased political engagement, whereas even minimal engagement with X significantly boosts political interest. The study further identifies demographic variations, noting that males, older individuals, Black or African American users, those with higher incomes show greater political interest. The demographic analysis highlights that Republicans are particularly active on social media - potentially influencing their social media engagement patterns. However, the study acknowledges a crucial limitation - the lack of direct data regarding the content users are exposed to which is shaping their social media experiences. Future research should explore these influences and consider additional popular platforms to enhance the understanding of social media's political impact. Addressing these gaps can provide deeper insights into digital political mobilization, aiding policymakers, educators, and platform designers in fostering healthier democratic engagement.",
+      "url": "https://arxiv.org/abs/2507.01978v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Waseq Billah"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2507.01978v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:19:53+0100"
+}

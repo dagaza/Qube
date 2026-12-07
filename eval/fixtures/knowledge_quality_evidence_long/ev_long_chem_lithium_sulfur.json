@@ -1,0 +1,1869 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_chem_lithium_sulfur",
+  "path": "scientific_evidence",
+  "category": "chemistry",
+  "description": "",
+  "query_raw": "@[tool:evidence] Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles?",
+  "query_clean": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles?",
+  "retrieval_query": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles?",
+  "standalone_question": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+  "gold_subject": "lithium-sulfur batteries",
+  "gold_facet": "capacity fade and fixes",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:02:51+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3,
+    "pubmed": 3,
+    "pubchem": 3,
+    "chemrxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "crossref": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "arxiv": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "pubmed": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "pubchem": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "chemrxiv": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles"
+    },
+    "standalone": {
+      "openalex": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "crossref": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "arxiv": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "pubchem": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "chemrxiv": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "pubmed": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
+    }
+  },
+  "deferred_adapters": {
+    "production": [
+      "chembl"
+    ],
+    "standalone": [
+      "chembl"
+    ]
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 1017.3,
+      "crossref": 5524.3,
+      "arxiv": 6349.7,
+      "pubchem": 12408.8,
+      "chembl": 4513.3,
+      "chemrxiv": 38578.0,
+      "pubmed": 465.6
+    },
+    "standalone": {
+      "openalex": 821.9,
+      "crossref": 8269.6,
+      "arxiv": 419.1,
+      "pubchem": 658.3,
+      "chembl": 20266.4,
+      "chemrxiv": 36768.2,
+      "pubmed": 373.3
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "chemistry",
+  "candidates": [
+    {
+      "title": "A Comprehensive Analysis of Lithium–Sulfur Batteries: Properties, Challenges, and Applications",
+      "snippet": "Lithium–sulfur (Li–S) batteries have emerged as a promising next-generation energy storage solution as the capacity demands on lithium-ion systems begin to exceed practical limits. In a global push for renewable energy and sustainable practices, Li–S technology offers several compelling advantages. Both lithium and sulfur are relatively inexpensive (especially compared to the transition metals used in lithium-ion cells), and Li–S batteries are easier and less costly to recycle. Moreover, Li–S chemistry carries a theoretical energy density about five times greater than that of current lithium-i",
+      "full_text": "Lithium–sulfur (Li–S) batteries have emerged as a promising next-generation energy storage solution as the capacity demands on lithium-ion systems begin to exceed practical limits. In a global push for renewable energy and sustainable practices, Li–S technology offers several compelling advantages. Both lithium and sulfur are relatively inexpensive (especially compared to the transition metals used in lithium-ion cells), and Li–S batteries are easier and less costly to recycle. Moreover, Li–S chemistry carries a theoretical energy density about five times greater than that of current lithium-ion batteries, making it attractive for high-energy-density applications. Because of these advantages, research interest in Li–S batteries remains high despite significant challenges that still limit their performance and lifespan. However, despite these advantages, several fundamental challenges limit the practical deployment of Li–S batteries, including the polysulfide shuttle effect, large volume expansion of sulfur during cycling, low intrinsic electrical conductivity of sulfur and its discharge products, and instability of the lithium metal anode caused by dendrite formation. This paper explains the working principles of Li–S batteries, analyzes the key challenges and recent achievements in their development, and surveys various mechanical engineering applications for which Li–S batteries are being explored, as well as prospects for their future commercialization and sustainability.",
+      "url": "https://openalex.org/W7138907245",
+      "_adapter": "openalex",
+      "authors": [
+        "Joshua Meeks",
+        "Milo Lawley",
+        "Nathan Ly",
+        "Renae Maxson",
+        "Nolan Mayberry",
+        "Subin Antony Jose",
+        "Pradeep L. Menezes"
+      ],
+      "venue": "Batteries",
+      "publication_date": "2026",
+      "doi": "10.3390/batteries12030104",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "polysulfide shuttle effect",
+        "sulfur volume expansion",
+        "lithium metal anode",
+        "lithium dendrite growth",
+        "energy density",
+        "battery commercialization",
+        "sustainable energy storage",
+        "mechanical engineering applications",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Roadmap for a sustainable circular economy in lithium-ion and future battery technologies",
+      "snippet": "The market dynamics, and their impact on a future circular economy for lithium-ion batteries (LIB), are presented in this roadmap, with safety as an integral consideration throughout the life cycle. At the point of end-of-life (EOL), there is a range of potential options—remanufacturing, reuse and recycling. Diagnostics play a significant role in evaluating the state-of-health and condition of batteries, and improvements to diagnostic techniques are evaluated. At present, manual disassembly dominates EOL disposal, however, given the volumes of future batteries that are to be anticipated, autom",
+      "full_text": "The market dynamics, and their impact on a future circular economy for lithium-ion batteries (LIB), are presented in this roadmap, with safety as an integral consideration throughout the life cycle. At the point of end-of-life (EOL), there is a range of potential options—remanufacturing, reuse and recycling. Diagnostics play a significant role in evaluating the state-of-health and condition of batteries, and improvements to diagnostic techniques are evaluated. At present, manual disassembly dominates EOL disposal, however, given the volumes of future batteries that are to be anticipated, automated approaches to the dismantling of EOL battery packs will be key. The first stage in recycling after the removal of the cells is the initial cell-breaking or opening step. Approaches to this are reviewed, contrasting shredding and cell disassembly as two alternative approaches. Design for recycling is one approach that could assist in easier disassembly of cells, and new approaches to cell design that could enable the circular economy of LIBs are reviewed. After disassembly, subsequent separation of the black mass is performed before further concentration of components. There are a plethora of alternative approaches for recovering materials; this roadmap sets out the future directions for a range of approaches including pyrometallurgy, hydrometallurgy, short-loop, direct, and the biological recovery of LIB materials. Furthermore, anode, lithium, electrolyte, binder and plastics recovery are considered in order to maximise the proportion of materials recovered, minimise waste and point the way towards zero-waste recycling. The life-cycle implications of a circular economy are discussed considering the overall system of LIB recycling, and also directly investigating the different recycling methods. The legal and regulatory perspectives are also considered. Finally, with a view to the future, approaches for next-generation battery chemistries and recycling are evaluated, identifying gaps for research. This review takes the form of a series of short reviews, with each section written independently by a diverse international authorship of experts on the topic. Collectively, these reviews form a comprehensive picture of the current state of the art in LIB recycling, and how these technologies are expected to develop in the future.",
+      "url": "https://openalex.org/W4311434429",
+      "_adapter": "openalex",
+      "authors": [
+        "Gavin D. J. Harper",
+        "Emma Kendrick",
+        "Paul A. Anderson",
+        "Wojciech Mrozik",
+        "Paul Andrew Christensen",
+        "Simon Lambert",
+        "David Greenwood",
+        "Prodip Kumar Das",
+        "Mohamed Ahmeid",
+        "Zoran Milojević",
+        "Wenjia Du",
+        "Dan J. L. Brett",
+        "Paul Robert Shearing",
+        "Alireza Rastegarpanah",
+        "Rustam Stolkin",
+        "Roberto Peter Zygmunt Sommerville",
+        "Anton Zorin",
+        "Jessica Macholz",
+        "Andrew P. Abbott",
+        "Dana L. Thompson",
+        "Nigel D. Browning",
+        "B. Layla Mehdi",
+        "Mounib Bahri",
+        "Felipe Schanider-Tontini",
+        "Daniel Nicholls",
+        "Christin Stallmeister",
+        "Bernd G. Friedrich",
+        "Marcus Sommerfeld",
+        "Laura Louise Driscoll",
+        "Abbey Jarvis",
+        "Emily C. Giles",
+        "Peter R. Slater",
+        "Virginia Echavarri‐Bravo",
+        "Giovanni Maddalena",
+        "Louise Horsfall",
+        "Linda L. Gaines",
+        "Qiang Dai",
+        "Shiva J. Jethwa",
+        "Albert L. Lipson",
+        "Gary A. Leeke",
+        "Thomas Cowell",
+        "Joseph Gresle Farthing",
+        "Greta Mariani",
+        "Amy Smith",
+        "Zubera Iqbal",
+        "Rabeeh Golmohammadzadeh",
+        "Luke Sweeney",
+        "Vannessa Goodship",
+        "Zheng Li",
+        "Jacqueline Sophie Edge",
+        "Laura Lander",
+        "Viet Nguyen‐Tien",
+        "R. Elliot",
+        "Oliver Heidrich",
+        "Margaret Slattery",
+        "Daniel Reed",
+        "Jyoti Ahuja",
+        "Aleksandra Čavoški",
+        "Robert Lee",
+        "Elizabeth Helen Driscoll",
+        "Jenny Baker",
+        "P. B. Littlewood",
+        "Iain B. Styles",
+        "Sampriti Mahanty",
+        "Frank Boons"
+      ],
+      "venue": "Journal of Physics Energy",
+      "publication_date": "2023",
+      "doi": "10.1088/2515-7655/acaa57",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-ion battery recycling",
+        "circular economy",
+        "end-of-life batteries",
+        "battery diagnostics",
+        "health status (engineering condition monitoring)",
+        "design for recycling",
+        "material recovery",
+        "pyrometallurgy",
+        "hydrometallurgy",
+        "biological recovery",
+        "lithium recovery",
+        "electrolyte recovery",
+        "binder recovery",
+        "battery safety",
+        "battery life cycle",
+        "recycling regulation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Advances in water splitting and lithium-ion batteries: pioneering sustainable energy storage and conversion technologies",
+      "snippet": "The global energy landscape is currently facing an unprecedented crisis. To address these difficulties, it is vital to create efficient and reliable energy storage and converting technologies. This review discusses the two important technologies; Water Splitting and Li-ion batteries for energy storage. Lithium-ion battery revolutionised convenient devices and electric motors with their higher energy-density, prolonged efficiency, and decreasing costs. Concurrently, Water splitting offers a pathway for hydrogen generation a clean fuel with high energy density, through electrolysis process. In t",
+      "full_text": "The global energy landscape is currently facing an unprecedented crisis. To address these difficulties, it is vital to create efficient and reliable energy storage and converting technologies. This review discusses the two important technologies; Water Splitting and Li-ion batteries for energy storage. Lithium-ion battery revolutionised convenient devices and electric motors with their higher energy-density, prolonged efficiency, and decreasing costs. Concurrently, Water splitting offers a pathway for hydrogen generation a clean fuel with high energy density, through electrolysis process. In this analysis, we will explore at the most recent breakthroughs, as well as the latest materials and catalysts, boosting the productivity and economic viability of water splitting. Electrode materials, electrolytes, and battery architectures that enhance performance and safety for Li-ion batteries are discussed. The integration of these technologies within renewable energy systems, highlighting their complementary roles in achieving carbon neutrality are also addressed in this review. We underscore the critical importance of water splitting and lithium-ion batteries in the sustainable energy landscape, through a comprehensive analysis of current research and future directions.",
+      "url": "https://openalex.org/W4406850002",
+      "_adapter": "openalex",
+      "authors": [
+        "Syeda Maria Hashmi",
+        "Shah Noor",
+        "Warda Parveen"
+      ],
+      "venue": "Frontiers in Energy Research",
+      "publication_date": "2025",
+      "doi": "10.3389/fenrg.2024.1465349",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "water splitting",
+        "lithium-ion batteries",
+        "hydrogen production",
+        "electrolysis",
+        "electrocatalysts",
+        "electrode materials",
+        "electrolytes",
+        "battery safety",
+        "energy storage",
+        "energy conversion",
+        "renewable energy integration",
+        "carbon neutrality",
+        "Electrocatalysts for Energy Conversion",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Hybrid Renewable Energy Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Battery Blind Spots: A Critical Examination of Lithium-Ion Sustainability in Electric Vehicles and Pathways to Greener Alternatives",
+      "snippet": "This paper takes a clear-eyed look at the widespread claim that lithium-ion batteries are the straightforward “green” solution for electric vehicles. Building on earlier critiques of overly optimistic urban technologies, it draws from the latest peer-reviewed studies and reports published between 2024 and 2025. After examining the full picture of environmental damage from mining, serious social concerns in supply chains, and looming economic evidence reveals significant trade-offs that are often downplayed. At the same time, the analysis explores genuinely promising alternatives already in dev",
+      "full_text": "This paper takes a clear-eyed look at the widespread claim that lithium-ion batteries are the straightforward “green” solution for electric vehicles. Building on earlier critiques of overly optimistic urban technologies, it draws from the latest peer-reviewed studies and reports published between 2024 and 2025. After examining the full picture of environmental damage from mining, serious social concerns in supply chains, and looming economic evidence reveals significant trade-offs that are often downplayed. At the same time, the analysis explores genuinely promising alternatives already in development: sodium-ion batteries, solid-state designs, and the increasingly popular lithium iron phosphate (LFP) chemistry. Using thematic analysis of real-world case studies in cities that have embraced electric mobility, the paper highlights persistent gaps in accountability and calls for a more honest, reflexive approach to design one that properly accounts for ecological and human costs from the outset. The core finding is straightforward yet urgent: without rapid scaling of battery recycling and a faster shift to alternative chemistries, projected shortages of key minerals by 2030 will create severe bottlenecks. Ultimately, this work contributes to the environmental political economy by offering concrete policy recommendations and innovation pathways toward electric vehicle systems that are not only low-carbon but also resource-efficient, socially responsible, and genuinely equitable.",
+      "url": "https://openalex.org/W7125489664",
+      "_adapter": "openalex",
+      "authors": [
+        "Riddhi Dhawan"
+      ],
+      "venue": "International Journal For Multidisciplinary Research",
+      "publication_date": "2026",
+      "doi": "10.36948/ijfmr.2026.v08i01.63453",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-ion batteries",
+        "electric vehicles",
+        "battery sustainability",
+        "battery recycling",
+        "sodium-ion batteries",
+        "solid-state batteries",
+        "lithium iron phosphate",
+        "battery alternatives",
+        "resource efficiency",
+        "urban electric mobility",
+        "Electric Vehicles and Infrastructure",
+        "Extraction and Separation Processes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Microfluidic Membraneless Vanadium Redox Flow Battery",
+      "snippet": "Currently, society is immersed in a process of energy transition towards a decarbonized, decentralized, and digitalized economic and technological model, setting increasingly ambitious objectives in terms of reducing polluting gas emissions, as well as increasing the penetration of renewable energy sources. This generates an increase in intermittency in energy production due to the dependence on climatic conditions by renewable energy. Furthermore, the operation of the electricity market was proposed in an energy and technological context different from the current one and must be adapted to m",
+      "full_text": "Currently, society is immersed in a process of energy transition towards a decarbonized, decentralized, and digitalized economic and technological model, setting increasingly ambitious objectives in terms of reducing polluting gas emissions, as well as increasing the penetration of renewable energy sources. This generates an increase in intermittency in energy production due to the dependence on climatic conditions by renewable energy. Furthermore, the operation of the electricity market was proposed in an energy and technological context different from the current one and must be adapted to maintain the quality and robustness conditions necessary in the electricity supply. The uncertainty generated by these events requires a technical solution that is also economically viable. Energy Storage Systems (ESS) are positioned as a possible solution due to their ability to store significant amounts of electrical energy for certain periods of time, providing stability and flexibility to the network. Among these systems, redox flow batteries (RFBs) are considered the best candidate due to their availability of decouple energy and power and their long cycle life. Vanadium redox flow batteries (VRFBs) are the most commercially available in the market. Although, recently, some advanced redox flow batteries have emerged, applying new concepts such as microfluidics, they have still to face various challenges to become a competitive technology. This thesis aims to contribute to the field of energy storage by providing a proof-of-concept of a Microfluidic Membraneless Vanadium Redox Flow Battery (MMVRFB). On the other hand, this thesis is part of an industrial development together with the start-up Micro Electrochemical Technologies S.L. (B5tec), within the scope of applying microfluidics to redox flow batteries, in order to improve the performance and obtain a Minimum Viable Product (MVP). To this end, this research is organized in five chapters. Chapter 1 introduces the context of this work and the importance of energy storage systems. The state of the art is described with detail and the conventional and advanced storage technologies with potential for use in the integration of renewables are reviewed and compared. Finally, scope and motivation of this new research is detailed. Chapter 2 assesses different designs and manufacturing techniques for the micro reactors, as well as different hydraulic systems alternatives and interface stabilization concerns. Chapter 3 focuses, from one side, on a complete study of the different materials (planar and three-dimensional materials) that could perform as porous electrodes in the microfluidic battery. Then, microfluidic cell reactors are manufactured with these porous electrodes, with and without membrane. On the other hand, different flow control systems are experimentally evaluated. Finally, flow control system is integrated together with microfluidic membrane vanadium redox flow battery to check the operational availability. Chapter 4 develops the first microfluidic membraneless vanadium redox flow battery proof-of-concept, with an automated closed-loop control, using micro actuators and micro sensors, in recirculation mode. Both the preconditioning process associated with the vanadium electrolyte and a charging and discharging process are studied. Chapter 5 explains general conclusions, dissemination contributions and future work.",
+      "url": "https://openalex.org/W4394855475",
+      "_adapter": "openalex",
+      "authors": [
+        "Beatriz Oraá‐Poblete"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.20868/upm.thesis.81148",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "energy storage systems",
+        "renewable energy intermittency",
+        "microreactors",
+        "porous electrodes",
+        "three-dimensional electrodes",
+        "flow control system",
+        "flow stabilization",
+        "decarbonization",
+        "decentralized energy",
+        "electricity market",
+        "minimum viable product",
+        "Aqueous and Flow Batteries",
+        "Membrane-based Ion Separation Techniques",
+        "Innovative Microfluidic and Catalytic Techniques Innovation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Optimized data-driven measurement methods and devices for modeling diagnosis and prediction of batteries behavior",
+      "snippet": "Batteries are playing an increasingly central role in today's society, driven by national and supranational entities as a means to facilitate the energy transition from fossil fuels to renewable sources, reducing emissions and pollution while aiming to enhance the quality of life in cities. An example of this push is the European Union's mandate that, by 2035, all vehicles sold in the European common market must be battery-powered. Simultaneously, the transition to an economy no longer reliant on fossil fuels is occurring, particularly in large-scale energy production, where renewable resource",
+      "full_text": "Batteries are playing an increasingly central role in today's society, driven by national and supranational entities as a means to facilitate the energy transition from fossil fuels to renewable sources, reducing emissions and pollution while aiming to enhance the quality of life in cities. An example of this push is the European Union's mandate that, by 2035, all vehicles sold in the European common market must be battery-powered. Simultaneously, the transition to an economy no longer reliant on fossil fuels is occurring, particularly in large-scale energy production, where renewable resources are being incentivized due to their intermittent energy supply nature, making energy storage devices crucial. Redox reactions-based batteries currently stand as the most efficient system for energy storage. They provide a higher energy density compared to any other available storage method. However, electrochemical cells are not without flaws, and improper management can lead to an increased risk of accidents with potentially tragic consequences. In this context, it is vital to develop methods that ensure proper battery operation, effective diagnostic tools, and predictive modeling. The topics addressed by predictive diagnostics align perfectly with the needs of electric energy storage systems. Notably, predictive diagnostics have gained significant traction in recent years, becoming a part of Industry 4.0, representing the latest industrial revolution focused on incorporating new production technologies to improve working conditions, increase the interconnection of production systems, and enhance plant resilience. Predictive diagnostics play a pivotal role in each of these aspects and are, therefore, fundamental within the framework of Industry 4.0. Predictive diagnostics, also known as predictive maintenance, is defined by two fundamental components: \"data acquisition\" and \"condition monitoring.\" The \"data acquisition\" process encompasses all the tools and systems used to acquire knowledge about the system. Without adequate measurement of the phenomenon that accurately reflects reality, any subsequent action is unlikely to succeed and can even be detrimental. The thesis work conducted spans both areas characterizing predictive maintenance. In the realm of measurements on electrochemical cells, data acquisition involves sensor-based systems, measuring intrinsic parameters (such as voltage, current, temperature, and internal impedance) and derived parameters (such as State of Charge and State of Health). This thesis addresses the issue of data quality, seeking methods that not only provide an understanding of the measured data but also its associated quality. Specifically, a measurement system for battery impedance was created, capable of stimulating by injecting an alternating current and measuring both the current and voltage to derive impedance. The system's flexibility allowed for the study of various signal forms (stepped sine and multisine). An analysis of processing was also carried out, introducing sinusoidal fitting as a method to overcome the time constraints dictated by Fast Fourier Transform (FFT). The effectiveness of the created measurement system led to the development of a distributed embedded measurement system designed specifically for UPS (Uninterruptible Power Supply). \"Condition monitoring\" can be divided into two significant sectors: Diagnosis, which involves understanding the current state of the battery through data acquisition systems, and Prognosis, which entails forecasting the future state of the battery. In this thesis, diagnosis is addressed through the development of a methodology for optimizing measurement times in estimating the state of charge of lithium iron phosphate batteries. Knowledge of the state of charge is crucial not only for providing users with information about system autonomy but also for supplying the Battery Management System (BMS) with insights into the state of individual cells and ena",
+      "url": "https://openalex.org/W7217785444",
+      "_adapter": "openalex",
+      "authors": [
+        "Carmine Bourelly"
+      ],
+      "venue": "Archivio Istituzionale della Ricerca - Università degli Studi di Cassino",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "battery diagnostics",
+        "predictive maintenance",
+        "condition monitoring",
+        "battery impedance measurement",
+        "multisine excitation",
+        "sinusoidal fitting",
+        "data quality",
+        "state of charge estimation",
+        "state of health estimation",
+        "electric energy storage",
+        "Industry 4.0",
+        "electrochemical cells",
+        "data acquisition system",
+        "sensor-based measurement",
+        "electric vehicles",
+        "renewable energy storage"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Technical and economic feasibility of a high-temperature self-assembling battery",
+      "snippet": "Thesis (M. Eng.)--Massachusetts Institute of Technology, Dept. of Materials Science and Engineering, 2006.",
+      "full_text": "Thesis (M. Eng.)--Massachusetts Institute of Technology, Dept. of Materials Science and Engineering, 2006.",
+      "url": "https://openalex.org/W1504022827",
+      "_adapter": "openalex",
+      "authors": [
+        "David J. Bradwell"
+      ],
+      "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "high-temperature batteries",
+        "battery design",
+        "technical feasibility",
+        "economic feasibility",
+        "energy storage",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Economic assessment of candidate materials for key components in a grid-scale liquid metal battery",
+      "snippet": "Thesis (S.M.)--Massachusetts Institute of Technology, Dept. of Materials Science and Engineering, 2011.",
+      "full_text": "Thesis (S.M.)--Massachusetts Institute of Technology, Dept. of Materials Science and Engineering, 2011.",
+      "url": "https://openalex.org/W1559840429",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael C. Parent"
+      ],
+      "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "liquid metal batteries",
+        "grid-scale energy storage",
+        "economic evaluation",
+        "candidate materials",
+        "battery components",
+        "cost analysis",
+        "Molten salt chemistry and electrochemical processes",
+        "Thermodynamic and Structural Properties of Metals and Alloys",
+        "Metallurgical Processes and Thermodynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Thresholds: Why do we have them?",
+      "snippet": "Thresholds: Why do we have them?",
+      "full_text": null,
+      "url": "https://doi.org/10.1094/grow-cot-12-24-481",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Grow: Plant Health Exchange",
+      "publication_date": "2025",
+      "doi": "10.1094/grow-cot-12-24-481",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recent advancements in carbon/sulfur electrode nanocomposites for lithium–sulfur batteries",
+      "snippet": "Recent advancements in carbon/sulfur electrode nanocomposites for lithium–sulfur batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-91934-0.00008-9",
+      "_adapter": "crossref",
+      "authors": [
+        "P. Rajkumar",
+        "K. Diwakar",
+        "R. Subadevi",
+        "M. Sivakumar"
+      ],
+      "venue": "Lithium-Sulfur Batteries",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-91934-0.00008-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Why so many unions oppose vaccine mandates – even when they actually support them",
+      "snippet": "Why so many unions oppose vaccine mandates – even when they actually support them",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.je5yawaut",
+      "_adapter": "crossref",
+      "authors": [
+        "Jeffrey Hirsch"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.je5yawaut",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Why do adults get shorter as they age? And how much height do they actually lose?",
+      "snippet": "Why do adults get shorter as they age? And how much height do they actually lose?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.pm79shwr4",
+      "_adapter": "crossref",
+      "authors": [
+        "Christopher Anderson"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.64628/aa.pm79shwr4",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recent developments in lithium–sulfur batteries",
+      "snippet": "Recent developments in lithium–sulfur batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-91934-0.00024-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Harshit Mahandra",
+        "Guillermo Alvial-Hein",
+        "Hadi Sharifidarabad",
+        "Fariborz Faraji",
+        "Ovender Singh"
+      ],
+      "venue": "Lithium-Sulfur Batteries",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-91934-0.00024-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "snippet": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30351256u",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.3403/30351256u",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "snippet": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30351256",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.3403/30351256",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "snippet": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
+      "full_text": null,
+      "url": "https://doi.org/10.3403/30293674u",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2017",
+      "doi": "10.3403/30293674u",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nanostructured S@VACNTs Cathode with Lithium Sulfate Barrier Layer for Exceptionally Stable Cycling in Lithium-Sulfur Batteries",
+      "snippet": "Lithium-sulfur technology garners significant interest due to sulfur's higher specific capacity, cost-effectiveness, and environmentally friendly aspects. However, sulfur's insulating nature and poor cycle life hinder practical application. To address this, a simple modification to the traditional sulfur electrode configuration is implemented, aiming to achieve high capacity, long cycle life, and rapid charge rates. Binder-free sulfur cathode materials are developed using vertically aligned carbon nanotubes (CNTs) decorated with sulfur and a lithium sulfate barrier layer. The aligned CNT frame",
+      "full_text": "Lithium-sulfur technology garners significant interest due to sulfur's higher specific capacity, cost-effectiveness, and environmentally friendly aspects. However, sulfur's insulating nature and poor cycle life hinder practical application. To address this, a simple modification to the traditional sulfur electrode configuration is implemented, aiming to achieve high capacity, long cycle life, and rapid charge rates. Binder-free sulfur cathode materials are developed using vertically aligned carbon nanotubes (CNTs) decorated with sulfur and a lithium sulfate barrier layer. The aligned CNT framework provides high conductivity for electron transportation and short lithium-ion pathways. Simultaneously, the sulfate barrier layer significantly suppresses the shuttle of polysulfides. The S@VACNTs with Li 2 SO 4 coating exhibit an extremely stable reversible areal capacity of 0.9 mAh cm --2 after 1600 cycles at 1 C with a capacity retention of 80% after 1200 cycles, over three times higher than lithium iron phosphate cathodes cycled at the same rate. Considering safety concerns related to the formation of lithium dendrite, a full cell Si-Li-S is assembled, displaying good electrochemical performances for up to 100 cycles. The combination of advanced electrode architecture using 1D conductive scaffold with high-specific-capacity active material and the implementation of a novel strategy to suppress polysulfides drastically improves the stability and the performance of Li-S batteries.",
+      "url": "https://arxiv.org/abs/2409.03286v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mariam Ezzedine",
+        "Fatme Jardali",
+        "Ileana Florea",
+        "Costel-Sorin Cojocaru"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-05",
+      "doi": "10.1149/1945-7111/ad47d5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.03286v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Graphene-Wrapped Sulfur Particles as a Rechargeable Lithium-Sulfur-Battery Cathode Material with High Capacity and Cycling Stability",
+      "snippet": "We report the synthesis of a graphene-sulfur composite material by wrapping polyethyleneglycol (PEG) coated submicron sulfur particles with mildly oxidized graphene oxide sheets decorated by carbon black nanoparticles. The PEG and graphene coating layers are important to accommodating volume expansion of the coated sulfur particles during discharge, trapping soluble polysulfide intermediates and rendering the sulfur particles electrically conducting. The resulting graphene-sulfur composite showed high and stable specific capacities up to ~600mAh/g over more than 100 cycles, representing a prom",
+      "full_text": "We report the synthesis of a graphene-sulfur composite material by wrapping polyethyleneglycol (PEG) coated submicron sulfur particles with mildly oxidized graphene oxide sheets decorated by carbon black nanoparticles. The PEG and graphene coating layers are important to accommodating volume expansion of the coated sulfur particles during discharge, trapping soluble polysulfide intermediates and rendering the sulfur particles electrically conducting. The resulting graphene-sulfur composite showed high and stable specific capacities up to ~600mAh/g over more than 100 cycles, representing a promising cathode material for rechargeable lithium batteries with high energy density.",
+      "url": "https://arxiv.org/abs/1107.0109v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hailiang Wang",
+        "Yuan Yang",
+        "Yongye Liang",
+        "Joshua Tucker Robinson",
+        "Yanguang Li",
+        "Ariel Jackson",
+        "Yi Cui",
+        "Hongjie Dai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-07-01",
+      "doi": "10.1021/nl200658a",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1107.0109v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
+      "snippet": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical",
+      "full_text": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical FIES spectra (GILD; Jönsson et al. in prep.). In order to determine the P abundances from the 16482.92 Angstrom P line, we take special care of the CO($ν=7-4$) blend. We determine the C, N, O abundances from atomic carbon and a range of non-blended molecular lines (CO, CN, OH) which are aplenty in the H band region of K giant stars, assuring an appropriate modelling of the blending CO($ν=7-4$) line. We present [P/Fe] vs [Fe/H] trend for 38 K giant stars in the metallicity range of -1.2 dex $<$ [Fe/H] $<$ 0.4 dex. We find that our trend matches well with the compiled literature sample of prominently dwarf stars and limited number of giant stars. Our trend is found to be higher by $\\sim$ 0.05 - 0.1 dex compared to the theoretical chemical evolution trend in Cescutti et al. 2012 resulting from core collapse supernova (type II) of massive stars with the P yields from Kobayashi et al. (2006) arbitrarily increased by a factor of 2.75. Thus the enhancement factor might need to be $\\sim$ 0.05 - 0.1 dex higher to match our trend. We also find an empirically determined primary behaviour for phosphorus. Furthermore, the phosphorus abundance is found to be elevated by $\\sim$ 0.6 - 0.9 dex in two metal poor s-enriched stars compared to the theoretical chemical evolution trend.",
+      "url": "https://arxiv.org/abs/2210.04940v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "G. Nandakumar",
+        "N. Ryde",
+        "M. Montelius",
+        "B. Thorsbro",
+        "H. Jönsson",
+        "G. Mace",
+        "Lund Observatory",
+        "Department of Astronomy",
+        "Theoretical Physics",
+        "Lund University",
+        "Box 43",
+        "SE-221 00 Lund",
+        "Sweden",
+        "Kapteyn Astronomical Institute",
+        "University of Groningen",
+        "Landleven 12",
+        "NL-9747 AD Groningen",
+        "the Netherlands",
+        "Department of Astronomy",
+        "School of Science",
+        "The University of Tokyo",
+        "7-3-1 Hongo",
+        "Bunkyo-ku",
+        "Tokyo 113-0033",
+        "Japan",
+        "Materials Science",
+        "Applied Mathematics",
+        "Malmö University",
+        "SE-205 06 Malmö",
+        "Sweden",
+        "Department of Astronomy",
+        "McDonald Observatory",
+        "The University of Texas",
+        "Austin",
+        "TX 78712",
+        "USA"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-10",
+      "doi": "10.1051/0004-6361/202244724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.04940v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
+      "snippet": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional en",
+      "full_text": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional energy balance climate model. With the inclusion of this parameterization, our simulations demonstrated that F-dwarf planets require 29% more orbit-averaged flux to thaw out of global water ice cover compared with simulations that solely use a traditional pure water ice-albedo parameterization. When no eccentricity is assumed, and host stars are varied, F-dwarf planets with higher bond albedos relative to their M-dwarf planet counterparts require 30% more orbit-averaged flux to exit a water snowball state. Additionally, the intense heat experienced at periastron aids eccentric planets in exiting a snowball state with a smaller increase in instellation compared with planets on circular orbits; this enables eccentric planets to exhibit warmer conditions along a broad range of instellation. This study emphasizes the significance of incorporating an albedo parameterization for the formation of CO2 ice into climate models to accurately assess the habitability of eccentric planets, as we show that, even at moderate eccentricities, planets with Earth-like atmospheres can reach surface temperatures cold enough for the condensation of CO2 onto their surfaces, as can planets receiving low amounts of instellation on circular orbits.",
+      "url": "https://arxiv.org/abs/2501.11667v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vidya Venkatesan",
+        "Aomawa L. Shields",
+        "Russell Deitrick",
+        "Eric T. Wolf",
+        "Andrew Rushby",
+        "Department of Physics",
+        "Astronomy",
+        "University of California",
+        "Irvine",
+        "California",
+        "USA",
+        "School of Earth",
+        "Ocean Sciences",
+        "University of Victoria",
+        "Victoria",
+        "Canada",
+        "Laboratory for Atmospheric",
+        "Space Physics",
+        "University of Colorado Boulder",
+        "Boulder",
+        "Colorado",
+        "USA",
+        "Sellers Exoplanet Environment Collaboration",
+        "NASA Goddard Space Flight Center",
+        "Greenbelt",
+        "Maryland",
+        "USA",
+        "Blue Marble Space Institute of Science",
+        "Seattle",
+        "Washington",
+        "USA",
+        "Department of Earth",
+        "Planetary Sciences",
+        "Birkbeck University of London",
+        "London",
+        "United Kingdom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-20",
+      "doi": "10.1089/ast.2023.0103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.11667v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
+      "snippet": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We foun",
+      "full_text": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We found that 60% of HF type II bursts, whose upper-frequency cutoff $\\geq$ 300 MHz originate from the western longitudes. Further, our study finds a good correlation $\\sim $ 0.73 between the average shock speed derived from the radio dynamic spectra and the corresponding speed from CME data. Also, we found that analyzed HF type II bursts are associated with wide and fast CMEs located near the solar disk. In addition, we have analyzed the spatio-temporal characteristics of two of these high-frequency type II bursts and compared the derived from radio observations with those derived from multi-spacecraft CME observations from SOHO/LASCO and STEREO coronagraphs.",
+      "url": "https://arxiv.org/abs/2106.09310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. C. Umuhire",
+        "J. Uwamahoro",
+        "K. Sasikumar Raja",
+        "A. Kumar",
+        "C. Monstein",
+        "University of Rwanda",
+        "College of Science",
+        "Technology",
+        "Kigali",
+        "Rwanda",
+        "University of Rwanda",
+        "College of Education",
+        "Rwanda",
+        "Indian Institute of Astrophysics",
+        "II Block",
+        "Koramangala",
+        "Bengaluru - 560 034",
+        "India",
+        "Department of Physics",
+        "University of Helsinki",
+        "P. O. Box 64",
+        "FI-00014 Helsinki",
+        "Finland",
+        "Istituto Ricerche Solari",
+        "Universit della Svizzera italiana",
+        "CH-6605 Locarno-Monti",
+        "Switzerland"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-17",
+      "doi": "10.1016/j.asr.2021.06.029",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.09310v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Novel Lithium-Sulfur Polymer Battery Operating at Moderate Temperature",
+      "snippet": "A safe lithium-sulfur (Li-S) battery employs a composite polymer electrolyte based on a poly(ethylene glycol) dimethyl ether (PEGDME) solid at room temperature. The electrolyte membrane enables a stable and reversible Li-S electrochemical process already at 50°C, with low resistance at the electrode/electrolyte interphase and fast Li+ transport. The relatively low molecular weight of the PEGDME and the optimal membrane composition in terms of salts and ceramic allow a liquid-like Li-S conversion reaction by heating at moderately high temperature, still holding the solid-like polymer state of t",
+      "full_text": "A safe lithium-sulfur (Li-S) battery employs a composite polymer electrolyte based on a poly(ethylene glycol) dimethyl ether (PEGDME) solid at room temperature. The electrolyte membrane enables a stable and reversible Li-S electrochemical process already at 50°C, with low resistance at the electrode/electrolyte interphase and fast Li+ transport. The relatively low molecular weight of the PEGDME and the optimal membrane composition in terms of salts and ceramic allow a liquid-like Li-S conversion reaction by heating at moderately high temperature, still holding the solid-like polymer state of the cell. Therefore, the electrochemical reaction of the polymer Li-S cell is characterized by the typical dissolution of lithium polysulfides into the electrolyte medium during discharge and the subsequent deposition of sulfur at the electrode/electrolyte interphase during charge. On the other hand, the remarkable thermal stability of the composite polymer electrolyte (up to 300°C) suggests a lithium-metal battery with safety content significantly higher than that using the common, flammable liquid solutions. Hence, the Li-S polymer battery delivers at 50°C and 2 V a stable capacity approaching 700 mAhgS-1, with a steady-state coulombic efficiency of 98%. These results suggest a novel, alternative approach to achieve safe, high energy batteries with solid polymer configuration.",
+      "url": "https://arxiv.org/abs/2110.13727v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vittorio Marangon",
+        "Daniele Di Lecce",
+        "Luca Minnetti",
+        "Jusef Hassoun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-10-26",
+      "doi": "10.1002/celc.202101272",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2110.13727v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
+      "snippet": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our",
+      "full_text": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our measurements with the predictions of the GRAZING-F, di-nuclear systems (DNS) and improved quantum molecular dynamics (ImQMD) models. For the observed isotopes of the elements Au, Hg, Tl, Pb and Bi, the measured values of the MNT cross sections are orders of magnitude larger than the predicted values. Furthermore, the various models predict the formation of nuclides near the N=126 shell, which are not observed.",
+      "url": "https://arxiv.org/abs/2007.07837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. V. Desai",
+        "A. Pica",
+        "W. Loveland",
+        "J. S. Barrett",
+        "Department of Chemistry",
+        "Oregon State University",
+        "Corvallis",
+        "Oregon 97331 USA",
+        "E. A. McCutchan",
+        "National Nuclear Data Center",
+        "Brookhaven National Laboratory",
+        "Upton",
+        "New York 11973",
+        "USA",
+        "S. Zhu",
+        "M. P. Carpenter",
+        "J. P. Greene",
+        "T. Lauritsen",
+        "Physics Division",
+        "Argonne National Laboratory",
+        "Argonne",
+        "Illinois 60439 USA",
+        "R. V. F. Janssens",
+        "Department of Physics",
+        "Astronomy",
+        "University of North Carolina at Chapel Hill",
+        "Chapel Hill",
+        "North Carolina 27599 USA",
+        "Triangle Universities Nuclear Laboratory",
+        "Duke University",
+        "Durham",
+        "North Carolina 27708 USA",
+        "B. M. S. Amro",
+        "Dept. of Physics",
+        "University of Massachusetts Lowell",
+        "Lowell MA 01854 USA",
+        "W. B. Walters",
+        "Dept. of Chemistry",
+        "University of Maryland",
+        "College Park",
+        "MD"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-13",
+      "doi": "10.1103/PhysRevC.101.034612",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.07837v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Engineering Strategies for Suppressing the Shuttle Effect in Lithium–Sulfur Batteries",
+      "snippet": "Lithium-sulfur (Li-S) batteries are supposed to be one of the most potential next-generation batteries owing to their high theoretical capacity and low cost. Nevertheless, the shuttle effect of firm multi-step two-electron reaction between sulfur and lithium in liquid electrolyte makes the capacity much smaller than the theoretical value. Many methods were proposed for inhibiting the shuttle effect of polysulfide, improving corresponding redox kinetics and enhancing the integral performance of Li-S batteries. Here, we will comprehensively and systematically summarize the strategies for inhibit",
+      "full_text": "Lithium-sulfur (Li-S) batteries are supposed to be one of the most potential next-generation batteries owing to their high theoretical capacity and low cost. Nevertheless, the shuttle effect of firm multi-step two-electron reaction between sulfur and lithium in liquid electrolyte makes the capacity much smaller than the theoretical value. Many methods were proposed for inhibiting the shuttle effect of polysulfide, improving corresponding redox kinetics and enhancing the integral performance of Li-S batteries. Here, we will comprehensively and systematically summarize the strategies for inhibiting the shuttle effect from all components of Li-S batteries. First, the electrochemical principles/mechanism and origin of the shuttle effect are described in detail. Moreover, the efficient strategies, including boosting the sulfur conversion rate of sulfur, confining sulfur or lithium polysulfides (LPS) within cathode host, confining LPS in the shield layer, and preventing LPS from contacting the anode, will be discussed to suppress the shuttle effect. Then, recent advances in inhibition of shuttle effect in cathode, electrolyte, separator, and anode with the aforementioned strategies have been summarized to direct the further design of efficient materials for Li-S batteries. Finally, we present prospects for inhibition of the LPS shuttle and potential development directions in Li-S batteries.",
+      "url": "https://openalex.org/W4388568984",
+      "_adapter": "openalex",
+      "authors": [
+        "Jiayi Li",
+        "Li Ting Gao",
+        "Fengying Pan",
+        "Cheng Gong",
+        "Limeng Sun",
+        "Hong Jun Gao",
+        "Jinqiang Zhang",
+        "Yufei Zhao",
+        "Guoxiu Wang",
+        "Hao Liu"
+      ],
+      "venue": "Nano-Micro Letters",
+      "publication_date": "2023",
+      "doi": "10.1007/s40820-023-01223-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "shuttle effect",
+        "polysulfide shuttle effect",
+        "lithium polysulfides",
+        "polysulfide confinement",
+        "electrolyte additives",
+        "separator design",
+        "anode protection",
+        "polysulfide redox kinetics",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review—The Importance of Chemical Interactions between Sulfur Host Materials and Lithium Polysulfides for Advanced Lithium-Sulfur Batteries",
+      "snippet": "This overview details the recently recognized importance of strong chemical interactions between sulfur host materials and lithium polysulfides/sulfide to improve the performance of Li-S batteries, especially with respect to cycle life. Sulfur hosts consisting of: functionally modified surfaces, metal oxides and carbides that rely on either polar interactions or the thiosulfate mechanism for sulfide binding, metal-organic frameworks that exhibit Lewis-acid behavior, and functional polymers are reviewed. We summarize a variety of studies that explore the nature and strength of the interaction o",
+      "full_text": "This overview details the recently recognized importance of strong chemical interactions between sulfur host materials and lithium polysulfides/sulfide to improve the performance of Li-S batteries, especially with respect to cycle life. Sulfur hosts consisting of: functionally modified surfaces, metal oxides and carbides that rely on either polar interactions or the thiosulfate mechanism for sulfide binding, metal-organic frameworks that exhibit Lewis-acid behavior, and functional polymers are reviewed. We summarize a variety of studies that explore the nature and strength of the interaction of these materials with polysulfides and its effect on cycle life, showing that capacity fading is reduced to as low as 0.03% per cycle with effective functional cathode host surfaces.",
+      "url": "https://openalex.org/W2337804405",
+      "_adapter": "openalex",
+      "authors": [
+        "Quanquan Pang",
+        "Xiao Min Liang",
+        "Chun Yuen Kwok",
+        "Linda F. Nazar"
+      ],
+      "venue": "Journal of The Electrochemical Society",
+      "publication_date": "2015",
+      "doi": "10.1149/2.0171514jes",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "polysulfides",
+        "sulfur host materials",
+        "chemical interactions",
+        "cycle life",
+        "capacity fade",
+        "metal oxides",
+        "carbides",
+        "metal-organic frameworks",
+        "Lewis acid",
+        "functional polymers",
+        "polysulfide binding",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Structural mechanics and materials"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Perspective toward Practical Lithium–Sulfur Batteries",
+      "snippet": "Lithium-sulfur (Li-S) batteries have long been expected to be a promising high-energy-density secondary battery system since their first prototype in the 1960s. During the past decade, great progress has been achieved in promoting the performances of Li-S batteries by addressing the challenges at the laboratory-level model systems. With growing attention paid to the application of Li-S batteries, new challenges at practical cell scales emerge as the bottleneck. In this Outlook, the key parameters for practical Li-S batteries to achieve practical high energy density are emphasized regarding hig",
+      "full_text": "Lithium-sulfur (Li-S) batteries have long been expected to be a promising high-energy-density secondary battery system since their first prototype in the 1960s. During the past decade, great progress has been achieved in promoting the performances of Li-S batteries by addressing the challenges at the laboratory-level model systems. With growing attention paid to the application of Li-S batteries, new challenges at practical cell scales emerge as the bottleneck. In this Outlook, the key parameters for practical Li-S batteries to achieve practical high energy density are emphasized regarding high-sulfur-loading cathodes, lean electrolytes, and limited excess anodes. Subsequently, the key scientific problems are redefined in practical Li-S batteries beyond the previous ones under ideal conditions. Finally, viable strategies are proposed to address the above challenges as future research directions.",
+      "url": "https://openalex.org/W3040234095",
+      "_adapter": "openalex",
+      "authors": [
+        "Meng Zhao",
+        "Bo‐Quan Li",
+        "Xue‐Qiang Zhang",
+        "Jia‐Qi Huang",
+        "Qiang Zhang"
+      ],
+      "venue": "ACS Central Science",
+      "publication_date": "2020",
+      "doi": "10.1021/acscentsci.0c00449",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "lean electrolyte",
+        "energy density",
+        "polysulfide shuttle effect",
+        "polysulfide solubility",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Contiguous Interlayer/Separator System to Enable Low-Capacity Fade Lithium-Sulfur Batteries",
+      "snippet": "The demand for sustainable energy solutions, electric vehicles, and portable electronics is driving the development of high-energy-density, low-cost energy storage technologies. Lithium–sulfur (Li–S) batteries are a promising candidate for next-generation energy storage systems due to their high theoretical energy densities and charge capacities, surpassing conventional lithium-ion (Li-ion) batteries. The transition-metal oxide cathodes used in Li-ion batteries have a capacity limit of about 250 mAh/g, while sulfur boasts a theoretical capacity of around 1672 mAh/g 1. Additionally, sulfur's na",
+      "full_text": "The demand for sustainable energy solutions, electric vehicles, and portable electronics is driving the development of high-energy-density, low-cost energy storage technologies. Lithium–sulfur (Li–S) batteries are a promising candidate for next-generation energy storage systems due to their high theoretical energy densities and charge capacities, surpassing conventional lithium-ion (Li-ion) batteries. The transition-metal oxide cathodes used in Li-ion batteries have a capacity limit of about 250 mAh/g, while sulfur boasts a theoretical capacity of around 1672 mAh/g 1. Additionally, sulfur's natural abundance and lower environmental impact 2 make Li-S batteries a promising alternative. However, their commercialization is hindered by the “polysulfide shuttle effect,” wherein elemental sulfur (S₈) undergoes stepwise electrochemical reduction during discharge to form soluble lithium polysulfides (LiPSs). These intermediates migrate to the lithium anode, resulting in active material loss and severe capacity fading. A promising strategy to mitigate this issue is to incorporate a functional interlayer that acts as a physical and chemical barrier between the cathode and separator, trapping polysulfides and stabilizing redox reactions 3. In this study, we introduce a multifunctional composite interlayer comprised of poly(vinylidene difluoride)-based soft dendritic colloids (PVDF-SDCs) in combination with carbon nanotubes (CNTs). The PVDF-SDCs were prepared using a turbulent solvent–nonsolvent induced phase-separation method, which yields a highly porous, fibrous morphology with unique adhesive properties. These features enabled the fabrication of two distinct interlayer configurations: a freestanding CNT/PVDF-SDC interlayer (~ 40-μm thick), and a direct-deposited CNT/PVDF-SDC@Celgard interlayer (~ 20-μm thick). Both interlayers were fabricated using shear-driven nanofabrication followed by vacuum-filtration, forming uniform and flexible membranes. The CNT/PVDF-SDC interlayer, with a surface area of 103 m² g⁻¹, exhibits multiscale porosity (ranging from nanometers to microns). These aspects, along with their capacity to provide electronic pathways, promote effective LiPS entrapment, ion/electron transport, and accommodation of volume expansion. Compared to interlayer-free cells, both interlayer designs improved electrochemical performance. The freestanding interlayer achieved an initial capacity of ~1190 mAh g⁻¹ and retained 74% capacity after 400 cycles at 0.2 C. When evaluated at a higher rate of 1 C, the cell maintained ~900 mAh/g with 67% capacity retention over 400 cycles. The CNT/PVDF-SDC@Celgard interlayer demonstrated comparable initial capacity but with greater capacity fade over extended cycling, likely due to its thinner structure and reduced LiPS adsorption capacity. Nonetheless, its integrated design resulted in lower interfacial resistance and improved rate capability due to better physical contact with the separator. Under high-sulfur loading (4 mg cm⁻²) and moderate electrolyte conditions (E/S = 8 μL mg⁻¹), the FS-CNT/PVDF-SDC interlayer delivered an areal capacity of ~ 4.9 mAh cm⁻² and retained 55% after 250 cycles. To validate the robustness of this design, multi-cell tests were conducted under identical conditions ( 4 mg S cm -2, e/S=8 μL mg⁻¹,0.2C) . The cells displayed overlapping cycling trends and Coulombic efficiencies above 95%, confirming reproducibility and repeatability of the interlayer fabrication process. 1 Manthiram, A.; Fu, Y.; Chung S.-H.; Zu,C.; Su, Y.-S. Rechargeable Lithium-Sulfur Batteries. Chem. Rev. 2014, 114 (23), 11751-11787. https://doi.org/10.1021/cr5000062v. 2 Shen, Z.; Jin, X.; Tian, J.; Li, M.; Yuan, Y.; Zhang, S.; Fang, S.; Fan, X.; Xu, W.; Lu, H.; Lu, J.; and Zhang, H. Cation-Doped ZnS Catalysts for Polysulfide Conversion in Lithium-Sulfur Batteries, Nat. Catal., 2022, 5, 555–563. https://doi.org/10.1038/s41929-022-00804-4 3 Huang, Y.; Lin, L.; Zhang, C.; Liu, L.; Li, Y.; Qiao, Z.; Lin, J",
+      "url": "https://openalex.org/W4416591364",
+      "_adapter": "openalex",
+      "authors": [
+        "Jillian W. McNaught",
+        "Tuyen T.T. Truong",
+        "Jaden R. Leatherman",
+        "Michael J. Petrecca",
+        "Orlin D. Velev",
+        "Peter S. Fedkiw"
+      ],
+      "venue": "ECS Meeting Abstracts",
+      "publication_date": "2025",
+      "doi": "10.1149/ma2025-02663090mtgabs",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "polysulfide shuttle effect",
+        "composite interlayer",
+        "separator modification",
+        "carbon nanotubes",
+        "vacuum filtration",
+        "capacity fade",
+        "volume expansion accommodation",
+        "sulfur cathode",
+        "lithium polysulfides",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MXenes: Synthesis strategies and lithium-sulfur battery applications",
+      "snippet": "Since their discovery in 2011, the two-dimensional transition-metal carbides, nitrides, and carbonitrides known as MXenes have attracted considerable attention due to their metallic conductivity, mechanical properties, and hydrophilicity, which are closely related to their rich surface terminations. As a result, numerous novel synthesis strategies have been explored and new MXenes have been developed. Some have been applied in the field of energy storage, typically lithium–sulfur batteries (LSBs). This review summarizes recent advances in MXenes for LSBs. We first introduce the structural char",
+      "full_text": "Since their discovery in 2011, the two-dimensional transition-metal carbides, nitrides, and carbonitrides known as MXenes have attracted considerable attention due to their metallic conductivity, mechanical properties, and hydrophilicity, which are closely related to their rich surface terminations. As a result, numerous novel synthesis strategies have been explored and new MXenes have been developed. Some have been applied in the field of energy storage, typically lithium–sulfur batteries (LSBs). This review summarizes recent advances in MXenes for LSBs. We first introduce the structural characterization of these materials, then provide detailed summaries of synthetic methods. Next, we give a comprehensive overview of research progress on MXenes for the cathodes, separators, and anodes in LSBs. Finally, we address challenges and offer perspectives on future directions for research. We hope this review will help researchers gain insight into multifunctional MXenes and their comprehensive applications in LSBs.",
+      "url": "https://openalex.org/W4214871552",
+      "_adapter": "openalex",
+      "authors": [
+        "Teng Zhang",
+        "Long Zhang",
+        "Yanglong Hou"
+      ],
+      "venue": "eScience",
+      "publication_date": "2022",
+      "doi": "10.1016/j.esci.2022.02.010",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MXene",
+        "lithium-sulfur batteries",
+        "MXene synthesis",
+        "two-dimensional transition metal carbides",
+        "surface termination",
+        "cathode",
+        "separator",
+        "anode",
+        "energy storage",
+        "MXene and MAX Phase Materials",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Progress on the Critical Parameters for Lithium–Sulfur Batteries to be Practically Viable",
+      "snippet": "Lithium–sulfur batteries have great potential to satisfy the increasing demand of energy storage systems for portable devices, electric vehicles, and grid storage because of their extremely high specific capacity, cost‐effectiveness, and environmental friendliness. In spite of all these merits, the practical utilization of lithium–sulfur batteries is impeded by commonly known challenges, such as low sulfur utilization (<80%), short life (<200 cycles), fast capacity fade, and severe self‐discharge effect, which mainly result from the i) low conductivity of the active material, ii) serious polys",
+      "full_text": "Lithium–sulfur batteries have great potential to satisfy the increasing demand of energy storage systems for portable devices, electric vehicles, and grid storage because of their extremely high specific capacity, cost‐effectiveness, and environmental friendliness. In spite of all these merits, the practical utilization of lithium–sulfur batteries is impeded by commonly known challenges, such as low sulfur utilization (<80%), short life (<200 cycles), fast capacity fade, and severe self‐discharge effect, which mainly result from the i) low conductivity of the active material, ii) serious polysulfide shuttling, iii) large volume changes, and iv) lithium–metal anode contamination/corrosion. Numerous approaches are reported to effectively mitigate these issues. Indeed, such approaches have shown enhanced lithium–sulfur battery performances. However, many reports overlook the critical parameters, including sulfur loading (<13 mg cm −2), sulfur content (<70 wt%), and electrolyte/sulfur ratio (>11 µL mg −1), that significantly affect the analyzed electrochemical characteristics, energy density, and practicality of lithium–sulfur batteries. This review highlights the trends and progress in making cells fulfilling these fabrication parameters and discuss the challenges of the amount of sulfur and electrolyte in fabricating cells with practically necessary parameters and with high electrochemical utilization and efficiency.",
+      "url": "https://openalex.org/W2807433987",
+      "_adapter": "openalex",
+      "authors": [
+        "Sheng‐Heng Chung",
+        "Chi‐Hao Chang",
+        "Arumugam Manthiram"
+      ],
+      "venue": "Advanced Functional Materials",
+      "publication_date": "2018",
+      "doi": "10.1002/adfm.201801188",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "sulfur loading",
+        "sulfur content",
+        "electrolyte/sulfur ratio",
+        "polysulfide shuttle effect",
+        "sulfur utilization",
+        "capacity fade",
+        "self-discharge",
+        "lithium metal anode",
+        "volume change",
+        "energy density",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2021 roadmap on lithium sulfur batteries",
+      "snippet": "Batteries that extend performance beyond the intrinsic limits of Li-ion batteries are among the most important developments required to continue the revolution promised by electrochemical devices. Of these next-generation batteries, lithium sulfur (Li–S) chemistry is among the most commercially mature, with cells offering a substantial increase in gravimetric energy density, reduced costs and improved safety prospects. However, there remain outstanding issues to advance the commercial prospects of the technology and benefit from the economies of scale felt by Li-ion cells, including improving ",
+      "full_text": "Batteries that extend performance beyond the intrinsic limits of Li-ion batteries are among the most important developments required to continue the revolution promised by electrochemical devices. Of these next-generation batteries, lithium sulfur (Li–S) chemistry is among the most commercially mature, with cells offering a substantial increase in gravimetric energy density, reduced costs and improved safety prospects. However, there remain outstanding issues to advance the commercial prospects of the technology and benefit from the economies of scale felt by Li-ion cells, including improving both the rate performance and longevity of cells. To address these challenges, the Faraday Institution, the UK’s independent institute for electrochemical energy storage science and technology, launched the Lithium Sulfur Technology Accelerator (LiSTAR) programme in October 2019. This Roadmap, authored by researchers and partners of the LiSTAR programme, is intended to highlight the outstanding issues that must be addressed and provide an insight into the pathways towards solving them adopted by the LiSTAR consortium. In compiling this Roadmap we hope to aid the development of the wider Li–S research community, providing a guide for academia, industry, government and funding agencies in this important and rapidly developing research space.",
+      "url": "https://openalex.org/W3119172467",
+      "_adapter": "openalex",
+      "authors": [
+        "James B. Robinson",
+        "Kai Xi",
+        "Ramachandran Vasant Kumar",
+        "Andrea Carlo Ferrari",
+        "Heather Au",
+        "Maria‐Magdalena Titirici",
+        "Andrés Parra-Puerto",
+        "Anthony Robert Kucernak",
+        "Samuel D. S. Fitch",
+        "Nuria García-Aráez",
+        "Zachary Lee Brown",
+        "Mauro Pasta",
+        "Liam Furness",
+        "Alexander J. Kibler",
+        "Darren A. Walsh",
+        "Lee R Johnson",
+        "Conrad Holc",
+        "Graham N. Newton",
+        "Neil R. Champness",
+        "Foivos Markoulidis",
+        "Carol Crean",
+        "Robert C. T. Slade",
+        "Eleftherios I. Andritsos",
+        "Qiong Cai",
+        "Shumaila Babar",
+        "Teng Zhang",
+        "Constantina Lekakou",
+        "Nivedita Kulkarni",
+        "Alexander J. E. Rettie",
+        "Rhodri Jervis",
+        "Michael Cornish",
+        "Monica Marinescu",
+        "Gregory James Offer",
+        "Zhuangnan Li",
+        "Liam R. Bird",
+        "Clare P. Grey",
+        "Manish Chhowalla",
+        "Daniele Di Lecce",
+        "Rhodri E. Owen",
+        "Thomas Samuel Miller",
+        "Dan J. L. Brett",
+        "Sébastien Liatard",
+        "David Ainsworth",
+        "Paul Robert Shearing"
+      ],
+      "venue": "Journal of Physics Energy",
+      "publication_date": "2021",
+      "doi": "10.1088/2515-7655/abdb9a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "next-generation batteries",
+        "gravimetric energy density",
+        "rate capability",
+        "cycle life",
+        "commercialization",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Anode Improvement in Rechargeable Lithium–Sulfur Batteries",
+      "snippet": "Owing to their theoretical energy density of 2600 Wh kg-1 , lithium-sulfur batteries represent a promising future energy storage device to power electric vehicles. However, the practical applications of lithium-sulfur batteries suffer from poor cycle life and low Coulombic efficiency, which is attributed, in part, to the polysulfide shuttle and Li dendrite formation. Suppressing Li dendrite growth, blocking the unfavorable reaction between soluble polysulfides and Li, and improving the safety of Li-S batteries have become very important for the development of high-performance lithium sulfur ba",
+      "full_text": "Owing to their theoretical energy density of 2600 Wh kg-1 , lithium-sulfur batteries represent a promising future energy storage device to power electric vehicles. However, the practical applications of lithium-sulfur batteries suffer from poor cycle life and low Coulombic efficiency, which is attributed, in part, to the polysulfide shuttle and Li dendrite formation. Suppressing Li dendrite growth, blocking the unfavorable reaction between soluble polysulfides and Li, and improving the safety of Li-S batteries have become very important for the development of high-performance lithium sulfur batteries. A comprehensive review of various strategies is presented for enhancing the stability of the anode of lithium sulfur batteries, including inserting an interlayer, modifying the separator and electrolytes, employing artificial protection layers, and alternative anodes to replace the Li metal anode.",
+      "url": "https://openalex.org/W2626709459",
+      "_adapter": "openalex",
+      "authors": [
+        "Tao Tao",
+        "Sheng‐Guo Lu",
+        "Ye Fan",
+        "Weiwei Lei",
+        "Shaoming Huang",
+        "Ying Ian Chen"
+      ],
+      "venue": "Advanced Materials",
+      "publication_date": "2017",
+      "doi": "10.1002/adma.201700542",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-sulfur batteries",
+        "lithium dendrite suppression",
+        "polysulfide shuttle effect",
+        "Coulombic efficiency",
+        "cycle life",
+        "interlayer insertion",
+        "separator modification",
+        "electrolyte modification",
+        "electric vehicles",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in LithiumSulfur Batteries",
+      "snippet": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in LithiumSulfur Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.1c04069.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1021/acsami.1c04069.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
+      "snippet": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.37473/dac/10.1002/smll.202104130",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.37473/dac/10.1002/smll.202104130",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
+      "snippet": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.37473/fic/10.1002/smll.202104130",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.37473/fic/10.1002/smll.202104130",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mechanism and Kinetics of Capacity Fade in Lithium Sulfur Batteries",
+      "snippet": "Rechargeable Li-S batteries are receiving ever-increasing attention due to their high theoretical energy density and inexpensive raw sulfur materials. However, rapid capacity fade has been one of the main barriers to further improvements in Li-S batteries and is expected to remain so for the near future. It is generally thought that polysulfide species dissolution and shuttle, nonconductive Li ­2 S 2 /Li 2 S precipitation, and irreversible transformations of sulfur causes different degrees of the capacity fade. In an effort to analyze these degradation processes and elucidate the underlying me",
+      "full_text": "Rechargeable Li-S batteries are receiving ever-increasing attention due to their high theoretical energy density and inexpensive raw sulfur materials. However, rapid capacity fade has been one of the main barriers to further improvements in Li-S batteries and is expected to remain so for the near future. It is generally thought that polysulfide species dissolution and shuttle, nonconductive Li ­2 S 2 /Li 2 S precipitation, and irreversible transformations of sulfur causes different degrees of the capacity fade. In an effort to analyze these degradation processes and elucidate the underlying mechanism of capacity fade, a comprehensive study of sulfur carbon nanotube composite electrodes in different amounts of electrolytes, is presented. Parameters obtained through electrochemical performance, EIS spectra and SEM figures are used to identify the primary cause of capacity fade. It was proved that the formation and accumulation of nonconductive Li 2 S 2 /Li 2 S films on the surface of sulfur electrode was the major reason for the rapid capacity fade in current liquid-type Li-S batteries.",
+      "url": "https://doi.org/10.1149/ma2016-01/2/256",
+      "_adapter": "crossref",
+      "authors": [
+        "Jianhua Yan",
+        "Bingyun Li",
+        "Xingbo Liu"
+      ],
+      "venue": "ECS Meeting Abstracts",
+      "publication_date": "2016",
+      "doi": "10.1149/ma2016-01/2/256",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Capacity Fade Analysis of Sulfur Cathodes in Lithium–Sulfur Batteries",
+      "snippet": "Rechargeable lithium–sulfur (Li–S) batteries are receiving ever‐increasing attention due to their high theoretical energy density and inexpensive raw sulfur materials. However, their rapid capacity fade has been one of the key barriers for their further improvement. It is well accepted that the major degradation mechanisms of S‐cathodes include low electrical conductivity of S and sulfides, precipitation of nonconductive Li 2 S 2 and Li 2 S, and poly‐shuttle effects. To determine these degradation factors, a comprehensive study of sulfur cathodes with different amounts of electrolytes is prese",
+      "full_text": "Rechargeable lithium–sulfur (Li–S) batteries are receiving ever‐increasing attention due to their high theoretical energy density and inexpensive raw sulfur materials. However, their rapid capacity fade has been one of the key barriers for their further improvement. It is well accepted that the major degradation mechanisms of S‐cathodes include low electrical conductivity of S and sulfides, precipitation of nonconductive Li 2 S 2 and Li 2 S, and poly‐shuttle effects. To determine these degradation factors, a comprehensive study of sulfur cathodes with different amounts of electrolytes is presented here. A survey of the fundamentals of Li–S chemistry with respect to capacity fade is first conducted; then, the parameters obtained through electrochemical performance and characterization are used to determine the key causes of capacity fade in Li–S batteries. It is confirmed that the formation and accumulation of nonconductive Li 2 S 2 /Li 2 S films on sulfur cathode surfaces are the major parameters contributing to the rapid capacity fade of Li–S batteries.",
+      "url": "https://doi.org/10.1002/advs.201600101",
+      "_adapter": "crossref",
+      "authors": [
+        "Jianhua Yan",
+        "Xingbo Liu",
+        "Bingyun Li"
+      ],
+      "venue": "Advanced Science",
+      "publication_date": "2016",
+      "doi": "10.1002/advs.201600101",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in Lithium–Sulfur Batteries",
+      "snippet": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in Lithium–Sulfur Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.1c04069",
+      "_adapter": "crossref",
+      "authors": [
+        "Ahmed Shafique",
+        "Vijay Shankar Rangasamy",
+        "Annick Vanhulsel",
+        "Mohammadhosein Safari",
+        "Silvia Gross",
+        "Peter Adriaensens",
+        "Marlies K. Van Bael",
+        "An Hardy",
+        "Sébastien Sallard"
+      ],
+      "venue": "ACS Applied Materials &amp; Interfaces",
+      "publication_date": "2021",
+      "doi": "10.1021/acsami.1c04069",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
+      "snippet": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsenergylett.3c00455.s002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acsenergylett.3c00455.s002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
+      "snippet": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsenergylett.3c00455.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acsenergylett.3c00455.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Active Amplification of the Terrestrial Albedo to Mitigate Climate Change: An Exploratory Study",
+      "snippet": "This study explores the potential to enhance the reflectance of solar insolation by the human settlement and grassland components of the Earth's terrestrial surface as a climate change mitigation measure. Preliminary estimates derived using a static radiative transfer model indicate that such efforts could amplify the planetary albedo enough to offset the current global annual average level of radiative forcing caused by anthropogenic greenhouse gases by as much as 30 percent or 0.76 W/m2. Terrestrial albedo amplification may thus extend, by about 25 years, the time available to advance the de",
+      "full_text": "This study explores the potential to enhance the reflectance of solar insolation by the human settlement and grassland components of the Earth's terrestrial surface as a climate change mitigation measure. Preliminary estimates derived using a static radiative transfer model indicate that such efforts could amplify the planetary albedo enough to offset the current global annual average level of radiative forcing caused by anthropogenic greenhouse gases by as much as 30 percent or 0.76 W/m2. Terrestrial albedo amplification may thus extend, by about 25 years, the time available to advance the development and use of low-emission energy conversion technologies which ultimately remain essential to mitigate long-term climate change. However, additional study is needed to confirm the estimates reported here and to assess the economic and environmental impacts of active land-surface albedo amplification as a climate change mitigation measure.",
+      "url": "https://arxiv.org/abs/physics/0512170v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robert M. Hamwey"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-12-19",
+      "doi": "10.1007/s11027-005-9024-3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0512170v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unveiling the origin of the capacity fade in MnO$_{2}$ zinc-ion battery cathodes through an analysis of the Mn vacancy formation",
+      "snippet": "Currently explored rechargeable aqueous zinc-ion battery (RAZIB) cathode materials, such as $α$-MnO$_{2}$, suffer from severe capacity fade when cycling at rates appropriate for grid-scale operation. Mn dissolution has been previously identified as the cause of $α$-MnO$_{2}$ cathode degradation during RAZIB cycling, with conflicting evidence being found in support of the proposed Jahn-Teller effect-assisted charge disproportionation reaction as the mechanism behind Mn dissolution. In order to unveil the Mn dissolution mechanism in MnO$_{2}$ cathode cells under RAZIB operation conditions, the e",
+      "full_text": "Currently explored rechargeable aqueous zinc-ion battery (RAZIB) cathode materials, such as $α$-MnO$_{2}$, suffer from severe capacity fade when cycling at rates appropriate for grid-scale operation. Mn dissolution has been previously identified as the cause of $α$-MnO$_{2}$ cathode degradation during RAZIB cycling, with conflicting evidence being found in support of the proposed Jahn-Teller effect-assisted charge disproportionation reaction as the mechanism behind Mn dissolution. In order to unveil the Mn dissolution mechanism in MnO$_{2}$ cathode cells under RAZIB operation conditions, the energetic feasibility for Mn vacancy formation was probed in both charged (MnO$_{2}$) and discharged (ZnMn$_{2}$O$_{4}$) phases of $α$ and $λ$ polymorphs of MnO$_{2}$ using density functional theory. The formation of a Mn vacancy, and consequently the dissolution of Mn as Mn$^{2+}_{(aq)}$, was found to be thermodynamically feasible for the $α$-ZnMn$_{2}$O$_{4}$ phase due to the energetically unfavourable Zn bent coordination formed during the Zn$^{2+}$ intercalation process, indicating that Mn dissolution is promoted by an unstable Zn coordination environment. The theoretical calculations were then corroborated by operando $^{1}$H nuclear magnetic resonance experiments which captured the Mn dissolution occurring throughout the RAZIB discharge, with subsequent electrochemical deposition of the Mn atoms on the electrode during charge. The combined computational and experimental analysis reveals the critical role of defect energetics and coordination environment in driving active material dissolution, and consequently capacity fade, with the proposed mechanism also relevant for understanding cathode degradation in other intercalating ion battery chemistries.",
+      "url": "https://arxiv.org/abs/2602.13116v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Caio M. Miliante",
+        "Kevin J. Sanders",
+        "Liam J. McGoldrick",
+        "Nicola Seriani",
+        "Brian D. Adams",
+        "Gillian R. Goward",
+        "Drew Higgins",
+        "Oleg Rubel"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-02-13",
+      "doi": "10.1039/d6eb00048g",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2602.13116v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "First-Principles Investigation of Anchoring Behavior of WS2 and WSe2 for Lithium-Sulfur Batteries",
+      "snippet": "The commercial realization of lithium-sulfur (Li-S) batteries is obstructed because of rapid capacity fading due to lithium polysulfides (LiPSs) dissolution into the electrolyte. In order to enhance the efficiency and performance of the Li-S batteries, the transition metal dichalcogenides are reported as promising anchoring materials (AMs) as they could strongly adsorb and effectively suppress the migration of the polysulfides species. Herein, we used first-principles based density functional theory (DFT) calculations to investigate the interactions between AMs such as tungsten dichalcogenides",
+      "full_text": "The commercial realization of lithium-sulfur (Li-S) batteries is obstructed because of rapid capacity fading due to lithium polysulfides (LiPSs) dissolution into the electrolyte. In order to enhance the efficiency and performance of the Li-S batteries, the transition metal dichalcogenides are reported as promising anchoring materials (AMs) as they could strongly adsorb and effectively suppress the migration of the polysulfides species. Herein, we used first-principles based density functional theory (DFT) calculations to investigate the interactions between AMs such as tungsten dichalcogenides, WX2 (X=S and Se) and the LiPSs. The LiPSs binding behavior of WS2 and WSe2 are found to be quite similar. The calculated adsorption energies of LiPS species indicate that the WX2 possesses moderate binding strength and the binding is facilitated via charge transfer from the polysulfides to the AM. We observe elongation of intramolecular Li-S bonds in LiPS upon their adsorption onto the WX2, however, chemical structures of LiPSs are preserved without decomposition. The calculated density of states indicates the LiPS adsorbed WX2 systems exhibits semiconducting behavior with a slightly lower bandgap compared to the pristine WX2. Overall, our simulation results provide detailed insight into the behavior of WX2 as AMs to suppress the LiPSs migration and henceforth paves the way towards the development of high-performance Li-S batteries.",
+      "url": "https://arxiv.org/abs/2001.05442v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rahul Jayan",
+        "Md Mahbubul Islam"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-01-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2001.05442v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Molecular simulations of electrolyte structure and dynamics in lithium-sulfur battery solvents",
+      "snippet": "The performance of modern lithium-sulfur (Li/S) battery systems critically depends on the electrolyte and solvent compositions. For fundamental molecular insights and rational guidance of experimental developments, efficient and sufficiently accurate molecular simulations are thus in urgent need. Here, we construct a molecular dynamics (MD) computer simulation model of representative state-of-the art electrolyte-solvent systems for Li/S batteries constituted by lithium-bis(trifluoromethane)sulfonimide (LiTFSI) and LiNO3 electrolytes in mixtures of the organic solvents 1,2-dimethoxyethane (DME)",
+      "full_text": "The performance of modern lithium-sulfur (Li/S) battery systems critically depends on the electrolyte and solvent compositions. For fundamental molecular insights and rational guidance of experimental developments, efficient and sufficiently accurate molecular simulations are thus in urgent need. Here, we construct a molecular dynamics (MD) computer simulation model of representative state-of-the art electrolyte-solvent systems for Li/S batteries constituted by lithium-bis(trifluoromethane)sulfonimide (LiTFSI) and LiNO3 electrolytes in mixtures of the organic solvents 1,2-dimethoxyethane (DME) and 1,3-dioxolane (DOL). We benchmark and verify our simulations by comparing structural and dynamic features with various available experimental reference systems and demonstrate their applicability for a wide range of electrolyte-solvent compositions. For the state-of-the-art battery solvent, we finally calculate and discuss the detailed composition of the first lithium solvation shell, the temperature dependence of lithium diffusion, as well as the electrolyte conductivities and lithium transference numbers. Our model will serve as a basis for efficient future predictions of electrolyte structure and transport in complex electrode confinements for the optimization of modern Li/S batteries (and related devices).",
+      "url": "https://arxiv.org/abs/1710.09221v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chanbum Park",
+        "Matej Kanduč",
+        "Richard Chudoba",
+        "Arne Ronneburg",
+        "Sebastian Risse",
+        "Matthias Ballauff",
+        "Joachim Dzubiella"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.09221v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "State Estimation for a Zero-Dimensional Electrochemical Model of Lithium-Sulfur Batteries",
+      "snippet": "Lithium-sulfur (Li-S) batteries have become one of the most attractive alternatives over conventional Li-ion batteries due to their high theoretical specific energy density (2500 Wh/kg for Li-S vs. $\\sim$250 Wh/kg for Li-ion). Accurate state estimation in Li-S batteries is urgently needed for safe and efficient operation. To the best of the authors' knowledge, electrochemical model-based observers have not been reported for Li-S batteries, primarily due to the complex dynamics that make state observer design a challenging problem. In this work, we demonstrate a state estimation scheme based on",
+      "full_text": "Lithium-sulfur (Li-S) batteries have become one of the most attractive alternatives over conventional Li-ion batteries due to their high theoretical specific energy density (2500 Wh/kg for Li-S vs. $\\sim$250 Wh/kg for Li-ion). Accurate state estimation in Li-S batteries is urgently needed for safe and efficient operation. To the best of the authors' knowledge, electrochemical model-based observers have not been reported for Li-S batteries, primarily due to the complex dynamics that make state observer design a challenging problem. In this work, we demonstrate a state estimation scheme based on a zero-dimensional electrochemical model for Li-S batteries. The nonlinear differential-algebraic equation (DAE) model is incorporated into an extend Kalman filter. This observer design estimates both differential and algebraic states that represent the dynamic behavior inside the cell, from voltage and current measurements only. The effectiveness of the proposed estimation algorithm is illustrated by numerical simulation results. Our study unlocks how an electrochemical model can be utilized for practical state estimation of Li-S batteries.",
+      "url": "https://arxiv.org/abs/2101.10436v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zhijia Huang",
+        "Dong Zhang",
+        "Luis D. Couto",
+        "Quan-Hong Yang",
+        "Scott J. Moura"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-25",
+      "doi": "10.23919/ACC50511.2021.9483225",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.10436v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:29:21+0100"
+}

@@ -1,0 +1,1253 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_math_rubiks_cube",
+  "path": "scientific_evidence",
+  "category": "mathematics",
+  "description": "",
+  "query_raw": "@[tool:evidence] Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on?",
+  "query_clean": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on?",
+  "retrieval_query": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on?",
+  "standalone_question": "Proof of the maximum number of moves needed to solve the Rubik's cube",
+  "gold_subject": "Rubik's cube",
+  "gold_facet": "minimal number of moves and proof method",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:26+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on",
+      "crossref": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on",
+      "arxiv": "Has anyone actually proven the smallest number of moves that is always enough to solve any scrambled Rubik's cube, and what methods did that proof rely on"
+    },
+    "standalone": {
+      "openalex": "Proof of the maximum number of moves needed to solve the Rubik's cube",
+      "crossref": "Proof of the maximum number of moves needed to solve the Rubik's cube",
+      "arxiv": "Proof of the maximum number of moves needed to solve the Rubik's cube"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 722.6,
+      "crossref": 7172.5,
+      "arxiv": 1674.2
+    },
+    "standalone": {
+      "openalex": 666.1,
+      "crossref": 10431.3,
+      "arxiv": 1080.4
+    }
+  },
+  "gold_route_discipline": "general_science",
+  "candidates": [
+    {
+      "title": "Post Quantum Cryptography: Techniques, Challenges, Standardization, and Directions for Future Research",
+      "snippet": "The development of large quantum computers will have dire consequences for cryptography. Most of the symmetric and asymmetric cryptographic algorithms are vulnerable to quantum algorithms. Grover's search algorithm gives a square root time boost for the searching of the key in symmetric schemes like AES and 3DES. The security of asymmetric algorithms like RSA, Diffie Hellman, and ECC is based on the mathematical hardness of prime factorization and discrete logarithm. The best classical algorithms available take exponential time. Shor's factoring algorithm can solve the problems in polynomial t",
+      "full_text": "The development of large quantum computers will have dire consequences for cryptography. Most of the symmetric and asymmetric cryptographic algorithms are vulnerable to quantum algorithms. Grover's search algorithm gives a square root time boost for the searching of the key in symmetric schemes like AES and 3DES. The security of asymmetric algorithms like RSA, Diffie Hellman, and ECC is based on the mathematical hardness of prime factorization and discrete logarithm. The best classical algorithms available take exponential time. Shor's factoring algorithm can solve the problems in polynomial time. Major breakthroughs in quantum computing will render all the present-day widely used asymmetric cryptosystems insecure. This paper analyzes the vulnerability of the classical cryptosystems in the context of quantum computers discusses various post-quantum cryptosystem families, discusses the status of the NIST post-quantum cryptography standardization process, and finally provides a couple of future research directions in this field.",
+      "url": "https://openalex.org/W4221158900",
+      "_adapter": "openalex",
+      "authors": [
+        "Ritik Bavdekar",
+        "Eashan Jayant Chopde",
+        "Ashutosh Bhatia",
+        "Kamlesh Tiwari",
+        "Sandeep Joshua Daniel",
+        "Atul Atul"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022",
+      "doi": "10.48550/arxiv.2202.02826",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "post-quantum cryptography",
+        "quantum computing threats",
+        "Shor's algorithm",
+        "Grover's algorithm",
+        "integer factorization",
+        "discrete logarithm problem",
+        "elliptic curve cryptography",
+        "Diffie-Hellman",
+        "symmetric-key cryptanalysis",
+        "NIST standardization",
+        "Cryptography and Data Security",
+        "Quantum Information and Cryptography",
+        "Cryptography and Residue Arithmetic"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Look before you leap : taking a step back before planning",
+      "snippet": "Réfléchir avant d'agir : une prise de recul avant planification Le domaine de la planification automatique est une branche de l'Intelligence Artificielle, qui s'intéresse aux problèmes dont le modèle est connu, et dont les solutions sont des séquences d'actions qui mènent un agent autonome vers son but. Les systèmes de planification automatique sont de nos jours extrêmement polyvalents, et peuvent résoudre des tâches de planification aux formes très variées. Mais le caractère général du problème de résoudre une instance de planification a un coût computationnel conséquent, et le problème est c",
+      "full_text": "Réfléchir avant d'agir : une prise de recul avant planification Le domaine de la planification automatique est une branche de l'Intelligence Artificielle, qui s'intéresse aux problèmes dont le modèle est connu, et dont les solutions sont des séquences d'actions qui mènent un agent autonome vers son but. Les systèmes de planification automatique sont de nos jours extrêmement polyvalents, et peuvent résoudre des tâches de planification aux formes très variées. Mais le caractère général du problème de résoudre une instance de planification a un coût computationnel conséquent, et le problème est considéré comme intraitable. Dans cette thèse, nous proposons de débuter le processus de planification par une prise de recul sur la tâche en elle-même: plutôt que de se lancer à corps perdu à la recherche d'un plan dans un espace combinatoire, on commence par une analyse sous divers angles du problème auquel on s'attelle. Cela se traduit à la fois par une mobilisation des connaissances acquises d'expériences passées, et par l'usage de méthodes imparfaites permettant de raffiner notre compréhension du problème. Notre première technique consiste à comparer l'instance de planification à résoudre P à d'autres instances dont l'on possède déjà une certaine connaissance. Les diverses méthodes que l'on propose pour comparer ces instances ont différents niveaux de flexibilité, et nous permettent de transférer plusieurs types de connaissances d'une instance à l'autre. Par exemple, une de nos méthodes nous permet de transférer toutes les solutions d'une instance à l'autre, tandis qu'une autre méthode plonge une instance insolvable dans le problème P à résoudre, montrant ainsi qu'il n'admet, de même, aucune solution. Nous proposons ensuite une méthode permettant de préciser le modèle de P avant de résoudre l'instance. La méthode commence par tester l'existence de solutions pour P. Bien qu'imparfait, ce test que l'on effectue est efficace et peut détecter un nombre non-négligeable d'instances insolvables. Quand bien même il échouerait, il reste au cœur d'une procédure que l'on propose, qui a pour but d'extraire des informations sur le problème, sans pour autant le résoudre. Cette connaissance nouvellement acquise peut ensuite être réinvestie dans une phase de recherche ultérieure, ou être utilisée pour montrer le caractère insolvable du problème. Notre dernière technique décrit la stratégie adoptée par un agent pour résoudre différentes instances du même problème. Pour ce faire, on se propose d'apprendre, à partir d'un ensemble réduit d'exemples, des propriétés exprimées dans un langage basé sur une logique modale du premier ordre. Ce langage, facilement lisible et compréhensible, peut servir de résumé de haut niveau de la politique adoptée par l'agent - c'est pourquoi nous proposons d'abord une application de notre méthode à la classification de comportements.",
+      "url": "https://openalex.org/W7152728645",
+      "_adapter": "openalex",
+      "authors": [
+        "Arnaud Lequen"
+      ],
+      "venue": "theses.fr (ABES)",
+      "publication_date": "2024",
+      "doi": "10.70675/062bb531z6cbaz4b99zbc68z137e2bcce319",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "automated planning",
+        "solution extraction",
+        "planning heuristics",
+        "AI-based Problem Solving and Planning",
+        "Constraint Satisfaction and Optimization",
+        "Robotic Path Planning Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Computer Science Principles with Python",
+      "snippet": "This version of the open source textbook Computer Science Principles by Seth Bergmann uses the Python language rather than Java.",
+      "full_text": "This version of the open source textbook Computer Science Principles by Seth Bergmann uses the Python language rather than Java.",
+      "url": "https://openalex.org/W3190436804",
+      "_adapter": "openalex",
+      "authors": [
+        "Seth D. Bergmann"
+      ],
+      "venue": "Rowan University Libraries eBooks",
+      "publication_date": "2021",
+      "doi": "10.31986/issn.2689-0690_rdw.oer.1024",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Python programming",
+        "introductory programming",
+        "open textbooks",
+        "Teaching and Learning Programming",
+        "Computational Physics and Python Applications",
+        "Genetics, Bioinformatics, and Biomedical Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving Rubik’s Cube with Non-Standard Moves",
+      "snippet": "Still another thesis on Rubik’s cube? Is there still something new to write on that puzzle? In this document, we approach the cube with a rather unusual question: “how would you solve the cube if, instead of using the 6 classical rotations, you were restricted to a set of arbitrary moves?” To answer that question, we will dive into group theory. Inspired by some previous work on the factorization of the symmetric group, we have developed an algorithm that answers our initial question. However, being able to solve the cube with any set of moves has a trade-off: while some algorithms solve the c",
+      "full_text": "Still another thesis on Rubik’s cube? Is there still something new to write on that puzzle? In this document, we approach the cube with a rather unusual question: “how would you solve the cube if, instead of using the 6 classical rotations, you were restricted to a set of arbitrary moves?” To answer that question, we will dive into group theory. Inspired by some previous work on the factorization of the symmetric group, we have developed an algorithm that answers our initial question. However, being able to solve the cube with any set of moves has a trade-off: while some algorithms solve the cube in 20 moves, ours requires several thousands. One could go further than this thesis by: improving our algorithm, providing rigourous bounds on its complexity, or generalizing the algorithm to the n × n × n cube.",
+      "url": "https://openalex.org/W581825564",
+      "_adapter": "openalex",
+      "authors": [
+        "Laurent van Eesbeeck"
+      ],
+      "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "group theory",
+        "Finite Group Theory Research",
+        "Advanced Combinatorial Mathematics",
+        "Mathematics and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On Algorithms for Solving the Rubik's Cube",
+      "snippet": "In this paper, we present a novel algorithm and its three variations for solving the Rubik's cube more efficiently. This algorithm can be used to solve the complete $n \\times n \\times n$ cube in $O(\\frac{n^2}{\\log n})$ moves. This algorithm can also be useful in certain cases for speedcubers. We will prove that our algorithm always works and then perform a basic analysis on the algorithm to determine its algorithmic complexity of $O(n^2)$. Finally, we further optimize this complexity to $O(\\frac{n^2}{\\log n})$.",
+      "full_text": "In this paper, we present a novel algorithm and its three variations for solving the Rubik's cube more efficiently. This algorithm can be used to solve the complete $n \\times n \\times n$ cube in $O(\\frac{n^2}{\\log n})$ moves. This algorithm can also be useful in certain cases for speedcubers. We will prove that our algorithm always works and then perform a basic analysis on the algorithm to determine its algorithmic complexity of $O(n^2)$. Finally, we further optimize this complexity to $O(\\frac{n^2}{\\log n})$.",
+      "url": "https://openalex.org/W3043833249",
+      "_adapter": "openalex",
+      "authors": [
+        "Kaleem Ahmad",
+        "Ahsan Kaleem"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020",
+      "doi": "10.48550/arxiv.2007.10829",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "algorithmic complexity",
+        "speedcubing",
+        "combinatorial group theory",
+        "Complexity and Algorithms in Graphs",
+        "Artificial Intelligence in Games",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Demigod's Number for the Rubik's Cube",
+      "snippet": "It is well-known by now that any state of the $3\\times 3 \\times 3$ Rubik's Cube can be solved in at most 20 moves, a result often referred to as \"God's Number\". However, this result took Rokicki et al. around 35 CPU years to prove and is therefore very challenging to reproduce. We provide a novel approach to obtain a worse bound of 36 moves with high confidence, but that offers two main advantages: (i) it is easy to understand, reproduce, and verify, and (ii) our main idea generalizes to bounding the diameter of other vertex-transitive graphs by at most twice its true value, hence the name \"de",
+      "full_text": "It is well-known by now that any state of the $3\\times 3 \\times 3$ Rubik's Cube can be solved in at most 20 moves, a result often referred to as \"God's Number\". However, this result took Rokicki et al. around 35 CPU years to prove and is therefore very challenging to reproduce. We provide a novel approach to obtain a worse bound of 36 moves with high confidence, but that offers two main advantages: (i) it is easy to understand, reproduce, and verify, and (ii) our main idea generalizes to bounding the diameter of other vertex-transitive graphs by at most twice its true value, hence the name \"demigod number\". Our approach is based on the fact that, for vertex-transitive graphs, the average distance between vertices is at most half the diameter, and by sampling uniformly random states and using a modern solver to obtain upper bounds on their distance, a standard concentration bound allows us to confidently state that the average distance is around $18.32 \\pm 0.1$, from where the diameter is at most $36$.",
+      "url": "https://openalex.org/W4406052344",
+      "_adapter": "openalex",
+      "authors": [
+        "Arturo Merino",
+        "Bernardo Subercaseaux"
+      ],
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publication_date": "2025",
+      "doi": "10.4230/lipics.fun.2026.31",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "graph diameter",
+        "vertex-transitive graphs",
+        "concentration bounds",
+        "Finite Group Theory Research",
+        "Artificial Intelligence in Games",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Rubik’s microfluidic cube",
+      "snippet": "A Rubik's cube as a reconfigurable microfluidic system is presented in this work. Composed of physically interlocking microfluidic blocks, the microfluidic cube enables the on-site design and configuration of custom microfluidics by twisting the faces of the cube. The reconfiguration of the microfluidics could be done by solving an ordinary Rubik's cube with the help of Rubik's cube algorithms and computer programs. An O-ring-aided strategy is used to enable self-sealing and the automatic alignment of the microfluidic cube blocks. Owing to the interlocking mechanics of cube blocks, the propose",
+      "full_text": "A Rubik's cube as a reconfigurable microfluidic system is presented in this work. Composed of physically interlocking microfluidic blocks, the microfluidic cube enables the on-site design and configuration of custom microfluidics by twisting the faces of the cube. The reconfiguration of the microfluidics could be done by solving an ordinary Rubik's cube with the help of Rubik's cube algorithms and computer programs. An O-ring-aided strategy is used to enable self-sealing and the automatic alignment of the microfluidic cube blocks. Owing to the interlocking mechanics of cube blocks, the proposed microfluidic cube exhibits good reconfigurability and robustness in versatile applications and proves to be a promising candidate for the rapid deployment of microfluidic systems in resource-limited settings.",
+      "url": "https://openalex.org/W3034491371",
+      "_adapter": "openalex",
+      "authors": [
+        "Xiaochen Lai",
+        "Zhi Qiang Shi",
+        "Zhihua Pu",
+        "Penghao Zhang",
+        "Xingguo Zhang",
+        "Haixia Yu",
+        "Dachao Li"
+      ],
+      "venue": "Microsystems & Nanoengineering",
+      "publication_date": "2020",
+      "doi": "10.1038/s41378-020-0136-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Rubik's Cube",
+        "resource-limited settings",
+        "Microfluidic and Capillary Electrophoresis Applications",
+        "Innovative Microfluidic and Catalytic Techniques Innovation",
+        "Electrowetting and Microfluidic Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Twenty-Five Moves Suffice for Rubik's Cube",
+      "snippet": "How many moves does it take to solve Rubik's Cube? Positions are known that require 20 moves, and it has already been shown that there are no positions that require 27 or more moves; this is a surprisingly large gap. This paper describes a program that is able to find solutions of length 20 or less at a rate of more than 16 million positions a second. We use this program, along with some new ideas and incremental improvements in other techniques, to show that there is no position that requires 26 moves.",
+      "full_text": "How many moves does it take to solve Rubik's Cube? Positions are known that require 20 moves, and it has already been shown that there are no positions that require 27 or more moves; this is a surprisingly large gap. This paper describes a program that is able to find solutions of length 20 or less at a rate of more than 16 million positions a second. We use this program, along with some new ideas and incremental improvements in other techniques, to show that there is no position that requires 26 moves.",
+      "url": "https://openalex.org/W2950868387",
+      "_adapter": "openalex",
+      "authors": [
+        "Tomas G. Rokicki"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008",
+      "doi": "10.48550/arxiv.0803.3435",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "optimal solution search",
+        "Artificial Intelligence in Games",
+        "AI-based Problem Solving and Planning",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving Small Rubik’s Cubes as Slowly as Possible",
+      "snippet": "We study, for different Rubik’s puzzles, whether from any starting state one can solve the puzzle as slowly as possible, visiting every reachable state exactly once before reaching the solved configuration. This question corresponds to the existence of Hamiltonian paths (ending in the solved state) in the Cayley graphs associated with these puzzles. A major conjecture attributed to Lovász is that every Cayley graph has a Hamiltonian path. An even stronger version of the conjecture, considered by Dupuis and Wagon (2015) and Gregor et al. (2024), is that every Cayley graph of degree at least 3 i",
+      "full_text": "We study, for different Rubik’s puzzles, whether from any starting state one can solve the puzzle as slowly as possible, visiting every reachable state exactly once before reaching the solved configuration. This question corresponds to the existence of Hamiltonian paths (ending in the solved state) in the Cayley graphs associated with these puzzles. A major conjecture attributed to Lovász is that every Cayley graph has a Hamiltonian path. An even stronger version of the conjecture, considered by Dupuis and Wagon (2015) and Gregor et al. (2024), is that every Cayley graph of degree at least 3 is either bipartite and has Hamiltonian paths between any pair of vertices on opposite parts, or is non-bipartite and has Hamiltonian paths between any pair of vertices. Our study of slowly solving Rubik’s puzzles amounts to studying this Strong Lovász Conjecture in their respective Cayley graphs. We first verify the Strong Lovász Conjecture computationally for small Rubik’s puzzles like the 1 × 2 × 3 or 1 × 3 × 3 cuboids, which have under 200 states. This approach, however, becomes infeasible for the 2 × 2 × 2, which has over 3.6 million states. Our main result is then showing that the Strong Lovász Conjecture holds for the 2 × 2 × 2 cube, using a careful graph-theoretic construction based on the subgroup induced by the R and U turns.",
+      "url": "https://openalex.org/W7223775636",
+      "_adapter": "openalex",
+      "authors": [
+        "Jenny Quan",
+        "Noah Kim",
+        "Bernardo Subercaseaux",
+        "John Mackey"
+      ],
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publication_date": "2026",
+      "doi": "10.4230/lipics.fun.2026.38",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "Hamiltonian paths",
+        "Cayley graphs",
+        "graph construction",
+        "Finite Group Theory Research",
+        "Advanced Graph Theory Research",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithms for solving the Rubik's cube : A study of how to solve the Rubik's cube using two famous approaches: The Thistlewaite's algorithm and IDA* algorithm.",
+      "snippet": "There are different computational algorithms for solving the Rubik's cube, such as Thistlewaite's algorithm, Kociemba's algorithm and IDA* algorithm. This thesis evaluates the efficiency of two algorithms by analyzing time, performance and how many moves are required to solve the Rubik's cube. The results show that the Thistlewaite's algorithm is less efficient than the IDA* algorithm based on time and performance. The paper attempts to answer which algorithm is more efficient for solving the Rubik's cube. It is importation to mention that this report could not prove which algorithm is most ef",
+      "full_text": "There are different computational algorithms for solving the Rubik's cube, such as Thistlewaite's algorithm, Kociemba's algorithm and IDA* algorithm. This thesis evaluates the efficiency of two algorithms by analyzing time, performance and how many moves are required to solve the Rubik's cube. The results show that the Thistlewaite's algorithm is less efficient than the IDA* algorithm based on time and performance. The paper attempts to answer which algorithm is more efficient for solving the Rubik's cube. It is importation to mention that this report could not prove which algorithm is most efficient while solving the whole cube due to limited data, literature studies and authors are used as an argument to prove that the Korf's algorithm is more efficient.",
+      "url": "https://openalex.org/W753071381",
+      "_adapter": "openalex",
+      "authors": [
+        "Harpreet Kaur"
+      ],
+      "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "algorithm efficiency",
+        "search algorithms",
+        "puzzle solving",
+        "Artificial Intelligence in Games",
+        "AI-based Problem Solving and Planning",
+        "Constraint Satisfaction and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rubik's cube and Group Theory",
+      "snippet": "Denne oppgaven kartlegger den naturlige gruppen som virker på Rubik's kube. Gruppen består av de forskjellige trekkene som kan gjøres på kuben.",
+      "full_text": "Denne oppgaven kartlegger den naturlige gruppen som virker på Rubik's kube. Gruppen består av de forskjellige trekkene som kan gjøres på kuben.",
+      "url": "https://openalex.org/W2274669851",
+      "_adapter": "openalex",
+      "authors": [
+        "Carl Joakim Isaksen"
+      ],
+      "venue": "Duo Research Archive (University of Oslo)",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "group theory",
+        "permutation groups",
+        "group actions",
+        "Finite Group Theory Research",
+        "Mathematics and Applications",
+        "Geometric and Algebraic Topology"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Number of moves to solve a Rubik's Cube: no more than 20",
+      "snippet": "Number of moves to solve a Rubik's Cube: no more than 20",
+      "full_text": null,
+      "url": "https://doi.org/10.1063/pt.5.024581",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Physics Today",
+      "publication_date": "2010",
+      "doi": "10.1063/pt.5.024581",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What kind of neuroscientific evidence, if any, could determine whether anyone has free will?",
+      "snippet": "<p>\n                    No neuroscientific evidence that one could feasibly obtain could settle,\n                    <italic>by itself</italic>\n                    , whether anyone has free will, since there are both philosophical and empirical components to this question. However, neuroscience could provide evidence for or against free will, given certain philosophical commitments. This chapter sketches some possibilities but ultimately argues that our interpretation of brain data and its relevance to a deep philosophical question are mediated by a lot of theory, both philosophical and psycho",
+      "full_text": "<p>\n                    No neuroscientific evidence that one could feasibly obtain could settle,\n                    <italic>by itself</italic>\n                    , whether anyone has free will, since there are both philosophical and empirical components to this question. However, neuroscience could provide evidence for or against free will, given certain philosophical commitments. This chapter sketches some possibilities but ultimately argues that our interpretation of brain data and its relevance to a deep philosophical question are mediated by a lot of theory, both philosophical and psychological, and that our neuroscience is unlikely to uncover deep truths about metaphysical questions that don’t presuppose some controversial metaphysical views.\n                  </p>",
+      "url": "https://doi.org/10.1093/oso/9780197572153.003.0009",
+      "_adapter": "crossref",
+      "authors": [
+        "Adina L. Roskies"
+      ],
+      "venue": "Free Will",
+      "publication_date": "2022",
+      "doi": "10.1093/oso/9780197572153.003.0009",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What kind of behavioral experiments, if any, could determine whether anyone has free will?",
+      "snippet": "<p>This chapter considers three approaches to the question “What kind of behavioral experiments, if any, could determine whether anyone has free will?” The first approach might be adopted by those who hold that some agents (e.g., young children and non-human animals) lack free will, whereas others (e.g., neurotypical humans) possess it. Given this perspective, behavioral experiments that distinguish infants and non-human animals from neurotypical human agents could be relevant to adjudicating whether a target individual has free will. A second approach is skeptical that anyone has free will. T",
+      "full_text": "<p>This chapter considers three approaches to the question “What kind of behavioral experiments, if any, could determine whether anyone has free will?” The first approach might be adopted by those who hold that some agents (e.g., young children and non-human animals) lack free will, whereas others (e.g., neurotypical humans) possess it. Given this perspective, behavioral experiments that distinguish infants and non-human animals from neurotypical human agents could be relevant to adjudicating whether a target individual has free will. A second approach is skeptical that anyone has free will. The worries that animate most free-will skeptics cannot be resolved by appeal to behavioral experiments. A third approach concerns the concept of free will. Here, there is a rich literature in experimental philosophy that employs behavioral methods to clarify the ordinary concept of free will.</p>",
+      "url": "https://doi.org/10.1093/oso/9780197572153.003.0010",
+      "_adapter": "crossref",
+      "authors": [
+        "Tim Bayne"
+      ],
+      "venue": "Free Will",
+      "publication_date": "2022",
+      "doi": "10.1093/oso/9780197572153.003.0010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Twenty-six moves suffice for Rubik's cube",
+      "snippet": "Twenty-six moves suffice for Rubik's cube",
+      "full_text": null,
+      "url": "https://doi.org/10.1145/1277548.1277581",
+      "_adapter": "crossref",
+      "authors": [
+        "Daniel Kunkle",
+        "Gene Cooperman"
+      ],
+      "venue": "Proceedings of the 2007 international symposium on Symbolic and algebraic computation",
+      "publication_date": "2007",
+      "doi": "10.1145/1277548.1277581",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "cubing: Rubik's Cube Solving",
+      "snippet": "cubing: Rubik's Cube Solving",
+      "full_text": null,
+      "url": "https://doi.org/10.32614/cran.package.cubing",
+      "_adapter": "crossref",
+      "authors": [
+        "Alec Stephenson."
+      ],
+      "venue": "CRAN: Contributed Packages",
+      "publication_date": "2017",
+      "doi": "10.32614/cran.package.cubing",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A systematic method to solve the Rubik's cube problem",
+      "snippet": "We present here a method to solve the Rubik's cube problem that has the advantage of being systematic and of relying on a small set of basic transformations. It was developed independently of any other studies.",
+      "full_text": "We present here a method to solve the Rubik's cube problem that has the advantage of being systematic and of relying on a small set of basic transformations. It was developed independently of any other studies.",
+      "url": "https://doi.org/10.1145/1056737.1056740",
+      "_adapter": "crossref",
+      "authors": [
+        "Serge Abiteboul",
+        "Gerard Medioni"
+      ],
+      "venue": "ACM SIGART Bulletin",
+      "publication_date": "1981",
+      "doi": "10.1145/1056737.1056740",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solve the Rubik's cube with robot based on non-invasive brain computer interface",
+      "snippet": "Solve the Rubik's cube with robot based on non-invasive brain computer interface",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/iraniancis.2014.6802558",
+      "_adapter": "crossref",
+      "authors": [
+        "Hassan Samadi",
+        "Mohammad Reza Daliri"
+      ],
+      "venue": "2014 Iranian Conference on Intelligent Systems (ICIS)",
+      "publication_date": "2014",
+      "doi": "10.1109/iraniancis.2014.6802558",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Has a Mediator Ever Done Anyone Any Harm?",
+      "snippet": "In this blogpost the author discusses the potential harms that a mediator can do, and the importance of having reliable certification bodies.",
+      "full_text": "In this blogpost the author discusses the potential harms that a mediator can do, and the importance of having reliable certification bodies.",
+      "url": "https://doi.org/10.2139/ssrn.4337513",
+      "_adapter": "crossref",
+      "authors": [
+        "Nadja Marie Alexander"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4337513",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rubik's Cube Scrambling Requires at Least 26 Random Moves",
+      "snippet": "Scrambling the standard 3x3x3 Rubik's Cube corresponds to a random walk on a group containing approximately 43 quintillion elements. Viewing the random walk as a Markov chain, its mixing time determines the number of random moves required to sufficiently scramble a solved cube. With the aid of a supercomputer, we show that the mixing time is at least 26, providing the first non-trivial bound.",
+      "full_text": "Scrambling the standard 3x3x3 Rubik's Cube corresponds to a random walk on a group containing approximately 43 quintillion elements. Viewing the random walk as a Markov chain, its mixing time determines the number of random moves required to sufficiently scramble a solved cube. With the aid of a supercomputer, we show that the mixing time is at least 26, providing the first non-trivial bound.",
+      "url": "https://arxiv.org/abs/2410.20630v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yanlin Qu",
+        "Tomas Rokicki",
+        "Hillary Yang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-10-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2410.20630v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How not to scramble a Rubik's cube",
+      "snippet": "We model the scrambling of a Rubik's cube by a Markov chain and introduce a stopping time $T$ which is a quite natural candidate to be a strong uniform time. This may pave the way for estimating the number of moves required to scramble a cube. Unfortunately, we show that $T$ is not this is not strongly uniform.",
+      "full_text": "We model the scrambling of a Rubik's cube by a Markov chain and introduce a stopping time $T$ which is a quite natural candidate to be a strong uniform time. This may pave the way for estimating the number of moves required to scramble a cube. Unfortunately, we show that $T$ is not this is not strongly uniform.",
+      "url": "https://arxiv.org/abs/2509.12134v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Thomas Fernique"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.12134v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Learning to Solve a Rubik's Cube with a Dexterous Hand",
+      "snippet": "We present a learning-based approach to solving a Rubik's cube with a multi-fingered dexterous hand. Despite the promising performance of dexterous in-hand manipulation, solving complex tasks which involve multiple steps and diverse internal object structure has remained an important, yet challenging task. In this paper, we tackle this challenge with a hierarchical deep reinforcement learning method, which separates planning and manipulation. A model-based cube solver finds an optimal move sequence for restoring the cube and a model-free cube operator controls all five fingers to execute each ",
+      "full_text": "We present a learning-based approach to solving a Rubik's cube with a multi-fingered dexterous hand. Despite the promising performance of dexterous in-hand manipulation, solving complex tasks which involve multiple steps and diverse internal object structure has remained an important, yet challenging task. In this paper, we tackle this challenge with a hierarchical deep reinforcement learning method, which separates planning and manipulation. A model-based cube solver finds an optimal move sequence for restoring the cube and a model-free cube operator controls all five fingers to execute each move step by step. To train our models, we build a high-fidelity simulator which manipulates a Rubik's Cube, an object containing high-dimensional state space, with a 24-DoF robot hand. Extensive experiments on 1400 randomly scrambled Rubik's cubes demonstrate the effectiveness of our method, achieving an average success rate of 90.3%.",
+      "url": "https://arxiv.org/abs/1907.11388v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tingguang Li",
+        "Weitao Xi",
+        "Meng Fang",
+        "Jia Xu",
+        "Max Qing-Hu Meng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.11388v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving Rubik's Cube Without Tricky Sampling",
+      "snippet": "The Rubiks Cube, with its vast state space and sparse reward structure, presents a significant challenge for reinforcement learning (RL) due to the difficulty of reaching rewarded states. Previous research addressed this by propagating cost-to-go estimates from the solved state and incorporating search techniques. These approaches differ from human strategies that start from fully scrambled cubes, which can be tricky for solving a general sparse-reward problem. In this paper, we introduce a novel RL algorithm using policy gradient methods to solve the Rubiks Cube without relying on near solved",
+      "full_text": "The Rubiks Cube, with its vast state space and sparse reward structure, presents a significant challenge for reinforcement learning (RL) due to the difficulty of reaching rewarded states. Previous research addressed this by propagating cost-to-go estimates from the solved state and incorporating search techniques. These approaches differ from human strategies that start from fully scrambled cubes, which can be tricky for solving a general sparse-reward problem. In this paper, we introduce a novel RL algorithm using policy gradient methods to solve the Rubiks Cube without relying on near solved-state sampling. Our approach employs a neural network to predict cost patterns between states, allowing the agent to learn directly from scrambled states. Our method was tested on the 2x2x2 Rubiks Cube, where the cube was scrambled 50,000 times, and the model successfully solved it in over 99.4% of cases. Notably, this result was achieved using only the policy network without relying on tree search as in previous methods, demonstrating its effectiveness and potential for broader applications in sparse-reward problems.",
+      "url": "https://arxiv.org/abs/2411.19583v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yicheng Lin",
+        "Siyu Liang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.19583v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithms for Solving Rubik's Cubes",
+      "snippet": "The Rubik's Cube is perhaps the world's most famous and iconic puzzle, well-known to have a rich underlying mathematical structure (group theory). In this paper, we show that the Rubik's Cube also has a rich underlying algorithmic structure. Specifically, we show that the n x n x n Rubik's Cube, as well as the n x n x 1 variant, has a \"God's Number\" (diameter of the configuration space) of Theta(n^2/log n). The upper bound comes from effectively parallelizing standard Theta(n^2) solution algorithms, while the lower bound follows from a counting argument. The upper bound gives an asymptotically",
+      "full_text": "The Rubik's Cube is perhaps the world's most famous and iconic puzzle, well-known to have a rich underlying mathematical structure (group theory). In this paper, we show that the Rubik's Cube also has a rich underlying algorithmic structure. Specifically, we show that the n x n x n Rubik's Cube, as well as the n x n x 1 variant, has a \"God's Number\" (diameter of the configuration space) of Theta(n^2/log n). The upper bound comes from effectively parallelizing standard Theta(n^2) solution algorithms, while the lower bound follows from a counting argument. The upper bound gives an asymptotically optimal algorithm for solving a general Rubik's Cube in the worst case. Given a specific starting state, we show how to find the shortest solution in an n x O(1) x O(1) Rubik's Cube. Finally, we show that finding this optimal solution becomes NP-hard in an n x n x 1 Rubik's Cube when the positions and colors of some of the cubies are ignored (not used in determining whether the cube is solved).",
+      "url": "https://arxiv.org/abs/1106.5736v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Erik D. Demaine",
+        "Martin L. Demaine",
+        "Sarah Eisenstat",
+        "Anna Lubiw",
+        "Andrew Winslow"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-06-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1106.5736v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving Rubik's Cube Using SAT Solvers",
+      "snippet": "Rubik's Cube is an easily-understood puzzle, which is originally called the \"magic cube\". It is a well-known planning problem, which has been studied for a long time. Yet many simple properties remain unknown. This paper studies whether modern SAT solvers are applicable to this puzzle. To our best knowledge, we are the first to translate Rubik's Cube to a SAT problem. To reduce the number of variables and clauses needed for the encoding, we replace a naive approach of 6 Boolean variables to represent each color on each facelet with a new approach of 3 or 2 Boolean variables. In order to be abl",
+      "full_text": "Rubik's Cube is an easily-understood puzzle, which is originally called the \"magic cube\". It is a well-known planning problem, which has been studied for a long time. Yet many simple properties remain unknown. This paper studies whether modern SAT solvers are applicable to this puzzle. To our best knowledge, we are the first to translate Rubik's Cube to a SAT problem. To reduce the number of variables and clauses needed for the encoding, we replace a naive approach of 6 Boolean variables to represent each color on each facelet with a new approach of 3 or 2 Boolean variables. In order to be able to solve quickly Rubik's Cube, we replace the direct encoding of 18 turns with the layer encoding of 18-subtype turns based on 6-type turns. To speed up the solving further, we encode some properties of two-phase algorithm as an additional constraint, and restrict some move sequences by adding some constraint clauses. Using only efficient encoding cannot solve this puzzle. For this reason, we improve the existing SAT solvers, and develop a new SAT solver based on PrecoSAT, though it is suited only for Rubik's Cube. The new SAT solver replaces the lookahead solving strategy with an ALO (\\emph{at-least-one}) solving strategy, and decomposes the original problem into sub-problems. Each sub-problem is solved by PrecoSAT. The empirical results demonstrate both our SAT translation and new solving technique are efficient. Without the efficient SAT encoding and the new solving technique, Rubik's Cube will not be able to be solved still by any SAT solver. Using the improved SAT solver, we can find always a solution of length 20 in a reasonable time. Although our solver is slower than Kociemba's algorithm using lookup tables, but does not require a huge lookup table.",
+      "url": "https://arxiv.org/abs/1105.1436v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jingchao Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-05-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1105.1436v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving the Rubik's Cube Without Human Knowledge",
+      "snippet": "A generally intelligent agent must be able to teach itself how to solve problems in complex domains with minimal human supervision. Recently, deep reinforcement learning algorithms combined with self-play have achieved superhuman proficiency in Go, Chess, and Shogi without human data or domain knowledge. In these environments, a reward is always received at the end of the game, however, for many combinatorial optimization environments, rewards are sparse and episodes are not guaranteed to terminate. We introduce Autodidactic Iteration: a novel reinforcement learning algorithm that is able to t",
+      "full_text": "A generally intelligent agent must be able to teach itself how to solve problems in complex domains with minimal human supervision. Recently, deep reinforcement learning algorithms combined with self-play have achieved superhuman proficiency in Go, Chess, and Shogi without human data or domain knowledge. In these environments, a reward is always received at the end of the game, however, for many combinatorial optimization environments, rewards are sparse and episodes are not guaranteed to terminate. We introduce Autodidactic Iteration: a novel reinforcement learning algorithm that is able to teach itself how to solve the Rubik's Cube with no human assistance. Our algorithm is able to solve 100% of randomly scrambled cubes while achieving a median solve length of 30 moves -- less than or equal to solvers that employ human domain knowledge.",
+      "url": "https://arxiv.org/abs/1805.07470v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stephen McAleer",
+        "Forest Agostinelli",
+        "Alexander Shmakov",
+        "Pierre Baldi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.07470v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Solving the Rubik's Cube Optimally is NP-complete",
+      "snippet": "In this paper, we prove that optimally solving an $n \\times n \\times n$ Rubik's Cube is NP-complete by reducing from the Hamiltonian Cycle problem in square grid graphs. This improves the previous result that optimally solving an $n \\times n \\times n$ Rubik's Cube with missing stickers is NP-complete. We prove this result first for the simpler case of the Rubik's Square---an $n \\times n \\times 1$ generalization of the Rubik's Cube---and then proceed with a similar but more complicated proof for the Rubik's Cube case.",
+      "full_text": "In this paper, we prove that optimally solving an $n \\times n \\times n$ Rubik's Cube is NP-complete by reducing from the Hamiltonian Cycle problem in square grid graphs. This improves the previous result that optimally solving an $n \\times n \\times n$ Rubik's Cube with missing stickers is NP-complete. We prove this result first for the simpler case of the Rubik's Square---an $n \\times n \\times 1$ generalization of the Rubik's Cube---and then proceed with a similar but more complicated proof for the Rubik's Cube case.",
+      "url": "https://arxiv.org/abs/1706.06708v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Erik D. Demaine",
+        "Sarah Eisenstat",
+        "Mikhail Rudoy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-06-21",
+      "doi": "10.4230/LIPIcs.STACS.2018.24",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1706.06708v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rubik's Cube",
+      "snippet": "Rubik's Cube",
+      "full_text": null,
+      "url": "https://doi.org/10.3840/001859",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Wolfram Demonstrations Project",
+      "publication_date": "2008",
+      "doi": "10.3840/001859",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rubik's cube, n.",
+      "snippet": "Rubik's cube, n.",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/oed/1157888330",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Oxford English Dictionary",
+      "publication_date": "2023",
+      "doi": "10.1093/oed/1157888330",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rubik's Cube",
+      "snippet": "Rubik's Cube",
+      "full_text": null,
+      "url": "https://doi.org/10.3840/07001859",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Wolfram Demonstrations Project",
+      "publication_date": "2008",
+      "doi": "10.3840/07001859",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
+      "snippet": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical",
+      "full_text": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical FIES spectra (GILD; Jönsson et al. in prep.). In order to determine the P abundances from the 16482.92 Angstrom P line, we take special care of the CO($ν=7-4$) blend. We determine the C, N, O abundances from atomic carbon and a range of non-blended molecular lines (CO, CN, OH) which are aplenty in the H band region of K giant stars, assuring an appropriate modelling of the blending CO($ν=7-4$) line. We present [P/Fe] vs [Fe/H] trend for 38 K giant stars in the metallicity range of -1.2 dex $<$ [Fe/H] $<$ 0.4 dex. We find that our trend matches well with the compiled literature sample of prominently dwarf stars and limited number of giant stars. Our trend is found to be higher by $\\sim$ 0.05 - 0.1 dex compared to the theoretical chemical evolution trend in Cescutti et al. 2012 resulting from core collapse supernova (type II) of massive stars with the P yields from Kobayashi et al. (2006) arbitrarily increased by a factor of 2.75. Thus the enhancement factor might need to be $\\sim$ 0.05 - 0.1 dex higher to match our trend. We also find an empirically determined primary behaviour for phosphorus. Furthermore, the phosphorus abundance is found to be elevated by $\\sim$ 0.6 - 0.9 dex in two metal poor s-enriched stars compared to the theoretical chemical evolution trend.",
+      "url": "https://arxiv.org/abs/2210.04940v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "G. Nandakumar",
+        "N. Ryde",
+        "M. Montelius",
+        "B. Thorsbro",
+        "H. Jönsson",
+        "G. Mace",
+        "Lund Observatory",
+        "Department of Astronomy",
+        "Theoretical Physics",
+        "Lund University",
+        "Box 43",
+        "SE-221 00 Lund",
+        "Sweden",
+        "Kapteyn Astronomical Institute",
+        "University of Groningen",
+        "Landleven 12",
+        "NL-9747 AD Groningen",
+        "the Netherlands",
+        "Department of Astronomy",
+        "School of Science",
+        "The University of Tokyo",
+        "7-3-1 Hongo",
+        "Bunkyo-ku",
+        "Tokyo 113-0033",
+        "Japan",
+        "Materials Science",
+        "Applied Mathematics",
+        "Malmö University",
+        "SE-205 06 Malmö",
+        "Sweden",
+        "Department of Astronomy",
+        "McDonald Observatory",
+        "The University of Texas",
+        "Austin",
+        "TX 78712",
+        "USA"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-10",
+      "doi": "10.1051/0004-6361/202244724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.04940v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:17:29+0100"
+}

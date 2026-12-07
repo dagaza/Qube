@@ -1,0 +1,1507 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_math_prime_gaps",
+  "path": "scientific_evidence",
+  "category": "mathematics",
+  "description": "",
+  "query_raw": "@[tool:evidence] What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture?",
+  "query_clean": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture?",
+  "retrieval_query": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture?",
+  "standalone_question": "Current best bound on bounded gaps between primes",
+  "gold_subject": "gaps between consecutive primes",
+  "gold_facet": "best proven bound",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:20+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture",
+      "crossref": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture",
+      "arxiv": "What is the current best proven result on how small the gaps between consecutive prime numbers can be infinitely often, and how far is it from the twin prime conjecture"
+    },
+    "standalone": {
+      "openalex": "Current best bound on bounded gaps between primes",
+      "crossref": "Current best bound on bounded gaps between primes",
+      "arxiv": "Current best bound on bounded gaps between primes"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 816.8,
+      "crossref": 3416.1,
+      "arxiv": 3221.0
+    },
+    "standalone": {
+      "openalex": 819.2,
+      "crossref": 8515.6,
+      "arxiv": 925.7
+    }
+  },
+  "gold_route_discipline": "general_science",
+  "candidates": [
+    {
+      "title": "Some history about Twin Prime Conjecture",
+      "snippet": "This article is a collected information from some books and papers, and in most cases the original sentences is reserved about twin prime conjecture.",
+      "full_text": "This article is a collected information from some books and papers, and in most cases the original sentences is reserved about twin prime conjecture.",
+      "url": "https://openalex.org/W1594648282",
+      "_adapter": "openalex",
+      "authors": [
+        "Sadegh Nazardonyavi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012",
+      "doi": "10.48550/arxiv.1205.0774",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "history of mathematics",
+        "prime numbers",
+        "twin primes",
+        "Analytic Number Theory Research",
+        "History and Theory of Mathematics",
+        "Limits and Structures in Graph Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GAPS BETWEEN PRIMES",
+      "snippet": "We discuss recent advances on weak forms of the Prime k -tuple Conjecture, and its role in proving new estimates for the existence of small gaps between primes and the existence of large gaps between primes.",
+      "full_text": "We discuss recent advances on weak forms of the Prime k -tuple Conjecture, and its role in proving new estimates for the existence of small gaps between primes and the existence of large gaps between primes.",
+      "url": "https://openalex.org/W2973003874",
+      "_adapter": "openalex",
+      "authors": [
+        "James Maynard"
+      ],
+      "venue": "International Congress of Mathematicians (ICM)",
+      "publication_date": "2019",
+      "doi": "10.1142/9789813272880_0057",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime gaps",
+        "prime k-tuples conjecture",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gaps between primes",
+      "snippet": "We discuss recent advances on weak forms of the Prime $k$-tuple Conjecture, and its role in proving new estimates for the existence of small gaps between primes and the existence of large gaps between primes.",
+      "full_text": "We discuss recent advances on weak forms of the Prime $k$-tuple Conjecture, and its role in proving new estimates for the existence of small gaps between primes and the existence of large gaps between primes.",
+      "url": "https://openalex.org/W2982408282",
+      "_adapter": "openalex",
+      "authors": [
+        "James Maynard"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1910.13450",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "prime gaps",
+        "prime k-tuples conjecture",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Primes in intervals of bounded length",
+      "snippet": "The infamous twin prime conjecture states that there are infinitely many pairs of distinct primes which differ by 2 2. Until recently this conjecture had seemed to be far out of reach with current techniques. However, in April 2013, Yitang Zhang proved the existence of a finite bound B B such that there are infinitely many pairs of distinct primes which differ by no more than B B. This is a massive breakthrough, making the twin prime conjecture look highly plausible, and the techniques developed help us to better understand other delicate questions about prime numbers that had previously seeme",
+      "full_text": "The infamous twin prime conjecture states that there are infinitely many pairs of distinct primes which differ by 2 2. Until recently this conjecture had seemed to be far out of reach with current techniques. However, in April 2013, Yitang Zhang proved the existence of a finite bound B B such that there are infinitely many pairs of distinct primes which differ by no more than B B. This is a massive breakthrough, making the twin prime conjecture look highly plausible, and the techniques developed help us to better understand other delicate questions about prime numbers that had previously seemed intractable. Zhang even showed that one can take B = 70000000 B = 70000000. Moreover, a co-operative team, Polymath8, collaborating only online, had been able to lower the value of B B to 4680 {4680}. They had not only been more careful in several difficult arguments in Zhang’s original paper, they had also developed Zhang’s techniques to be both more powerful and to allow a much simpler proof (and this forms the basis for the proof presented herein). In November 2013, inspired by Zhang’s extraordinary breakthrough, James Maynard dramatically slashed this bound to 600 600, by a substantially easier method. Both Maynard and Terry Tao, who had independently developed the same idea, were able to extend their proofs to show that for any given integer m ≥ 1 m\\geq 1 there exists a bound B m B_m such that there are infinitely many intervals of length B m B_m containing at least m m distinct primes. We will also prove this much stronger result herein, even showing that one can take B m = e 8 m + 5 B_m=e^{8m+5}. If Zhang’s method is combined with the Maynard–Tao setup, then it appears that the bound can be further reduced to 246 246. If all of these techniques could be pushed to their limit, then we would obtain",
+      "url": "https://openalex.org/W1971062301",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew J. Granville"
+      ],
+      "venue": "Bulletin of the American Mathematical Society",
+      "publication_date": "2015",
+      "doi": "10.1090/s0273-0979-2015-01480-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "twin prime conjecture",
+        "prime k-tuples",
+        "sieve methods",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Explicit Estimates in the Theory of Prime Numbers",
+      "snippet": "It is the purpose of this thesis to enunciate and prove a collection of explicit results in the theory of prime numbers. First, the problem of primes in short intervals is considered. We prove that there is a prime between consecutive cubes $n^3$ and $(n+1)^3$ for all $n \\geq \\exp(\\exp(33.3))$. To prove this, we first derive an explicit version of the Riemann--von Mangoldt explicit formula. We then assume the Riemann hypothesis and show that there will be a prime in the interval $(x-4/ π\\sqrt{x} \\log x, x]$ for all $x > 2$. Moreover, we show that the constant $4/π$ can be reduced to $(1+ε)$ fo",
+      "full_text": "It is the purpose of this thesis to enunciate and prove a collection of explicit results in the theory of prime numbers. First, the problem of primes in short intervals is considered. We prove that there is a prime between consecutive cubes $n^3$ and $(n+1)^3$ for all $n \\geq \\exp(\\exp(33.3))$. To prove this, we first derive an explicit version of the Riemann--von Mangoldt explicit formula. We then assume the Riemann hypothesis and show that there will be a prime in the interval $(x-4/ π\\sqrt{x} \\log x, x]$ for all $x > 2$. Moreover, we show that the constant $4/π$ can be reduced to $(1+ε)$ for all sufficiently large values of $x$. Using explicit results on primes in arithmetic progressions, we prove two new results in additive number theory. First, we prove that every integer greater than 2 can be written as the sum of a prime and a square-free number. We then work similarly to prove that every integer greater than 10 and not congruent to $1$ modulo $4$ can be written as the sum of the square of a prime and a square-free number. Finally, we provide new explicit results on an arcane inequality of Ramanujan.",
+      "url": "https://openalex.org/W2551907830",
+      "_adapter": "openalex",
+      "authors": [
+        "Adrian Dudek"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016",
+      "doi": "10.25911/5d7638521bcc4",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "primes in short intervals",
+        "Riemann-von Mangoldt explicit formula",
+        "Riemann hypothesis",
+        "primes in arithmetic progressions",
+        "additive number theory",
+        "explicit estimates",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "$\\rho$ and $\\eta$: Possible Transcendental Numbers and Their Generative Families Arising from the Prime Gap Sequence",
+      "snippet": "We construct $\\rho = 0.1224242462\\ldots$ by concatenating consecutive prime gaps and define $\\eta$ by digitwise complementation: $\\eta_n=9-\\rho_n$, so that $\\rho+\\eta=0.999\\ldots=1$. After the pure numbers have been defined, each independently generates families of variants through structural markers arranged in one or several layers. Comparison with the Copeland--Erdös constant distinguishes an encoding of prime positions from one of transitions between them. Digit frequencies over the first $10^{7}$ gaps reveal a pronounced parity bias in $\\rho$ and an approach to uniformity that, if it occu",
+      "full_text": "We construct $\\rho = 0.1224242462\\ldots$ by concatenating consecutive prime gaps and define $\\eta$ by digitwise complementation: $\\eta_n=9-\\rho_n$, so that $\\rho+\\eta=0.999\\ldots=1$. After the pure numbers have been defined, each independently generates families of variants through structural markers arranged in one or several layers. Comparison with the Copeland--Erdös constant distinguishes an encoding of prime positions from one of transitions between them. Digit frequencies over the first $10^{7}$ gaps reveal a pronounced parity bias in $\\rho$ and an approach to uniformity that, if it occurs, is very slow. We present indications motivating the conjecture that $\\rho$ and $\\eta$ are algebraically transcendental, while keeping this question open. We introduce ontological transcendence as a distinct proposal and read $\\rho$ and $\\eta$ as symbolic mathematical expressions of abrupt change and resilience, modes recurring across independent domains. Riemann's explicit formula connects the distribution of primes with the zeros of the zeta function and motivates the question of what traces of that connection may be visible in the gap sequence or in $\\rho$. Finally, writing Euler's identity as $e^{\\pi i}+(\\rho+\\eta)=0$ gives its fixed unity a dynamic representation: the finite decimal prefixes of the complementary pair approach $1$ without changing the underlying identity.",
+      "url": "https://openalex.org/W7214557197",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Avilés Hurtado"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.22995671",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "prime gaps",
+        "transcendental numbers",
+        "digit frequency",
+        "Riemann explicit formula",
+        "Riemann zeta function zeros",
+        "Euler's identity",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Advanced Mathematical Theories and Applications",
+        "Smarandache Functions and Recreational Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Guidebook of Prime Numbers: I. Introduction",
+      "snippet": "This is the first volume of a book dedicated to prime numbers, one of the most fundamental and significant topics in mathematics and number theory. The main aim of the book is to collect, organize, and categorize commonly known facts and established knowledge about prime numbers in a clear, concise, and accessible format. It also seeks to address a gap in the existing mathematical literature by providing a structured reference guide dedicated to prime numbers. The book is intended for students, lecturers, and anyone interested in developing their understanding of prime number theory. As the fi",
+      "full_text": "This is the first volume of a book dedicated to prime numbers, one of the most fundamental and significant topics in mathematics and number theory. The main aim of the book is to collect, organize, and categorize commonly known facts and established knowledge about prime numbers in a clear, concise, and accessible format. It also seeks to address a gap in the existing mathematical literature by providing a structured reference guide dedicated to prime numbers. The book is intended for students, lecturers, and anyone interested in developing their understanding of prime number theory. As the first volume in a planned series, this book primarily covers elementary concepts and topics, serving as a general reference and handbook on the subject. The author acknowledges that the subject is exceptionally vast and, therefore, that this initial volume is not intended to be comprehensive in any sense, either in breadth or in depth. Furthermore, it focuses on established fundamental knowledge rather than detailed proofs, substantial mathematical arguments, exercises, or solved problems, although some of these may be addressed in future volumes. Overall, this volume provides an accessible and organized introduction to prime numbers while laying the groundwork for more advanced discussions in subsequent volumes.",
+      "url": "https://openalex.org/W7236379909",
+      "_adapter": "openalex",
+      "authors": [
+        "Taha Sochi"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.24353916",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "prime numbers",
+        "prime number theory",
+        "number theory",
+        "elementary number theory",
+        "Analytic Number Theory Research",
+        "Algebraic Geometry and Number Theory",
+        "History and Theory of Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Humanity's Final Conjecture: Evaluation of AI Innovation Capability Based on Prime Number Distribution",
+      "snippet": "As Large Language Models (LLMs) saturate traditional benchmarks, existing evaluations fail to distinguish between knowledge reproduction and source innovation. This paper proposes the \"Innovation Turing Test,\" a paradigm designed to assess the divergent thinking and abductive reasoning essential for scientific discovery. We construct an open-ended test case, the \"Prime-Chaos Conjecture,\" which requires models to bridge Peano arithmetic and symbolic dynamics. The task involves demonstrating that prime pseudorandomness manifests as low-dimensional deterministic chaos and deriving the Logistic ma",
+      "full_text": "As Large Language Models (LLMs) saturate traditional benchmarks, existing evaluations fail to distinguish between knowledge reproduction and source innovation. This paper proposes the \"Innovation Turing Test,\" a paradigm designed to assess the divergent thinking and abductive reasoning essential for scientific discovery. We construct an open-ended test case, the \"Prime-Chaos Conjecture,\" which requires models to bridge Peano arithmetic and symbolic dynamics. The task involves demonstrating that prime pseudorandomness manifests as low-dimensional deterministic chaos and deriving the Logistic map's topological properties at the band merging point ($u \\approx 1.5437$). We detail a scalable human-AI collaborative evaluation method and present empirical results from models like Gemini and Qwen. Notably, Gemini successfully identified physical concepts such as the \"Effective Horizon\". This study aims to provide a quantitative yardstick for the transition of AGI from \"Problem Solvers\" to \"Researchers\".",
+      "url": "https://openalex.org/W7109637752",
+      "_adapter": "openalex",
+      "authors": [
+        "wang, liang"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2025",
+      "doi": "10.5281/zenodo.17832138",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "LLM evaluation",
+        "prime number distribution",
+        "pseudorandomness",
+        "deterministic chaos",
+        "logistic map",
+        "Peano arithmetic",
+        "symbolic dynamics",
+        "abductive reasoning",
+        "divergent thinking",
+        "human-AI collaboration",
+        "Artificial Intelligence Applications",
+        "Topic Modeling",
+        "Psychiatry, Mental Health, Neuroscience"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes",
+      "snippet": "Polymath8b proved that $H_1 = \\liminf (p_{n+1}-p_n) \\leq 246$. In this paper we show how the Bombieri-Vinogradov theorem can be combined with newer equidistribution estimates for smooth moduli to obtain the improved bound $H_1 \\leq 240$.",
+      "full_text": "Polymath8b proved that $H_1 = \\liminf (p_{n+1}-p_n) \\leq 246$. In this paper we show how the Bombieri-Vinogradov theorem can be combined with newer equidistribution estimates for smooth moduli to obtain the improved bound $H_1 \\leq 240$.",
+      "url": "https://openalex.org/W7204927691",
+      "_adapter": "openalex",
+      "authors": [
+        "Julia Stadlmann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026",
+      "doi": "10.48550/arxiv.2608.31126",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "Bombieri-Vinogradov theorem",
+        "prime gaps",
+        "sieve methods",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes in Chebotarev sets",
+      "snippet": "A new and exciting breakthrough due to Maynard establishes that there exist infinitely many pairs of distinct primes p1, p2 with |p1-p2| ≤ 600 as a consequence of the Bombieri-Vinogradov Theorem. In this paper, we apply his general method to the setting of Chebotarev sets of primes. We use recent developments in sieve theory due to Maynard and Tao in conjunction with standard results in algebraic number theory. Given a Galois extension , we prove the existence of bounded gaps between primes p having the same Artin symbol . We study applications of these bounded gaps with an emphasis on ranks o",
+      "full_text": "A new and exciting breakthrough due to Maynard establishes that there exist infinitely many pairs of distinct primes p1, p2 with |p1-p2| ≤ 600 as a consequence of the Bombieri-Vinogradov Theorem. In this paper, we apply his general method to the setting of Chebotarev sets of primes. We use recent developments in sieve theory due to Maynard and Tao in conjunction with standard results in algebraic number theory. Given a Galois extension , we prove the existence of bounded gaps between primes p having the same Artin symbol . We study applications of these bounded gaps with an emphasis on ranks of prime quadratic twists of elliptic curves over , congruence properties of the Fourier coefficients of normalized Hecke eigenforms, and representations of primes by binary quadratic forms. Primary 11N05; 11N36; Secondary 11G05",
+      "url": "https://openalex.org/W2125943494",
+      "_adapter": "openalex",
+      "authors": [
+        "Jesse Thorner"
+      ],
+      "venue": "Research in the Mathematical Sciences",
+      "publication_date": "2014",
+      "doi": "10.1186/2197-9847-1-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "Maynard sieve",
+        "Bombieri-Vinogradov theorem",
+        "Galois extensions",
+        "Hecke eigenforms",
+        "Fourier coefficients",
+        "congruence properties",
+        "binary quadratic forms",
+        "prime representations",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Advanced Algebra and Geometry"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The \"bounded gaps between primes\" Polymath project - a retrospective",
+      "snippet": "For any $m \\geq 1$, let $H_m$ denote the quantity $H_m := \\liminf_{n \\to \\infty} (p_{n+m}-p_n)$, where $p_n$ denotes the $n^{\\operatorname{th}}$ prime; thus for instance the twin prime conjecture is equivalent to the assertion that $H_1$ is equal to two. In a recent breakthrough paper of Zhang, a finite upper bound was obtained for the first time on $H_1$; more specifically, Zhang showed that $H_1 \\leq 70000000$. Almost immediately after the appearance of Zhang's paper, improvements to the upper bound on $H_1$ were made. In order to pool together these various efforts, a \\emph{Polymath project",
+      "full_text": "For any $m \\geq 1$, let $H_m$ denote the quantity $H_m := \\liminf_{n \\to \\infty} (p_{n+m}-p_n)$, where $p_n$ denotes the $n^{\\operatorname{th}}$ prime; thus for instance the twin prime conjecture is equivalent to the assertion that $H_1$ is equal to two. In a recent breakthrough paper of Zhang, a finite upper bound was obtained for the first time on $H_1$; more specifically, Zhang showed that $H_1 \\leq 70000000$. Almost immediately after the appearance of Zhang's paper, improvements to the upper bound on $H_1$ were made. In order to pool together these various efforts, a \\emph{Polymath project} was formed to collectively examine all aspects of Zhang's arguments, and to optimize the resulting bound on $H_1$ as much as possible. After several months of intensive activity, conducted online in blogs and wiki pages, the upper bound was improved to $H_1 \\leq 4680$. As these results were being written up, a further breakthrough was introduced by Maynard, who found a simpler sieve-theoretic argument that gave the improved bound $H_1 \\leq 600$, and also showed for the first time that $H_m$ was finite for all $m$. The polymath project, now with Maynard's assistance, then began work on improving these bounds, eventually obtaining the bound $H_1 \\leq 246$, as well as a number of additional results, both conditional and unconditional, on $H_m$. In this article, we collect the perspectives of several of the participants to these Polymath projects, in order to form a case study of online collaborative mathematical activity, and to speculate on the suitability of such an online model for other mathematical research projects.",
+      "url": "https://openalex.org/W1570495297",
+      "_adapter": "openalex",
+      "authors": [
+        "D. H. J. Polymath"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014",
+      "doi": "10.48550/arxiv.1409.8361",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "Polymath Project",
+        "twin prime conjecture",
+        "prime gaps",
+        "sieve theory",
+        "H&M",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes in number fields and function fields",
+      "snippet": "The Hardy–Littlewood prime k k -tuples conjecture has long been thought to be completely unapproachable with current methods. While this sadly remains true, startling breakthroughs of Zhang, Maynard, and Tao have nevertheless made significant progress toward this problem. In this work, we extend the Maynard-Tao method to both number fields and the function field F q (t) \\mathbb {F}_q(t).",
+      "full_text": "The Hardy–Littlewood prime k k -tuples conjecture has long been thought to be completely unapproachable with current methods. While this sadly remains true, startling breakthroughs of Zhang, Maynard, and Tao have nevertheless made significant progress toward this problem. In this work, we extend the Maynard-Tao method to both number fields and the function field F q (t) \\mathbb {F}_q(t).",
+      "url": "https://openalex.org/W2157869230",
+      "_adapter": "openalex",
+      "authors": [
+        "Abel Castillo",
+        "Chris Hall",
+        "Robert J. Lemke Oliver",
+        "Paul Pollack",
+        "Lola Thompson"
+      ],
+      "venue": "Proceedings of the American Mathematical Society",
+      "publication_date": "2015",
+      "doi": "10.1090/s0002-9939-2015-12554-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "number fields",
+        "function fields",
+        "polynomials over finite fields",
+        "prime k-tuples",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+      "snippet": "For any m≥1, let H m denote the quantity . A celebrated recent result of Zhang showed the finiteness of H1, with the explicit bound H1≤70,000,000. This was then improved by us (the Polymath8 project) to H1≤4680, and then by Maynard to H1≤600, who also established for the first time a finiteness result for H m for m≥2, and specifically that H m ≪m3e4m. If one also assumes the Elliott-Halberstam conjecture, Maynard obtained the bound H1≤12, improving upon the previous bound H1≤16 of Goldston, Pintz, and Yıldırım, as well as the bound H m ≪m3e2m. In this paper, we extend the methods of Maynard by",
+      "full_text": "For any m≥1, let H m denote the quantity . A celebrated recent result of Zhang showed the finiteness of H1, with the explicit bound H1≤70,000,000. This was then improved by us (the Polymath8 project) to H1≤4680, and then by Maynard to H1≤600, who also established for the first time a finiteness result for H m for m≥2, and specifically that H m ≪m3e4m. If one also assumes the Elliott-Halberstam conjecture, Maynard obtained the bound H1≤12, improving upon the previous bound H1≤16 of Goldston, Pintz, and Yıldırım, as well as the bound H m ≪m3e2m. In this paper, we extend the methods of Maynard by generalizing the Selberg sieve further and by performing more extensive numerical calculations. As a consequence, we can obtain the bound H1≤246 unconditionally and H1≤6 under the assumption of the generalized Elliott-Halberstam conjecture. Indeed, under the latter conjecture, we show the stronger statement that for any admissible triple (h1,h2,h3), there are infinitely many n for which at least two of n+h1,n+h2,n+h3 are prime, and also obtain a related disjunction asserting that either the twin prime conjecture holds or the even Goldbach conjecture is asymptotically true if one allows an additive error of at most 2, or both. We also modify the ‘parity problem’ argument of Selberg to show that the H1≤6 bound is the best possible that one can obtain from purely sieve-theoretic considerations. For larger m, we use the distributional results obtained previously by our project to obtain the unconditional asymptotic bound or H m ≪m e2m under the assumption of the Elliott-Halberstam conjecture. We also obtain explicit upper bounds for H m when m=2,3,4,5.",
+      "url": "https://openalex.org/W2060291661",
+      "_adapter": "openalex",
+      "authors": [
+        "DHJ Polymath"
+      ],
+      "venue": "Research in the Mathematical Sciences",
+      "publication_date": "2014",
+      "doi": "10.1186/s40687-014-0012-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Selberg sieve",
+        "bounded gaps between primes",
+        "Elliott-Halberstam conjecture",
+        "twin prime conjecture",
+        "Goldbach conjecture",
+        "parity problem",
+        "Maynard sieve",
+        "prime k-tuples",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Small gaps between primes",
+      "snippet": "We introduce a refinement of the GPY sieve method for studying prime $k$-tuples and small gaps between primes. This refinement avoids previous limitations of the method and allows us to show that for each $k$, the prime $k$-tuples conjecture holds for a positive proportion of admissible $k$-tuples. In particular, $\\liminf_{n}(p_{n+m}-p_n)<\\infty$ for every integer $m$. We also show that $\\liminf(p_{n+1}-p_n)\\le 600$ and, if we assume the Elliott-Halberstam conjecture, that $\\liminf_n(p_{n+1}-p_n)\\le 12$ and $\\liminf_n (p_{n+2}-p_n)\\le 600$.",
+      "full_text": "We introduce a refinement of the GPY sieve method for studying prime $k$-tuples and small gaps between primes. This refinement avoids previous limitations of the method and allows us to show that for each $k$, the prime $k$-tuples conjecture holds for a positive proportion of admissible $k$-tuples. In particular, $\\liminf_{n}(p_{n+m}-p_n)<\\infty$ for every integer $m$. We also show that $\\liminf(p_{n+1}-p_n)\\le 600$ and, if we assume the Elliott-Halberstam conjecture, that $\\liminf_n(p_{n+1}-p_n)\\le 12$ and $\\liminf_n (p_{n+2}-p_n)\\le 600$.",
+      "url": "https://openalex.org/W2106210395",
+      "_adapter": "openalex",
+      "authors": [
+        "James Maynard"
+      ],
+      "venue": "Annals of Mathematics",
+      "publication_date": "2015",
+      "doi": "10.4007/annals.2015.181.1.7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime k-tuples",
+        "prime k-tuples conjecture",
+        "Elliott-Halberstam conjecture",
+        "prime gaps",
+        "sieve methods",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Long gaps between primes",
+      "snippet": "Let p n p_n denote the n n th prime. We prove that \\[max p n ⩽ X (p n + 1 − p n) ≫ log ⁡ X log ⁡ log ⁡ X log ⁡ log ⁡ log ⁡ log ⁡ X log ⁡ log ⁡ log ⁡ X \\max _{p_{n} \\leqslant X} (p_{n+1}-p_n) \\gg \\frac {\\log X \\log \\log X\\log \\log \\log \\log X}{\\log \\log \\log X} \\] for sufficiently large X X, improving upon recent bounds of the first, second, third, and fifth authors and of the fourth author. Our main new ingredient is a generalization of a hypergraph covering theorem of Pippenger and Spencer, proven using the Rödl nibble method.",
+      "full_text": "Let p n p_n denote the n n th prime. We prove that \\[max p n ⩽ X (p n + 1 − p n) ≫ log ⁡ X log ⁡ log ⁡ X log ⁡ log ⁡ log ⁡ log ⁡ X log ⁡ log ⁡ log ⁡ X \\max _{p_{n} \\leqslant X} (p_{n+1}-p_n) \\gg \\frac {\\log X \\log \\log X\\log \\log \\log \\log X}{\\log \\log \\log X} \\] for sufficiently large X X, improving upon recent bounds of the first, second, third, and fifth authors and of the fourth author. Our main new ingredient is a generalization of a hypergraph covering theorem of Pippenger and Spencer, proven using the Rödl nibble method.",
+      "url": "https://openalex.org/W2964307401",
+      "_adapter": "openalex",
+      "authors": [
+        "Kevin B. Ford",
+        "Ben J. Green",
+        "Sergei Vladimirovich Konyagin",
+        "James Maynard",
+        "Terence Tao"
+      ],
+      "venue": "Journal of the American Mathematical Society",
+      "publication_date": "2017",
+      "doi": "10.1090/jams/876",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prime gaps",
+        "prime numbers",
+        "extremal combinatorics",
+        "asymptotic bounds",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Twin Prime Conjecture… (Best Way)",
+      "snippet": "This paper presents a simplified proof mechanism for the Twin Prime Conjecture using a proof by contradiction strategy termed the \"Best Way.\" Assuming a finite bounds model where a final terminal pair \\((p_r, q_r)\\) exists within the Twin Prime set (\\(TP\\)), we apply arbitrary even shifts \\(2u\\) across the infinite domain of natural numbers \\(\\mathbb{N}_{+}\\). By leveraging the infinitude of primes, we analyze the structural branching behavior of the shifted elements. The framework shows that for select intervals, the shifted coordinate paths split dynamically into guaranteed composite odd tra",
+      "full_text": "This paper presents a simplified proof mechanism for the Twin Prime Conjecture using a proof by contradiction strategy termed the \"Best Way.\" Assuming a finite bounds model where a final terminal pair \\((p_r, q_r)\\) exists within the Twin Prime set (\\(TP\\)), we apply arbitrary even shifts \\(2u\\) across the infinite domain of natural numbers \\(\\mathbb{N}_{+}\\). By leveraging the infinitude of primes, we analyze the structural branching behavior of the shifted elements. The framework shows that for select intervals, the shifted coordinate paths split dynamically into guaranteed composite odd tracks and pure prime tracks. When a prime track occurs, it yields a valid pair \\((p_r+2u, q_r+2u) \\in TP\\), directly violating the initial boundary constraint of a final terminal pair. This contradiction shows that the generation of twin prime coordinate sets mirrors the infinite nature of \\(\\mathbb{N}_{+}\\), concluding that the Twin Prime set is strictly infinite.",
+      "url": "https://doi.org/10.33774/coe-2026-0ffdz",
+      "_adapter": "crossref",
+      "authors": [
+        "Taha Muhammad"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33774/coe-2026-0ffdz",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Proposed Prime-Separation Conjecture for Consecutive Carmichael Numbers",
+      "snippet": "We propose the Carmichael Prime-Separation Conjecture, which states that between every two consecutive Carmichael numbers there is at least one prime number. Equivalently, no gap between consecutive primes contains more than one Carmichael number. To test this local interlacing phenomenon, we used the complete ordered census of 308,279,939 Carmichael numbers below 10^24 and performed a de novo exhaustive scan of all 308,279,938 consecutive Carmichael pairs. For each left endpoint, we identified the least prime greater than it and determined whether that prime occurred before the next Carmichae",
+      "full_text": "We propose the Carmichael Prime-Separation Conjecture, which states that between every two consecutive Carmichael numbers there is at least one prime number. Equivalently, no gap between consecutive primes contains more than one Carmichael number. To test this local interlacing phenomenon, we used the complete ordered census of 308,279,939 Carmichael numbers below 10^24 and performed a de novo exhaustive scan of all 308,279,938 consecutive Carmichael pairs. For each left endpoint, we identified the least prime greater than it and determined whether that prime occurred before the next Carmichael number. Every pair was prime-separated, and no counterexample was found. The scan also recorded extremal and distributional statistics for Carmichael gaps, separator distances, and conjecture slack. The minimum Carmichael gap was 356, the maximum was 131,974,036,850,502,000, the maximum distance from a Carmichael number to its first following prime was 970, and the minimum positive conjecture slack was 354. The critical extremal cases and all 200 smallest-positive-slack records were independently audited using separate Carmichael and primality verification methods. These results provide an exhaustive finite verification of the proposed conjecture for every consecutive Carmichael pair in the complete census below 10^24 .",
+      "url": "https://doi.org/10.2139/ssrn.7504778",
+      "_adapter": "crossref",
+      "authors": [
+        "Joel Vidal"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7504778",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Proposed Conjecture on the Product of Two Consecutive Prime Number Gaps",
+      "snippet": "&lt;p&gt;The present paper proposes a new mathematical conjecture on prime numbers:&lt;/p&gt; &lt;p&gt;&lt;b&gt;For any three consecutive prime numbers, multiply the gap between the first two by the gap between the last two; the product is always less than twice the smallest of those three consecutive prime numbers.&lt;/b&gt;&lt;/p&gt; &lt;p&gt;Let pₙ denote the nth prime and gₙ = pₙ₊₁ − pₙ the nth prime gap. We propose the elementary inequality&lt;/p&gt; &lt;p&gt;gₙgₙ₊₁ &amp;lt; 2pₙ'&lt;/p&gt; &lt;p&gt;&lt;/p&gt; &lt;p&gt;for every n ≥ 1. Equivalently, for any three consecutive primes p &amp;",
+      "full_text": "&lt;p&gt;The present paper proposes a new mathematical conjecture on prime numbers:&lt;/p&gt; &lt;p&gt;&lt;b&gt;For any three consecutive prime numbers, multiply the gap between the first two by the gap between the last two; the product is always less than twice the smallest of those three consecutive prime numbers.&lt;/b&gt;&lt;/p&gt; &lt;p&gt;Let pₙ denote the nth prime and gₙ = pₙ₊₁ − pₙ the nth prime gap. We propose the elementary inequality&lt;/p&gt; &lt;p&gt;gₙgₙ₊₁ &amp;lt; 2pₙ'&lt;/p&gt; &lt;p&gt;&lt;/p&gt; &lt;p&gt;for every n ≥ 1. Equivalently, for any three consecutive primes p &amp;lt; q &amp;lt; r, the product (q − p)(r − q) is conjectured to be less than 2p. The statement is accessible at an elementary level, but its analysis connects naturally with modern results on large prime gaps. Using an explicit prime-in-short-interval lemma of Erdős, Harcos, Kharel, Maga, Mezei, and Toroczkai, based on the computations of Oliveira e Silva, Herzog, and Pardi, we show that the inequality holds whenever the middle prime is below 10¹⁸. If E(x) denotes the number of hypothetical counterexamples with pₙ ≤ x, Heath-Brown's published large-gap estimate implies E(x) ≪ x¹ᐟ¹⁰⁺ᵋ. Järviniemi's sharper preprint estimate yields E(x) ≪ x⁷ᐟ¹⁰⁰⁺ᵋ. We also show that Visser's Strong Andrica conjecture implies the proposed inequality, and Visser's explicit verification therefore supplies an additional finite-range consequence. Finally, an independent segmented-sieve computation exhaustively tests all 455,052,511 triples whose smallest prime is below 10¹⁰ and finds no counterexample. The maximum observed normalized product gₙgₙ₊₁ / (2pₙ) is 0.8, attained at (5, 7, 11); the maximum decreases in every successive power-of-ten range tested.&lt;/p&gt;",
+      "url": "https://doi.org/10.2139/ssrn.7375900",
+      "_adapter": "crossref",
+      "authors": [
+        "Jonathan Vidal"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7375900",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Proving Goldbach's Strong Conjecture by Analyzing Gaps Between Prime Numbers and their Digits",
+      "snippet": "The main idea of this article lies in the fact that Goldbach's strong conjecture is associated with the progression of natural integers from 0 to infinity, which results in precise gaps between prime numbers. The gap of 6 is the most regular between primes 6x + 1 on the one hand and primes 6x – 1 on the other. In this article, using the equations 3x ± 5 and analyzing the 6-based gaps between primes while determining the initial conditions that make a prime appear after or before an integer, this article argues for the truth of Goldbach's strong conjecture. Two new concepts are introduced for t",
+      "full_text": "The main idea of this article lies in the fact that Goldbach's strong conjecture is associated with the progression of natural integers from 0 to infinity, which results in precise gaps between prime numbers. The gap of 6 is the most regular between primes 6x + 1 on the one hand and primes 6x – 1 on the other. In this article, using the equations 3x ± 5 and analyzing the 6-based gaps between primes while determining the initial conditions that make a prime appear after or before an integer, this article argues for the truth of Goldbach's strong conjecture. Two new concepts are introduced for the first time : Goldbach's gap and Goldbach's transposition. By analyzing its key digits (units and tens), a prime number itself can lead to the conversion of an even number into two primes. A new algorithm is deduced from these results, enabling us to locate prime numbers located at equal distance from any integer, even or odd, prime or composite. This constitutes a decisive proof of Goldbach's strong conjecture, since it means that any even number can be converted into the sum of two prime numbers",
+      "url": "https://doi.org/10.33140/jmtcm.04.01.04",
+      "_adapter": "crossref",
+      "authors": [
+        "Independent researcher. Nantes. Loire Atlantique. France",
+        "Bouchaib Bahbouhi"
+      ],
+      "venue": "Journal of Mathematical Techniques and Computational Mathematics",
+      "publication_date": "2025",
+      "doi": "10.33140/jmtcm.04.01.04",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prime Numbers and L-Functions",
+      "snippet": "This paper examines the intrinsic relationship between complex analysis and the distribution of prime numbers through the analytical framework of L-functions, with particular emphasis on the Riemann zeta function. Beginning from the Euler product representation, the study explores how L-functions encode prime number properties within the complex plane and how analytic continuation extends their domain to reveal deeper structural symmetries. Central to this investigation is the Riemann Hypothesis, which asserts that all non-trivial zeros of the zeta function lie on the critical line Re(s) = ½. ",
+      "full_text": "This paper examines the intrinsic relationship between complex analysis and the distribution of prime numbers through the analytical framework of L-functions, with particular emphasis on the Riemann zeta function. Beginning from the Euler product representation, the study explores how L-functions encode prime number properties within the complex plane and how analytic continuation extends their domain to reveal deeper structural symmetries. Central to this investigation is the Riemann Hypothesis, which asserts that all non-trivial zeros of the zeta function lie on the critical line Re(s) = ½. By deriving the logarithmic derivative of the zeta function and employing the Chebyshev explicit formula, the analysis elucidates how non-trivial zeros govern prime density and distribution. Numerical evaluation using the first ten non-trivial zeros demonstrates an enhanced approximation of the prime-counting function ψ(x) compared to simpler asymptotic estimates, thereby illustrating the increasing precision obtained with higher-order zero inclusion. The results affirm that the zeta function serves as a unifying construct linking prime distribution with complex analytic behavior, reinforcing the Riemann Hypothesis as a cornerstone conjecture in analytic number theory with profound implications for both theoretical mathematics and computational applications.",
+      "url": "https://doi.org/10.14293/pr2199.002300.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Amirthan Sotheeswaran"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.14293/pr2199.002300.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large gaps between consecutive prime numbers containing square-free numbers and perfect powers of prime numbers",
+      "snippet": "<p>We prove a modification as well as an improvement of a result of K. Ford, D. R. Heath-Brown and S. Konyagin concerning prime avoidance of square-free numbers and perfect powers of prime numbers.</p>",
+      "full_text": "<p>We prove a modification as well as an improvement of a result of K. Ford, D. R. Heath-Brown and S. Konyagin concerning prime avoidance of square-free numbers and perfect powers of prime numbers.</p>",
+      "url": "https://doi.org/10.1090/proc/13010",
+      "_adapter": "crossref",
+      "authors": [
+        "Helmut Maier",
+        "Michael Rassias"
+      ],
+      "venue": "Proceedings of the American Mathematical Society",
+      "publication_date": "2016",
+      "doi": "10.1090/proc/13010",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large gaps between consecutive prime numbers containing perfect k-th powers of prime numbers",
+      "snippet": "Large gaps between consecutive prime numbers containing perfect k-th powers of prime numbers",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jfa.2016.08.014",
+      "_adapter": "crossref",
+      "authors": [
+        "Helmut Maier",
+        "Michael Th. Rassias"
+      ],
+      "venue": "Journal of Functional Analysis",
+      "publication_date": "2017",
+      "doi": "10.1016/j.jfa.2016.08.014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The twin prime conjecture and other curiosities regarding prime numbers",
+      "snippet": "The twin prime conjecture and other curiosities regarding prime numbers",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s40329-017-0205-1",
+      "_adapter": "crossref",
+      "authors": [
+        "Renato Betti"
+      ],
+      "venue": "Lettera Matematica",
+      "publication_date": "2017",
+      "doi": "10.1007/s40329-017-0205-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Matrix Online Characteristic Number and Its applications in Goldbach Conjecture,Polignac Conjecture,the Twin Prime Conjecture",
+      "snippet": "This article consists of three chapters.In Chapter 1, it is determined by the consecutive odd numbers, and study to the intrinsic properties of a class of matrix sequence. Through the establishment of matrix online number concept, characteristics and the online number column use mathematical induction to prove the some properties of this kind of matrix on the number of online features (Theorem 1). Finally, it is given a trial to prove the Goldbach conjecture (Theorem 6). This is the author in the years to explore prime properties in the process of research and discovery, and believe that this ",
+      "full_text": "This article consists of three chapters.In Chapter 1, it is determined by the consecutive odd numbers, and study to the intrinsic properties of a class of matrix sequence. Through the establishment of matrix online number concept, characteristics and the online number column use mathematical induction to prove the some properties of this kind of matrix on the number of online features (Theorem 1). Finally, it is given a trial to prove the Goldbach conjecture (Theorem 6). This is the author in the years to explore prime properties in the process of research and discovery, and believe that this finding is of great significance.In Chapter 2, it is defined the concepts of matrix master characteristic number and the Matrix Master Characteristic Sequence (Definition 1). Firstly, we prove that any even number can be expressed as for the difference of two odd prime numbers at least two groups (Theorem 4). Secondly, we prove that there are infinitely many odd prime numbers separated by four (Theorem 9). Finally, we prove that if there is greater than 1 in the intersection by S(3) and s(2m+3) for any natural number m, so that there are infinitely many odd prime numbers separated by 2m(Theorem11). The results will undoubtedly promote the research for Polignac conjecture.In Chapter 3, mainly as a result of any odd natural number a, the intersection by S(a) and s(a+2) is not empty number set, and there are far more than 1 number in the set, where S(a)={k,If 2k+a be prime as k be natural number},and P is a prime number set, N is natural number set. we prove that there are an infinite number of twin prime, and then solve the problem of the twin primes in number theory.",
+      "url": "https://arxiv.org/abs/1306.0795v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Baoshan Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-06-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1306.0795v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Possible Solution for Hilbert's Unsolved 8th Problem: Twin Prime Conjecture",
+      "snippet": "We measure whether there are numerous pairs of twin primes (hereafter referred to as twin prime pairs) according to the prime number inferred by sieve of Eratosthenes. In this study, we reveal at least three additional twin prime pairs increased as n is increased by 1, while setting (6n+5)**2 as the range for estimating twin prime pairs. As a result, we prove the Twin Prime Conjecture proposed by de Polignac in 1849. That is, there are numerous twin prime pairs, indicating that there are numerous prime number p for each natural number k by making p + 2k as prime number for the case of k = 1.",
+      "full_text": "We measure whether there are numerous pairs of twin primes (hereafter referred to as twin prime pairs) according to the prime number inferred by sieve of Eratosthenes. In this study, we reveal at least three additional twin prime pairs increased as n is increased by 1, while setting (6n+5)**2 as the range for estimating twin prime pairs. As a result, we prove the Twin Prime Conjecture proposed by de Polignac in 1849. That is, there are numerous twin prime pairs, indicating that there are numerous prime number p for each natural number k by making p + 2k as prime number for the case of k = 1.",
+      "url": "https://arxiv.org/abs/1708.07884v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yuhsin Chen",
+        "Yensen Ni",
+        "Muyi Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1708.07884v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Researches on the Twin Prime Problem",
+      "snippet": "Twin prime number problem is mainly the structure of the twin prime numbers and whether there are infinitely many prime twins group. In this paper, by constructing a special cluster number set(see formula(2.3)in the paper), proves that the number of set number of the first n columns set the intersection of the minimum number of q is decision of the prime twins (q, q+2), and the minimum number of series is divergent(see Theorem 2).The main rezults are Theorem 2,Theorem 3 and Theorem 4.Prime twins so thoroughly proved there must be infinitely many groups of twin prime conjecture.",
+      "full_text": "Twin prime number problem is mainly the structure of the twin prime numbers and whether there are infinitely many prime twins group. In this paper, by constructing a special cluster number set(see formula(2.3)in the paper), proves that the number of set number of the first n columns set the intersection of the minimum number of q is decision of the prime twins (q, q+2), and the minimum number of series is divergent(see Theorem 2).The main rezults are Theorem 2,Theorem 3 and Theorem 4.Prime twins so thoroughly proved there must be infinitely many groups of twin prime conjecture.",
+      "url": "https://arxiv.org/abs/1405.2490v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zhang Baoshan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-05-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1405.2490v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Negative moments of the gaps between consecutive primes",
+      "snippet": "We derive heuristically approximate formulas for the negative $k$--moments $M_{-k}(x)$ of the gaps between consecutive primes$<x $ represented directly by $π(x)$ --- the number of primes up to $x$. In particular we propose an analytical formula for the sum of reciprocals of gaps between consecutive primes $<x : ~ M_{-1}(x)\\sim \\frac{π^2(x)}{x-2π(x)}\\log\\Big(\\frac{x}{2π(x)}\\Big) \\sim x \\log \\log(x)/\\log^2(x)$. We illustrate obtained results by the enormous computer data up to $x=4\\times 10^{18}$.",
+      "full_text": "We derive heuristically approximate formulas for the negative $k$--moments $M_{-k}(x)$ of the gaps between consecutive primes$<x $ represented directly by $π(x)$ --- the number of primes up to $x$. In particular we propose an analytical formula for the sum of reciprocals of gaps between consecutive primes $<x : ~ M_{-1}(x)\\sim \\frac{π^2(x)}{x-2π(x)}\\log\\Big(\\frac{x}{2π(x)}\\Big) \\sim x \\log \\log(x)/\\log^2(x)$. We illustrate obtained results by the enormous computer data up to $x=4\\times 10^{18}$.",
+      "url": "https://arxiv.org/abs/1805.04940v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marek Wolf"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.04940v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Conditional Bounds for Prime Gaps with Applications",
+      "snippet": "We posit that $d_n^2 < 2p_{n+1}$ holds for all $n\\geq 1$, where $p_n$ represents the $n$th prime and $d_n$ stands for the $n$th prime gap i.e. $d_n := p_{n+1} - p_n$. Then, the presence of a prime between successive perfect squares, as well as the validity of $Δ_n := \\sqrt{p_{n+1}} - \\sqrt{p_n} < 1$ are derived. Next, $π(x)$ being the number of primes $p$ up to $x$, we deduce $π(n^2-n) < π(n^2) < π(n^2+n)$ $(n\\geq 2)$. In addition, a proof of $π((n+1)^k) - π(n^k) \\geq π(2^k)$ \\ $(k\\geq 2, n\\geq 1)$ is worked out. The vanishing nature of $Δ_n$ as $n$ goes to infinity is set, and used afterwards",
+      "full_text": "We posit that $d_n^2 < 2p_{n+1}$ holds for all $n\\geq 1$, where $p_n$ represents the $n$th prime and $d_n$ stands for the $n$th prime gap i.e. $d_n := p_{n+1} - p_n$. Then, the presence of a prime between successive perfect squares, as well as the validity of $Δ_n := \\sqrt{p_{n+1}} - \\sqrt{p_n} < 1$ are derived. Next, $π(x)$ being the number of primes $p$ up to $x$, we deduce $π(n^2-n) < π(n^2) < π(n^2+n)$ $(n\\geq 2)$. In addition, a proof of $π((n+1)^k) - π(n^k) \\geq π(2^k)$ \\ $(k\\geq 2, n\\geq 1)$ is worked out. The vanishing nature of $Δ_n$ as $n$ goes to infinity is set, and used afterwards to achieve both $\\displaystyle{\\lim_{n\\rightarrow\\infty}d_n/\\sqrt{p_n} = 0}$ and the twin prime conjecture. Also, question about the estimate $p_n < 2j_n^2 \\ (n\\geq 6)$, where $j_n$ counts the twin prime pairs up to $p_n$, is raised. Finally, we put forward the conjecture that any rational number $r$ $(0\\leq r \\leq 1)$ represents an accumulation point of the sequence $\\left(\\{\\sqrt{p_n}\\}\\right)_{n\\geq 1}$, where $\\{x\\}$ acts for the fractional part of $x$.",
+      "url": "https://arxiv.org/abs/2412.12311v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jacques Grah"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.12311v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Quantum Computation of Prime Number Functions",
+      "snippet": "We propose a quantum circuit that creates a pure state corresponding to the quantum superposition of all prime numbers less than 2^n, where n is the number of qubits of the register. This Prime state can be built using Grover's algorithm, whose oracle is a quantum implementation of the classical Miller-Rabin primality test. The Prime state is highly entangled, and its entanglement measures encode number theoretical functions such as the distribution of twin primes or the Chebyshev bias. This algorithm can be further combined with the quantum Fourier transform to yield an estimate of the prime ",
+      "full_text": "We propose a quantum circuit that creates a pure state corresponding to the quantum superposition of all prime numbers less than 2^n, where n is the number of qubits of the register. This Prime state can be built using Grover's algorithm, whose oracle is a quantum implementation of the classical Miller-Rabin primality test. The Prime state is highly entangled, and its entanglement measures encode number theoretical functions such as the distribution of twin primes or the Chebyshev bias. This algorithm can be further combined with the quantum Fourier transform to yield an estimate of the prime counting function, more efficiently than any classical algorithm and with an error below the bound that allows for the verification of the Riemann hypothesis. We also propose a Twin Prime state to measure the number of twin primes and another state to test the Goldbach conjecture. Arithmetic properties of prime numbers are then, in principle, amenable to experimental verifications on quantum systems.",
+      "url": "https://arxiv.org/abs/1302.6245v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jose I. Latorre",
+        "German Sierra"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-02-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1302.6245v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "6m Theorem for Prime numbers",
+      "snippet": "We show that for any $P= 6^{m+1}.N -1 $ is a prime number for any $1 < N \\le 13$ , $N \\ne 8$ and $N \\ne i^{m+1}Mod(6i+1) $ where $ i \\in Z^+ $ and $ m \\in $ $odd$ $Z^+ $ for $1 < N \\le 13$ and $N \\ne 8$ and also we further discussed that $P= 6^{m+1}.N -1 $ is a prime number for $ N >13 $ if and only if , $N \\ne i^{m+1}Mod(6i+1) +(6i +1)a $ $ ; i,a \\le Z^+ $",
+      "full_text": "We show that for any $P= 6^{m+1}.N -1 $ is a prime number for any $1 < N \\le 13$ , $N \\ne 8$ and $N \\ne i^{m+1}Mod(6i+1) $ where $ i \\in Z^+ $ and $ m \\in $ $odd$ $Z^+ $ for $1 < N \\le 13$ and $N \\ne 8$ and also we further discussed that $P= 6^{m+1}.N -1 $ is a prime number for $ N >13 $ if and only if , $N \\ne i^{m+1}Mod(6i+1) +(6i +1)a $ $ ; i,a \\le Z^+ $",
+      "url": "https://arxiv.org/abs/1810.02188v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gandarawatta R. W. M. P. I. S. B.",
+        "Perera S. P. C.",
+        "Rathnayake R. M. L. S."
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-09-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.02188v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded Gaps Between Primes: An Upper Bound of 236",
+      "snippet": "Let $H_1:=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$, where $p_n$ is the $n$-th prime. The twin-prime conjecture asserts that $H_1=2$. Zhang [Zha14] proved the first finite bound, $H_1&amp;lt;7\\times10^7$. Maynard [May15] improved this bound to $H_1 \\le 600$. Polymath [D. 14b] subsequently established $H_1 \\le 246$. Stadlmann [Sta26] further improved the bound to $H_1 \\le 240$. In this paper, we prove $H_1 \\leq 236$.",
+      "full_text": "Let $H_1:=\\liminf_{n\\to\\infty}(p_{n+1}-p_n)$, where $p_n$ is the $n$-th prime. The twin-prime conjecture asserts that $H_1=2$. Zhang [Zha14] proved the first finite bound, $H_1&amp;lt;7\\times10^7$. Maynard [May15] improved this bound to $H_1 \\le 600$. Polymath [D. 14b] subsequently established $H_1 \\le 246$. Stadlmann [Sta26] further improved the bound to $H_1 \\le 240$. In this paper, we prove $H_1 \\leq 236$.",
+      "url": "https://doi.org/10.2139/ssrn.7408198",
+      "_adapter": "crossref",
+      "authors": [
+        "Zhao Song",
+        "Song Yue"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7408198",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Weil Exponential Sum Bound",
+      "snippet": "The Weil Exponential Sum Bound",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781108872201.016",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Bounded Gaps Between Primes",
+      "publication_date": "2021",
+      "doi": "10.1017/9781108872201.016",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded Gaps between Primes",
+      "snippet": "Bounded Gaps between Primes",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781009445030.008",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Multiplicative Number Theory II",
+      "publication_date": "2026",
+      "doi": "10.1017/9781009445030.008",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes",
+      "snippet": "Bounded gaps between primes",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/mag.2023.39",
+      "_adapter": "crossref",
+      "authors": [
+        "Peter Shiu"
+      ],
+      "venue": "The Mathematical Gazette",
+      "publication_date": "2023",
+      "doi": "10.1017/mag.2023.39",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes",
+      "snippet": "Bounded gaps between primes",
+      "full_text": null,
+      "url": "https://doi.org/10.4007/annals.2014.179.3.7",
+      "_adapter": "crossref",
+      "authors": [
+        "Yitang Zhang"
+      ],
+      "venue": "Annals of Mathematics",
+      "publication_date": "2014",
+      "doi": "10.4007/annals.2014.179.3.7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Acknowledgements",
+      "snippet": "Acknowledgements",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781108872201.002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Bounded Gaps Between Primes",
+      "publication_date": "2021",
+      "doi": "10.1017/9781108872201.002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Index",
+      "snippet": "Index",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781108872201.022",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Bounded Gaps Between Primes",
+      "publication_date": "2021",
+      "doi": "10.1017/9781108872201.022",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "References",
+      "snippet": "References",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/9781108872201.021",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Bounded Gaps Between Primes",
+      "publication_date": "2021",
+      "doi": "10.1017/9781108872201.021",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Designing controllers with predefined convergence-time bound using bounded time-varying gains",
+      "snippet": "Recently, there has been a great deal of attention in a class of controllers based on time-varying gains, called prescribed-time controllers, that steer the system's state to the origin in the desired time, a priori set by the user, regardless of the initial condition. Furthermore, such a class of controllers has been shown to maintain a prescribed-time convergence in the presence of disturbances even if the disturbance bound is unknown. However, such properties require a time-varying gain that becomes singular at the terminal time, which limits its application to scenarios under quantization ",
+      "full_text": "Recently, there has been a great deal of attention in a class of controllers based on time-varying gains, called prescribed-time controllers, that steer the system's state to the origin in the desired time, a priori set by the user, regardless of the initial condition. Furthermore, such a class of controllers has been shown to maintain a prescribed-time convergence in the presence of disturbances even if the disturbance bound is unknown. However, such properties require a time-varying gain that becomes singular at the terminal time, which limits its application to scenarios under quantization or measurement noise. This chapter presents a methodology to design a broader class of controllers, called predefined-time controllers, with a prescribed convergence-time bound. Our approach allows designing robust predefined-time controllers based on time-varying gains while maintaining uniformly bounded time-varying gains. We analyze the condition for uniform Lyapunov stability under the proposed time-varying controllers.",
+      "url": "https://arxiv.org/abs/2311.02473v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rodrigo Aldana-López",
+        "Richard Seeber",
+        "Hernan Haimovich",
+        "David Gómez-Gutiérrez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-11-04",
+      "doi": "10.1007/978-3-031-37089-2_3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2311.02473v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded Gaps Between Products of Distinct Primes",
+      "snippet": "Let $r \\ge 2$ be an integer. We adapt the Maynard-Tao sieve to produce the asymptotically best-known bounded gaps between products of $r$ distinct primes. Our result applies to positive-density subsets of the primes that satisfy certain equidistribution conditions. This improves on the work of Thorne and Sono.",
+      "full_text": "Let $r \\ge 2$ be an integer. We adapt the Maynard-Tao sieve to produce the asymptotically best-known bounded gaps between products of $r$ distinct primes. Our result applies to positive-density subsets of the primes that satisfy certain equidistribution conditions. This improves on the work of Thorne and Sono.",
+      "url": "https://arxiv.org/abs/1607.03887v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yang P. Liu",
+        "Peter S. Park",
+        "Zhuo Qun Song"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-07-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1607.03887v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded Gaps Between Primes in Multidimensional Hecke Equidistribution Problems",
+      "snippet": "Using Duke's large sieve inequality for Hecke Gr{ö}ssencharaktere and the new sieve methods of Maynard and Tao, we prove a general result on gaps between primes in the context of multidimensional Hecke equidistribution. As an application, for any fixed $0<ε<\\frac{1}{2}$, we prove the existence of infinitely many bounded gaps between primes of the form $p=a^2+b^2$ such that $|a|<ε\\sqrt{p}$. Furthermore, for certain diagonal curves $\\mathcal{C}:ax^α+by^β=c$, we obtain infinitely many bounded gaps between the primes $p$ such that $|p+1-\\#\\mathcal{C}(\\mathbb{F}_p)|<ε\\sqrt{p}$.",
+      "full_text": "Using Duke's large sieve inequality for Hecke Gr{ö}ssencharaktere and the new sieve methods of Maynard and Tao, we prove a general result on gaps between primes in the context of multidimensional Hecke equidistribution. As an application, for any fixed $0<ε<\\frac{1}{2}$, we prove the existence of infinitely many bounded gaps between primes of the form $p=a^2+b^2$ such that $|a|<ε\\sqrt{p}$. Furthermore, for certain diagonal curves $\\mathcal{C}:ax^α+by^β=c$, we obtain infinitely many bounded gaps between the primes $p$ such that $|p+1-\\#\\mathcal{C}(\\mathbb{F}_p)|<ε\\sqrt{p}$.",
+      "url": "https://arxiv.org/abs/1509.04378v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jesse Thorner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-09-15",
+      "doi": "10.4310/MRL.2019.v26.n3.a9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.04378v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between prime polynomials with a given primitive root",
+      "snippet": "A famous conjecture of Artin states that there are infinitely many prime numbers for which a fixed integer $g$ is a primitive root, provided $g \\neq -1$ and $g$ is not a perfect square. Thanks to work of Hooley, we know that this conjecture is true, conditional on the truth of the Generalized Riemann Hypothesis. Using a combination of Hooley's analysis and the techniques of Maynard-Tao used to prove the existence of bounded gaps between primes, Pollack has shown that (conditional on GRH) there are bounded gaps between primes with a prescribed primitive root. In the present article, we provide ",
+      "full_text": "A famous conjecture of Artin states that there are infinitely many prime numbers for which a fixed integer $g$ is a primitive root, provided $g \\neq -1$ and $g$ is not a perfect square. Thanks to work of Hooley, we know that this conjecture is true, conditional on the truth of the Generalized Riemann Hypothesis. Using a combination of Hooley's analysis and the techniques of Maynard-Tao used to prove the existence of bounded gaps between primes, Pollack has shown that (conditional on GRH) there are bounded gaps between primes with a prescribed primitive root. In the present article, we provide an unconditional proof of the analogue of Pollack's work in the function field case; namely, that given a monic polynomial $g(t)$ which is not an $v$th power for any prime $v$ dividing $q-1$, there are bounded gaps between monic irreducible polynomials $P(t)$ in $\\mathbb{F}_q[t]$ for which $g(t)$ is a primitive root (which is to say that $g(t)$ generates the group of units modulo $P(t)$). In particular, we obtain bounded gaps between primitive polynomials, corresponding to the choice $g(t) = t$.",
+      "url": "https://arxiv.org/abs/1503.06634v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lee Troupe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-03-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1503.06634v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bounded gaps between primes in special sequences",
+      "snippet": "We use Maynard's methods to show that there are bounded gaps between primes in the sequence $\\{\\lfloor nα\\rfloor\\}$, where $α$ is an irrational number of finite type. In addition, given a superlinear function $f$ satisfying some properties described by Leitmann, we show that for all $m$ there are infinitely many bounded intervals containing $m$ primes and at least one integer of the form $\\lfloor f(q)\\rfloor$ with $q$ a positive integer.",
+      "full_text": "We use Maynard's methods to show that there are bounded gaps between primes in the sequence $\\{\\lfloor nα\\rfloor\\}$, where $α$ is an irrational number of finite type. In addition, given a superlinear function $f$ satisfying some properties described by Leitmann, we show that for all $m$ there are infinitely many bounded intervals containing $m$ primes and at least one integer of the form $\\lfloor f(q)\\rfloor$ with $q$ a positive integer.",
+      "url": "https://arxiv.org/abs/1407.1747v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lynn Chua",
+        "Soohyun Park",
+        "Geoffrey D. Smith"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-07-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1407.1747v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On the law of the iterated logarithm for trigonometric series with bounded gaps II",
+      "snippet": "It is well-known that for a quickly increasing sequence $(n_k)_{k \\geq 1}$ the functions $(\\cos 2 πn_k x)_{k \\geq 1}$ show a behavior which is typical for sequences of independent random variables. If the growth condition on $(n_k)_{k \\geq 1}$ is relaxed then this almost-independent behavior generally fails. Still, probabilistic constructions show that for \\emph{some} very slowly increasing sequences $(n_k)_{k \\geq 1}$ this almost-independence property is preserved. For example, there exists $(n_k)_{k \\geq 1}$ having bounded gaps such that the normalized sums $\\sum \\cos 2 πn_k x$ satisfy the c",
+      "full_text": "It is well-known that for a quickly increasing sequence $(n_k)_{k \\geq 1}$ the functions $(\\cos 2 πn_k x)_{k \\geq 1}$ show a behavior which is typical for sequences of independent random variables. If the growth condition on $(n_k)_{k \\geq 1}$ is relaxed then this almost-independent behavior generally fails. Still, probabilistic constructions show that for \\emph{some} very slowly increasing sequences $(n_k)_{k \\geq 1}$ this almost-independence property is preserved. For example, there exists $(n_k)_{k \\geq 1}$ having bounded gaps such that the normalized sums $\\sum \\cos 2 πn_k x$ satisfy the central limit theorem (CLT). However, due to a ``loss of mass'' phenomenon the variance in the CLT for a sequence with bounded gaps is always smaller than $1/2$. In the case of the law of the iterated logarithm (LIL) the situation is different; as we proved in an earlier paper, there exists $(n_k)_{k \\geq 1}$ with bounded gaps such that $$ \\limsup_{N \\to \\infty} \\frac{\\left| \\sum_{k=1}^N \\cos 2 πn_k x \\right|}{\\sqrt{N \\log \\log N}} = \\infty \\qquad \\textrm{for almost all $x$.} $$ In the present paper we prove a complementary results showing that any prescribed limsup-behavior in the LIL is possible for sequences with bounded gaps. More precisely, we show that for any real number $Λ\\geq 0$ there exists a sequence of integers $(n_k)_{k \\geq 1}$ satisfying $n_{k+1} - n_{k} \\in \\{1,2\\}$ such that the limsup in the LIL equals $Λ$ for almost all $x$. Similar results are proved for sums $\\sum f(n_k x)$ and for the discrepancy of $(\\langle n_k x \\rangle)_{k \\geq 1}$.",
+      "url": "https://arxiv.org/abs/1403.1629v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christoph Aistleitner",
+        "Katusi Fukuyama"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-03-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1403.1629v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Additive complements to the primes and large gaps between Romanoff numbers",
+      "snippet": "We prove that every set $\\mathcal{B}\\subseteq\\mathbb{Z}_{\\ge0}$ for which $\\mathbb{P}+\\mathcal{B}$ contains all sufficiently large integers satisfies $B(X)\\gg\\log X\\log\\log X$, where $B(X)=\\#(\\mathcal{B}\\cap[0,X])$ and the implied constant is absolute. This proves a quantitative form of Ruzsa's Conjecture 2 and gives a negative answer to the $O(\\log X)$ question in Erdős Problem 32. The bound follows from a more general result: for an arbitrary set $\\mathcal{B}\\subseteq\\mathbb{Z}_{\\ge0}$ and sufficiently large $X$, we construct a block of $\\lfloor c\\log X\\log\\log X/(B(X)+1)\\rfloor$ consecutive",
+      "full_text": "We prove that every set $\\mathcal{B}\\subseteq\\mathbb{Z}_{\\ge0}$ for which $\\mathbb{P}+\\mathcal{B}$ contains all sufficiently large integers satisfies $B(X)\\gg\\log X\\log\\log X$, where $B(X)=\\#(\\mathcal{B}\\cap[0,X])$ and the implied constant is absolute. This proves a quantitative form of Ruzsa's Conjecture 2 and gives a negative answer to the $O(\\log X)$ question in Erdős Problem 32. The bound follows from a more general result: for an arbitrary set $\\mathcal{B}\\subseteq\\mathbb{Z}_{\\ge0}$ and sufficiently large $X$, we construct a block of $\\lfloor c\\log X\\log\\log X/(B(X)+1)\\rfloor$ consecutive integers in $[X/2,X]$ outside $\\mathbb{P}+\\mathcal{B}$, provided this length is positive. As an application, we obtain $G_{\\mathcal R}(X)\\gg\\log\\log X$ for the longest block in $[1,X]$ containing no Romanoff number $p+2^n$, improving the bound $G_{\\mathcal R}(X)\\gg\\log\\log X/\\log\\log\\log X$ of Kalmynin and Konyagin. The argument also applies to $p+a^n$ for every fixed integer $a\\ge2$. The key step is a lemma on large shifts, proved using truncated products of divisor sums and the removal of auxiliary primes dividing differences of shifts.",
+      "url": "https://arxiv.org/abs/2610.14127v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Artyom Radomskii"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.14127v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:17:09+0100"
+}

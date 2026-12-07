@@ -1,0 +1,2671 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_med_glp1_heart",
+  "path": "scientific_evidence",
+  "category": "medicine",
+  "description": "",
+  "query_raw": "@[tool:evidence] Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies?",
+  "query_clean": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies?",
+  "retrieval_query": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies?",
+  "standalone_question": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+  "gold_subject": "GLP-1 receptor agonists",
+  "gold_facet": "cardiovascular outcomes without diabetes",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T14:56:07+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "cdc": 3,
+    "clinicaltrials_gov": 3,
+    "openfda": 3,
+    "openalex": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "cdc": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "clinicaltrials_gov": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "openfda": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "openalex": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "europe_pmc": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "crossref": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies",
+      "arxiv": "Do GLP-1 weekly injections actually reduce heart attacks in people without diabetes, according to the latest studies"
+    },
+    "standalone": {
+      "pubmed": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "cdc": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "clinicaltrials_gov": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "openfda": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "openalex": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "europe_pmc": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "crossref": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
+      "arxiv": "GLP-1 receptor agonists and cardiovascular events in people without diabetes"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 451.1,
+      "cdc": 1553.6,
+      "clinicaltrials_gov": 251.6,
+      "openfda": 1031.3,
+      "openalex": 1231.1,
+      "europe_pmc": 49061.2,
+      "crossref": 7593.9,
+      "arxiv": 4293.2
+    },
+    "standalone": {
+      "pubmed": 989.7,
+      "cdc": 1372.1,
+      "clinicaltrials_gov": 264.1,
+      "openfda": 1042.9,
+      "openalex": 930.6,
+      "europe_pmc": 18303.9,
+      "crossref": 6930.7,
+      "arxiv": 737.4
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "nice"
+    ],
+    "standalone": [
+      "nice"
+    ]
+  },
+  "gold_route_discipline": "biomedical",
+  "candidates": [
+    {
+      "title": "Efficacy and safety of once-weekly semaglutide versus daily canagliflozin as add-on to metformin in patients with type 2 diabetes (SUSTAIN 8): a double-blind, phase 3b, randomised controlled trial",
+      "snippet": "Efficacy and safety of once-weekly semaglutide versus daily canagliflozin as add-on to metformin in patients with type 2 diabetes (SUSTAIN 8): a double-blind, phase 3b, randomised controlled trial",
+      "full_text": null,
+      "url": "https://openalex.org/W2974008202",
+      "_adapter": "openalex",
+      "authors": [
+        "Ildiko Lingvay",
+        "Andrei‐Mircea Catarig",
+        "Juan P. Frías",
+        "Harish Kumar",
+        "Nanna Leonora Lausvig",
+        "Carel Wynand le Roux",
+        "Desirée Thielke",
+        "Adie Viljoen",
+        "Rory J. McCrimmon"
+      ],
+      "venue": "The Lancet Diabetes & Endocrinology",
+      "publication_date": "2019",
+      "doi": "10.1016/s2213-8587(19)30311-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "semaglutide",
+        "canagliflozin",
+        "type 2 diabetes",
+        "GLP-1 receptor agonists",
+        "SGLT2 inhibitors",
+        "metformin add-on therapy",
+        "HbA1c",
+        "body weight",
+        "glycemic control",
+        "drug safety",
+        "adverse events",
+        "rescue medication",
+        "hypoglycemia",
+        "Diabetes Treatment and Management",
+        "Diabetes Management and Research",
+        "Pharmacology and Obesity Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 analogs: a comparison of new anti diabetic medications - presenting benefits and risks",
+      "snippet": "Introduction and purpose: Diabetes has emerged as a global lifestyle disease, with an alarming rise in cases, particularly of type 2 diabetes. In Poland, over 3 million people are diagnosed, and an estimated 4 million cases are expected by 2030. Effective treatment involves a multifaceted approach, including dietary intervention, physical activity, and pharmacological options. Incretins, such as glucagon-like peptide-1 (GLP-1), play a pivotal role in carbohydrate metabolism regulation, and GLP-1 analogs have become essential in managing type 2 diabetes. This paper explores the development and ",
+      "full_text": "Introduction and purpose: Diabetes has emerged as a global lifestyle disease, with an alarming rise in cases, particularly of type 2 diabetes. In Poland, over 3 million people are diagnosed, and an estimated 4 million cases are expected by 2030. Effective treatment involves a multifaceted approach, including dietary intervention, physical activity, and pharmacological options. Incretins, such as glucagon-like peptide-1 (GLP-1), play a pivotal role in carbohydrate metabolism regulation, and GLP-1 analogs have become essential in managing type 2 diabetes. This paper explores the development and mechanisms of GLP-1 analogs, detailing their impact on insulin secretion, gastric emptying, and weight reduction. Description of the state knowledge: Various GLP-1 receptor agonists, including exenatide, liraglutide, dulaglutide, semaglutide, and the novel tirzepatide, are discussed. These drugs exhibit diverse pharmacokinetics, modes of administration, and effects on glucose metabolism and weight. Despite their efficacy, there is a concerning trend of off-label use, particularly for obesity treatment, leading to shortages for patients with valid prescriptions. This misuse is fueled by para-advertising on social media platforms, contributing to a surge in prescriptions and reimbursement costs. To address this, guidelines for GLP-1 analog use in obesity treatment are proposed, emphasizing the need for a stable drug supply and normalizing drug availability. Summary: In 2023, concerns intensified with reports of counterfeit GLP-1 analogs, prompting regulatory interventions. The paper concludes by underscoring the critical role GLP-1 analogs play in diabetes and obesity treatment, while emphasizing the importance of responsible prescription practices, guidelines adherence, and regulatory vigilance to ensure patient safety and mitigate the risks associated with misuse and counterfeit drugs.",
+      "url": "https://openalex.org/W4392088114",
+      "_adapter": "openalex",
+      "authors": [
+        "Marika Dębik",
+        "Łukasz Szydłowski",
+        "Klaudia Żurowska",
+        "Artur Bednarski",
+        "Aleksandra Krużel",
+        "Seweryn Ziajor",
+        "Piotr Sajdak",
+        "Justyna Małgorzata Tomasik",
+        "Marcel Stodolak",
+        "Kamil Kłos"
+      ],
+      "venue": "Journal of Education Health and Sport",
+      "publication_date": "2024",
+      "doi": "10.12775/jehs.2024.62.014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "obesity treatment",
+        "exenatide",
+        "liraglutide",
+        "dulaglutide",
+        "semaglutide",
+        "tirzepatide",
+        "off-label drug use",
+        "counterfeit drugs",
+        "drug shortages",
+        "social media advertising",
+        "insulin secretion",
+        "gastric emptying",
+        "weight loss",
+        "pharmacokinetics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The role of wearable technology in the management of type 1 diabetes",
+      "snippet": "The broad aims of this thesis were to evaluate clinical outcomes and user experience of DIY-rtCGM (DIY-real time continuous glucose monitoring) and AID(Automated insulin Delivery), which are both interconnected aspects of wearable technology in type 1 diabetes. To investigate these two aspects, multiple research methodologies, including both quantitative and qualitative techniques, were utilised in five completed studies inclusive of a protocol paper. Despite finding no significant difference in glycaemic control, DIY-rtCGM provided an improved patient experience and was safe, acceptable, and ",
+      "full_text": "The broad aims of this thesis were to evaluate clinical outcomes and user experience of DIY-rtCGM (DIY-real time continuous glucose monitoring) and AID(Automated insulin Delivery), which are both interconnected aspects of wearable technology in type 1 diabetes. To investigate these two aspects, multiple research methodologies, including both quantitative and qualitative techniques, were utilised in five completed studies inclusive of a protocol paper. Despite finding no significant difference in glycaemic control, DIY-rtCGM provided an improved patient experience and was safe, acceptable, and trustworthy. We found that remote monitoring was used in different ways depending upon age, with reduced uptake in older individuals for both DIY-rtCGM and AID. The underlying reasons for this are being studied further. The augmentation of AID with decision support tools, as seen in the optimisation study, has revealed a reduction in time in hypoglycaemia, with no worsening of time in range (TIR). The use of decision support tools further resulted in settings that were both acceptable and safe.",
+      "url": "https://openalex.org/W7221485829",
+      "_adapter": "openalex",
+      "authors": [
+        "Shekhar Sehgal"
+      ],
+      "venue": "Otago University Research Archive (University of Otago)",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "type 1 diabetes",
+        "wearable devices",
+        "artificial pancreas",
+        "remote monitoring",
+        "glycemic control",
+        "patient experience",
+        "time in range",
+        "decision support system",
+        "technology acceptance",
+        "Diabetes Management and Research",
+        "Diabetes Management and Education",
+        "Mobile Health and mHealth Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Update on technologies, medicines and treatments",
+      "snippet": "New conditional guidance from the World Health Organization (WHO) recommends against the use of non-sugar sweeteners (NSS) to manage body weight or to reduce the risk of non-communicable conditions such as type 2 diabetes and cardiovascular disease.1 The guideline is not aimed at people who already have any type of diabetes. The recommendation is based on findings of a systematic review of the available evidence which suggests that use of NSS does not confer any long-term benefit in reducing body fat. The review also suggests that, rather than protecting from non-communicable conditions, the u",
+      "full_text": "New conditional guidance from the World Health Organization (WHO) recommends against the use of non-sugar sweeteners (NSS) to manage body weight or to reduce the risk of non-communicable conditions such as type 2 diabetes and cardiovascular disease.1 The guideline is not aimed at people who already have any type of diabetes. The recommendation is based on findings of a systematic review of the available evidence which suggests that use of NSS does not confer any long-term benefit in reducing body fat. The review also suggests that, rather than protecting from non-communicable conditions, the use of NSS may actually increase the risk of type 2 diabetes, cardiovascular diseases and mortality in adults. They recommend that people should reduce the sweetness of the diet altogether, starting early in life, to improve their health. The guideline acknowledges that most findings do not have strong evidence, and the effect size was often small. There is also the possibility of reverse causation, with people who are already overweight and at risk of conditions such as type 2 diabetes, turning to NSS to reduce their sugar intake. This could have contributed to observations of long-term NSS use associated with disease risk. The guideline has therefore been designated as a conditional recommendation, meaning the WHO is not sure whether the benefits of avoiding sugar substitutes outweigh the risks in most cases. Some NSS were also in the news because of concerns around their safety. A new study has raised health concerns about sucralose, sold under the brand name Splenda and used in many foods and beverages.2 The researchers recommend that people should stop using it and called on governments for stronger regulation. The researchers conducted a series of laboratory experiments exposing human blood cells and gut tissue to sucralose-6-acetate. They found that this particular type of sucralose caused DNA to break apart, putting people at risk for disease. They also suggested that sucralose-6-acetate can lead to ‘leaky gut syndrome’, where the lining of the gut is worn down and becomes permeable leading to a burning sensation, painful digestion, diarrhoea, wind and bloating. The manufacturers of Splenda pointed out that its ingredients were never studied or tested in this research and state that sucralose-6-acetate is not present in Splenda although the researchers claim to have found sucralose-6-acetate in trace amounts in off-the-shelf products. They also are concerned that sucralose may be converted to sucralose-6-acetate during digestion, although this is based on a rodent research model and would need further investigation. Independent researchers also suggested that normal consumption of sucralose would be very unlikely to come anywhere near the exposure level needed to cause DNA damage. The other sweetener in the news is aspartame, which the WHO may declare a possible carcinogen (cancer causing). The International Agency for Research on Cancer (IARC), which is the cancer research arm of the WHO, assesses whether something is a potential cancer hazard or not, based on all the published evidence and gives it a risk level. These range from class 1 which have strong evidence that they cause cancer to class 3 where there is no evidence available on cancer risk. Aspartame is likely to be classed as 2B, which means there is evidence that it possibly causes cancer but that it is not conclusive. Other things in class 2B include mobile phones, carpentry and joinery, working in dry-cleaners and eating certain pickled vegetables. IARC does not look at how much of a product needs to be consumed to lead to that risk but another WHO group, the Joint WHO and Food and Agriculture Organization's Expert Committee on Food Additives (JECFA), does. Interestingly, they are due to release a report on aspartame on the same day as the IARC. Currently, the JECFA says that aspartame is safe to consume within accepted daily limits. For example, an adult weighing 60 ",
+      "url": "https://openalex.org/W4385778869",
+      "_adapter": "openalex",
+      "authors": [
+        "Simon O’Neill"
+      ],
+      "venue": "Diabetic Medicine",
+      "publication_date": "2023",
+      "doi": "10.1111/dme.15190",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "non-sugar sweeteners",
+        "artificial sweeteners",
+        "sucralose",
+        "DNA damage",
+        "leaky gut",
+        "WHO guidelines",
+        "type 2 diabetes",
+        "cardiovascular disease",
+        "weight management",
+        "intestinal permeability",
+        "food additive safety",
+        "reverse causality",
+        "non-communicable diseases",
+        "mortality",
+        "Biochemical Analysis and Sensing Techniques",
+        "Pharmacology and Obesity Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exploring Affordability, Accessibility, and Health Outcomes among Non-Diabetic Patients Using Anti-Obesity Injections: A Qualitative Study in Hamilton and the Niagara Region",
+      "snippet": "Background: Obesity is a global public health concern, with broader physical and economic implications for individuals, families, the health care system and society. Despite preventive and therapeutic measures, long-term weight loss remains challenging, leading to increased demand for expensive pharmacotherapies. This study aimed to explore the lived experiences of non-diabetics, focusing on the economic factors that influence access to and utilization of weight-loss pharmacotherapy. Methods: Qualitative research applied semi-structured interviews with 12 non-diabetic individuals undergoing an",
+      "full_text": "Background: Obesity is a global public health concern, with broader physical and economic implications for individuals, families, the health care system and society. Despite preventive and therapeutic measures, long-term weight loss remains challenging, leading to increased demand for expensive pharmacotherapies. This study aimed to explore the lived experiences of non-diabetics, focusing on the economic factors that influence access to and utilization of weight-loss pharmacotherapy. Methods: Qualitative research applied semi-structured interviews with 12 non-diabetic individuals undergoing anti-obesity pharmacotherapy. Participants were recruited through family physicians' clinics in the Niagara Region and Hamilton area using purposive and snowball sampling. Interviews were conducted via Microsoft Teams and were audio-recorded for transcription. Transcripts were coded in NVivo software and thematic analysis was performed to generate themes/sub-themes. Results: Participants revealed benefits of anti-obesity pharmacotherapies as well as access disparities among uninsured individuals compared to those with insurance coverage. Five themes emerged from participants' experiences: 1) Financial and Insurance barriers to Access, 2) Navigation of the Healthcare System and the Influence of Providers, 3) Perceived Health and Quality of Life Benefits, 4) Health Trajectories and Psychosocial Experiences of Obesity, 5) Treatment Challenges and Long-Term Sustainability. Insurance gaps further led to treatment discontinuation or switching between brands, with some patients staying on reduced dosages due to high medication costs. Some participants reported receiving insurance coverage, while others paid entirely out of pocket, creating inequities in treatment access. Self-paying patients reported financial strain, suggesting public and private insurance coverage for obese and overweight individuals to prevent long-term metabolic syndromes. Conclusion: This study underscores the financial and accessibility-related barriers experienced by non-diabetic individuals utilizing anti-obesity pharmacotherapy. Addressing these challenges requires expanded insurance coverage and government-led financial assistance programs to facilitate patient-centred care models for improving long-term health outcomes. The findings imply policy reforms for promoting equitable access to healthcare, improving long-term health outcomes, enhancing quality of life, and preventing subsequent obesity-related metabolic complications. Keywords: Obesity, Non-diabetics, Weight loss, Pharmacotherapy, Access, Financial barriers.",
+      "url": "https://openalex.org/W7214867233",
+      "_adapter": "openalex",
+      "authors": [
+        "Dana Alagha"
+      ],
+      "venue": "Brock University Digital Repository (Brock University)",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "obesity pharmacotherapy",
+        "obesity",
+        "non-diabetic patients",
+        "weight loss",
+        "drug affordability",
+        "insurance coverage",
+        "financial barriers to care",
+        "health care access disparities",
+        "lived experience",
+        "treatment discontinuation",
+        "quality of life",
+        "Pharmacology and Obesity Treatment",
+        "Obesity and Health Practices",
+        "Obesity, Physical Activity, Diet"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Innovations in Clinical Chemistry and Diabetes Management: Emerging Diagnostics and Therapeutic Approaches",
+      "snippet": "6. Biomarkers in Diabetes Diagnosis and Monitoring 16 7. Genomic and Proteomic Applications in Diabetes Research 17 8. Artificial Intelligence and Machine Learning in Diabetes Management 18 9. Telemedicine and Digital Health Solutions in Diabetes Care",
+      "full_text": "6. Biomarkers in Diabetes Diagnosis and Monitoring 16 7. Genomic and Proteomic Applications in Diabetes Research 17 8. Artificial Intelligence and Machine Learning in Diabetes Management 18 9. Telemedicine and Digital Health Solutions in Diabetes Care",
+      "url": "https://openalex.org/W4409617584",
+      "_adapter": "openalex",
+      "authors": [
+        "Lubna Hamed Yassin Ismael",
+        "Ban Salih Alwan Tarish",
+        "Wasan Sadiq Khalf Nasir",
+        "Zahraa Mohammed Sattar Kadr",
+        "Esraa Wisam Jawad Kazim"
+      ],
+      "venue": "Bright Sky Publications eBooks",
+      "publication_date": "2025",
+      "doi": "10.62906/bs.book.305",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "diabetes management",
+        "clinical chemistry",
+        "diabetes diagnosis",
+        "biomarkers",
+        "diabetes monitoring",
+        "genomics",
+        "proteomics",
+        "artificial intelligence",
+        "machine learning",
+        "telemedicine",
+        "digital health",
+        "treatment options",
+        "Diabetes Management and Research",
+        "Diabetes and associated disorders",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Left ventricular filling pressure, diastolic function, and heart rate",
+      "snippet": "Left ventricular filling pressure, diastolic function, and heart rate",
+      "full_text": null,
+      "url": "https://openalex.org/W3034210723",
+      "_adapter": "openalex",
+      "authors": [
+        "Patrizio Lancellotti"
+      ],
+      "venue": "ORBi (University of Liège)",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "left ventricular filling pressure",
+        "diastolic function",
+        "heart rate",
+        "left ventricular diastolic pressure",
+        "cardiac hemodynamics",
+        "Cardiovascular Function and Risk Factors",
+        "Cardiovascular Health and Disease Prevention",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Investigation of the Microbiota Changes in Obesity and Type 2 Diabetes: the Potential Role of Food Supplements",
+      "snippet": "INTRODUCTION. Obesity and Type 2 Diabetes are multifactorial pathology now widespread throughout the world. Human body harbor a diverse community of microbes that together compose the human microbiota. Recent studies suggest that human microbiota can modulate the pathophysiology of children obesity. Several microbes can ferment dietary nutrients, such as prebiotics, influencing human health. Moreover, the administration of probiotics, selected live microbes, and Mediterranean Diet (MD) seems to be related to improvements in human health conditions by modulating the microbiota composition. This",
+      "full_text": "INTRODUCTION. Obesity and Type 2 Diabetes are multifactorial pathology now widespread throughout the world. Human body harbor a diverse community of microbes that together compose the human microbiota. Recent studies suggest that human microbiota can modulate the pathophysiology of children obesity. Several microbes can ferment dietary nutrients, such as prebiotics, influencing human health. Moreover, the administration of probiotics, selected live microbes, and Mediterranean Diet (MD) seems to be related to improvements in human health conditions by modulating the microbiota composition. This relationship of microbiota in causing obesity needs exploration. We present three different projects (ZIMBA-prebiotic; GOOD_DAY-MD; DM-Prevent-Intestinimonas butyriciproducens GL3) on the microbiota analysis, to assess if changes in gut microbiota composition can be related to outcomes of human metabolic diseases. MATERIALS AND METHODS. Auxological, metabolic, nutritional parameters, and stool samples were collected. NGS analysis of 16S rDNA was performed from 0.25 g of stool. Statistical analyses were performed using MicrobiomeAnalyst and R software. DISCUSSION AND CONCLUSION. The prebiotic intake supplemented with Zn induced a significant increase in Firmicutes, Bifidobacterium sp., Faecalibacterium prausnitzii, unclassified Lacnospiraceae, Ruminococcus and Dorea longicatena, and decrease in Bacteroides vulgatus and Parabacteroides distasonis in respect to baseline. We identified several bacterial groups that increase such as P.merdae, Clostridium, Dialister, Lachnospira incertae sedis, and some others that decrease like P. distasonis, and B. fragilis. The probiotic containing Intestinimonas butyriciproducens GL3 was able to reverse pre-diabetes condition, by improving insulin sensitivity and inflammation, in pre-diabetic obese adults, with increase in butyrate-producing bacteria. These findings are important for clustering patients and studying tailored dietary programs.",
+      "url": "https://openalex.org/W7148251296",
+      "_adapter": "openalex",
+      "authors": [
+        "Alice Caramaschi"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.20373/uniupo/openthesis/212462",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gut microbiota",
+        "obesity",
+        "type 2 diabetes",
+        "prebiotics",
+        "probiotics",
+        "zinc supplementation",
+        "Mediterranean diet",
+        "prediabetes",
+        "insulin sensitivity",
+        "inflammation",
+        "butyrate-producing bacteria",
+        "Faecalibacterium prausnitzii",
+        "16S rRNA gene sequencing",
+        "Gut microbiota and health",
+        "Probiotics and Fermented Foods",
+        "Microbial Metabolites in Food Biotechnology"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 19th European Headache Congress (EHC).",
+      "snippet": "Abstracts from the 19th European Headache Congress (EHC).",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/s10194-026-02378-z",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-20",
+      "doi": "10.1186/s10194-026-02378-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42472778",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "ICE2026/JES2026 Abstract Book",
+      "snippet": "ICE2026/JES2026 Abstract Book",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13390741",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-14",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Poster Abstracts - NEXUS 2025",
+      "snippet": "Poster Abstracts - NEXUS 2025",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/12560628",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-10-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts of the 7th World Parkinson Congress.",
+      "snippet": "Abstracts of the 7th World Parkinson Congress.",
+      "full_text": null,
+      "url": "https://doi.org/10.1177/1877718x261451755",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-22",
+      "doi": "10.1177/1877718x261451755",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42175618",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "snippet": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s11606-025-09516-4",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-10-01",
+      "doi": "10.1007/s11606-025-09516-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "40676363",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "ePoster.",
+      "snippet": "ePoster.",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/ene.70629",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-01",
+      "doi": "10.1111/ene.70629",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42366021",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2025).",
+      "snippet": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2025).",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s40520-025-03119-z",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-09-23",
+      "doi": "10.1007/s40520-025-03119-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40986224",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "2025 Heart Disease and Stroke Statistics: A Report of US and Global Data From the American Heart Association.",
+      "snippet": "<h4>Background</h4>The American Heart Association (AHA), in conjunction with the National Institutes of Health, annually reports the most up-to-date statistics related to heart disease, stroke, and cardiovascular risk factors, including core health behaviors (smoking, physical activity, nutrition, sleep, and obesity) and health factors (cholesterol, blood pressure, glucose control, and metabolic syndrome) that contribute to cardiovascular health. The AHA Heart Disease and Stroke Statistical Update presents the latest data on a range of major clinical heart and circulatory disease conditions (i",
+      "full_text": "<h4>Background</h4>The American Heart Association (AHA), in conjunction with the National Institutes of Health, annually reports the most up-to-date statistics related to heart disease, stroke, and cardiovascular risk factors, including core health behaviors (smoking, physical activity, nutrition, sleep, and obesity) and health factors (cholesterol, blood pressure, glucose control, and metabolic syndrome) that contribute to cardiovascular health. The AHA Heart Disease and Stroke Statistical Update presents the latest data on a range of major clinical heart and circulatory disease conditions (including stroke, brain health, complications of pregnancy, kidney disease, congenital heart disease, rhythm disorders, sudden cardiac arrest, subclinical atherosclerosis, coronary heart disease, cardiomyopathy, heart failure, valvular disease, venous thromboembolism, and peripheral artery disease) and the associated outcomes (including quality of care, procedures, and economic costs).<h4>Methods</h4>The AHA, through its Epidemiology and Prevention Statistics Committee, continuously monitors and evaluates sources of data on heart disease and stroke in the United States and globally to provide the most current information available in the annual Statistical Update with review of published literature through the year before writing. The 2025 AHA Statistical Update is the product of a full year's worth of effort in 2024 by dedicated volunteer clinicians and scientists, committed government professionals, and AHA staff members. This year's edition includes a continued focus on health equity across several key domains and enhanced global data that reflect improved methods and incorporation of ≈3000 new data sources since last year's Statistical Update.<h4>Results</h4>Each of the chapters in the Statistical Update focuses on a different topic related to heart disease and stroke statistics.<h4>Conclusions</h4>The Statistical Update represents a critical resource for the lay public, policymakers, media professionals, clinicians, health care administrators, researchers, health advocates, and others seeking the best available data on these factors and conditions.",
+      "url": "https://doi.org/10.1161/cir.0000000000001303",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Martin SS",
+        "Aday AW",
+        "Allen NB",
+        "Almarzooq ZI",
+        "Anderson CAM",
+        "Arora P",
+        "Avery CL",
+        "Baker-Smith CM",
+        "Bansal N",
+        "Beaton AZ",
+        "Commodore-Mensah Y",
+        "Currie ME",
+        "Elkind MSV",
+        "Fan W",
+        "Generoso G",
+        "Gibbs BB",
+        "Heard DG",
+        "Hiremath S",
+        "Johansen MC",
+        "Kazi DS",
+        "Ko D",
+        "Leppert MH",
+        "Magnani JW",
+        "Michos ED",
+        "Mussolino ME",
+        "Parikh NI",
+        "Perman SM",
+        "Rezk-Hanna M",
+        "Roth GA",
+        "Shah NS",
+        "Springer MV",
+        "St-Onge MP",
+        "Thacker EL",
+        "Urbut SM",
+        "Van Spall HGC",
+        "Voeks JH",
+        "Whelton SP",
+        "Wong ND",
+        "Wong SS",
+        "Yaffe K",
+        "Palaniappan LP"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-27",
+      "doi": "10.1161/cir.0000000000001303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "39866113",
+      "subject_terms": [
+        "Cardiovascular diseases",
+        "Statistics",
+        "Stroke",
+        "epidemiology",
+        "risk factors",
+        "Aha Scientific Statements",
+        "Humans",
+        "Heart Diseases",
+        "American Heart Association",
+        "United States",
+        "Female",
+        "Male",
+        "Global Health"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Do Interventions Actually Reduce Diabetes Distress? Evidence From RCTs",
+      "snippet": "Which interventions genuinely reduce diabetes distress, and how certain can we be about what the trial evidence shows?",
+      "full_text": "Which interventions genuinely reduce diabetes distress, and how certain can we be about what the trial evidence shows?",
+      "url": "https://doi.org/10.64240/fe42787e0c",
+      "_adapter": "crossref",
+      "authors": [
+        "Femke Rutters"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.64240/fe42787e0c",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fish oil supplements do not reduce cardiovascular deaths in people with diabetes without existing vascular disease",
+      "snippet": "Fish oil supplements do not reduce cardiovascular deaths in people with diabetes without existing vascular disease",
+      "full_text": null,
+      "url": "https://doi.org/10.3310/signal-000689",
+      "_adapter": "crossref",
+      "authors": [
+        "NIHR Dissemination Centre"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.3310/signal-000689",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v1/review4",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v1/review4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v1/review3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v1/review3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "snippet": "Decision letter for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.15833/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.15833/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Algorithm and Related Application for Smart Wearable Devices to Reduce the Risk of Death and Brain Damage in Diabetic Coma",
+      "snippet": "Diabetes is an epidemic disease of the 21st century and is growing globally. Although, final diabetes treatments and cure are still on research phase, related complications of diabetes endanger life of diabetic patients. Diabetic coma which happens with extreme high or low blood glucose is one of the risk factor for diabetic patients and if it remains unattended will lead to patient death or permanent brain damage. To reduce the risk of such deaths or damages, a novel algorithm for wearable devices application, especially for smart watches are proposed. Such application can inform the patients",
+      "full_text": "Diabetes is an epidemic disease of the 21st century and is growing globally. Although, final diabetes treatments and cure are still on research phase, related complications of diabetes endanger life of diabetic patients. Diabetic coma which happens with extreme high or low blood glucose is one of the risk factor for diabetic patients and if it remains unattended will lead to patient death or permanent brain damage. To reduce the risk of such deaths or damages, a novel algorithm for wearable devices application, especially for smart watches are proposed. Such application can inform the patients relatives or emergency centers, if the person falls in coma or irresponsive condition based on readouts from smart watches sensors including mobility, heart rate and skin moisture. However; such an application is not a final solution to detect all types of coma, but it potentially could save lives of many patients, if widely used among the diabetic patients around the world.",
+      "url": "https://arxiv.org/abs/1510.02196v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vahid Hosseini"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-10-08",
+      "doi": "10.1177/1932296815620802",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1510.02196v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Do Domain-specific Experts exist in MoE-based LLMs?",
+      "snippet": "In the era of Large Language Models (LLMs), the Mixture of Experts (MoE) architecture has emerged as an effective approach for training extremely large models with improved computational efficiency. This success builds upon extensive prior research aimed at enhancing expert specialization in MoE-based LLMs. However, the nature of such specializations and how they can be systematically interpreted remain open research challenges. In this work, we investigate this gap by posing a fundamental question: \\textit{Do domain-specific experts exist in MoE-based LLMs?} To answer the question, we evaluat",
+      "full_text": "In the era of Large Language Models (LLMs), the Mixture of Experts (MoE) architecture has emerged as an effective approach for training extremely large models with improved computational efficiency. This success builds upon extensive prior research aimed at enhancing expert specialization in MoE-based LLMs. However, the nature of such specializations and how they can be systematically interpreted remain open research challenges. In this work, we investigate this gap by posing a fundamental question: \\textit{Do domain-specific experts exist in MoE-based LLMs?} To answer the question, we evaluate ten advanced MoE-based LLMs ranging from 3.8B to 120B parameters and provide empirical evidence for the existence of domain-specific experts. Building on this finding, we propose \\textbf{Domain Steering Mixture of Experts (DSMoE)}, a training-free framework that introduces zero additional inference cost and outperforms both well-trained MoE-based LLMs and strong baselines, including Supervised Fine-Tuning (SFT). Experiments on four advanced open-source MoE-based LLMs across both target and non-target domains demonstrate that our method achieves strong performance and robust generalization without increasing inference cost or requiring additional retraining. Our implementation is publicly available at https://github.com/giangdip2410/Domain-specific-Experts.",
+      "url": "https://arxiv.org/abs/2604.05267v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Giang Do",
+        "Hung Le",
+        "Truyen Tran"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.05267v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models",
+      "snippet": "Large Language Models (LLMs) are vulnerable to attacks like prompt injection, backdoor attacks, and adversarial attacks, which manipulate prompts or models to generate harmful outputs. In this paper, departing from traditional deep learning attack paradigms, we explore their intrinsic relationship and collectively term them Prompt Trigger Attacks (PTA). This raises a key question: Given a prompt, can we tell whether a hidden trigger is steering the model's behavior? We propose UniGuardian, to the best of our knowledge the first training-free LLM detector to jointly detect successfully activate",
+      "full_text": "Large Language Models (LLMs) are vulnerable to attacks like prompt injection, backdoor attacks, and adversarial attacks, which manipulate prompts or models to generate harmful outputs. In this paper, departing from traditional deep learning attack paradigms, we explore their intrinsic relationship and collectively term them Prompt Trigger Attacks (PTA). This raises a key question: Given a prompt, can we tell whether a hidden trigger is steering the model's behavior? We propose UniGuardian, to the best of our knowledge the first training-free LLM detector to jointly detect successfully activated prompt injection, backdoor, and adversarial attacks without knowing the attack type. Its shared mechanism measures how structured prompt perturbations shift the model's output distribution. Additionally, we introduce a single-forward strategy to optimize the detection pipeline, enabling simultaneous attack detection and text generation within a shared batched forward pass at each decoding step. Our experiments confirm that UniGuardian accurately and efficiently identifies trigger-activated prompts in LLMs.",
+      "url": "https://arxiv.org/abs/2502.13141v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Huawei Lin",
+        "Yingjie Lao",
+        "Tony Geng",
+        "Tan Yu",
+        "Weijie Zhao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-02-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.13141v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
+      "snippet": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact",
+      "full_text": "More than a million people in the UK suffer from frailty or dementia, which severely compromise their ability to travel in urban environments. This paper presents SafeStep, an AI-driven travel system that assists elderly users with their journeys. At the core of SafeStep is a novel travel graph representation, which integrates route planning with predictive modelling. For each stage of a journey, the system (i) generates personalized failure scenarios using a combi-nation of LLMs and the Anticip8 behavioral prediction engine, (ii) proposes targeted interventions, and (iii) estimates the impact of interventions on out-come probabilities. This enables SafeStep to select interventions that maximize the likelihood of the person reaching their destination. SafeStep was evaluated through experiments on travel graph generation and a field study involving 26 real-world journeys. Results showed that combining Anticip8 for failure pre-diction with GPT-based models for intervention evaluation yields the most re-liable performance. User feedback indicated that SafeStep improves confidence and perceived safety during travel, although interface usability needs to be im-proved for the target demographic. In the future, we would like to improve and release SafeStep. The AI system that was developed for SafeStep could be ap-plied in other areas, such as mental health, career coaching and addiction treatment.",
+      "url": "https://arxiv.org/abs/2607.21156v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elderly People with Frailty or Dementia Azul Debenedetti",
+        "David Gamez",
+        "Franco Such",
+        "Nik Kairinos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.21156v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Lagged Poincaré and auto-correlation analysis of Heart rate variability in diabetes",
+      "snippet": "The heart rate variability (HRV) in diabetic human subjects, has been analyzed using lagged Poincaré plot, auto-correlation and the detrended fluctuation analysis methods. The parameters $SD1$, and $SD12 (= SD1/SD2)$ for Poincaré plot for diabetic are lower than that for non-diabetic subjects and reverse is case for $SD2$ for all lagged number (m). The slope and the curvature of the plot SD12 vs m is much reduced for diabetic subject. The scatter plot of two successive interbeat intervals points out smaller variability in diabetic heart. The detrended fluctuation exponent has a higher value fo",
+      "full_text": "The heart rate variability (HRV) in diabetic human subjects, has been analyzed using lagged Poincaré plot, auto-correlation and the detrended fluctuation analysis methods. The parameters $SD1$, and $SD12 (= SD1/SD2)$ for Poincaré plot for diabetic are lower than that for non-diabetic subjects and reverse is case for $SD2$ for all lagged number (m). The slope and the curvature of the plot SD12 vs m is much reduced for diabetic subject. The scatter plot of two successive interbeat intervals points out smaller variability in diabetic heart. The detrended fluctuation exponent has a higher value for diabetic group. The auto-correlation function of the deviation of interbeat interval in diabetic group shows highly correlated pattern when compared to that of normal one. The study suggests that the curvature of $SD12$ and auto-correlation method appear to be better way to assess the alteration of regulatory system on heart dynamics in diabetic condition.",
+      "url": "https://arxiv.org/abs/1005.5221v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "S. K. Ghatak",
+        "B. Roy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-05-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1005.5221v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Current and Future Perspectives of Zinc Oxide Nanoparticles in the Treatment of Diabetes Mellitus",
+      "snippet": "This review explores the synthesis, characterization, and therapeutic applications of zinc oxide nanoparticles (ZnO NPs) in the treatment of diabetes mellitus. The study delves into both chemical and green synthesis methods, comparing their impacts on nanoparticle properties. Key characterization techniques such as XRD, FTIR, UV-Vis spectroscopy, and SEM confirm the crystalline structure, optical properties, and morphology of the nanoparticles. ZnO NPs demonstrate significant biological activities, including antibacterial, anti-inflammatory, and antidiabetic effects. These nanoparticles show p",
+      "full_text": "This review explores the synthesis, characterization, and therapeutic applications of zinc oxide nanoparticles (ZnO NPs) in the treatment of diabetes mellitus. The study delves into both chemical and green synthesis methods, comparing their impacts on nanoparticle properties. Key characterization techniques such as XRD, FTIR, UV-Vis spectroscopy, and SEM confirm the crystalline structure, optical properties, and morphology of the nanoparticles. ZnO NPs demonstrate significant biological activities, including antibacterial, anti-inflammatory, and antidiabetic effects. These nanoparticles show promise in improving glucose regulation, enhancing insulin sensitivity, and boosting glucose uptake in cells. Despite these benefits, the potential toxicity and long-term effects of ZnO NPs warrant further investigation. Future research should focus on optimizing synthesis methods and conducting comprehensive studies to fully exploit ZnO NPs' potential in diabetes management and other biomedical applications.",
+      "url": "https://arxiv.org/abs/2409.04486v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Iqra Yousaf"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.04486v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Diabetes Link: Platform for Self-Control and Monitoring People with Diabetes",
+      "snippet": "Diabetes Mellitus (DM) is a chronic disease characterized by an increase in blood glucose (sugar) above normal levels and it appears when human body is not able to produce enough insulin to cover the peripheral tissue demand. Nowadays, DM affects the 8.5% of the world's population and, even though no cure for it has been found, an adequate monitoring and treatment allow patients to have an almost normal life. This paper introduces Diabetes Link, a comprehensive platform for control and monitoring people with DM. Diabetes Link allows recording various parameters relevant for the treatment and c",
+      "full_text": "Diabetes Mellitus (DM) is a chronic disease characterized by an increase in blood glucose (sugar) above normal levels and it appears when human body is not able to produce enough insulin to cover the peripheral tissue demand. Nowadays, DM affects the 8.5% of the world's population and, even though no cure for it has been found, an adequate monitoring and treatment allow patients to have an almost normal life. This paper introduces Diabetes Link, a comprehensive platform for control and monitoring people with DM. Diabetes Link allows recording various parameters relevant for the treatment and calculating different statistical charts using them. In addition, it allows connecting with other users (supervisors) so they can monitor the controls. Even more, the extensive comparative study carried out reflects that Diabetes Link presents distinctive and superior features against other proposals. We conclude that Diabetes Link represents a broad and accessible tool that can help make day-to-day control easier and optimize the efficacy in DM control and treatment.",
+      "url": "https://arxiv.org/abs/2011.02286v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Enzo Rucci",
+        "Lisandro Delia",
+        "Joaquín Pujol",
+        "Paula Erbino",
+        "Armando De Giusti",
+        "Juan José Gagliardino"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-10-29",
+      "doi": "10.1007/978-3-030-61702-8_25",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.02286v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What do Blind and Low-Vision People Really Want from Assistive Smart Devices? Comparison of the Literature with a Focus Study",
+      "snippet": "Over the last decade there has been considerable research into how artificial intelligence (AI), specifically computer vision, can assist people who are blind or have low-vision (BLV) to understand their environment. However, there has been almost no research into whether the tasks (object detection, image captioning, text recognition etc.) and devices (smartphones, smart-glasses etc.) investigated by researchers align with the needs and preferences of BLV people. We identified 646 studies published in the last two and a half years that have investigated such assistive AI techniques. We analys",
+      "full_text": "Over the last decade there has been considerable research into how artificial intelligence (AI), specifically computer vision, can assist people who are blind or have low-vision (BLV) to understand their environment. However, there has been almost no research into whether the tasks (object detection, image captioning, text recognition etc.) and devices (smartphones, smart-glasses etc.) investigated by researchers align with the needs and preferences of BLV people. We identified 646 studies published in the last two and a half years that have investigated such assistive AI techniques. We analysed these papers to determine the task, device and participation by BLV individuals. We then interviewed 24 BLV people and asked for their top five AI-based applications and to rank the applications found in the literature. We found only a weak positive correlation between BLV participants' perceived importance of tasks and researchers' focus and that participants prefer conversational agent interface and head-mounted devices.",
+      "url": "https://arxiv.org/abs/2505.19325v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bhanuka Gamage",
+        "Thanh-Toan Do",
+        "Nicholas Seow Chiang Price",
+        "Arthur Lowery",
+        "Kim Marriott"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.19325v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Efficacy and Safety of Oral GLP-1 Receptor Agonists for Weight Loss in Adults Without Diabetes: An Updated Meta-Analysis.",
+      "snippet": "Oral glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are emerging as non-injectable options for weight management, but their overall efficacy and safety in adults without diabetes require clearer synthesis. To evaluate the efficacy and safety of oral GLP-1 RAs for weight management in adults with overweight or obesity without diabetes. Randomized, double-blind, placebo-controlled trials evaluating oral GLP-1 RAs in adults with overweight or obesity without diabetes were included in this systematic review and pairwise meta-analysis. Percent change in body weight was the primary outcome. S",
+      "full_text": "Oral glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are emerging as non-injectable options for weight management, but their overall efficacy and safety in adults without diabetes require clearer synthesis. To evaluate the efficacy and safety of oral GLP-1 RAs for weight management in adults with overweight or obesity without diabetes. Randomized, double-blind, placebo-controlled trials evaluating oral GLP-1 RAs in adults with overweight or obesity without diabetes were included in this systematic review and pairwise meta-analysis. Percent change in body weight was the primary outcome. Secondary outcomes included achievement of ≥5% weight loss, gastrointestinal (GI) adverse events, and GI adverse events leading to treatment discontinuation. Random-effects models were used for pooled analyses. Eight trials involving 5,774 participants were included. Oral GLP-1 RAs significantly reduced body weight compared with placebo (mean difference -11.06%, 95% CI -12.33 to -9.79) and increased the likelihood of achieving ≥5% weight loss (RR 3.09, 95% CI 2.31-4.13). Gastrointestinal adverse events were more frequent with oral GLP-1 RAs (RR 1.72, 95% CI 1.42-2.09). GI-related treatment discontinuation was also higher (RR 4.28, 95% CI 1.57-11.69), although the wide confidence interval indicates substantial uncertainty around the magnitude of this effect. Oral GLP-1 RAs provide clinically meaningful weight loss and represent an effective non-injectable treatment option for adults with overweight or obesity without diabetes. Gastrointestinal adverse events remain an important tolerability consideration. Head-to-head comparisons and longer-term studies assessing cardiovascular outcomes, treatment durability, and safety are needed. © The Author(s) 2026.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43140741/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Patel, Parthkumar Ghanshyambhai",
+        "Masood, Minahil",
+        "Chughtai, Muhammad Aamir",
+        "Masood Qureshi, Sandhia",
+        "Wajid, Haseeb",
+        "Ali, Aasim",
+        "Shahzaib, Muhammad",
+        "Rehman, Zia Ur",
+        "Shafique, Rimsha",
+        "Sarfraz, Waqar",
+        "Abdullah Ali, Muhammad",
+        "Abdullah, Armaghana",
+        "Sharma, Mukesh Kumar"
+      ],
+      "venue": "Clinical medicine insights. Endocrinology and diabetes",
+      "publication_date": "2026",
+      "doi": "10.1177/11795514261512616",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43140741",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Model-based Evaluation of the Potential Public Health Impact of Expanding Medicare Coverage to Include Glucagon-like Peptide-1 Receptor Agonists (GLP-1 RAs) for Beneficiaries with Knee Osteoarthritis and Obesity.",
+      "snippet": "GLP-1 RAs have been shown to reduce knee pain in people with knee osteoarthritis (OA) and obesity. In general, the Centers for Medicaid & Medicare Services does not cover weight loss medications for obesity, although the GLP-1 Bridge pilot program began to provide coverage in July 2026. We aimed to estimate the potential public health impact of expanding coverage of GLP-1 RAs among Medicare Part D beneficiaries with knee OA and obesity. We used the data from the Medicare Current Beneficiary Survey to estimate the number of Part D enrollees with obesity and knee OA, and without type 2 diabetes ",
+      "full_text": "GLP-1 RAs have been shown to reduce knee pain in people with knee osteoarthritis (OA) and obesity. In general, the Centers for Medicaid & Medicare Services does not cover weight loss medications for obesity, although the GLP-1 Bridge pilot program began to provide coverage in July 2026. We aimed to estimate the potential public health impact of expanding coverage of GLP-1 RAs among Medicare Part D beneficiaries with knee OA and obesity. We used the data from the Medicare Current Beneficiary Survey to estimate the number of Part D enrollees with obesity and knee OA, and without type 2 diabetes mellitus (T2D). Using the Osteoarthritis Policy Model, a validated microsimulation model of knee OA, we estimated the improvement in life expectancy and quality-adjusted life expectancy resulting from realistic GLP-1 RA uptake in this population. We also evaluated reductions in the incidence of major adverse cardiovascular events (MACE), T2D, and total knee replacement (TKR). We derived GLP-1 RA weight loss efficacy and toxicity from the SURMOUNT trials. We estimated that 1.70 million Americans have obesity, knee OA, no T2D, and are enrolled in Medicare Part D. Covering GLP-1 RAs for this population could add 184,451 years to life and 236,825 years to quality-adjusted life expectancy. Expanded GLP-1 RA coverage could avert 43,995 cases of T2D, 4,399 MACE, and 5,207 TKRs. Adding GLP-1 RAs to Medicare Part D coverage for beneficiaries with knee OA and obesity may lead to substantial health benefits. This article is protected by copyright. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43130467/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Eickmann, Ethan",
+        "Yang, Heidi Y",
+        "Betensky, Daniel J",
+        "Smith, Karen C",
+        "Jones, Morgan",
+        "Feldman, Candace H",
+        "Kim, Jason S",
+        "Pandya, Ankur",
+        "Collins, Jamie",
+        "Rajani, Vivek",
+        "Katz, Jeffrey N",
+        "Losina, Elena"
+      ],
+      "venue": "Arthritis care & research",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/acr.80213",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43130467",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1-based Therapies in Obesity: Phenotype-first Care Across the Cardiovascular-kidney-liver-metabolic Continuum.",
+      "snippet": "Obesity contributes to cardiovascular, kidney, and liver disease, but trial evidence does not establish a single treatment strategy for all overlapping phenotypes. This narrative review examines glucagon-like peptide-1 (GLP-1)-based therapies through a cardiovascular-kidney-liver-metabolic (CKLM) framework, with attention to adiposity, hepatic fibrosis, competing treatment priorities, and nutritional vulnerability. Selected GLP-1 receptor agonists reduce atherosclerotic cardiovascular events. Semaglutide has dedicated kidney-outcome evidence in type 2 diabetes with chronic kidney disease, whil",
+      "full_text": "Obesity contributes to cardiovascular, kidney, and liver disease, but trial evidence does not establish a single treatment strategy for all overlapping phenotypes. This narrative review examines glucagon-like peptide-1 (GLP-1)-based therapies through a cardiovascular-kidney-liver-metabolic (CKLM) framework, with attention to adiposity, hepatic fibrosis, competing treatment priorities, and nutritional vulnerability. Selected GLP-1 receptor agonists reduce atherosclerotic cardiovascular events. Semaglutide has dedicated kidney-outcome evidence in type 2 diabetes with chronic kidney disease, while semaglutide and tirzepatide improve health status in obesity-related heart failure with preserved ejection fraction; tirzepatide also reduced a composite of cardiovascular death or worsening heart failure. Semaglutide improved histological outcomes in noncirrhotic metabolic dysfunction-associated steatohepatitis with stage F2-F3 fibrosis. SURMOUNT-5 established greater weight reduction with tirzepatide than semaglutide at maximum tolerated obesity-treatment doses, not superior cardiovascular, kidney, or liver outcomes. Reduced energy intake and adiposity are important systemic pathways, but neither mediation analyses nor receptor-localisation studies establish a uniform mechanism across organs. CKLM is an analytical framework, not a replacement diagnosis or a validated treatment algorithm. Care should address imminent clinical events and shared adiposity-related drivers together, retain indication-specific background treatment, and adjust escalation to hydration, nutrition, and physical function. Whether this integrated strategy improves hard multi-organ outcomes remains untested. © 2026. The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117480/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gao, Xizhuang",
+        "Zhang, Junyan",
+        "Li, Jingyi",
+        "He, Yong",
+        "Chen, Zhongxiu",
+        "Deng, Bin"
+      ],
+      "venue": "Current obesity reports",
+      "publication_date": "2026-Dec",
+      "doi": "10.1007/s13679-026-00776-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43117480",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Obesity",
+        "Semaglutide",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Tirzepatide",
+        "Phenotype",
+        "Cardiovascular Diseases",
+        "Glucagon-Like Peptides",
+        "Adiposity",
+        "Liver Diseases",
+        "Kidney Diseases"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Semaglutide and cardio-renal protection: Mechanistic insights from FLOW, SELECT and the NHE3 paradox.",
+      "snippet": "Diabetic kidney disease remains a leading cause of end-stage renal disease despite contemporary RAAS blockade and SGLT2 inhibition, underscoring the need for complementary therapies. This review critically evaluates the mechanistic basis for semaglutide's cardio-renal protection, a GLP-1 receptor agonist with emerging nephroprotective effects. The FLOW trial demonstrated a 24% reduction (HR 0.76) in the primary composite kidney outcome and slowed annual eGFR decline by 1.16 mL/min/1.73m 2 in type 2 diabetes with chronic kidney disease. The SELECT trial demonstrated a 20% reduction in major car",
+      "full_text": "Diabetic kidney disease remains a leading cause of end-stage renal disease despite contemporary RAAS blockade and SGLT2 inhibition, underscoring the need for complementary therapies. This review critically evaluates the mechanistic basis for semaglutide's cardio-renal protection, a GLP-1 receptor agonist with emerging nephroprotective effects. The FLOW trial demonstrated a 24% reduction (HR 0.76) in the primary composite kidney outcome and slowed annual eGFR decline by 1.16 mL/min/1.73m 2 in type 2 diabetes with chronic kidney disease. The SELECT trial demonstrated a 20% reduction in major cardiovascular events in non-diabetic individuals with obesity and established atherosclerotic disease, a benefit preserved in a normoglycemic subgroup, with pre-specified secondary evidence supporting renal benefit. Despite this clinical outcome data, key mechanisms remain incompletely understood: natriuresis is reproducible, yet proximal tubular GLP-1 receptor expression is uncertain, and no proposed pathway has been confirmed in human tissue. To address this gap, we present an evidence-tier framework separating clinical from mechanistic evidence and ranking pathways by evidentiary strength across organ systems. Using this framework, hemodynamic mechanisms are identified as the best-supported explanation for renal protection based on current clinical evidence, though direct confirmation in human renal tissue remains lacking for the NHE3 pathway and competing natriuretic mechanisms. SELECT's normoglycemic subgroup provides one of the strongest clinical constraints on proposed mechanisms: any proposed pathway must be capable of operating without overt hyperglycemia, though not necessarily of broader metabolic change. Closing the gap between clinical outcome data and mechanistic understanding represents a major unresolved question in cardio-renal pharmacology. © The Author(s) 2026.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107182/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Kabir, Asma",
+        "Mouree, Tashfiya Zaman",
+        "Das, Munny",
+        "Joy, Ferdous-Ul-Haque"
+      ],
+      "venue": "Therapeutic advances in endocrinology and metabolism",
+      "publication_date": "2026",
+      "doi": "10.1177/20420188261503097",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43107182",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cardiovascular Effects of a Broad Range of Interventions for Adults with Prediabetes: A Systematic Review of Randomized Controlled Trials.",
+      "snippet": "Prediabetes affects a huge global population and markedly increases subsequent cardiovascular risk. Despite the growing burden, comprehensive evidence on the cardiovascular effects of various interventions remains limited. This systematic review aims to evaluate the cardiovascular benefits of a broad range of interventions conducted in randomized controlled trials in patients with prediabetes. We systematically searched MEDLINE, Embase, and Cochrane Library from inception to 13 August 2026 for randomized controlled trials (≥12 weeks follow-up) conducted in patients with prediabetes. Studies in",
+      "full_text": "Prediabetes affects a huge global population and markedly increases subsequent cardiovascular risk. Despite the growing burden, comprehensive evidence on the cardiovascular effects of various interventions remains limited. This systematic review aims to evaluate the cardiovascular benefits of a broad range of interventions conducted in randomized controlled trials in patients with prediabetes. We systematically searched MEDLINE, Embase, and Cochrane Library from inception to 13 August 2026 for randomized controlled trials (≥12 weeks follow-up) conducted in patients with prediabetes. Studies involving pregnant women or individuals under 18 years of age were excluded. The primary outcomes were any cardiovascular events, including coronary heart disease, myocardial infarction, stroke, heart failure, peripheral vascular disease, acute coronary syndromes, revascularization, atrial fibrillation, and CVD hospitalization or death. Two investigators independently conducted study selection, data extraction, and risk of bias assessment. Given substantial heterogeneity across studies, narrative synthesis was performed instead of meta-analysis. We identified 22 studies (25 publications), with sample sizes ranging from 20 to 11,696 participants (median age 63 years) followed up for a median of 3.3 years. Interventions encompassed glucose-lowering, antihypertensive, lipid-lowering, lifestyle, and nutritional approaches. SGLT-2 inhibitors reduced hospitalization for heart failure compared with placebo, including dapagliflozin (RR 0.75, 95% CI 0.58-0.98, p = 0.036) and empagliflozin (RR 0.75, 95% CI 0.60-0.93, p = 0.010) in patients with prediabetes and heart failure. Semaglutide reduced major adverse cardiovascular events in patients with prediabetes, pre-existing cardiovascular disease, and overweight. Evidence on acarbose treatment remained inconclusive. Antihypertensive drugs showed no significant cardiovascular benefits in patients with prediabetes with comorbid hypertension, CVD, or other risk factors, whereas lipid-lowering therapy with pravastatin significantly reduced cardiovascular events in patients with prediabetes with a history of myocardial infarction or unstable angina (RR 0.81, 95% CI 0.70-0.95, p = 0.008). Lifestyle and nutritional interventions lacked sufficient evidence to reduce CVD risk. Current evidence suggests that cardiovascular benefits of interventions in adults with prediabetes are modest and dependent on both comorbidity profiles and intervention types, with some benefits observed for SGLT2 inhibitors, semaglutide and pravastatin in reducing cardiovascular events for secondary prevention. These findings highlight substantial evidence gaps and the need for dedicated cardiovascular outcome trials in patients with prediabetes.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43091434/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Liu, Shidi",
+        "Liu, Jianzhao",
+        "Chai, Sanbao",
+        "Cai, Jiaxin",
+        "Long, Yujun",
+        "Tian, Qinxi",
+        "Han, Yufei",
+        "Husi, Holger",
+        "Yang, Zhirong",
+        "Meng, Weihua"
+      ],
+      "venue": "Medical sciences (Basel, Switzerland)",
+      "publication_date": "2026-Nov",
+      "doi": "10.3390/medsci14070795",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43091434",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Female",
+        "Humans",
+        "Cardiovascular Diseases",
+        "Hypoglycemic Agents",
+        "Prediabetic State",
+        "Randomized Controlled Trials as Topic",
+        "Semaglutide",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cardiovascular effectiveness and musculoskeletal safety of tirzepatide, GLP-1 receptor agonists, and SGLT2 inhibitors in normal-weight adults with type 2 diabetes and established atherosclerotic cardiovascular disease: a cohort study using a federated electronic health record network.",
+      "snippet": "Type 2 diabetes (T2D) is associated with atherosclerotic cardiovascular disease (ASCVD). We aimed to compare the cardiovascular effectiveness and musculoskeletal safety of tirzepatide, glucagon-like peptide-1 receptor agonists (GLP-1 RAs), and sodium-glucose cotransporter 2 (SGLT2) inhibitors among normal-weight adults with T2D and established ASCVD. We conducted an active-comparator, retrospective cohort study using the TriNetX Analytics Network (data extracted on February 16, 2026). Adults (≥ 18 years) with T2D, ASCVD, and a baseline body mass index between 18.5 and 24.9 kg/m 2 were included",
+      "full_text": "Type 2 diabetes (T2D) is associated with atherosclerotic cardiovascular disease (ASCVD). We aimed to compare the cardiovascular effectiveness and musculoskeletal safety of tirzepatide, glucagon-like peptide-1 receptor agonists (GLP-1 RAs), and sodium-glucose cotransporter 2 (SGLT2) inhibitors among normal-weight adults with T2D and established ASCVD. We conducted an active-comparator, retrospective cohort study using the TriNetX Analytics Network (data extracted on February 16, 2026). Adults (≥ 18 years) with T2D, ASCVD, and a baseline body mass index between 18.5 and 24.9 kg/m 2 were included. Three prespecified pairwise comparisons were performed (tirzepatide vs. GLP-1 RAs, tirzepatide vs. SGLT2 inhibitors, and GLP-1 RAs vs. SGLT2 inhibitors). Cohorts were propensity score matched 1:1. The primary endpoint was three-point major adverse cardiovascular events (MACE) including all-cause mortality, acute myocardial infarction, and ischemic stroke. The secondary cardiovascular outcome was the occurrence of each MACE component. The safety outcomes included composites for sarcopenia, osteoporosis, and falls/fractures. After matching, the cohort sizes were 634 pairs (tirzepatide vs. GLP-1 RAs), 4,438 pairs (GLP-1 RAs vs. SGLT2 inhibitors), and 545 pairs (tirzepatide vs. SGLT2 inhibitors). The hazard of three-point MACE was lower with tirzepatide than with GLP-1 RAs (14.2% vs. 20.3%; hazard ratio [HR] = 0.63, 95% confidence interval [CI]: 0.48-0.83) and with SGLT2 inhibitors (13.0% vs. 22.6%; HR = 0.64, 95% CI 0.48-0.86); the reduction was driven by lower ischemic stroke risk. GLP-1 RAs and SGLT2 inhibitors had similar MACE risk (17.3% vs. 19.6%; HR = 0.99, 95% CI 0.90-1.09); acute myocardial infarction was less frequent with GLP-1 RAs, whereas all-cause mortality was higher in the GLP-1 RA group. Composites of osteoporosis diagnoses were more frequent with tirzepatide than with GLP-1 RAs or SGLT2 inhibitors, whereas falls/fractures did not differ significantly between groups. Composites of sarcopenia diagnoses were less frequent with tirzepatide and GLP-1 RAs. In normal-weight adults with T2D and established ASCVD, the hazard of three-point MACE was lower with tirzepatide than with GLP-1 RAs and SGLT2 inhibitors, driven by fewer ischemic strokes, but was accompanied by higher osteoporosis diagnoses. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43073966/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Yu-Hsuan",
+        "Lee, I-Te"
+      ],
+      "venue": "Cardiovascular diabetology",
+      "publication_date": "2026-Aug",
+      "doi": "10.1186/s12933-026-03361-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43073966",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Tirzepatide",
+        "Diabetes Mellitus, Type 2",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Retrospective Studies",
+        "Female",
+        "Male",
+        "Treatment Outcome",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Electronic Health Records",
+        "Middle Aged",
+        "Incretins",
+        "Time Factors",
+        "Aged",
+        "Risk Assessment",
+        "Atherosclerosis",
+        "Databases, Factual",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Adult",
+        "Biomarkers"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Semaglutide and optic neuritis in the FDA adverse event reporting system: a comparator-based, time-calibrated pharmacovigilance analysis.",
+      "snippet": "Glucagon-like peptide-1 receptor agonists and dual glucose-dependent insulinotropic polypeptide/glucagon-like peptide-1 receptor agonists are increasingly used for glycemic control, obesity management, cardiovascular risk reduction, and kidney protection. Ocular safety research has focused mainly on diabetic retinopathy and nonarteritic anterior ischemic optic neuropathy. Whether inflammatory neuro-ophthalmic events, particularly optic neuritis, show a reproducible postmarketing reporting association remains uncertain. We performed a case/non-case pharmacovigilance study using FAERS reports fr",
+      "full_text": "Glucagon-like peptide-1 receptor agonists and dual glucose-dependent insulinotropic polypeptide/glucagon-like peptide-1 receptor agonists are increasingly used for glycemic control, obesity management, cardiovascular risk reduction, and kidney protection. Ocular safety research has focused mainly on diabetic retinopathy and nonarteritic anterior ischemic optic neuropathy. Whether inflammatory neuro-ophthalmic events, particularly optic neuritis, show a reproducible postmarketing reporting association remains uncertain. We performed a case/non-case pharmacovigilance study using FAERS reports from 2004Q1 to 2026Q1. Reports were deduplicated by CASEID/CASEVERSION. Primary-suspect GLP-1/GIP exposures were linked to MedDRA-defined inflammatory neuro-ophthalmic outcomes. The primary comparison was semaglutide versus SGLT2 inhibitors/metformin, with secondary DPP-4 inhibitor, strict non-GLP-1 weight-loss, separate SGLT2 inhibitor, separate metformin, and indication-restricted analyses. We used ROR, PRR, transparently labeled approximate shrinkage proxies, BH-FDR adjustment, exact report-year stratification, exact-year frequency matching, reporter-channel sensitivity, and Firth-type adjusted logistic regression. After latest-version deduplication, 59,790 semaglutide and 178,670 pooled SGLT2 inhibitor/metformin reports were included. The crude semaglutide-optic neuritis ROR was 11.67 (60 vs 15 events; 95% CI 6.68-20.40; BH q=1.99e-27). Given the different report-year distributions (semaglutide: 62.7% in 2024-2026; pooled comparator: 17.5%), the principal calendar-time-calibrated estimate was the exact report-year Mantel-Haenszel common OR of 5.06 (95% CI 2.64-9.72), supported by exact-year 1:1 frequency matching (OR 4.64, 95% CI 2.42-8.90). Separate comparator analyses remained positive for SGLT2 inhibitors (ROR 15.68, 95% CI 6.55-37.53) and metformin (ROR 8.53, 95% CI 4.43-16.42), whereas the obesity/weight-management restriction was sparse and not supported. Estimates were positive in health-professional and consumer/legal reports. The Firth-type adjusted OR was 16.76 (95% CI 8.51-33.00). Among 12 reports with valid TTO, the median was 62.5 days; TTO was analyzed descriptively without hazard modeling and did not support an early-failure or temporal causal inference. FAERS data support a semaglutide-optic neuritis reporting association that persists after calendar-time calibration and comparator expansion, but the magnitude is sensitive to reporting era and unmeasured clinical heterogeneity. The finding is hypothesis-generating, cannot establish incidence, relative risk, or causality, and should not be interpreted as complete separation from ischemic optic neuropathy/NAION. The sparse TTO subset was descriptive only and did not support an early-failure or temporal causal interpretation. Copyright © 2026 Xu, Luo, Liu, Zhang, Yang and Zhao.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43047309/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Xu, Fengjiao",
+        "Luo, Wei",
+        "Liu, Zhuoran",
+        "Zhang, Ran",
+        "Yang, Jie",
+        "Zhao, Xin"
+      ],
+      "venue": "Frontiers in immunology",
+      "publication_date": "2026",
+      "doi": "10.3389/fimmu.2026.1933845",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43047309",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Semaglutide",
+        "United States",
+        "Humans",
+        "Adverse Drug Reaction Reporting Systems",
+        "Pharmacovigilance",
+        "Glucagon-Like Peptides",
+        "Optic Neuritis",
+        "United States Food and Drug Administration",
+        "Hypoglycemic Agents",
+        "Female",
+        "Metformin"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The MUSCLE-GLP1-CKD study: design and rationale of a prospective real-world cohort evaluating muscle health after subcutaneous semaglutide initiation in chronic kidney disease and type 2 diabetes.",
+      "snippet": "Sarcopenia and impaired physical function are clinically relevant complications of chronic kidney disease (CKD). Patients with CKD and type 2 diabetes mellitus (T2DM) are particularly vulnerable to muscle impairment. Semaglutide has established metabolic, cardiovascular and kidney benefits, but its effects on skeletal muscle quantity and function in moderate-to-advanced CKD remain insufficiently characterized. MUSCLE-GLP1-CKD is a multicenter, prospective, real-world observational cohort study conducted in two tertiary nephrology departments in Tenerife, Spain. Adults with CKD stages 3a-4 and ",
+      "full_text": "Sarcopenia and impaired physical function are clinically relevant complications of chronic kidney disease (CKD). Patients with CKD and type 2 diabetes mellitus (T2DM) are particularly vulnerable to muscle impairment. Semaglutide has established metabolic, cardiovascular and kidney benefits, but its effects on skeletal muscle quantity and function in moderate-to-advanced CKD remain insufficiently characterized. MUSCLE-GLP1-CKD is a multicenter, prospective, real-world observational cohort study conducted in two tertiary nephrology departments in Tenerife, Spain. Adults with CKD stages 3a-4 and T2DM who are clinically eligible for semaglutide will be followed for 12 months. The primary comparison will include new users initiating subcutaneous semaglutide at the index date and eligible comparable patients who do not initiate any GLP-1 receptor agonist at that date. Patients treated with other GLP-1RA will be included in broader secondary or sensitivity analyses. Assessments at baseline, 6 months and 12 months will include multifrequency segmental bioelectrical impedance analysis, handgrip dynamometry, the Short Physical Performance Battery, gait speed, physical-activity and nutritional questionnaires, and routine renal and metabolic data. The primary outcome is the adjusted between-group difference in mean change in appendicular skeletal muscle mass index from baseline to 12 months, reported with a 95% confidence interval. Secondary outcomes include changes in muscle strength, physical performance, phase angle, sarcopenia status, body composition, kidney function, albuminuria and cardiometabolic variables. Kidney outcomes, cardiovascular events and treatment-related adverse events will be exploratory. This study will provide prospective real-world evidence on muscle-health trajectories after semaglutide initiation in CKD and T2DM. A contemporaneous non-initiator comparator, a symmetrical index date and prespecified confounding-control and sensitivity analyses are intended to improve interpretability while acknowledging the limitations of observational treatment comparisons. The study was submitted for registration in the Spanish Registry of Clinical Studies (REec) through the Spanish Agency of Medicines and Medical Devices (AEMPS) GESTO platform on 16 August 2026 (GESTO identifier: 0116-2026-OBS; AEMPS No. 26-00131). © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43040254/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Macía-Heras, Manuel",
+        "Hernández-Marrero, Domingo J",
+        "Martínez-Alberto, Carlos E",
+        "Siverio-Morales, Orlando",
+        "Donate-Correa, Javier"
+      ],
+      "venue": "BMC nephrology",
+      "publication_date": "2026-Aug",
+      "doi": "10.1186/s12882-026-05304-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43040254",
+      "publication_types": [
+        "Clinical Trial Protocol",
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Cohort Studies",
+        "Diabetes Mellitus, Type 2",
+        "Glucagon-Like Peptides",
+        "Hand Strength",
+        "Hypoglycemic Agents",
+        "Injections, Subcutaneous",
+        "Muscle, Skeletal",
+        "Prospective Studies",
+        "Renal Insufficiency, Chronic",
+        "Sarcopenia",
+        "Semaglutide",
+        "Observational Studies as Topic",
+        "Multicenter Studies as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "NCT05535322 — Real-world Evaluation of GLP-1 Receptor Agonists (GLP-1RA) on Efficacy and Persistence, Adherence and Therapeutic Inertia Among Type 2 Diabetes Adults With Obesity",
+      "snippet": "COMPLETED. Type 2 Diabetes, Obesity. Type 2 diabetes (T2D) is a progressive chronic condition associated with a high morbi-mortality that has a considerable impact on healthcare resources.\n\nGlucagon-like peptide-1 receptor agonists (GLP-1RA) are incretin mimetics that have been shown to improve glycemic control with a low associated risk of hypoglycemia. Additionally, previous studies have linked the use of GLP-1RA with a reduction i",
+      "full_text": "Type 2 diabetes (T2D) is a progressive chronic condition associated with a high morbi-mortality that has a considerable impact on healthcare resources.\n\nGlucagon-like peptide-1 receptor agonists (GLP-1RA) are incretin mimetics that have been shown to improve glycemic control with a low associated risk of hypoglycemia. Additionally, previous studies have linked the use of GLP-1RA with a reduction in the risk of cardiovascular events and kidney disease progression. Despite these positive results, GLP1-RA´s prescription, following the failure of treatment with metformin monotherapy or dual therapy, remains low in Spain compared to other countries in our milieu. Furthermore, the use of this therapeutic class is not homogeneous across the different autonomous communities in Spain, and, no objective justification for these differences seems to exist. Consequently, there is a need to understand which are the benefits associated with the use of GLP-1RA, versus intensification with other oral agents, in real-life conditions.\n\nIn this study, the impact of the use of GLP-1RA on clinical outcomes such as all-cause mortality, cardiovascular and renal outcomes as well as severe hypoglycemia will be evaluated based on the analysis of longitudinal databases that collect the variables of interest generated in a real-life scenario. In addition, both persistence and adherence to treatment in patients treated with GLP-1RA and its impact on the clinical outcomes of interest will be studied. Finally, therapeutic inertia will be analyzed.\n\nAll these data will contribute to generating cost-effective strategies aimed at improving health outcomes among T2D patients in our setting, reinforcing persistence and adherence to the prescribed treatment, and reducing therapeutic inertia in this group of patients.\n\nSince the use of GLP-1RA versus intensification with other oral agents has been associated with better glycemic control, and, when compared to intensification with basal insulin, with a lower incidence of severe hypoglycemia, we hypothesized that T2D adults treated with GLP-1RA would present a lower incidence of cardiovascular and renal outcomes and fewer hospitalizations due to severe hypoglycemia events as well as a decreased all-cause mortality. On the other hand, patients on GLP-1RA who would present greater persistence and adherence to treatment should experience fewer cardiovascular and renal outcomes and lower mortality compared to those with less persistence and adherence. Finally, it is possible that the type of GLP-1RA and the mode of administration, weekly versus daily, may influence adherence, persistence and therapeutic inertia in this group of patients.",
+      "url": "https://clinicaltrials.gov/study/NCT05535322",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05535322",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Type 2 Diabetes",
+        "Obesity"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Primary Prevention of Cardiovascular and Heart Failure Events With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Their Combination in Type 2 Diabetes",
+      "snippet": "OBJECTIVE: To assess associations between current use of sodium-glucose cotransporter 2 inhibitors (SGLT2is), glucagon-like peptide 1 receptor agonists (GLP-1RAs), and their combination and risk for major adverse cardiac and cerebrovascular events (MACCE) and heart failure (HF) in people with type 2 diabetes. RESEARCH DESIGN AND METHODS: In three nested case-control studies involving patients with type 2 diabetes in England and Wales (primary care data from the Clinical Practice Research Datalink and Secure Anonymised Information Linkage Databank with linkage to hospital and mortality records)",
+      "full_text": "OBJECTIVE: To assess associations between current use of sodium-glucose cotransporter 2 inhibitors (SGLT2is), glucagon-like peptide 1 receptor agonists (GLP-1RAs), and their combination and risk for major adverse cardiac and cerebrovascular events (MACCE) and heart failure (HF) in people with type 2 diabetes. RESEARCH DESIGN AND METHODS: In three nested case-control studies involving patients with type 2 diabetes in England and Wales (primary care data from the Clinical Practice Research Datalink and Secure Anonymised Information Linkage Databank with linkage to hospital and mortality records), we matched each patient experiencing an event with up to 20 control subjects. Adjusted odds ratios (ORs) for MACCE and HF among patients receiving SGLT2i or GLP-1RA regimens versus other combinations were estimated using conditional logistic regression and pooled using random-effects meta-analysis. RESULTS: Among 336,334 people with type 2 diabetes and without cardiovascular disease, 18,531 (5.5%) experienced a MACCE. In a cohort of 411,206 with type 2 diabetes and without HF, 17,451 (4.2%) experienced an HF event. Compared with other combination regimens, the adjusted pooled OR and 95% CI for MACCE associated with SGLT2i regimens was 0.82 (0.73, 0.92), with GLP-1RA regimens 0.93 (0.81, 1.06), and with the SGLT2i/GLP-1RA combination 0.70 (0.50, 0.98). Corresponding data for HF were SGLT2i 0.49 (0.42, 0.58), GLP-1RA 0.82 (0.71, 0.95), and SGLT2i/GLP-1RA combination 0.43 (0.28, 0.64). CONCLUSIONS: SGLT2i and SGLT2i/GLP-1RA combination regimens may be beneficial in primary prevention of MACCE and HF and GLP-1RA for HF. These data call for primary prevention trials using these agents and their combination.",
+      "url": "https://openalex.org/W4210666004",
+      "_adapter": "openalex",
+      "authors": [
+        "Alison K. Wright",
+        "Matthew Carr",
+        "Evangelos Kontopantelis",
+        "Lalantha Leelarathna",
+        "Hood Thabit",
+        "Richard Emsley",
+        "Iain Edward Buchan",
+        "Mamas A. Mamas",
+        "Tjeerd Pieter van Staa",
+        "Naveed A. Sattar",
+        "Darren Mark Ashcroft",
+        "Martin K. Rutter"
+      ],
+      "venue": "Diabetes Care",
+      "publication_date": "2022",
+      "doi": "10.2337/dc21-1113",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "SGLT2 inhibitors",
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "heart failure",
+        "major adverse cardiovascular events",
+        "cerebrovascular events",
+        "primary prevention",
+        "combination therapy",
+        "antidiabetic drugs",
+        "Diabetes Treatment and Management",
+        "Heart Failure Treatment and Management",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Cardiovascular Effects of GLP‐1 Receptor Agonists",
+      "snippet": "Glucagon-like peptide-1 receptor (GLP-1R) agonists have been shown to regulate blood glucose concentrations by mechanisms including enhanced insulin synthesis/secretion, suppressed glucagon secretion, slowed gastric emptying, and enhanced satiety. GLP-1 receptors have also been identified in the heart, kidneys, and blood vessels, leading to the hypothesis that GLP-1R agonists may affect cardiovascular function or cardiovascular disease (CVD). The aim of this literature review was to assemble and assess preclinical and clinical data of potential medical importance regarding the cardiovascular e",
+      "full_text": "Glucagon-like peptide-1 receptor (GLP-1R) agonists have been shown to regulate blood glucose concentrations by mechanisms including enhanced insulin synthesis/secretion, suppressed glucagon secretion, slowed gastric emptying, and enhanced satiety. GLP-1 receptors have also been identified in the heart, kidneys, and blood vessels, leading to the hypothesis that GLP-1R agonists may affect cardiovascular function or cardiovascular disease (CVD). The aim of this literature review was to assemble and assess preclinical and clinical data of potential medical importance regarding the cardiovascular effects of GLP-1R agonists. Preclinical studies with the GLP-1R agonists GLP-1, exenatide, or liraglutide provided evidence that GLP-1R stimulation favorably affects endothelial function, sodium excretion, recovery from ischemic injury, and myocardial function in animals. Similar observations have been made in exploratory studies on GLP-1 infusion in normal subjects and patients with type 2 diabetes. Post hoc analyses of phase III studies of patients with type 2 diabetes treated with exenatide(bid or qw) or liraglutide(qd) showed that these GLP-1R agonists reduced blood pressure, an effect largely independent of weight loss, and that liraglutide slightly increased heart rate. Preliminary data also indicated that GLP-1R agonists reduced markers of CVD risk such as C-reactive protein and plasminogen activator inhibitor-1. Ongoing studies are examining the effects of administering GLP-1R agonists to patients at risk of CVD, postangioplasty patients, post-CABG patients, and patients with heart failure. Additional studies should provide meaningful data to determine whether GLP-1R agonists provide unique treatment benefits to patients at risk for or with established CVD.",
+      "url": "https://openalex.org/W1526784932",
+      "_adapter": "openalex",
+      "authors": [
+        "Theodore Okerson",
+        "Robert J. Chilton"
+      ],
+      "venue": "Cardiovascular Therapeutics",
+      "publication_date": "2010",
+      "doi": "10.1111/j.1755-5922.2010.00256.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "cardiovascular effects",
+        "exenatide",
+        "liraglutide",
+        "type 2 diabetes",
+        "endothelial function",
+        "blood pressure",
+        "heart rate",
+        "C-reactive protein",
+        "plasminogen activator inhibitor-1",
+        "myocardial function",
+        "cardiovascular risk",
+        "heart failure",
+        "Diabetes Treatment and Management",
+        "Heart Failure Treatment and Management",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 Receptor Agonists for the Reduction of Atherosclerotic Cardiovascular Risk in Patients With Type 2 Diabetes",
+      "snippet": "Patients with type 2 diabetes are at high risk for development of cardiovascular disease, including myocardial infarction, stroke, heart failure, and cardiovascular death. Multiple large cardiovascular outcome trials with novel glucose-lowering agents, namely SGLT2i (SGLT2 inhibitors) and GLP-1 RA (GLP-1 receptor agonists), have demonstrated robust and significant reductions of major adverse cardiovascular events and additional cardiovascular outcomes, such as hospitalizations for heart failure. This evidence has changed the landscape for treatment of patients with type 2 diabetes. Both diabet",
+      "full_text": "Patients with type 2 diabetes are at high risk for development of cardiovascular disease, including myocardial infarction, stroke, heart failure, and cardiovascular death. Multiple large cardiovascular outcome trials with novel glucose-lowering agents, namely SGLT2i (SGLT2 inhibitors) and GLP-1 RA (GLP-1 receptor agonists), have demonstrated robust and significant reductions of major adverse cardiovascular events and additional cardiovascular outcomes, such as hospitalizations for heart failure. This evidence has changed the landscape for treatment of patients with type 2 diabetes. Both diabetes and cardiology guidelines and professional societies have responded to this paradigm shift by including strong recommendations to use SGLT2i and/or GLP-1 RA, with evidence-based benefits to reduce cardiovascular risk in high-risk individuals with type 2 diabetes, independent of the need for additional glucose control. GLP-1 RA were initially developed as glucose-lowering drugs because activation of the GLP-1 receptor by these agents leads to a reduction in blood glucose and an improvement in postprandial glucose metabolism. By stimulating GLP-1R in hypothalamic neurons, GLP-1 RA additionally induce satiety and lead to weight loss. Data from cardiovascular outcome trials demonstrated a robust and consistent reduction in atherothrombotic events, particularly in patients with established atherosclerotic cardiovascular disease. Despite the consistent evidence of atherosclerotic cardiovascular disease benefit from these trials, the number of patients receiving these drugs remains low. This overview summarizes the experimental and clinical evidence of cardiovascular risk reduction offered by GLP-1 RA, and provides practical information on how these drugs should be implemented in the treatment of type 2 diabetes in the cardiology community.",
+      "url": "https://openalex.org/W4311927977",
+      "_adapter": "openalex",
+      "authors": [
+        "Nikolaus Marx",
+        "Mansoor Husain",
+        "Michael Lehrke",
+        "Subodh Verma",
+        "Naveed A. Sattar"
+      ],
+      "venue": "Circulation",
+      "publication_date": "2022",
+      "doi": "10.1161/circulationaha.122.059595",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "atherosclerotic cardiovascular disease",
+        "cardiovascular risk reduction",
+        "major adverse cardiovascular events",
+        "SGLT2 inhibitors",
+        "heart failure hospitalization",
+        "cardiovascular outcome trials",
+        "weight loss",
+        "satiety",
+        "glucose-lowering agents",
+        "Diabetes Treatment and Management",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins",
+        "Heart Failure Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 Receptor Agonists and Cardiovascular Disease in Patients with Type 2 Diabetes",
+      "snippet": "Diabetes mellitus is a chronic disease prevalence of which is high and continually growing. Cardiovascular disease continues to be the leading cause of death in patients with T2DM. The prevention of cardiovascular complications and the cardiovascular safety of treatments should be a primary objective when selecting treatment. Among all the drugs available, the compounds known as glucagon-like peptide-1 receptor agonists (GLP-1 RAs) appear to be not just innocuous in terms of CVD but indeed to be beneficial. GLP-1 RA actions not only translate on an improvement of well-known cardiovascular risk",
+      "full_text": "Diabetes mellitus is a chronic disease prevalence of which is high and continually growing. Cardiovascular disease continues to be the leading cause of death in patients with T2DM. The prevention of cardiovascular complications and the cardiovascular safety of treatments should be a primary objective when selecting treatment. Among all the drugs available, the compounds known as glucagon-like peptide-1 receptor agonists (GLP-1 RAs) appear to be not just innocuous in terms of CVD but indeed to be beneficial. GLP-1 RA actions not only translate on an improvement of well-known cardiovascular risk factors such as glycaemic control, dyslipidaemia, weight, or arterial hypertension but also might show benefits on endothelial function, coronary ischaemia, and heart failure. On the other hand, recent clinical trials aimed at studying cardiovascular episodes have been conducted with GLP-1 RAs. Only liraglutide and semaglutide have shown superiority in cardiovascular benefit compared with placebo. Although many of the mechanisms by which liraglutide and semaglutide produce a cardiovascular benefit are still unknown it would be desirable for these benefits to be incorporated into the therapeutic algorithms routinely used in clinical practice. The purpose of this review is to explore GLP-1 RA actions not only in cardiovascular risk factors (glucose, weight, and hypertension) but also the possible effects on established cardiovascular disease.",
+      "url": "https://openalex.org/W2795534327",
+      "_adapter": "openalex",
+      "authors": [
+        "María Isabel Del Olmo-García",
+        "Juan Francisco Merino-Torres"
+      ],
+      "venue": "Journal of Diabetes Research",
+      "publication_date": "2018",
+      "doi": "10.1155/2018/4020492",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "cardiovascular disease",
+        "cardiovascular safety",
+        "liraglutide",
+        "semaglutide",
+        "cardiovascular risk factors",
+        "endothelial function",
+        "heart failure",
+        "coronary ischaemia",
+        "glycemic control",
+        "weight loss",
+        "hypertension",
+        "dyslipidemia",
+        "Diabetes Treatment and Management",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Adverse Effects of GLP-1 Receptor Agonists",
+      "snippet": "Glucagon-like peptide-1 (GLP-1) receptor agonists are a class of injective anti-diabetic drugs that improve glycemic control and many other atherosclerosis-related parameters in patients with type 2 diabetes (T2D). However, the use of this relatively new class of drugs may be associated with certain adverse effects. Concerns have been expressed regarding the effects of these drugs on pancreatic and thyroid tissue, since animal studies and analyses of drug databases indicate an association of GLP-1 receptor agonists with pancreatitis, pancreatic cancer, and thyroid cancer. However, several meta",
+      "full_text": "Glucagon-like peptide-1 (GLP-1) receptor agonists are a class of injective anti-diabetic drugs that improve glycemic control and many other atherosclerosis-related parameters in patients with type 2 diabetes (T2D). However, the use of this relatively new class of drugs may be associated with certain adverse effects. Concerns have been expressed regarding the effects of these drugs on pancreatic and thyroid tissue, since animal studies and analyses of drug databases indicate an association of GLP-1 receptor agonists with pancreatitis, pancreatic cancer, and thyroid cancer. However, several meta-analyses failed to confirm a cause-effect relation between GLP-1 receptor agonists and the development of these adverse effects. One benefit of GLP-1 receptor agonists is that they do not cause hypoglycemia when combined with metformin or thiazolidinediones, but the dose of concomitant sulphonylurea or insulin may have to be decreased to reduce the risk of hypoglycemic episodes. On the other hand, several case reports have linked the use of these drugs, mainly exenatide, with the occurrence of acute kidney injury, primarily through hemodynamic derangement due to nausea, vomiting, and diarrhea. The most common symptoms associated with the use of GLP-1 receptor agonists are gastrointestinal symptoms, mainly nausea. Other common adverse effects include injection site reactions, headache, and nasopharyngitis, but these effects do not usually result in discontinuation of the drug. Current evidence shows that GLP-1 receptor agonists have no negative effects on the cardiovascular risk of patients with T2D. Thus, GLP-1 receptor agonists appear to have a favorable safety profile, but ongoing trials will further assess their cardiovascular effects. The aim of this review is to analyze critically the available data regarding adverse events of GLP-1 receptor agonists in different anatomic systems published in Pubmed and Scopus. Whenever possible, certain differences between GLP-1 receptor agonists are described. The review also provides the reader with structured data that compare the rates of the most common adverse effects for each of the various GLP-1 receptor agonists.",
+      "url": "https://openalex.org/W917052595",
+      "_adapter": "openalex",
+      "authors": [
+        "Theodosios D. Filippatos",
+        "Thalia Panagiotopoulou",
+        "Moses Elisaf"
+      ],
+      "venue": "The Review of Diabetic Studies",
+      "publication_date": "2014",
+      "doi": "10.1900/rds.2014.11.202",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "adverse drug reactions",
+        "type 2 diabetes",
+        "pancreatitis",
+        "pancreatic cancer",
+        "thyroid cancer",
+        "exenatide",
+        "acute kidney injury",
+        "hypoglycemia",
+        "gastrointestinal adverse effects",
+        "injection site reactions",
+        "cardiovascular safety",
+        "drug safety profile",
+        "Diabetes Treatment and Management",
+        "Pharmacology and Obesity Treatment",
+        "Diabetes Management and Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SGLT-2 inhibitors or GLP-1 receptor agonists for adults with type 2 diabetes: a clinical practice guideline",
+      "snippet": "CLINICAL QUESTION: What are the benefits and harms of sodium-glucose cotransporter 2 (SGLT-2) inhibitors and glucagon-like peptide 1 (GLP-1) receptor agonists when added to usual care (lifestyle interventions and/or other diabetes drugs) in adults with type 2 diabetes at different risk for cardiovascular and kidney outcomes? CURRENT PRACTICE: Clinical decisions about treatment of type 2 diabetes have been led by glycaemic control for decades. SGLT-2 inhibitors and GLP-1 receptor agonists are traditionally used in people with elevated glucose level after metformin treatment. This has changed th",
+      "full_text": "CLINICAL QUESTION: What are the benefits and harms of sodium-glucose cotransporter 2 (SGLT-2) inhibitors and glucagon-like peptide 1 (GLP-1) receptor agonists when added to usual care (lifestyle interventions and/or other diabetes drugs) in adults with type 2 diabetes at different risk for cardiovascular and kidney outcomes? CURRENT PRACTICE: Clinical decisions about treatment of type 2 diabetes have been led by glycaemic control for decades. SGLT-2 inhibitors and GLP-1 receptor agonists are traditionally used in people with elevated glucose level after metformin treatment. This has changed through trials demonstrating atherosclerotic cardiovascular disease (CVD) and chronic kidney disease (CKD) benefits independent of medications' glucose-lowering potential. RECOMMENDATIONS: The guideline panel issued risk-stratified recommendations concerning the use of SGLT-2 inhibitors or GLP-1 receptor agonists in adults with type 2 diabetes• Three or fewer cardiovascular risk factors without established CVD or CKD: Weak recommendation against starting SGLT-2 inhibitors or GLP-1 receptor agonists.• More than three cardiovascular risk factors without established CVD or CKD: Weak recommendation for starting SGLT-2 inhibitors and weak against starting GLP-1 receptor agonists.• Established CVD or CKD: Weak recommendation for starting SGLT-2 inhibitors and GLP-1 receptor agonists.• Established CVD and CKD: Strong recommendation for starting SGLT-2 inhibitors and weak recommendation for starting GLP-1 receptor agonists.• For those committed to further reducing their risk for CVD and CKD outcomes: Weak recommendation for starting SGLT-2 inhibitors rather than GLP-1 receptor agonists. HOW THIS GUIDELINE WAS CREATED: An international panel including patients, clinicians, and methodologists created these recommendations following standards for trustworthy guidelines and using the GRADE approach. The panel applied an individual patient perspective. THE EVIDENCE: A linked systematic review and network meta-analysis (764 randomised trials included 421 346 participants) of benefits and harms found that SGLT-2 inhibitors and GLP-1 receptor agonists generally reduce overall death, and incidence of myocardial infarctions, and end-stage kidney disease or kidney failure (moderate to high certainty evidence). These medications exert different effects on stroke, hospitalisations for heart failure, and key adverse events in different subgroups. Absolute effects of benefit varied widely based on patients' individual risk (for example, from five fewer deaths in the lowest risk to 48 fewer deaths in the highest risk, for 1000 patients treated over five years). A prognosis review identified 14 eligible risk prediction models, one of which (RECODe) informed most baseline risk estimates in evidence summaries to underpin the risk-stratified recommendations. Concerning patients' values and preferences, the recommendations were supported by evidence from a systematic review of published literature, a patient focus group study, a practical issues summary, and a guideline panel survey. UNDERSTANDING THE RECOMMENDATION: We stratified the recommendations by the levels of risk for CVD and CKD and systematically considered the balance of benefits, harms, other considerations, and practical issues for each risk group. The strong recommendation for SGLT-2 inhibitors in patients with CVD and CKD reflects what the panel considered to be a clear benefit. For all other adults with type 2 diabetes, the weak recommendations reflect what the panel considered to be a finer balance between benefits, harms, and burdens of treatment options. Clinicians using the guideline can identify their patient's individual risk for cardiovascular and kidney outcomes using credible risk calculators such as RECODe. Interactive evidence summaries and decision aids may support well informed treatment choices, including shared decision making.",
+      "url": "https://openalex.org/W3163431844",
+      "_adapter": "openalex",
+      "authors": [
+        "Sheyu Li",
+        "Per Olav Vandvik",
+        "Lyubov Lytvyn",
+        "Gordon Henry Guyatt",
+        "Suetonia C. Palmer",
+        "René Rodríguez‐Gutiérrez",
+        "Farid Foroutan",
+        "Thomas Agoritsas",
+        "Reed Alexander Cunningham Siemieniuk",
+        "Michael W. Walsh",
+        "Lawrie Frere",
+        "David J. Tunnicliffe",
+        "Evi Nagler",
+        "Veena Manja",
+        "Bjørn Olav Åsvold",
+        "Vivekanand Jha",
+        "Mieke Vermandere",
+        "Karim Gariani",
+        "Qian Zhao",
+        "Yan Ren",
+        "Emma Cartwright",
+        "Patrick O. Gee",
+        "Alan Wickes",
+        "Linda Ferns",
+        "Robin Fein Wright",
+        "Ling Li",
+        "Qiukui Hao",
+        "Reem Adel Mustafa"
+      ],
+      "venue": "BMJ",
+      "publication_date": "2021",
+      "doi": "10.1136/bmj.n1091",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "SGLT2 inhibitors",
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "cardiovascular risk stratification",
+        "chronic kidney disease",
+        "atherosclerotic cardiovascular disease",
+        "cardiovascular risk factors",
+        "end-stage renal disease",
+        "myocardial infarction",
+        "heart failure hospitalization",
+        "stroke",
+        "adverse events",
+        "risk-benefit assessment",
+        "treatment guidelines",
+        "network meta-analysis",
+        "GRADE"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis",
+      "snippet": "BACKGROUND: GLP-1 (glucagon-like peptide-1) receptor agonists and SGLT2 (sodium-glucose cotransporter 2) inhibitors both improve cardiovascular and kidney outcomes in people with type 2 diabetes. We conducted a systematic review and meta-analysis to assess the effects of GLP-1 receptor agonists on clinical outcomes with and without SGLT2 inhibitors. METHODS: We searched MEDLINE and Embase databases from inception until July 12, 2024, for randomized, double-blind, placebo-controlled outcome trials of GLP-1 receptor agonists in type 2 diabetes that reported treatment effects by baseline use of S",
+      "full_text": "BACKGROUND: GLP-1 (glucagon-like peptide-1) receptor agonists and SGLT2 (sodium-glucose cotransporter 2) inhibitors both improve cardiovascular and kidney outcomes in people with type 2 diabetes. We conducted a systematic review and meta-analysis to assess the effects of GLP-1 receptor agonists on clinical outcomes with and without SGLT2 inhibitors. METHODS: We searched MEDLINE and Embase databases from inception until July 12, 2024, for randomized, double-blind, placebo-controlled outcome trials of GLP-1 receptor agonists in type 2 diabetes that reported treatment effects by baseline use of SGLT2 inhibitors, with findings supplemented by unpublished data. We estimated treatment effects by baseline SGLT2 inhibitor use using inverse variance-weighted meta-analysis. The main cardiovascular outcomes were major adverse cardiovascular events (nonfatal myocardial infarction, stroke, or cardiovascular death) and hospitalization for heart failure. Kidney outcomes included a composite of ≥50% reduction in estimated glomerular filtration rate, kidney failure or death caused by kidney failure, and annualized rate of decline in estimated glomerular filtration rate (estimated glomerular filtration rate slope). Serious adverse events and severe hypoglycemia were also evaluated. This meta-analysis was registered on the International Prospective Register of Systematic Reviews (PROSPERO; CRD42024565765). RESULTS: We identified 3 trials with 1743 of 17 072 (10.2%) participants with type 2 diabetes receiving an SGLT2 inhibitor at baseline. GLP-1 receptor agonists reduced the risk of major adverse cardiovascular events by 21% (hazard ratio [HR], 0.79 [95% CI, 0.71-0.87]), with consistent effects in those receiving and not receiving SGLT2 inhibitors at baseline (HR, 0.77 [95% CI, 0.54-1.09] and HR, 0.79 [95% CI, 0.71-0.87], respectively; P-heterogeneity=0.78). The effect on hospitalization for heart failure was similarly consistent regardless of SGLT2 inhibitor use (HR, 0.58 [95% CI, 0.36-0.93] and HR, 0.73 [95% CI, 0.63-0.85]; P-heterogeneity=0.26). Effects on the composite kidney outcome (risk ratio, 0.79 [95% CI, 0.66-0.95]) and estimated glomerular filtration rate slope (0.78 mL/min/1.73 m2/y [95% CI, 0.57-0.98]) also did not vary according to SGLT2 inhibitor use (P-heterogeneity=0.53 and 0.94, respectively). Serious adverse effects and severe hypoglycemia were also similar regardless of SGLT2 inhibitor use (P-heterogeneity=0.29 and 0.50, respectively). CONCLUSIONS: In people with type 2 diabetes, the cardiovascular and kidney benefits of GLP-1 receptor agonists are consistent regardless of SGLT2 inhibitor use.",
+      "url": "https://openalex.org/W4402066452",
+      "_adapter": "openalex",
+      "authors": [
+        "Brendon Lange Neuen",
+        "Robert A. Fletcher",
+        "Lauren Heath",
+        "Adam Perkovic",
+        "Muthiah Vaduganathan",
+        "Sunil V. Badve",
+        "Katherine R. Tuttle",
+        "Richard E. Pratley",
+        "Hertzel C. Gerstein",
+        "Vlado Perkovic",
+        "Hiddo J.L. Heerspink"
+      ],
+      "venue": "Circulation",
+      "publication_date": "2024",
+      "doi": "10.1161/circulationaha.124.071689",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "SGLT2 inhibitors",
+        "type 2 diabetes",
+        "major adverse cardiovascular events",
+        "heart failure hospitalization",
+        "renal outcomes",
+        "estimated glomerular filtration rate",
+        "renal failure",
+        "drug safety",
+        "hypoglycemia",
+        "combination therapy",
+        "cardiovascular safety",
+        "renal safety",
+        "serious adverse events",
+        "drug-drug interactions",
+        "drug repurposing"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cardiovascular effects of Glucagon-like peptide 1 (GLP-1) receptor agonists",
+      "snippet": "Patients with type 2 diabetes have a several-fold increased risk of developing cardiovascular disease when compared with nondiabetic controls. Myocardial infarction and stroke are responsible for 75% of all death in patients with diabetes, who present a 2-4× increased incidence of death from coronary artery disease. Patients with diabetes are considered for cardiovascular disease secondary prevention because their risk level is similar to that reported in patients without diabetes who have already suffered a myocardial infarction. More recently, with a better risk factors control, mainly in in",
+      "full_text": "Patients with type 2 diabetes have a several-fold increased risk of developing cardiovascular disease when compared with nondiabetic controls. Myocardial infarction and stroke are responsible for 75% of all death in patients with diabetes, who present a 2-4× increased incidence of death from coronary artery disease. Patients with diabetes are considered for cardiovascular disease secondary prevention because their risk level is similar to that reported in patients without diabetes who have already suffered a myocardial infarction. More recently, with a better risk factors control, mainly in intensive LDL cholesterol targets with statins, a significant decrease in acute cardiovascular events was observed in population with diabetes. Together with other major risk factors, type 2 diabetes must be considered as an important cause of cardiovascular disease. Glucagon like peptide-1 receptor agonists represent a novel class of anti-hyperglycemic agents that have a cardiac-friendly profile, preserve neuronal cells and inhibit neuronal degeneration, an anti-inflammatory effect in liver protecting it against steatosis, increase insulin sensitivity, promote weight loss, and increase satiety or anorexia. This review is intended to rationally compile the multifactorial cardiovascular effects of glucagon-like peptide-1 receptor agonists available for the treatment of patients with type 2 diabetes.",
+      "url": "https://openalex.org/W2115692972",
+      "_adapter": "openalex",
+      "authors": [
+        "Francisco Saraiva",
+        "Andrei Carvalho Sposito"
+      ],
+      "venue": "Cardiovascular Diabetology",
+      "publication_date": "2014",
+      "doi": "10.1186/s12933-014-0142-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "cardiovascular effects",
+        "type 2 diabetes",
+        "cardiovascular risk",
+        "myocardial infarction",
+        "stroke",
+        "secondary prevention",
+        "statins",
+        "LDL cholesterol",
+        "anti-inflammatory activity",
+        "hepatic steatosis",
+        "insulin sensitivity",
+        "weight loss",
+        "satiety",
+        "Diabetes Treatment and Management",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 receptor agonists for people with type 2 diabetes and peripheral artery disease: reducing uncertainty in clinical practice.",
+      "snippet": "Peripheral artery disease (PAD) may be the most frequent first manifestation of cardiovascular disease (CVD) in type 2 diabetes (T2D). Management of PAD in T2D aims to improve symptoms and lower the high risk of major adverse cardiovascular (MACE) and limb (MALE) events. Drugs commonly used are lipid-lowering and antihypertensive medicines, antithrombotic and antihyperglycemic agents. The ADA recommends both GLP-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT-2i) as the first-line therapy to reduce the cardio-renal risk in people with T2D, including those wit",
+      "full_text": "Peripheral artery disease (PAD) may be the most frequent first manifestation of cardiovascular disease (CVD) in type 2 diabetes (T2D). Management of PAD in T2D aims to improve symptoms and lower the high risk of major adverse cardiovascular (MACE) and limb (MALE) events. Drugs commonly used are lipid-lowering and antihypertensive medicines, antithrombotic and antihyperglycemic agents. The ADA recommends both GLP-1 receptor agonists (GLP-1RAs) and sodium-glucose cotransporter-2 inhibitors (SGLT-2i) as the first-line therapy to reduce the cardio-renal risk in people with T2D, including those with PAD. Meta-analyses of randomized controlled trials (RCTs) show that semaglutide is better than placebo in reducing by 30% PAD events in people with T2D (with or without PAD at baseline), although no RCT was designed to investigate PAD-related hard outcomes as a primary endpoint; however, both liraglutide and semaglutide may increase walking distance by approximately 25-30 m at six months in people with T2D and PAD. Cohort studies also confirm that GLP-1RA use is better than non-use in reducing by 28% the risk of MALE in individuals with T2D and PAD, although their retrospective design might introduce residual confounding and under-ascertainment of outcomes. Dedicated RCTs will obtain more direct evidence for the promising lower limb benefits of GLP-1RAs, but the scientific outlook of specific RCTs on hard limb events is empty. In the meantime, clinicians should choose a GLP-1RA of proven efficacy in subjects with T2D and PAD to improve their cardio-nephro-metabolic outlook, as well as their walking capacity, limited at present to liraglutide and semaglutide.",
+      "url": "https://doi.org/10.1007/s12020-026-04847-6",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Giugliano D",
+        "Caruso P",
+        "Longo M",
+        "Scappaticcio L",
+        "Bellastella G",
+        "Maiorino MI",
+        "Esposito K"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-10",
+      "doi": "10.1007/s12020-026-04847-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "43007383",
+      "subject_terms": [
+        "Type 2 diabetes",
+        "Peripheral Artery Disease",
+        "Glp-1 Receptor Agonists",
+        "Major Adverse Cardiovascular Events",
+        "Major Adverse Limb Events",
+        "Humans",
+        "Diabetes Mellitus, Type 2",
+        "Hypoglycemic Agents",
+        "Glucagon-Like Peptides",
+        "Peripheral Arterial Disease",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1-Based Therapies for Cardiovascular Risk Reduction in Kazakhstan: Evidence, Affordability, Equity and Implementation Considerations.",
+      "snippet": "Cardiovascular disease (CVD) remains the leading cause of mortality worldwide and is the principal cause of death in low- and middle-income countries. Although cardiovascular outcome trials have established the benefits of Glucagon-like peptide-1 (GLP-1) receptor agonists (GLP-1RAs) in reducing major adverse cardiovascular events, the translation of this evidence into routine clinical practice in Central Asia remains limited and underexplored. Specifically, in Kazakhstan, despite measurable improvements in cardiac infrastructure over the past decade, critical gaps persist in early diagnosis, c",
+      "full_text": "Cardiovascular disease (CVD) remains the leading cause of mortality worldwide and is the principal cause of death in low- and middle-income countries. Although cardiovascular outcome trials have established the benefits of Glucagon-like peptide-1 (GLP-1) receptor agonists (GLP-1RAs) in reducing major adverse cardiovascular events, the translation of this evidence into routine clinical practice in Central Asia remains limited and underexplored. Specifically, in Kazakhstan, despite measurable improvements in cardiac infrastructure over the past decade, critical gaps persist in early diagnosis, cardiometabolic risk stratification, and the integration of newer pharmacological strategies into routine practice. In this review, we aim to evaluate the potential role of GLP-1-based therapies within the current cardiovascular prevention landscape in Kazakhstan. It also synthesizes current mechanistic evidence and findings from major clinical trials supporting the use of GLP-1RAs as cardiometabolic agents with potential cardiovascular benefits. Furthermore, we examine the practical factors that may influence their adoption within Kazakhstan's health system, including accessibility, affordability, clinician preparedness, prescribing capacity, regulatory considerations, and policy integration. By integrating evidence from cardiovascular outcome trials, clinical studies, and health-system perspectives, this review seeks to provide a balanced assessment of the potential contribution of GLP-1-based therapies to cardiovascular risk reduction in Kazakhstan while identifying priorities for future research, implementation strategies, and health policy development.",
+      "url": "https://doi.org/10.3390/jcm15208190",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Berikkhanova K",
+        "Inuwa I",
+        "Sultan Y",
+        "Berikkhanov N",
+        "Rakhimova S",
+        "Akilzhanova A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-21",
+      "doi": "10.3390/jcm15208190",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42941702",
+      "subject_terms": [
+        "Cardiovascular disease",
+        "Central Asia",
+        "Kazakhstan",
+        "Cardiometabolic Risk",
+        "Mace",
+        "Glucagon-like Peptide-1 Receptor Agonists",
+        "Metabolic Correction"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Special Issue \"Diabetes: Comorbidities, Therapeutics and Insights (3rd Edition)\".",
+      "snippet": "Diabetes and its chronic complications are still the leading global causes of mortality and disability [...].",
+      "full_text": "Diabetes and its chronic complications are still the leading global causes of mortality and disability [...].",
+      "url": "https://doi.org/10.3390/biomedicines14112488",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bulum T"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-29",
+      "doi": "10.3390/biomedicines14112488",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43087744",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 based therapy of obesity and type 2 diabetes.",
+      "snippet": "GLP-1 is 30-amino acid peptide that is secreted from the intestine in response to food intake. The release mechanism involves luminal exposure to as well as absorption and metabolism of the major nutrients. It functions mainly as a part of the ileal brake mechanism whereby nutrient entry in distal segments of the small intestine inhibit gastrointestinal secretion and motility as well as appetite and food intake, signalling nutritional abundance. It also functions as a second line incretin hormone. It acts on the brain via sensory vagal afferents, but also interacts with exposed neurons express",
+      "full_text": "GLP-1 is 30-amino acid peptide that is secreted from the intestine in response to food intake. The release mechanism involves luminal exposure to as well as absorption and metabolism of the major nutrients. It functions mainly as a part of the ileal brake mechanism whereby nutrient entry in distal segments of the small intestine inhibit gastrointestinal secretion and motility as well as appetite and food intake, signalling nutritional abundance. It also functions as a second line incretin hormone. It acts on the brain via sensory vagal afferents, but also interacts with exposed neurons expressing the GLP-1 receptor in the circumventricular organs, in turn activating brain nuclei involved in appetite regulation and reward. High doses of GLP-1 cause nausea and vomiting, but slow dosing titration mitigates this. GLP-1 Receptor Agonists owe their actions to these physiological mechanisms and therefore represent powerful antidiabetic agents (A1c levels below 5.7%) and cause major weight loss (up to 20%), but also appear to reduce the systemic low-grade inflammation of obesity and type 2 diabetes and to exert beneficial action on the blood vessels, providing the GLP-1RAs with preventive effects on cardiovascular, hepatic, renal and central nervous system complications. Orally active GLP-1rAs have also been developed. It is emphasized that GLP-1RA therapy should be accompanied by lifestyle changes for efficacy and to prevent side effects of the weight loss. In addition, any prescription of a GLP-1RA should include a plan to mitigate adverse effects of treatment termination. Nevertheless, GLP-1RAs represent a major breakthrough in the therapy of metabolic disease and are now included among the essential medicines of the WHO.",
+      "url": "https://doi.org/10.1007/s13340-026-00946-x",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Holst JJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-10",
+      "doi": "10.1007/s13340-026-00946-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43011228",
+      "subject_terms": [
+        "Glucagon-like peptide-1",
+        "Proglucagon",
+        "Ileal Brake",
+        "Glicentin",
+        "Semaglutide",
+        "Tirzepatide"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Beyond the Scale: The Evolving Role of GLP1 Receptor Agonists in Modern HIV Care.",
+      "snippet": "<b>Background/Objectives:</b> As survival among people living with HIV (PLWH) improves, metabolic and age-related comorbidities have become increasingly important. This narrative review evaluates the evolving role of glucagon-like peptide-1 receptor agonists (GLP-1 RAs) in HIV care, distinguishing established benefits from emerging evidence across metabolic, hepatic, cardiovascular, inflammatory, immune, neurocognitive, ageing, and body-composition outcomes. <b>Methods:</b> PubMed was searched for English-language publications from January 2016 to July 2026. Randomised trials, interventional a",
+      "full_text": "<b>Background/Objectives:</b> As survival among people living with HIV (PLWH) improves, metabolic and age-related comorbidities have become increasingly important. This narrative review evaluates the evolving role of glucagon-like peptide-1 receptor agonists (GLP-1 RAs) in HIV care, distinguishing established benefits from emerging evidence across metabolic, hepatic, cardiovascular, inflammatory, immune, neurocognitive, ageing, and body-composition outcomes. <b>Methods:</b> PubMed was searched for English-language publications from January 2016 to July 2026. Randomised trials, interventional and observational studies, case reports, reviews, and meta-analyses were considered. Two authors independently extracted study characteristics and outcomes. Studies were grouped by parent trial or cohort and synthesised narratively without statistical pooling. <b>Results:</b> GLP-1 RAs, particularly semaglutide, show reduced body weight and visceral adiposity and improved glycaemic control in PLWH, although the range of weight loss varied across studies. Benefits were also observed for liver fat; triglycerides; very-low-density lipoprotein and remnant lipoproteins; and selected inflammatory markers, particularly high-sensitivity C-reactive protein. Evidence for immune effects, neurocognitive improvement, biological ageing, and preservation of muscle mass and function remains limited or inconsistent. Treatment was generally well tolerated, with gastrointestinal symptoms most frequently reported. Clinically significant interactions with contemporary antiretroviral therapy have not been identified, although dedicated interaction studies remain limited. <b>Conclusions:</b> GLP-1 RAs may have a role in HIV care extending beyond weight reduction and glucose control. Larger, independent, longer-term studies are needed to clarify broader clinical benefits, mechanisms, long-term safety, and interactions with antiretroviral therapy.",
+      "url": "https://doi.org/10.3390/metabo16110894",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mourad NF",
+        "Hammoud R",
+        "Tsioutis C",
+        "Alon-Ellenbogen D"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-16",
+      "doi": "10.3390/metabo16110894",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43090431",
+      "subject_terms": [
+        "Obesity",
+        "HIV",
+        "Antiretroviral therapy",
+        "Glp-1 Receptor Agonists",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Anti-obesity medications in people with kidney disease: a review.",
+      "snippet": "Obesity accelerates progression of chronic kidney disease (CKD), worsens cardiovascular risk and limits access to kidney transplantation. This narrative review summarises current evidence for anti-obesity medications in CKD. Traditional therapies provide modest weight loss and carry safety limitations, whereas incretin-based agents, including glucagon-like peptide-1 receptor agonists and the dual GIP/GLP-1 agonist tirzepatide, achieve substantial weight reduction with emerging renal benefits. Evidence remains limited in advanced CKD and dialysis populations.",
+      "full_text": "Obesity accelerates progression of chronic kidney disease (CKD), worsens cardiovascular risk and limits access to kidney transplantation. This narrative review summarises current evidence for anti-obesity medications in CKD. Traditional therapies provide modest weight loss and carry safety limitations, whereas incretin-based agents, including glucagon-like peptide-1 receptor agonists and the dual GIP/GLP-1 agonist tirzepatide, achieve substantial weight reduction with emerging renal benefits. Evidence remains limited in advanced CKD and dialysis populations.",
+      "url": "https://doi.org/10.1038/s44324-026-00139-9",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "James N",
+        "James N",
+        "Anwar F",
+        "Syed AA"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-24",
+      "doi": "10.1038/s44324-026-00139-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43079007",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Skinny on the Use of GLP-1 Receptor Agonists in Peripheral Artery Disease.",
+      "snippet": "The Skinny on the Use of GLP-1 Receptor Agonists in Peripheral Artery Disease.",
+      "full_text": null,
+      "url": "https://doi.org/10.1161/jaha.126.052332",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Beckman JA",
+        "Annex BH"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-30",
+      "doi": "10.1161/jaha.126.052332",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42669900",
+      "subject_terms": [
+        "Obesity",
+        "Diabetes",
+        "Intermittent Claudication",
+        "Peripheral Artery Disease",
+        "Editorials",
+        "Glucagon‐like Peptide‐1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Adjunctive pharmacotherapy for obesity in type 1 diabetes: current evidence for GLP-1 receptor agonists.",
+      "snippet": "The increasing prevalence of obesity among individuals with type 1 diabetes (T1D) has introduced significant metabolic complexity, including insulin resistance, weight-related comorbidities, and escalating insulin requirements. Traditional insulin-centric management strategies often exacerbate weight gain, highlighting the need for adjunctive pharmacological approaches. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and dual GLP-1/GIP receptor agonist (dual GLP-1/GIP RA), widely used in type 2 diabetes and obesity, offer mechanistic benefits through appetite suppression, delayed gastric",
+      "full_text": "The increasing prevalence of obesity among individuals with type 1 diabetes (T1D) has introduced significant metabolic complexity, including insulin resistance, weight-related comorbidities, and escalating insulin requirements. Traditional insulin-centric management strategies often exacerbate weight gain, highlighting the need for adjunctive pharmacological approaches. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) and dual GLP-1/GIP receptor agonist (dual GLP-1/GIP RA), widely used in type 2 diabetes and obesity, offer mechanistic benefits through appetite suppression, delayed gastric emptying, modulation of glucagon secretion, and improvement in insulin sensitivity. This narrative perspective combines a single clinical case report with an overview of the available evidence on GLP-1 RAs and dual GLP-1/GIP RAs as emerging adjunctive therapies for obesity management in T1D. The available evidence, including our clinical experience, is considered in the context of potential benefits, safety considerations, and the current limitations of the evidence base. Given the limited evidence in T1D, further well-designed studies are needed to better define their efficacy/effectiveness, safety, and appropriate clinical use in people with T1D and obesity.",
+      "url": "https://doi.org/10.3389/fendo.2026.1944597",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Baretić M",
+        "Belančić A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-09",
+      "doi": "10.3389/fendo.2026.1944597",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43074825",
+      "subject_terms": [
+        "Obesity",
+        "Diabetes",
+        "type 1 diabetes",
+        "Glp-1 Receptor Agonists",
+        "Dual Glp-1/gip Receptor Agonist",
+        "Humans",
+        "Diabetes Mellitus, Type 1",
+        "Hypoglycemic Agents",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "snippet": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.16238/v3/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1111/dom.16238/v3/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "snippet": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.16238/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1111/dom.16238/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "GLP-1 Receptor Agonists Discontinuation and Cardiovascular Events in Type 2 Diabetes: A Population-Based Study",
+      "snippet": "Background: Discontinuation of Glucagon-Like Peptide-1 Receptor Agonists (GLP-1RA) has been associated with the deterioration of multiple cardiovascular risk factors, especially body weight regain. However, whether the interruption of such medication, compared with their continued use, is associated with an increased risk of cardiovascular events or mortality is unclear.&lt;br&gt;&lt;br&gt;Methods: Leveraging data collected between 2004 and 2024 from 301 diabetes clinics in Italy, we conducted a retrospective cohort study in which people with type 2 diabetes (T2D), without cardiovascular disea",
+      "full_text": "Background: Discontinuation of Glucagon-Like Peptide-1 Receptor Agonists (GLP-1RA) has been associated with the deterioration of multiple cardiovascular risk factors, especially body weight regain. However, whether the interruption of such medication, compared with their continued use, is associated with an increased risk of cardiovascular events or mortality is unclear.&lt;br&gt;&lt;br&gt;Methods: Leveraging data collected between 2004 and 2024 from 301 diabetes clinics in Italy, we conducted a retrospective cohort study in which people with type 2 diabetes (T2D), without cardiovascular diseases, and initiating a GLP-1RA were categorized as persistent users or as discontinuation group. The primary end point was a composite of myocardial infarction, stroke, or death from any cause among patients discontinuing the medication as compared with persistent users, accounting for immortal time bias through the treatment-exposed person-time approach and adjusting the analyses for unbalanced variables. We also examined the associated trends of risk factors levels.&lt;br&gt;&lt;br&gt;Findings: Of the 80,302 subjects initiating a therapy with a GLP-1RA, 31,687 (39.5%) were still on therapy at the last visit, while 48,615 (60.5%) had discontinued treatment. Mean exposure was 2.97 ± 2.93 years among persistent users and 1.21 ± 2.13 years in the discontinuation group. Follow-up was 3.65 ± 3.03 and 4.25 ± 3.41 years, respectively. During this period, 3,240 primary end point events occurred in the persistent users group and 4,038 events in the discontinuation group. The resulting incidence rate ratio (IRR) was 1.66 (95% confidence interval [CI] 1.49–1.85) while the relative hazard ratio (HR) was 1.68 (95% CI 1.60-1.77). The IRR for death from any cause was 2.82 (95% CI 2.49-3.20) and the corresponding HR 2.94 (95% CI 2.72-3.18).&lt;br&gt;&lt;br&gt;Interpretation: In people with T2D and without previous cardiovascular disease, interrupting a therapy with GLP-1RA had a higher risk of a composite of myocardial infarction, stroke, or death from any cause compared to those continuing the treatment. Continuous treatment with these medications may be required to maintain their long-term benefit on cardiovascular diseases and reduced mortality.",
+      "url": "https://doi.org/10.2139/ssrn.6567724",
+      "_adapter": "crossref",
+      "authors": [
+        "Antonio Ceriello",
+        "Francesco Prattichizzo",
+        "Giuseppe Lucisano",
+        "Rosalba La Grotta",
+        "See PDF"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6567724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "snippet": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.16238/v1/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/dom.16238/v1/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "snippet": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.14361/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1111/dom.14361/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "snippet": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.14361/v2/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1111/dom.14361/v2/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "snippet": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.14361/v4/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1111/dom.14361/v4/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "snippet": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.14361/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1111/dom.14361/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Utilizing AI and Social Media Analytics to Discover Adverse Side Effects of GLP-1 Receptor Agonists",
+      "snippet": "Adverse side effects (ASEs) of drugs, revealed after FDA approval, pose a threat to patient safety. To promptly detect overlooked ASEs, we developed a digital health methodology capable of analyzing massive public data from social media, published clinical research, manufacturers' reports, and ChatGPT. We uncovered ASEs associated with the glucagon-like peptide 1 receptor agonists (GLP-1 RA), a market expected to grow exponentially to $133.5 billion USD by 2030. Using a Named Entity Recognition (NER) model, our method successfully detected 21 potential ASEs overlooked upon FDA approval, includ",
+      "full_text": "Adverse side effects (ASEs) of drugs, revealed after FDA approval, pose a threat to patient safety. To promptly detect overlooked ASEs, we developed a digital health methodology capable of analyzing massive public data from social media, published clinical research, manufacturers' reports, and ChatGPT. We uncovered ASEs associated with the glucagon-like peptide 1 receptor agonists (GLP-1 RA), a market expected to grow exponentially to $133.5 billion USD by 2030. Using a Named Entity Recognition (NER) model, our method successfully detected 21 potential ASEs overlooked upon FDA approval, including irritability and numbness. Our data-analytic approach revolutionizes the detection of unreported ASEs associated with newly deployed drugs, leveraging cutting-edge AI-driven social media analytics. It can increase the safety of new drugs in the marketplace by unlocking the power of social media to support regulators and manufacturers in the rapid discovery of hidden ASE risks.",
+      "url": "https://arxiv.org/abs/2404.01358v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alon Bartal",
+        "Kathleen M. Jagodnik",
+        "Nava Pliskin",
+        "Abraham Seidmann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.01358v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Inference of Fine-Grained Event Causality from Blogs and Films",
+      "snippet": "Human understanding of narrative is mainly driven by reasoning about causal relations between events and thus recognizing them is a key capability for computational models of language understanding. Computational work in this area has approached this via two different routes: by focusing on acquiring a knowledge base of common causal relations between events, or by attempting to understand a particular story or macro-event, along with its storyline. In this position paper, we focus on knowledge acquisition approach and claim that newswire is a relatively poor source for learning fine-grained c",
+      "full_text": "Human understanding of narrative is mainly driven by reasoning about causal relations between events and thus recognizing them is a key capability for computational models of language understanding. Computational work in this area has approached this via two different routes: by focusing on acquiring a knowledge base of common causal relations between events, or by attempting to understand a particular story or macro-event, along with its storyline. In this position paper, we focus on knowledge acquisition approach and claim that newswire is a relatively poor source for learning fine-grained causal relations between everyday events. We describe experiments using an unsupervised method to learn causal relations between events in the narrative genres of first-person narratives and film scene descriptions. We show that our method learns fine-grained causal relations, judged by humans as likely to be causal over 80% of the time. We also demonstrate that the learned event pairs do not exist in publicly available event-pair datasets extracted from newswire.",
+      "url": "https://arxiv.org/abs/1708.09453v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zhichao Hu",
+        "Elahe Rahimtoroghi",
+        "Marilyn A Walker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1708.09453v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Molecular dynamics simulations reveal the role of ceramicine B as novel PPARγ partial agonist against type 2 diabetes",
+      "snippet": "Peroxisome proliferator-activated receptors gamma (PPARγ) are ligand-activated controllers of various metabolic actions and insulin sensitivity. PPARγ is thus considered as an important target to treat type 2 diabetes. Available PPARγ drugs (full agonists) have robust insulin-sensitizing properties but are accompanied by severe side effects leading to complicated health problems. Here, we have used molecular docking and a molecular dynamics simulation study to find a novel PPARγ ligand from a natural product. Our study suggests that the inhibition of ceramicine B in the PPARγ ligand-binding do",
+      "full_text": "Peroxisome proliferator-activated receptors gamma (PPARγ) are ligand-activated controllers of various metabolic actions and insulin sensitivity. PPARγ is thus considered as an important target to treat type 2 diabetes. Available PPARγ drugs (full agonists) have robust insulin-sensitizing properties but are accompanied by severe side effects leading to complicated health problems. Here, we have used molecular docking and a molecular dynamics simulation study to find a novel PPARγ ligand from a natural product. Our study suggests that the inhibition of ceramicine B in the PPARγ ligand-binding domain (LBD) could act as a partial agonist and block cdk5-mediated phosphorylation. This result may provide an opportunity for the development of new anti-diabetic drugs by targeting PPARγ while avoiding the side effects associated with full agonists.",
+      "url": "https://arxiv.org/abs/1808.08375v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bidyut Mallick"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-08-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1808.08375v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Automated cardiovascular magnetic resonance image analysis with fully convolutional networks",
+      "snippet": "Cardiovascular magnetic resonance (CMR) imaging is a standard imaging modality for assessing cardiovascular diseases (CVDs), the leading cause of death globally. CMR enables accurate quantification of the cardiac chamber volume, ejection fraction and myocardial mass, providing information for diagnosis and monitoring of CVDs. However, for years, clinicians have been relying on manual approaches for CMR image analysis, which is time consuming and prone to subjective errors. It is a major clinical challenge to automatically derive quantitative and clinically relevant information from CMR images.",
+      "full_text": "Cardiovascular magnetic resonance (CMR) imaging is a standard imaging modality for assessing cardiovascular diseases (CVDs), the leading cause of death globally. CMR enables accurate quantification of the cardiac chamber volume, ejection fraction and myocardial mass, providing information for diagnosis and monitoring of CVDs. However, for years, clinicians have been relying on manual approaches for CMR image analysis, which is time consuming and prone to subjective errors. It is a major clinical challenge to automatically derive quantitative and clinically relevant information from CMR images. Deep neural networks have shown a great potential in image pattern recognition and segmentation for a variety of tasks. Here we demonstrate an automated analysis method for CMR images, which is based on a fully convolutional network (FCN). The network is trained and evaluated on a large-scale dataset from the UK Biobank, consisting of 4,875 subjects with 93,500 pixelwise annotated images. The performance of the method has been evaluated using a number of technical metrics, including the Dice metric, mean contour distance and Hausdorff distance, as well as clinically relevant measures, including left ventricle (LV) end-diastolic volume (LVEDV) and end-systolic volume (LVESV), LV mass (LVM); right ventricle (RV) end-diastolic volume (RVEDV) and end-systolic volume (RVESV). By combining FCN with a large-scale annotated dataset, the proposed automated method achieves a high performance on par with human experts in segmenting the LV and RV on short-axis CMR images and the left atrium (LA) and right atrium (RA) on long-axis CMR images.",
+      "url": "https://arxiv.org/abs/1710.09289v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wenjia Bai",
+        "Matthew Sinclair",
+        "Giacomo Tarroni",
+        "Ozan Oktay",
+        "Martin Rajchl",
+        "Ghislain Vaillant",
+        "Aaron M. Lee",
+        "Nay Aung",
+        "Elena Lukaschuk",
+        "Mihir M. Sanghvi",
+        "Filip Zemrak",
+        "Kenneth Fung",
+        "Jose Miguel Paiva",
+        "Valentina Carapella",
+        "Young Jin Kim",
+        "Hideaki Suzuki",
+        "Bernhard Kainz",
+        "Paul M. Matthews",
+        "Steffen E. Petersen",
+        "Stefan K. Piechnik",
+        "Stefan Neubauer",
+        "Ben Glocker",
+        "Daniel Rueckert"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.09289v4",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Molecular determinants involved in the allosteric control of agonist affinity in the GABAB receptor by the GABAB2 subunit",
+      "snippet": "The gamma-aminobutyric acid type B (GABAB) receptor is an allosteric complex made of two subunits, GABAB1 (GB1) and GABAB2 (GB2). Both subunits are composed of an extracellular Venus flytrap domain (VFT) and a heptahelical domain (HD). GB1 binds GABA, and GB2 plays a major role in G-protein activation as well as in the high agonist affinity state of GB1. How agonist affinity in GB1 is regulated in the receptor remains unknown. Here, we demonstrate that GB2 VFT is a major molecular determinant involved in this control. We show that isolated versions of GB1 and GB2 VFTs in the absence of the HD ",
+      "full_text": "The gamma-aminobutyric acid type B (GABAB) receptor is an allosteric complex made of two subunits, GABAB1 (GB1) and GABAB2 (GB2). Both subunits are composed of an extracellular Venus flytrap domain (VFT) and a heptahelical domain (HD). GB1 binds GABA, and GB2 plays a major role in G-protein activation as well as in the high agonist affinity state of GB1. How agonist affinity in GB1 is regulated in the receptor remains unknown. Here, we demonstrate that GB2 VFT is a major molecular determinant involved in this control. We show that isolated versions of GB1 and GB2 VFTs in the absence of the HD and C-terminal tail can form hetero-oligomers as shown by time-resolved fluorescence resonance energy transfer (based on HTRF technology). GB2 VFT and its association with GB1 VFT controlled agonist affinity in GB1 in two ways. First, GB2 VFT exerted a direct action on GB1 VFT, as it slightly increased agonist affinity in isolated GB1 VFT. Second and most importantly, GB2 VFT prevented inhibitory interaction between the two main domains (VFT and HD) of GB1. According to this model, we propose that GB1 HD prevents the possible natural closure of GB1 VFT. In contrast, GB2 VFT facilitates this closure. Finally, such inhibitory contacts between HD and VFT in GB1 could be similar to those important to maintain the inactive state of the receptor.",
+      "url": "https://arxiv.org/abs/0809.1717v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jianfeng Liu",
+        "Damien Maurel",
+        "Sébastien Etzol",
+        "Isabelle Brabet",
+        "Hervé Ansanay",
+        "Jean-Philippe Pin",
+        "Philippe Rondard"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-09-10",
+      "doi": "10.1074/jbc.M313639200",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0809.1717v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Copula-based Fully Bayesian Nonparametric Evaluation of Cardiovascular Risk Markers in the Mexico City Diabetes Study",
+      "snippet": "Cardiovascular disease lead the cause of death world wide and several studies have been carried out to understand and explore cardiovascular risk markers in normoglycemic and diabetic populations. In this work, we explore the association structure between hyperglycemic markers and cardiovascular risk markers controlled by triglycerides, body mass index, age and gender, for the normoglycemic population in The Mexico City Diabetes Study. Understanding the association structure could contribute to the assessment of additional cardiovascular risk markers in this low income urban population with a ",
+      "full_text": "Cardiovascular disease lead the cause of death world wide and several studies have been carried out to understand and explore cardiovascular risk markers in normoglycemic and diabetic populations. In this work, we explore the association structure between hyperglycemic markers and cardiovascular risk markers controlled by triglycerides, body mass index, age and gender, for the normoglycemic population in The Mexico City Diabetes Study. Understanding the association structure could contribute to the assessment of additional cardiovascular risk markers in this low income urban population with a high prevalence of classic cardiovascular risk biomarkers. The association structure is measured by conditional Kendall's tau, defined through conditional copula functions. The latter are in turn modeled under a fully Bayesian nonparametric approach, which allows the complete shape of the copula function to vary for different values of the controlled covariates.",
+      "url": "https://arxiv.org/abs/2007.11700v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Claudia Wehrhahn",
+        "Ruth Fuentes-García",
+        "Ramsés H. Mena",
+        "Fabrizio Leisen",
+        "Maria Elena González-Villalpando",
+        "Clicerio González-Villalpando"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.11700v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Zero-Dimensional Cardiovascular Modeling: A Personalized Approach to Non-Invasive Measurement and Sensitivity Analysis",
+      "snippet": "Zero-dimensional cardiovascular models provide a computationally efficient framework for studying global hemodynamic behavior, yet the influence of model complexity on parameter sensitivity remains insufficiently understood. This work investigates two lumped-parameter cardiovascular models, a simplified single-ventricle configuration and a detailed four-chamber representation, to examine how physiological parameter sensitivities vary with model structure. Time-varying elastance functions are used to represent cardiac dynamics, and global sensitivity analysis is performed using Sobol and Morris",
+      "full_text": "Zero-dimensional cardiovascular models provide a computationally efficient framework for studying global hemodynamic behavior, yet the influence of model complexity on parameter sensitivity remains insufficiently understood. This work investigates two lumped-parameter cardiovascular models, a simplified single-ventricle configuration and a detailed four-chamber representation, to examine how physiological parameter sensitivities vary with model structure. Time-varying elastance functions are used to represent cardiac dynamics, and global sensitivity analysis is performed using Sobol and Morris methods to quantify the impact of key physiological parameters, including venous return, myocardial contractility, total peripheral resistance, and arterial compliance. The results demonstrate that sensitivity rankings differ substantially between the two models, highlighting the role of model granularity and parameter interactions in shaping cardiovascular responses. These findings support sensitivity-driven model reduction and provide a foundation for scalable, non-invasive cardiovascular simulation frameworks.",
+      "url": "https://arxiv.org/abs/2601.00027v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pranav Kumar Sasikumar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.00027v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:13:13+0100"
+}

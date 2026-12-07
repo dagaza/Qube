@@ -1,0 +1,1711 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_hum_bronze_age_collapse",
+  "path": "scientific_evidence",
+  "category": "humanities",
+  "description": "",
+  "query_raw": "@[tool:evidence] What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously?",
+  "query_clean": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously?",
+  "retrieval_query": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously?",
+  "standalone_question": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
+  "gold_subject": "Late Bronze Age collapse",
+  "gold_facet": "causes and the Sea Peoples",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:07:00+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously",
+      "crossref": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously",
+      "arxiv": "What do historians currently think actually caused the collapse of the Bronze Age civilisations around the eastern Mediterranean, and is the Sea Peoples explanation still taken seriously"
+    },
+    "standalone": {
+      "openalex": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
+      "crossref": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
+      "arxiv": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 896.0,
+      "crossref": 5598.2,
+      "arxiv": 1409.1
+    },
+    "standalone": {
+      "openalex": 735.6,
+      "crossref": 7146.0,
+      "arxiv": 1141.6
+    }
+  },
+  "gold_route_discipline": "general_science",
+  "candidates": [
+    {
+      "title": "Mediterranean Connections: Maritime Transport Containers and Seaborne Trade in the Bronze and Early Iron Ages",
+      "snippet": "Mediterranean Connections focuses on the origin and development of maritime transport containers from the Early Bronze through early Iron Age periods (ca. 3200–700 BC). Analysis of this category of objects broadens our understanding of ancient Mediterranean interregional connections, including the role that shipwrecks, seafaring, and coastal communities played in interaction and exchange. These containers have often been the subject of specific and detailed pottery studies, but have seldom been examined in the context of connectivity and trade in the Aegean and eastern Mediterranean. This broa",
+      "full_text": "Mediterranean Connections focuses on the origin and development of maritime transport containers from the Early Bronze through early Iron Age periods (ca. 3200–700 BC). Analysis of this category of objects broadens our understanding of ancient Mediterranean interregional connections, including the role that shipwrecks, seafaring, and coastal communities played in interaction and exchange. These containers have often been the subject of specific and detailed pottery studies, but have seldom been examined in the context of connectivity and trade in the Aegean and eastern Mediterranean. This broad study: considers the likely origins of these types of vessels; traces their development and spread throughout the Aegean and eastern Mediterranean as archetypal organic bulk cargo containers; discusses the wider impact on Mediterranean connections, transport and trade over a period of 2,500 years covering the Bronze and early Iron Ages. Classical and Near Eastern archaeologists and historians, as well as maritime archaeologists, will find this extensively researched volume an important addition to their library.",
+      "url": "https://openalex.org/W2895361863",
+      "_adapter": "openalex",
+      "authors": [
+        "A. Bernard Knapp"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2016",
+      "doi": "10.4324/9781315537009",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "maritime trade",
+        "Bronze Age",
+        "Early Iron Age",
+        "ancient Mediterranean",
+        "Aegean Sea",
+        "Eastern Mediterranean",
+        "shipwreck",
+        "seafaring",
+        "coastal communities",
+        "interregional exchange",
+        "maritime archaeology",
+        "Ancient Mediterranean Archaeology and History",
+        "Maritime and Coastal Archaeology",
+        "Global Maritime and Colonial Histories"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Travels on the wine-dark sea: trans-regional networks in the Eastern Mediterranean during the Early Iron Age (c.1200-700 B.C.)",
+      "snippet": "The present work examines trans-regional networks of interaction in the Eastern Mediterranean during the Early Iron Age (c.1200 - 700 B.C.), concentrating on the Levantine coast and the islands of Cyprus and Euboea. Moving away from the traditional emphasis on pottery and imported goods, the study proposes an alternative approach for measuring connectivity that incorporates Social Network Theory. The context of interaction is established by taking into account the potential, means, and motivation for trans-regional contacts. Maritime infrastructure (including harbor facilities, nautical techno",
+      "full_text": "The present work examines trans-regional networks of interaction in the Eastern Mediterranean during the Early Iron Age (c.1200 - 700 B.C.), concentrating on the Levantine coast and the islands of Cyprus and Euboea. Moving away from the traditional emphasis on pottery and imported goods, the study proposes an alternative approach for measuring connectivity that incorporates Social Network Theory. The context of interaction is established by taking into account the potential, means, and motivation for trans-regional contacts. Maritime infrastructure (including harbor facilities, nautical technology, and established codes of diplomatic conduct) is used as the main indicator for measuring connectivity due to its potential for providing a more encompassing picture both geographically and temporally.",
+      "url": "https://openalex.org/W2181721674",
+      "_adapter": "openalex",
+      "authors": [
+        "Tzveta Valentinova Manolova"
+      ],
+      "venue": "eScholarship@McGill (McGill)",
+      "publication_date": "2012",
+      "doi": "10.82308/36731",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Early Iron Age",
+        "Eastern Mediterranean",
+        "Levantine coast",
+        "Cyprus",
+        "Euboea",
+        "maritime infrastructure",
+        "harbour infrastructure",
+        "marine technology",
+        "diplomatic codes",
+        "social network theory",
+        "connectivity",
+        "long-range interactions",
+        "Bronze Age collapse",
+        "Ancient Mediterranean Archaeology and History",
+        "Maritime and Coastal Archaeology",
+        "Global Maritime and Colonial Histories"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Social change in ‘Phoenicia’ in the late Bronze/early Iron Age transition",
+      "snippet": "This dissertation explores social, cultural and political changes in the region later known as ‘Phoenicia’ during the period of approximately 1300-900 BC. By applying modern approaches to theoretical questions such as the nature of social change, identity, migration and how such phenomena are represented in the archaeological record, this dissertation aims to provide a discussion of Late Bronze/Early Iron Age Phoenicia based on a more solid methodological foundation than has often been the case previously. As well as better illuminating social change occurring within Phoenicia itself, it is ho",
+      "full_text": "This dissertation explores social, cultural and political changes in the region later known as ‘Phoenicia’ during the period of approximately 1300-900 BC. By applying modern approaches to theoretical questions such as the nature of social change, identity, migration and how such phenomena are represented in the archaeological record, this dissertation aims to provide a discussion of Late Bronze/Early Iron Age Phoenicia based on a more solid methodological foundation than has often been the case previously. As well as better illuminating social change occurring within Phoenicia itself, it is hoped that the methodological observations and comparative value of the case-study presented here will prove useful for discussions of the wider social changes occurring in the East Mediterranean at this time. A key observation of this research is that past narratives have placed too much emphasis on the role of external powers such as the Egyptian ‘empire’ or ‘Sea People’ invaders in driving Levantine social change in this period. This dissertation stresses the critical importance of local responses to foreign influence and charts the balance between active choice and constraint by circumstances in shaping the development of the Phoenician polities. It is argued that the most important forms of change which can be identified in the archaeological and written records relate to the construction of identities, especially those of the Phoenician élites. These take the form of a move away from legitimation and identity-negotiation based on foreign contacts, towards greater emphasis on more local, Levantine features. The consequences of this change, it is argued, are felt within social, political, economic, religious and other spheres of life.",
+      "url": "https://openalex.org/W2530014945",
+      "_adapter": "openalex",
+      "authors": [
+        "Philip J. Boyes"
+      ],
+      "venue": "Apollo (University of Cambridge)",
+      "publication_date": "2013",
+      "doi": "10.17863/cam.4927",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Phoenicia",
+        "Late Bronze Age",
+        "Early Iron Age",
+        "social change",
+        "identity construction",
+        "migration",
+        "Sea Peoples",
+        "Egyptian influence",
+        "Levant",
+        "Eastern Mediterranean",
+        "political transition",
+        "religious change",
+        "economic change",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient Near East History",
+        "Maritime and Coastal Archaeology"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Aegeomania: Modern Reimaginings of the Aegean Bronze Age",
+      "snippet": "This Element provides an overview of Aegeomania: the fascination, sometimes bordering on the obsession, with the Aegean Bronze Age, which manifests itself in the uses of Aegean Bronze Age material culture to create something new in literature, the visual and performing arts, and many other cultural practices. It discusses the role that Aegeomania can play in our understanding of the Aegean Bronze Age and illustrates this with examples from the 1870s to the present, which include, among many others, poems by Emma Lazarus, Salvatore Quasimodo, and Giorgos Seferis; novels by Kristmann Gudmundsson",
+      "full_text": "This Element provides an overview of Aegeomania: the fascination, sometimes bordering on the obsession, with the Aegean Bronze Age, which manifests itself in the uses of Aegean Bronze Age material culture to create something new in literature, the visual and performing arts, and many other cultural practices. It discusses the role that Aegeomania can play in our understanding of the Aegean Bronze Age and illustrates this with examples from the 1870s to the present, which include, among many others, poems by Emma Lazarus, Salvatore Quasimodo, and Giorgos Seferis; novels by Kristmann Gudmundsson, Mary Renault, Don DeLillo, Zeruya Shalev, and Sally Rooney; Freudian psychoanalysis; sculptures by Henry Moore and Pablo Picasso; music by Harrison Birtwistle and the rock band Giant Squid; films by Robert Wise and Wolfang Petersen; elegant textiles and garments created by Josef Frank and Karl Lagerfeld. This title is also available as Open Access on Cambridge Core.",
+      "url": "https://openalex.org/W4404312451",
+      "_adapter": "openalex",
+      "authors": [
+        "Nicoletta Momigliano"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "publication_date": "2024",
+      "doi": "10.1017/9781009319089",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Aegean Bronze Age",
+        "reception history",
+        "archaeology in literature",
+        "archaeology in film",
+        "Emma Lazarus",
+        "Salvatore Quasimodo",
+        "Mary Renault",
+        "Don DeLillo",
+        "Sally Rooney",
+        "Freudian psychoanalysis",
+        "Henry Moore",
+        "Pablo Picasso",
+        "Harrison Birtwistle",
+        "giant squid",
+        "Robert Wise",
+        "Wolfgang Petersen"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rethinking early Mediterranean urbanism.",
+      "snippet": "A s a result of Professor Korfmann's remarkable new discoveries, Bronze Age Troy is a vastly larger town than previously believed. This contribution assesses the significance of this in the light of a comparative analysis of Central and Eastern Mediterranean urbanism in the Bronze to Iron Age.",
+      "full_text": "A s a result of Professor Korfmann's remarkable new discoveries, Bronze Age Troy is a vastly larger town than previously believed. This contribution assesses the significance of this in the light of a comparative analysis of Central and Eastern Mediterranean urbanism in the Bronze to Iron Age.",
+      "url": "https://openalex.org/W2128089168",
+      "_adapter": "openalex",
+      "authors": [
+        "John L. Bintliff",
+        "Rüstem Aslan"
+      ],
+      "venue": "Leiden Repository (Leiden University)",
+      "publication_date": "2002",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "urbanism",
+        "Central Mediterranean",
+        "Eastern Mediterranean",
+        "Bronze Age",
+        "Iron Age",
+        "city size",
+        "comparative urban history",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient and Medieval Archaeology Studies",
+        "Ancient Near East History"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Understanding Collapse: Ancient History and Modern Myths",
+      "snippet": "Understanding Collapse explores the collapse of ancient civilisations, such as the Roman Empire, the Maya, and Easter Island. In this lively survey, Guy D. Middleton critically examines our ideas about collapse - how we explain it and how we have constructed potentially misleading myths around collapses - showing how and why collapse of societies was a much more complex phenomenon than is often admitted. Rather than positing a single explanatory model of collapse - economic, social, or environmental - Middleton gives full consideration to the overlooked resilience in communities of ancient peo",
+      "full_text": "Understanding Collapse explores the collapse of ancient civilisations, such as the Roman Empire, the Maya, and Easter Island. In this lively survey, Guy D. Middleton critically examines our ideas about collapse - how we explain it and how we have constructed potentially misleading myths around collapses - showing how and why collapse of societies was a much more complex phenomenon than is often admitted. Rather than positing a single explanatory model of collapse - economic, social, or environmental - Middleton gives full consideration to the overlooked resilience in communities of ancient peoples and the choices that they made. He offers a fresh interpretation of collapse that will be accessible to both students and scholars. The book is an engaging, introductory-level survey of collapse in the archaeology/history literature, which will be ideal for use in courses on the collapse of civilizations, sustainability, and climate change. It includes up-to-date case studies of famous and less well-known examples of collapses, and is illustrated with 25 black and white illustrations, 3 line drawings, 16 tables and 18 maps.",
+      "url": "https://openalex.org/W4251418055",
+      "_adapter": "openalex",
+      "authors": [
+        "Guy D. Middleton"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "publication_date": "2017",
+      "doi": "10.1017/9781316584941",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "societal collapse",
+        "ancient civilizations",
+        "Roman Empire",
+        "Maya",
+        "Easter Island",
+        "social resilience",
+        "sustainability",
+        "climate change",
+        "environmental collapse",
+        "economic collapse",
+        "Environmental, Ecological, and Cultural Studies",
+        "Archaeology and ancient environmental studies",
+        "Pacific and Southeast Asian Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mycenaean trade with the east Mediterranean",
+      "snippet": "From archaeological evidence it is clear that the Mycenaean's enjoyed widespread commercial relations with the countries of the East Mediterranean, and this thesis is a study of the material objects of this trade. Their distinctive pottery appears to have been the most important commodity exported by the Mycenaean's: fragments and whole vases have been excavated at scores of Late Bronze Age sites in the East Mediterranean, in Asia Minor, Cyprus, Syria, Palestine and Egypt. The majority of the vases found belong to the 14th and 13th Centuries and their distribution is one of our strongest proof",
+      "full_text": "From archaeological evidence it is clear that the Mycenaean's enjoyed widespread commercial relations with the countries of the East Mediterranean, and this thesis is a study of the material objects of this trade. Their distinctive pottery appears to have been the most important commodity exported by the Mycenaean's: fragments and whole vases have been excavated at scores of Late Bronze Age sites in the East Mediterranean, in Asia Minor, Cyprus, Syria, Palestine and Egypt. The majority of the vases found belong to the 14th and 13th Centuries and their distribution is one of our strongest proofs for the existence of flourishing trade relations at this time. Commerce thrived because these 200 years represented a period of stability in the East Mediterranean. The great ports of the Levant and Cyprus were visited not only by Mycenaean traders but by merchants from all the neighbouring countries. Pottery was not the only commodity featured in the trade. Bronzes from Greece indicate that the Mycenaean's had an extensive metal industry and their supplies of copper and tin were imported. The copper came from Cyprus in the form of ingots. These metals were essential to a Late Bronze Age civilisation, but other finds from excavated graves and settlements on the Mainland prove that the Mycenaean's also obtained luxury materials such as gold, silver, ivory and semi-precious stones. These were imported as raw materials and then fashioned by Mycenaean craftsmen. The Linear B tablets, although they do not discuss foreign trade, throw light on some of the types of materials which must have been traded, including certain perishable goods which have not survived to be excavated by the archaeologist. Each chapter deals with a particular commodity featured in the trade, and in the conclusion the extent of trade with each country is summed up. An accompanying folder contains maps and photographs.",
+      "url": "https://openalex.org/W24555181",
+      "_adapter": "openalex",
+      "authors": [
+        "John T. Gilmore"
+      ],
+      "venue": "Durham e-Theses (Durham University)",
+      "publication_date": "1977",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Mycenaean trade",
+        "Eastern Mediterranean",
+        "Late Bronze Age",
+        "Mycenaean pottery",
+        "luxury goods",
+        "gold and silver",
+        "ivory",
+        "semi-precious stones",
+        "Linear B tablets",
+        "Cyprus",
+        "Syria",
+        "Palestine",
+        "Egypt",
+        "Anatolia",
+        "Ancient Mediterranean Archaeology and History",
+        "Classical Antiquity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Breaching the Bronze Wall: Franks at Mamluk and Ottoman Courts and Markets",
+      "snippet": "This book represents the final step of a long journey that took me through Florence, Rome, Marseilles and Cairo and ended up at the baroque setting of the Orientale University in Naples. This long wandering protracted for more than a decade, involving several historical endeavors and an uncertain quest for an academic safe harbor. Somewhere in the middle of this process, the moral and legal implications of Islamic governance captured my scholarly attention and diverted my efforts away from a previous focus on Mediterranean networks, economic institutions and mutable identities. My teachings of",
+      "full_text": "This book represents the final step of a long journey that took me through Florence, Rome, Marseilles and Cairo and ended up at the baroque setting of the Orientale University in Naples. This long wandering protracted for more than a decade, involving several historical endeavors and an uncertain quest for an academic safe harbor. Somewhere in the middle of this process, the moral and legal implications of Islamic governance captured my scholarly attention and diverted my efforts away from a previous focus on Mediterranean networks, economic institutions and mutable identities. My teachings of Islamic history at Aix-en-Provence in the years 2009-2012, and the long epilogue of academic wanderings that followed are largely responsible for this turn. The book's moral and legal concern probably begun under the influence of the large share of Muslim students populating my courses at that time, within the contrasting, secular scene of a French University. If only, my exploration of the bronze wall helped mitigate the journey's numerous dark moments. The project's instigator, though, is to be searched among the fold of Mediterranean Historians. In 2014 Wolfgang Kaiser invited me to join his European Research Councilfunded project Mediterranean Reconfigurations and asked me to venture, together with a bunch of early-modern historians, into the unknown territory of legal relations across confessions, reaching as far as the hitherto (for me) unexplored sixteenth century. At the time, he barely knew me, and was not short of alternatives, what makes my debt of gratitude to his intellectual trust hardly able to repay.I would not be writing these lines as an active researcher were it not for his intransigent attitude to prioritize intellectual concerns. This research is what I render in partial return of his generosity, and I am glad to hear that, at the end, \"vous avez très bien joué le jeu.\" It is very unlikely that this book would have ever seen the light without the long-standing support to my career by Luca Molà and Wolgang Kaiser himself, together with that of Giovanni Levi, who forcefully added public demonstration of appreciation for my work when I needed it the most. Thanks to their mentoring and to the EU-funded Marie Skłodowska-Curie Actions, I became depositary of a two-year Intra European fellowship at the Department of History and Civilization at the European University Institute. It is in the fertile intellectual environment of my European alma mater where I developed the core research on the Siyāsa courts, published it in Comparative Studies in Society and History, and where I had the chance to benefit from the fleeting, yet profound influence of a seminal lecture by Anver Emon. Emon's talk instilled me the necessity to look at minorities and more generally to 'others' to viii",
+      "url": "https://openalex.org/W3006627500",
+      "_adapter": "openalex",
+      "authors": [
+        "Francisco Apellániz"
+      ],
+      "venue": "BRILL eBooks",
+      "publication_date": "2020",
+      "doi": "10.1163/9789004431737",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Mamluks",
+        "Ottomans",
+        "Islamic law",
+        "legal pluralism",
+        "religious minorities",
+        "dhimmis",
+        "16th century",
+        "early modern Mediterranean",
+        "Islamic governance",
+        "comparative legal history",
+        "Mamluk Sultanate",
+        "Marseille",
+        "Venice",
+        "Medieval History and Crusades",
+        "Ottoman Empire History and Society",
+        "Historical Influence and Diplomacy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Sea Peoples and the Late Bronze Age Transformation",
+      "snippet": "The “Sea Peoples” have long occupied the point at which the history of the Late Bronze Age turns into a modern historical drama. Egyptian inscriptions name several foreign groups in the wars of Merenptah and Ramesses III; reliefs at Medinet Habu show ships, archers, captives, feathered headgear, horned helmets, women, children, and oxcarts; letters from Ugarit and Alashiya report hostile ships and an exposed coast; destruction and abandonment altered the political landscape from the Aegean to northern Syria. From this dispersed evidence nineteenth-century scholarship constructed a single migra",
+      "full_text": "The “Sea Peoples” have long occupied the point at which the history of the Late Bronze Age turns into a modern historical drama. Egyptian inscriptions name several foreign groups in the wars of Merenptah and Ramesses III; reliefs at Medinet Habu show ships, archers, captives, feathered headgear, horned helmets, women, children, and oxcarts; letters from Ugarit and Alashiya report hostile ships and an exposed coast; destruction and abandonment altered the political landscape from the Aegean to northern Syria. From this dispersed evidence nineteenth-century scholarship constructed a single migratory confederation that moved from the north, overthrew the great kingdoms, and was finally defeated at the Nile. That reconstruction remains powerful because it makes a complicated transition narratively legible. It is also too coherent for the surviving evidence. This thesis offers a source-stratified reconstruction of the Sea Peoples and of the wider Late Bronze Age crisis. It argues that “Sea Peoples” is best retained as a controlled modern umbrella for a heterogeneous set of named groups, not as the name of one ancient nation, ethnic federation, or historically continuous invasion force. The Sherden, Shekelesh, Ekwesh, Teresh, Lukka, Peleset, Tjekker, Denyen, and Weshesh were not equally connected with the sea in Egyptian texts; they were not all attested together; several appear in different political roles over more than a century. Some served as royal mercenaries before related names occurred among Egypt’s enemies. Some probably belonged to maritime and coastal communities of the Aegean–Anatolian interface; some identifications with later Sardinians, Sicels, Achaeans, Danaans, Lycians, or Philistines are plausible at different levels, but phonetic resemblance alone cannot establish origin, language, route, or collective action. The Peleset can be connected most securely with the Philistines of the southern Levant, yet even in there the settlement emerged through migration, local participation, hybridity, and rapid ethnogenesis rather than the transplantation of an intact overseas people. The collapse itself is treated as a regionally uneven transformation extending broadly from the later thirteenth through the twelfth century BCE, not as a simultaneous event in 1177 BCE. Palatial governments in mainland Greece disappeared; the Hittite imperial centre was abandoned and its authority fragmented; Ugarit was destroyed and not rebuilt as a kingdom; Egypt survived while losing imperial reach; Assyria and Babylonia contracted but endured; Carchemish transmitted Hittite dynastic and scribal traditions; many Cypriot and Levantine communities reorganised rather than simply vanished. The explanatory problem is therefore not “what single cause destroyed civilisation?” but “why did interacting stresses produce institutional failure in some places, survival or relocation in others, and new political forms almost everywhere?” No monocausal model survives this comparative test. Palaeoclimate records support episodes and longer tendencies of aridity in parts of the eastern Mediterranean, but their chronology, resolution, and local effects vary. Earthquakes occurred in a tectonically active region, yet not every destruction was seismic and rebuilding capacity mattered more than shaking alone. Warfare and maritime predation are directly attested, but attackers are rarely named archaeologically. Famine and grain shortage appear in texts, but shortage could arise from drought, war, requisition, disrupted transport, or unequal distribution. The most economical reconstruction is a coupled crisis: environmental and agrarian stress, war, political competition, forced mobilisation, fiscal pressure, population movement, and the interruption of interdependent networks amplified one another. Mobile groups conventionally called Sea Peoples were consequences, agents, accelerants, and beneficiaries of this crisis. They were important within it; they were not its",
+      "url": "https://openalex.org/W7246698774",
+      "_adapter": "openalex",
+      "authors": [
+        "Oğuzhan Aktürk"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.24888335",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient Egypt and Archaeology",
+        "Classical Antiquity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Environmental Roots of the Late Bronze Age Crisis",
+      "snippet": "The Late Bronze Age world of the Eastern Mediterranean, a rich linkage of Aegean, Egyptian, Syro-Palestinian, and Hittite civilizations, collapsed famously 3200 years ago and has remained one of the mysteries of the ancient world since the event's retrieval began in the late 19(th) century AD/CE. Iconic Egyptian bas-reliefs and graphic hieroglyphic and cuneiform texts portray the proximate cause of the collapse as the invasions of the \"Peoples-of-the-Sea\" at the Nile Delta, the Turkish coast, and down into the heartlands of Syria and Palestine where armies clashed, famine-ravaged cities abando",
+      "full_text": "The Late Bronze Age world of the Eastern Mediterranean, a rich linkage of Aegean, Egyptian, Syro-Palestinian, and Hittite civilizations, collapsed famously 3200 years ago and has remained one of the mysteries of the ancient world since the event's retrieval began in the late 19(th) century AD/CE. Iconic Egyptian bas-reliefs and graphic hieroglyphic and cuneiform texts portray the proximate cause of the collapse as the invasions of the \"Peoples-of-the-Sea\" at the Nile Delta, the Turkish coast, and down into the heartlands of Syria and Palestine where armies clashed, famine-ravaged cities abandoned, and countrysides depopulated. Here we report palaeoclimate data from Cyprus for the Late Bronze Age crisis, alongside a radiocarbon-based chronology integrating both archaeological and palaeoclimate proxies, which reveal the effects of abrupt climate change-driven famine and causal linkage with the Sea People invasions in Cyprus and Syria. The statistical analysis of proximate and ultimate features of the sequential collapse reveals the relationships of climate-driven famine, sea-borne-invasion, region-wide warfare, and politico-economic collapse, in whose wake new societies and new ideologies were created.",
+      "url": "https://openalex.org/W2137249711",
+      "_adapter": "openalex",
+      "authors": [
+        "David Kaniewski",
+        "Elise Van Campo",
+        "Joël Guiot",
+        "Sabine Le Burel",
+        "Thierry Otto",
+        "Cécile Baeteman"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2013",
+      "doi": "10.1371/journal.pone.0071004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bronze Age collapse",
+        "Sea Peoples",
+        "abrupt climate change",
+        "paleoclimate",
+        "Cyprus",
+        "Syria",
+        "radiocarbon chronology",
+        "ancient warfare",
+        "Eastern Mediterranean",
+        "Aegean Sea",
+        "Hittites",
+        "Egypt",
+        "Syro-Palestine",
+        "Archaeology and ancient environmental studies",
+        "Ancient Mediterranean Archaeology and History",
+        "Geology and Paleoclimatology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The sea peoples and annales : a contextual study of the Late Bronze Age",
+      "snippet": "The sea peoples and annales : a contextual study of the Late Bronze Age",
+      "full_text": null,
+      "url": "https://openalex.org/W398168365",
+      "_adapter": "openalex",
+      "authors": [
+        "Daniel Jacobus Krüger"
+      ],
+      "venue": "Unisa Institutional Repository (University of South Africa)",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Sea Peoples",
+        "Late Bronze Age",
+        "Bronze Age collapse",
+        "ancient Near East",
+        "historical chronology",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient Egypt and Archaeology",
+        "Ancient Near East History"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Collapse at the end of the Late Bronze Age in the Aegean",
+      "snippet": "Georgiadis, M., \"Collapse at the end of the Late Bronze Age in the Aegean\"",
+      "full_text": "Georgiadis, M., \"Collapse at the end of the Late Bronze Age in the Aegean\"",
+      "url": "https://openalex.org/W4205165087",
+      "_adapter": "openalex",
+      "authors": [
+        "Mercourios Georgiadis"
+      ],
+      "venue": "Oxbow Books",
+      "publication_date": "2020",
+      "doi": "10.2307/j.ctv13pk6k9.14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bronze Age collapse",
+        "Aegean Bronze Age",
+        "Aegean archaeology",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient and Medieval Archaeology Studies",
+        "Classical Antiquity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Bayesian Causal Cascade Model of the Late Bronze Age Collapse",
+      "snippet": "v4 (2026-05-11): Incorporated Sherratt 2016 and Maeir 2023 per feedback from Prof. Aren Maeir (Bar-Ilan University). Trade-network-primary thesis reframed as Bayesian quantification of an established qualitative argument. Gradual degradation model replaces binary cessation. New two-channel trade decomposition. PDF available for download. Quantified attribution across climate, migration, trade-network failure, and earthquake stress (~1300-1100 BCE). Modal posterior: P(trade-network primary)=0.318, P(no single cause)=0.415, P(climate primary)=0.025. Self-normalized importance sampling over 1,533",
+      "full_text": "v4 (2026-05-11): Incorporated Sherratt 2016 and Maeir 2023 per feedback from Prof. Aren Maeir (Bar-Ilan University). Trade-network-primary thesis reframed as Bayesian quantification of an established qualitative argument. Gradual degradation model replaces binary cessation. New two-channel trade decomposition. PDF available for download. Quantified attribution across climate, migration, trade-network failure, and earthquake stress (~1300-1100 BCE). Modal posterior: P(trade-network primary)=0.318, P(no single cause)=0.415, P(climate primary)=0.025. Self-normalized importance sampling over 1,533 latent variables across 6 regions and 21 decades. Contact: alex@vibeagentmaking.com | Website: https://vibeagentmaking.com",
+      "url": "https://openalex.org/W7160626224",
+      "_adapter": "openalex",
+      "authors": [
+        "AB Support LLC"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.20091377",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Bronze Age collapse",
+        "trade networks",
+        "climate change",
+        "migration",
+        "earthquake stress",
+        "causal attribution",
+        "Bayesian model",
+        "Late Bronze Age",
+        "Bronze Age Near East",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient and Medieval Archaeology Studies",
+        "Archaeology and ancient environmental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Establishing the Middle Sea: The Late Bronze Age of Mediterranean Europe (1700–900 BC)",
+      "snippet": "The Late Bronze Age (1700–900 BC) represents an extremely dynamic period for Mediterranean Europe. Here, we provide a comparative survey of the archaeological record of over half a millennium within the entire northern littoral of the Mediterranean, from Greece to Iberia, incorporating archaeological, archaeometric, and bioarchaeological evidence. The picture that emerges, while certainly fragmented and not displaying a unique trajectory, reveals a number of broad trends in aspects as different as social organization, trade, transcultural phenomena, and human mobility. The contribution of such",
+      "full_text": "The Late Bronze Age (1700–900 BC) represents an extremely dynamic period for Mediterranean Europe. Here, we provide a comparative survey of the archaeological record of over half a millennium within the entire northern littoral of the Mediterranean, from Greece to Iberia, incorporating archaeological, archaeometric, and bioarchaeological evidence. The picture that emerges, while certainly fragmented and not displaying a unique trajectory, reveals a number of broad trends in aspects as different as social organization, trade, transcultural phenomena, and human mobility. The contribution of such trends to the processes that caused the end of the Bronze Age is also examined. Taken together, they illustrate how networks of interaction, ranging from the short to the long range, became a defining aspect of the “Middle Sea” during this time, influencing the lives of the communities that inhabited its northern shore. They also highlight the importance of research that crosses modern boundaries for gaining a better understanding of broad comparable dynamics.",
+      "url": "https://openalex.org/W3169133866",
+      "_adapter": "openalex",
+      "authors": [
+        "Francesco Lo Iacono",
+        "Elisabetta Borgna",
+        "Maurizio Cattani",
+        "Claudio Cavazzuti",
+        "Helen Dawson",
+        "Yannis Galanakis",
+        "Maja Gori",
+        "Cristiano Iaia",
+        "Nicola Ialongo",
+        "Thibault Lachenal",
+        "Alberto José Lorrio Alvarado",
+        "Rafael Micó Pérez",
+        "Barry Molloy",
+        "Argyro Nafplioti",
+        "Kewin Pêche-Quilichini",
+        "Cristina Rihuete Herrada",
+        "Roberto Risch"
+      ],
+      "venue": "Journal of Archaeological Research",
+      "publication_date": "2021",
+      "doi": "10.1007/s10814-021-09165-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Late Bronze Age",
+        "Mediterranean Europe",
+        "Bronze Age collapse",
+        "social organization",
+        "trade networks",
+        "transcultural exchange",
+        "human mobility",
+        "archaeometric analysis",
+        "bioarchaeology",
+        "Greece",
+        "Iberia",
+        "cross-cultural comparison",
+        "Ancient Mediterranean Archaeology and History",
+        "Ancient and Medieval Archaeology Studies",
+        "Archaeology of Roman Hispania and Gaul"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Systemic Risk and Resilience: The Bronze Age Collapse and Recovery",
+      "snippet": "In this chapter we apply the concepts of resilience theory and systemic risk to the Bronze Age Collapse. We contend that this was a case of synchronous failures driven by both long-term trends in interconnectedness and inequality, as well as external shocks such as climate change, warfare (including from hostile migration), rebellion, and earthquakes. This set off a chain reaction as the loss of key cities destabilised the trade-network and undermined state revenue, leading to further rebellion, migration, and warfare. Eventually, enough cities were destroyed to undermine the economic, cultura",
+      "full_text": "In this chapter we apply the concepts of resilience theory and systemic risk to the Bronze Age Collapse. We contend that this was a case of synchronous failures driven by both long-term trends in interconnectedness and inequality, as well as external shocks such as climate change, warfare (including from hostile migration), rebellion, and earthquakes. This set off a chain reaction as the loss of key cities destabilised the trade-network and undermined state revenue, leading to further rebellion, migration, and warfare. Eventually, enough cities were destroyed to undermine the economic, cultural, and political fabric that held the Bronze Age together. Many states recovered and displayed resilience through the Bronze Age systems collapse. No two states were alike in their resilience. The Neo-Assyrians persisted by moving from a strategy of trade to conquest. The surviving Hittites in northern Syria, in contrast, relied on the modularity of their semi-feudal structure. Systemic risk and resilience are helpful lens for viewing the Bronze Age collapse and recovery, as well as taking lessons for the modern globalised world. It at least provides historical grounds for believing that synchronous failures can happen and can be lethal to states.",
+      "url": "https://openalex.org/W4285506572",
+      "_adapter": "openalex",
+      "authors": [
+        "Luke Kemp",
+        "Eric H. Cline"
+      ],
+      "venue": "Risk, systems and decisions",
+      "publication_date": "2022",
+      "doi": "10.1007/978-3-030-94137-6_14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bronze Age collapse",
+        "systemic risk",
+        "resilience",
+        "trade networks",
+        "state collapse",
+        "Hittites",
+        "migration",
+        "war",
+        "climate change",
+        "inequality",
+        "state recovery",
+        "ancient Near East",
+        "Disaster Management and Resilience",
+        "Ancient Near East History",
+        "Ancient Mediterranean Archaeology and History"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Are civilizations destined to collapse? Lessons from the Mediterranean Bronze Age",
+      "snippet": "As the world faces multiple crises, lessons from humanity’s past can potentially suggest ways to decrease disruptions and increase societal resilience. From 1200 to 1100 BCE, several advanced societies in the Eastern Mediterranean suffered dramatic collapse. Though the causes of the Late Bronze Age Collapse are still debated, contributing factors may include a “perfect storm” of multiple stressors: social and economic upheaval, earthquake clusters, climate change, and others. We examined how collapse might have propagated through the societies’ connections by modeling the Eastern Mediterranean",
+      "full_text": "As the world faces multiple crises, lessons from humanity’s past can potentially suggest ways to decrease disruptions and increase societal resilience. From 1200 to 1100 BCE, several advanced societies in the Eastern Mediterranean suffered dramatic collapse. Though the causes of the Late Bronze Age Collapse are still debated, contributing factors may include a “perfect storm” of multiple stressors: social and economic upheaval, earthquake clusters, climate change, and others. We examined how collapse might have propagated through the societies’ connections by modeling the Eastern Mediterranean Late Bronze Age trade and socio-political networks. Our model shows that the Late Bronze Age societies made a robust network, where any single node’s collapse was insufficient to catalyze the regional collapse that historically transpired. However, modeled scenarios indicate that some paired node disruptions could cause cascading failure within the network. Subsequently, a holistic understanding of the region’s network incentive structures and feedback loops can help societies anticipate compounding risk conditions that might lead to widespread collapse and allow them to take appropriate actions to mitigate or adapt societal dependencies. Such network analyses may be able to provide insight as to how we can prevent a collapse of socio-political, economic and trade networks similar to what occurred at the end of the Late Bronze Age. Though such data-intensive analytics were unavailable to these Bronze Age regions, modern society may be able to leverage historical lessons in order to foster improved robustness and resilience to compounding threats. Our work shows that civilization collapses are preventable; we are not necessarily destined to collapse.",
+      "url": "https://openalex.org/W4390608064",
+      "_adapter": "openalex",
+      "authors": [
+        "Igor Linkov",
+        "Stephanie Galaitsi",
+        "Benjamin D. Trump",
+        "Elizaveta Pinigina",
+        "Krista Rand",
+        "Eric H. Cline",
+        "Maksim Kitsak"
+      ],
+      "venue": "Global Environmental Change",
+      "publication_date": "2024",
+      "doi": "10.1016/j.gloenvcha.2023.102792",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bronze Age collapse",
+        "societal collapse",
+        "trade networks",
+        "network robustness",
+        "social resilience",
+        "climate change",
+        "earthquakes",
+        "Environmental, Ecological, and Cultural Studies",
+        "Ancient Mediterranean Archaeology and History",
+        "Ecosystem dynamics and resilience"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Causes of Complex Systems Collapse at the End of the Bronze Age",
+      "snippet": "Causes of Complex Systems Collapse at the End of the Bronze Age",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1v2xvsn.7",
+      "_adapter": "crossref",
+      "authors": [
+        "Malcolm H. Wiener"
+      ],
+      "venue": "\"Sea Peoples\" Up-to-Date",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctt1v2xvsn.7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Aegean Sea Peoples and Religious Architecture in the Eastern Mediterranean at the Close of the Late Bronze Age",
+      "snippet": "The Aegean Sea Peoples and Religious Architecture in the Eastern Mediterranean at the Close of the Late Bronze Age",
+      "full_text": null,
+      "url": "https://doi.org/10.30861/9780860547051",
+      "_adapter": "crossref",
+      "authors": [
+        "Mariusz Burdajewicz"
+      ],
+      "venue": null,
+      "publication_date": "1990",
+      "doi": "10.30861/9780860547051",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "SEA PEOPLES IN ETRURIA? ITALIAN CONTACTS WITH THE EASTERN MEDITERRANEAN IN THE LATE BRONZE AGE",
+      "snippet": "SEA PEOPLES IN ETRURIA? ITALIAN CONTACTS WITH THE EASTERN MEDITERRANEAN IN THE LATE BRONZE AGE",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/etst.1994.1.1.59",
+      "_adapter": "crossref",
+      "authors": [
+        "ROBERT H. TYKOT"
+      ],
+      "venue": "Etruscan Studies",
+      "publication_date": "1994",
+      "doi": "10.1515/etst.1994.1.1.59",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Late Bronze Age migrations in the Mediterranean. Prospects for approaching the problem of Sea Peoples using ancient DNA",
+      "snippet": "Late Bronze Age migrations in the Mediterranean. Prospects for approaching the problem of Sea Peoples using ancient DNA",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctvckq4zg.25",
+      "_adapter": "crossref",
+      "authors": [
+        "Maciej Chyleñski",
+        "Marcin Grynberg",
+        "Anna Juras"
+      ],
+      "venue": "Change, Continuity, and Connectivity",
+      "publication_date": "2018",
+      "doi": "10.2307/j.ctvckq4zg.25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Late Bronze – Iron Age Transition and the Problem of the Sea Peoples Phenomenon in Cilicia",
+      "snippet": "The Late Bronze – Iron Age Transition and the Problem of the Sea Peoples Phenomenon in Cilicia",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1v2xvsn.17",
+      "_adapter": "crossref",
+      "authors": [
+        "Gunnar Lehmann"
+      ],
+      "venue": "\"Sea Peoples\" Up-to-Date",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctt1v2xvsn.17",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Weapons and Metals – Interregional Contacts between Italy and the Eastern Mediterranean during the Late Bronze Age",
+      "snippet": "Weapons and Metals – Interregional Contacts between Italy and the Eastern Mediterranean during the Late Bronze Age",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1v2xvsn.25",
+      "_adapter": "crossref",
+      "authors": [
+        "Mathias Mehofer",
+        "Reinhard Jung"
+      ],
+      "venue": "\"Sea Peoples\" Up-to-Date",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctt1v2xvsn.25",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Unified Theory of the Bronze Age Collapse: The Sea Peoples and the Origin of the Epic Cycle",
+      "snippet": "This paper proposes a unified model connecting the Late Bronze Age collapse, the Sea Peoples, the destruction of the Hittite imperial system, population movements in the Aegean and eastern Mediterranean, and the later transmission and formation of the Greek epic tradition. It argues that the Sea Peoples should be understood as coming within the western Anatolian and eastern Aegean interface and the disintegrating&amp;nbsp;Hittite political sphere rather than as an unexplained external invasion. Centuries of conflict between Hatti and western Anatolian and Aegean actors created a militarized in",
+      "full_text": "This paper proposes a unified model connecting the Late Bronze Age collapse, the Sea Peoples, the destruction of the Hittite imperial system, population movements in the Aegean and eastern Mediterranean, and the later transmission and formation of the Greek epic tradition. It argues that the Sea Peoples should be understood as coming within the western Anatolian and eastern Aegean interface and the disintegrating&amp;nbsp;Hittite political sphere rather than as an unexplained external invasion. Centuries of conflict between Hatti and western Anatolian and Aegean actors created a militarized interface whose final destabilization produced maritime warfare, population displacement, attacks on Hittite dependencies and neighboring states, and settlements around the periphery of the devastated core. The paper compares Egyptian, Hittite, Ugaritic, archaeological, and later Greek evidence to reconstruct this process. It further argues that the geographic and historical environment generating the Sea Peoples crisis also provides a plausible&amp;nbsp;transmission context for traditions underlying the Greek Epic Cycle. Particular attention is given to the western Anatolian dossier, Wilusa, Ahhiyawa, Piyamardu, the household of Hattusili III, Maathorneferure, and structural correspondences between Late Bronze Age events and later Greek heroic traditions. The paper develops a testable model in which historical memories from the&amp;nbsp;Hittite and Aegean interface were recombined during centuries of oral transmission and ultimately incorporated into the Greek epic.",
+      "url": "https://doi.org/10.2139/ssrn.7350863",
+      "_adapter": "crossref",
+      "authors": [
+        "Samuel T Burdge"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7350863",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eastern Mediterranean Feasts:",
+      "snippet": "Eastern Mediterranean Feasts:",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctvckq4zg.18",
+      "_adapter": "crossref",
+      "authors": [
+        "S. Rebecca Martin"
+      ],
+      "venue": "Change, Continuity, and Connectivity",
+      "publication_date": "2018",
+      "doi": "10.2307/j.ctvckq4zg.18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Precision Electroweak Measurements on the Z Resonance",
+      "snippet": "We report on the final electroweak measurements performed with data taken at the Z resonance by the experiments operating at the electron-positron colliders SLC and LEP. The data consist of 17 million Z decays accumulated by the ALEPH, DELPHI, L3 and OPAL experiments at LEP, and 600 thousand Z decays by the SLD experiment using a polarised beam at SLC. The measurements include cross-sections, forward-backward asymmetries and polarised asymmetries. The mass and width of the Z boson, $\\MZ$ and $\\GZ$, and its couplings to fermions, for example the $ρ$ parameter and the effective electroweak mixin",
+      "full_text": "We report on the final electroweak measurements performed with data taken at the Z resonance by the experiments operating at the electron-positron colliders SLC and LEP. The data consist of 17 million Z decays accumulated by the ALEPH, DELPHI, L3 and OPAL experiments at LEP, and 600 thousand Z decays by the SLD experiment using a polarised beam at SLC. The measurements include cross-sections, forward-backward asymmetries and polarised asymmetries. The mass and width of the Z boson, $\\MZ$ and $\\GZ$, and its couplings to fermions, for example the $ρ$ parameter and the effective electroweak mixing angle, are precisely measured. The number of light neutrino species is determined to be 2.9840+/-0.0082. The results are compared to the predictions of the Standard Model. Electroweak radiative corrections beyond the running of the QED and QCD coupling constants are observed with a significance of five standard deviations, and in agreement with the Standard Model. Of the many Z-pole measurements, the forward-backward asymmetry in b-quark production shows the largest difference with respect to its Standard Model expectation, at the level of 2.8 standard deviations. Through radiative corrections evaluated in the framework of the Standard Model, the masses of the top quark and the W Boson are predicted. These indirect constraints are compared to the direct measurements, providing a stringent test of the Standard Model. Using in addition the direct measurements of $\\Mt$ and $\\MW$, the mass of the as yet unobserved Standard Model Higgs boson is predicted.",
+      "url": "https://arxiv.org/abs/hep-ex/0509008v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "The ALEPH Collaboration",
+        "the DELPHI Collaboration",
+        "the L3 Collaboration",
+        "the OPAL Collaboration",
+        "the SLD Collaboration",
+        "the LEP Electroweak Working Group",
+        "the SLD electroweak",
+        "heavy flavour groups"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-09-07",
+      "doi": "10.1016/j.physrep.2005.12.006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ex/0509008v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Navigation in the Ancient Mediterranean and Beyond",
+      "snippet": "This lesson unit has been developed within the framework the EU Space Awareness project. It provides an insight into the history and navigational methods of the Bronze Age Mediterranean peoples. The students explore the link between exciting history and astronomical knowledge. Besides an overview of ancient seafaring in the Mediterranean, the students explore in two hands-on activities early navigational skills using the stars and constellations and their apparent nightly movement across the sky. In the course of the activities, they become familiar with the stellar constellations and how they",
+      "full_text": "This lesson unit has been developed within the framework the EU Space Awareness project. It provides an insight into the history and navigational methods of the Bronze Age Mediterranean peoples. The students explore the link between exciting history and astronomical knowledge. Besides an overview of ancient seafaring in the Mediterranean, the students explore in two hands-on activities early navigational skills using the stars and constellations and their apparent nightly movement across the sky. In the course of the activities, they become familiar with the stellar constellations and how they are distributed across the northern and southern sky.",
+      "url": "https://arxiv.org/abs/1708.07700v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Markus Nielbock"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-08-25",
+      "doi": "10.14586/astroedu/1645",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1708.07700v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "NEMO-\\onde: a submarine station for real-time monitoring of acoustic background installed at 2000 m depth in the Mediterranean Sea",
+      "snippet": "The NEMO (NEutrino Mediterranean Observatory) Collaboration installed, 25 km E offshore the port of Catania (Sicily) at 2000 m depth, an underwater laboratory to perform long-term tests of prototypes and new technologies for an underwater high energy neutrino km$^3$-scale detector in the Mediterranean Sea. In this framework the collaboration deployed and successfully operated for about two years, starting form January 2005, an experimental apparatus for on-line monitoring of deep-sea noise. The station was equipped with 4 hydrophones and it is operational in the range 30 Hz - 43 kHz. This inte",
+      "full_text": "The NEMO (NEutrino Mediterranean Observatory) Collaboration installed, 25 km E offshore the port of Catania (Sicily) at 2000 m depth, an underwater laboratory to perform long-term tests of prototypes and new technologies for an underwater high energy neutrino km$^3$-scale detector in the Mediterranean Sea. In this framework the collaboration deployed and successfully operated for about two years, starting form January 2005, an experimental apparatus for on-line monitoring of deep-sea noise. The station was equipped with 4 hydrophones and it is operational in the range 30 Hz - 43 kHz. This interval of frequencies matches the range suitable for the proposed acoustic detection technique of high energy neutrinos. Hydrophone signals were digitized underwater at 96 kHz sampling frequency and 24 bits resolution. A custom software was developed to record data on high resolution 4-channels digital audio file. This paper deals with the data analysis procedure and first results on the determination of sea noise sound pressure density curves. The stored data library, consisting of more than 2000 hours of recordings, is a unique tool to model underwater acoustic noise at large depth, to characterise its variations as a function of environmental parameters, biological sources and human activities (ship traffic, ...), and to determine the presence of cetaceans in the area.",
+      "url": "https://arxiv.org/abs/0804.2913v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "The NEMO Collaboration",
+        "L. Cosentino",
+        "M. Favetta",
+        "G. Larosa",
+        "G. Pavan",
+        "D. J. Romeo",
+        "S. Privitera",
+        "F. Speziale"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-04-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0804.2913v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Correlation of the L-mode density limit with edge collisionality",
+      "snippet": "The \"density limit\" is one of the fundamental bounds on tokamak operating space, and is commonly estimated via the empirical Greenwald scaling. This limit has garnered renewed interest in recent years as it has become clear that ITER and many tokamak pilot plant concepts must operate near or above the Greenwald limit to achieve their objectives. Evidence has also grown that the Greenwald scaling - in its remarkable simplicity - may not capture the full complexity of the density limit. In this study, we assemble a multi-machine database to quantify the effectiveness of the Greenwald limit as a ",
+      "full_text": "The \"density limit\" is one of the fundamental bounds on tokamak operating space, and is commonly estimated via the empirical Greenwald scaling. This limit has garnered renewed interest in recent years as it has become clear that ITER and many tokamak pilot plant concepts must operate near or above the Greenwald limit to achieve their objectives. Evidence has also grown that the Greenwald scaling - in its remarkable simplicity - may not capture the full complexity of the density limit. In this study, we assemble a multi-machine database to quantify the effectiveness of the Greenwald limit as a predictor of the L-mode density limit and compare it with data-driven approaches. We find that a boundary in the plasma edge involving dimensionless collisionality and pressure, $ν_{*\\rm, edge}^{\\rm limit} = 3.5 β_{T,{\\rm edge}}^{-0.40}$, achieves significantly higher accuracy (false positive rate of 2.3% at a true positive rate of 95%) of predicting density limit disruptions than the Greenwald limit (false positive rate of 13.4% at a true positive rate of 95%) across a multi-machine dataset including metal- and carbon-wall tokamaks (AUG, C-Mod, DIII-D, and TCV). This two-parameter boundary succeeds at predicting L-mode density limits by robustly identifying the radiative state preceding the terminal MHD instability. This boundary can be applied for density limit avoidance in current devices and in ITER, where it can be measured and responded to in real time.",
+      "url": "https://arxiv.org/abs/2406.18442v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew Maris",
+        "Cristina Rea",
+        "Alessandro Pau",
+        "Wenhui Hu",
+        "Bingjia Xiao",
+        "Robert Granetz",
+        "Earl Marmar",
+        "the EUROfusion Tokamak Exploitation team",
+        "the Alcator C-Mod team",
+        "the ASDEX Upgrade team",
+        "the DIII-D team",
+        "the EAST team",
+        "the TCV team"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-06-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2406.18442v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Allies of Atargatis: A VR Game for Healing the Eastern Mediterranean Sea and the Self",
+      "snippet": "\"Allies of Atargatis\" is a meditative, posthumanist Virtual Reality game about working collaboratively across borders to heal the Eastern Mediterranean Sea from the effects of adverse environmental impacts. The game suggests a relationship between self care and healing the sea. The breath-driven interface design, soothing environment, and game mechanics facilitate deep relaxation, a sense of safety, and mind-body awareness. This game is for anyone interested in marine ecology or mind-body wellness, but the main audiences motivating this project are: pre-teens in the Eastern Mediterranean regio",
+      "full_text": "\"Allies of Atargatis\" is a meditative, posthumanist Virtual Reality game about working collaboratively across borders to heal the Eastern Mediterranean Sea from the effects of adverse environmental impacts. The game suggests a relationship between self care and healing the sea. The breath-driven interface design, soothing environment, and game mechanics facilitate deep relaxation, a sense of safety, and mind-body awareness. This game is for anyone interested in marine ecology or mind-body wellness, but the main audiences motivating this project are: pre-teens in the Eastern Mediterranean region suffering from anxiety born of war, terrorism, and refugee displacement; youth visitors to Eastern Mediterranean aquariums; and--in consultation with a pediatric trauma surgeon at University of Pittsburgh Medical Center--youth who need soothing before and after surgery. The game concept is inspired by the work of the Arava Institute for Environmental Studies, which brings Palestinian, Israeli, and Jordanian students together to solve environmental problems.",
+      "url": "https://arxiv.org/abs/2611.35823v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Casondra Sobieralski",
+        "Hector Fan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-26",
+      "doi": "10.1007/978-3-032-46125-4_20",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.35823v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
+      "snippet": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical",
+      "full_text": "Phosphorus (P) is considered to be one of the key elements for life, making it an important element to look for in the abundance analysis of spectra of stellar systems. Yet, there exists only a handful of spectroscopic studies to estimate the P abundances and investigate its trend across a range of metallicities. We have observed full HK band spectra at a spectral resolving power of R=45,000 with IGRINS instrument. Abundances are determined using SME in combination with 1D MARCS stellar atmosphere models. The investigated sample of stars have reliable stellar parameters estimated using optical FIES spectra (GILD; Jönsson et al. in prep.). In order to determine the P abundances from the 16482.92 Angstrom P line, we take special care of the CO($ν=7-4$) blend. We determine the C, N, O abundances from atomic carbon and a range of non-blended molecular lines (CO, CN, OH) which are aplenty in the H band region of K giant stars, assuring an appropriate modelling of the blending CO($ν=7-4$) line. We present [P/Fe] vs [Fe/H] trend for 38 K giant stars in the metallicity range of -1.2 dex $<$ [Fe/H] $<$ 0.4 dex. We find that our trend matches well with the compiled literature sample of prominently dwarf stars and limited number of giant stars. Our trend is found to be higher by $\\sim$ 0.05 - 0.1 dex compared to the theoretical chemical evolution trend in Cescutti et al. 2012 resulting from core collapse supernova (type II) of massive stars with the P yields from Kobayashi et al. (2006) arbitrarily increased by a factor of 2.75. Thus the enhancement factor might need to be $\\sim$ 0.05 - 0.1 dex higher to match our trend. We also find an empirically determined primary behaviour for phosphorus. Furthermore, the phosphorus abundance is found to be elevated by $\\sim$ 0.6 - 0.9 dex in two metal poor s-enriched stars compared to the theoretical chemical evolution trend.",
+      "url": "https://arxiv.org/abs/2210.04940v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "G. Nandakumar",
+        "N. Ryde",
+        "M. Montelius",
+        "B. Thorsbro",
+        "H. Jönsson",
+        "G. Mace",
+        "Lund Observatory",
+        "Department of Astronomy",
+        "Theoretical Physics",
+        "Lund University",
+        "Box 43",
+        "SE-221 00 Lund",
+        "Sweden",
+        "Kapteyn Astronomical Institute",
+        "University of Groningen",
+        "Landleven 12",
+        "NL-9747 AD Groningen",
+        "the Netherlands",
+        "Department of Astronomy",
+        "School of Science",
+        "The University of Tokyo",
+        "7-3-1 Hongo",
+        "Bunkyo-ku",
+        "Tokyo 113-0033",
+        "Japan",
+        "Materials Science",
+        "Applied Mathematics",
+        "Malmö University",
+        "SE-205 06 Malmö",
+        "Sweden",
+        "Department of Astronomy",
+        "McDonald Observatory",
+        "The University of Texas",
+        "Austin",
+        "TX 78712",
+        "USA"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-10",
+      "doi": "10.1051/0004-6361/202244724",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.04940v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP",
+      "snippet": "Electroweak measurements performed with data taken at the electron-positron collider LEP at CERN from 1995 to 2000 are reported. The combined data set considered in this report corresponds to a total luminosity of about 3 fb$^{-1}$ collected by the four LEP experiments ALEPH, DELPHI, L3 and OPAL, at centre-of-mass energies ranging from 130 GeV to 209 GeV. Combining the published results of the four LEP experiments, the measurements include total and differential cross-sections in photon-pair, fermion-pair and four-fermion production, the latter resulting from both double-resonant WW and ZZ pro",
+      "full_text": "Electroweak measurements performed with data taken at the electron-positron collider LEP at CERN from 1995 to 2000 are reported. The combined data set considered in this report corresponds to a total luminosity of about 3 fb$^{-1}$ collected by the four LEP experiments ALEPH, DELPHI, L3 and OPAL, at centre-of-mass energies ranging from 130 GeV to 209 GeV. Combining the published results of the four LEP experiments, the measurements include total and differential cross-sections in photon-pair, fermion-pair and four-fermion production, the latter resulting from both double-resonant WW and ZZ production as well as singly resonant production. Total and differential cross-sections are measured precisely, providing a stringent test of the Standard Model at centre-of-mass energies never explored before in electron-positron collisions. Final-state interaction effects in four-fermion production, such as those arising from colour reconnection and Bose-Einstein correlations between the two W decay systems arising in WW production, are searched for and upper limits on the strength of possible effects are obtained. The data are used to determine fundamental properties of the W boson and the electroweak theory. Among others, the mass and width of the W boson, $M_W$ and $Γ_W$, the branching fraction of W decays to hadrons, $B(W\\to\\mathrm{had})$, and the trilinear gauge-boson self-couplings $g^Z_1$, $κ_γ$ and $λ_γ$ are determined to be: M_W = 80.376 \\pm 0.033 ~GeV Γ_W = 2.195 \\pm 0.083 ~GeV B(W\\to\\mathrm{had}) = 67.41 \\pm 0.27 % g^Z_1 = 0.984 ^{+0.018}_{-0.020} κ_γ= 0.982 \\pm 0.042 λ_γ= -0.022 \\pm 0.019",
+      "url": "https://arxiv.org/abs/1302.3415v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "The ALEPH Collaboration",
+        "The DELPHI Collaboration",
+        "The L3 Collaboration",
+        "The OPAL Collaboration",
+        "The LEP Electroweak Working Group"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-02-14",
+      "doi": "10.1016/j.physrep.2013.07.004",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1302.3415v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Raiders, Traders, and Sea Peoples in the Late Bronze Age and Beyond",
+      "snippet": "Raiders, Traders, and Sea Peoples in the Late Bronze Age and Beyond",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781666986242.ch03",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Black Ships and Sea Raiders",
+      "publication_date": "2017",
+      "doi": "10.5040/9781666986242.ch03",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mycenae, Aḫḫiyawa, and the Collapse of the Late Bronze Age Order",
+      "snippet": "Mycenae, Aḫḫiyawa, and the Collapse of the Late Bronze Age Order",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781666986242.ch04",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Black Ships and Sea Raiders",
+      "publication_date": "2017",
+      "doi": "10.5040/9781666986242.ch04",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Role of the Sea Peoples in the Bronze Industry of Palestine/Transjordan in the Late Bronze-Early Iron Age Transition",
+      "snippet": "The Role of the Sea Peoples in the Bronze Industry of Palestine/Transjordan in the Late Bronze-Early Iron Age Transition",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315788456-17",
+      "_adapter": "crossref",
+      "authors": [
+        "Jonathan N. Tubb"
+      ],
+      "venue": "Bronzeworking Centres of Western Asia c. 1000 - 539 B.C.",
+      "publication_date": "2021",
+      "doi": "10.4324/9781315788456-17",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "3.2 ka BP Megadrought and the Late Bronze Age Collapse",
+      "snippet": "<p>The collapse of Bronze Age civilizations in the Aegean, southwest Asia, and the eastern Mediterranean 3200 years ago remains a persistent riddle in Eastern Mediterranean archaeology, as both archaeologists and historians believe the event was violent, sudden, and culturally disruptive. In the first phase of this period, many cities between Pylos and Gaza were destroyed violently and often left unoccupied thereafter. The palace economy of the Aegean Region and Anatolia that characterized the Late Bronze Age was replaced by the isolated village cultures of the Dark Ages. Earthquakes, attacks ",
+      "full_text": "<p>The collapse of Bronze Age civilizations in the Aegean, southwest Asia, and the eastern Mediterranean 3200 years ago remains a persistent riddle in Eastern Mediterranean archaeology, as both archaeologists and historians believe the event was violent, sudden, and culturally disruptive. In the first phase of this period, many cities between Pylos and Gaza were destroyed violently and often left unoccupied thereafter. The palace economy of the Aegean Region and Anatolia that characterized the Late Bronze Age was replaced by the isolated village cultures of the Dark Ages. Earthquakes, attacks of the Sea Peoples, and socio-political unrest are among the most frequently suggested causes for this phenomenon. However, while climate change has long been considered a potential prime factor in this crisis, only recent studies have pinpointed the megadrought behind the collapse. An abrupt climate shift seems to have caused, or hastened, the fall of the Late Bronze Age world by sparking political and economic turmoil, migrations, and famines. The entirety of the megadrought’s effects terminated the Late Bronze Age in the eastern Mediterranean.</p>",
+      "url": "https://doi.org/10.1093/oso/9780199329199.003.0005",
+      "_adapter": "crossref",
+      "authors": [
+        "David Kaniewski",
+        "Elise Van Campo"
+      ],
+      "venue": "Oxford Scholarship Online",
+      "publication_date": "2017",
+      "doi": "10.1093/oso/9780199329199.003.0005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
+      "snippet": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional en",
+      "full_text": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional energy balance climate model. With the inclusion of this parameterization, our simulations demonstrated that F-dwarf planets require 29% more orbit-averaged flux to thaw out of global water ice cover compared with simulations that solely use a traditional pure water ice-albedo parameterization. When no eccentricity is assumed, and host stars are varied, F-dwarf planets with higher bond albedos relative to their M-dwarf planet counterparts require 30% more orbit-averaged flux to exit a water snowball state. Additionally, the intense heat experienced at periastron aids eccentric planets in exiting a snowball state with a smaller increase in instellation compared with planets on circular orbits; this enables eccentric planets to exhibit warmer conditions along a broad range of instellation. This study emphasizes the significance of incorporating an albedo parameterization for the formation of CO2 ice into climate models to accurately assess the habitability of eccentric planets, as we show that, even at moderate eccentricities, planets with Earth-like atmospheres can reach surface temperatures cold enough for the condensation of CO2 onto their surfaces, as can planets receiving low amounts of instellation on circular orbits.",
+      "url": "https://arxiv.org/abs/2501.11667v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vidya Venkatesan",
+        "Aomawa L. Shields",
+        "Russell Deitrick",
+        "Eric T. Wolf",
+        "Andrew Rushby",
+        "Department of Physics",
+        "Astronomy",
+        "University of California",
+        "Irvine",
+        "California",
+        "USA",
+        "School of Earth",
+        "Ocean Sciences",
+        "University of Victoria",
+        "Victoria",
+        "Canada",
+        "Laboratory for Atmospheric",
+        "Space Physics",
+        "University of Colorado Boulder",
+        "Boulder",
+        "Colorado",
+        "USA",
+        "Sellers Exoplanet Environment Collaboration",
+        "NASA Goddard Space Flight Center",
+        "Greenbelt",
+        "Maryland",
+        "USA",
+        "Blue Marble Space Institute of Science",
+        "Seattle",
+        "Washington",
+        "USA",
+        "Department of Earth",
+        "Planetary Sciences",
+        "Birkbeck University of London",
+        "London",
+        "United Kingdom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-20",
+      "doi": "10.1089/ast.2023.0103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.11667v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ancient bronze disks, decorations and calendars",
+      "snippet": "Recently, it was published that some ancient bronze disks could had been calendars, that is, that their decorations had this function. Here I am discussing an example, the disk of the Trundholm Sun Chariot, proposing a new interpretation of it, giving a calendar of 360 days. Some geometric diagrams concerning the decoration layout are also proposed.",
+      "full_text": "Recently, it was published that some ancient bronze disks could had been calendars, that is, that their decorations had this function. Here I am discussing an example, the disk of the Trundholm Sun Chariot, proposing a new interpretation of it, giving a calendar of 360 days. Some geometric diagrams concerning the decoration layout are also proposed.",
+      "url": "https://arxiv.org/abs/1203.2512v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Amelia Carolina Sparavigna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-03-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1203.2512v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
+      "snippet": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We foun",
+      "full_text": "Solar radio type II bursts serve as early indicators of incoming geo-effective space weather events such as coronal mass ejections (CMEs). In order to investigate the origin of high-frequency type II bursts (HF type II bursts), we have identified 51 of them (among 180 type II bursts from SWPC reports) that are observed by ground-based Compound Astronomical Low-cost Low-frequency Instrument for Spectroscopy and Transportable Observatory (CALLISTO) spectrometers and whose upper-frequency cutoff (of either fundamental or harmonic emission) lies in between 150 MHz-450 MHz during 2010-2019. We found that 60% of HF type II bursts, whose upper-frequency cutoff $\\geq$ 300 MHz originate from the western longitudes. Further, our study finds a good correlation $\\sim $ 0.73 between the average shock speed derived from the radio dynamic spectra and the corresponding speed from CME data. Also, we found that analyzed HF type II bursts are associated with wide and fast CMEs located near the solar disk. In addition, we have analyzed the spatio-temporal characteristics of two of these high-frequency type II bursts and compared the derived from radio observations with those derived from multi-spacecraft CME observations from SOHO/LASCO and STEREO coronagraphs.",
+      "url": "https://arxiv.org/abs/2106.09310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. C. Umuhire",
+        "J. Uwamahoro",
+        "K. Sasikumar Raja",
+        "A. Kumar",
+        "C. Monstein",
+        "University of Rwanda",
+        "College of Science",
+        "Technology",
+        "Kigali",
+        "Rwanda",
+        "University of Rwanda",
+        "College of Education",
+        "Rwanda",
+        "Indian Institute of Astrophysics",
+        "II Block",
+        "Koramangala",
+        "Bengaluru - 560 034",
+        "India",
+        "Department of Physics",
+        "University of Helsinki",
+        "P. O. Box 64",
+        "FI-00014 Helsinki",
+        "Finland",
+        "Istituto Ricerche Solari",
+        "Universit della Svizzera italiana",
+        "CH-6605 Locarno-Monti",
+        "Switzerland"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-17",
+      "doi": "10.1016/j.asr.2021.06.029",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.09310v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
+      "snippet": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our",
+      "full_text": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our measurements with the predictions of the GRAZING-F, di-nuclear systems (DNS) and improved quantum molecular dynamics (ImQMD) models. For the observed isotopes of the elements Au, Hg, Tl, Pb and Bi, the measured values of the MNT cross sections are orders of magnitude larger than the predicted values. Furthermore, the various models predict the formation of nuclides near the N=126 shell, which are not observed.",
+      "url": "https://arxiv.org/abs/2007.07837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. V. Desai",
+        "A. Pica",
+        "W. Loveland",
+        "J. S. Barrett",
+        "Department of Chemistry",
+        "Oregon State University",
+        "Corvallis",
+        "Oregon 97331 USA",
+        "E. A. McCutchan",
+        "National Nuclear Data Center",
+        "Brookhaven National Laboratory",
+        "Upton",
+        "New York 11973",
+        "USA",
+        "S. Zhu",
+        "M. P. Carpenter",
+        "J. P. Greene",
+        "T. Lauritsen",
+        "Physics Division",
+        "Argonne National Laboratory",
+        "Argonne",
+        "Illinois 60439 USA",
+        "R. V. F. Janssens",
+        "Department of Physics",
+        "Astronomy",
+        "University of North Carolina at Chapel Hill",
+        "Chapel Hill",
+        "North Carolina 27599 USA",
+        "Triangle Universities Nuclear Laboratory",
+        "Duke University",
+        "Durham",
+        "North Carolina 27708 USA",
+        "B. M. S. Amro",
+        "Dept. of Physics",
+        "University of Massachusetts Lowell",
+        "Lowell MA 01854 USA",
+        "W. B. Walters",
+        "Dept. of Chemistry",
+        "University of Maryland",
+        "College Park",
+        "MD"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-13",
+      "doi": "10.1103/PhysRevC.101.034612",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.07837v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:21:14+0100"
+}

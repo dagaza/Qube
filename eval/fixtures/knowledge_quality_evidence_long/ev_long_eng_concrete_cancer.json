@@ -1,0 +1,1824 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_eng_concrete_cancer",
+  "path": "scientific_evidence",
+  "category": "engineering",
+  "description": "",
+  "query_raw": "@[tool:evidence] What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning?",
+  "query_clean": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning?",
+  "retrieval_query": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning?",
+  "standalone_question": "Causes and durable repairs of concrete deterioration in bridges and dams",
+  "gold_subject": "concrete deterioration in old structures",
+  "gold_facet": "causes and durable repairs",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:04:38+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "cdc": 3,
+    "clinicaltrials_gov": 3,
+    "openfda": 3,
+    "openalex": 3,
+    "ietf_rfc": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "cdc": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "clinicaltrials_gov": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "openfda": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "openalex": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "ietf_rfc": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "europe_pmc": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "crossref": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning",
+      "arxiv": "What causes concrete cancer in old bridges, and which repair approaches have been proven to stop it returning"
+    },
+    "standalone": {
+      "openalex": "Causes and durable repairs of concrete deterioration in bridges and dams",
+      "ietf_rfc": "Causes and durable repairs of concrete deterioration in bridges and dams",
+      "crossref": "Causes and durable repairs of concrete deterioration in bridges and dams",
+      "arxiv": "Causes and durable repairs of concrete deterioration in bridges and dams"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 980.2,
+      "cdc": 1517.7,
+      "clinicaltrials_gov": 256.5,
+      "openfda": 1111.7,
+      "openalex": 840.3,
+      "europe_pmc": 475.7,
+      "crossref": 8732.8,
+      "arxiv": 2267.9,
+      "ietf_rfc": 1137.2
+    },
+    "standalone": {
+      "openalex": 825.0,
+      "crossref": 15909.5,
+      "arxiv": 711.2,
+      "ietf_rfc": 424.0
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "nice",
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "standalone": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ]
+  },
+  "gold_route_discipline": "engineering",
+  "candidates": [
+    {
+      "title": "The use of support groups in the treatment of cancer : an interactional approach",
+      "snippet": "This study addresses the importance of studies of human psychoneuroimmunology in understanding the role of psychological factors in cancer. Research trends in psychosocial aspects of cancer are reviewed, exploring the role of distress and the support group as an intervention which potentially reduces distress through enhancing interpersonal relationships, emotional adjustment and communication with health professionals, in these ways helping the patient to cope with the symptoms of treatment. In South Africa, most hospitals which treat cancer patients medically do not simultaneously have suppo",
+      "full_text": "This study addresses the importance of studies of human psychoneuroimmunology in understanding the role of psychological factors in cancer. Research trends in psychosocial aspects of cancer are reviewed, exploring the role of distress and the support group as an intervention which potentially reduces distress through enhancing interpersonal relationships, emotional adjustment and communication with health professionals, in these ways helping the patient to cope with the symptoms of treatment. In South Africa, most hospitals which treat cancer patients medically do not simultaneously have support groups for the newly diagnosed patient to join in order to discuss immediate fears and acquire more knowledge about their particular disease. Following an experimental cancer support group involving patients who had recently undergone a bone marrow transplant (some considerable time after their first cancer diagnosis) in Cape Town's Groote Schuur Hospital, the researcher, as one of the participants in the fortnightly meetings convened to dicuss psychosocial issues related to each patient's experience of the cancer and transplant process, transferred the themes, concepts and questions that arose in that scenario, to a cancer clinic in Pretoria where recently diagnosed patients were asked to volunteer to participate in such a group. It was felt that these patients would derive some benefit early in their treatment programme. Psychosocial concerns are left to the individual patient to seek therapy should it be required. Presently, it is reported in the body of knowledge about cancer, that interventions aimed at alleviating the psychosocial distress of cancer patients highlight hypnosis, guided imagery and relaxation therapy. It is contended that a more appropriate intervention for the majority of people with cancer in South Africa would entail a fellow-patient support group meeting on a regular basis.",
+      "url": "https://openalex.org/W1556299256",
+      "_adapter": "openalex",
+      "authors": [
+        "Nicholas Challis"
+      ],
+      "venue": "Unisa Institutional Repository (University of South Africa)",
+      "publication_date": "1998",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "cancer support groups",
+        "psychosocial distress",
+        "cancer patients",
+        "psychoneuroimmunology",
+        "bone marrow transplantation",
+        "newly diagnosed cancer",
+        "peer support",
+        "interpersonal relationships",
+        "emotional adjustment",
+        "health worker communication",
+        "South Africa",
+        "Cancer survivorship and care",
+        "Palliative and Oncologic Care",
+        "Family Support in Illness"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Immunity and Regeneration as a Repair–Defense Regime: Macrophage Switching, Fibroblast Building, Stop Signaling and Chronic Inflammation in a Coupled Living Organism",
+      "snippet": "This conceptual preprint proposes an OUXSPACE repair–defense framework for understanding immunity, inflammation, wound healing, fibrosis and regeneration-like repair as coupled living regimes rather than isolated processes. The paper approaches immunity not only as defense against danger, but as a coordinated regime that recognizes tissue damage, opens alarm, supports inflammatory cleaning, enables macrophage switching, guides fibroblast–matrix building, requires stop/resolution signaling and aims toward functional local–systemic reintegration. The framework integrates established biology from",
+      "full_text": "This conceptual preprint proposes an OUXSPACE repair–defense framework for understanding immunity, inflammation, wound healing, fibrosis and regeneration-like repair as coupled living regimes rather than isolated processes. The paper approaches immunity not only as defense against danger, but as a coordinated regime that recognizes tissue damage, opens alarm, supports inflammatory cleaning, enables macrophage switching, guides fibroblast–matrix building, requires stop/resolution signaling and aims toward functional local–systemic reintegration. The framework integrates established biology from wound healing, inflammatory resolution, macrophage plasticity, fibroblast activity, extracellular matrix remodeling, mechanotransduction, systemic context and repair measurement into a single operational map centered on timing, switch, address, stop and functional return. Chronic inflammation is interpreted as unfinished alarm; fibrosis as unfinished building; and regeneration-like repair as higher-fidelity repair that remains dependent on address, boundary, stop and integration. This is a conceptual and research-oriented preprint, not medical advice, not a clinical protocol and not a regenerative therapy. Severe wounds, infections, burns, diabetic ulcers, vascular wounds, autoimmune disease, cancer and non-healing tissue conditions require qualified medical evaluation and appropriate care. The purpose of the work is to offer an integrative language and a set of testable questions for future research on repair trajectories, inflammatory resolution, fibrosis risk and functional return.",
+      "url": "https://openalex.org/W7167906999",
+      "_adapter": "openalex",
+      "authors": [
+        "Alexandar Balevsky",
+        "Krasimira Ivanova"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.21302187",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "immunity",
+        "tissue regeneration",
+        "wound healing",
+        "chronic inflammation",
+        "fibrosis",
+        "macrophage plasticity",
+        "fibroblasts",
+        "extracellular matrix remodeling",
+        "mechanotransduction",
+        "inflammation resolution",
+        "Wound Healing and Treatments",
+        "Liver physiology and pathology",
+        "Cardiac Fibrosis and Remodeling"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Environmental Repair in the Energy Transition",
+      "snippet": "Environmental Repair in the Energy Transition",
+      "full_text": null,
+      "url": "https://openalex.org/W7167500305",
+      "_adapter": "openalex",
+      "authors": [
+        "Martin Lockman"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5087880",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "energy transition",
+        "land reclamation",
+        "mine reclamation",
+        "orphaned wells",
+        "groundwater contamination",
+        "environmental law reform",
+        "regulatory enforcement",
+        "Energy Law and Policy",
+        "Environmental law and policy",
+        "Regulation and Compliance Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Biopiracy in Queensland: A broken record that needs repair",
+      "snippet": "Given that repeated calls for reform of access and benefit sharing laws have produced minimal success, perhaps it is time for Australia to stop playing a broken record and look for solutions outside of legislation and bureaucracy.",
+      "full_text": "Given that repeated calls for reform of access and benefit sharing laws have produced minimal success, perhaps it is time for Australia to stop playing a broken record and look for solutions outside of legislation and bureaucracy.",
+      "url": "https://openalex.org/W2766670094",
+      "_adapter": "openalex",
+      "authors": [
+        "Jocelyn Bosse"
+      ],
+      "venue": "Research Portal (Queen's University Belfast)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "biopiracy",
+        "access and benefit sharing",
+        "genetic resources",
+        "traditional knowledge",
+        "Queensland",
+        "legal reform",
+        "International Maritime Law Issues",
+        "Intellectual Property Law",
+        "Indigenous Peoples' Rights and Law"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Esophageal Cancer and Beyond",
+      "snippet": "Human life relies on two basic supplies from nature: oxygen and food. Oxygen can be utilized directly, but food has to go through a process of digestion to become usable nutrients. The esophagus represents the beginning of this long journey. Because of its critical location, esophageal cancer is one of the deadliest malignancies in the world, and furthermore its incidence has been rising steadily year after year while other cancers are declining. It is predicted that by the year 2035 the esophageal cancer population will increase by 77.4% and become one of top global concerns. This book covers",
+      "full_text": "Human life relies on two basic supplies from nature: oxygen and food. Oxygen can be utilized directly, but food has to go through a process of digestion to become usable nutrients. The esophagus represents the beginning of this long journey. Because of its critical location, esophageal cancer is one of the deadliest malignancies in the world, and furthermore its incidence has been rising steadily year after year while other cancers are declining. It is predicted that by the year 2035 the esophageal cancer population will increase by 77.4% and become one of top global concerns. This book covers many aspects of esophageal cancer, through which we hope to raise the awareness of professionals as well as non-professionals about this disease.",
+      "url": "https://openalex.org/W2899847267",
+      "_adapter": "openalex",
+      "authors": [
+        "Jianyuan Chai"
+      ],
+      "venue": "InTech eBooks",
+      "publication_date": "2018",
+      "doi": "10.5772/intechopen.73883",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "esophageal cancer",
+        "cancer incidence",
+        "global cancer burden",
+        "esophagus",
+        "digestion",
+        "cancer awareness",
+        "Esophageal Cancer Research and Treatment",
+        "Esophageal and GI Pathology",
+        "Gastric Cancer Management and Outcomes"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Repair, protection and regeneration of spinal cord injury",
+      "snippet": "dimensional microelectronic stent used in axon regeneration after spinal cord injury 1955 Macrophage polarization and spinal cord injury repair 1957 Inhibiting the RhoA signaling pathway promotes regeneration of axons and myelin sheath 1958 Microsurgical lysis of spinal cord nerve roots for the treatment of spinal cord injury 1959 Local manipulation of the growth cone cytoskeleton: new strategies to promote axon regeneration 1961 Interaction of miR-21 and TGF-β/SMADs signaling pathway affects the formation of fibrotic scars after spinal cord injury 1962 Elucidating the molecular mechanisms of ",
+      "full_text": "dimensional microelectronic stent used in axon regeneration after spinal cord injury 1955 Macrophage polarization and spinal cord injury repair 1957 Inhibiting the RhoA signaling pathway promotes regeneration of axons and myelin sheath 1958 Microsurgical lysis of spinal cord nerve roots for the treatment of spinal cord injury 1959 Local manipulation of the growth cone cytoskeleton: new strategies to promote axon regeneration 1961 Interaction of miR-21 and TGF-β/SMADs signaling pathway affects the formation of fibrotic scars after spinal cord injury 1962 Elucidating the molecular mechanisms of CSPG-mediated axon growth inhibition through phosphoproteomics analysis 1963 The repair of spinal cord injury with multifunctional, three-dimensional, electroactive scaffolds 1964 A strategy for treating spinal cord injury: targeting the variation of immune cells in the local microenvironment 1965 Epidemiological data is critical for decreasing the incidence of spinal cord injury 1966 The importance of olfactory ensheathing cells for spinal cord injury 1967 Optogenetics: a new method to repair urination dysfunction after spinal cord injury?1968 Effects of zinc on the recovery of neurological function after spinal cord injury 1969 Durotomy and dural grafting to treat lower cervical spine injuries with extensive spinal cord edema 1971 Reconstruction of artificial micturition reflex arc for neurogenic bladder after spinal nerve injury 1972 Old drugs, new tricks: the strategy for new drug development in spinal cord",
+      "url": "https://openalex.org/W2258165703",
+      "_adapter": "openalex",
+      "authors": [
+        "Xiaojian Cao",
+        "Shiqing Feng",
+        "Changfeng Fu",
+        "Kai Gao",
+        "Jiasong Guo",
+        "Xiaodong Guo",
+        "Xijing He",
+        "Ziwei Huang",
+        "Zhonghai Li",
+        "Ling Liu",
+        "Ronghan Liu",
+        "He‐Zuo Lü",
+        "Xifan Mei",
+        "Bin Ning",
+        "Guangzhi Ning",
+        "Changhui Qian",
+        "Jie Qin",
+        "Yanzhen Qu",
+        "Saijilafu",
+        "Bo Shi",
+        "Tao Sui",
+        "Tiansheng Sun",
+        "Jian Wang",
+        "Jing-kun Wen",
+        "Jian Xiao",
+        "Bin Xu",
+        "Haidong Xu",
+        "Panpan Yu",
+        "Zhicheng Zhang",
+        "Yong Zhou",
+        "Yulong Zhou"
+      ],
+      "venue": "Neural Regeneration Research",
+      "publication_date": "2015",
+      "doi": "10.4103/1673-5374.172314",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "spinal cord injury",
+        "axon regeneration",
+        "macrophage polarization",
+        "RhoA signaling",
+        "miR-21",
+        "TGF-β/Smad signaling",
+        "chondroitin sulfate proteoglycans",
+        "electroactive scaffolds",
+        "olfactory ensheathing cells",
+        "optogenetics",
+        "neurogenic bladder",
+        "zinc",
+        "spinal cord edema",
+        "drug development",
+        "Spinal Cord Injury Research",
+        "Nerve injury and regeneration"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Physical Activity in Older Adults: Influences and Intervention Strategies using an Integrative Theory-based Approach",
+      "snippet": "Population ageing presents a challenge for individuals and health systems globally. While physical activity (PA) has been associated with a range of health benefits, including reducing the risk of age-related illness and disability, older adults are a group at risk for physical inactivity. The significance of this research program is in focusing on the multiple social-cognitive factors influencing PA in older adults specifically. Literature to date has tended to focus on conscious, reflective decision-making processes impacting PA. However, PA is also influenced by non-conscious, automatic pro",
+      "full_text": "Population ageing presents a challenge for individuals and health systems globally. While physical activity (PA) has been associated with a range of health benefits, including reducing the risk of age-related illness and disability, older adults are a group at risk for physical inactivity. The significance of this research program is in focusing on the multiple social-cognitive factors influencing PA in older adults specifically. Literature to date has tended to focus on conscious, reflective decision-making processes impacting PA. However, PA is also influenced by non-conscious, automatic processes. Furthermore, research applying multiple theoretical frameworks to understanding PA in older adults is limited. Currently, no comprehensive and theoretically integrative studies investigating PA in older adults have been conducted, which undermines efforts to facilitate PA in this population. Given that interventions aiming to promote PA in younger populations may not generalise to older individuals and that existing interventions targeting older adults produce only small effects, it is important to develop programs that are based on theory and that are also acceptable and feasible for older adults. Moreover, although the use of theory has been associated with intervention effectiveness, there is currently limited understanding of which behaviour change techniques (BCTs) are most appropriate to target specific theory-based constructs and for specific population groups. In addition, there is poor understanding of the best strategies to implement such techniques so that they are most useful for older adults",
+      "url": "https://openalex.org/W2785256420",
+      "_adapter": "openalex",
+      "authors": [
+        "Urška Arnautovska"
+      ],
+      "venue": "Griffith Research Online",
+      "publication_date": "2017",
+      "doi": "10.25904/1912/1219",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "physical activity",
+        "older adults",
+        "physical inactivity",
+        "population aging",
+        "behaviour change techniques",
+        "theory-based intervention",
+        "automatic processes",
+        "socio-cognitive factors",
+        "theoretical integration",
+        "Physical Activity and Health",
+        "Behavioral Health and Interventions",
+        "Aging and Gerontology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "LINEAR AND NON-LINEAR FREQUENCY DOMAIN TECHNIQUES FOR PROCESSING IMPACT ECHO SIGNALS TO EVALUATE DISTRIBUTED DAMAGE IN CONCRETE.",
+      "snippet": "The condition evaluation of in-situ concrete with non-destructive testing is difficult at best. The concrete deterioration processes of alkali-silica reaction (ASR), delayed ettringite formation (DEF) and freeze-thaw cycles all produce distributed damage in the form of micro-cracking which results in loss of strength or stiffness. Presently, a suitable field applicable method for determining the degree of micro-cracking does not exist. The impact echo test is potentially the best candidate if improvements can be made in the signal processing techniques which are crucial for accurately interpre",
+      "full_text": "The condition evaluation of in-situ concrete with non-destructive testing is difficult at best. The concrete deterioration processes of alkali-silica reaction (ASR), delayed ettringite formation (DEF) and freeze-thaw cycles all produce distributed damage in the form of micro-cracking which results in loss of strength or stiffness. Presently, a suitable field applicable method for determining the degree of micro-cracking does not exist. The impact echo test is potentially the best candidate if improvements can be made in the signal processing techniques which are crucial for accurately interpreting the data retrieved from concrete with distributed damage. In this research, two batches of concrete specimens were prepared in accordance with standard procedures. A portion of each batch was subjected to either the Modified Duggan cycle or to Freeze Thaw cycles, both proven methods of inducing DEF and micro-cracking respectively. Curing techniques and materials were also chosen to accelerate distributed damage in the concrete specimens. In addition to the impact echo, a number of secondary tests were employed to monitor the progress of distributed damage in the concrete specimens. Previous research efforts utilizing the impact echo method have attempted to characterize damage in terms of P-wave attenuation or pulse velocity. This involves signal processing in the time domain. These are inherently linear dynamics methods whereas the development of micro-cracks in concrete, an inhomogeneous material, gives rise to non-linear dynamics. Non-linear approaches to signal processing in the frequency domain are proposed herein. One involves calculating the deviation of the peak of the response spectrum from the shape of an ideal Lorentzian function model. The other calculates the second order non-linear harmonic coefficient. The results showed that the potassium content, the curing methods and the Duggan and Freeze Thaw cycles had the desired effect of inducing distributed damage. The results of the signal processing of the impact echo data yielded more reasonable results for the specimens subjected to Freeze Thaw testing than for the specimens subjected to the Duggan Cycle. The results of the Freeze Thaw specimens suggest that the non-linear analysis of impact echo signals is capable of accurately quantifying distributed damage in concrete.",
+      "url": "https://openalex.org/W1542367429",
+      "_adapter": "openalex",
+      "authors": [
+        "Nicolas McMorris"
+      ],
+      "venue": "University Libraries (University of Maryland)",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "impact echo",
+        "distributed damage",
+        "concrete deterioration",
+        "microcracking",
+        "nonlinear signal processing",
+        "frequency domain analysis",
+        "alkali-silica reaction",
+        "delayed ettringite formation",
+        "freeze-thaw cycles",
+        "potassium content",
+        "curing methods",
+        "non-destructive testing",
+        "Ultrasonics and Acoustic Wave Propagation",
+        "Structural Engineering and Materials Analysis",
+        "Geophysical Methods and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "RFC2103 — Mobility Support for Nimrod :  Challenges and Solution Approaches",
+      "snippet": "RFC2103 (Informational): Mobility Support for Nimrod :  Challenges and Solution Approaches. We discuss the issue of mobility in Nimrod. While a mobility solution is not part of the Nimrod architecture, Nimrod does require that the solution have certain characteristics. We identify the requirements that Nimrod has of any solution for mobility support. We also classify and compare existing approaches for supporting mobility within an internetwork and discuss their advantages and disadvantages. This memo provides information for the Internet community. This memo does not specify an Internet stand",
+      "full_text": "Mobility Support for Nimrod :  Challenges and Solution Approaches. We discuss the issue of mobility in Nimrod. While a mobility solution is not part of the Nimrod architecture, Nimrod does require that the solution have certain characteristics. We identify the requirements that Nimrod has of any solution for mobility support. We also classify and compare existing approaches for supporting mobility within an internetwork and discuss their advantages and disadvantages. This memo provides information for the Internet community. This memo does not specify an Internet standard of any kind.",
+      "url": "https://www.rfc-editor.org/rfc/rfc2103.html",
+      "_adapter": "ietf_rfc",
+      "authors": [
+        "Internet Engineering Task Force"
+      ],
+      "venue": "IETF",
+      "publication_date": null,
+      "document_type": "standard_document",
+      "doc_name": "rfc2103",
+      "retrieval_method": "ietf_datatracker_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "ietf_rfc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Concrete Repair Durability",
+      "snippet": "The repairs of building structures are inevitable and indispensable. Repairs are used to restore or maintain the usability of existing facilities, often contributing to the extension of their expected service life, increasing the sustainability of building resources. Given that conservation rules are observed, repairs are also used to save monuments. The concept of repair durability brings to the foreground the durability of the repaired structure (after repair): what service life has been obtained/recovered as a result of the repair. Based on the available data (limited set), a generalised di",
+      "full_text": "The repairs of building structures are inevitable and indispensable. Repairs are used to restore or maintain the usability of existing facilities, often contributing to the extension of their expected service life, increasing the sustainability of building resources. Given that conservation rules are observed, repairs are also used to save monuments. The concept of repair durability brings to the foreground the durability of the repaired structure (after repair): what service life has been obtained/recovered as a result of the repair. Based on the available data (limited set), a generalised distribution function of repair durability was developed, with a disappointing course. This, however, applies (necessarily) to the past. Significant progress was shown to have been achieved in the theoretical and technical fundamentals of technical repair measures. In this situation, a prognostic distribution function was also designed for future repairs according to EN 1504. A rule of thumb called estimating concrete repair durability, CRD was proposed. The risk associated with estimating the durability of repairs was indicated. A reason for optimism is that proactive monitoring of the condition of the structure and, consequently, management of the repair strategy allows to reach the designed life of the structure.",
+      "url": "https://openalex.org/W3093040638",
+      "_adapter": "openalex",
+      "authors": [
+        "Lech Czarnecki",
+        "Robert Geryło",
+        "Krzysztof Kuczyński"
+      ],
+      "venue": "Materials",
+      "publication_date": "2020",
+      "doi": "10.3390/ma13204535",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "building repair",
+        "service life extension",
+        "risk assessment",
+        "structural monitoring",
+        "cultural heritage preservation",
+        "Concrete Corrosion and Durability",
+        "Civil and Structural Engineering Research",
+        "Structural Behavior of Reinforced Concrete"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Deterioration of Concrete in Hydraulic Structures due to Frost Action",
+      "snippet": "Climatic conditions during the winter in countries situated in the north can be considered severe. This is especially true for hydraulic structures, such as hydro power structures, dams, harbours, canals and some bridge foundations. Freezing of concrete in contact with unfrozen fresh water may have a considerable impact on the deterioration process of concrete. This paper presents results obtained in experimental investigations based on observations of superficial and internal damage to concrete in hydraulic structures in Sweden. It was shown that superficial damage at the waterline is caused ",
+      "full_text": "Climatic conditions during the winter in countries situated in the north can be considered severe. This is especially true for hydraulic structures, such as hydro power structures, dams, harbours, canals and some bridge foundations. Freezing of concrete in contact with unfrozen fresh water may have a considerable impact on the deterioration process of concrete. This paper presents results obtained in experimental investigations based on observations of superficial and internal damage to concrete in hydraulic structures in Sweden. It was shown that superficial damage at the waterline is caused by interactions between leaching, frost action and abrasion. Further, the results indicate that internal damage to some thin concrete dams has been due to formation of macroscopic ice lenses causing spalling of concrete. Knowledge about degradation mechanisms and how they interact is crucial in order to be able to perform durable repairs.",
+      "url": "https://openalex.org/W2247497936",
+      "_adapter": "openalex",
+      "authors": [
+        "Martin Rosenqvist",
+        "Katja Fridh",
+        "Manouchehr Hassanzadeh"
+      ],
+      "venue": "Lund University Publications (Lund University)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "concrete deterioration",
+        "frost action",
+        "hydraulic structures",
+        "concrete dams",
+        "ice lenses",
+        "concrete spalling",
+        "leaching",
+        "abrasion",
+        "concrete durability",
+        "concrete repair",
+        "Concrete Corrosion and Durability",
+        "Concrete Properties and Behavior",
+        "Concrete and Cement Materials Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Experimental Evaluation of the Durability of Concrete Repair Materials",
+      "snippet": "Concrete structures crack as they age due to deterioration phenomena such as carbonation, chloride attack, and freeze–thaw. Cracks may also occur due to corrosion of steel reinforcements, which can rapidly degrade the structural integrity. Therefore, this study uses strength and durability tests to examine the materials used to repair cracks in concrete; namely, epoxy, impregnant, and epoxy/impregnant. The results show that epoxy has the greatest strength; epoxy/impregnant is most effective for repairing carbonation damage; impregnant is most effective for repairing chloride damage; epoxy and ",
+      "full_text": "Concrete structures crack as they age due to deterioration phenomena such as carbonation, chloride attack, and freeze–thaw. Cracks may also occur due to corrosion of steel reinforcements, which can rapidly degrade the structural integrity. Therefore, this study uses strength and durability tests to examine the materials used to repair cracks in concrete; namely, epoxy, impregnant, and epoxy/impregnant. The results show that epoxy has the greatest strength; epoxy/impregnant is most effective for repairing carbonation damage; impregnant is most effective for repairing chloride damage; epoxy and epoxy/impregnant are most effective for repairing freeze–thaw damage, depending on environmental and physical factors, as well as the crack width. These results can be used to improve the quality of repairs and increase the safe operating life of structures.",
+      "url": "https://openalex.org/W3134732581",
+      "_adapter": "openalex",
+      "authors": [
+        "Tae-Kyun Kim",
+        "Jong-Sup Park"
+      ],
+      "venue": "Applied Sciences",
+      "publication_date": "2021",
+      "doi": "10.3390/app11052303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "concrete repair materials",
+        "durability",
+        "epoxy resin",
+        "impregnants",
+        "crack repair",
+        "chloride attack",
+        "frost damage",
+        "reinforcement corrosion",
+        "compressive strength",
+        "crack width",
+        "Concrete Corrosion and Durability",
+        "Structural Behavior of Reinforced Concrete",
+        "Civil and Structural Engineering Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Durability of concrete hydropower structures when repaired with concrete overlays",
+      "snippet": "Epoch General characteristics Concrete used until 1910 Un-reinforced concrete structures More cement in the upstream part than at the \"downstream\" side of the construction Plum rocks at the \"downstream\" side Concrete from the 20's Reinforced structures, smooth bars Relatively high w/c ratios, about 1.0 Signs of separation and settling can be found in these constructions Concrete from the 30's Concrete breakers were used Relative low w/c-ratios are being used, compared to 1920's The constructions are commonly water tight Concrete from the 40's E-cement 1 was used Rather large variation of the c",
+      "full_text": "Epoch General characteristics Concrete used until 1910 Un-reinforced concrete structures More cement in the upstream part than at the \"downstream\" side of the construction Plum rocks at the \"downstream\" side Concrete from the 20's Reinforced structures, smooth bars Relatively high w/c ratios, about 1.0 Signs of separation and settling can be found in these constructions Concrete from the 30's Concrete breakers were used Relative low w/c-ratios are being used, compared to 1920's The constructions are commonly water tight Concrete from the 40's E-cement 1 was used Rather large variation of the concrete's quality Concrete from the 50's to present time Structures constructed of materials with a good quality Experiences gained from the first 50 years of building No significant change has happed from the middle of the 20th centaury until now (2009) The production of low heat cement (LH) was finalized in the 70's",
+      "url": "https://openalex.org/W2891547102",
+      "_adapter": "openalex",
+      "authors": [
+        "Tomas Sandström"
+      ],
+      "venue": "DiVA (Luleå University of Technology)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "concrete durability",
+        "hydropower structures",
+        "concrete overlays",
+        "concrete repair",
+        "water-cement ratio",
+        "low-heat cement",
+        "reinforced concrete",
+        "concrete quality",
+        "water tightness",
+        "Concrete Corrosion and Durability",
+        "Civil and Structural Engineering Research",
+        "Concrete and Cement Materials Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "High performance fiber reinforced concrete – for repair in spillways of concrete dams",
+      "snippet": "Hydraulic structures like spillways, glacis, etc. undergoes abrasion-erosion due to impact & cavitation losses due to the flowing water action. To overcome the deterioration of the concrete in such structures, addition of fibers to the concrete can be viable solution as it is known to increase the structural integrity of the concrete.A comparative study of various engineering characteristics using high strength concrete by incorporating steel fibers and micro polypropylene fibers has been carried out.Water/binder ratio of 0.23 has been kept constant for the study. Dosage for steel fibers is ke",
+      "full_text": "Hydraulic structures like spillways, glacis, etc. undergoes abrasion-erosion due to impact & cavitation losses due to the flowing water action. To overcome the deterioration of the concrete in such structures, addition of fibers to the concrete can be viable solution as it is known to increase the structural integrity of the concrete.A comparative study of various engineering characteristics using high strength concrete by incorporating steel fibers and micro polypropylene fibers has been carried out.Water/binder ratio of 0.23 has been kept constant for the study. Dosage for steel fibers is kept as 1, 1.25 and 1.5% by volume while for polypropylene fibers were kept as 1, 2 & 3 kg/m3.Engineering properties such compressive strength, flexural strength, toughness, energy absorption, splitting tensile strength, drying shrinkage, abrasion resistance, and water and air permeability of high-performance concrete with & without fibers in its fresh & hardened state are investigated in this paper. Based on the study, the steel fibers with 1.5% dosage are found to be more effective in countering the abrasive and repetitive loading which can be more effective in the repairs of spillways and glacis of concrete dams.",
+      "url": "https://openalex.org/W3170737748",
+      "_adapter": "openalex",
+      "authors": [
+        "P N Ojha",
+        "Amit Trivedi",
+        "Brijesh Singh",
+        "Adarsh Kumar N S",
+        "Vikas Patel",
+        "RK Gupta"
+      ],
+      "venue": "Research on Engineering Structures and Materials",
+      "publication_date": "2021",
+      "doi": "10.17515/resm2021.252ma0128",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "high-performance fiber-reinforced concrete",
+        "steel fibers",
+        "polypropylene fibers",
+        "cavitation erosion",
+        "compressive strength",
+        "flexural strength",
+        "toughness",
+        "energy absorption",
+        "splitting tensile strength",
+        "drying shrinkage",
+        "water permeability",
+        "air permeability",
+        "abrasion resistance",
+        "fiber dosage",
+        "Innovative concrete reinforcement materials",
+        "Fire effects on concrete materials"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Expansions with different origins in a concrete dam with bridge over spillway",
+      "snippet": "Expansions with different origins in a concrete dam with bridge over spillway",
+      "full_text": null,
+      "url": "https://openalex.org/W2781885519",
+      "_adapter": "openalex",
+      "authors": [
+        "Ana Blanco",
+        "Sérgio Cavalaro",
+        "Ignacio Segura",
+        "Luís Segura-Castillo",
+        "A. Aguado"
+      ],
+      "venue": "Construction and Building Materials",
+      "publication_date": "2018",
+      "doi": "10.1016/j.conbuildmat.2017.12.161",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "concrete dams",
+        "expansive reactions",
+        "delayed ettringite formation",
+        "alkali-silica reaction",
+        "concrete deterioration",
+        "petrography",
+        "thermal modeling",
+        "mechanical model",
+        "long-term durability",
+        "Concrete and Cement Materials Research",
+        "Concrete Properties and Behavior",
+        "Concrete Corrosion and Durability"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A review of the repair of reinforced concrete beams",
+      "snippet": "This paper reviews works on repairing of deteriorated reinforced concrete beams. Every structural element should be designed for a particular type of loading as well as for adopting of different types of environment. However many civil structural elements, like reinforced concrete beams are often required to be repaired to restore the structural integrity and to protect the reinforcement from sever weathering condition. Recently repairing is gradually increasing with the increase of age of concrete structures. In some instances it may be more economical to accept the need for maintenance or re",
+      "full_text": "This paper reviews works on repairing of deteriorated reinforced concrete beams. Every structural element should be designed for a particular type of loading as well as for adopting of different types of environment. However many civil structural elements, like reinforced concrete beams are often required to be repaired to restore the structural integrity and to protect the reinforcement from sever weathering condition. Recently repairing is gradually increasing with the increase of age of concrete structures. In some instances it may be more economical to accept the need for maintenance or repair at suitable intervals than to attempt to build a structure that will be maintenance-free under severe conditions for a long period. Several types of materials and techniques are available for repairing of exiting deteriorated reinforced concrete beams. In this paper, causes of deterioration of concrete as well as repairing by using cement grout, mortar, concrete, sprayed concrete or shotcrete, epoxy, ferrocement with mortar, Fiber Reinforced Polymer (FRP) Sprayed Fiber Reinforced Polymer (SFRP) and the techniques of applying of these materials and also some resin based materials for bonding agent between interface of old concrete and newconcrete are reported. The advantages anddisadvantages ofthesematerials,causes ofdebondingbetweenconcretesubstrateandnewconcreteapplied on substrate and preventive measures are also discussed.",
+      "url": "https://openalex.org/W2101139875",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohd Zamin Jumaat",
+        "M.H. Kabir",
+        "M. Obaydullah"
+      ],
+      "venue": "The University of Malaya Research Repository (University of Malaya)",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "reinforced concrete beams",
+        "structural repair",
+        "concrete deterioration",
+        "cement grout",
+        "shotcrete",
+        "epoxy resin",
+        "ferrocement",
+        "fiber-reinforced polymer",
+        "resin bonding agents",
+        "debonding",
+        "reinforcement protection",
+        "Structural Behavior of Reinforced Concrete",
+        "Concrete Corrosion and Durability",
+        "Civil and Structural Engineering Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abrasive Effects Observed in Concrete Hydraulic Surfaces of Dams and Application of Repair Materials",
+      "snippet": "Abrasive Effects Observed in Concrete Hydraulic Surfaces of Dams and Application of Repair Materials",
+      "full_text": "Abrasive Effects Observed in Concrete Hydraulic Surfaces of Dams and Application of Repair Materials",
+      "url": "https://openalex.org/W1601860927",
+      "_adapter": "openalex",
+      "authors": [
+        "Jos Carlos Alves Galvo",
+        "Kleber Franke",
+        "Aline Christiane Morales Korm"
+      ],
+      "venue": "InTech eBooks",
+      "publication_date": "2012",
+      "doi": "10.5772/27964",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "abrasive wear",
+        "dams",
+        "concrete repair materials",
+        "concrete deterioration",
+        "Erosion and Abrasive Machining",
+        "Dam Engineering and Safety",
+        "Concrete and Cement Materials Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "snippet": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s11606-025-09516-4",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-10-01",
+      "doi": "10.1007/s11606-025-09516-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "40676363",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 58&lt;sup&gt;th&lt;/sup&gt; European Society of Human Genetics (ESHG) Conference: ePosters.",
+      "snippet": "Abstracts from the 58&lt;sup&gt;th&lt;/sup&gt; European Society of Human Genetics (ESHG) Conference: ePosters.",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/s41431-025-01934-6",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-01",
+      "doi": "10.1038/s41431-025-01934-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "41188416",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Special Collection: Abstracts from IUNS-ICN Paris 2025",
+      "snippet": "Special Collection: Abstracts from IUNS-ICN Paris 2025",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13439031",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-04",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts of the 7th World Parkinson Congress.",
+      "snippet": "Abstracts of the 7th World Parkinson Congress.",
+      "full_text": null,
+      "url": "https://doi.org/10.1177/1877718x261451755",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-22",
+      "doi": "10.1177/1877718x261451755",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42175618",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 58&lt;sup&gt;th&lt;/sup&gt; European Society of Human Genetics (ESHG) Conference: Hybrid Posters.",
+      "snippet": "Abstracts from the 58&lt;sup&gt;th&lt;/sup&gt; European Society of Human Genetics (ESHG) Conference: Hybrid Posters.",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/s41431-025-01935-5",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-01",
+      "doi": "10.1038/s41431-025-01935-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "41188417",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts of the 19th International Congress on Neuromuscular Diseases 7th – 11th July 2026",
+      "snippet": "Abstracts of the 19th International Congress on Neuromuscular Diseases 7th – 11th July 2026",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13434919",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-14",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Letter of Thanks for UEG Week 2026 Reviewers",
+      "snippet": "Letter of Thanks for UEG Week 2026 Reviewers",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13817277",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Posters",
+      "snippet": "Posters",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/12307969",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-07-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What causes old buildings to decay?",
+      "snippet": "What causes old buildings to decay?",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315781266-10",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Old House Care and Repair",
+      "publication_date": "2016",
+      "doi": "10.4324/9781315781266-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "'What being in rank-old nature should earlier have that breath been'",
+      "snippet": "'What being in rank-old nature should earlier have that breath been'",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/oseo/instance.00228633",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Poetical Works of Gerard Manley Hopkins",
+      "publication_date": "1990",
+      "doi": "10.1093/oseo/instance.00228633",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Mind-Brain Plasticity and Rehabilitation of Cognitive Functions: What Techniques Have Been Proven Effective?",
+      "snippet": "Mind-Brain Plasticity and Rehabilitation of Cognitive Functions: What Techniques Have Been Proven Effective?",
+      "full_text": null,
+      "url": "https://doi.org/10.3389/978-2-88945-187-6",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Frontiers Research Topics",
+      "publication_date": "2017",
+      "doi": "10.3389/978-2-88945-187-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "You Have Been Loyal Wah Kiu",
+      "snippet": "<p>\n                    The\n                    <italic>huaqiao</italic>\n                    are often seen as loyal to the Chinese motherland, but for many in the\n                    <italic>qiaoxiang</italic>\n                    loyalty had a narrower focus. Despite this, not everyone who moved between the Pearl River Delta and the Pacific Ports in the generations after 1849 had been “loyal\n                    <italic>wah kiu</italic>\n                    ” (\n                    <italic>huaqiao</italic>\n                    ), and it has not been the purpose of this study to argue they were. I",
+      "full_text": "<p>\n                    The\n                    <italic>huaqiao</italic>\n                    are often seen as loyal to the Chinese motherland, but for many in the\n                    <italic>qiaoxiang</italic>\n                    loyalty had a narrower focus. Despite this, not everyone who moved between the Pearl River Delta and the Pacific Ports in the generations after 1849 had been “loyal\n                    <italic>wah kiu</italic>\n                    ” (\n                    <italic>huaqiao</italic>\n                    ), and it has not been the purpose of this study to argue they were. It has been argued, however, that a concept such as “loyal\n                    <italic>wah kiu</italic>\n                    ” and the history of the movement of people from the Pearl River Delta over the period are best understood within the context of the\n                    <italic>qiaoxiang</italic>\n                    connections. It has also been argued that a nation-state perspective and the conceptions and assumptions that have been characterized as “border-guard views” have failed to understand the significance of the “loyal\n                    <italic>wah kiu</italic>\n                    ” and the role played by the\n                    <italic>qiaoxiang</italic>\n                    links. By interpreting the history of the overseas Chinese, the\n                    <italic>huaqiao</italic>\n                    , through the perspective of their places of origin, the\n                    <italic>qiaoxiang</italic>\n                    , it is hoped that a successful attempt has been made by this study to improve this understanding.\n                  </p>",
+      "url": "https://doi.org/10.5790/hongkong/9789888390533.003.0009",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael Williams"
+      ],
+      "venue": "Returning Home with Glory",
+      "publication_date": "2018",
+      "doi": "10.5790/hongkong/9789888390533.003.0009",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Historical Imagination and Counterfactual Approaches",
+      "snippet": "<p>This chapter cites the Carlos M. N. Eire's counterfactual history on the death of Jesus after escaping crucifixion, which reveals the important links between counterfactual history and imagination. The counterfactual detour allows one to disentangle the interrelationship between a nascent belief, a dogma, events, a religious institution and a geopolitical situation. It points out how the process may produce extravagances or useless fantasies, which may even be prejudicial to historical understanding. The chapter considers the imagination as a key element of historical analysis and not an en",
+      "full_text": "<p>This chapter cites the Carlos M. N. Eire's counterfactual history on the death of Jesus after escaping crucifixion, which reveals the important links between counterfactual history and imagination. The counterfactual detour allows one to disentangle the interrelationship between a nascent belief, a dogma, events, a religious institution and a geopolitical situation. It points out how the process may produce extravagances or useless fantasies, which may even be prejudicial to historical understanding. The chapter considers the imagination as a key element of historical analysis and not an enemy of the examination of the past. It explores the type of imagination proposed by counterfactual history, including what difficulties it poses and under what conditions it might be useful.</p>",
+      "url": "https://doi.org/10.12987/yale/9780300227543.003.0006",
+      "_adapter": "crossref",
+      "authors": [
+        "Quentin Deluermoz",
+        "Pierre Singaravélou"
+      ],
+      "venue": "A Past of Possibilities",
+      "publication_date": "2021",
+      "doi": "10.12987/yale/9780300227543.003.0006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Texas’ Use of CFRP to Repair Concrete Bridges",
+      "snippet": "Texas’ Use of CFRP to Repair Concrete Bridges",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51682368",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "publication_date": "2011",
+      "doi": "10.14359/51682368",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Pathology, appraisal, repair and management of old prestressed concrete beam and slab bridges",
+      "snippet": "Pathology, appraisal, repair and management of old prestressed concrete beam and slab bridges",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781351038140-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Bruno Godart"
+      ],
+      "venue": "Design, Assessment, Monitoring and Maintenance of Bridges and Infrastructure Networks",
+      "publication_date": "2020",
+      "doi": "10.1201/9781351038140-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Editorial: Mind-Brain Plasticity and Rehabilitation of Cognitive Functions: What Techniques Have Been Proven Effective?",
+      "snippet": "Editorial: Mind-Brain Plasticity and Rehabilitation of Cognitive Functions: What Techniques Have Been Proven Effective?",
+      "full_text": null,
+      "url": "https://doi.org/10.3389/fnbeh.2016.00232",
+      "_adapter": "crossref",
+      "authors": [
+        "Katiuscia Sacco",
+        "Benedetto Sacchetti"
+      ],
+      "venue": "Frontiers in Behavioral Neuroscience",
+      "publication_date": "2016",
+      "doi": "10.3389/fnbeh.2016.00232",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "This paper has been withdrawn",
+      "snippet": "This paper has been withdrawn",
+      "full_text": "This paper has been withdrawn",
+      "url": "https://arxiv.org/abs/cond-mat/0309395v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "This paper has been withdrawn"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-09-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cond-mat/0309395v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Specifying and Computing Causes for Query Answers in Databases via Database Repairs and Repair Programs",
+      "snippet": "A correspondence between database tuples as causes for query answers in databases and tuple-based repairs of inconsistent databases with respect to denial constraints has already been established. In this work, answer-set programs that specify repairs of databases are used as a basis for solving computational and reasoning problems about causes. Here, causes are also introduced at the attribute level by appealing to a both null-based and attribute-based repair semantics. The corresponding repair programs are presented, and they are used as a basis for computation and reasoning about attribute-",
+      "full_text": "A correspondence between database tuples as causes for query answers in databases and tuple-based repairs of inconsistent databases with respect to denial constraints has already been established. In this work, answer-set programs that specify repairs of databases are used as a basis for solving computational and reasoning problems about causes. Here, causes are also introduced at the attribute level by appealing to a both null-based and attribute-based repair semantics. The corresponding repair programs are presented, and they are used as a basis for computation and reasoning about attribute-level causes. They are extended to deal with the case of causality under integrity constraints.",
+      "url": "https://arxiv.org/abs/1712.01001v7",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leopoldo Bertossi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-12-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1712.01001v7",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "AI-Enabled Lung Cancer Prognosis",
+      "snippet": "Lung cancer is the primary cause of cancer-related mortality, claiming approximately 1.79 million lives globally in 2020, with an estimated 2.21 million new cases diagnosed within the same period. Among these, Non-Small Cell Lung Cancer (NSCLC) is the predominant subtype, characterized by a notably bleak prognosis and low overall survival rate of approximately 25% over five years across all disease stages. However, survival outcomes vary considerably based on the stage at diagnosis and the therapeutic interventions administered. Recent advancements in artificial intelligence (AI) have revoluti",
+      "full_text": "Lung cancer is the primary cause of cancer-related mortality, claiming approximately 1.79 million lives globally in 2020, with an estimated 2.21 million new cases diagnosed within the same period. Among these, Non-Small Cell Lung Cancer (NSCLC) is the predominant subtype, characterized by a notably bleak prognosis and low overall survival rate of approximately 25% over five years across all disease stages. However, survival outcomes vary considerably based on the stage at diagnosis and the therapeutic interventions administered. Recent advancements in artificial intelligence (AI) have revolutionized the landscape of lung cancer prognosis. AI-driven methodologies, including machine learning and deep learning algorithms, have shown promise in enhancing survival prediction accuracy by efficiently analyzing complex multi-omics data and integrating diverse clinical variables. By leveraging AI techniques, clinicians can harness comprehensive prognostic insights to tailor personalized treatment strategies, ultimately improving patient outcomes in NSCLC. Overviewing AI-driven data processing can significantly help bolster the understanding and provide better directions for using such systems.",
+      "url": "https://arxiv.org/abs/2402.09476v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mahtab Darvish",
+        "Ryan Trask",
+        "Patrick Tallon",
+        "Mélina Khansari",
+        "Lei Ren",
+        "Michelle Hershman",
+        "Bardia Yousefi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.09476v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-cancer molecular signatures and their interrelationships",
+      "snippet": "Although cancer is known to be characterized by several unifying biological hallmarks, systems biology has had limited success in identifying molecular signatures present in in all types of cancer. The current availability of rich data sets from many different cancer types provides an opportunity for thorough computational data mining in search of such common patterns. Here we report the identification of 18 \"pan-cancer\" molecular signatures resulting from analysis of data sets containing values from mRNA expression, microRNA expression, DNA methylation, and protein activity, from twelve diffe",
+      "full_text": "Although cancer is known to be characterized by several unifying biological hallmarks, systems biology has had limited success in identifying molecular signatures present in in all types of cancer. The current availability of rich data sets from many different cancer types provides an opportunity for thorough computational data mining in search of such common patterns. Here we report the identification of 18 \"pan-cancer\" molecular signatures resulting from analysis of data sets containing values from mRNA expression, microRNA expression, DNA methylation, and protein activity, from twelve different cancer types. The membership of many of these signatures points to particular biological mechanisms related to cancer progression, suggesting that they represent important attributes of cancer in need of being elucidated for potential applications in diagnostic, prognostic and therapeutic products applicable to multiple cancer types.",
+      "url": "https://arxiv.org/abs/1306.2584v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wei-Yi Cheng",
+        "Tai-Hsien Ou Yang",
+        "Hui Shen",
+        "Peter W. Laird",
+        "Dimitris Anastassiou",
+        "the Cancer Genome Atlas Research Network"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-06-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1306.2584v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cancer Networks: A general theoretical and computational framework for understanding cancer",
+      "snippet": "We present a general computational theory of cancer and its developmental dynamics. The theory is based on a theory of the architecture and function of developmental control networks which guide the formation of multicellular organisms. Cancer networks are special cases of developmental control networks. Cancer results from transformations of normal developmental networks. Our theory generates a natural classification of all possible cancers based on their network architecture. Each cancer network has a unique topology and semantics and developmental dynamics that result in distinct clinical t",
+      "full_text": "We present a general computational theory of cancer and its developmental dynamics. The theory is based on a theory of the architecture and function of developmental control networks which guide the formation of multicellular organisms. Cancer networks are special cases of developmental control networks. Cancer results from transformations of normal developmental networks. Our theory generates a natural classification of all possible cancers based on their network architecture. Each cancer network has a unique topology and semantics and developmental dynamics that result in distinct clinical tumor phenotypes. We apply this new theory with a series of proof of concept cases for all the basic cancer types. These cases have been computationally modeled, their behavior simulated and mathematically described using a multicellular systems biology approach. There are fascinating correspondences between the dynamic developmental phenotype of computationally modeled {\\em in silico} cancers and natural {\\em in vivo} cancers. The theory lays the foundation for a new research paradigm for understanding and investigating cancer. The theory of cancer networks implies that new diagnostic methods and new treatments to cure cancer will become possible.",
+      "url": "https://arxiv.org/abs/1110.5865v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Eric Werner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-10-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1110.5865v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Machine Learning Challenge for Prognostic Modelling in Head and Neck Cancer Using Multi-modal Data",
+      "snippet": "Accurate prognosis for an individual patient is a key component of precision oncology. Recent advances in machine learning have enabled the development of models using a wider range of data, including imaging. Radiomics aims to extract quantitative predictive and prognostic biomarkers from routine medical imaging, but evidence for computed tomography radiomics for prognosis remains inconclusive. We have conducted an institutional machine learning challenge to develop an accurate model for overall survival prediction in head and neck cancer using clinical data etxracted from electronic medical ",
+      "full_text": "Accurate prognosis for an individual patient is a key component of precision oncology. Recent advances in machine learning have enabled the development of models using a wider range of data, including imaging. Radiomics aims to extract quantitative predictive and prognostic biomarkers from routine medical imaging, but evidence for computed tomography radiomics for prognosis remains inconclusive. We have conducted an institutional machine learning challenge to develop an accurate model for overall survival prediction in head and neck cancer using clinical data etxracted from electronic medical records and pre-treatment radiological images, as well as to evaluate the true added benefit of radiomics for head and neck cancer prognosis. Using a large, retrospective dataset of 2,552 patients and a rigorous evaluation framework, we compared 12 different submissions using imaging and clinical data, separately or in combination. The winning approach used non-linear, multitask learning on clinical data and tumour volume, achieving high prognostic accuracy for 2-year and lifetime survival prediction and outperforming models relying on clinical data only, engineered radiomics and deep learning. Combining all submissions in an ensemble model resulted in improved accuracy, with the highest gain from a image-based deep learning model. Our results show the potential of machine learning and simple, informative prognostic factors in combination with large datasets as a tool to guide personalized cancer care.",
+      "url": "https://arxiv.org/abs/2101.11935v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michal Kazmierski",
+        "Mattea Welch",
+        "Sejin Kim",
+        "Chris McIntosh",
+        "Princess Margaret Head",
+        "Neck Cancer Group",
+        "Katrina Rey-McIntyre",
+        "Shao Hui Huang",
+        "Tirth Patel",
+        "Tony Tadic",
+        "Michael Milosevic",
+        "Fei-Fei Liu",
+        "Andrew Hope",
+        "Scott Bratman",
+        "Benjamin Haibe-Kains"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.11935v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Model and Program Repair via SAT Solving",
+      "snippet": "We consider the following \\emph{model repair problem}: given a finite Kripke structure $M$ and a specification formula $η$ in some modal or temporal logic, determine if $M$ contains a substructure $M'$ (with the same initial state) that satisfies $η$. Thus, $M$ can be ``repaired'' to satisfy the specification $η$ by deleting some transitions. We map an instance $(M, η)$ of model repair to a boolean formula $\\repfor(M,η)$ such that $(M, η)$ has a solution iff $\\repfor(M,η)$ is satisfiable. Furthermore, a satisfying assignment determines which transitions must be removed from $M$ to generate a m",
+      "full_text": "We consider the following \\emph{model repair problem}: given a finite Kripke structure $M$ and a specification formula $η$ in some modal or temporal logic, determine if $M$ contains a substructure $M'$ (with the same initial state) that satisfies $η$. Thus, $M$ can be ``repaired'' to satisfy the specification $η$ by deleting some transitions. We map an instance $(M, η)$ of model repair to a boolean formula $\\repfor(M,η)$ such that $(M, η)$ has a solution iff $\\repfor(M,η)$ is satisfiable. Furthermore, a satisfying assignment determines which transitions must be removed from $M$ to generate a model $M'$ of $η$. Thus, we can use any SAT solver to repair Kripke structures. Furthermore, using a complete SAT solver yields a complete algorithm: it always finds a repair if one exists. We extend our method to repair finite-state shared memory concurrent programs, to solve the discrete event supervisory control problem \\cite{RW87,RW89}, to check for the existence of symmettric solutions \\cite{ES93}, and to accomodate any boolean constraint on the existence of states and transitions in the repaired model. Finally, we show that model repair is NP-complete for CTL, and logics with polynomial model checking algorithms to which CTL can be reduced in polynomial time. A notable example of such a logic is Alternating-Time Temporal Logic (ATL).",
+      "url": "https://arxiv.org/abs/0710.3332v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paul C. Attie",
+        "Jad Saklawi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-10-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0710.3332v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A lattice approach to model flow in cracked concrete",
+      "snippet": "This paper presents a lattice approach to model the influence of cracking on inviscid flow in concrete. A mechanical lattice model based on a damage-plasticity constitutive model was combined with a new dual lattice of conduit elements for flow analysis. The diffusivity of the conduit elements depends on the crack-opening obtained from the mechanical lattice. The coupled lattice model was applied to several benchmark tests for aligned and random lattices. The results for mechanical loading and flow analysis obtained with the new approach were shown to be independent of the size of lattice elem",
+      "full_text": "This paper presents a lattice approach to model the influence of cracking on inviscid flow in concrete. A mechanical lattice model based on a damage-plasticity constitutive model was combined with a new dual lattice of conduit elements for flow analysis. The diffusivity of the conduit elements depends on the crack-opening obtained from the mechanical lattice. The coupled lattice model was applied to several benchmark tests for aligned and random lattices. The results for mechanical loading and flow analysis obtained with the new approach were shown to be independent of the size of lattice elements used.",
+      "url": "https://arxiv.org/abs/0809.2758v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter Grassl"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008-09-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0809.2758v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Upgrading our infrastructure: Targeting repairs for locks, dams and bridges",
+      "snippet": "Upgrading our infrastructure: Targeting repairs for locks, dams and bridges",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.9jtpsm74k",
+      "_adapter": "crossref",
+      "authors": [
+        "Hussam Mahmoud"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.9jtpsm74k",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Field Prestressing Repairs to Precast Concrete Bridge Girders",
+      "snippet": "Field Prestressing Repairs to Precast Concrete Bridge Girders",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/4373",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-151: Concrete Bridges In Aggressive Environments",
+      "publication_date": "1994",
+      "doi": "10.14359/4373",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Problems Associated With Deterioration and Repairs of Concrete Piles in Marine Environment",
+      "snippet": "Problems Associated With Deterioration and Repairs of Concrete Piles in Marine Environment",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/3384",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-128: Evaluation and Rehabilitation of Concrete Structures and Innovations in Design",
+      "publication_date": "1991",
+      "doi": "10.14359/3384",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Causes of Deterioration of Concrete in Seawater",
+      "snippet": "Causes of Deterioration of Concrete in Seawater",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203498255-7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Concrete in the Marine Environment",
+      "publication_date": "1991",
+      "doi": "10.4324/9780203498255-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Causes of distress and deterioration of concrete",
+      "snippet": "Causes of distress and deterioration of concrete",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-1-85617-549-4.00003-4",
+      "_adapter": "crossref",
+      "authors": [
+        "R. Dodge Woodson"
+      ],
+      "venue": "Concrete Structures",
+      "publication_date": "2009",
+      "doi": "10.1016/b978-1-85617-549-4.00003-4",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Causes of Corrosion and Concrete Deterioration",
+      "snippet": "Causes of Corrosion and Concrete Deterioration",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781420054316-6",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Steel-Reinforced Concrete Structures",
+      "publication_date": "2007",
+      "doi": "10.1201/9781420054316-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Interaction Model for Causes of Deterioration and Permeability of Concrete",
+      "snippet": "Interaction Model for Causes of Deterioration and Permeability of Concrete",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/4399",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "\"SP-144: Concrete Technology: Past, Present, and Future\"",
+      "publication_date": "1994",
+      "doi": "10.14359/4399",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "\"Performance-Based Concrete Mixtures for Durable, Long-Life Bridges\"",
+      "snippet": "\"Performance-Based Concrete Mixtures for Durable, Long-Life Bridges\"",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51711098",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-326: Durability and Sustainability of Concrete Structures (DSCS-2018)",
+      "publication_date": "2018",
+      "doi": "10.14359/51711098",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Damage evaluation in a concrete gravity dam using Smoothed particle hydrodynamics",
+      "snippet": "An unexpected failure of a concrete gravity dam may cause unimaginable human suffering and massive economic losses. An earthquake is the main factor contributing to the concrete gravity dam's failure. In recent years, there has been a rise in efforts globally to make dams safe under dynamic loading. Numerical modeling of dams under earthquake loading yields substantial insights into dams' fracture and damage progression. In the present work, a particle-based computational framework is developed to investigate the failure of the Koyna dam, a concrete gravity dam in India exposed to dynamic load",
+      "full_text": "An unexpected failure of a concrete gravity dam may cause unimaginable human suffering and massive economic losses. An earthquake is the main factor contributing to the concrete gravity dam's failure. In recent years, there has been a rise in efforts globally to make dams safe under dynamic loading. Numerical modeling of dams under earthquake loading yields substantial insights into dams' fracture and damage progression. In the present work, a particle-based computational framework is developed to investigate the failure of the Koyna dam, a concrete gravity dam in India exposed to dynamic loading. The dam-foundation system is considered here. The numerically obtained crack results in the concrete dam are compared with the available experimental results. The findings are consistent with one another.",
+      "url": "https://arxiv.org/abs/2407.00619v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tapan Jana",
+        "Amit Shaw",
+        "L. S. Ramachandra"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-06-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.00619v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Ancient concrete works",
+      "snippet": "It is commonly believed that the ancient Romans were the first to create and use concrete. This is not true, as we can easily learn from the Latin literature itself. For sure, Romans were able to prepare high-quality hydraulic cements, comparable with the modern Portland cements. In this paper, we will see that the use of concrete is quite older, ranging back to the Homeric times. For instance, it was used for the floors of some courts and galleries of the Mycenaean palace at Tiryns",
+      "full_text": "It is commonly believed that the ancient Romans were the first to create and use concrete. This is not true, as we can easily learn from the Latin literature itself. For sure, Romans were able to prepare high-quality hydraulic cements, comparable with the modern Portland cements. In this paper, we will see that the use of concrete is quite older, ranging back to the Homeric times. For instance, it was used for the floors of some courts and galleries of the Mycenaean palace at Tiryns",
+      "url": "https://arxiv.org/abs/1110.5230v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Amelia Carolina Sparavigna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-10-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1110.5230v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Lattice modelling of corrosion induced cracking and bond in reinforced concrete",
+      "snippet": "A lattice approach is used to describe the mechanical interaction of a corroding reinforcement bar, the surrounding concrete and the interface between steel reinforcement and concrete. The cross-section of the ribbed reinforcement bar is taken to be circular, assuming that the interaction of the ribs of the deformed reinforcement bar and the surrounding concrete can be captured by a cap-plasticity interface model. The expansive corrosion process is represented by an Eigenstrain in the lattice elements forming the interface between concrete and reinforcement. Several pull-out tests with varying",
+      "full_text": "A lattice approach is used to describe the mechanical interaction of a corroding reinforcement bar, the surrounding concrete and the interface between steel reinforcement and concrete. The cross-section of the ribbed reinforcement bar is taken to be circular, assuming that the interaction of the ribs of the deformed reinforcement bar and the surrounding concrete can be captured by a cap-plasticity interface model. The expansive corrosion process is represented by an Eigenstrain in the lattice elements forming the interface between concrete and reinforcement. Several pull-out tests with varying degree of corrosion are analysed. The numerical results are compared with experiments reported in the literature. The influence of the properties of concrete are studied. The proposed lattice approach offers insight into corrosion induced cracking and its influence on bond strength.",
+      "url": "https://arxiv.org/abs/1103.4162v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter Grassl",
+        "Trevor Davies"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-03-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1103.4162v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Repairing Description Logic Ontologies by Weakening Axioms",
+      "snippet": "The classical approach for repairing a Description Logic ontology O in the sense of removing an unwanted consequence $α$ is to delete a minimal number of axioms from O such that the resulting ontology O' does not have the consequence $α$. However, the complete deletion of axioms may be too rough, in the sense that it may also remove consequences that are actually wanted. To alleviate this problem, we propose a more gentle way of repair in which axioms are not necessarily deleted, but only weakened. On the one hand, we investigate general properties of this gentle repair method. On the other ha",
+      "full_text": "The classical approach for repairing a Description Logic ontology O in the sense of removing an unwanted consequence $α$ is to delete a minimal number of axioms from O such that the resulting ontology O' does not have the consequence $α$. However, the complete deletion of axioms may be too rough, in the sense that it may also remove consequences that are actually wanted. To alleviate this problem, we propose a more gentle way of repair in which axioms are not necessarily deleted, but only weakened. On the one hand, we investigate general properties of this gentle repair method. On the other hand, we propose and analyze concrete approaches for weakening axioms expressed in the Description Logic EL.",
+      "url": "https://arxiv.org/abs/1808.00248v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Franz Baader",
+        "Francesco Kriegel",
+        "Adrian Nuradiansyah",
+        "Rafael Peñaloza"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-08-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1808.00248v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Analysis of the Behavior of Ultra High Performance Concrete at Early Age",
+      "snippet": "Ultra high performance concretes (UHPCs) are cementitious composite materials with high level of perfor- mance characterized by high compressive strength, high tensile strength and superior durability, reached by low water-to-binder ratio, optimized aggregate size distribution, thermal activation, and fiber reinforcement. In the past couple of decades, more and more UHPCs have been developed and found their ways into practice. Thus, the demand for computational models capable of describing and predicting relevant aging phenomena to assist design and planning is increasing. This paper presents ",
+      "full_text": "Ultra high performance concretes (UHPCs) are cementitious composite materials with high level of perfor- mance characterized by high compressive strength, high tensile strength and superior durability, reached by low water-to-binder ratio, optimized aggregate size distribution, thermal activation, and fiber reinforcement. In the past couple of decades, more and more UHPCs have been developed and found their ways into practice. Thus, the demand for computational models capable of describing and predicting relevant aging phenomena to assist design and planning is increasing. This paper presents the early age experimental characterization as well as the results of subsequent simulations of a typical UHPC matrix. Performed and simulated tests include unconfined compression, splitting (Brazilian), and three-point-bending tests. The computational framework is formulated by coupling a hygro-thermo-chemical (HTC) theory and a comprehensive mesoscale discrete model with formulated aging functions. The HTC component allows taking into account various types of curing conditions with varying temperature and relative humidity and predicting the level of concrete aging. The mechanical component, the Lattice Discrete Particle Model (LDPM), permits the simulation of the failure behavior of concrete at the length scale of major heterogeneities. The aging functions relate the mesoscale LDPM mechanical properties in terms of aging degree, defined in this work as the ratio between the quasi-static elastic modulus at a certain age and its asymptotic value. The obtained results provide insights in both UHPC early age mechanisms and a computational model for the analysis of aging UHPC structures.",
+      "url": "https://arxiv.org/abs/1509.07801v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lin Wan",
+        "Roman Wendner",
+        "Benliang Liang",
+        "Gianluca Cusatis"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-09-25",
+      "doi": "10.1016/j.cemconcomp.2016.08.005",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.07801v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Repairs in a Block World: A New Benchmark for Handling User Corrections with Multi-Modal Language Models",
+      "snippet": "In dialogue, the addressee may initially misunderstand the speaker and respond erroneously, often prompting the speaker to correct the misunderstanding in the next turn with a Third Position Repair (TPR). The ability to process and respond appropriately to such repair sequences is thus crucial in conversational AI systems. In this paper, we first collect, analyse, and publicly release BlockWorld-Repairs: a dataset of multi-modal TPR sequences in an instruction-following manipulation task that is, by design, rife with referential ambiguity. We employ this dataset to evaluate several state-of-th",
+      "full_text": "In dialogue, the addressee may initially misunderstand the speaker and respond erroneously, often prompting the speaker to correct the misunderstanding in the next turn with a Third Position Repair (TPR). The ability to process and respond appropriately to such repair sequences is thus crucial in conversational AI systems. In this paper, we first collect, analyse, and publicly release BlockWorld-Repairs: a dataset of multi-modal TPR sequences in an instruction-following manipulation task that is, by design, rife with referential ambiguity. We employ this dataset to evaluate several state-of-the-art Vision and Language Models (VLM) across multiple settings, focusing on their capability to process and accurately respond to TPRs and thus recover from miscommunication. We find that, compared to humans, all models significantly underperform in this task. We then show that VLMs can benefit from specialised losses targeting relevant tokens during fine-tuning, achieving better performance and generalising better to new scenarios. Our results suggest that these models are not yet ready to be deployed in multi-modal collaborative settings where repairs are common, and highlight the need to design training regimes and objectives that facilitate learning from interaction. Our code and data are available at www.github.com/JChiyah/blockworld-repairs",
+      "url": "https://arxiv.org/abs/2409.14247v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Javier Chiyah-Garcia",
+        "Alessandro Suglia",
+        "Arash Eshghi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-09-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2409.14247v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:16:11+0100"
+}

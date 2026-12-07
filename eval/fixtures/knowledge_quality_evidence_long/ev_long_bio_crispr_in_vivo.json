@@ -1,0 +1,2365 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_bio_crispr_in_vivo",
+  "path": "scientific_evidence",
+  "category": "biology",
+  "description": "",
+  "query_raw": "@[tool:evidence] What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed?",
+  "query_clean": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed?",
+  "retrieval_query": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed?",
+  "standalone_question": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+  "gold_subject": "in vivo CRISPR gene editing",
+  "gold_facet": "safety problems and newer editors",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:00:00+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "biorxiv": 3,
+    "uniprot": 3,
+    "pdb": 3,
+    "openalex": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "biorxiv": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "uniprot": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "pdb": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "openalex": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "europe_pmc": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "crossref": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed",
+      "arxiv": "What are the biggest remaining safety problems with editing genes inside the body using CRISPR, and how are they addressed"
+    },
+    "standalone": {
+      "pubmed": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "uniprot": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "pdb": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "openalex": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "europe_pmc": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "crossref": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "arxiv": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
+      "biorxiv": "Safety problems of in vivo CRISPR gene editing and how newer editors address them"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 602.1,
+      "biorxiv": 1594.9,
+      "uniprot": 747.2,
+      "pdb": 913.4,
+      "openalex": 830.4,
+      "europe_pmc": 12333.4,
+      "crossref": 4196.3,
+      "arxiv": 1799.5
+    },
+    "standalone": {
+      "pubmed": 462.8,
+      "biorxiv": 20633.9,
+      "uniprot": 1299.5,
+      "pdb": 371.3,
+      "openalex": 905.7,
+      "europe_pmc": 41398.0,
+      "crossref": 4223.4,
+      "arxiv": 1555.0
+    }
+  },
+  "gold_route_discipline": "biology",
+  "candidates": [
+    {
+      "title": "Advancing CRISPR genome editing into gene therapy clinical trials: progress and future prospects",
+      "snippet": "Genome editing has recently evolved from a theoretical concept to a powerful and versatile set of tools. The discovery and implementation of CRISPR-Cas9 technology have propelled the field further into a new era. This RNA-guided system allows for specific modification of target genes, offering high accuracy and efficiency. Encouraging results are being announced in clinical trials employed in conditions like sickle cell disease (SCD) and transfusion-dependent beta-thalassaemia (TDT). The path finally led the way to the recent FDA approval of the first gene therapy drug utilising the CRISPR/Cas",
+      "full_text": "Genome editing has recently evolved from a theoretical concept to a powerful and versatile set of tools. The discovery and implementation of CRISPR-Cas9 technology have propelled the field further into a new era. This RNA-guided system allows for specific modification of target genes, offering high accuracy and efficiency. Encouraging results are being announced in clinical trials employed in conditions like sickle cell disease (SCD) and transfusion-dependent beta-thalassaemia (TDT). The path finally led the way to the recent FDA approval of the first gene therapy drug utilising the CRISPR/Cas9 system to edit autologous CD34+ haematopoietic stem cells in SCD patients (Casgevy). Ongoing research explores the potential of CRISPR technology for cancer therapies, HIV treatment and other complex diseases. Despite its remarkable potential, CRISPR technology faces challenges such as off-target effects, suboptimal delivery systems, long-term safety concerns, scalability, ethical dilemmas and potential repercussions of genetic alterations, particularly in the case of germline editing. Here, we examine the transformative role of CRISPR technologies, including base editing and prime editing approaches, in modifying the genetic and epigenetic codes in the human genome and provide a comprehensive focus, particularly on relevant clinical applications, to unlock the full potential and challenges of gene editing.",
+      "url": "https://openalex.org/W4408994282",
+      "_adapter": "openalex",
+      "authors": [
+        "Busra Cetin",
+        "Fulya Erendor",
+        "Yunus Emre Ekşi",
+        "Ahter Dilşad Şanlioğlu",
+        "Salih Şanlıoğlu"
+      ],
+      "venue": "Expert Reviews in Molecular Medicine",
+      "publication_date": "2025",
+      "doi": "10.1017/erm.2025.10",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "gene therapy clinical trials",
+        "sickle cell disease",
+        "beta-thalassemia",
+        "Casgevy",
+        "base editing",
+        "prime editing",
+        "off-target effects",
+        "gene delivery systems",
+        "germline editing",
+        "HIV gene therapy",
+        "cancer gene therapy",
+        "epigenetic modifications",
+        "long-term safety",
+        "CRISPR and Genetic Engineering",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Delivering CRISPR: a review of the challenges and approaches",
+      "snippet": "Gene therapy has long held promise to correct a variety of human diseases and defects. Discovery of the Clustered Regularly-Interspaced Short Palindromic Repeats (CRISPR), the mechanism of the CRISPR-based prokaryotic adaptive immune system (CRISPR-associated system, Cas), and its repurposing into a potent gene editing tool has revolutionized the field of molecular biology and generated excitement for new and improved gene therapies. Additionally, the simplicity and flexibility of the CRISPR/Cas9 site-specific nuclease system has led to its widespread use in many biological research areas incl",
+      "full_text": "Gene therapy has long held promise to correct a variety of human diseases and defects. Discovery of the Clustered Regularly-Interspaced Short Palindromic Repeats (CRISPR), the mechanism of the CRISPR-based prokaryotic adaptive immune system (CRISPR-associated system, Cas), and its repurposing into a potent gene editing tool has revolutionized the field of molecular biology and generated excitement for new and improved gene therapies. Additionally, the simplicity and flexibility of the CRISPR/Cas9 site-specific nuclease system has led to its widespread use in many biological research areas including development of model cell lines, discovering mechanisms of disease, identifying disease targets, development of transgene animals and plants, and transcriptional modulation. In this review, we present the brief history and basic mechanisms of the CRISPR/Cas9 system and its predecessors (ZFNs and TALENs), lessons learned from past human gene therapy efforts, and recent modifications of CRISPR/Cas9 to provide functions beyond gene editing. We introduce several factors that influence CRISPR/Cas9 efficacy which must be addressed before effective in vivo human gene therapy can be realized. The focus then turns to the most difficult barrier to potential in vivo use of CRISPR/Cas9, delivery. We detail the various cargos and delivery vehicles reported for CRISPR/Cas9, including physical delivery methods (e.g. microinjection; electroporation), viral delivery methods (e.g. adeno-associated virus (AAV); full-sized adenovirus and lentivirus), and non-viral delivery methods (e.g. liposomes; polyplexes; gold particles), and discuss their relative merits. We also examine several technologies that, while not currently reported for CRISPR/Cas9 delivery, appear to have promise in this field. The therapeutic potential of CRISPR/Cas9 is vast and will only increase as the technology and its delivery improves.",
+      "url": "https://openalex.org/W2804566227",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher A. Lino",
+        "Jason C. Harper",
+        "James P. Carney",
+        "Jerilyn A. Timlin"
+      ],
+      "venue": "Drug Delivery",
+      "publication_date": "2018",
+      "doi": "10.1080/10717544.2018.1474964",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "gene therapy",
+        "genome editing",
+        "CRISPR/Cas9 delivery",
+        "adeno-associated virus vectors",
+        "adenoviral vector",
+        "lentiviral vectors",
+        "liposomes",
+        "polyplexes",
+        "gold nanoparticles",
+        "electroporation",
+        "microinjection",
+        "zinc finger nucleases",
+        "TALEN",
+        "in vivo gene therapy",
+        "CRISPR and Genetic Engineering"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Delivery of CRISPR-Cas tools for in vivo genome editing therapy: Trends and challenges",
+      "snippet": "The discovery of clustered regularly interspaced short palindromic repeats (CRISPR) genome editing technology opened the door to provide a versatile approach for treating multiple diseases. Promising results have been shown in numerous pre-clinical studies and clinical trials. However, a safe and effective method to deliver genome-editing components is still a key challenge for in vivo genome editing therapy. Adeno-associated virus (AAV) is one of the most commonly used vector systems to date, but immunogenicity against capsid, liver toxicity at high dose, and potential genotoxicity caused by ",
+      "full_text": "The discovery of clustered regularly interspaced short palindromic repeats (CRISPR) genome editing technology opened the door to provide a versatile approach for treating multiple diseases. Promising results have been shown in numerous pre-clinical studies and clinical trials. However, a safe and effective method to deliver genome-editing components is still a key challenge for in vivo genome editing therapy. Adeno-associated virus (AAV) is one of the most commonly used vector systems to date, but immunogenicity against capsid, liver toxicity at high dose, and potential genotoxicity caused by off-target mutagenesis and genomic integration remain unsolved. Recently developed transient delivery systems, such as virus-like particle (VLP) and lipid nanoparticle (LNP), may solve some of the issues. This review summarizes existing in vivo delivery systems and possible solutions to overcome their limitations. Also, we highlight the ongoing clinical trials for in vivo genome editing therapy and recently developed genome editing tools for their potential applications.",
+      "url": "https://openalex.org/W4205237319",
+      "_adapter": "openalex",
+      "authors": [
+        "Eman Ahmed Taha",
+        "Joseph Lee",
+        "Akitsu Hotta"
+      ],
+      "venue": "Journal of Controlled Release",
+      "publication_date": "2022",
+      "doi": "10.1016/j.jconrel.2022.01.013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR-Cas",
+        "in vivo gene editing",
+        "gene delivery",
+        "adeno-associated virus vectors",
+        "virus-like particles",
+        "lipid nanoparticles",
+        "immunogenicity",
+        "hepatotoxicity",
+        "off-target mutagenesis",
+        "chromosomal integration",
+        "clinical trials",
+        "genome editing tools",
+        "CRISPR and Genetic Engineering",
+        "RNA Interference and Gene Delivery",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Revolutionizing in vivo therapy with CRISPR/Cas genome editing: breakthroughs, opportunities and challenges",
+      "snippet": "Genome editing using the CRISPR/Cas system has revolutionized the field of genetic engineering, offering unprecedented opportunities for therapeutic applications in vivo. Despite the numerous ongoing clinical trials focusing on ex vivo genome editing, recent studies emphasize the therapeutic promise of in vivo gene editing using CRISPR/Cas technology. However, it is worth noting that the complete attainment of the inherent capabilities of in vivo therapy in humans is yet to be accomplished. Before the full realization of in vivo therapeutic potential, it is crucial to achieve enhanced specific",
+      "full_text": "Genome editing using the CRISPR/Cas system has revolutionized the field of genetic engineering, offering unprecedented opportunities for therapeutic applications in vivo. Despite the numerous ongoing clinical trials focusing on ex vivo genome editing, recent studies emphasize the therapeutic promise of in vivo gene editing using CRISPR/Cas technology. However, it is worth noting that the complete attainment of the inherent capabilities of in vivo therapy in humans is yet to be accomplished. Before the full realization of in vivo therapeutic potential, it is crucial to achieve enhanced specificity in selectively targeting defective cells while minimizing harm to healthy cells. This review examines emerging studies, focusing on CRISPR/Cas-based pre-clinical and clinical trials for innovative therapeutic approaches for a wide range of diseases. Furthermore, we emphasize targeting cancer-specific sequences target in genes associated with tumors, shedding light on the diverse strategies employed in cancer treatment. We highlight the various challenges associated with in vivo CRISPR/Cas-based cancer therapy and explore their prospective clinical translatability and the strategies employed to overcome these obstacles.",
+      "url": "https://openalex.org/W4391445789",
+      "_adapter": "openalex",
+      "authors": [
+        "Arturo Macarrón Palacios",
+        "Patrick Korus",
+        "Bodo G. C. Wilkens",
+        "Najmeh Heshmatpour",
+        "Sarita R. Patnaik"
+      ],
+      "venue": "Frontiers in Genome Editing",
+      "publication_date": "2024",
+      "doi": "10.3389/fgeed.2024.1342193",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR-Cas",
+        "in vivo gene editing",
+        "gene therapy",
+        "cancer therapy",
+        "off-target effects",
+        "clinical trials",
+        "clinical translatability",
+        "CRISPR and Genetic Engineering",
+        "Virus-based gene therapy research",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nanoparticle-based advanced therapies: drug delivery and CRISPR/Cas mediated gene editing",
+      "snippet": "Nanotechnology is an area of research that studies and uses materials between approximately 1 and 100 nm in size. At this scale, new properties appear allowing novel applications. In this sense, one of the most studied applications of nanotechnology in recent years is focused on the use of nanoparticles in medicine to diagnose and treat diseases such as cancer. In this thesis, different nanostructures have been used to transport various therapeutic agents for the treatment of cancer. In particular, albumin-based nanostructures were selected for the transport of antitumor drugs and CRISPR/Cas g",
+      "full_text": "Nanotechnology is an area of research that studies and uses materials between approximately 1 and 100 nm in size. At this scale, new properties appear allowing novel applications. In this sense, one of the most studied applications of nanotechnology in recent years is focused on the use of nanoparticles in medicine to diagnose and treat diseases such as cancer. In this thesis, different nanostructures have been used to transport various therapeutic agents for the treatment of cancer. In particular, albumin-based nanostructures were selected for the transport of antitumor drugs and CRISPR/Cas gene-editing proteins. Specifically, albumin stabilized gold nanoclusters (BSA-AuNCs) were used for the transportation of the drug AZD8055 for the treatment of uveal melanoma, and doxorubicin and SN38 in the same nanostructure to treat breast cancer. These drugs were covalently conjugated with stimuli-responsive linkers that allow for better control of the release of the drugs into the cancer sites, minimizing the exposure of healthy tissues to cytotoxic agents. The systems developed in this work presented remarkable antitumoral activity in in vitro and in vivo models...",
+      "url": "https://openalex.org/W3170626733",
+      "_adapter": "openalex",
+      "authors": [
+        "Ana Belén Latorre Lozano"
+      ],
+      "venue": "Docta Complutense (Universidad Complutense de Madrid)",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "drug delivery",
+        "CRISPR gene editing",
+        "AZD8055",
+        "uveal melanoma",
+        "doxorubicin",
+        "SN-38",
+        "breast cancer",
+        "controlled drug release",
+        "anticancer activity",
+        "cancer nanomedicine",
+        "Nanoparticle-Based Drug Delivery",
+        "Nanoplatforms for cancer theranostics",
+        "Gold and Silver Nanoparticles Synthesis and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR-Cas9 Gene Therapy: Non-Viral Delivery and Stimuli-Responsive Nanoformulations",
+      "snippet": "The CRISPR-Cas9 technology, one of the groundbreaking genome editing methods for addressing genetic disorders, has emerged as a powerful, precise, and efficient tool. However, its clinical translation remains hindered by challenges in delivery efficiency and targeting specificity. This review provides a comprehensive analysis of the structural features, advantages, and potential applications of various non-viral and stimuli-responsive systems, examining recent progress to emphasize the potential to address these limitations and advance CRISPR-Cas9 therapeutics. We describe how recent reports e",
+      "full_text": "The CRISPR-Cas9 technology, one of the groundbreaking genome editing methods for addressing genetic disorders, has emerged as a powerful, precise, and efficient tool. However, its clinical translation remains hindered by challenges in delivery efficiency and targeting specificity. This review provides a comprehensive analysis of the structural features, advantages, and potential applications of various non-viral and stimuli-responsive systems, examining recent progress to emphasize the potential to address these limitations and advance CRISPR-Cas9 therapeutics. We describe how recent reports emphasize that nonviral vectors, including lipid-based nanoparticles, extracellular vesicles, polymeric nanoparticles, gold nanoparticles, and mesoporous silica nanoparticles, can offer diverse advantages to enhance stability, cellular uptake, and biocompatibility, based on their structures and physio-chemical stability. We also summarize recent progress on stimuli-responsive nanoformulations, a type of non-viral vector, to introduce precision and control in CRISPR-Cas9 delivery. Stimuli-responsive nanoformulations are designed to respond to pH, redox states, and external triggers, facilitate controlled and targeted delivery, and minimize off-target effects. The insights in our review suggest future challenges for clinical applications of gene therapy technologies and highlight the potential of delivery systems to enhance CRISPR-Cas9's clinical efficacy, positioning them as pivotal tools for future gene-editing therapies.",
+      "url": "https://openalex.org/W4406797974",
+      "_adapter": "openalex",
+      "authors": [
+        "Hyunwoo Lee",
+        "Won‐Yeop Rho",
+        "Yoon-Hee Kim",
+        "Hyejin Chang",
+        "Bong‐Hyun Jun"
+      ],
+      "venue": "Molecules",
+      "publication_date": "2025",
+      "doi": "10.3390/molecules30030542",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "gene therapy",
+        "non-viral delivery",
+        "lipid nanoparticles",
+        "extracellular vesicles",
+        "polymeric nanoparticles",
+        "gold nanoparticles",
+        "mesoporous silica nanoparticles",
+        "genome editing",
+        "targeted delivery",
+        "off-target effects",
+        "clinical translation",
+        "RNA Interference and Gene Delivery",
+        "CRISPR and Genetic Engineering",
+        "Nanoparticle-Based Drug Delivery"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Smart Genes for Resilient Agroecosystems: Genomic and CRISPR Technologies for",
+      "snippet": "Climate change, population growth, and shrinking natural resources are converging on agriculture in ways that conventional breeding was never built to handle quickly enough. Because a crop's performance is inseparable from the agroecosystem around it, from soil nutrient cycling to pest and disease pressure to water availability, breeding more resilient crops is one of the most direct ways to build resilience into the farming system as a whole. Classical methods remain the foundation of crop improvement, but they cannot deliver new varieties at the speed or precision that today's growing condit",
+      "full_text": "Climate change, population growth, and shrinking natural resources are converging on agriculture in ways that conventional breeding was never built to handle quickly enough. Because a crop's performance is inseparable from the agroecosystem around it, from soil nutrient cycling to pest and disease pressure to water availability, breeding more resilient crops is one of the most direct ways to build resilience into the farming system as a whole. Classical methods remain the foundation of crop improvement, but they cannot deliver new varieties at the speed or precision that today's growing conditions demand. Genomic tools built around CRISPR-Cas9 and its newer derivatives are changing that picture, allowing breeders to make targeted, trait-specific changes across a wide range of crop species. This chapter surveys how these tools are being applied in major food and oilseed crops, among them rice (Oryza sativa), wheat (Triticum aestivum), maize (Zea mays), legumes, soybean (Glycine max), rapeseed and canola (Brassica napus), sunflower (Helianthus annuus), and groundnut (Arachis hypogaea). It covers base editing and prime editing, which introduce single-nucleotide changes without cutting both DNA strands; CRISPR-dCas9 systems that turn gene expression up or down without altering the underlying sequence; multiplex editing, which stacks several agronomic traits into one plant in a single step; and RNA interference, used to silence the genes that make crops susceptible to pests and pathogens. Together these approaches have already produced blast-resistant rice, drought-tolerant maize, protein-enriched legumes, and oilseeds with reshaped fatty acid profiles and lower erucic acid, showing that the move from laboratory result to field performance is well underway rather than a distant goal. Pairing gene editing with genomic selection and marker-assisted selection, both now supported by affordable whole-genome sequencing, has sped up the search for the quantitative trait loci behind yield, disease resistance, and tolerance to abiotic stress. The chapter also considers how regulators are treating gene-edited organisms differently from transgenic ones, and what that distinction means for the pace of commercialization. Taken together, these genomic strategies form a toolkit for building climate-resilient, nutritionally secure Smart Genes for Resilient Agroecosystems: Genomic and CRISPR Technologies for Climate-Resilient Crop Improvement 188 agroecosystems, one engineered trait at a time, at a pace conventional breeding alone cannot match.",
+      "url": "https://openalex.org/W7222159286",
+      "_adapter": "openalex",
+      "authors": [
+        "Khushboo Chandra",
+        "Ashutosh Kumar"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.23392765",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "genome editing",
+        "CRISPR/Cas9",
+        "crop improvement",
+        "climate-resilient crops",
+        "base editing",
+        "prime editing",
+        "CRISPR/dCas9",
+        "multiplex editing",
+        "RNA interference",
+        "genomic selection",
+        "marker-assisted selection",
+        "quantitative trait loci",
+        "drought tolerance",
+        "disease resistance",
+        "erucic acid",
+        "CRISPR and Genetic Engineering"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Plant breeding advancements with “CRISPR-Cas” genome editing technologies will assist future food security",
+      "snippet": "Genome editing techniques are being used to modify plant breeding, which might increase food production sustainably by 2050. A product made feasible by genome editing is becoming better known, because of looser regulation and widespread acceptance. The world's population and food supply would never have increased proportionally under current farming practices. The development of plants and food production has been greatly impacted by global warming and climate change. Therefore, minimizing these effects is crucial for agricultural production that is sustainable. Crops are becoming more resilie",
+      "full_text": "Genome editing techniques are being used to modify plant breeding, which might increase food production sustainably by 2050. A product made feasible by genome editing is becoming better known, because of looser regulation and widespread acceptance. The world's population and food supply would never have increased proportionally under current farming practices. The development of plants and food production has been greatly impacted by global warming and climate change. Therefore, minimizing these effects is crucial for agricultural production that is sustainable. Crops are becoming more resilient to abiotic stress because of sophisticated agricultural practices and a better understanding of the abiotic stress response mechanism. Both conventional and molecular breeding techniques have been used to create viable crop types both processes are time-consuming. Recently, plant breeders have shown an interest in genome editing approaches for genetic manipulation that use clustered regularly interspaced short palindromic repeats (CRISPR/Cas9). To ensure the security of the food supply in the future, plant kinds with desired traits must be developed. A completely new era in plant breeding has begun because of the revolution in genome editing techniques based on the CRISPR/CRISPR-associated nuclease (Cas9) systems. All plants may effectively target a particular gene or group of loci using Cas9 and single-guide RNA (sgRNA). CRISPR/Cas9 can thereby save time and labor compared to conventional breeding methods. An easy, quick, and efficient method for directly altering the genetic sequences in cells is with the CRISPR and Cas9 systems. The CRISPR-Cas9 system, which was developed from components of the earliest known bacterial immune system, allows for targeted gene breakage and gene editing in a variety of cells/RNA sequences to guide endonuclease cleavage specificity in the CRISPR-Cas9 system. Editing can be directed to practically any genomic site by altering the guide RNA (gRNA) sequence and delivering it to a target cell along with the Cas9 endonuclease. We summarize recent CRISPR/Cas9 plant research findings, investigate potential applications in plant breeding, and make predictions about likely future breakthroughs and approaches to food security through 2050.",
+      "url": "https://openalex.org/W4324087817",
+      "_adapter": "openalex",
+      "authors": [
+        "Muhammad Ahmad"
+      ],
+      "venue": "Frontiers in Plant Science",
+      "publication_date": "2023",
+      "doi": "10.3389/fpls.2023.1133036",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9 genome editing",
+        "plant breeding",
+        "food security",
+        "abiotic stress tolerance",
+        "single guide RNA",
+        "Cas9 endonuclease",
+        "bacterial immunity",
+        "sustainable agriculture",
+        "climate change impacts on crops",
+        "gene editing regulation",
+        "CRISPR and Genetic Engineering",
+        "Genetically Modified Organisms Research",
+        "Agriculture and Biological Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The road toward AAV-mediated gene therapy of Duchenne muscular dystrophy.",
+      "snippet": "Forty years after the dystrophin gene was cloned, significant progress has been made in developing gene therapy approaches for Duchenne muscular dystrophy (DMD). The disorder has presented numerous challenges, including the enormous size of the gene (2.2 MB), the need to target muscles body wide, and immunogenic issues against both vectors and dystrophin. Among human genetic disorders, DMD is relatively common, and the genetics are complicated since one-third of all cases arise from a spontaneous new mutation, resulting in thousands of independent lesions throughout the locus. Many approaches ",
+      "full_text": "Forty years after the dystrophin gene was cloned, significant progress has been made in developing gene therapy approaches for Duchenne muscular dystrophy (DMD). The disorder has presented numerous challenges, including the enormous size of the gene (2.2 MB), the need to target muscles body wide, and immunogenic issues against both vectors and dystrophin. Among human genetic disorders, DMD is relatively common, and the genetics are complicated since one-third of all cases arise from a spontaneous new mutation, resulting in thousands of independent lesions throughout the locus. Many approaches have been pursued in the goal of finding an effective therapy, including exon skipping, nonsense codon suppression, upregulation of surrogate genes, gene replacement, and gene editing. Here, we focus specifically on methods using AAV vectors, as these approaches have been tested in numerous clinical trials and are able to target muscles systemically. We discuss early advances to understand the structure of dystrophin, which are crucial for the design of effective DMD gene therapies. Included is a summary of efforts to deliver micro-, mini-, and full-length dystrophins to muscles. Finally, we review current approaches to adapt gene editing to the enormous DMD gene with prospects for improved therapies using all these methods.",
+      "url": "https://doi.org/10.1016/j.ymthe.2025.03.065",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bengtsson NE",
+        "Tasfaout H",
+        "Chamberlain JS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-04-02",
+      "doi": "10.1016/j.ymthe.2025.03.065",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40181545",
+      "subject_terms": [
+        "Gene therapy",
+        "DMD",
+        "AAV",
+        "Duchenne muscular dystrophy",
+        "Dystrophin",
+        "Crispr",
+        "Split Intein",
+        "Adeno-associated Viral Vectors",
+        "Micro-dystrophin",
+        "Mini-dystrophin",
+        "Midi-dystrophin",
+        "Myotropic",
+        "Animals",
+        "Humans",
+        "Dependovirus",
+        "Muscular Dystrophy, Duchenne"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts of Scientific Presentations: 2026 AALAS National Meeting Houston, Texas",
+      "snippet": "Abstracts of Scientific Presentations: 2026 AALAS National Meeting Houston, Texas",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13641234",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MicroRNA Nobel Prize: Timely Recognition and High Anticipation of Future Products-A Prospective Analysis.",
+      "snippet": "MicroRNAs (miRNAs) maintain cellular homeostasis by blocking mRNAs by binding with them to fine-tune the expression of genes across numerous biological pathways. The 2024 Nobel Prize in Medicine and Physiology for discovering miRNAs was long overdue. We anticipate a deluge of research work involving miRNAs to repeat the history of prizes awarded for research on other RNAs. Although miRNA therapies are included for several complex diseases, the realization that miRNAs regulate genes and their roles in addressing therapies for hundreds of diseases are expected; but with advancement in drug disco",
+      "full_text": "MicroRNAs (miRNAs) maintain cellular homeostasis by blocking mRNAs by binding with them to fine-tune the expression of genes across numerous biological pathways. The 2024 Nobel Prize in Medicine and Physiology for discovering miRNAs was long overdue. We anticipate a deluge of research work involving miRNAs to repeat the history of prizes awarded for research on other RNAs. Although miRNA therapies are included for several complex diseases, the realization that miRNAs regulate genes and their roles in addressing therapies for hundreds of diseases are expected; but with advancement in drug discovery tools, we anticipate even faster entry of new drugs. To promote this, we provide details of the current science, logic, intellectual property, formulations, and regulatory process with anticipation that many more researchers will introduce novel therapies based on the discussion and advice provided in this paper.",
+      "url": "https://doi.org/10.3390/ijms252312883",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Niazi SK",
+        "Magoola M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-11-29",
+      "doi": "10.3390/ijms252312883",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "39684593",
+      "subject_terms": [
+        "RNA",
+        "Development",
+        "Testing",
+        "Intellectual Property",
+        "MicroRNA",
+        "Nobel Prize",
+        "Therapies",
+        "Off-target Effects",
+        "Regulatory Process",
+        "Mrna Inhibition",
+        "In Vivo Administration",
+        "Ex Vivo Manipulation",
+        "Animals",
+        "Humans",
+        "MicroRNAs",
+        "Gene Expression Regulation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Biomaterials' Role in Improving Patient Care from Drug Testing and Delivery to Theragnostics and Regenerative Medicine.",
+      "snippet": "Over the past 200 years (1820-2020), global life expectancy has nearly tripled, increasing from 26 to 72.91 years, due to factors such as poverty reduction and public health initiatives. Today, society faces different challenges than it did centuries ago. In patient care and healthcare system priorities, the goal is to develop smart, feasible, long-lasting, cost-effective, readily available, adverse-reaction-free, adaptable, and personalized solutions that minimize patient discomfort, reduce caregiver effort, and decrease hospitalization duration and costs. In this context, biomaterials serve ",
+      "full_text": "Over the past 200 years (1820-2020), global life expectancy has nearly tripled, increasing from 26 to 72.91 years, due to factors such as poverty reduction and public health initiatives. Today, society faces different challenges than it did centuries ago. In patient care and healthcare system priorities, the goal is to develop smart, feasible, long-lasting, cost-effective, readily available, adverse-reaction-free, adaptable, and personalized solutions that minimize patient discomfort, reduce caregiver effort, and decrease hospitalization duration and costs. In this context, biomaterials serve as versatile tools capable of performing a wide range of diagnostic, therapeutic, and theragnostic functions. Thanks to their biocompatibility, biodegradability, surface chemistry, and responsiveness, biomaterials are currently addressing issues such as patient compliance (through controlled drug-delivery systems and smart wound dressings), long transplant waiting lists, transplant rejection, non-adaptable prosthetics (artificial organs), oncology treatment efficacy (nano-formulations for theragnostics and multiple tumor targeting), and inconsistent in vitro drug-testing models (organs-on-a-chip). In this review, we focus on biomaterials' smartness, then explore databases for efficient product design, and finally highlight their applications in the biomedical field, especially in drug delivery, tissue engineering, and regenerative medicine.",
+      "url": "https://doi.org/10.3390/jfb17050214",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Badulescu SC",
+        "Ozon EA",
+        "Musuc AM",
+        "Ene MD",
+        "Boscencu R"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-01",
+      "doi": "10.3390/jfb17050214",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42188382",
+      "subject_terms": [
+        "Tissue engineering",
+        "Drug release",
+        "Nanomedicine",
+        "Regenerative Medicine",
+        "Drug-delivery System",
+        "Bioprinting",
+        "Theragnostics",
+        "Smart Biomaterials",
+        "Intelligent Biomaterials",
+        "Polymer Database"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bauru International Craniofacial Symposium: Comprehensive Care, Policy and Advocacy Proceedings.",
+      "snippet": "Bauru International Craniofacial Symposium: Comprehensive Care, Policy and Advocacy Proceedings.",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/s12919-026-00374-4",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-21",
+      "doi": "10.1186/s12919-026-00374-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42163330",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "From neuraminidase inhibitors to novel mechanisms: expanding therapeutic strategies against influenza.",
+      "snippet": "Seasonal influenza causes approximately one billion infections and up to 650,000 respiratory deaths annually. Despite decades of antiviral development, the therapeutic arsenal remains constrained by time-dependent efficacy (clinical benefit confined largely to treatment initiated within 48 hours of symptom onset), low genetic resistance barriers (resistance arising from a single point mutation), and critical evidence gaps in high-risk populations. This review critically evaluates the antiviral landscape, focusing on next-generation cap-dependent endonuclease inhibitors (CENIs), resistance impl",
+      "full_text": "Seasonal influenza causes approximately one billion infections and up to 650,000 respiratory deaths annually. Despite decades of antiviral development, the therapeutic arsenal remains constrained by time-dependent efficacy (clinical benefit confined largely to treatment initiated within 48 hours of symptom onset), low genetic resistance barriers (resistance arising from a single point mutation), and critical evidence gaps in high-risk populations. This review critically evaluates the antiviral landscape, focusing on next-generation cap-dependent endonuclease inhibitors (CENIs), resistance implications across all approved drug classes, translational barriers in host-directed therapies and biologics, and H5N1 pandemic preparedness. Suraxavir marboxil, ZX-7101A, and the first approved polymerase basic protein 2 (PB2) inhibitor, onradivir, confirm that scaffold-level optimization (incremental structural refinement within an existing drug class) can meaningfully reduce resistance emergence rates. Across all approved classes, a shared failure pattern is evident: single-target dependence, low-fitness-cost resistance mutations (mutations that confer drug resistance without measurably impairing viral replication or transmission), and a therapeutic window that most patients do not reach. Combination antiviral therapy shows promise for resistance prevention, though the FLAGSTONE Phase 3 trial demonstrated that virological benefit does not consistently translate to clinical outcomes in hospitalized patients. Host-directed therapies and biologics face a shared translational obstacle: the biological window of maximal activity consistently precedes the clinical window of patient presentation, and systemic biologics cannot achieve inhibitory concentrations at the respiratory mucosal surface. For H5N1, preparedness relies on a single observationally supported drug class; baloxavir is absent from most national stockpiles, and no randomized trial data exists for any antiviral in human H5N1 infection. Adaptive trial infrastructure, diversified stockpiling to include next-generation CENIs, and equitable global antiviral access are the most urgent priorities in influenza therapeutics.",
+      "url": "https://doi.org/10.3389/fcimb.2026.1859541",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sun Y",
+        "Kunanusorn P",
+        "Tup KM",
+        "Chokkakula S",
+        "Yang B"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-24",
+      "doi": "10.3389/fcimb.2026.1859541",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42568525",
+      "subject_terms": [
+        "Influenza Virus",
+        "H5N1",
+        "Neuraminidase inhibitors",
+        "Antiviral Therapy",
+        "Antiviral Resistance",
+        "Host-directed Therapy",
+        "Cap-dependent Endonuclease Inhibitor",
+        "Novel Antiviral Agents",
+        "Animals",
+        "Humans",
+        "Neuraminidase",
+        "Enzyme Inhibitors",
+        "Antiviral Agents",
+        "Drug Resistance, Viral",
+        "Influenza, Human",
+        "Influenza A Virus, H5N1 Subtype"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts of the 7th World Parkinson Congress.",
+      "snippet": "Abstracts of the 7th World Parkinson Congress.",
+      "full_text": null,
+      "url": "https://doi.org/10.1177/1877718x261451755",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-22",
+      "doi": "10.1177/1877718x261451755",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42175618",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Posters",
+      "snippet": "Posters",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13421919",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Non-clinical safety considerations on genome editing using the CRISPR/Cas system",
+      "snippet": "Non-clinical safety considerations on genome editing using the CRISPR/Cas system",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.gendis.2025.101785",
+      "_adapter": "crossref",
+      "authors": [
+        "Parto Toofan",
+        "Mark Singh",
+        "Andrew Brooks",
+        "Keith McLuckie"
+      ],
+      "venue": "Genes &amp; Diseases",
+      "publication_date": "2026",
+      "doi": "10.1016/j.gendis.2025.101785",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What is CRISPR gene editing, and how does it work?",
+      "snippet": "What is CRISPR gene editing, and how does it work?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.eesv6qytc",
+      "_adapter": "crossref",
+      "authors": [
+        "Merlin AM"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.eesv6qytc",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Figure 2: Target genes editing by CRISPR/Cas9.",
+      "snippet": "Figure 2: Target genes editing by CRISPR/Cas9.",
+      "full_text": null,
+      "url": "https://doi.org/10.7717/peerj.12478/fig-2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.7717/peerj.12478/fig-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Getting CRISPR to the Clinic",
+      "snippet": "Getting CRISPR to the Clinic",
+      "full_text": null,
+      "url": "https://doi.org/10.1089/ipm.11.06.04",
+      "_adapter": "crossref",
+      "authors": [
+        "Mike May"
+      ],
+      "venue": "Inside Precision Medicine",
+      "publication_date": "2024",
+      "doi": "10.1089/ipm.11.06.04",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Identification of HLB Susceptibility Genes in a Citrus Population Generated Using Multiplexed CRISPR/Cas9 Gene Editing",
+      "snippet": "Citrus greening or Huanglongbing (HLB) disease is caused by the bacteria Candidatus Liberibacter spp. which is a major threat to the citrus industry worldwide. This has led to the generation of a large number of genomic databases characterizing HLB at the molecular level. Based on the genomic information of 71 published transcriptomic and proteomic datasets we selected 1,200 potential susceptibility genes associated with HLB in citrus. By using CRISPR/Cas9 technology combined with a multiplex approach, we generated 300 constructs targeting a combination of four of those genes in each construct",
+      "full_text": "Citrus greening or Huanglongbing (HLB) disease is caused by the bacteria Candidatus Liberibacter spp. which is a major threat to the citrus industry worldwide. This has led to the generation of a large number of genomic databases characterizing HLB at the molecular level. Based on the genomic information of 71 published transcriptomic and proteomic datasets we selected 1,200 potential susceptibility genes associated with HLB in citrus. By using CRISPR/Cas9 technology combined with a multiplex approach, we generated 300 constructs targeting a combination of four of those genes in each construct. We currently have a population of over 3,000 transformed lines of Carrizo, a commercial rootstock hybrid (Citrus sinensis 'Washington' sweet orange X Poncirus trifoliata) and population of Valencia sweet orange lines with a diversified combination of mutations. To aid in genotyping, our group is performing a whole genome sequencing of the hybrid Carrizo. Biallelic/homozygous mutants were confirmed by Sanger sequencing of target sites and alignment with respective genomes. Confirmed mutants are currently being tested for bacterial resistance. Identification and stacking of susceptibility gene mutations will be valuable in developing tolerance to HLB and these mutations can subsequently be introduced into other economically significant citrus cultivars and evaluated in the field.",
+      "url": "https://doi.org/10.1094/ismpmi-2023-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Cintia Sagawa"
+      ],
+      "venue": "Poster ​​Abstracts​",
+      "publication_date": "2023",
+      "doi": "10.1094/ismpmi-2023-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "New CRISPR therapy is poised to gain first FDA approval to alter genes inside the body",
+      "snippet": "New CRISPR therapy is poised to gain first FDA approval to alter genes inside the body",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/d41586-026-03705-9",
+      "_adapter": "crossref",
+      "authors": [
+        "Heidi Ledford"
+      ],
+      "venue": "Nature",
+      "publication_date": "2026",
+      "doi": "10.1038/d41586-026-03705-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Development of Herbicide Resistance Crop Plants Using CRISPR/Cas9-Mediated Gene Editing",
+      "snippet": "The rapid increase in herbicide-resistant weeds creates a huge challenge to global food security because it can reduce crop production, causing considerable losses. Combined with a lack of novel herbicides, cultivating herbicide-resistant crops becomes an effective strategy to control weeds because of reduced crop phytotoxicity, and it expands the herbicidal spectrum. Recently developed clustered regularly interspaced short palindromic repeat/CRISPR-associated protein (CRISPR/Cas)-mediated genome editing techniques enable efficiently targeted modification and hold great potential in creating d",
+      "full_text": "The rapid increase in herbicide-resistant weeds creates a huge challenge to global food security because it can reduce crop production, causing considerable losses. Combined with a lack of novel herbicides, cultivating herbicide-resistant crops becomes an effective strategy to control weeds because of reduced crop phytotoxicity, and it expands the herbicidal spectrum. Recently developed clustered regularly interspaced short palindromic repeat/CRISPR-associated protein (CRISPR/Cas)-mediated genome editing techniques enable efficiently targeted modification and hold great potential in creating desired plants with herbicide resistance. In the present review, we briefly summarize the mechanism responsible for herbicide resistance in plants and then discuss the applications of traditional mutagenesis and transgenic breeding in cultivating herbicide-resistant crops. We mainly emphasize the development and use of CRISPR/Cas technology in herbicide-resistant crop improvement. Finally, we discuss the future applications of the CRISPR/Cas system for developing herbicide-resistant crops.",
+      "url": "https://doi.org/10.3390/genes12060912",
+      "_adapter": "crossref",
+      "authors": [
+        "Huirong Dong",
+        "Yong Huang",
+        "Kejian Wang"
+      ],
+      "venue": "Genes",
+      "publication_date": "2021",
+      "doi": "10.3390/genes12060912",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR genome-editing as a modern breeding technology: How do we do it?",
+      "snippet": "The mechanism and process of crop genome editing are reviewed. The comparison between the clustered regularly interspaced short palindromic repeats (CRISPR) technology and conventional breeding, marker-assisted breeding, and GMO technologies is carried out.",
+      "full_text": "The mechanism and process of crop genome editing are reviewed. The comparison between the clustered regularly interspaced short palindromic repeats (CRISPR) technology and conventional breeding, marker-assisted breeding, and GMO technologies is carried out.",
+      "url": "https://doi.org/10.18372/2306-6407.1.16128",
+      "_adapter": "crossref",
+      "authors": [
+        "Kan Wang"
+      ],
+      "venue": "Problems of Environmental Biotechnology",
+      "publication_date": "2021",
+      "doi": "10.18372/2306-6407.1.16128",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR-GPT for Agentic Automation of Gene-editing Experiments",
+      "snippet": "The introduction of genome engineering technology has transformed biomedical research, making it possible to make precise changes to genetic information. However, creating an efficient gene-editing system requires a deep understanding of CRISPR technology, and the complex experimental systems under investigation. While Large Language Models (LLMs) have shown promise in various tasks, they often lack specific knowledge and struggle to accurately solve biological design problems. In this work, we introduce CRISPR-GPT, an LLM agent augmented with domain knowledge and external tools to automate an",
+      "full_text": "The introduction of genome engineering technology has transformed biomedical research, making it possible to make precise changes to genetic information. However, creating an efficient gene-editing system requires a deep understanding of CRISPR technology, and the complex experimental systems under investigation. While Large Language Models (LLMs) have shown promise in various tasks, they often lack specific knowledge and struggle to accurately solve biological design problems. In this work, we introduce CRISPR-GPT, an LLM agent augmented with domain knowledge and external tools to automate and enhance the design process of CRISPR-based gene-editing experiments. CRISPR-GPT leverages the reasoning ability of LLMs to facilitate the process of selecting CRISPR systems, designing guide RNAs, recommending cellular delivery methods, drafting protocols, and designing validation experiments to confirm editing outcomes. We showcase the potential of CRISPR-GPT for assisting non-expert researchers with gene-editing experiments from scratch and validate the agent's effectiveness in a real-world use case. Furthermore, we explore the ethical and regulatory considerations associated with automated gene-editing design, highlighting the need for responsible and transparent use of these tools. Our work aims to bridge the gap between beginner biological researchers and CRISPR genome engineering techniques, and demonstrate the potential of LLM agents in facilitating complex biological discovery tasks. The published version of this draft is available at https://www.nature.com/articles/s41551-025-01463-z.",
+      "url": "https://arxiv.org/abs/2404.18021v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yuanhao Qu",
+        "Kaixuan Huang",
+        "Ming Yin",
+        "Kanghong Zhan",
+        "Dyllan Liu",
+        "Di Yin",
+        "Henry C. Cousins",
+        "William A. Johnson",
+        "Xiaotong Wang",
+        "Mihir Shah",
+        "Russ B. Altman",
+        "Denny Zhou",
+        "Mengdi Wang",
+        "Le Cong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.18021v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR SWAPnDROP -- A multifunctional system for genome editing and large-scale interspecies gene transfer",
+      "snippet": "The need for diverse chromosomal modifications in biotechnology, synthetic biology and basic research requires the development of new technologies. With CRISPR SWAPnDROP, we extend the limits of genome editing to large-scale in-vivo DNA transfer between bacterial species. Its modular platform approach facilitates species specific adaptation to confer genome editing in various species. In this study, we show the implementation of the CRISPR SWAPnDROP concept for the model organism Escherichia coli and the currently fastest growing and biotechnologically relevant organism Vibrio natriegens. We d",
+      "full_text": "The need for diverse chromosomal modifications in biotechnology, synthetic biology and basic research requires the development of new technologies. With CRISPR SWAPnDROP, we extend the limits of genome editing to large-scale in-vivo DNA transfer between bacterial species. Its modular platform approach facilitates species specific adaptation to confer genome editing in various species. In this study, we show the implementation of the CRISPR SWAPnDROP concept for the model organism Escherichia coli and the currently fastest growing and biotechnologically relevant organism Vibrio natriegens. We demonstrate the excision, transfer and integration of 151kb chromosomal DNA between E. coli strains and from E. coli to V. natriegens without size-limiting intermediate DNA extraction. With the transfer of the E. coli MG1655 wild type lac operon, we establish a functional lactose and galactose degradation pathway in V. natriegens to extend its biotechnological spectrum. We also transfer the E. coli DH5alpha lac operon and make V. natriegens capable of alpha-complementation - a step towards an ultra-fast cloning strain. Furthermore, CRISPR SWAPnDROP is designed to be the swiss army knife of genome engineering. Its spectrum of application comprises scarless, marker-free, iterative and parallel insertions and deletions, genome rearrangements, as well as gene transfer between strains and across species. The modular character facilitates DNA library applications and the recycling of standardized parts. Its novel multi-color scarless co-selection system significantly improves editing efficiency to 92% for single edits and 83% for quadruple edits and provides visual quality controls throughout the assembly and editing process.",
+      "url": "https://arxiv.org/abs/2111.11880v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marc Teufel",
+        "Carlo A. Klein",
+        "Maurice Mager",
+        "Patrick Sobetzko"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-11-23",
+      "doi": "10.1038/s41467-022-30843-1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.11880v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Comparative Analysis of Machine Learning Algorithms for Predicting On-Target and Off-Target Effects of CRISPR-Cas13d for gene editing",
+      "snippet": "CRISPR-Cas13 is a system that utilizes single stranded RNAs for RNA editing. Prediction of on-target and off-target effects for the CRISPR-Cas13d dependency enables us to design specific single guide RNAs (sgRNAs) that help locate the desired RNA target positions. In this study, we compared the performance of multiple machine learning algorithms in predicting these effects using a reported dataset. Our results show that Catboost is the most accurate model with high sensitivity. This finding represents a significant advancement in our understanding of how to chose modeling methods to deal with ",
+      "full_text": "CRISPR-Cas13 is a system that utilizes single stranded RNAs for RNA editing. Prediction of on-target and off-target effects for the CRISPR-Cas13d dependency enables us to design specific single guide RNAs (sgRNAs) that help locate the desired RNA target positions. In this study, we compared the performance of multiple machine learning algorithms in predicting these effects using a reported dataset. Our results show that Catboost is the most accurate model with high sensitivity. This finding represents a significant advancement in our understanding of how to chose modeling methods to deal with RNA sequence feaatures effictivelys. Furthermore, our approach can potentially be applied to other CRISPR systems and genetic engineering techniques. Overall, this work has important implications for developing safer and more effective gene therapies and biotechnological applications.",
+      "url": "https://arxiv.org/abs/2305.06769v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jingze Liu",
+        "Jiahao Ma"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-05-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2305.06769v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fast Antibiotic resistance-Based gene editing of mammalian cells with CRISPR-Cas9 (FAB-CRISPR)",
+      "snippet": "Protein tagging with CRISPR-Cas9 enables the investigation of protein function in its native environment but is limited by low homology-directed repair (HDR) efficiency causing low knock-in rates. We present a detailed pipeline using HDR donor plasmids containing antibiotic resistance cassettes for rapid selection of gene-edited cells. Our protocol streamlines N- or C-terminal tagging in human cells, enabling HDR donor plasmid preparation in a single cloning step.",
+      "full_text": "Protein tagging with CRISPR-Cas9 enables the investigation of protein function in its native environment but is limited by low homology-directed repair (HDR) efficiency causing low knock-in rates. We present a detailed pipeline using HDR donor plasmids containing antibiotic resistance cassettes for rapid selection of gene-edited cells. Our protocol streamlines N- or C-terminal tagging in human cells, enabling HDR donor plasmid preparation in a single cloning step.",
+      "url": "https://arxiv.org/abs/2502.12675v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Petia Adarska",
+        "Eleanor Fox",
+        "Joshua Heyza",
+        "Carlo Barnaba",
+        "Jens Schmidt",
+        "Francesca Bottanelli"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-02-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.12675v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Artificial Intelligence for CRISPR Guide RNA Design: Explainable Models and Off-Target Safety",
+      "snippet": "CRISPR-based genome editing has revolutionized biotechnology, yet optimizing guide RNA (gRNA) design for efficiency and safety remains a critical challenge. Recent advances (2020--2025, updated to reflect current year if needed) demonstrate that artificial intelligence (AI), especially deep learning, can markedly improve the prediction of gRNA on-target activity and identify off-target risks. In parallel, emerging explainable AI (XAI) techniques are beginning to illuminate the black-box nature of these models, offering insights into sequence features and genomic contexts that drive Cas enzyme ",
+      "full_text": "CRISPR-based genome editing has revolutionized biotechnology, yet optimizing guide RNA (gRNA) design for efficiency and safety remains a critical challenge. Recent advances (2020--2025, updated to reflect current year if needed) demonstrate that artificial intelligence (AI), especially deep learning, can markedly improve the prediction of gRNA on-target activity and identify off-target risks. In parallel, emerging explainable AI (XAI) techniques are beginning to illuminate the black-box nature of these models, offering insights into sequence features and genomic contexts that drive Cas enzyme performance. Here we review how state-of-the-art machine learning models are enhancing gRNA design for CRISPR systems, highlight strategies for interpreting model predictions, and discuss new developments in off-target prediction and safety assessment. We emphasize breakthroughs from top-tier journals that underscore an interdisciplinary convergence of AI and genome editing to enable more efficient, specific, and clinically viable CRISPR applications.",
+      "url": "https://arxiv.org/abs/2508.20130v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alireza Abbaszadeh",
+        "Armita Shahlai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-08-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2508.20130v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Collectively-enhanced optomechanical coupling in periodic arrays of scatterers",
+      "snippet": "We investigate the optomechanical properties of a periodic array of identical scatterers placed inside an optical cavity and extend the results of [A. Xuereb, C. Genes, and A. Dantan, Phys. Rev. Lett. 109, 223601 (2012)]. We show that operating at the points where the array is transmissive results in linear optomechanical coupling strengths between the cavity field and collective motional modes of the array that may be several orders of magnitude larger than is possible with an equivalent reflective ensemble. We describe and interpret these effects in detail and investigate the nature of the s",
+      "full_text": "We investigate the optomechanical properties of a periodic array of identical scatterers placed inside an optical cavity and extend the results of [A. Xuereb, C. Genes, and A. Dantan, Phys. Rev. Lett. 109, 223601 (2012)]. We show that operating at the points where the array is transmissive results in linear optomechanical coupling strengths between the cavity field and collective motional modes of the array that may be several orders of magnitude larger than is possible with an equivalent reflective ensemble. We describe and interpret these effects in detail and investigate the nature of the scaling laws of the coupling strengths for the different transmissive points in various regimes.",
+      "url": "https://arxiv.org/abs/1304.4574v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "André Xuereb",
+        "Claudiu Genes",
+        "Aurélien Dantan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-04-16",
+      "doi": "10.1103/PhysRevA.88.053803",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1304.4574v3",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Laser pointer prohibition: improving safety or driving misclassification",
+      "snippet": "It is well known that since 2008 Australia has had some of the world's most restrictive laws regarding the possession and importation of \"laser pointers\" with powers exceeding 1 mW. Now four years on Australia is used as a test case and question whether this has actually improved safety for those wishing to purchase these devices or if it has impacted on the availability of prohibited devices. Results from the analysis of over 40 laser pointers legitimately purchased in Australia from local and International suppliers are presented. Specifically lasers that are readily available to everyday co",
+      "full_text": "It is well known that since 2008 Australia has had some of the world's most restrictive laws regarding the possession and importation of \"laser pointers\" with powers exceeding 1 mW. Now four years on Australia is used as a test case and question whether this has actually improved safety for those wishing to purchase these devices or if it has impacted on the availability of prohibited devices. Results from the analysis of over 40 laser pointers legitimately purchased in Australia from local and International suppliers are presented. Specifically lasers that are readily available to everyday consumers through the simple on-line search \"laser pointer 1mw\" are targeted. The parameters investigated are quoted power versus measured power, correct representation in advertising and adherence to laser standards as related to specified use and purchase price. The analysis indicates that the suppliers in this market have learnt how to bypass the prohibition and the impact on general safety in these cases is detrimental.",
+      "url": "https://arxiv.org/abs/1406.4924v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Trevor A Wheatley"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-06-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1406.4924v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Delivery Aspects of CRISPR/Cas for in Vivo Genome Editing",
+      "snippet": "The discovery of CRISPR/Cas has revolutionized the field of genome editing. CRIPSR/Cas components are part of the bacterial immune system and are able to induce double-strand DNA breaks in the genome, which are resolved by endogenous DNA repair mechanisms. The most relevant of these are the error-prone nonhomologous end joining and homology directed repair pathways. The former can lead to gene knockout by introduction of insertions and deletions at the cut site, while the latter can be used for gene correction based on a provided repair template. In this Account, we focus on the delivery aspec",
+      "full_text": "The discovery of CRISPR/Cas has revolutionized the field of genome editing. CRIPSR/Cas components are part of the bacterial immune system and are able to induce double-strand DNA breaks in the genome, which are resolved by endogenous DNA repair mechanisms. The most relevant of these are the error-prone nonhomologous end joining and homology directed repair pathways. The former can lead to gene knockout by introduction of insertions and deletions at the cut site, while the latter can be used for gene correction based on a provided repair template. In this Account, we focus on the delivery aspects of CRISPR/Cas for therapeutic applications in vivo. Safe and effective delivery of the CRISPR/Cas components into the nucleus of affected cells is essential for therapeutic gene editing. These components can be delivered in several formats, such as pDNA, viral vectors, or ribonuclear complexes. In the ideal case, the delivery system should address the current limitations of CRISPR gene editing, which are (1) lack of targeting specific tissues or cells, (2) the inability to enter cells, (3) activation of the immune system, and (4) off-target events. To circumvent most of these problems, initial therapeutic applications of CRISPR/Cas were performed on cells ex vivo via classical methods (e.g., microinjection or electroporation) and novel methods (e.g., TRIAMF and iTOP). Ideal candidates for such methods are, for example, hematopoietic cells, but not all tissue types are suited for ex vivo manipulation. For direct in vivo application, however, delivery systems are needed that can target the CRISPR/Cas components to specific tissues or cells in the human body, without causing immune activation or causing high frequencies of off-target effects. Viral systems have been used as a first resort to transduce cells in vivo. These systems suffer from problems related to packaging constraints, immunogenicity, and longevity of Cas expression, which favors off-target events. Viral vectors are as such not the best choice for direct in vivo delivery of CRISPR/Cas. Synthetic vectors can deliver nucleic acids as well, without the innate disadvantages of viral vectors. They can be classed into lipid, polymeric, and inorganic particles, all of which have been reported in the literature. The advantage of synthetic systems is that they can deliver the CRISPR/Cas system also as a preformed ribonucleoprotein complex. The transient nature of this approach favors low frequencies of off-target events and minimizes the window of immune activation. Moreover, from a pharmaceutical perspective, synthetic delivery systems are much easier to scale up for clinical use compared to viral vectors and can be chemically functionalized with ligands to obtain target cell specificity. The first preclinical results with lipid nanoparticles delivering CRISPR/Cas either as mRNA or ribonucleoproteins are very promising. The goal is translating these CRISPR/Cas therapeutics to a clinical setting as well. Taken together, these current trends seem to favor the use of sgRNA/Cas ribonucleoprotein complexes delivered in vivo by synthetic particles.",
+      "url": "https://openalex.org/W2945739890",
+      "_adapter": "openalex",
+      "authors": [
+        "Danny Wilbie",
+        "Johanna Walther",
+        "Enrico Mastrobattista"
+      ],
+      "venue": "Accounts of Chemical Research",
+      "publication_date": "2019",
+      "doi": "10.1021/acs.accounts.9b00106",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "in vivo gene editing",
+        "therapeutic gene editing",
+        "viral vectors",
+        "synthetic vectors",
+        "lipid nanoparticles",
+        "polymeric nanoparticles",
+        "inorganic nanoparticles",
+        "ribonucleoprotein complexes",
+        "off-target effects",
+        "immune activation",
+        "targeted delivery",
+        "ex vivo gene editing",
+        "hematopoietic cells",
+        "non-homologous end joining",
+        "homology-directed repair",
+        "CRISPR/Cas9"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gene editing and CRISPR in the clinic: current and future perspectives",
+      "snippet": "Genome editing technologies, particularly those based on zinc-finger nucleases (ZFNs), transcription activator-like effector nucleases (TALENs), and CRISPR (clustered regularly interspaced short palindromic repeat DNA sequences)/Cas9 are rapidly progressing into clinical trials. Most clinical use of CRISPR to date has focused on ex vivo gene editing of cells followed by their re-introduction back into the patient. The ex vivo editing approach is highly effective for many disease states, including cancers and sickle cell disease, but ideally genome editing would also be applied to diseases whic",
+      "full_text": "Genome editing technologies, particularly those based on zinc-finger nucleases (ZFNs), transcription activator-like effector nucleases (TALENs), and CRISPR (clustered regularly interspaced short palindromic repeat DNA sequences)/Cas9 are rapidly progressing into clinical trials. Most clinical use of CRISPR to date has focused on ex vivo gene editing of cells followed by their re-introduction back into the patient. The ex vivo editing approach is highly effective for many disease states, including cancers and sickle cell disease, but ideally genome editing would also be applied to diseases which require cell modification in vivo. However, in vivo use of CRISPR technologies can be confounded by problems such as off-target editing, inefficient or off-target delivery, and stimulation of counterproductive immune responses. Current research addressing these issues may provide new opportunities for use of CRISPR in the clinical space. In this review, we examine the current status and scientific basis of clinical trials featuring ZFNs, TALENs, and CRISPR-based genome editing, the known limitations of CRISPR use in humans, and the rapidly developing CRISPR engineering space that should lay the groundwork for further translation to clinical application.",
+      "url": "https://openalex.org/W3012901598",
+      "_adapter": "openalex",
+      "authors": [
+        "Matthew P. Hirakawa",
+        "Raga Krishnakumar",
+        "Jerilyn A. Timlin",
+        "James P. Carney",
+        "Kimberly S. Butler"
+      ],
+      "venue": "Bioscience Reports",
+      "publication_date": "2020",
+      "doi": "10.1042/bsr20200127",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "genome editing",
+        "zinc finger nucleases",
+        "TALEN",
+        "clinical trials",
+        "ex vivo gene editing",
+        "in vivo gene editing",
+        "off-target effects",
+        "gene delivery",
+        "sickle cell disease",
+        "cancer therapy",
+        "clinical translation",
+        "CRISPR and Genetic Engineering",
+        "Virus-based gene therapy research",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Spatiotemporal control of CRISPR/Cas9 gene editing",
+      "snippet": "The clustered regularly interspaced short palindromic repeats (CRISPR)/associated protein 9 (CRISPR/Cas9) gene editing technology, as a revolutionary breakthrough in genetic engineering, offers a promising platform to improve the treatment of various genetic and infectious diseases because of its simple design and powerful ability to edit different loci simultaneously. However, failure to conduct precise gene editing in specific tissues or cells within a certain time may result in undesirable consequences, such as serious off-target effects, representing a critical challenge for the clinical t",
+      "full_text": "The clustered regularly interspaced short palindromic repeats (CRISPR)/associated protein 9 (CRISPR/Cas9) gene editing technology, as a revolutionary breakthrough in genetic engineering, offers a promising platform to improve the treatment of various genetic and infectious diseases because of its simple design and powerful ability to edit different loci simultaneously. However, failure to conduct precise gene editing in specific tissues or cells within a certain time may result in undesirable consequences, such as serious off-target effects, representing a critical challenge for the clinical translation of the technology. Recently, some emerging strategies using genetic regulation, chemical and physical strategies to regulate the activity of CRISPR/Cas9 have shown promising results in the improvement of spatiotemporal controllability. Herein, in this review, we first summarize the latest progress of these advanced strategies involving cell-specific promoters, small-molecule activation and inhibition, bioresponsive delivery carriers, and optical/thermal/ultrasonic/magnetic activation. Next, we highlight the advantages and disadvantages of various strategies and discuss their obstacles and limitations in clinical translation. Finally, we propose viewpoints on directions that can be explored to further improve the spatiotemporal operability of CRISPR/Cas9.",
+      "url": "https://openalex.org/W3177233526",
+      "_adapter": "openalex",
+      "authors": [
+        "Chenya Zhuo",
+        "Jiabin Zhang",
+        "Jung‐Hwan Lee",
+        "Ju Jiao",
+        "Du Cheng",
+        "Li Liu",
+        "Hae‐Won Kim",
+        "Yu Tao",
+        "Mingqiang Li"
+      ],
+      "venue": "Signal Transduction and Targeted Therapy",
+      "publication_date": "2021",
+      "doi": "10.1038/s41392-021-00645-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "cell-specific promoters",
+        "optical activation",
+        "thermal activation",
+        "ultrasonic activation",
+        "magnetic activation",
+        "off-target effects",
+        "clinical translation",
+        "CRISPR and Genetic Engineering",
+        "RNA Interference and Gene Delivery",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR/Cas9 gene editing: New hope for Alzheimer's disease therapeutics",
+      "snippet": "BACKGROUND: Alzheimer's disease (AD) is an insidious, irreversible, and progressive neurodegenerative health condition manifesting as cognitive deficits and amyloid beta (Aβ) plaques and neurofibrillary tangles. Approximately 50 million individuals are affected by AD, and the number is rapidly increasing globally. This review explores the role of CRISPR/Cas9 gene editing in the management of AD and its clinical manifestations. AIM OF REVIEW: This review aims to provide a deep insight into the recent progress in CRISPR/Cas9-mediated genome editing and its use against neurodegenerative disorders",
+      "full_text": "BACKGROUND: Alzheimer's disease (AD) is an insidious, irreversible, and progressive neurodegenerative health condition manifesting as cognitive deficits and amyloid beta (Aβ) plaques and neurofibrillary tangles. Approximately 50 million individuals are affected by AD, and the number is rapidly increasing globally. This review explores the role of CRISPR/Cas9 gene editing in the management of AD and its clinical manifestations. AIM OF REVIEW: This review aims to provide a deep insight into the recent progress in CRISPR/Cas9-mediated genome editing and its use against neurodegenerative disorders, specifically AD. However, we have referred to its use against parkinsons's disease (PD), Huntington's disease (HD), and other human diseases, as is one of the most promising and emerging technologies for disease treatment. KEY SCIENTIFIC CONCEPTS OF REVIEW: The pathophysiology of AD is known to be linked with gene mutations, that is, presenilin (PSEN) and amyloid beta precursor protein (APP). However, clinical trials focused at the genetic level could not meet the desired efficiency. The CRISPR/Cas9 genome editing tool is one of the most powerful technologies for correcting inconsistent genetic signatures and now extensively used for AD management. It has significant potential for the correction of undesired gene mutations associated with AD. This technology has allowed the development of empirical AD models, therapeutic lines, and diagnostic approaches for better understanding the nervous system, from in vitro to in vivo models.",
+      "url": "https://openalex.org/W3181507805",
+      "_adapter": "openalex",
+      "authors": [
+        "Shanu Bhardwaj",
+        "Kavindra Kumar Kesari",
+        "Mahesh Rachamalla",
+        "Shalini Mani",
+        "Ghulam Md Ashraf",
+        "Saurabh Kumar Jha",
+        "Pravir Kumar",
+        "Rashmi K. Ambasta",
+        "Harish Dureja",
+        "Hari Prasad Devkota",
+        "Gaurav Gupta",
+        "Dinesh Kumar Chellappan",
+        "Sachin Kumar Singh",
+        "Kamal Dua",
+        "Janne Ruokolainen",
+        "Mohammad Amjad Kamal",
+        "Shreesh Kumar Ojha",
+        "Niraj Kumar Jha"
+      ],
+      "venue": "Journal of Advanced Research",
+      "publication_date": "2021",
+      "doi": "10.1016/j.jare.2021.07.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "Alzheimer's disease",
+        "genome editing",
+        "amyloid-beta",
+        "neurofibrillary tangles",
+        "presenilin",
+        "amyloid precursor protein",
+        "genetic mutations",
+        "Parkinson's disease",
+        "Huntington's disease",
+        "neurodegenerative diseases",
+        "animal models of Alzheimer's disease",
+        "gene therapy",
+        "Alzheimer's disease research and treatments",
+        "CRISPR and Genetic Engineering",
+        "RNA regulation and disease"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Viral and nonviral nanocarriers for in vivo CRISPR-based gene editing",
+      "snippet": "The continued development of clustered regularly interspaced short palindromic repeats (CRISPR) technology has the potential to greatly impact clinical medicine, particularly for disease diagnosis and treatment. Despite high demand for the in vivo delivery of CRISPR-based therapies, significant challenges persist. These include rapid degradation by enzymes, inefficient disease site targeting, and the risk of undesired off-target outcomes. Nanoparticulate platforms, with their tailorable properties, have been engineered to efficiently package CRISPR payloads in various formats, including as pla",
+      "full_text": "The continued development of clustered regularly interspaced short palindromic repeats (CRISPR) technology has the potential to greatly impact clinical medicine, particularly for disease diagnosis and treatment. Despite high demand for the in vivo delivery of CRISPR-based therapies, significant challenges persist. These include rapid degradation by enzymes, inefficient disease site targeting, and the risk of undesired off-target outcomes. Nanoparticulate platforms, with their tailorable properties, have been engineered to efficiently package CRISPR payloads in various formats, including as plasmid DNA, mRNA, and ribonucleoprotein complexes, for in vivo delivery. Among them, recombinant adeno-associated viruses, virus-like particles, and lipid nanoparticles have displayed exceptional promise. This review will discuss the development of these and other nanocarriers for in vivo CRISPR-based genome editing.",
+      "url": "https://openalex.org/W4399851996",
+      "_adapter": "openalex",
+      "authors": [
+        "Zhongyuan Guo",
+        "Audrey T. Zhu",
+        "Ronnie H. Fang",
+        "Liangfang Zhang"
+      ],
+      "venue": "Nano Research",
+      "publication_date": "2024",
+      "doi": "10.1007/s12274-024-6748-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR gene editing",
+        "in vivo gene delivery",
+        "nanocarriers",
+        "adeno-associated virus",
+        "virus-like particles",
+        "lipid nanoparticles",
+        "plasmid DNA delivery",
+        "mRNA delivery",
+        "ribonucleoprotein complexes",
+        "off-target effects",
+        "nanoparticle targeting",
+        "RNA Interference and Gene Delivery",
+        "CRISPR and Genetic Engineering",
+        "Nanoparticle-Based Drug Delivery"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Various Aspects of a Gene Editing System—CRISPR–Cas9",
+      "snippet": "The discovery of clustered, regularly interspaced short palindromic repeats (CRISPR) and their cooperation with CRISPR-associated (Cas) genes is one of the greatest advances of the century and has marked their application as a powerful genome engineering tool. The CRISPR-Cas system was discovered as a part of the adaptive immune system in bacteria and archaea to defend from plasmids and phages. CRISPR has been found to be an advanced alternative to zinc-finger nucleases (ZFN) and transcription activator-like effector nucleases (TALEN) for gene editing and regulation, as the CRISPR-Cas9 protein",
+      "full_text": "The discovery of clustered, regularly interspaced short palindromic repeats (CRISPR) and their cooperation with CRISPR-associated (Cas) genes is one of the greatest advances of the century and has marked their application as a powerful genome engineering tool. The CRISPR-Cas system was discovered as a part of the adaptive immune system in bacteria and archaea to defend from plasmids and phages. CRISPR has been found to be an advanced alternative to zinc-finger nucleases (ZFN) and transcription activator-like effector nucleases (TALEN) for gene editing and regulation, as the CRISPR-Cas9 protein remains the same for various gene targets and just a short guide RNA sequence needs to be altered to redirect the site-specific cleavage. Due to its high efficiency and precision, the Cas9 protein derived from the type II CRISPR system has been found to have applications in many fields of science. Although CRISPR-Cas9 allows easy genome editing and has a number of benefits, we should not ignore the important ethical and biosafety issues. Moreover, any tool that has great potential and offers significant capabilities carries a level of risk of being used for non-legal purposes. In this review, we present a brief history and mechanism of the CRISPR-Cas9 system. We also describe on the applications of this technology in gene regulation and genome editing; the treatment of cancer and other diseases; and limitations and concerns of the use of CRISPR-Cas9.",
+      "url": "https://openalex.org/W3112351068",
+      "_adapter": "openalex",
+      "authors": [
+        "Edyta Janik",
+        "Marcin Niemcewicz",
+        "Michał Ceremuga",
+        "Łukasz Krzowski",
+        "Joanna Saluk",
+        "Michał Bijak"
+      ],
+      "venue": "International Journal of Molecular Sciences",
+      "publication_date": "2020",
+      "doi": "10.3390/ijms21249604",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "genome editing",
+        "guide RNA",
+        "gene expression regulation",
+        "cancer therapy",
+        "biosafety",
+        "ethical considerations",
+        "zinc finger nucleases",
+        "TALEN",
+        "CRISPR and Genetic Engineering",
+        "RNA regulation and disease",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Current applications and future perspective of CRISPR/Cas9 gene editing in cancer",
+      "snippet": "Clustered regularly interspaced short palindromic repeats (CRISPR) system provides adaptive immunity against plasmids and phages in prokaryotes. This system inspires the development of a powerful genome engineering tool, the CRISPR/CRISPR-associated nuclease 9 (CRISPR/Cas9) genome editing system. Due to its high efficiency and precision, the CRISPR/Cas9 technique has been employed to explore the functions of cancer-related genes, establish tumor-bearing animal models and probe drug targets, vastly increasing our understanding of cancer genomics. Here, we review current status of CRISPR/Cas9 ge",
+      "full_text": "Clustered regularly interspaced short palindromic repeats (CRISPR) system provides adaptive immunity against plasmids and phages in prokaryotes. This system inspires the development of a powerful genome engineering tool, the CRISPR/CRISPR-associated nuclease 9 (CRISPR/Cas9) genome editing system. Due to its high efficiency and precision, the CRISPR/Cas9 technique has been employed to explore the functions of cancer-related genes, establish tumor-bearing animal models and probe drug targets, vastly increasing our understanding of cancer genomics. Here, we review current status of CRISPR/Cas9 gene editing technology in oncological research. We first explain the basic principles of CRISPR/Cas9 gene editing and introduce several new CRISPR-based gene editing modes. We next detail the rapid progress of CRISPR screening in revealing tumorigenesis, metastasis, and drug resistance mechanisms. In addition, we introduce CRISPR/Cas9 system delivery vectors and finally demonstrate the potential of CRISPR/Cas9 engineering to enhance the effect of adoptive T cell therapy (ACT) and reduce adverse reactions.",
+      "url": "https://openalex.org/W4213070361",
+      "_adapter": "openalex",
+      "authors": [
+        "Siwei Wang",
+        "Chao Gao",
+        "Yi-Min Zheng",
+        "Yi Li",
+        "Jia‐Cheng Lu",
+        "Xiaoyong Huang",
+        "Jiabin Cai",
+        "Pengfei Zhang",
+        "Yuehong Cui",
+        "Ai‐Wu Ke"
+      ],
+      "venue": "Molecular Cancer",
+      "publication_date": "2022",
+      "doi": "10.1186/s12943-022-01518-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "genome editing",
+        "cancer",
+        "CRISPR screen",
+        "carcinogenesis",
+        "metastasis",
+        "drug resistance",
+        "gene delivery vectors",
+        "adoptive T cell therapy",
+        "cancer genomics",
+        "CRISPR and Genetic Engineering",
+        "Chromatin Remodeling and Cancer",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Comprehensive review of CRISPR-based gene editing: mechanisms, challenges, and applications in cancer therapy",
+      "snippet": "The CRISPR system is a revolutionary genome editing tool that has the potential to revolutionize the field of cancer research and therapy. The ability to precisely target and edit specific genetic mutations that drive the growth and spread of tumors has opened up new possibilities for the development of more effective and personalized cancer treatments. In this review, we will discuss the different CRISPR-based strategies that have been proposed for cancer therapy, including inactivating genes that drive tumor growth, enhancing the immune response to cancer cells, repairing genetic mutations t",
+      "full_text": "The CRISPR system is a revolutionary genome editing tool that has the potential to revolutionize the field of cancer research and therapy. The ability to precisely target and edit specific genetic mutations that drive the growth and spread of tumors has opened up new possibilities for the development of more effective and personalized cancer treatments. In this review, we will discuss the different CRISPR-based strategies that have been proposed for cancer therapy, including inactivating genes that drive tumor growth, enhancing the immune response to cancer cells, repairing genetic mutations that cause cancer, and delivering cancer-killing molecules directly to tumor cells. We will also summarize the current state of preclinical studies and clinical trials of CRISPR-based cancer therapy, highlighting the most promising results and the challenges that still need to be overcome. Safety and delivery are also important challenges for CRISPR-based cancer therapy to become a viable clinical option. We will discuss the challenges and limitations that need to be overcome, such as off-target effects, safety, and delivery to the tumor site. Finally, we will provide an overview of the current challenges and opportunities in the field of CRISPR-based cancer therapy and discuss future directions for research and development. The CRISPR system has the potential to change the landscape of cancer research, and this review aims to provide an overview of the current state of the field and the challenges that need to be overcome to realize this potential.",
+      "url": "https://openalex.org/W4390732271",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohammad Chehelgerdi",
+        "Matin Chehelgerdi",
+        "Milad Khorramian‐Ghahfarokhi",
+        "Marjan Shafieizadeh",
+        "Esmaeil Mahmoudi",
+        "Fatemeh Eskandari",
+        "Mohsen Rashidi",
+        "Asghar Arshi",
+        "Abbas Mokhtari-Farsani"
+      ],
+      "venue": "Molecular Cancer",
+      "publication_date": "2024",
+      "doi": "10.1186/s12943-023-01925-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR gene editing",
+        "cancer therapy",
+        "genome editing",
+        "tumor suppressor inactivation",
+        "cancer immunotherapy",
+        "off-target effects",
+        "precision oncology",
+        "CRISPR and Genetic Engineering",
+        "CAR-T cell therapy research",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Strategies and mechanisms of precision genome engineering: From gene editing to genome writing",
+      "snippet": "Strategies and mechanisms of precision genome engineering: From gene editing to genome writing",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13674456",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Huang K",
+        "Tian J",
+        "Zhao W",
+        "Zhang S",
+        "Xiang L",
+        "Yang M",
+        "Liu L",
+        "Huang Y",
+        "Zhang N",
+        "Sun L",
+        "Xie P",
+        "Kuang N",
+        "Zhou H",
+        "Qiu C",
+        "Yan J",
+        "Jiang X",
+        "Tu Q",
+        "Wang Y",
+        "Hu H",
+        "Zhang Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-26",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "DNA repair",
+        "Synthetic Biology",
+        "Genome Editing",
+        "Genome Writing",
+        "Crispr Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Advances in gene transfer technologies: comparing viral and non-viral vectors for therapeutic applications.",
+      "snippet": "Gene and cell therapies have emerged as transformative approaches for treating a wide range of genetic and acquired diseases. Central to their success is the development of safe and effective gene delivery systems, categorized broadly into viral and non-viral vectors. Each system has its own advantages and limitations, requiring careful consideration of the target tissue, disease, and the balance between safety, efficacy, and scalability. Viral vectors, including adeno-associated viruses, retroviruses, lentiviruses, herpes simplex viruses, and adenoviruses, offer high transduction efficiency a",
+      "full_text": "Gene and cell therapies have emerged as transformative approaches for treating a wide range of genetic and acquired diseases. Central to their success is the development of safe and effective gene delivery systems, categorized broadly into viral and non-viral vectors. Each system has its own advantages and limitations, requiring careful consideration of the target tissue, disease, and the balance between safety, efficacy, and scalability. Viral vectors, including adeno-associated viruses, retroviruses, lentiviruses, herpes simplex viruses, and adenoviruses, offer high transduction efficiency and specificity but raise concerns about immunogenicity and production challenges. Non-viral systems, such as lipid nanoparticles (LNPs) and other synthetic carriers, provide scalable, cost-effective, and potentially safer alternatives but often face hurdles in transduction efficiency and targeted delivery. This review provides a comprehensive overview of the current status of these vector systems for in vivo and ex vivo applications. Key comparisons are made across safety, efficacy, scalability, and immune responses, highlighting recent advancements and innovative approaches. We also discuss the outlook for next-generation gene transfer technologies, focusing on improvements in vector design, manufacturing, and application versatility. By addressing these considerations, we aim to inform the development of optimized therapeutic strategies that leverage the unique strengths of each delivery system.",
+      "url": "https://doi.org/10.1007/s13205-026-05016-2",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Halagali P",
+        "Seenivasan R",
+        "Sreedevi A",
+        "Ligade VS",
+        "Bugadannavar P",
+        "Sharma H",
+        "Sharma H",
+        "Rai SN",
+        "Tippavajhala VK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-21",
+      "doi": "10.1007/s13205-026-05016-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42632941",
+      "subject_terms": [
+        "Genetic engineering",
+        "Gene transfer",
+        "Viral Vectors",
+        "Non-viral Vectors",
+        "Ex Vivo Gene Transfer",
+        "In Vivo Gene Transfer"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CCR5 as a Therapeutic Target in HIV Disease: From CRISPR/Cas9 Gene Editing to Maraviroc-Mediated Inhibition.",
+      "snippet": "The C-C chemokine receptor type 5 (CCR5) is the principal co-receptor for R5-tropic HIV-1 and remains one of the most promising therapeutic targets in the pursuit of an HIV cure. The discovery that individuals carrying the naturally occurring CCR5Δ32 mutation exhibit marked resistance to HIV infection established the foundation for both genetic and pharmacological approaches to CCR5 inhibition. This review summarizes recent advances in CCR5-targeted therapies with a focus on CRISPR/Cas9-mediated gene editing and maraviroc-mediated receptor blockade. We discuss the molecular mechanisms, preclin",
+      "full_text": "The C-C chemokine receptor type 5 (CCR5) is the principal co-receptor for R5-tropic HIV-1 and remains one of the most promising therapeutic targets in the pursuit of an HIV cure. The discovery that individuals carrying the naturally occurring CCR5Δ32 mutation exhibit marked resistance to HIV infection established the foundation for both genetic and pharmacological approaches to CCR5 inhibition. This review summarizes recent advances in CCR5-targeted therapies with a focus on CRISPR/Cas9-mediated gene editing and maraviroc-mediated receptor blockade. We discuss the molecular mechanisms, preclinical evidence and emerging clinical data supporting CRISPR-based CCR5 disruption, including multiplex editing strategies designed to overcome viral tropism switching. We also examine the evolving role of maraviroc beyond viral entry inhibition, highlighting its immunomodulatory effects, potential latency-reversing activity and applications in graft-versus-host disease and cancer. Together, these complementary strategies underscore the potential of CCR5-targeted interventions as integral components of future combination therapies aimed at achieving durable HIV remission or functional cure.",
+      "url": "https://doi.org/10.3390/v18090972",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Iqbal U",
+        "Khalid K",
+        "Shaltout M",
+        "Yukselten Y",
+        "Sutton RE"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-03",
+      "doi": "10.3390/v18090972",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42797803",
+      "subject_terms": [
+        "CCR5",
+        "Maraviroc",
+        "Gene Editing",
+        "Hiv Cure",
+        "Crispr/cas9",
+        "Animals",
+        "Humans",
+        "HIV-1",
+        "HIV Infections",
+        "Receptors, CCR5",
+        "CRISPR-Cas Systems",
+        "CCR5 Receptor Antagonists",
+        "Host-Directed Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Next-generation CAR-T cell therapy against cancer: precision engineering, programmable immunity, and emerging clinical frontiers.",
+      "snippet": "While chimeric antigen receptor T-cell (CAR-T) therapy has revolutionized the treatment of hematological malignancies, there are significant hurdles to overcome, such as antigen escape, T-cell exhaustion, limited persistence in the body, severe toxicities, manufacturing complexity, high costs, and low effectiveness in the treatment of solid tumors. There are many reviews describing novel CAR-T technologies, the evidence strength, clinical maturity and unmet translational risks of each are largely included in those reviews. This review highlights the ways in which next-generation engineering in",
+      "full_text": "While chimeric antigen receptor T-cell (CAR-T) therapy has revolutionized the treatment of hematological malignancies, there are significant hurdles to overcome, such as antigen escape, T-cell exhaustion, limited persistence in the body, severe toxicities, manufacturing complexity, high costs, and low effectiveness in the treatment of solid tumors. There are many reviews describing novel CAR-T technologies, the evidence strength, clinical maturity and unmet translational risks of each are largely included in those reviews. This review highlights the ways in which next-generation engineering increases the safety, efficacy and programmability of CAR-T. The primary and authoritative clinical, regulatory and preclinical evidence on recent advances from 2022 to 2026 was carefully evaluated, including the quality and quality control of the evidence for each strategy. New innovations are Armored CARs, dual-target and logic-gated/synNotch systems, universal and switchable platforms, CRISPR/Cas9 and base/prime editing, allogeneic CAR-Ts, non-viral manufacturing, and lipid-nanoparticles in vivo CAR-T generation. Additionally, the engineering and combination approaches for the treatment of solid tumors with checkpoint inhibitors, radiotherapy, oncolytic viruses, nanotechnology, and artificial intelligence are discussed. An evidence-to-maturity framework separates the clinically proven methods from the emerging technologies and highlights some of the critical translation hurdles related to safety, immunogenicity, durability, manufacturing and scale. Precision Immunotherapy is becoming more and more possible with the next generation CAR-T engineering, however the validation and translational optimization of these cells is dominant to their eventual clinical use.",
+      "url": "https://doi.org/10.1186/s43046-026-00415-1",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mustaffa FE",
+        "Aslam MS",
+        "Junaid M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-29",
+      "doi": "10.1186/s43046-026-00415-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42809179",
+      "subject_terms": [
+        "Cancer Immunotherapy",
+        "Synthetic Biology",
+        "Genome Editing",
+        "Precision Immunotherapy",
+        "Chimeric Antigen Receptor T Cells (Car-t)",
+        "Animals",
+        "Humans",
+        "Neoplasms",
+        "Immunotherapy, Adoptive",
+        "Precision Medicine",
+        "Gene Editing",
+        "Receptors, Chimeric Antigen"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Nanocarrier-Based Gene Delivery Systems: Mechanisms, Clinical Translation, and Future Perspectives.",
+      "snippet": "Gene therapy holds revolutionary potential for managing genetic disorders, cancers and infectious illnesses. However, one of the biggest challenges is delivering DNA or RNA into targeted cells and in the safe and effective way. In this review, nano carrier-based approaches for gene delivery are critically examined, focusing on both viral and non-viral systems. The advancement of CRISPR-Cas genome editing, machine learning-assisted nanocarrier optimization, and biologically inspired delivery systems is being quickly pushed forward in this area. In this review, a comparative analysis of gene del",
+      "full_text": "Gene therapy holds revolutionary potential for managing genetic disorders, cancers and infectious illnesses. However, one of the biggest challenges is delivering DNA or RNA into targeted cells and in the safe and effective way. In this review, nano carrier-based approaches for gene delivery are critically examined, focusing on both viral and non-viral systems. The advancement of CRISPR-Cas genome editing, machine learning-assisted nanocarrier optimization, and biologically inspired delivery systems is being quickly pushed forward in this area. In this review, a comparative analysis of gene delivery systems is being provided, and the key challenges to clinical translation are being pointed out. In addition, expert opinions on future research directions are being offered, with a heavy focus on the development of multifunctional, precisely targeted, and easily scalable delivery systems that can be integrated with next-generation therapeutic technologies.",
+      "url": "https://doi.org/10.1002/bit.70289",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Naqvi RF",
+        "Ali M",
+        "Zuberi SA",
+        "Aamir N",
+        "Rafique S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-28",
+      "doi": "10.1002/bit.70289",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42366709",
+      "subject_terms": [
+        "Gene delivery",
+        "Nanocarriers",
+        "Viral Vectors",
+        "Crispr‐cas",
+        "Non‐viral Delivery",
+        "Animals",
+        "Humans",
+        "Gene Transfer Techniques",
+        "Nanoparticles",
+        "Genetic Therapy",
+        "CRISPR-Cas Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Advances in CRISPR Base Editing: From Molecular Evolution to Therapeutic Applications in Genomic Medicine.",
+      "snippet": "CRISPR-Cas9 systems revolutionized gene editing, but inherent drawbacks, namely DNA double-strand breaks (DSBs) and the difficulty of achieving precise repairs (due to low HDR efficiency), led researchers to invent new, more accurate gene editing tools. Base editing represents a significant leap forward, enabling targeted single-nucleotide conversions directly on the DNA without DSBs or donor templates. The core technology involves fusing catalytically dead or nickase Cas proteins to DNA deaminase enzymes. Cytosine base editors (CBEs) convert C•G to T•A pairs, while adenine base editors (ABEs)",
+      "full_text": "CRISPR-Cas9 systems revolutionized gene editing, but inherent drawbacks, namely DNA double-strand breaks (DSBs) and the difficulty of achieving precise repairs (due to low HDR efficiency), led researchers to invent new, more accurate gene editing tools. Base editing represents a significant leap forward, enabling targeted single-nucleotide conversions directly on the DNA without DSBs or donor templates. The core technology involves fusing catalytically dead or nickase Cas proteins to DNA deaminase enzymes. Cytosine base editors (CBEs) convert C•G to T•A pairs, while adenine base editors (ABEs) change A•T to G•C. These editors exploit the deaminase function within the R-loop structure formed by Cas binding and co-opt endogenous DNA repair mechanisms for precision. While offering improved efficiency and editing precision, base editing faces persistent challenges, such as off-target effects, bystander edits, delivery and ethical concerns. Continuous engineering efforts have refined these tools, enhancing accuracy, expanding targetability and reducing unwanted edits. The base editing arsenal has also broadened to include C-to-G base editors (CGBEs), dual A&C editors and versions targeting organelles. Successful preclinical studies demonstrating the correction of mutations responsible for the disease have paved the way for clinical trials, which are now testing therapies for conditions like sickle cell disease, β-thalassaemia and hypercholesterolemia using various delivery systems. This review explores CRISPR base editing's origins, mechanisms of action, potential therapies and current restrictions, pointing to its broadening impact on medical genetics.",
+      "url": "https://doi.org/10.1111/jcmm.71159",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Aliciaslan M",
+        "Erbasan E",
+        "Erendor F",
+        "Sanlioglu S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-01",
+      "doi": "10.1111/jcmm.71159",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42033211",
+      "subject_terms": [
+        "Gene therapy",
+        "Cell therapy",
+        "Medical genetics",
+        "Genome Engineering",
+        "Base Editing",
+        "Crispr‐cas9",
+        "Adenine Base Editor",
+        "Cytosine Base Editor",
+        "Animals",
+        "Humans",
+        "Genomics",
+        "Evolution, Molecular",
+        "Genetic Therapy",
+        "CRISPR-Cas Systems",
+        "Gene Editing"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.",
+      "snippet": "CRISPR-Cas genome-editing technologies have emerged as powerful tools for precise DNA and RNA modulation, offering promising therapeutic strategies for neurodegenerative disorders such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), and amyotrophic lateral sclerosis (ALS). This review critically evaluates current CRISPR/Cas applications in neurodegeneration, with emphasis on mechanistic insights, therapeutic outcomes, and translational feasibility. Preclinical and early translational studies demonstrate that CRISPR-Cas platforms can correct pathogenic mutation",
+      "full_text": "CRISPR-Cas genome-editing technologies have emerged as powerful tools for precise DNA and RNA modulation, offering promising therapeutic strategies for neurodegenerative disorders such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), and amyotrophic lateral sclerosis (ALS). This review critically evaluates current CRISPR/Cas applications in neurodegeneration, with emphasis on mechanistic insights, therapeutic outcomes, and translational feasibility. Preclinical and early translational studies demonstrate that CRISPR-Cas platforms can correct pathogenic mutations, suppress toxic gene expression, and restore neuronal function. Advanced modalities, including base and prime editing, CRISPRi/a, and RNA-targeting Cas systems, improve precision and reduce genomic damage, which is particularly advantageous in post-mitotic neurons. Emerging CRISPR-based diagnostics (e.g., SHERLOCK and DETECTR), AI-assisted sgRNA design, and machine-learning approaches for predicting off-target effects further enhance the safety, stratification, and monitoring of CRISPR therapeutics. In parallel, patient-derived brain organoids and assembloids provide scalable human-relevant platforms for mechanistic studies and preclinical validation. Despite this progress, major challenges remain, including efficient delivery across the blood-brain barrier, immune responses, long-term safety, and ethical and regulatory considerations. Overall, CRISPR-Cas technologies hold strong potential as disease-modifying interventions for neurodegenerative disorders, provided that advances in delivery systems, artificial intelligence integration, and regulatory oversight continue to evolve toward clinical translation.",
+      "url": "https://doi.org/10.3389/fneur.2025.1737468",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yashooa RK",
+        "Nabi AQ",
+        "Smail SW",
+        "Azeez SS",
+        "Nooh WA",
+        "Mustafa SA",
+        "Al-Farha AA",
+        "Capitanio N",
+        "Shekha MS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-27",
+      "doi": "10.3389/fneur.2025.1737468",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41674784",
+      "subject_terms": [
+        "Applications",
+        "Challenges",
+        "Neurodegenerative Disorders",
+        "Therapeutic strategies",
+        "Crispr–cas"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Should ApoE4 gene editing therapy be approached with caution when AD is accompanied by retinal neurodegenerative diseases?",
+      "snippet": "Should ApoE4 gene editing therapy be approached with caution when AD is accompanied by retinal neurodegenerative diseases?",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13669856",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wenhua Y",
+        "Wenjing M",
+        "Yan D",
+        "Fei L",
+        "Juan C",
+        "Xia T",
+        "Yu G",
+        "Xin L",
+        "Yanlin H",
+        "Ya G",
+        "Xuelin Y",
+        "Jing L",
+        "Meimin J",
+        "Wenyi L",
+        "Yilin K",
+        "Hongke L",
+        "Yating L"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-19",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "AMD",
+        "glaucoma",
+        "DR",
+        "AD",
+        "Apoe4",
+        "Gene Editing",
+        "Ocular Safety"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Crispr-Based In Vivo Gene Editing For Rare And Previously Untreatable Diseases",
+      "snippet": "Crispr-Based In Vivo Gene Editing For Rare And Previously Untreatable Diseases",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.6098527",
+      "_adapter": "crossref",
+      "authors": [
+        "Obi Blessing Obi"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6098527",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR Technologies for In Vivo and Ex Vivo Gene Editing",
+      "snippet": "What Is the Issue? The first therapeutics based on clustered regularly interspaced short palindromic repeats (CRISPR) technologies are entering the market. These gene editing technologies have the potential to change treatment paradigms and may be used to treat conditions that cannot be treated or cured with current methods. This report aims to provide an overview of the technologies and their current and potential roles in health care. What Are the Technologies? CRISPR is a part of bacterial immune systems that can cut DNA strands and is used as a gene editing tool. A guide ribonucleic acid (",
+      "full_text": "What Is the Issue? The first therapeutics based on clustered regularly interspaced short palindromic repeats (CRISPR) technologies are entering the market. These gene editing technologies have the potential to change treatment paradigms and may be used to treat conditions that cannot be treated or cured with current methods. This report aims to provide an overview of the technologies and their current and potential roles in health care. What Are the Technologies? CRISPR is a part of bacterial immune systems that can cut DNA strands and is used as a gene editing tool. A guide ribonucleic acid (RNA) sequence leads the CRISPR-associated nuclease to the target DNA sequence where the cut is made. These edits change the function of the gene, making genes nonfunctional or replacing the coding sequence for 1 gene with another. CRISPR can also be used to increase or decrease the expression of specific genes. What Is the Potential Impact? CRISPR-based technologies have a variety of potential applications in health care, including: treating genetic diseases understanding the genetic mechanisms of diseases and investigating the relevance of potential drug treatments managing infectious diseases through detection, treatment, and elimination. What Else Do We Need to Know? Ethical issues pertinent to the use of CRISPR include the ability to obtain adequately informed consent, the potential future consequences of gene editing and its potential unintended effects, and the impact gene editing could have on future generations. The long-term effects of CRISPR-based therapies are currently unknown. Further research into emerging applications is required. Long-term follow-up of the patients who have received the first CRISPR-based therapeutics will help inform understanding of the safety and effectiveness of these treatments. While the first of these therapies have been granted regulatory authorization, the next viable CRISPR-based therapies are still in the early phases of development, with the pivotal clinical trials not expected to be completed until at least 2027.",
+      "url": "https://doi.org/10.51731/cjht.2024.933",
+      "_adapter": "crossref",
+      "authors": [
+        "CADTH"
+      ],
+      "venue": "Canadian Journal of Health Technologies",
+      "publication_date": "2024",
+      "doi": "10.51731/cjht.2024.933",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Patient safety - defining the problems, how to manage error, and strategies to address them",
+      "snippet": "Patient safety - defining the problems, how to manage error, and strategies to address them",
+      "full_text": null,
+      "url": "https://doi.org/10.1102/1470-5206.2015.a002",
+      "_adapter": "crossref",
+      "authors": [
+        "Tom Smith"
+      ],
+      "venue": "Journal of Surgical Simulation",
+      "publication_date": "2015",
+      "doi": "10.1102/1470-5206.2015.a002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Big Decisions—And How to Make Them",
+      "snippet": "The Big Decisions—And How to Make Them",
+      "full_text": null,
+      "url": "https://doi.org/10.7551/mitpress/13492.003.0020",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "CRISPR People",
+      "publication_date": "2021",
+      "doi": "10.7551/mitpress/13492.003.0020",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Current widely-used web-based tools for CRISPR nucleases, base editors, and prime editors",
+      "snippet": "Current widely-used web-based tools for CRISPR nucleases, base editors, and prime editors",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.ggedit.2021.100004",
+      "_adapter": "crossref",
+      "authors": [
+        "Gue-Ho Hwang",
+        "Beomjong Song",
+        "Sangsu Bae"
+      ],
+      "venue": "Gene and Genome Editing",
+      "publication_date": "2021",
+      "doi": "10.1016/j.ggedit.2021.100004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "CRISPR Technologies for In Vivo and Ex Vivo Gene Editing",
+      "snippet": "What Is the Issue? The first therapeutics based on clustered regularly interspaced short palindromic repeats (CRISPR) technologies are entering the market. These gene-editing technologies have the potential to change treatment paradigms and may be used to treat conditions that cannot be treated or cured with current methods. This report aims to provide an overview of these technologies and their current and potential roles in health care. What Is the Technology? CRISPR is a novel and emerging technology, first discovered in bacterial immune systems, that can cut DNA strands and be used as a ge",
+      "full_text": "What Is the Issue? The first therapeutics based on clustered regularly interspaced short palindromic repeats (CRISPR) technologies are entering the market. These gene-editing technologies have the potential to change treatment paradigms and may be used to treat conditions that cannot be treated or cured with current methods. This report aims to provide an overview of these technologies and their current and potential roles in health care. What Is the Technology? CRISPR is a novel and emerging technology, first discovered in bacterial immune systems, that can cut DNA strands and be used as a gene-editing tool. A guide ribonucleic acid (RNA) sequence leads the CRISPR-associated nuclease to the target DNA sequence where the cut is made. These edits change the function of the gene, making genes nonfunctional or replacing the coding sequence for 1 gene with another. CRISPR can also be used to increase or decrease the expression of specific genes. What Is the Potential Impact? CRISPR-based technologies have a variety of potential applications in health care, including: treating genetic diseases understanding the genetic mechanisms of diseases and investigating the relevance of potential drug treatments managing infectious diseases through detection, treatment, and elimination. What Else Do We Need to Know? The long-term effects of CRISPR-based therapies are currently unknown. While the first of these therapies, exagamglogene autotemcel (exa-cel) (Casgevy), is the first and only CRISPR-based therapy to receive regulatory approval anywhere internationally (e.g., US, UK), as well as in Canada in September 2024, the next viable CRISPR-based therapies are still in development, with the pivotal clinical trials not expected to be completed until at least 2027. Several ethical considerations related to the use of CRISPR-based therapies have been identified, including the implications of off-target gene modifications, a need for robust informed consent processes, and a need for ethical and legal guidelines.",
+      "url": "https://doi.org/10.51731/cjht.2024.999",
+      "_adapter": "crossref",
+      "authors": [
+        "CDA-AMC"
+      ],
+      "venue": "Canadian Journal of Health Technologies",
+      "publication_date": "2024",
+      "doi": "10.51731/cjht.2024.999",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Patient safety - defining the problems, how to manage error, and strategies to address them",
+      "snippet": "Patient safety - defining the problems, how to manage error, and strategies to address them",
+      "full_text": null,
+      "url": "https://doi.org/10.1102/2051-7726.2015.a002",
+      "_adapter": "crossref",
+      "authors": [
+        "Tom Smith"
+      ],
+      "venue": "Journal of Surgical Simulation",
+      "publication_date": "2015",
+      "doi": "10.1102/2051-7726.2015.a002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Toward In Vivo Gene Therapy Using CRISPR",
+      "snippet": "Toward In Vivo Gene Therapy Using CRISPR",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4939-9170-9_18",
+      "_adapter": "crossref",
+      "authors": [
+        "Kristian Alsbjerg Skipper",
+        "Jacob Giehm Mikkelsen"
+      ],
+      "venue": "Methods in Molecular Biology",
+      "publication_date": "2019",
+      "doi": "10.1007/978-1-4939-9170-9_18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Primer on the Gene Ontology",
+      "snippet": "The Gene Ontology (GO) project is the largest resource for cataloguing gene function. The combination of solid conceptual underpinnings and a practical set of features have made the GO a widely adopted resource in the research community and an essential resource for data analysis. In this chapter, we provide a concise primer for all users of the GO. We briefly introduce the structure of the ontology and explain how to interpret annotations associated with the GO.",
+      "full_text": "The Gene Ontology (GO) project is the largest resource for cataloguing gene function. The combination of solid conceptual underpinnings and a practical set of features have made the GO a widely adopted resource in the research community and an essential resource for data analysis. In this chapter, we provide a concise primer for all users of the GO. We briefly introduce the structure of the ontology and explain how to interpret annotations associated with the GO.",
+      "url": "https://arxiv.org/abs/1602.01876v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pascale Gaudet",
+        "Nives Škunca",
+        "James C. Hu",
+        "Christophe Dessimoz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-04",
+      "doi": "10.1007/978-1-4939-3743-1_3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.01876v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dynamic-eDiTor: Training-Free Text-Driven 4D Scene Editing with Multimodal Diffusion Transformer",
+      "snippet": "Recent progress in 4D representations, such as Dynamic NeRF and 4D Gaussian Splatting (4DGS), has enabled dynamic 4D scene reconstruction. However, text-driven 4D scene editing remains under-explored due to the challenge of ensuring both multi-view and temporal consistency across space and time during editing. Existing studies rely on 2D diffusion models that edit frames independently, often causing motion distortion, geometric drift, and incomplete editing. We introduce Dynamic-eDiTor, a training-free text-driven 4D editing framework leveraging Multimodal Diffusion Transformer (MM-DiT) and 4D",
+      "full_text": "Recent progress in 4D representations, such as Dynamic NeRF and 4D Gaussian Splatting (4DGS), has enabled dynamic 4D scene reconstruction. However, text-driven 4D scene editing remains under-explored due to the challenge of ensuring both multi-view and temporal consistency across space and time during editing. Existing studies rely on 2D diffusion models that edit frames independently, often causing motion distortion, geometric drift, and incomplete editing. We introduce Dynamic-eDiTor, a training-free text-driven 4D editing framework leveraging Multimodal Diffusion Transformer (MM-DiT) and 4DGS. This mechanism consists of Spatio-Temporal Sub-Grid Attention (STGA) for locally consistent cross-view and temporal fusion, and Context Token Propagation (CTP) for global propagation via token inheritance and optical-flow-guided token replacement. Together, these components allow Dynamic-eDiTor to perform seamless, globally consistent multi-view video without additional training and directly optimize pre-trained source 4DGS. Extensive experiments on multi-view video dataset DyNeRF demonstrate that our method achieves superior editing fidelity and both multi-view and temporal consistency prior approaches. Project page for results and code: https://di-lee.github.io/dynamic-eDiTor/",
+      "url": "https://arxiv.org/abs/2512.00677v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dong In Lee",
+        "Hyungjun Doh",
+        "Seunggeun Chi",
+        "Runlin Duan",
+        "Sangpil Kim",
+        "Karthik Ramani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-11-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.00677v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gene Ontology: Pitfalls, Biases, Remedies",
+      "snippet": "The Gene Ontology (GO) is a formidable resource but there are several considerations about it that are essential to understand the data and interpret it correctly. The GO is sufficiently simple that it can be used without deep understanding of its structure or how it is developed, which is both a strength and a weakness. In this chapter, we discuss some common misinterpretations of the ontology and the annotations. A better understanding of the pitfalls and the biases in the GO should help users make the most of this very rich resource. We also review some of the misconceptions and misleading ",
+      "full_text": "The Gene Ontology (GO) is a formidable resource but there are several considerations about it that are essential to understand the data and interpret it correctly. The GO is sufficiently simple that it can be used without deep understanding of its structure or how it is developed, which is both a strength and a weakness. In this chapter, we discuss some common misinterpretations of the ontology and the annotations. A better understanding of the pitfalls and the biases in the GO should help users make the most of this very rich resource. We also review some of the misconceptions and misleading assumptions commonly made about GO, including the effect of data incompleteness, the importance of annotation qualifiers, and the transitivity or lack thereof associated with different ontology relations. We also discuss several biases that can confound aggregate analyses such as gene enrichment analyses. For each of these pitfalls and biases, we suggest remedies and best practices.",
+      "url": "https://arxiv.org/abs/1602.01875v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pascale Gaudet",
+        "Christophe Dessimoz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-04",
+      "doi": "10.1007/978-1-4939-3743-1_14",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.01875v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Formalizing line editors in Coq",
+      "snippet": "Text editors represent one of the fundamental tools that writers use - software developers, book authors, mathematicians. A text editor must work as intended in that it should allow the users to do their job. We start by introducing a small subset of a text editor - line editor. Next, we will give a concrete definition (specification) of what a complete text editor means. Afterward, we will provide an implementation of a line editor in Coq, and then we will prove that it is a complete text editor.",
+      "full_text": "Text editors represent one of the fundamental tools that writers use - software developers, book authors, mathematicians. A text editor must work as intended in that it should allow the users to do their job. We start by introducing a small subset of a text editor - line editor. Next, we will give a concrete definition (specification) of what a complete text editor means. Afterward, we will provide an implementation of a line editor in Coq, and then we will prove that it is a complete text editor.",
+      "url": "https://arxiv.org/abs/2006.03525v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Boro Sitnikovski"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.03525v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:27:28+0100"
+}

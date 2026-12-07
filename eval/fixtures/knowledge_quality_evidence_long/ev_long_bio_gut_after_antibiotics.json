@@ -1,0 +1,2416 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_bio_gut_after_antibiotics",
+  "path": "scientific_evidence",
+  "category": "biology",
+  "description": "",
+  "query_raw": "@[tool:evidence] After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up?",
+  "query_clean": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up?",
+  "retrieval_query": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up?",
+  "standalone_question": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+  "gold_subject": "gut microbiome after antibiotics",
+  "gold_facet": "recovery time and probiotics",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T14:49:38+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3,
+    "pubmed": 3,
+    "biorxiv": 3,
+    "uniprot": 3,
+    "pdb": 3,
+    "europe_pmc": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "crossref": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "arxiv": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "pubmed": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "biorxiv": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "uniprot": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "pdb": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up",
+      "europe_pmc": "After someone finishes a long course of antibiotics, how long does it usually take for their gut bacteria to recover, and do probiotics really speed that recovery up"
+    },
+    "standalone": {
+      "pubmed": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "biorxiv": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "uniprot": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "pdb": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "openalex": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "europe_pmc": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "crossref": "Gut microbiome recovery after antibiotics and the effect of probiotics",
+      "arxiv": "Gut microbiome recovery after antibiotics and the effect of probiotics"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 844.9,
+      "crossref": 8494.5,
+      "arxiv": 3942.2,
+      "pubmed": 2075.2,
+      "biorxiv": 1185.4,
+      "uniprot": 2184.0,
+      "pdb": 795.3,
+      "europe_pmc": 9109.8
+    },
+    "standalone": {
+      "pubmed": 1303.3,
+      "biorxiv": 7469.5,
+      "uniprot": 4513.5,
+      "pdb": 360.3,
+      "openalex": 847.6,
+      "europe_pmc": 29171.4,
+      "crossref": 6995.0,
+      "arxiv": 882.6
+    }
+  },
+  "gold_route_discipline": "biology",
+  "candidates": [
+    {
+      "title": "Unraveling piglet gut microbiota dynamics in response to feed additives",
+      "snippet": "Keywords: GI tract, microbiota, pig, PITChip, weaning The gastrointestinal (GI) tract of pigs is colonized by a dense and metabolically active microbiota, comprising mainly bacteria, that have not only a commensal but a symbiotic (beneficial for both) relationship with the host. These bacteria are important for host health, as they provide the pig with essential products, form a key barrier against pathogens and are involved in development and homeostasis of morphology, digestion, and host immunity. The fact that the GI tract microbiota plays such an important role in pig health, allows to inf",
+      "full_text": "Keywords: GI tract, microbiota, pig, PITChip, weaning The gastrointestinal (GI) tract of pigs is colonized by a dense and metabolically active microbiota, comprising mainly bacteria, that have not only a commensal but a symbiotic (beneficial for both) relationship with the host. These bacteria are important for host health, as they provide the pig with essential products, form a key barrier against pathogens and are involved in development and homeostasis of morphology, digestion, and host immunity. The fact that the GI tract microbiota plays such an important role in pig health, allows to influence host health by modifying microbiota composition and activity. Supplementing pigs with diet ingredients that can have an effect on the GI tract microbiota is a common strategy to affect pig’s health, especially around the time of weaning. During weaning, piglets suffer a dramatic imbalance in composition and activity of the GI tract microbial community that, during the last decades, has been treated with antibiotics to control harmful micro-organisms. This practice has raised concerns in the last years due to the cross-resistance of pathogens to antibiotics used in humans, causing a ban on their use in the European Union from January 2006 onwards. This triggered an increased interest in finding alternatives for in-feed antibiotics, such as prebiotics, probiotics, organic acids and other plant-derived bioactive compounds. This thesis presents the results of various in vitro and in vivo studies addressing the response of piglet GI tract microbiota to the supplementation with different feed additives. To this end, we developed the Pig Gastrointestinal Tract Chip (PITChip), a semi-quantitative and high throughput diagnostic tool that allows us to gain novel insight in composition and dynamics of porcine GI tract microbiota at high taxonomic and spatiotemporal resolution. Furthermore, a specific and sensitive real-time PCR assay was developed for quantification of the pathogen Streptococcus suis. This revealed that abundance of S. suis in the piglet intestine increased after weaning, whereas that of Lactobacillus populations decreased. The application of the PITChip, together with other molecular tools, allowed us to follow microbial changes in time and in response to a range of different dietary supplements. Addition of sodium butyrate (SB) and different blends of organic acids had a significant effect on the microbial profiles in different sections of the GI tract, reinforcing previous reports on the antimicrobial effect of organic acids on piglet GI tract microbiota. SB administration most strongly affected populations within the Clostridium cluster XIVa and the Bacteroidetes. Results from different studies proved as well the antimicrobial effect of essential oils, and more specifically oregano oil (carvacrol), both in vivo and in vitro. The essential oil lowered overall microbiota diversity and relative abundance of members of Clostridium clusters IV and XIVa, and several Streptococcus- and Bacteroides-like species. In conclusion, the development and application of complementary molecular tools described in this thesis provided important information towards sound design of sustainable dietary strategies aiming at the replacement of in-feed antibiotics.",
+      "url": "https://openalex.org/W2117905364",
+      "_adapter": "openalex",
+      "authors": [
+        "O. Pérez Gutiérrez"
+      ],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.18174/139643",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "feed additives",
+        "weaning",
+        "antibiotic alternatives",
+        "prebiotics",
+        "probiotics",
+        "organic acids",
+        "sodium butyrate",
+        "Streptococcus suis",
+        "Lactobacillus",
+        "Clostridium cluster XIVa",
+        "Bacteroidetes",
+        "gut microbiota dynamics",
+        "real-time PCR quantification",
+        "in vitro gut model",
+        "piglet health",
+        "Animal Nutrition and Physiology"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introduction to Wild Animal Suffering: A Guide to the Issues",
+      "snippet": "Introduction to wild animal suffering: A guide to the issues acquaint readers with the basic ideas about what wild animal suffering is, why it matters, what is currently being done about it, and what more can be done about it. It is divided into three parts. The first section describes the situation of animals living in the wild, and the ways they are being helped and can be helped. It describes the many harms that they face, such as disease, parasitism, hunger, and natural disasters. It describes how their situation is far from idyllic. It then describes how there are many valuable ways of he",
+      "full_text": "Introduction to wild animal suffering: A guide to the issues acquaint readers with the basic ideas about what wild animal suffering is, why it matters, what is currently being done about it, and what more can be done about it. It is divided into three parts. The first section describes the situation of animals living in the wild, and the ways they are being helped and can be helped. It describes the many harms that they face, such as disease, parasitism, hunger, and natural disasters. It describes how their situation is far from idyllic. It then describes how there are many valuable ways of helping animals living in the wild. The second section describes the ethics surrounding our decisions about animals. This includes what different ethical theories have to say about our treatment of animals, especially about our obligations to help animals living in the wild. It also discusses what sentience is, which animals are sentient, and why sentience is the right criterion for moral consideration. The third and final section describes how academic work can help animals. It describes welfare biology, an emerging area of research that would investigate the wellbeing of animals and effective ways of helping them. It also outlines the work that could be done in this field and ways of promoting it. The section finishes by answering objections to helping animals and explaining the importance of the future. We want to express our gratitude to Animal Charity Evaluators, which funded this work through its Effective Animal Advocacy Fund. Published by Animal Ethics4200 Park Blvd. #129Oakland, CA 94602United States of Americainfo@animal-ethics.orgwww.animal-ethics.orgAnimal Ethics is a nonprofit charity aiming at providing information and resources aboutissues related to the moral consideration of all sentient animals. It is approved by theInternal Revenue Service as a 501(c)(3) tax-exempt organization, and its FederalIdentification Number (EIN) is 46-1062870._______________________________________________________________________________________________________Suggested citation: Animal Ethics (2020) Introduction to wild animal suffering: A guide to theissues, Oakland: Animal Ethics, retrieved from https://www.animal-ethics.org/introductionwild-animal-suffering.",
+      "url": "https://openalex.org/W7214778302",
+      "_adapter": "openalex",
+      "authors": [
+        "Animal Ethics"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2020",
+      "doi": "10.5281/zenodo.23046129",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "animal welfare",
+        "sentience",
+        "moral consideration of animals",
+        "animal ethics",
+        "natural disasters",
+        "hunger",
+        "future generations",
+        "Animal Law and Welfare",
+        "Environmental Philosophy and Ethics",
+        "Animal Behavior and Welfare Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Impronta, the Cognitive Heuristics of Nature",
+      "snippet": "This book explores adaptive heuristics—simple, efficient rules forged by millions of years of natural selection—as the fundamental 'software' guiding intelligence and adaptation across all living systems. The author proposes a Universal Cognitive System where cognition is not exclusive to the human brain, but a distributed phenomenon, present from bacteria to primates. Through a unifying lens, the text examines how life operates under a shared principle of minimizing unnecessary effort (Principle of Minimum Action), seeking action paths that optimize survival. The work centers on the concept o",
+      "full_text": "This book explores adaptive heuristics—simple, efficient rules forged by millions of years of natural selection—as the fundamental 'software' guiding intelligence and adaptation across all living systems. The author proposes a Universal Cognitive System where cognition is not exclusive to the human brain, but a distributed phenomenon, present from bacteria to primates. Through a unifying lens, the text examines how life operates under a shared principle of minimizing unnecessary effort (Principle of Minimum Action), seeking action paths that optimize survival. The work centers on the concept of the Inductive Machine, an evolutionary engine that generates its own internal rules. The text examines how this self-induction mechanism allows living systems to adapt and learn through the resolution of contradictions or environmental perturbations. From the deceptive behavior of an orchid and the biological economy of a virus, to synaptic plasticity in mammals and the co-evolution between species, Imprint unveils the functional code of the \"Interior Architect\". It is an invitation to gain a new perspective on life, recognizing intelligence as an emergent property of persistence and self-organization, with profound implications for neuroscience, evolutionary biology, artificial intelligence, and the understanding of our own mind.",
+      "url": "https://openalex.org/W7115068954",
+      "_adapter": "openalex",
+      "authors": [
+        "PABLO JAVIER VALLE BERMUDEZ"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2025",
+      "doi": "10.5281/zenodo.17918158",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "adaptive heuristics",
+        "natural selection",
+        "distributed cognition",
+        "self-induction",
+        "biological adaptation",
+        "synaptic plasticity",
+        "coevolution",
+        "emergence of intelligence",
+        "self-organization",
+        "Embodied and Extended Cognition",
+        "Evolutionary Psychology and Human Behavior",
+        "Cognitive Science and Education Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Health Promoting Behaviors of Young Adults with Chronic Lyme Disease",
+      "snippet": "Lyme disease is the most prevalent arthropod-borne (tick) disease in North America. The disease is more prevalent in some Eastern and Central states than in Western states. The general problem is that, in southern California especially in Los Angeles County, both patients and practitioners fail to recognize the disease, resulting in misdiagnosis and delayed treatment. Consequently, the patient may develop the long-term, chronic Lyme disease (CLD). The purpose of this phenomenological study was to explore the impact of CLD on the health-promoting behaviors of ethnically diverse young adults fro",
+      "full_text": "Lyme disease is the most prevalent arthropod-borne (tick) disease in North America. The disease is more prevalent in some Eastern and Central states than in Western states. The general problem is that, in southern California especially in Los Angeles County, both patients and practitioners fail to recognize the disease, resulting in misdiagnosis and delayed treatment. Consequently, the patient may develop the long-term, chronic Lyme disease (CLD). The purpose of this phenomenological study was to explore the impact of CLD on the health-promoting behaviors of ethnically diverse young adults from similar educational and socioeconomic backgrounds based on their lived experiences. The geographical focus of this study was restricted to Los Angeles County, California, because researchers have demonstrated a general lack of awareness of CLD as well as a gap when it comes to representing CLD clients from diverse ethical and socio-economic groupings. Data were collected from face-to-face semistructured interviews of 9 participants, based on the health belief model constructs on an ethnically diverse group of young adults clinically diagnosed with CLD. Data were coded and explored for themes. Key results of the study include the existence of excellent health prior to CLD, marked declined in health status because of the disease not being recognized or properly treated, and the use of various modalities of treatment including conventional antibiotic treatment and complementary and alternative treatments to combat the disease. Social implications of this study include increased awareness of physicians and the community in the Los Angeles County of Lyme Disease as an emerging epidemic, development of preventive measures against this disease, and generation of rich data and propositions regarding CLD for further research.",
+      "url": "https://openalex.org/W2788251426",
+      "_adapter": "openalex",
+      "authors": [
+        "Patricia Bolivar"
+      ],
+      "venue": "ScholarWorks (Walden University)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "chronic Lyme disease",
+        "health-promoting behaviors",
+        "young adults",
+        "Health Belief Model",
+        "misdiagnosis",
+        "treatment delay",
+        "complementary and alternative medicine",
+        "antibiotic therapy",
+        "lived experience",
+        "Los Angeles County",
+        "tick-borne diseases",
+        "health awareness",
+        "Vector-borne infectious diseases",
+        "Health and Wellbeing Research",
+        "Nursing care and research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Know Your Norm\": A Comprehensive Evidence-Based Content Guide on Nutrition, Lifestyle, and Health Literacy (200 Educational Posts)",
+      "snippet": "This resource presents a complete, structured educational content plan consisting of 200 ready-to-publish posts developed for the health education project \"Know Your Norm\" (Russian: «Знай свою норму»). The project is designed to promote evidence-based health literacy among general audiences through accessible, practical, and scientifically grounded content. Philosophical foundation: The project is built on the principle formulated by Paracelsus in the 16th century: \"All things are poison, and nothing is without poison; the dosage alone makes it so a thing is not a poison.\" The core idea is tha",
+      "full_text": "This resource presents a complete, structured educational content plan consisting of 200 ready-to-publish posts developed for the health education project \"Know Your Norm\" (Russian: «Знай свою норму»). The project is designed to promote evidence-based health literacy among general audiences through accessible, practical, and scientifically grounded content. Philosophical foundation: The project is built on the principle formulated by Paracelsus in the 16th century: \"All things are poison, and nothing is without poison; the dosage alone makes it so a thing is not a poison.\" The core idea is that benefit is determined not by quantity, but by the correct dose — the body needs exactly as much as the norm requires, and everything in excess becomes harmful. Main topics covered: The 200 posts are organized into thematic sections, including: Daily nutritional norms (water, protein, fats, carbohydrates, fiber, sugar, salt) Vitamins and minerals (ADEK vitamins, iron, magnesium, zinc, calcium, vitamin D) with emphasis on safe dosages and risks of self-supplementation Sports nutrition and supplements (creatine, beta-alanine, protein, omega-3, collagen, \"fat burners\") Reading food labels and identifying hidden sugar, salt, and marketing tricks Debunking popular health myths (detox, superfoods, alkaline diet, spot reduction, 10,000 steps myth) Psychology of eating (emotional eating, nighttime binges, boredom eating, social overeating) Sleep, stress, and their impact on weight and metabolism Popular diets analysis (keto, Mediterranean, DASH, intermittent fasting, paleo, carnivore, vegan) Medical conditions and nutrition (prediabetes, insulin resistance, gastritis, anemia, hypothyroidism, gout, kidney stones, IBS, migraines) Life stages and special conditions (pregnancy, adolescence, aging over 50, athletes) Practical tools (healthy plate method, weekly meal planning, grocery lists, doctor visit checklists, annual blood test checklist) Target audience: General public interested in evidence-based health information, content creators, health educators, nutrition students, and anyone seeking reliable guidance on nutrition and lifestyle without fanaticism or pseudoscience. Disclaimer: This material is intended for educational and informational purposes only. It is not a substitute for professional medical, dietary, or nutritional advice. All norms mentioned (e.g., 30 ml of water per kg of body weight, 1–2 g of protein per kg) are general guidelines for healthy adults and must be adjusted by a qualified healthcare professional based on individual conditions such as kidney, heart, or metabolic diseases. Readers are encouraged to consult a physician and obtain laboratory tests before starting any supplementation or dietary changes.",
+      "url": "https://openalex.org/W7223550674",
+      "_adapter": "openalex",
+      "authors": [
+        "Azizbek Sadikov"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.23639498",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "health literacy",
+        "nutrition education",
+        "vitamins and minerals",
+        "sports nutrition",
+        "food labels",
+        "health myths",
+        "psychology of eating",
+        "stress and sleep",
+        "popular diets",
+        "prediabetes",
+        "insulin resistance",
+        "prenatal nutrition",
+        "meal planning",
+        "evidence-based health information",
+        "Health and Lifestyle Studies",
+        "Health Literacy and Information Accessibility"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Посібник з читання та перекладу галузевого тексту",
+      "snippet": "The manual focuses on the development of reading and translation skills by the students dealing with the LSP text. The original texts taken from Internet sources are offered for their communicative analysis and translation. The manual is aimed at the students of Biology and translation students and anyone interested in special text analysis, comprehension and effective communication in the world of technology and science.",
+      "full_text": "The manual focuses on the development of reading and translation skills by the students dealing with the LSP text. The original texts taken from Internet sources are offered for their communicative analysis and translation. The manual is aimed at the students of Biology and translation students and anyone interested in special text analysis, comprehension and effective communication in the world of technology and science.",
+      "url": "https://openalex.org/W7169737130",
+      "_adapter": "openalex",
+      "authors": [
+        "Serhiy Babiy",
+        "Yuliia Babchuk",
+        "Yuliia HOLOVASHCHENKO",
+        "Прохоров Микола Георгійович"
+      ],
+      "venue": "eKNUTSHIR",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "specialized language",
+        "reading skills",
+        "translation skills",
+        "technical translation",
+        "online texts",
+        "communicative analysis",
+        "comprehension",
+        "science communication",
+        "Translation Studies and Practices",
+        "Second Language Learning and Teaching",
+        "EFL/ESL Teaching and Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "English",
+      "snippet": "Посібник розрахований на студентів та аспірантів вищих учбових закладів харчової промисловості зa напрямом “Біотехнологія\". Посібник складається з 16 уроків, кожний з яких поділений на дві частини. Кожна частина містить оригінальний текст зі спеціальності “Біотехнологія.” Перша частина включає також активний словник, текстові, лексичні, граматичні та комунікативні вправи вправи для розвитку усного та письмового мовлення. Друга частина містить лексичні та комунікативні вправи. Книга містить ілюстрації.",
+      "full_text": "Посібник розрахований на студентів та аспірантів вищих учбових закладів харчової промисловості зa напрямом “Біотехнологія\". Посібник складається з 16 уроків, кожний з яких поділений на дві частини. Кожна частина містить оригінальний текст зі спеціальності “Біотехнологія.” Перша частина включає також активний словник, текстові, лексичні, граматичні та комунікативні вправи вправи для розвитку усного та письмового мовлення. Друга частина містить лексичні та комунікативні вправи. Книга містить ілюстрації.",
+      "url": "https://openalex.org/W7197198441",
+      "_adapter": "openalex",
+      "authors": [
+        "Наталія Дмитрівна Ткаченко",
+        "Ольга Петрівна Авраменко"
+      ],
+      "venue": "Institutional Repository of National University of Food Technologies",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "English for specific purposes",
+        "biotechnology terminology",
+        "English language teaching",
+        "food industry",
+        "vocabulary exercises",
+        "grammar exercises",
+        "communicative exercises",
+        "oral and written communication",
+        "EFL/ESL Teaching and Learning",
+        "English Language Learning and Teaching",
+        "Second Language Acquisition and Learning"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recent advances in understanding tourette syndrome, tic disorders and functional tics",
+      "snippet": "Recent advances in understanding tourette syndrome, tic disorders and functional tics",
+      "full_text": null,
+      "url": "https://openalex.org/W4367358658",
+      "_adapter": "openalex",
+      "authors": [
+        "Amanda Ludlow",
+        "Seonaid Anderson",
+        "Kevin J Black",
+        "Christine Conelea"
+      ],
+      "venue": "Frontiers research topics",
+      "publication_date": "2023",
+      "doi": "10.3389/978-2-8325-2164-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Tourette syndrome",
+        "tic disorders",
+        "motor and vocal tics",
+        "Obsessive-Compulsive Spectrum Disorders",
+        "Stuttering Research and Treatment",
+        "Deep Brain Stimulation and Movement Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Long Does It Take to Recover from a Drawdown?",
+      "snippet": "* Investment management firms routinely hire and fire employees based on the performance of their portfolios. * Such performance is evaluated through popular metrics that assume IID Normal returns, like Sharpe ratio, Sortino ratio, Treynor ratio, Information ratio, etc. * Investment returns are far from IID Normal. * Conclusion 1: Firms evaluating performance through Sharpe ratio are firing up to three times more skillful managers than originally targeted. This is very costly to firms and investors, and is a direct consequence of wrongly assuming that returns are IID Normal. * Conclusion 2: An",
+      "full_text": "* Investment management firms routinely hire and fire employees based on the performance of their portfolios. * Such performance is evaluated through popular metrics that assume IID Normal returns, like Sharpe ratio, Sortino ratio, Treynor ratio, Information ratio, etc. * Investment returns are far from IID Normal. * Conclusion 1: Firms evaluating performance through Sharpe ratio are firing up to three times more skillful managers than originally targeted. This is very costly to firms and investors, and is a direct consequence of wrongly assuming that returns are IID Normal. * Conclusion 2: An accurate performance evaluation methodology is worth a substantial portion of the fees paid to hedge funds. There is a 20% loss of the drawdown for every false positive. For a large firm, this amounts to tens of millions of dollars lost annually, as a result of wrongly assuming that returns are IID Normal.",
+      "url": "https://doi.org/10.2139/ssrn.2254668",
+      "_adapter": "crossref",
+      "authors": [
+        "Marcos López de Prado"
+      ],
+      "venue": null,
+      "publication_date": "2013",
+      "doi": "10.2139/ssrn.2254668",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "It feels instantaneous, but how long does it really take to think a thought?",
+      "snippet": "It feels instantaneous, but how long does it really take to think a thought?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.rxcydqjxm",
+      "_adapter": "crossref",
+      "authors": [
+        "Tim Welsh"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.rxcydqjxm",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Long Does it Take for Tropical Marine Fish Stocks to Recover after Declines?Case Studies from the Southwest Coast of India",
+      "snippet": "How Long Does it Take for Tropical Marine Fish Stocks to Recover after Declines?Case Studies from the Southwest Coast of India",
+      "full_text": null,
+      "url": "https://doi.org/10.18520/cs/v110/i4/584-594",
+      "_adapter": "crossref",
+      "authors": [
+        "K. S. Mohamed",
+        "S. Veena"
+      ],
+      "venue": "Current Science",
+      "publication_date": "2016",
+      "doi": "10.18520/cs/v110/i4/584-594",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How long does it take to recover from a concussion?",
+      "snippet": "How long does it take to recover from a concussion?",
+      "full_text": null,
+      "url": "https://doi.org/10.1097/01.nnn.0001007088.46506.88",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael S. Jaffee"
+      ],
+      "venue": "Brain &amp; Life",
+      "publication_date": "2024",
+      "doi": "10.1097/01.nnn.0001007088.46506.88",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "APA Journals Article Spotlight: Take Five: How Long a Break Do You Really Need?",
+      "snippet": "APA Journals Article Spotlight: Take Five: How Long a Break Do You Really Need?",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e503362020-001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2020",
+      "doi": "10.1037/e503362020-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do my eyes adjust to the dark and how long does it take?",
+      "snippet": "How do my eyes adjust to the dark and how long does it take?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.374qejnc5",
+      "_adapter": "crossref",
+      "authors": [
+        "Mark Fairchild"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.374qejnc5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Postoperative Follow-Up of Extreme Carpal Tunnel Syndrome: How Long Does It Take to Recover Thumb Opposition?",
+      "snippet": "Postoperative Follow-Up of Extreme Carpal Tunnel Syndrome: How Long Does It Take to Recover Thumb Opposition?",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jhsa.2014.06.070",
+      "_adapter": "crossref",
+      "authors": [
+        "Tatsuki Ebata",
+        "Susumu Tokunaga",
+        "Yoshihiro Abe"
+      ],
+      "venue": "The Journal of Hand Surgery",
+      "publication_date": "2014",
+      "doi": "10.1016/j.jhsa.2014.06.070",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How long does laparoscopic surgery really take? Lessons learned from 1000 operative laparoscopies",
+      "snippet": "How long does laparoscopic surgery really take? Lessons learned from 1000 operative laparoscopies",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/humrep/14.1.39",
+      "_adapter": "crossref",
+      "authors": [
+        "A. Shushan"
+      ],
+      "venue": "Human Reproduction",
+      "publication_date": "1999",
+      "doi": "10.1093/humrep/14.1.39",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gut microbiome dysbiosis and associated metabolome changes in tuberculosis patients resolve partially post-therapy.",
+      "snippet": "Mycobacterium tuberculosis (Mtb) infection in the host and subsequent treatment with anti-tuberculosis drugs impact lung pathophysiology and influence the lung and gut microbiome. Elucidating the role of the gut microbiome and its metabolites in the perturbed metabolic and immune functions observed in tuberculosis (TB) might help design corrective prebiotic and probiotic mixtures. In this study, fecal samples (n = 107) of drug-naïve active TB patients (ATB) and controls (other respiratory disease: NTB and healthy) from the two clinical sites were analyzed for microbiota composition (16S rRNA s",
+      "full_text": "Mycobacterium tuberculosis (Mtb) infection in the host and subsequent treatment with anti-tuberculosis drugs impact lung pathophysiology and influence the lung and gut microbiome. Elucidating the role of the gut microbiome and its metabolites in the perturbed metabolic and immune functions observed in tuberculosis (TB) might help design corrective prebiotic and probiotic mixtures. In this study, fecal samples (n = 107) of drug-naïve active TB patients (ATB) and controls (other respiratory disease: NTB and healthy) from the two clinical sites were analyzed for microbiota composition (16S rRNA sequencing), metabolites (GC-TOF-MS), and their correlation. In addition, a longitudinal follow-up study was conducted to understand the dynamics of the microbiota and metabolites during anti-TB treatment in a small cohort (n = 10). Gut microbiota showed site-specificity; however, an overall reduction in alpha diversity was observed in disease states compared with healthy subjects. Underrepresentation of gut commensals (Faecalibacterium, Ligilactobacillus and Romboustia) and overrepresentation of Thomasclavelia and Clostridioides were observed among active TB patients. The longitudinally followed-up ATB subjects undergoing treatment showed a time-dependent increase in beta-diversity variance. Over time, the beta diversity of follow-up subjects was almost similar to that of healthy controls. Decrease in the abundance of Streptococcus occurred after anti-TB treatment, with higher levels of opportunistic pathogens, such as Escherichia and Stenotrophomonas. Similarly, specific fecal metabolites also returned to pretreatment levels in relative abundance at later time points. The gut microbiota of TB patients showed dysbiosis at the time of case presentation and partially resolved upon complete therapeutic interventions. Partial recovery of microbiota observed during treatment is also reflected in the fecal metabolome, indicating the possible use of microbiome and metabolites as adjunct therapeutics in TB. © 2026. International Centre for Genetic Engineering and Biotechnology.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43015590/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Sahu, Sukanya",
+        "Kaushik, Sandeep R",
+        "Chaudhary, Shweta",
+        "Mohapatra, Amit Kumar",
+        "Kupa, Rukuwe-U",
+        "Kapfo, Wetesho",
+        "Saha, Sourav",
+        "Das, Ranjit",
+        "Bhalla, Nikhil",
+        "Kaur, Manjeet",
+        "Sivaji, Yuvaranjani",
+        "Das, Bhabatosh",
+        "Das, Anjan",
+        "Khamo, Vinotsole",
+        "Nanda, Ranjan Kumar"
+      ],
+      "venue": "BMC microbiology",
+      "publication_date": "2026-Nov",
+      "doi": "10.1186/s12866-026-05462-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43015590",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Dysbiosis",
+        "Feces",
+        "Metabolome",
+        "Gastrointestinal Microbiome",
+        "RNA, Ribosomal, 16S",
+        "Tuberculosis",
+        "Antitubercular Agents",
+        "Female",
+        "Male",
+        "Longitudinal Studies",
+        "Adult",
+        "Bacteria",
+        "Middle Aged",
+        "Mycobacterium tuberculosis"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Endogenous CRISPR-Based Removal of Tetracycline Resistance in Bifidobacterium animalis subsp. lactis Through a Safe-by-Design Approach.",
+      "snippet": "Bifidobacterium animalis subsp. lactis is widely used as a probiotic; however, the presence of the tetracycline resistance gene tetW raises safety and regulatory concerns due to its potential mobility within the gut microbiome. Here, we applied a Safe-by-Design strategy using the endogenous CRISPR-Cas system of B. animalis subsp. lactis BLC01 to inactivate tetW through the introduction of premature stop codons. Whole-genome sequencing confirmed the intended editing and excluded relevant off-target effects. tetW inactivation markedly reduced the tetracycline minimum inhibitory concentration, re",
+      "full_text": "Bifidobacterium animalis subsp. lactis is widely used as a probiotic; however, the presence of the tetracycline resistance gene tetW raises safety and regulatory concerns due to its potential mobility within the gut microbiome. Here, we applied a Safe-by-Design strategy using the endogenous CRISPR-Cas system of B. animalis subsp. lactis BLC01 to inactivate tetW through the introduction of premature stop codons. Whole-genome sequencing confirmed the intended editing and excluded relevant off-target effects. tetW inactivation markedly reduced the tetracycline minimum inhibitory concentration, restoring susceptibility below the tetracycline cut-off value for bifidobacteria (8 μg/mL). Comparative phenotypic analyses demonstrated that the edited strain (BLC01-2F3G10) retained key probiotic traits, including tolerance to acid, bile, and osmotic stress, exopolysaccharide production, aggregation capacity, survival during simulated gastrointestinal digestion and adhesion to intestinal epithelial cells. Importantly, no reversion to tetracycline resistance was observed after prolonged exposure to sub-inhibitory minimal selective antimicrobial concentration, indicating genetic stability of the edited phenotype. Collectively, these findings demonstrate that endogenous CRISPR-based genome editing can be leveraged to selectively remove antimicrobial resistance determinants from probiotic strains while preserving functionality, supporting the development of next-generation probiotics with an improved safety profile and reduced potential for antimicrobial resistance dissemination in the human gut. © 2026 The Author(s). Microbial Biotechnology published by John Wiley & Sons Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42740595/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Bozzetti, Marianna",
+        "Raneri, Matteo",
+        "Cortimiglia, Claudia",
+        "Milani, Giovanni",
+        "Volontè, Federica",
+        "Lucchini, Franco",
+        "Bassi, Daniela",
+        "Cocconcelli, Pier Sandro"
+      ],
+      "venue": "Microbial biotechnology",
+      "publication_date": "2026-Sep",
+      "doi": "10.1111/1751-7915.70443",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42740595",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Tetracycline Resistance",
+        "Bifidobacterium animalis",
+        "Tetracycline",
+        "Anti-Bacterial Agents",
+        "CRISPR-Cas Systems",
+        "Microbial Sensitivity Tests",
+        "Gene Editing",
+        "Probiotics",
+        "Humans",
+        "Genome, Bacterial",
+        "Whole Genome Sequencing"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Plant-based beverage fermented by a potential probiotic co-culture of Pichia kluyveri and Lactiplantibacillus plantarum: bioactive composition, bioaccessibility, and modulation of antibiotic-induced gut dysbiosis.",
+      "snippet": "Plant-based beverages are promising non-dairy matrices for delivering probiotic microorganisms and fermentation-derived bioactive compounds. The present study investigated the impact of fermenting a beverage composed of oats, almonds, and sunflower seeds with the potential probiotic co-culture Lactiplantibacillus plantarum CCMA 0743 and Pichia kluyveri CCMA 0615. The effects on beverage composition, bioaccessibility of bioactive compounds, and modulation of antibiotic-induced gut dysbiosis in BALB/c mice were assessed. After 24 h of fermentation, the fermented beverage exhibited high microbial",
+      "full_text": "Plant-based beverages are promising non-dairy matrices for delivering probiotic microorganisms and fermentation-derived bioactive compounds. The present study investigated the impact of fermenting a beverage composed of oats, almonds, and sunflower seeds with the potential probiotic co-culture Lactiplantibacillus plantarum CCMA 0743 and Pichia kluyveri CCMA 0615. The effects on beverage composition, bioaccessibility of bioactive compounds, and modulation of antibiotic-induced gut dysbiosis in BALB/c mice were assessed. After 24 h of fermentation, the fermented beverage exhibited high microbial viability, with L. plantarum and P. kluyveri reaching 9.32 and 7.05 log CFU/mL, respectively. The process facilitated carbohydrate utilization, acidification, and the generation of bioactive metabolites. Nutritional and functional profiles were enhanced, as evidenced by increased concentrations of linoleic acid, short-chain fatty acids, caffeic, gallic, and vanillic acids, vitamins B2 and B12, and γ-aminobutyric acid (GABA). Simulated gastrointestinal digestion demonstrated improved bioaccessibility of essential amino acids and B-complex vitamins. In vivo, a vancomycin-induced gut dysbiosis model was established, characterized by depletion of Bacillota and Bacteroidota and by the expansion of Pseudomonadota and Enterobacteriaceae-related taxa. Administration of the fermented beverage promoted microbial recovery, increasing the abundance of taxa associated with intestinal homeostasis and short-chain fatty acid production, particularly the Lachnospiraceae and Oscillospiraceae families. Collectively, these findings indicate that fermentation with a potential probiotic co-culture enhances the nutritional and functional quality of plant-based beverages and facilitates the restoration of gut microbial balance following antibiotic-induced dysbiosis, underscoring its potential as a functional non-dairy probiotic food. Copyright © 2026 The Authors. Published by Elsevier Ltd.. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42637394/",
+      "_adapter": "pubmed",
+      "authors": [
+        "de Souza, Hygor Lendell Silva",
+        "de Sousa Melo, Dirceu",
+        "de Castro, Andreísa Teixeira",
+        "Resende, Iara Ferreira",
+        "Buttrós, Victor Hugo",
+        "de Miranda, Nayara Martins Zille",
+        "Ramos, Cíntia Lacerda",
+        "Esteves, Elizabethe Adriana",
+        "Schwan, Rosane Freitas",
+        "Dias, Disney Ribeiro"
+      ],
+      "venue": "Food research international (Ottawa, Ont.)",
+      "publication_date": "2026-Oct",
+      "doi": "10.1016/j.foodres.2026.120292",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42637394",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Probiotics",
+        "Animals",
+        "Dysbiosis",
+        "Anti-Bacterial Agents",
+        "Coculture Techniques",
+        "Mice, Inbred BALB C",
+        "Lactiplantibacillus plantarum",
+        "Fermentation",
+        "Pichia",
+        "Mice",
+        "Fermented Beverages",
+        "Diet, Plant-Based",
+        "Gastrointestinal Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Antibiotic-Driven Gut Microbiome Dysbiosis: Resistome Dynamics, Metabolic Disruption, and Paths to Restoration.",
+      "snippet": "The gut microbiome is a dynamic ecosystem that plays essential roles in host metabolism, immune regulation, colonization resistance, and maintenance of intestinal homeostasis. Antibiotic exposure profoundly disrupts this ecosystem by reducing microbial diversity, depleting beneficial commensals, reshaping microbial metabolic functions, and remodeling the gut resistome through the selection and dissemination of antibiotic resistance genes (ARGs). Increasing evidence from longitudinal metagenomic, multi-omics, and experimental studies indicates that these perturbations may persist long after ant",
+      "full_text": "The gut microbiome is a dynamic ecosystem that plays essential roles in host metabolism, immune regulation, colonization resistance, and maintenance of intestinal homeostasis. Antibiotic exposure profoundly disrupts this ecosystem by reducing microbial diversity, depleting beneficial commensals, reshaping microbial metabolic functions, and remodeling the gut resistome through the selection and dissemination of antibiotic resistance genes (ARGs). Increasing evidence from longitudinal metagenomic, multi-omics, and experimental studies indicates that these perturbations may persist long after antibiotic withdrawal due to incomplete ecological recovery, sustained mobile genetic element-mediated ARG dissemination, and altered microbiome resilience. Beyond antimicrobial resistance, antibiotic-induced dysbiosis has been associated with reduced short-chain fatty acid production, altered bile acid metabolism, impaired epithelial barrier function, and broader disturbances in host metabolic homeostasis, although many of these relationships remain associative rather than causal. This review provides an integrated overview of antibiotic-driven gut microbiome dysbiosis, emphasizing the ecological, functional, metabolic, and resistome-level consequences of antibiotic exposure together with the mechanisms governing microbiome recovery. Current microbiome-targeted restoration strategies, including probiotics, phage therapy, fecal microbiota transplantation, and next-generation microbiome therapeutics, are critically evaluated with particular attention to their evidence maturity, limitations, and translational potential. Finally, key knowledge gaps and future research priorities are discussed to support the development of more effective microbiome-preserving antimicrobial strategies and to limit the long-term dissemination of antimicrobial resistance.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42505651/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Niculescu, Adelina-Gabriela",
+        "Iacob, Cristina-Maria",
+        "Brătilă, Elvira",
+        "Tocariu, Raluca",
+        "Coroleucă, Ciprian Andrei",
+        "Corcionivoschi, Nicolae",
+        "Vrancianu, Corneliu Ovidiu",
+        "Popescu, Delia-Laura",
+        "Popa, Gabriela Loredana",
+        "Popa, Mircea Ioan",
+        "Cristian, Roxana-Elena",
+        "Grigore, Georgiana-Alexandra"
+      ],
+      "venue": "Antibiotics (Basel, Switzerland)",
+      "publication_date": "2026-Jul",
+      "doi": "10.3390/antibiotics15070688",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42505651",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evaluation of autologous fecal microbiota transplantation for restoring equine gut microbiota after antibiotic-induced dysbiosis.",
+      "snippet": "Microbial resilience is important to maintain a healthy gut environment in horses, especially after antibiotic administration, but the efficacies of post-antibiotic recovery strategies remain poorly characterized. We used microbial amplicon sequencing to compare spontaneous recovery, autologous fecal microbiota transplantation (FMT), and probiotic administration in 18 horses following antibiotic-induced dysbiosis. Clinically healthy horses received a combination of cephalothin and minocycline for 5 consecutive days before intervention. Fecal microbial recovery was longitudinally evaluated by u",
+      "full_text": "Microbial resilience is important to maintain a healthy gut environment in horses, especially after antibiotic administration, but the efficacies of post-antibiotic recovery strategies remain poorly characterized. We used microbial amplicon sequencing to compare spontaneous recovery, autologous fecal microbiota transplantation (FMT), and probiotic administration in 18 horses following antibiotic-induced dysbiosis. Clinically healthy horses received a combination of cephalothin and minocycline for 5 consecutive days before intervention. Fecal microbial recovery was longitudinally evaluated by using community-level dissimilarity metrics. Antibiotic treatment induced marked dysbiosis in all horses. Autologous FMT resulted in significantly faster recovery toward individual pre-treatment baselines compared with spontaneous recovery (significantly lower dissimilarity at day 3 post-treatment, P < 0.05), whereas the effects of probiotics were only evident in cumulative recovery metrics and not at specific time points. These findings indicate that autologous FMT has the potential to accelerate the recovery of the equine gut microbiota following antibiotic-induced dysbiosis. Copyright © 2026 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42250826/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Kinoshita, Yuta",
+        "Sato, Wataru",
+        "Ueno, Takanori"
+      ],
+      "venue": "Journal of equine veterinary science",
+      "publication_date": "2026-Oct",
+      "doi": "10.1016/j.jevs.2026.106049",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42250826",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Horses",
+        "Fecal Microbiota Transplantation",
+        "Anti-Bacterial Agents",
+        "Dysbiosis",
+        "Gastrointestinal Microbiome",
+        "Horse Diseases",
+        "Male",
+        "Female",
+        "Feces",
+        "Probiotics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Intestinal microbiome in necrotic enteritis infection of broiler and comparison of treatment alternatives.",
+      "snippet": "Clostridium perfringens is the primary causative agent of necrotic enteritis (NE), a gastrointestinal disease that leads to substantial economic losses in poultry. This study aims to characterize the intestinal microbiome of chickens and assess the effects of Bacillus velezensis on gut microbiota and recovery from necrotic enteritis, comparing its efficacy to antibiotic treatment. The experiment involved five groups, each consisting of 16 chickens. The first group, the start-of-challenge (DB) group, included day-old chicks. The second group, the post-challenge control (DS) group, was reared un",
+      "full_text": "Clostridium perfringens is the primary causative agent of necrotic enteritis (NE), a gastrointestinal disease that leads to substantial economic losses in poultry. This study aims to characterize the intestinal microbiome of chickens and assess the effects of Bacillus velezensis on gut microbiota and recovery from necrotic enteritis, comparing its efficacy to antibiotic treatment. The experiment involved five groups, each consisting of 16 chickens. The first group, the start-of-challenge (DB) group, included day-old chicks. The second group, the post-challenge control (DS) group, was reared until the end of the trial. The third group was infected with C. perfringens (NE group). The fourth group received both C. perfringens and B. velezensis (BV group), while the fifth group was treated with C. perfringens and amoxicillin (AB group). All chickens were euthanized via cervical dislocation following the experimental infection. Fecal samples collected from the cecum underwent 16 S rRNA gene-based metagenomic analysis, and the resulting data were statistically evaluated. Macroscopic examination after euthanasia revealed pathological changes in the intestines of chickens in the NE group, which had received only C. perfringens. Their intestines appeared swollen, with slight mild mucosal hemorrhage. In contrast, no macroscopic lesions were observed in the DB, DS, BV, or AB groups. Microbiome analysis showed a decline in microbial diversity within the NE group. The BV group exhibited a microbial composition most similar to that of healthy animals, followed by the AB group. The study concludes that B. velezensis could serve as an alternative to prophylactic antibiotics in mitigating the adverse effects of necrotic enteritis on the gut microbiome. © 2026. The Author(s), under exclusive licence to Springer Nature B.V.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42207344/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Cagirgan, Ozge Yilmaz",
+        "Korkmaz, Serol",
+        "Diker, Kadir Serdar"
+      ],
+      "venue": "Tropical animal health and production",
+      "publication_date": "2026-May",
+      "doi": "10.1007/s11250-026-05068-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42207344",
+      "publication_types": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Chickens",
+        "Clostridium Infections",
+        "Poultry Diseases",
+        "Enteritis",
+        "Clostridium perfringens",
+        "Anti-Bacterial Agents",
+        "Gastrointestinal Microbiome",
+        "Bacillus",
+        "Probiotics",
+        "Amoxicillin",
+        "Necrosis",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Early-Life Iron Exposure Influences Long-Term Gut Microbiota Recovery After Intestinal Dysbiosis.",
+      "snippet": "Host-microbiota interactions during the neonatal window of opportunity have gained significant interest as factors influencing long-term health. Factors such as nutrient availability may shape the microbial community, and iron is no exception to this rule. Although the use of iron supplementation is widespread during infancy, this micronutrient is known to have profound effects on gut microbiota. This study aimed to determine how early-life iron supplementation shapes gut microbiota composition and whether it influences recovery from gut dysbiosis later in life. Three-week-old female C57BL/6 m",
+      "full_text": "Host-microbiota interactions during the neonatal window of opportunity have gained significant interest as factors influencing long-term health. Factors such as nutrient availability may shape the microbial community, and iron is no exception to this rule. Although the use of iron supplementation is widespread during infancy, this micronutrient is known to have profound effects on gut microbiota. This study aimed to determine how early-life iron supplementation shapes gut microbiota composition and whether it influences recovery from gut dysbiosis later in life. Three-week-old female C57BL/6 mice were fed an iron-excess diet for five weeks during the critical period of microbiota establishment. After a two-week washout period to normalize luminal iron content, dysbiosis was induced using either dextran sulfate sodium-induced acute colitis or antibiotic treatment. Mice were then allowed an 8-week recovery period. Gut microbiota composition was longitudinally analyzed by 16S rRNA gene sequencing of fecal samples. Early-life iron supplementation induced durable alterations in gut microbiota composition, with differences persisting even after luminal iron normalization (β-diversity, PERMANOVA p < 0.01). At the endpoint, mice exposed to an iron-sufficient diet remained significantly more distant from their baseline compared to the excess iron group in both the dextran sulfate sodium (33% greater distance) and antibiotic (41% greater distance) models (both p < 0.05). Notably, this pattern was not observed when supplementation occurred in adulthood. In the dextran sulfate sodium model, mice that received an iron-sufficient diet during early life showed an expansion of the probiotic Ligilactobacillus murinus , which positively correlated with fecal succinate levels. Conversely, in the antibiotic-induced model, early-life exposure to an iron-sufficient diet was associated with a more pronounced dysbiosis characterized by a nearly two-fold-greater loss in α-diversity compared to 500 ppm mice (∆Shannon: 1.98 ± 0.22 vs. 1.02 ± 0.25, p < 0.01). These findings suggest that early-life iron supplementation influences long-term host-microbiota interactions and recovery from gut dysbiosis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42197492/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Maumy, Thibault",
+        "McCartney, Claire",
+        "Ajayi, Ayodeji Samuel",
+        "Gerkins, Claire",
+        "Fragoso, Gabriela",
+        "Calvé, Annie",
+        "Santos, Manuela M"
+      ],
+      "venue": "Microorganisms",
+      "publication_date": "2026-May",
+      "doi": "10.3390/microorganisms14051105",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42197492",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Role of the Gut Microbiota in Functional Recovery after Peripheral Nerve Injury: A Narrative Review.",
+      "snippet": "While researchers have previously pointed to the peripheral nervous system as a method of transportation for the gut microbiota metabolites to distant organs, researchers have more recently studied the impact of gut microbiota on the peripheral nerves. The purpose of this review was to synthesize the literature on how modulation of the gut microbiota impacts functional recovery following peripheral nerve injury. Electronic searches were conducted in Ovid/Medline and PubMed to identify articles that discuss gut microbiome interventions following peripheral nerve injury in sciatic nerve chronic ",
+      "full_text": "While researchers have previously pointed to the peripheral nervous system as a method of transportation for the gut microbiota metabolites to distant organs, researchers have more recently studied the impact of gut microbiota on the peripheral nerves. The purpose of this review was to synthesize the literature on how modulation of the gut microbiota impacts functional recovery following peripheral nerve injury. Electronic searches were conducted in Ovid/Medline and PubMed to identify articles that discuss gut microbiome interventions following peripheral nerve injury in sciatic nerve chronic constriction injury or crush injury animal models and the effects on peripheral nerve regeneration and functional recovery. Twelve articles met inclusion criteria; all were prospective studies in animal models. Four interventions were identified by the twelve studies, including probiotics, antibiotics, intermittent fasting, and naturopathic compounds. Probiotic treatment and dietary interventions targeted at modulating the gut microbiota improved histological, sensory, and motor outcomes following peripheral nerve injury. While antibiotic treatment negatively impacted recovery after peripheral nerve injury, co-treatment with probiotics or reconstitution of the gut microbiota through fecal microbiota transplantation was able to rescue these negative effects. Alterations in the gut microbiota, whether induced by antibiotics, probiotics, intermittent fasting, or dietary interventions, impact functional recovery, neuropathic pain, and inflammatory processes. However, future research should focus on identifying the specific microbial taxa responsible for neuroregenerative effects and developing standardized protocols for probiotic treatment to optimize improvement in peripheral nerve recovery after injury.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42186662/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Mueller, Madeline K",
+        "Rousseau, Sarah R",
+        "Hark, Gillian M",
+        "Shaffer, Lauren R",
+        "Rizvanović, Bryce F",
+        "Nuelle, Julia A V"
+      ],
+      "venue": "Orthopedic reviews",
+      "publication_date": "2026",
+      "doi": "10.52965/001c.162156",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42186662",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The ability of probiotic strain Escherichia coli O83:K24:H31 to modulate gut homeostasis and immune function after antibiotic-induced dysbiosis",
+      "snippet": "<title>Abstract</title>  <p>  A healthy microbiome and a homeostatic interaction between the microbiome and the host immune system are essential for proper nutrition and overall health. Excessive use of antibiotics (ATB) can disrupt the healthy gut microenvironment, leading to dysbiosis, a condition linked to a wide range of disorders and diseases. Alterations in the composition and function of the microbiota have been associated with a broad spectrum of various pathological conditions In this work, we investigate the effect of ATB administration on microbiota composition and immune modulation",
+      "full_text": "<title>Abstract</title>  <p>  A healthy microbiome and a homeostatic interaction between the microbiome and the host immune system are essential for proper nutrition and overall health. Excessive use of antibiotics (ATB) can disrupt the healthy gut microenvironment, leading to dysbiosis, a condition linked to a wide range of disorders and diseases. Alterations in the composition and function of the microbiota have been associated with a broad spectrum of various pathological conditions In this work, we investigate the effect of ATB administration on microbiota composition and immune modulation, with a particular focus on neutrophil dynamics. We evaluated the capacity of the probiotic strain  <italic>Escherichia coli</italic>  O83:K24:H31 (EcO83) to mitigate ATB-induced dysbiosis and restore immune function. As expected, ATB treatment reduced microbiota diversity, which was partially restored by EcO83 supplementation. Furthermore, ATB administration affected the expression of tight junction proteins in the small intestine, an effect reversed by EcO83 treatment. Notably, our data indicates that ATB-induced dysbiosis accelerates neutrophil aging and reduces the release of neutrophils from the bone marrow. EcO83 supplementation counteracts these effects by promoting the influx of newly generated neutrophils into circulation. Overall, our findings confirm that ATB treatment disrupts gut microbiota homeostasis, adversely affecting immune function, including neutrophil turnover. However, probiotic supplementation with EcO83 can at least partially restore microbiome composition and immune homeostasis, highlighting its potential therapeutic application in mitigating ATB-induced dysbiosis.  </p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-6503496/v1",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Miková E",
+        "Krčmářová E",
+        "Černý V",
+        "Sklenářová L",
+        "Avramová P",
+        "Věcek J",
+        "Procházka J",
+        "Kubik-Zahorodna A",
+        "Petrásková P",
+        "Novotná O",
+        "Schabussová I",
+        "Hrdý J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-05-20",
+      "doi": "10.21203/rs.3.rs-6503496/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Regulation of schistosomiasis by the host gut microbiome",
+      "snippet": "<title>Abstract</title>  <p>  <bold>Background</bold>  : Host responses to helminth infections, such as schistosomiasis, are influenced by genetic factors and the microbiome, which play crucial roles in shaping immune response. This study investigates the interplay between host genetics and the gut microbiome during chronic schistosomiasis.  <bold>Results</bold>  : Using two genetically different murine models (SPF1 C57BL/6 and SPF2 C57BL/6), with different susceptibility to chronic schistosomiasis, we found that the gut microbial profile is vital for the host resistance. Fecal microbiota tran",
+      "full_text": "<title>Abstract</title>  <p>  <bold>Background</bold>  : Host responses to helminth infections, such as schistosomiasis, are influenced by genetic factors and the microbiome, which play crucial roles in shaping immune response. This study investigates the interplay between host genetics and the gut microbiome during chronic schistosomiasis.  <bold>Results</bold>  : Using two genetically different murine models (SPF1 C57BL/6 and SPF2 C57BL/6), with different susceptibility to chronic schistosomiasis, we found that the gut microbial profile is vital for the host resistance. Fecal microbiota transfer from the resistant SPF1 C57BL/6 strain to the susceptible SPF2 C57BL/6 strain reduced key pathological features and extended survival. In humans, shotgun metagenomics sequencing and qPCR analysis of stool DNA from school-aged children in  <italic>S. mansoni</italic>  -endemic areas revealed significant and consensual alterations in gut microbiome composition of schistosomiasis-affected individuals. Notably, we identified two gut bacterial species as reliable biomarkers of schistosomiasis:  <italic>Bacteroides ovatus</italic>  negatively associated with  <italic>S. mansoni</italic>  infection, and  <italic>Turicibacter sanguinis</italic>  correlated positively with liver fibrosis. Multi-omics integration analysis links these bacterial species to distinct altered metabolic pathways, especially the heavy solicitation by both of the purine metabolism and signaling pathway, aligning with the known dependence on the salvage pathway of the  <italic>de novo</italic>  synthesis of purines by schistosomes during the infection of human hosts.  <bold>Conclusion</bold>  Overall, our findings position the gut microbiome as both determinant of schistosomiasis outcomes and a promising source of biomarkers for the monitoring of infection and morbidity.  </p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-8904686/v1",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Mpotje T",
+        "Oyono MG",
+        "Kamguia LM",
+        "Kameni M",
+        "Ntepe LJM",
+        "Wokam M",
+        "Bitye BMZ",
+        "Tangueu VOA",
+        "Kamdem SD",
+        "Mosala P",
+        "Aziz NA",
+        "Nyangahu DD",
+        "Musaigwa F",
+        "Kuemkon EM",
+        "Konhawa F",
+        "Tchanana GK",
+        "Nche F",
+        "Oumarou A",
+        "Essomba RG",
+        "Kengne M",
+        "Assoumou MCO",
+        "Lennard K",
+        "Demarta-Gatsi C",
+        "Spangenberg T",
+        "Brombacher F",
+        "Nono JK"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-14",
+      "doi": "10.21203/rs.3.rs-8904686/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The effects of bacteriophage cocktail treatment on healthy gut microbiota: an  <i>in vitro</i>  human colon model study",
+      "snippet": "The human gut microbiome is a complex community that plays an important role in health, where perturbations can result in dysbiosis and disease. Bacteriophages (phages) can provide treatment for bacterial gastrointestinal disease, and commercial preparations such as the Intesti bacteriophage cocktail can be taken orally to target bacterial pathogens. However, interactions between these phages and the native gut microbiota are understudied. To investigate the impact of phage treatment, we used simulated gut models seeded with healthy donor microbiota from three individuals, sequenced the DNA, a",
+      "full_text": "The human gut microbiome is a complex community that plays an important role in health, where perturbations can result in dysbiosis and disease. Bacteriophages (phages) can provide treatment for bacterial gastrointestinal disease, and commercial preparations such as the Intesti bacteriophage cocktail can be taken orally to target bacterial pathogens. However, interactions between these phages and the native gut microbiota are understudied. To investigate the impact of phage treatment, we used simulated gut models seeded with healthy donor microbiota from three individuals, sequenced the DNA, and analysed the bacterial and viral portion from samples obtained over time. Each donor had a unique bacterial composition which diverged with time. When comparing phage treated to control samples, we observed that  Escherichia coli abundance accounted for the largest portion of bacterial community variance and was more associated with the controls. The lower abundance in phage treated samples may have resulted from the lytic action of phages from the cocktail. Additionally, our analyses of the viral portion revealed a phage bloom exclusive to phage treated samples. A highly abundant phage in this bloom was matched with the Intesti bacteriophage cocktail, showed similarity to Enterobacteria phage phi92, and provided evidence of productive infection within the model. While we did observe fluctuations in relative abundance of additional viral sequences in the presence of the phage cocktail, these changes were often transient. Furthermore, we detected only slight differences to typical members of the virome, and low numbers of active prophages. Our experiments suggest that the phage cocktail had minimal interruption to the native gut microbiota within the model.  <h4>Impact statement</h4>  Bacteriophages are increasingly investigated and tested for their efficacy in treating infections and are a key component in fight against antimicrobial resistant bacterial infections. Because of their specificity, it has become almost a dogma to state that they do not alter the gut microbiome. We have now tested this in an  in vitro study using a commercially available cocktail and real human faecal microbiota. We show minimal effects on the composition of the healthy microbiota with an individual-specific effect on  Escherichia coli caused by productive infection of one phage in the cocktail.",
+      "url": "https://doi.org/10.64898/2026.01.28.702202",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Brown TL",
+        "Ng DY",
+        "Savva GM",
+        "Elek CK",
+        "Docherty JA",
+        "Cook R",
+        "Ansorge R",
+        "Telatin A",
+        "Kutter E",
+        "Adriaenssens EM"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-01-28",
+      "doi": "10.64898/2026.01.28.702202",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Stool Dynamics and the Developing Gut Microbiome During Infancy",
+      "snippet": "The infant gut microbiome is a dynamic ecosystem that plays a crucial role in early development, influences immune system maturation, and overall health. Recent insights reveal that the gut microbiota undergoes changes across the 24-h day, raising the possibility that it may act as “zeitgeber”, helping to regulate the host’s sleep-wake organisation. Despite its importance, timing factors influencing microbiome composition are poorly understood, limiting its use as a health predictor. This study investigates the relationship between stool dynamics (interval since last defecation, collection tim",
+      "full_text": "The infant gut microbiome is a dynamic ecosystem that plays a crucial role in early development, influences immune system maturation, and overall health. Recent insights reveal that the gut microbiota undergoes changes across the 24-h day, raising the possibility that it may act as “zeitgeber”, helping to regulate the host’s sleep-wake organisation. Despite its importance, timing factors influencing microbiome composition are poorly understood, limiting its use as a health predictor. This study investigates the relationship between stool dynamics (interval since last defecation, collection time of the sample), sleep pressure (interval since last sleep), meal timing and the composition of the gut microbiome. Stool samples from 198 healthy infants, aged 3 to 31 months, were analysed to assess microbial diversity, richness evenness, and abundance. Our findings reveal that longer intervals since the last bowel movement are associated with increased microbial diversity, evenness, and richness. Stool timing is associated with shifts in microbial composition, especially in younger infants, indicating that diurnal microbial fluctuations may become more stable as infants mature. We found that longer periods of wakefulness were associated with increased microbial diversity in early infancy, although this effect appeared to diminish with age. Feeding schedules appeared to have a limited effect on the gut microbiome. Longer fasting before sampling showed no significant associations with most microbial parameters, except for a positive association with microbial richness. At the phylum level, results indicate that infant gut microbial composition is influenced by behaviour and physiology. Longer intervals between bowel movements were associated with shifts in bacterial abundance, with  Proteobacteria decreasing and  Actinobacteria increasing. Stool timing and meal timing also affected microbial diversity: later sampling times showed higher  Actinobacteria levels, and longer fasting was associated with reduced  Bacteroidetes . Sleep pressure showed a trend effect with  Firmicutes displaying a slight decrease in infants who had been awake longer. Our findings underscore the importance of time-based factors on infant gut microbiome composition.",
+      "url": "https://doi.org/10.1101/2025.06.30.662361",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Al-Andoli M",
+        "Schoch S",
+        "Markovic A",
+        "Mühlematter C",
+        "Beaugrand M",
+        "Jenni OG",
+        "Liamlahi R",
+        "Walser J",
+        "Nielsen D",
+        "Kurth S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-07-04",
+      "doi": "10.1101/2025.06.30.662361",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Modelling the gut microbiota of children with malnutrition:  <i>in vitro</i>  models reveal differences in fermentability of widely consumed carbohydrates",
+      "snippet": "There is increasing evidence in children suffering from Severe Acute Malnutrition (SAM) that there is disruption of the gut microbiome and low gut microbiota diversity, which may be contributing factors to poor outcomes during nutritional treatment and recovery. The gut microbiome of children with SAM has been demonstrated to have a lower production of beneficial short chain fatty acids, which may contribute to impaired gut barrier function. Recently, several microbiota-directed therapies have been tested in clinical trials in children with SAM. Among them we hypothesized that feeds containing",
+      "full_text": "There is increasing evidence in children suffering from Severe Acute Malnutrition (SAM) that there is disruption of the gut microbiome and low gut microbiota diversity, which may be contributing factors to poor outcomes during nutritional treatment and recovery. The gut microbiome of children with SAM has been demonstrated to have a lower production of beneficial short chain fatty acids, which may contribute to impaired gut barrier function. Recently, several microbiota-directed therapies have been tested in clinical trials in children with SAM. Among them we hypothesized that feeds containing fermentable carbohydrates from various sources (legumes, chicory, milk oligosaccharides) would be fermented to produce beneficial microbial metabolites by the microbiota of children with SAM. In this study we used an  in vitro model system inoculated with stool from children with SAM to investigate the fermentability of four substrates; inulin (a chicory-derived fructan), two milk powders (one supplemented with a human milk oligosaccharide) and a chickpea enriched feed. We demonstrated that while the milk powders and chickpea feed were fermented to produce short chain fatty acids, inulin was only fermented to a very limited degree. Through 16S rRNA sequencing we demonstrated that the samples inoculated with inulin had low microbial diversity and linked this to the limited ability to metabolise inulin. Through revealing the fermentability of different complementary feeds, the findings of this study will be of use for the design of future therapeutic feeds for treatment of SAM.  <h4>Importance</h4>  Malnutrition is a major contributor to childhood mortality globally and is a major public health problem primarily affecting Lower- and Middle-Income Countries. Despite the development of nutritional recovery therapies, for those with the severe and complicated form of malnutrition (SAM), mortality and relapse rates remain high. Emerging evidence suggests a role for the gut microbiome in these poor outcomes, which is known to be significantly altered in children in SAM, compared to healthy age matched controls. To aid in recovery from SAM, nutritional interventions should be designed to support the gut microbiome, using a range of ingredients targeted for colonic fermentation. It is important to understand the fermentation capacity of the gut microbiome of children with SAM, to design future nutritional interventions. In this work, we demonstrate that inulin, a widely used chicory-derived prebiotic, is not a suitable fermentation substrate for the gut microbiome of SAM children, while legume-based formulations and milk oligosaccharides result in increased production of beneficial metabolites.",
+      "url": "https://doi.org/10.1101/2024.05.08.593150",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Ahn-Jarvis J",
+        "Corbin K",
+        "Harris S",
+        "Rey-Troncoso P",
+        "Olupot-Olupot P",
+        "Calder N",
+        "Walsh K",
+        "Maitland K",
+        "Frost G",
+        "Warren FJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-05-08",
+      "doi": "10.1101/2024.05.08.593150",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Effect of COVID-19 on Gut Microbiota: Exploring the Complex Interplay and Implications for Human Health",
+      "snippet": "The COVID-19 pandemic caused by the SARS-CoV-2 virus has led to significant global health implications. Although the respiratory manifestations of COVID-19 are widely recognized, emerging evidence suggests that the disease may also significantly affect the gut microbiota, the intricate community of bacteria that lives within the gastrointestinal system. This extensive article intends to investigate the impact of COVID-19 on the gut microbiota, examining the underlying mechanisms, clinical implications, and potential therapeutic interventions. Understanding the complex interactions between COVI",
+      "full_text": "The COVID-19 pandemic caused by the SARS-CoV-2 virus has led to significant global health implications. Although the respiratory manifestations of COVID-19 are widely recognized, emerging evidence suggests that the disease may also significantly affect the gut microbiota, the intricate community of bacteria that lives within the gastrointestinal system. This extensive article intends to investigate the impact of COVID-19 on the gut microbiota, examining the underlying mechanisms, clinical implications, and potential therapeutic interventions. Understanding the complex interactions between COVID-19 and the gut microbiota will help us to gain valuable insights into the broader consequences of this viral infection on human health.",
+      "url": "https://doi.org/10.20944/preprints202307.1326.v1",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Akter S",
+        "Tasnim S",
+        "Barua R",
+        "Choubey M",
+        "Arbee S",
+        "Mohib MM",
+        "Minhaz N",
+        "Choudhury A",
+        "Sarker P",
+        "Mohiuddin MS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2023-07-19",
+      "doi": "10.20944/preprints202307.1326.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Human milk oligosaccharide metabolism by  <i>Clostridium</i>  species suppresses inflammation and pathogen growth",
+      "snippet": "Gut microbiome development is strongly impacted by breastmilk and human milk oligosaccharides (HMOs), with short- and long-term health implications. HMO metabolism is best characterised within bifidobacteria, but the full range of other HMO-utilising species remains unknown. This study examined HMO-utilising bacteria that colonise preterm infants (born <32 weeks’ gestation), their role in microbiome modulation, and their effects on intestinal barrier function. We found that infant-derived  Clostridium perfringens , and three other  Clostridium species, metabolise HMOs, producing short chain fa",
+      "full_text": "Gut microbiome development is strongly impacted by breastmilk and human milk oligosaccharides (HMOs), with short- and long-term health implications. HMO metabolism is best characterised within bifidobacteria, but the full range of other HMO-utilising species remains unknown. This study examined HMO-utilising bacteria that colonise preterm infants (born <32 weeks’ gestation), their role in microbiome modulation, and their effects on intestinal barrier function. We found that infant-derived  Clostridium perfringens , and three other  Clostridium species, metabolise HMOs, producing short chain fatty acids, tryptophan catabolites, and other metabolites known to improve host health.  C. perfringens inhibited pathobiont growth and supressed inflammation in preterm-derived intestinal organoids. These findings suggest a previously unrecognised role for  C. perfringens , specifically those lacking the perfringolysin O gene, in promoting healthy gut development during infancy.",
+      "url": "https://doi.org/10.1101/2025.01.21.633585",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Chapman JA",
+        "Masi AC",
+        "Beck LC",
+        "Watson H",
+        "Young GR",
+        "Browne HP",
+        "Shao Y",
+        "Kiu R",
+        "Nelson A",
+        "Doyle JA",
+        "Palmowski P",
+        "Lengyel M",
+        "Connolly JPR",
+        "Lamb CA",
+        "Porter A",
+        "Lawley TD",
+        "Hall LJ",
+        "Embleton ND",
+        "Perry JD",
+        "Berrington JE",
+        "Stewart CJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-21",
+      "doi": "10.1101/2025.01.21.633585",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Understanding the Transfer and Persistence of Antimicrobial Resistance in Aquaculture using a Model Teleost Gut System",
+      "snippet": "<title>Abstract</title>  <p><bold>Background:</bold> The development, progression, and dissemination of antimicrobial resistance (AMR) are determined by interlinked human, animal, and environmental drivers, which pose severe risks to human and livestock health. Conjugative plasmid transfer drives the rapid dissemination of AMR among bacteria. In addition to the judicious use and implementation of stewardship programs, mitigating the spread of antibiotic resistance requires an understanding of the dynamics of AMR transfer among microbial communities, as well as the role of various microbial tax",
+      "full_text": "<title>Abstract</title>  <p><bold>Background:</bold> The development, progression, and dissemination of antimicrobial resistance (AMR) are determined by interlinked human, animal, and environmental drivers, which pose severe risks to human and livestock health. Conjugative plasmid transfer drives the rapid dissemination of AMR among bacteria. In addition to the judicious use and implementation of stewardship programs, mitigating the spread of antibiotic resistance requires an understanding of the dynamics of AMR transfer among microbial communities, as well as the role of various microbial taxa as potential reservoirs that promote long-term AMR persistence. Here, we employed Hi-C, a high-throughput, culture-free technique, combined with qPCR, to monitor carriage and transfer of a multidrug-resistent (MDR) plasmid within an Atlantic salmon <italic>in vitro</italic>gut model during florfenicol treatment, a benzenesulfonyl antibiotic widely deployed in fin-fish aquaculture. <bold>Results</bold>: Microbial communities from the pyloric ceaca of three healthy adult farmed salmon were inoculated into three bioreactors simulating the teleost gut, which were developed for the SalmoSim gut system. The model system was then inoculated with the <italic>Escherichia coli</italic> strain ATCC 25922 carrying the plasmid pM07-1 and treated with florfenicol at a concentration of 150 mg/L in fish feed media for five days prior to the washout/recovery phase. Hi-C and metagenomic sequencing identified numerous transfer events, including those involving gram-negative and gram-positive taxa, and, crucially, the transfer and persistence of the plasmid continued once florfenicol treatment was withdrawn. <bold>Conclusions:</bold> Our findings highlight the role of the commensal teleost gut flora as a reservoir for AMR even once antimicrobial selective pressure has been withdrawn. Our system also provides a model to study how different treatment regimens and interventions may be deployed to mitigate AMR persistence.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-5174345/v1",
+      "_adapter": "biorxiv",
+      "authors": [
+        "Barcan AS",
+        "Humble J",
+        "Kasaragod S",
+        "Sajib MSI",
+        "Barcan RA",
+        "McGinnity P",
+        "Welch TJ",
+        "Robertson B",
+        "Vamanu E",
+        "Bagicalupo A",
+        "Llewellyn M",
+        "Samsing F"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-12-23",
+      "doi": "10.21203/rs.3.rs-5174345/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "biorxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT",
+      "snippet": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT",
+      "full_text": null,
+      "url": "https://openalex.org/W2891057921",
+      "_adapter": "openalex",
+      "authors": [
+        "Jotham Suez",
+        "Niv Zmora",
+        "Gili Zilberman-Schapira",
+        "Uria Mor",
+        "Mally Dori-Bachash",
+        "Stavros Bashiardes",
+        "Maya Zur",
+        "Dana Regev-Lehavi",
+        "Rotem Ben-Zeev Brik",
+        "Sara Federici",
+        "Max Horn",
+        "Yotam Cohen",
+        "Andreas E. Moor",
+        "David Zeevi",
+        "Tal Korem",
+        "Eran Kotler",
+        "Alon Harmelin",
+        "Shalev Itzkovitz",
+        "Nitsan Maharshak",
+        "Oren Shibolet",
+        "Meirav Pevsner‐Fischer",
+        "Hagit Shapiro",
+        "Itai Sharon",
+        "Zamir Halpern",
+        "Eran Segal",
+        "Eran Elinav"
+      ],
+      "venue": "Cell",
+      "publication_date": "2018",
+      "doi": "10.1016/j.cell.2018.08.047",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "antibiotic-induced dysbiosis",
+        "Lactobacillus",
+        "soluble factors",
+        "mucosal colonization",
+        "Gut microbiota and health",
+        "Probiotics and Fermented Foods",
+        "Gastrointestinal motility and disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Antibiotic perturbations to the gut microbiome",
+      "snippet": "Antibiotic perturbations to the gut microbiome",
+      "full_text": null,
+      "url": "https://openalex.org/W4385240643",
+      "_adapter": "openalex",
+      "authors": [
+        "Skye R. S. Fishbein",
+        "Bejan Mahmud",
+        "Gautam Dantas"
+      ],
+      "venue": "Nature Reviews Microbiology",
+      "publication_date": "2023",
+      "doi": "10.1038/s41579-023-00933-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gut microbiota",
+        "antibiotics",
+        "microbiome perturbation",
+        "microbiome recovery",
+        "gastrointestinal diseases",
+        "autoimmune disease",
+        "microbiome dynamics",
+        "multi-omics",
+        "Gut microbiota and health",
+        "Oral microbiology and periodontitis research",
+        "Microbial Community Ecology and Physiology"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Role of Probiotics in Human Gut Microbiome-Associated Diseases",
+      "snippet": "Probiotics, including bacteria and yeast, are live microorganisms that have demonstrated beneficial effects on human health. Recently, probiotic bacteria are constantly being studied and their applications are also being considered in promising adjuvant treatments for various intestinal diseases. Clinical trials and in vivo experiments have extended our current understanding of the important roles that probiotics play in human gut microbiomeassociated diseases. It has been documented through many clinical trials that probiotics could shape the intestinal microbiota leading to potential control",
+      "full_text": "Probiotics, including bacteria and yeast, are live microorganisms that have demonstrated beneficial effects on human health. Recently, probiotic bacteria are constantly being studied and their applications are also being considered in promising adjuvant treatments for various intestinal diseases. Clinical trials and in vivo experiments have extended our current understanding of the important roles that probiotics play in human gut microbiomeassociated diseases. It has been documented through many clinical trials that probiotics could shape the intestinal microbiota leading to potential control of multiple bowel diseases and promotion of overall wellness. In this review, we focused on the relationship between probiotics and the human gut microbiota and its roles in gut microbiome-associated diseases. Here, we also discuss future directions and research areas that need further elucidation in order to better understand the roles of probiotics in the treatment of intestinal diseases.",
+      "url": "https://openalex.org/W2978939437",
+      "_adapter": "openalex",
+      "authors": [
+        "Seon-Kyun Kim",
+        "Robin B. Guevarra",
+        "You-Tae Kim",
+        "Joon-Gi Kwon",
+        "Hyeri Kim",
+        "Jae Hyoung Cho",
+        "Hyeun Bum Kim",
+        "Ju-Hoon Lee"
+      ],
+      "venue": "Journal of Microbiology and Biotechnology",
+      "publication_date": "2019",
+      "doi": "10.4014/jmb.1906.06064",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "gut microbiota",
+        "intestinal diseases",
+        "probiotic bacteria",
+        "probiotic yeast",
+        "gut microbiota modulation",
+        "adjuvant therapy",
+        "clinical trials",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health",
+        "Gastrointestinal motility and disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Acne, Microbiome, and Probiotics: The Gut–Skin Axis",
+      "snippet": "The objective of this narrative review was to check the influence of the human microbiota in the pathogenesis of acne and how the treatment with probiotics as adjuvant or alternative therapy affects the evolution of acne vulgaris. Acne is a chronic inflammatory skin disease involving the pilosebaceous units. The pathogenesis of acne is complex and multifactorial involving genetic, metabolic, and hormonal factors in which both skin and gut microbiota are implicated. Numerous studies have shown the bidirectionality between the intestinal microbiota and skin homeostasis, a communication mainly es",
+      "full_text": "The objective of this narrative review was to check the influence of the human microbiota in the pathogenesis of acne and how the treatment with probiotics as adjuvant or alternative therapy affects the evolution of acne vulgaris. Acne is a chronic inflammatory skin disease involving the pilosebaceous units. The pathogenesis of acne is complex and multifactorial involving genetic, metabolic, and hormonal factors in which both skin and gut microbiota are implicated. Numerous studies have shown the bidirectionality between the intestinal microbiota and skin homeostasis, a communication mainly established by modifying the immune system. Increased data on the mechanisms of action regarding the relevance of Cutibacterium acnes, as well as the importance of the gut-skin axis, are becoming known. Diverse and varied in vitro studies have shown the potential beneficial effects of probiotics in this context. Clinical trials with both topical and oral probiotics are scarce, although they have shown positive results, especially with oral probiotics through the modulation of the intestinal microbiota, generating an anti-inflammatory response and restoring intestinal integrity, or through metabolic pathways involving insulin-like growth factor I (IGF-1). Given the aggressiveness of some standard acne treatments, probiotics should continue to be investigated as an alternative or adjuvant therapy.",
+      "url": "https://openalex.org/W4283657416",
+      "_adapter": "openalex",
+      "authors": [
+        "Pedro Sánchez-Pellicer",
+        "Laura Navarro-Moratalla",
+        "Eva Núñez-Delegido",
+        "Beatriz Ruzafa-Costas",
+        "Juan Agüera-Santos",
+        "Vicente Navarro‐López"
+      ],
+      "venue": "Microorganisms",
+      "publication_date": "2022",
+      "doi": "10.3390/microorganisms10071303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "acne",
+        "gut-skin axis",
+        "gut microbiota",
+        "probiotics",
+        "Propionibacterium acnes",
+        "pilosebaceous unit",
+        "skin inflammation",
+        "intestinal barrier integrity",
+        "insulin-like growth factor I",
+        "adjuvant therapy",
+        "topical probiotics",
+        "oral probiotics",
+        "Acne and Rosacea Treatments and Effects",
+        "Gut microbiota and health",
+        "Probiotics and Fermented Foods"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Antibiotics, gut microbiome and obesity",
+      "snippet": "Antibiotics have been hailed by many as \"miracle drugs\" that have been effectively treating infectious diseases for over a century, leading to a marked reduction in morbidity and mortality. However, with the increasing use of antibiotics, we are now faced not only with the increasing threat of antibiotic resistance, but also with a rising concern about potential long-term effects of antibiotics on human health, including the development of obesity. The obesity pandemic continues to increase, a problem that affects both adults and children alike. Disruptions to the gut microbiome have been link",
+      "full_text": "Antibiotics have been hailed by many as \"miracle drugs\" that have been effectively treating infectious diseases for over a century, leading to a marked reduction in morbidity and mortality. However, with the increasing use of antibiotics, we are now faced not only with the increasing threat of antibiotic resistance, but also with a rising concern about potential long-term effects of antibiotics on human health, including the development of obesity. The obesity pandemic continues to increase, a problem that affects both adults and children alike. Disruptions to the gut microbiome have been linked to a multitude of adverse conditions, including obesity, type 2 diabetes, inflammatory bowel diseases, anxiety, autism, allergies, and autoimmune diseases. This review focuses on the association between antibiotics and obesity, and the role of the gut microbiome. There is strong evidence supporting the role of antibiotics in the development of obesity in well-controlled animal models. However, evidence for this link in humans is still inconclusive, and we need further well-designed clinical trials to clarify this association.",
+      "url": "https://openalex.org/W2763117381",
+      "_adapter": "openalex",
+      "authors": [
+        "Karen S. W. Leong",
+        "José G. B. Derraik",
+        "Paul Leslie Hofman",
+        "Wayne S. Cutfield"
+      ],
+      "venue": "Clinical Endocrinology",
+      "publication_date": "2017",
+      "doi": "10.1111/cen.13495",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "antibiotics",
+        "gut microbiota",
+        "obesity",
+        "antibiotic resistance",
+        "dysbiosis",
+        "type 2 diabetes",
+        "inflammatory bowel disease",
+        "Gut microbiota and health",
+        "Adipokines, Inflammation, and Metabolic Diseases",
+        "Antibiotic Use and Resistance"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Potential Impact of Probiotics on the Gut Microbiome of Athletes",
+      "snippet": "There is accumulating evidence that physical fitness influences the gut microbiome and as a result, promotes health. Indeed, exercise-induced alterations in the gut microbiome can influence health parameters crucial to athletic performance, specifically, immune function, lower susceptibility to infection, inflammatory response and tissue repair. Consequently, maintenance of a healthy gut microbiome is essential for an athlete's health, training and performance. This review explores the effect of exercise on the microbiome while also investigating the effect of probiotics on various potential c",
+      "full_text": "There is accumulating evidence that physical fitness influences the gut microbiome and as a result, promotes health. Indeed, exercise-induced alterations in the gut microbiome can influence health parameters crucial to athletic performance, specifically, immune function, lower susceptibility to infection, inflammatory response and tissue repair. Consequently, maintenance of a healthy gut microbiome is essential for an athlete's health, training and performance. This review explores the effect of exercise on the microbiome while also investigating the effect of probiotics on various potential consequences associated with over-training in athletes, as well as their associated health benefits.",
+      "url": "https://openalex.org/W2973809563",
+      "_adapter": "openalex",
+      "authors": [
+        "Laura Wosinska",
+        "Paul D. Cotter",
+        "Órla O’Sullivan",
+        "Caitriona M. Guinane"
+      ],
+      "venue": "Nutrients",
+      "publication_date": "2019",
+      "doi": "10.3390/nu11102270",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "gut microbiota",
+        "athletes",
+        "physical activity",
+        "overtraining",
+        "immune function",
+        "infection susceptibility",
+        "inflammation",
+        "tissue repair",
+        "athletic performance",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health",
+        "Exercise and Physiological Responses"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Targeting the Human Microbiome With Antibiotics, Probiotics, and Prebiotics: Gastroenterology Enters the Metagenomics Era",
+      "snippet": "Targeting the Human Microbiome With Antibiotics, Probiotics, and Prebiotics: Gastroenterology Enters the Metagenomics Era",
+      "full_text": null,
+      "url": "https://openalex.org/W2097988818",
+      "_adapter": "openalex",
+      "authors": [
+        "Geoffrey A. Preidis",
+        "James A. Versalovic"
+      ],
+      "venue": "Gastroenterology",
+      "publication_date": "2009",
+      "doi": "10.1053/j.gastro.2009.01.072",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "human microbiome",
+        "metagenomics",
+        "antibiotics",
+        "probiotics",
+        "prebiotics",
+        "gut microbiota modulation",
+        "intestinal barrier function",
+        "immune tolerance",
+        "acute gastroenteritis",
+        "antibiotic-associated diarrhea",
+        "colitis",
+        "inflammatory bowel disease",
+        "irritable bowel syndrome",
+        "necrotizing enterocolitis",
+        "microbial community composition",
+        "Gut microbiota and health"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Effect of Probiotics on Gut Microbiome Restoration in Post-Antibiotic Diarrhea",
+      "snippet": "Background: Antibiotic diarrhea is a frequent complication of antimicrobial therapy and is mediated mostly by interference with the normal gut microbiota. Disturbed microbial flora, and excess of pathological organisms are also causes of delayed recovery and risk of recurrence. Probiotics have been suggested as a solution that can be used to achieve microbial balance and better clinical outcomes. Objective: To evaluate the effect of probiotic supplementation on clinical recovery and gut microbiome restoration in patients with post-antibiotic diarrhea. Methodology: The proposed comparative stud",
+      "full_text": "Background: Antibiotic diarrhea is a frequent complication of antimicrobial therapy and is mediated mostly by interference with the normal gut microbiota. Disturbed microbial flora, and excess of pathological organisms are also causes of delayed recovery and risk of recurrence. Probiotics have been suggested as a solution that can be used to achieve microbial balance and better clinical outcomes. Objective: To evaluate the effect of probiotic supplementation on clinical recovery and gut microbiome restoration in patients with post-antibiotic diarrhea. Methodology: The proposed comparative study is a prospective study that can be carried out at Lahore General Hospital between January 2024 and January 2025. One hundred and twenty-four adult diarrhea patients who had received antibiotics in the past were recruited and randomly divided into 2 groups that included a probiotic group (n = 36) and a control group (n = 36). The intervention group got a standardized probiotic formulation of Lactobacillus and Bifidobacterium species of 1010 CFU per day of 7 days, whereas the control group got normal supportive care. Time to diarrhea resolution and stool frequency were considered as primary outcomes. Recurrence of symptoms and diversity of gut microbiome were considered secondary outcomes. A significance level of p < 0.05 was used in terms of statistical analysis. Results: The probiotic group had a significantly shorter time to diarrhea resolution compared with controls (3.2 ± 1.1 vs. 5.1 ± 1.6 days, p < 0.001). Stool frequency decreased more rapidly, and a higher proportion achieved normal stool consistency by Day 7. Recurrence of diarrhea and need for rescue therapy were significantly lower in the probiotic group. Conclusion: Probiotic supplementation significantly improves clinical recovery and promotes gut microbiome restoration in patients with post-antibiotic diarrhea.",
+      "url": "https://openalex.org/W7128902103",
+      "_adapter": "openalex",
+      "authors": [
+        "Ahmed Jamal Chaudhary"
+      ],
+      "venue": "European journal of clinical pharmacy",
+      "publication_date": "2025",
+      "doi": "10.61336/ejcp/25-12-556",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "antibiotic-associated diarrhea",
+        "Lactobacillus",
+        "Bifidobacterium",
+        "diarrhea resolution",
+        "stool frequency",
+        "probiotic supplementation",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health",
+        "Gastrointestinal motility and disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Editorial: Impact of gut probiotic metabolites on human metabolic diseases.",
+      "snippet": "Editorial: Impact of gut probiotic metabolites on human metabolic diseases.",
+      "full_text": null,
+      "url": "https://doi.org/10.3389/fcimb.2026.1995977",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Balakrishnan S",
+        "Selvankumar T",
+        "Kandasamy S",
+        "Duraisamy S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-10",
+      "doi": "10.3389/fcimb.2026.1995977",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43080653",
+      "subject_terms": [
+        "Metabolites",
+        "Probiotics",
+        "Metabolic diseases",
+        "Metagenomics",
+        "Gut Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Microbial metabolite-mediated gut-liver axis remodeling after hepatectomy: mechanisms and therapeutic opportunities.",
+      "snippet": "Hepatectomy remains a cornerstone treatment for primary and metastatic liver malignancies, but successful recovery depends on coordinated liver regeneration, immune regulation, metabolic adaptation, and maintenance of intestinal homeostasis. Emerging evidence indicates that the gut-liver axis functions as a critical communication network mediated not only by microbial composition but also by microbial-derived metabolites. Surgical stress, perioperative fasting, antibiotic exposure, ischemia-reperfusion injury, altered portal circulation, and changes in bile acid metabolism can profoundly disru",
+      "full_text": "Hepatectomy remains a cornerstone treatment for primary and metastatic liver malignancies, but successful recovery depends on coordinated liver regeneration, immune regulation, metabolic adaptation, and maintenance of intestinal homeostasis. Emerging evidence indicates that the gut-liver axis functions as a critical communication network mediated not only by microbial composition but also by microbial-derived metabolites. Surgical stress, perioperative fasting, antibiotic exposure, ischemia-reperfusion injury, altered portal circulation, and changes in bile acid metabolism can profoundly disrupt intestinal microbial ecology and reshape metabolite production after hepatectomy. This review will summarize current knowledge regarding microbial metabolites, including short-chain fatty acids, bile acid derivatives, indole metabolites, and other bioactive molecules, as regulators of liver regeneration and postoperative recovery. Particular attention will be given to their effects on intestinal barrier integrity, Kupffer cell activation, inflammatory signaling, mitochondrial metabolism, and extracellular matrix remodeling. We will further discuss emerging therapeutic strategies targeting the gut-liver metabolic axis, including nutritional modulation, probiotics, prebiotics, synbiotics, metabolite-based interventions, and microbiota-directed therapies. This review aims to provide a translational perspective on how microbial metabolites may serve as biomarkers and therapeutic targets for optimizing recovery after hepatectomy and improving metabolic resilience in patients undergoing liver surgery.",
+      "url": "https://doi.org/10.3389/fsurg.2026.1951535",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Ji C",
+        "Zhang J",
+        "Jiao Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-19",
+      "doi": "10.3389/fsurg.2026.1951535",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42974068",
+      "subject_terms": [
+        "Liver regeneration",
+        "Hepatectomy",
+        "Intestinal barrier",
+        "Bile acids",
+        "Microbial Metabolites",
+        "Gut–liver Axis",
+        "Indole Metabolites",
+        "Microbiota-directed Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Targeting the gut microbiota to promote motor rehabilitation after spinal cord injury: mechanisms, evidence, and translational challenges",
+      "snippet": "Targeting the gut microbiota to promote motor rehabilitation after spinal cord injury: mechanisms, evidence, and translational challenges",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13670925",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Chen Z",
+        "Gao Z",
+        "Zhu Z"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-19",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Spinal cord injury",
+        "Gut Microbiota",
+        "Motor Recovery",
+        "Translational Medicine",
+        "Short-chain Fatty Acids",
+        "Narrative Review",
+        "Evidence Appraisal",
+        "Gut-spinal Cord Axis"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dietary and nutritional strategies for reducing disease risk associated with antibiotic-induced dysbiosis.",
+      "snippet": "Antibiotic exposure is a major driver of gut microbiota dysbiosis, and its effects extend beyond transient diversity loss. Persistent alterations in microbial composition and metabolites disrupt intestinal barrier integrity, immune homeostasis, and host metabolic signaling, thereby increasing the risk of chronic diseases. Here, we review the evidence linking antibiotic-induced dysbiosis to disease susceptibility and argue that post-antibiotic recovery should target microbial functions and metabolic network restoration. We also examine a range of nutritional strategies, including dietary adjust",
+      "full_text": "Antibiotic exposure is a major driver of gut microbiota dysbiosis, and its effects extend beyond transient diversity loss. Persistent alterations in microbial composition and metabolites disrupt intestinal barrier integrity, immune homeostasis, and host metabolic signaling, thereby increasing the risk of chronic diseases. Here, we review the evidence linking antibiotic-induced dysbiosis to disease susceptibility and argue that post-antibiotic recovery should target microbial functions and metabolic network restoration. We also examine a range of nutritional strategies, including dietary adjustments, prebiotics, probiotics, and bioactive nutrients, for their capacity to support beneficial commensal bacteria, restore key microbial metabolites, and enhance the gut ecosystem resilience. However, inter-individual variability in response complicates the development of universal protocols, and limited long-term clinical outcome data make it difficult to determine the clinical value of these interventions. Integrating nutritional science, microbial ecology, and precision medicine will be essential for developing effective personalized interventions.",
+      "url": "https://doi.org/10.1080/19490976.2026.2728330",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Guo H",
+        "Zhang C",
+        "Wang R",
+        "Yang Y",
+        "Wang G",
+        "Cui S",
+        "Lu W",
+        "Yang B",
+        "Lyu X",
+        "Tian P",
+        "Tian F",
+        "Zhao J",
+        "Zhai Q"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-17",
+      "doi": "10.1080/19490976.2026.2728330",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42755161",
+      "subject_terms": [
+        "Antibiotic",
+        "Nutritional intervention",
+        "dietary pattern",
+        "Disease Risk",
+        "Gut Microbiota",
+        "Dysbiosis",
+        "Animals",
+        "Humans",
+        "Bacteria",
+        "Anti-Bacterial Agents",
+        "Diet",
+        "Probiotics",
+        "Prebiotics",
+        "Gastrointestinal Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The impact of the gut microbiome on skeletal muscle in health and disease.",
+      "snippet": "The gut microbiome, the community of bacteria residing the lower gastrointestinal tract, is increasingly recognized as an important influence on skeletal muscle physiology, with critical implications for muscle disorders such as sarcopenia and muscular dystrophy. Researchers have uncovered multiple microbiome-derived metabolites that alter skeletal muscle protein synthesis, mitochondrial biogenesis, protein degradation, and glucose transport. Moreover, the microbiome mediates systemic cytokine release of interleukin-6 and tumor necrosis factor alpha, which can drive muscle loss. These studies ",
+      "full_text": "The gut microbiome, the community of bacteria residing the lower gastrointestinal tract, is increasingly recognized as an important influence on skeletal muscle physiology, with critical implications for muscle disorders such as sarcopenia and muscular dystrophy. Researchers have uncovered multiple microbiome-derived metabolites that alter skeletal muscle protein synthesis, mitochondrial biogenesis, protein degradation, and glucose transport. Moreover, the microbiome mediates systemic cytokine release of interleukin-6 and tumor necrosis factor alpha, which can drive muscle loss. These studies have led to the identification of gut bacterial species (such as Veillonella atypica and Roseburia inulinivorans) that improve muscle endurance and strength when administered as probiotics in animal models. Several clinical trials of microbiome-focused therapies have also been conducted, with suggestion of benefits as well as potential harms. Taken together, the gut microbiome plays a key role in modulating skeletal muscle physiology, and may serve as the basis for novel therapeutics targeting muscle disease.",
+      "url": "https://doi.org/10.1016/j.amjms.2026.11.009",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bongers KS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-07",
+      "doi": "10.1016/j.amjms.2026.11.009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "42998838",
+      "subject_terms": [
+        "Skeletal muscle",
+        "Sarcopenia",
+        "Short-chain Fatty Acids",
+        "Muscle Atrophy",
+        "Gut Microbiome"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gut-derived signals in type 2 diabetes-associated dry eye: current evidence, causal uncertainty, and validation priorities.",
+      "snippet": "Type 2 diabetes mellitus (T2DM)-associated dry eye disease (DED) includes aqueous, evaporative, epithelial, inflammatory, and neurosensory phenotypes. Intestinal dysbiosis may contribute to some of these abnormalities, but the clinical and mechanistic evidence has not yet been synthesised in terms of disease relevance and causal strength. We conducted a structured narrative review using iterative PubMed searches, full-text retrieval from PubMed Central and publisher websites, and backward citation tracing. The evidence pool was updated to 26 July 2026. Human studies in T2DM consistently report",
+      "full_text": "Type 2 diabetes mellitus (T2DM)-associated dry eye disease (DED) includes aqueous, evaporative, epithelial, inflammatory, and neurosensory phenotypes. Intestinal dysbiosis may contribute to some of these abnormalities, but the clinical and mechanistic evidence has not yet been synthesised in terms of disease relevance and causal strength. We conducted a structured narrative review using iterative PubMed searches, full-text retrieval from PubMed Central and publisher websites, and backward citation tracing. The evidence pool was updated to 26 July 2026. Human studies in T2DM consistently report neuropathy, corneal sensory or nerve changes, meibomian dysfunction, and lacrimal injury, but no human study jointly measuring intestinal microbiota or gut-derived metabolites with T2DM-DED outcomes was found. One disease-matched animal study linked a probiotic-prebiotic intervention with changes in intestinal, lacrimal, inflammatory, and dry-eye-like features. Other experimental models support microbiota-sensitive lacrimal responses, macrophage-dependent corneal nerve repair, and short-chain fatty acid (SCFA)-responsive ocular-surface homeostasis. Taken together, these findings establish model-specific effects rather than a continuous human pathway. SCFAs are therefore considered a hypothesis-prioritised candidate based on cross-model breadth, although their necessity, sufficiency, and mediation in T2DM-DED remain unknown. Diet, glycaemic control, obesity, renal function, neuropathy, medicines, and ocular treatment are important clinical confounders. Future studies should combine longitudinal human co-phenotyping with a disease-matched mediation experiment that measures intestinal, metabolic, lacrimal, corneal-neural, and ocular-surface outcomes in the same temporal sequence. Oral Chinese herbal medicine is presented only as one standardisable perturbation for such testing, rather than as an established gut-mediated therapy.",
+      "url": "https://doi.org/10.3389/fmed.2026.1969242",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wei Q",
+        "Ding N",
+        "Fan S",
+        "Liang S",
+        "Gan L",
+        "Wu Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-02",
+      "doi": "10.3389/fmed.2026.1969242",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43041907",
+      "subject_terms": [
+        "Type 2 diabetes mellitus",
+        "Chinese herbal medicine",
+        "Lacrimal gland",
+        "Gut Microbiota",
+        "Causal Inference",
+        "Short-chain Fatty Acids",
+        "Dry Eye Disease",
+        "Corneal Neuropathy"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Probiotics and Prebiotics in Restoring Gastrointestinal Microbiota Dysbiosis: Emerging Alternatives to Antibiotic Therapy.",
+      "snippet": "The human gastrointestinal (GI) microbiota is a complex and dynamic microbial ecosystem that plays a fundamental role in maintaining host metabolism, immune homeostasis, intestinal barrier integrity, and protection against pathogenic microorganisms. Disruption of this microbial community, known as gut dysbiosis, has been implicated in the pathogenesis of numerous GI and systemic diseases, including inflammatory bowel disease (IBD), irritable bowel syndrome (IBS), <i>Clostridioides difficile</i> infection, obesity, type 2 diabetes mellitus, colorectal cancer, and nonalcoholic fatty liver diseas",
+      "full_text": "The human gastrointestinal (GI) microbiota is a complex and dynamic microbial ecosystem that plays a fundamental role in maintaining host metabolism, immune homeostasis, intestinal barrier integrity, and protection against pathogenic microorganisms. Disruption of this microbial community, known as gut dysbiosis, has been implicated in the pathogenesis of numerous GI and systemic diseases, including inflammatory bowel disease (IBD), irritable bowel syndrome (IBS), <i>Clostridioides difficile</i> infection, obesity, type 2 diabetes mellitus, colorectal cancer, and nonalcoholic fatty liver disease. Although antibiotics remain indispensable for the treatment of bacterial infections, their indiscriminate use frequently disrupts gut microbial composition, reduces microbial diversity, promotes opportunistic pathogen overgrowth, and accelerates the emergence of antimicrobial resistance. These limitations have stimulated increasing interest in microbiota-targeted interventions as safer and more sustainable therapeutic strategies. Probiotics and prebiotics have emerged as promising approaches for restoring gut microbial homeostasis through complementary mechanisms. Probiotics inhibit pathogen colonization, enhance intestinal barrier function, produce antimicrobial metabolites, and modulate host immune responses. Prebiotics selectively stimulate the growth and metabolic activity of beneficial microorganisms, promoting the production of short-chain fatty acids (SCFAs) that support intestinal and systemic health. Increasing evidence from experimental studies, randomized clinical trials, and meta-analyses demonstrates that these microbiota-directed interventions can reduce antibiotic-associated diarrhea, improve symptoms of IBD and IBS, enhance <i>Helicobacter pylori</i> eradication, decrease recurrence of <i>C. difficile</i> infection, and contribute to the management of several metabolic disorders. Despite these promising findings, important challenges remain regarding strain specificity, optimal dosage, treatment duration, product standardization, regulatory oversight, and interindividual variability in treatment response. Emerging advances in metagenomics, metabolomics, artificial intelligence, and precision medicine are facilitating the development of personalized microbiome-based therapies that may further enhance clinical outcomes. This review critically summarizes the current understanding of GI microbiota dysbiosis, discusses the mechanisms through which probiotics and prebiotics restore microbial balance, evaluates their clinical applications as alternatives or adjuncts to antibiotic therapy, and highlights existing challenges and future research directions for microbiome-based therapeutics.",
+      "url": "https://doi.org/10.1155/ijfo/6956918",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Goa T",
+        "Wolde T",
+        "Sahilu E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-14",
+      "doi": "10.1155/ijfo/6956918",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43034624",
+      "subject_terms": [
+        "Probiotics",
+        "Prebiotics",
+        "Personalized Medicine",
+        "Gut Microbiota",
+        "Dysbiosis",
+        "Short-chain Fatty Acids",
+        "Gut–organ Axis"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gut microbiome dynamics in acute infectious diarrhea: A conceptual framework from acute dysbiosis toward precision restoration (Review).",
+      "snippet": "Acute diarrhea affects >1 billion individuals annually, imposing a major health and economic burden worldwide. Although the involvement of the gut microbiota is increasingly acknowledged, the dynamics of microbiota disruption, recovery and related therapeutic opportunities remain poorly integrated. The present review proposed a conceptual framework that synthesizes current understanding of pathogen-driven structural and functional alterations of the microbiota, the staged ecological succession during convalescence (including risks of incomplete restitution) and emerging microbiota-based interv",
+      "full_text": "Acute diarrhea affects >1 billion individuals annually, imposing a major health and economic burden worldwide. Although the involvement of the gut microbiota is increasingly acknowledged, the dynamics of microbiota disruption, recovery and related therapeutic opportunities remain poorly integrated. The present review proposed a conceptual framework that synthesizes current understanding of pathogen-driven structural and functional alterations of the microbiota, the staged ecological succession during convalescence (including risks of incomplete restitution) and emerging microbiota-based interventions, ranging from probiotics to phage therapy. The present review further highlighted the potential of artificial-intelligence-driven multi-omics integration, while mapping the distance between current evidence and future precision-medicine goals. Evidence-based interventions were explicitly distinguished from investigational strategies, and microbiota-derived diagnostic biomarkers were discussed as a promising research direction rather than ready-to-deploy clinical tools. Finally, the present review provided evidence-based recommendations to bridge ecological principles with bedside practice, framing acute infectious diarrhea as a severe but often reversible ecological perturbation (an acute dysbiosis) that reveals individual ecological vulnerability and offers a diagnostic window for risk stratification. The present review is intended as a conceptual and evidence-synthesis framework rather than a clinical practice guideline.",
+      "url": "https://doi.org/10.3892/etm.2026.13282",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yuan C",
+        "Tong J",
+        "Qian W",
+        "He Q"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-02",
+      "doi": "10.3892/etm.2026.13282",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42741544",
+      "subject_terms": [
+        "Pathophysiology",
+        "Gut Microbiota",
+        "Therapeutic Strategy",
+        "Acute Diarrhea",
+        "Diagnostic Biomarker",
+        "Multi-omics"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Antibiotics and probiotics: How antibiotics affect the gut microbiome and the role of probiotics in its recovery",
+      "snippet": "Antibiotics and probiotics: How antibiotics affect the gut microbiome and the role of probiotics in its recovery",
+      "full_text": null,
+      "url": "https://doi.org/10.36303/sapj.3872",
+      "_adapter": "crossref",
+      "authors": [
+        "Jacky van Schoor"
+      ],
+      "venue": "SA Pharmaceutical Journal",
+      "publication_date": "2025",
+      "doi": "10.36303/sapj.3872",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "THE EFFECT OF ANTIBIOTICS AND PROBIOTICS  ON THE GASTROINTESTINAL  MICROBIOME",
+      "snippet": "THE EFFECT OF ANTIBIOTICS AND PROBIOTICS  ON THE GASTROINTESTINAL  MICROBIOME",
+      "full_text": null,
+      "url": "https://doi.org/10.21518/2079-701x-2016-16-98-102",
+      "_adapter": "crossref",
+      "authors": [
+        "D. V. Usenko"
+      ],
+      "venue": "Medical Council",
+      "publication_date": "2016",
+      "doi": "10.21518/2079-701x-2016-16-98-102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "From Antibiotics to Probiotics: Sustainable Disease Management in Nile Tilapia Aquaculture",
+      "snippet": "Aquaculture is essential for global food security. Yet disease outbreaks in Nile tilapia ( Oreochromis niloticus ) farms cause considerable economic losses and environmental damage. Overuse of antibiotics has exacerbated antimicrobial resistance (AMR), necessitating sustainable alternatives such as probiotics. This review synthesizes data from 79 studies published between 2015 and 2024 demonstrating that probiotics, particularly the Bacillus and Lactobacillus groups, which represent 52% and 24% of studies, respectively, effectively combat dominant pathogens, including Streptococcus and Aeromon",
+      "full_text": "Aquaculture is essential for global food security. Yet disease outbreaks in Nile tilapia ( Oreochromis niloticus ) farms cause considerable economic losses and environmental damage. Overuse of antibiotics has exacerbated antimicrobial resistance (AMR), necessitating sustainable alternatives such as probiotics. This review synthesizes data from 79 studies published between 2015 and 2024 demonstrating that probiotics, particularly the Bacillus and Lactobacillus groups, which represent 52% and 24% of studies, respectively, effectively combat dominant pathogens, including Streptococcus and Aeromonas , studied by 48% and 36% of studies, respectively. Probiotics act by immune modulation in 57% of cases, by production of antimicrobial compounds in 21% of cases, and by competitive exclusion in 12% of cases. Feed‐based delivery was used in 98% of studies, highlighting its practicality in farm settings. Compared with antibiotics, probiotics reduce the risks of AMR and environmental toxicity, although challenges such as strain specificity persist. Field‐scale validation and research on anti‐inflammatory effects (3% of studies) are needed to optimize their use. These findings highlight probiotics as a viable and environmentally responsible alternative for disease management in Nile tilapia aquaculture.",
+      "url": "https://doi.org/10.1155/agm3/5144977",
+      "_adapter": "crossref",
+      "authors": [
+        "Remy Ntakirutimana",
+        "K. M. Mujeeb Rahiman",
+        "Aishath Ali Farhath",
+        "Megha Lovejan",
+        "M. P. Jijina"
+      ],
+      "venue": "Advanced Gut &amp; Microbiome Research",
+      "publication_date": "2025",
+      "doi": "10.1155/agm3/5144977",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Effect of intestinal microbiome, antibiotics, and probiotics in the prevention and management of ulcerative colitis",
+      "snippet": "Effect of intestinal microbiome, antibiotics, and probiotics in the prevention and management of ulcerative colitis",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-823733-5.00016-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Ivan Kushkevych",
+        "Josef Jampílek"
+      ],
+      "venue": "Probiotics in the Prevention and Management of Human Diseases",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-12-823733-5.00016-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Probiotics and the Gut Microbiome in Combat Sports: A Narrative Review of Performance, Recovery, and Health Pathways",
+      "snippet": "Probiotics and the Gut Microbiome in Combat Sports: A Narrative Review of Performance, Recovery, and Health Pathways",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s12602-026-11087-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Mohammad Hemmatinafar",
+        "Abolfazl Sabbagh Tajanaki",
+        "Ralf Jäger",
+        "Kousar Safari"
+      ],
+      "venue": "Probiotics and Antimicrobial Proteins",
+      "publication_date": "2026",
+      "doi": "10.1007/s12602-026-11087-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "1Chapter 1 Gut Microbiome, Probiotics, and Gut Health: Concept, Recent Developments, and Future Insights",
+      "snippet": "1Chapter 1 Gut Microbiome, Probiotics, and Gut Health: Concept, Recent Developments, and Future Insights",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9783112205150-001",
+      "_adapter": "crossref",
+      "authors": [
+        "Mukesh Yadav",
+        "Sunil Kumar",
+        "Sachin Kumar",
+        "Manoj Singh",
+        "Nirmala Sehrawat"
+      ],
+      "venue": "Functional Foods and Gut Microbiome",
+      "publication_date": "2025",
+      "doi": "10.1515/9783112205150-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Composition–Resistance Decoupling: Why Microbiome Recovery After Antibiotics Is Measured on the Wrong Clock",
+      "snippet": "Antibiotic disturbance of the human microbiome is usually judged by whether community composition returns to baseline. We argue that this endpoint runs on the wrong clock. The same exposures, read at two levels, give opposite answers: composition recovers in weeks, while resistance persists for months. In a 2015 trial, salivary composition recovered within about 30 days while faecal communities stayed altered for up to 12 months; in a 2007 trial, one course of azithromycin or clarithromycin raised pharyngeal carriage of macrolide-resistant streptococci by 53·4 points at day 4 with azithromycin",
+      "full_text": "Antibiotic disturbance of the human microbiome is usually judged by whether community composition returns to baseline. We argue that this endpoint runs on the wrong clock. The same exposures, read at two levels, give opposite answers: composition recovers in weeks, while resistance persists for months. In a 2015 trial, salivary composition recovered within about 30 days while faecal communities stayed altered for up to 12 months; in a 2007 trial, one course of azithromycin or clarithromycin raised pharyngeal carriage of macrolide-resistant streptococci by 53·4 points at day 4 with azithromycin and 50·0 points at day 8 with clarithromycin, still above baseline at day 180. We call this asymmetry composition–resistance decoupling, and propose a minimum standard that measures both clocks, with denominators, until resistance returns to baseline.",
+      "url": "https://doi.org/10.20944/preprints202610.2862.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Chen Shen"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.20944/preprints202610.2862.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Gut microbiome composition: back to baseline?",
+      "snippet": "In Nature Microbiology, Palleja and colleagues studied the changes in gut microbiome composition in twelve healthy men over a period of six months following an antibiotic intervention. The authors argued that the 'gut microbiota of the subjects recovered to near-baseline composition within 1.5 months' and only exhibited a 'mild yet long-lasting imprint following antibiotics exposure.' We here present a series of re-analyses of their original data which demonstrate a significant loss of microbial taxa even after the complete study period of 180 days. Additionally we show that the composition of",
+      "full_text": "In Nature Microbiology, Palleja and colleagues studied the changes in gut microbiome composition in twelve healthy men over a period of six months following an antibiotic intervention. The authors argued that the 'gut microbiota of the subjects recovered to near-baseline composition within 1.5 months' and only exhibited a 'mild yet long-lasting imprint following antibiotics exposure.' We here present a series of re-analyses of their original data which demonstrate a significant loss of microbial taxa even after the complete study period of 180 days. Additionally we show that the composition of the microbiomes after the complete study period only moderately correlates with the initial baseline states. Taken together with the lack of significant compositional differences between day 42 and day 180, we think that these findings suggest the convergence of the microbiomes to another stable composition, which is different from the pre-treatment states, instead of a recovery of the baseline state. Given the accumulating evidence of the role of microbiome perturbations in a variety of infectious and non-infectious diseases, as well as the crucial role antibiotics play in modern medicine, we consider these differences in compositional states worthy of further investigation.",
+      "url": "https://arxiv.org/abs/1906.11546v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Matthias M. Fischer",
+        "Matthias Bild"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-06-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1906.11546v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Revealing the temporal dynamics of antibiotic anomalies in the infant gut microbiome with neural jump ODEs",
+      "snippet": "Detecting anomalies in irregularly sampled multi-variate time-series is challenging, especially in data-scarce settings. Here we introduce an anomaly detection framework for irregularly sampled time-series that leverages neural jump ordinary differential equations (NJODEs). The method infers conditional mean and variance trajectories in a fully path dependent way and computes anomaly scores. On synthetic data containing jump, drift, diffusion, and noise anomalies, the framework accurately identifies diverse deviations. Applied to infant gut microbiome trajectories, it delineates the magnitude ",
+      "full_text": "Detecting anomalies in irregularly sampled multi-variate time-series is challenging, especially in data-scarce settings. Here we introduce an anomaly detection framework for irregularly sampled time-series that leverages neural jump ordinary differential equations (NJODEs). The method infers conditional mean and variance trajectories in a fully path dependent way and computes anomaly scores. On synthetic data containing jump, drift, diffusion, and noise anomalies, the framework accurately identifies diverse deviations. Applied to infant gut microbiome trajectories, it delineates the magnitude and persistence of antibiotic-induced disruptions: revealing prolonged anomalies after second antibiotic courses, extended duration treatments, and exposures during the second year of life. We further demonstrate the predictive capabilities of the inferred anomaly scores in accurately predicting antibiotic events and outperforming diversity-based baselines. Our approach accommodates unevenly spaced longitudinal observations, adjusts for static and dynamic covariates, and provides a foundation for inferring microbial anomalies induced by perturbations, offering a translational opportunity to optimize intervention regimens by minimizing microbial disruptions.",
+      "url": "https://arxiv.org/abs/2510.00087v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anja Adamov",
+        "Markus Chardonnet",
+        "Florian Krach",
+        "Jakob Heiss",
+        "Josef Teichmann",
+        "Nicholas A. Bokulich"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.00087v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Statistical Methods for Microbiome Analysis: A brief review",
+      "snippet": "Recent attacks of various viruses with having deep and extensive impact at a global scale has warranted that microbiome be studied extensively and in a robust analytic framework. Microbiome typically refers to the collective genomes of such organisms, although it could also refer to the collection of the organisms by themselves. Here we provide an overview of statistical techniques that are useful in analysing such data.",
+      "full_text": "Recent attacks of various viruses with having deep and extensive impact at a global scale has warranted that microbiome be studied extensively and in a robust analytic framework. Microbiome typically refers to the collective genomes of such organisms, although it could also refer to the collection of the organisms by themselves. Here we provide an overview of statistical techniques that are useful in analysing such data.",
+      "url": "https://arxiv.org/abs/2303.16722v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Bhattacharjee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.16722v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Microbes in the Moonlight: How the Gut Microbiota Influences Sleep",
+      "snippet": "The gut microbiota has emerged as a fundamental regulator of sleep physiology, influencing neural, endocrine, and immune pathways through the gut-microbiota-brain axis (GMBA). This bidirectional communication system modulates neurotransmitter production, circadian rhythms, and metabolic homeostasis, while disruptions in microbial composition have been linked to sleep disorders, neuroinflammation, and systemic immune dysfunction. Recent findings suggest that gut dysbiosis contributes to sleep disturbances by altering serotonin, GABA, and short-chain fatty acid (SCFA) metabolism, with implicatio",
+      "full_text": "The gut microbiota has emerged as a fundamental regulator of sleep physiology, influencing neural, endocrine, and immune pathways through the gut-microbiota-brain axis (GMBA). This bidirectional communication system modulates neurotransmitter production, circadian rhythms, and metabolic homeostasis, while disruptions in microbial composition have been linked to sleep disorders, neuroinflammation, and systemic immune dysfunction. Recent findings suggest that gut dysbiosis contributes to sleep disturbances by altering serotonin, GABA, and short-chain fatty acid (SCFA) metabolism, with implications for neurodegenerative diseases, metabolic syndromes, and mood disorders. Additionally, the gut microbiota interacts with the endocrine and immune systems, shaping inflammatory responses and stress adaptation mechanisms. This review explores the intricate connections between sleep and the gut microbiota, integrating emerging research on microbiota-targeted therapies, such as probiotics, fecal microbiota transplantation (FMT), and chrononutrition, as potential interventions to restore sleep homeostasis and improve health outcomes",
+      "url": "https://arxiv.org/abs/2511.02766v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Enso Onill Torres Alegre"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-11-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2511.02766v4",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Metagenomic analysis reveals shared and distinguishing features in horse and donkey gut microbiome and maternal resemblance of the microbiota in hybrid equids",
+      "snippet": "Mammalian gut microbiomes are essential for host functions like digestion, immunity, and nutrient utilization. This study examines the gut microbiome of horses, donkeys, and their hybrids, mules and hinnies, to explore the role of microbiomes in hybrid vigor. We performed whole-genome sequencing on rectal microbiota from 18 equids, generating detailed microbiome assemblies. Our analysis revealed significant differences between horse and donkey microbiomes, with hybrids showing a pronounced maternal resemblance. Notably, Firmicutes were more abundant in the horse-maternal group, while Fibrobact",
+      "full_text": "Mammalian gut microbiomes are essential for host functions like digestion, immunity, and nutrient utilization. This study examines the gut microbiome of horses, donkeys, and their hybrids, mules and hinnies, to explore the role of microbiomes in hybrid vigor. We performed whole-genome sequencing on rectal microbiota from 18 equids, generating detailed microbiome assemblies. Our analysis revealed significant differences between horse and donkey microbiomes, with hybrids showing a pronounced maternal resemblance. Notably, Firmicutes were more abundant in the horse-maternal group, while Fibrobacteres were richer in the donkey-maternal group, indicating distinct digestive processes. Functional annotations indicated metabolic differences, such as protein synthesis in horses and energy metabolism in donkeys. Machine learning predictions of probiotic species highlighted potential health benefits for each maternal group. This study provides a high-resolution view of the equid gut microbiome, revealing significant taxonomic and metabolic differences influenced by maternal lineage, and offers insights into microbial contributions to hybrid vigor.",
+      "url": "https://arxiv.org/abs/2407.05076v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yihang Zhou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.05076v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Aggregating Knockoffs for False Discovery Rate Control with an Application to Gut Microbiome Data",
+      "snippet": "Recent discoveries suggest that our gut microbiome plays an important role in our health and wellbeing. However, the gut microbiome data are intricate; for example, the microbial diversity in the gut makes the data high-dimensional. While there are dedicated high-dimensional methods, such as the lasso estimator, they always come with the risk of false discoveries. Knockoffs are a recent approach to control the number of false discoveries. In this paper, we show that knockoffs can be aggregated to increase power while retaining sharp control over the false discoveries. We support our method bot",
+      "full_text": "Recent discoveries suggest that our gut microbiome plays an important role in our health and wellbeing. However, the gut microbiome data are intricate; for example, the microbial diversity in the gut makes the data high-dimensional. While there are dedicated high-dimensional methods, such as the lasso estimator, they always come with the risk of false discoveries. Knockoffs are a recent approach to control the number of false discoveries. In this paper, we show that knockoffs can be aggregated to increase power while retaining sharp control over the false discoveries. We support our method both in theory and simulations, and we show that it can lead to new discoveries on microbiome data from the American Gut Project. In particular, our results indicate that several phyla that have been overlooked so far are associated with obesity.",
+      "url": "https://arxiv.org/abs/1907.03807v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Fang Xie",
+        "Johannes Lederer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-08",
+      "doi": "10.3390/e23020230",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.03807v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bugs as Features (Part I): Concepts and Foundations for the Compositional Data Analysis of the Microbiome-Gut-Brain Axis",
+      "snippet": "There has been a growing acknowledgement of the involvement of the gut microbiome - the collection of microbes that reside in our gut - in regulating our mood and behaviour. This phenomenon is referred to as the microbiome-gut-brain axis. While our techniques to measure the presence and abundance of these microbes have been steadily improving, the analysis of microbiome data is non-trivial. Here, we present a perspective on the concepts and foundations of data analysis and interpretation of microbiome experiments with a focus on the microbiome-gut-brain axis domain. We give an overview of foun",
+      "full_text": "There has been a growing acknowledgement of the involvement of the gut microbiome - the collection of microbes that reside in our gut - in regulating our mood and behaviour. This phenomenon is referred to as the microbiome-gut-brain axis. While our techniques to measure the presence and abundance of these microbes have been steadily improving, the analysis of microbiome data is non-trivial. Here, we present a perspective on the concepts and foundations of data analysis and interpretation of microbiome experiments with a focus on the microbiome-gut-brain axis domain. We give an overview of foundational considerations prior to commencing analysis alongside the core microbiome analysis approaches of alpha diversity, beta diversity, differential feature abundance and functional inference. We emphasize the compositional data analysis (CoDA) paradigm. Further, this perspective features an extensive and heavily annotated microbiome analysis in R in the supplementary materials, as a resource for new and experienced bioinformaticians alike.",
+      "url": "https://arxiv.org/abs/2207.12475v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Thomaz F. S. Bastiaanssen",
+        "Thomas P. Quinn",
+        "Amy Loughman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-07-25",
+      "doi": "10.1038/s44220-023-00148-3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2207.12475v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Evidence for a multi-level trophic organization of the human gut microbiome",
+      "snippet": "The human gut microbiome is a complex ecosystem, in which hundreds of microbial species and metabolites coexist, in part due to an extensive network of cross-feeding interactions. However, both the large-scale trophic organization of this ecosystem, and its effects on the underlying metabolic flow, remain unexplored. Here, using a simplified model, we provide quantitative support for a multi-level trophic organization of the human gut microbiome, where microbes consume and secrete metabolites in multiple iterative steps. Using a manually-curated set of metabolic interactions between microbes, ",
+      "full_text": "The human gut microbiome is a complex ecosystem, in which hundreds of microbial species and metabolites coexist, in part due to an extensive network of cross-feeding interactions. However, both the large-scale trophic organization of this ecosystem, and its effects on the underlying metabolic flow, remain unexplored. Here, using a simplified model, we provide quantitative support for a multi-level trophic organization of the human gut microbiome, where microbes consume and secrete metabolites in multiple iterative steps. Using a manually-curated set of metabolic interactions between microbes, our model suggests about four trophic levels, each characterized by a high level-to-level metabolic transfer of byproducts. It also quantitatively predicts the typical metabolic environment of the gut (fecal metabolome) in approximate agreement with the real data. To understand the consequences of this trophic organization, we quantify the metabolic flow and biomass distribution, and explore patterns of microbial and metabolic diversity in different levels. The hierarchical trophic organization suggested by our model can help mechanistically establish causal links between the abundances of microbes and metabolites in the human gut.",
+      "url": "https://arxiv.org/abs/1908.10963v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tong Wang",
+        "Akshit Goyal",
+        "Veronika Dubinkina",
+        "Sergei Maslov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-28",
+      "doi": "10.1371/journal.pcbi.1007524",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.10963v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:13:13+0100"
+}

@@ -1,0 +1,1825 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_phys_ghost_particles",
+  "path": "scientific_evidence",
+  "category": "physics",
+  "description": "",
+  "query_raw": "@[tool:evidence] How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately?",
+  "query_clean": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately?",
+  "retrieval_query": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately?",
+  "standalone_question": "Neutrino detection methods and recent discoveries of large detectors",
+  "gold_subject": "neutrinos",
+  "gold_facet": "detection and recent discoveries",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:04:19+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "inspire_hep": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately",
+      "inspire_hep": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately",
+      "crossref": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately",
+      "arxiv": "How do scientists catch the ghost particles that pass through the Earth, and what have detectors found lately"
+    },
+    "standalone": {
+      "openalex": "Neutrino detection methods and recent discoveries of large detectors",
+      "inspire_hep": "Neutrino detection methods and recent discoveries of large detectors",
+      "crossref": "Neutrino detection methods and recent discoveries of large detectors",
+      "arxiv": "Neutrino detection methods and recent discoveries of large detectors"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 974.3,
+      "crossref": 11792.5,
+      "arxiv": 1545.7,
+      "inspire_hep": 475.2
+    },
+    "standalone": {
+      "openalex": 1056.3,
+      "crossref": 11883.4,
+      "arxiv": 1102.9,
+      "inspire_hep": 659.9
+    }
+  },
+  "gold_route_discipline": "physics",
+  "candidates": [
+    {
+      "title": "Physics and Optics in the Unitary World",
+      "snippet": "This article describes a model of Unitary Quantum Field Theory in which a particle is represented as a wave packet. The frequency dispersion equation is chosen such that the packet periodically appears and disappears without changing shape. The envelope of the process is identified with the ordinary wave function. The equation of such a field is nonlinear, and the mass depends on velocity in the same way as under relativistic invariance, but all the schizophrenia with time dilation and line contraction disappears. Under ordinary transformations, they reduce to the Dirac, Schrödinger, and Hamil",
+      "full_text": "This article describes a model of Unitary Quantum Field Theory in which a particle is represented as a wave packet. The frequency dispersion equation is chosen such that the packet periodically appears and disappears without changing shape. The envelope of the process is identified with the ordinary wave function. The equation of such a field is nonlinear, and the mass depends on velocity in the same way as under relativistic invariance, but all the schizophrenia with time dilation and line contraction disappears. Under ordinary transformations, they reduce to the Dirac, Schrödinger, and Hamilton-Jacobi equations. A number of new experimental effects are predicted for both high and low energies. The fine structure constant (1/137) was calculated in 1988, and the masses of numerous (33) elementary particles, starting with the electron, were estimated in 2007 with an accuracy of at least 1%. Two pentaquarks, the theta baryon, the Higgs boson, and the 28 GeV particle were discovered 11 years later, all calculated with high precision. The overall picture of the world is based on a unified unitary field. These equations allow for the origin of the Universe without a Big Bang. Gravity is no longer a mystery. In principle, a completely new type of energy is possible for humanity. The civilization of the future will be free of hydrocarbons and coal.",
+      "url": "https://openalex.org/W7167697199",
+      "_adapter": "openalex",
+      "authors": [
+        "Leo Georgy Sapogin"
+      ],
+      "venue": "Journal of Physics & Optics Sciences",
+      "publication_date": "2026",
+      "doi": "10.47363/jpsos/2026(8)382",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "nonlinear field equations",
+        "relativistic invariance",
+        "Dirac equation",
+        "Schrödinger equation",
+        "Hamilton-Jacobi equation",
+        "fine-structure constant",
+        "elementary particle masses",
+        "pentaquarks",
+        "Theta+ baryon",
+        "Higgs boson",
+        "Big Bang alternative",
+        "origin of the universe",
+        "alternative to gravity",
+        "alternative energy",
+        "Relativity and Gravitational Theory",
+        "Quantum and Classical Electrodynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Modern Picture of the World for Biomedical",
+      "snippet": "This article describes a model of Unitary Quantum Field Theory in which a particle is represented as a wave packet. The frequency dispersion equation is chosen such that the packet periodically appears and disappears without changing shape. The envelope of the process is identified with the ordinary wave function. The equation of such a field is nonlinear, and the mass depends on velocity in the same way as under relativistic invariance, but all the schizophrenia with time dilation and line contraction disappears.",
+      "full_text": "This article describes a model of Unitary Quantum Field Theory in which a particle is represented as a wave packet. The frequency dispersion equation is chosen such that the packet periodically appears and disappears without changing shape. The envelope of the process is identified with the ordinary wave function. The equation of such a field is nonlinear, and the mass depends on velocity in the same way as under relativistic invariance, but all the schizophrenia with time dilation and line contraction disappears.",
+      "url": "https://openalex.org/W7171702135",
+      "_adapter": "openalex",
+      "authors": [
+        "Leo Georgy Sapogin"
+      ],
+      "venue": "Biomedical Journal of Scientific & Technical Research",
+      "publication_date": "2026",
+      "doi": "10.26717/bjstr.2026.66.010284",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "nonlinear field equations",
+        "relativistic invariance",
+        "time dilation",
+        "length contraction",
+        "Relativity and Gravitational Theory",
+        "Quantum and Classical Electrodynamics",
+        "Quantum Mechanics and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Connectome-GPT-Worm - Fine-Tuning a Generative Biologically Trained (GBT) Model: Using the C. elegans Connectome for Language-Based Problems and Large Language Modelling",
+      "snippet": "Connectome-GPT-Worm - Fine-Tuning a Generative Biologically Trained (GBT) Model: Using the C. elegans Connectome for Language-Based Problems and Large Language Modelling",
+      "full_text": null,
+      "url": "https://openalex.org/W7210282300",
+      "_adapter": "openalex",
+      "authors": [
+        "Myles D. Garvey"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7428998",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "large language models",
+        "fine-tuning",
+        "Cartesian dualism",
+        "reservoir computing",
+        "spectral stability",
+        "academic burnout",
+        "Topic Modeling",
+        "Neural Networks and Applications",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Science Spoofs, Physics Pranks and Astronomical Antics",
+      "snippet": "Some scientists take themselves and their work very seriously. However, there are plenty of cases of humour being combined with science. Here I review some examples from the broad fields of physics and astronomy, particularly focusing on practical jokes and paper parodies. This is a mostly serious overview of a non-serious subject, but I'd like to claim that there is in fact some connection between humour and creativity in the physical sciences.",
+      "full_text": "Some scientists take themselves and their work very seriously. However, there are plenty of cases of humour being combined with science. Here I review some examples from the broad fields of physics and astronomy, particularly focusing on practical jokes and paper parodies. This is a mostly serious overview of a non-serious subject, but I'd like to claim that there is in fact some connection between humour and creativity in the physical sciences.",
+      "url": "https://openalex.org/W3149475988",
+      "_adapter": "openalex",
+      "authors": [
+        "Douglas Scott"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021",
+      "doi": "10.48550/arxiv.2103.17057",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "creativity",
+        "Humor Studies and Applications",
+        "History of Science and Medicine",
+        "Diverse Historical and Scientific Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Thinking in Babel (Poetry, Prose, Essay)",
+      "snippet": "The working premise guiding the present volume I will further outline as follows: the artist communicates the perpetual becoming in(to) being. The artist reminds us that our senses (our faculties of sentience) are detectors of intervals. Sentience is the first layer of consciousness, both within and without history. Sentience cannot be measured by the clock; it reaches with its metaphorical fingers into the infinite. The artist reminds us that our bodies are sicut antennae or perhaps even a ladder. A ladder leading to where, if anywhere? (Poetry cannot resolve that question. Poets ask the inso",
+      "full_text": "The working premise guiding the present volume I will further outline as follows: the artist communicates the perpetual becoming in(to) being. The artist reminds us that our senses (our faculties of sentience) are detectors of intervals. Sentience is the first layer of consciousness, both within and without history. Sentience cannot be measured by the clock; it reaches with its metaphorical fingers into the infinite. The artist reminds us that our bodies are sicut antennae or perhaps even a ladder. A ladder leading to where, if anywhere? (Poetry cannot resolve that question. Poets ask the insoluble, for the insoluble dwells within our most intimate nature.) Although sentience has no history, does it have a detectable finality, a telos, an eschatological arch? Is there an ascendant slope which inheres in human sentience and thought or, perhaps, a recognizable narratological direction? Is our being homologous or rather diffractive with regard to the cosmos as a whole? Is the cosmos itself a fiction? (After all, that is the lesson given us by the great Portuguese poet Fernando Pessoa.) Such questions are ultimately and infinitely unanswerable. So poetry is what we humans have to respond to the unanswerable. All of poetry, independent of its ostensible punctuation, is, in fact, a question. For all we know and plausibly will ever know, the cosmos in its inscrutable totality could in fact be a spider and web, or an elusive, semi-feral cat, or the infinitesimal belly of a bacterium, or a bald soprano, etc., etc., etc. It is this non-knowing which drives me to write.",
+      "url": "https://openalex.org/W2794070146",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher Damien Auretta"
+      ],
+      "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sentience",
+        "artists",
+        "becoming",
+        "consciousness",
+        "Fernando Pessoa",
+        "finitude",
+        "telos",
+        "human body",
+        "diffraction",
+        "Artistic and Creative Research",
+        "Poetry Analysis and Criticism",
+        "Philosophy and Literary Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bellevue",
+      "snippet": "Bellevue",
+      "full_text": null,
+      "url": "https://openalex.org/W7139847554",
+      "_adapter": "openalex",
+      "authors": [
+        "Sean Edgely"
+      ],
+      "venue": "CUNY Academic Works (City University of New York)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Bellevue"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "I Am Atlas",
+      "snippet": "I Am Atlas is a metafictional novel that investigates disembodiment and body politics. Set within a science fiction universe, the novel follows the story of a man whose family-tragedy unhinges his reality. The novel uses the device of metafiction to analyse the reader’s relationship with text and the displacement that occurs during the reading process. It asks the reader to question conventional notions of physiology and being, while discussing the social constructions that inform their subjectivity. The novel is prefaced by an exegesis entitled “Just Filling Space: An Investigation of Disembo",
+      "full_text": "I Am Atlas is a metafictional novel that investigates disembodiment and body politics. Set within a science fiction universe, the novel follows the story of a man whose family-tragedy unhinges his reality. The novel uses the device of metafiction to analyse the reader’s relationship with text and the displacement that occurs during the reading process. It asks the reader to question conventional notions of physiology and being, while discussing the social constructions that inform their subjectivity. The novel is prefaced by an exegesis entitled “Just Filling Space: An Investigation of Disembodiment in I Am Atlas” that uses postmodernist theory to deconstruct the novel’s approach to issues of disembodiment.",
+      "url": "https://openalex.org/W981249739",
+      "_adapter": "openalex",
+      "authors": [
+        "Marc Herman Lynch"
+      ],
+      "venue": "Libraries and Cultural Resources (University of Calgary)",
+      "publication_date": "2013",
+      "doi": "10.11575/prism/26406",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "disembodiment",
+        "body politics",
+        "metafiction",
+        "reader-response criticism",
+        "postmodernism",
+        "social construction of subjectivity",
+        "family tragedy",
+        "science fiction",
+        "exegesis",
+        "Utopian, Dystopian, and Speculative Fiction",
+        "Contemporary Literature and Criticism",
+        "Literary Theory and Cultural Hermeneutics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Etude de l'accélération des rayons cosmiques par les ondes de choc des restes de supernovae dans les superbulles galactiques",
+      "snippet": "Dans cette thèse nous étudions l'accélération des rayons cosmiques (RC), ces particules très énergétiques qui emplissent l'univers. Il est admis que les RC galactiques sont produits par accélération diffusive par onde de choc dans les restes de supernovae. La théorie linéaire explique la formation de spectres en loi de puissance, mais elle doit être modifiée du fait de la rétroaction des RC. Nous nous concentrons sur l'accélération répétée par chocs successifs, qui durcit les spectres, et qui dépend du transport des rayons cosmiques entre les chocs. Pour cette étude nous avons développé un out",
+      "full_text": "Dans cette thèse nous étudions l'accélération des rayons cosmiques (RC), ces particules très énergétiques qui emplissent l'univers. Il est admis que les RC galactiques sont produits par accélération diffusive par onde de choc dans les restes de supernovae. La théorie linéaire explique la formation de spectres en loi de puissance, mais elle doit être modifiée du fait de la rétroaction des RC. Nous nous concentrons sur l'accélération répétée par chocs successifs, qui durcit les spectres, et qui dépend du transport des rayons cosmiques entre les chocs. Pour cette étude nous avons développé un outil numérique qui couple l'évolution hydrodynamique du plasma et le transport cinétique des RC. Nous l'avons validé grâce à des résultats déjà connus. Pour résoudre toutes les échelles induites par la dépendance en énergie du coefficient de diffusion des RC nous avons implémenté une technique de grille adaptative. Pour réduire le temps de calcul nous avons aussi parallélisé notre code, dans la dimension d'énergie. Cela nous permet de présenter les premières simulations de l'accélération non-linéaire par chocs multiples. Nous appliquons notre outil aux superbulles, les vastes structures chaudes et peu denses entourant les associations OB, car c'est probablement là que la plupart des supernovae explose en fait -- ce qui induit des modifications substantielles du modèle standard de production des RC galactiques. Plus précisément nous avons commencé à explorer les effets de chocs multiples, par une étude du rôle de RC pré-existants en amont d'une onde de choc. Pour finir nous passons en revue l'émission haute énergie des superbulles dans l'optique d'une production efficace de RC.",
+      "url": "https://openalex.org/W60273926",
+      "_adapter": "openalex",
+      "authors": [
+        "Gilles Ferrand"
+      ],
+      "venue": "HAL",
+      "publication_date": "2007",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "cosmic ray acceleration",
+        "supernova remnants",
+        "cosmic ray feedback",
+        "cosmic ray propagation",
+        "cosmic ray diffusion coefficient",
+        "adaptive mesh refinement",
+        "parallel computing",
+        "OB associations",
+        "cosmic ray energy spectrum",
+        "high-energy emission",
+        "Astrophysics and Cosmic Phenomena",
+        "Gamma-ray bursts and supernovae",
+        "Solar and Space Plasma Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neutrino physics with an opaque detector",
+      "snippet": "In 1956 Reines & Cowan discovered the neutrino using a liquid scintillator detector. The neutrinos interacted with the scintillator, producing light that propagated across transparent volumes to surrounding photo-sensors. This approach has remained one of the most widespread and successful neutrino detection technologies used since. This article introduces a concept that breaks with the conventional paradigm of transparency by confining and collecting light near its creation point with an opaque scintillator and a dense array of optical fibres. This technique, called LiquidO, can provide high-",
+      "full_text": "In 1956 Reines & Cowan discovered the neutrino using a liquid scintillator detector. The neutrinos interacted with the scintillator, producing light that propagated across transparent volumes to surrounding photo-sensors. This approach has remained one of the most widespread and successful neutrino detection technologies used since. This article introduces a concept that breaks with the conventional paradigm of transparency by confining and collecting light near its creation point with an opaque scintillator and a dense array of optical fibres. This technique, called LiquidO, can provide high-resolution imaging to enable efficient identification of individual particles event-by-event. A natural affinity for adding dopants at high concentrations is provided by the use of an opaque medium. With these and other capabilities, the potential of our detector concept to unlock opportunities in neutrino physics is presented here, alongside the results of the first experimental validation.",
+      "url": "https://openalex.org/W4205198471",
+      "_adapter": "openalex",
+      "authors": [
+        "Anatael Cabrera",
+        "A. C. Abusleme Hoffman",
+        "J. C. Anjos",
+        "T. J. C. Bezerra",
+        "M. Bongrand",
+        "C. Bourgeois",
+        "D. Breton",
+        "C. Buck",
+        "J. Busto",
+        "E. Calvo",
+        "Emmanuel Chauveau",
+        "M. Chen",
+        "P. Chimenti",
+        "F. Dal Corso",
+        "G. De Conto",
+        "S. Dusini",
+        "G. Fiorentini",
+        "C. Frigerio Martins",
+        "A. Givaudan",
+        "P. Govoni",
+        "B. Gramlich",
+        "M. Grassi",
+        "Yang Han",
+        "J. Hartnell",
+        "C. Hugon",
+        "S. Jiménez",
+        "Hervé de Kerret",
+        "A. Le Nevé",
+        "Pia Loaiza",
+        "Jihane Maalmi",
+        "Fabio Mantovani",
+        "L. Manzanillas",
+        "Ch. Marquet",
+        "J. Martino",
+        "D. Navas-Nicolás",
+        "Hiroshi Nunokawa",
+        "M. Obolensky",
+        "Juan Pedro Ochoa-Ricoux",
+        "G. Ortona",
+        "Carmen Palomares",
+        "F. Pessina",
+        "Axel Pin",
+        "Joshua Porter",
+        "M.S. Pravikoff",
+        "Mathieu Roche",
+        "Bedřich Roskovec",
+        "N. Roy",
+        "C. Santos",
+        "S. Schoppmann",
+        "Andrea Serafini",
+        "Laurent Simard",
+        "Monica Sisti",
+        "Luca Stanco",
+        "Virginia Strati",
+        "J.-S. Stutzmann",
+        "F. Suekane",
+        "Anamaria Verdugo",
+        "Benoit Viaud",
+        "Cristina Volpe",
+        "C. Vrignon",
+        "S. Wagner",
+        "F. Yermia"
+      ],
+      "venue": "Communications Physics",
+      "publication_date": "2021",
+      "doi": "10.1038/s42005-021-00763-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neutrino detection",
+        "optical fibers",
+        "liquid scintillator detector",
+        "light confinement",
+        "doping concentration",
+        "high-resolution imaging",
+        "Neutrino Physics Research",
+        "Radiation Detection and Scintillator Technologies",
+        "Particle Detector Development and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Supernova Neutrinos: Production, Oscillations and Detection",
+      "snippet": "Neutrinos play a crucial role in the collapse and explosion of massive stars, governing the infall dynamics of the stellar core, triggering and fueling the explosion and driving the cooling and deleptonization of the newly formed neutron star. Due to their role neutrinos carry information from the heart of the explosion and, due to their weakly interacting nature, offer the only direct probe of the dynamics and thermodynamics at the center of a supernova. In this paper, we review the present status of modelling the neutrino physics and signal formation in collapsing and exploding stars. We ass",
+      "full_text": "Neutrinos play a crucial role in the collapse and explosion of massive stars, governing the infall dynamics of the stellar core, triggering and fueling the explosion and driving the cooling and deleptonization of the newly formed neutron star. Due to their role neutrinos carry information from the heart of the explosion and, due to their weakly interacting nature, offer the only direct probe of the dynamics and thermodynamics at the center of a supernova. In this paper, we review the present status of modelling the neutrino physics and signal formation in collapsing and exploding stars. We assess the capability of current and planned large underground neutrino detectors to yield faithful information of the time and flavor dependent neutrino signal from a future Galactic supernova. We show how the observable neutrino burst would provide a benchmark for fundamental supernova physics with unprecedented richness of detail. Exploiting the treasure of the measured neutrino events requires a careful discrimination of source-generated properties from signal features that originate on the way to the detector. As for the latter, we discuss self-induced flavor conversions associated with neutrino-neutrino interactions that occur in the deepest stellar regions; matter effects that modify the pattern of flavor conversions in the dynamical stellar envelope; neutrino-oscillation signatures that result from structural features associated with the shock-wave propagation as well as turbulent mass motions in post-shock layers. Finally, we highlight our current understanding of the formation of the diffuse supernova neutrino background and we analyse the perspectives for a detection of this relic signal that integrates the contributions from all past core-collapse supernovae in the Universe.",
+      "url": "https://openalex.org/W1827328612",
+      "_adapter": "openalex",
+      "authors": [
+        "Alessandro Mirizzi",
+        "Irene Tamborra",
+        "Hans‐Thomas Janka",
+        "Ninetta Saviano",
+        "K. Scholberg",
+        "Robert Bollig",
+        "Lorenz Hüdepohl",
+        "Sovan Chakraborty"
+      ],
+      "venue": "Rivista Del Nuovo Cimento",
+      "publication_date": "2015",
+      "doi": "10.15161/oar.it/1446204340.05",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "supernova neutrinos",
+        "neutrino oscillations",
+        "neutrino production",
+        "massive star collapse",
+        "neutron star formation",
+        "neutrino self-interactions",
+        "matter effects",
+        "shock wave propagation",
+        "diffuse supernova neutrino background",
+        "underground neutrino detectors",
+        "galactic supernova",
+        "Neutrino Physics Research",
+        "Astrophysics and Cosmic Phenomena",
+        "Gamma-ray bursts and supernovae"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Colloquium: Neutrino detectors as tools for nuclear security",
+      "snippet": "In 1930, Wolfgang Pauli proposed that conservation of energy and momentum in beta decay required the existence of a new particle: the neutrino. Since then experimental methods have matured to the point that neutrino detection now has an important practical application, namely, enhancing nuclear security. In this Colloquium the challenges and advances in the field of neutrino detection and their use in national security are discussed.",
+      "full_text": "In 1930, Wolfgang Pauli proposed that conservation of energy and momentum in beta decay required the existence of a new particle: the neutrino. Since then experimental methods have matured to the point that neutrino detection now has an important practical application, namely, enhancing nuclear security. In this Colloquium the challenges and advances in the field of neutrino detection and their use in national security are discussed.",
+      "url": "https://openalex.org/W2969885787",
+      "_adapter": "openalex",
+      "authors": [
+        "A. Bernstein",
+        "N. S. Bowden",
+        "Bethany L. GOLDBLUM",
+        "Patrick J. Huber",
+        "Igor Jovanovic",
+        "John K. Mattingly"
+      ],
+      "venue": "Reviews of Modern Physics",
+      "publication_date": "2020",
+      "doi": "10.1103/revmodphys.92.011003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neutrino detectors",
+        "nuclear security",
+        "nuclear safeguards",
+        "beta decay",
+        "neutrino detection",
+        "national security applications",
+        "Neutrino Physics Research",
+        "Particle Detector Development and Performance",
+        "Radiation Detection and Scintillator Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Theia: an advanced optical neutrino detector",
+      "snippet": "New developments in liquid scintillators, high-efficiency, fast photon detectors, and chromatic photon sorting have opened up the possibility for building a large-scale detector that can discriminate between Cherenkov and scintillation signals. Such a detector could reconstruct particle direction and species using Cherenkov light while also having the excellent energy resolution and low threshold of a scintillator detector. Situated deep underground, and utilizing new techniques in computing and reconstruction, this detector could achieve unprecedented levels of background rejection, enabling ",
+      "full_text": "New developments in liquid scintillators, high-efficiency, fast photon detectors, and chromatic photon sorting have opened up the possibility for building a large-scale detector that can discriminate between Cherenkov and scintillation signals. Such a detector could reconstruct particle direction and species using Cherenkov light while also having the excellent energy resolution and low threshold of a scintillator detector. Situated deep underground, and utilizing new techniques in computing and reconstruction, this detector could achieve unprecedented levels of background rejection, enabling a rich physics program spanning topics in nuclear, high-energy, and astrophysics, and across a dynamic range from hundreds of keV to many GeV. The scientific program would include observations of low- and high-energy solar neutrinos, determination of neutrino mass ordering and measurement of the neutrino CP-violating phase $$\\delta $$ δ, observations of diffuse supernova neutrinos and neutrinos from a supernova burst, sensitive searches for nucleon decay and, ultimately, a search for neutrinoless double beta decay, with sensitivity reaching the normal ordering regime of neutrino mass phase space. This paper describes Theia, a detector design that incorporates these new technologies in a practical and affordable way to accomplish the science goals described above.",
+      "url": "https://openalex.org/W2986050396",
+      "_adapter": "openalex",
+      "authors": [
+        "M. Askins",
+        "Z. Bagdasarian",
+        "N. Barros",
+        "E. W. Beier",
+        "E. Blucher",
+        "R. Bonventre",
+        "Edith D. Bourret",
+        "E. J. Callaghan",
+        "J. Caravaca",
+        "Milind Vaman Diwan",
+        "Stephen T. Dye",
+        "J. Eisch",
+        "A. Elagin",
+        "T. Enqvist",
+        "V. Fischer",
+        "K. Frankiewicz",
+        "C. Grant",
+        "Daniele Guffanti",
+        "Caren Hagner",
+        "A. Hallin",
+        "C. M. Jackson",
+        "R. Jiang",
+        "T. Kaptanoglu",
+        "J. R. Klein",
+        "Yu. G. Kolomensky",
+        "Christine Kraus",
+        "F. Krennrich",
+        "T. Kutter",
+        "T. Lachenmaier",
+        "B. Land",
+        "K. Lande",
+        "J. G. Learned",
+        "V. Lozza",
+        "Livia Ludhova",
+        "M. Malek",
+        "S. Manecki",
+        "J. Maneira",
+        "Jelena Maričić",
+        "J. Martyn",
+        "A. Mastbaum",
+        "C. Mauger",
+        "Federico Moretti",
+        "J. Napolitano",
+        "Brian Naranjo",
+        "M. Nieslony",
+        "Lothar Oberauer",
+        "G. D. Orebi Gann",
+        "Jonathan L. Ouellet",
+        "T. Pershing",
+        "S.T. Petcov",
+        "L. Pickard",
+        "R. Rosero",
+        "M. C. Sanchez",
+        "Julia Sawatzki",
+        "S. H. Seo",
+        "M. Smiley",
+        "M. Smy",
+        "A. Stahl",
+        "H. Steiger",
+        "Matthias Raphael Stock",
+        "H. Sunej",
+        "R. Svoboda",
+        "E. Tiras",
+        "Wladyslaw Henryk Trzaska",
+        "M. Tzanov",
+        "Mark R. Vagins",
+        "C. Vilela",
+        "Z. Wang",
+        "J. Wang",
+        "M. Wetstein",
+        "M. J. Wilking",
+        "L. A. Winslow",
+        "P. Wittich",
+        "B. Wonsak",
+        "E. Worcester",
+        "M. Wurm",
+        "G. Yang",
+        "M. Yeh",
+        "E. D. Zimmerman",
+        "S. Zsoldos",
+        "K. Zuber"
+      ],
+      "venue": "The European Physical Journal C",
+      "publication_date": "2020",
+      "doi": "10.1140/epjc/s10052-020-7977-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "liquid scintillator",
+        "Cherenkov radiation",
+        "scintillation",
+        "photon detectors",
+        "background suppression",
+        "solar neutrinos",
+        "neutrino mass hierarchy",
+        "CP phase",
+        "supernova neutrinos",
+        "nucleon decay",
+        "neutrinoless double beta decay",
+        "neutrino astrophysics",
+        "Neutrino Physics Research",
+        "Particle Detector Development and Performance",
+        "Astrophysics and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Atmospheric neutrinos and discovery of neutrino oscillations",
+      "snippet": "Neutrino oscillation was discovered through studies of neutrinos produced by cosmic-ray interactions in the atmosphere. These neutrinos are called atmospheric neutrinos. They are produced as decay products in hadronic showers resulting from collisions of cosmic rays with nuclei in the atmosphere. Electron-neutrinos and muon-neutrinos are produced mainly by the decay chain of charged pions to muons to electrons. Atmospheric neutrino experiments observed zenith-angle and energy dependent deficit of muon-neutrino events. Neutrino oscillations between muon-neutrinos and tau-neutrinos explain these",
+      "full_text": "Neutrino oscillation was discovered through studies of neutrinos produced by cosmic-ray interactions in the atmosphere. These neutrinos are called atmospheric neutrinos. They are produced as decay products in hadronic showers resulting from collisions of cosmic rays with nuclei in the atmosphere. Electron-neutrinos and muon-neutrinos are produced mainly by the decay chain of charged pions to muons to electrons. Atmospheric neutrino experiments observed zenith-angle and energy dependent deficit of muon-neutrino events. Neutrino oscillations between muon-neutrinos and tau-neutrinos explain these data well. Neutrino oscillations imply that neutrinos have small but non-zero masses. The small neutrino masses have profound implications to our understanding of elementary particle physics and the Universe. This article discusses the experimental discovery of neutrino oscillations.",
+      "url": "https://openalex.org/W1966888484",
+      "_adapter": "openalex",
+      "authors": [
+        "T. Kajita"
+      ],
+      "venue": "Proceedings of the Japan Academy Series B",
+      "publication_date": "2010",
+      "doi": "10.2183/pjab.86.303",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "atmospheric neutrinos",
+        "neutrino oscillations",
+        "zenith angle dependence",
+        "energy dependence",
+        "muon neutrino to tau neutrino oscillation",
+        "neutrino mass",
+        "cosmic ray interactions",
+        "hadronic showers",
+        "Neutrino Physics Research",
+        "Particle physics theoretical and experimental studies",
+        "Astrophysics and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Detection of Neutrinos from Supernovae in Nearby Galaxies",
+      "snippet": "While existing detectors would see a burst of many neutrinos from a Milky Way supernova, the supernova rate is only a few per century. As an alternative, we propose the detection of approximately 1 neutrino per supernova from galaxies within 10 Mpc, in which there were at least 9 core-collapse supernovae since 2002. With a future 1 Mton scale detector, this could be a faster method for measuring the supernova neutrino spectrum, which is essential for calibrating numerical models and predicting the redshifted diffuse spectrum from distant supernovae. It would also allow a > or approximately 10(",
+      "full_text": "While existing detectors would see a burst of many neutrinos from a Milky Way supernova, the supernova rate is only a few per century. As an alternative, we propose the detection of approximately 1 neutrino per supernova from galaxies within 10 Mpc, in which there were at least 9 core-collapse supernovae since 2002. With a future 1 Mton scale detector, this could be a faster method for measuring the supernova neutrino spectrum, which is essential for calibrating numerical models and predicting the redshifted diffuse spectrum from distant supernovae. It would also allow a > or approximately 10(4) times more precise trigger time than optical data alone for high-energy neutrinos and gravitational waves.",
+      "url": "https://openalex.org/W2076402745",
+      "_adapter": "openalex",
+      "authors": [
+        "Shin’ichiro Ando",
+        "John Francis Beacom",
+        "Hasan Yüksel"
+      ],
+      "venue": "Physical Review Letters",
+      "publication_date": "2005",
+      "doi": "10.1103/physrevlett.95.171101",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "supernova neutrinos",
+        "core-collapse supernovae",
+        "nearby galaxies",
+        "neutrino detection",
+        "neutrino detectors",
+        "gravitational wave triggers",
+        "high-energy neutrinos",
+        "supernova rate",
+        "Neutrino Physics Research",
+        "Astrophysics and Cosmic Phenomena",
+        "Gamma-ray bursts and supernovae"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neutrino Astronomy with the MACRO Detector",
+      "snippet": "High-energy gamma-ray astronomy is now a well-established field, and several sources have been discovered in the region from a few giga-electron volts up to several tera-electron volts. If sources involving hadronic processes exist, the production of photons would be accompanied by neutrinos too. Other possible neutrino sources could be related to the annihilation of weakly interacting, massive particles (WIMPs) at the center of galaxies with black holes. We present the results of a search for pointlike sources using 1100 upward-going muons produced by neutrino interactions in the rock below a",
+      "full_text": "High-energy gamma-ray astronomy is now a well-established field, and several sources have been discovered in the region from a few giga-electron volts up to several tera-electron volts. If sources involving hadronic processes exist, the production of photons would be accompanied by neutrinos too. Other possible neutrino sources could be related to the annihilation of weakly interacting, massive particles (WIMPs) at the center of galaxies with black holes. We present the results of a search for pointlike sources using 1100 upward-going muons produced by neutrino interactions in the rock below and inside the Monopole Astrophysics and Cosmic Ray Observatory (MACRO) detector in the underground Gran Sasso Laboratory. These data show no evidence of a possible neutrino pointlike source or of possible correlations between gamma-ray bursts and neutrinos. They have been used to set flux upper limits for candidate pointlike sources which are in the range 10 -14 -10 -15 cm -2 s -1 .",
+      "url": "https://openalex.org/W2123161741",
+      "_adapter": "openalex",
+      "authors": [
+        "Marcella Cerqueira Ambrósio",
+        "Roberta Antolini",
+        "G. Auriemma",
+        "Dikra Bakari",
+        "Alessandro Massimo Baldini",
+        "G. C. Barbarino",
+        "Barry C. Barish",
+        "G. Battistoni",
+        "R. Bellotti",
+        "Carlo Bemporad",
+        "Paolo Luca Bernardini",
+        "H. Bilokon",
+        "V. Bisi",
+        "C. Bloise",
+        "Charles R. Bower",
+        "Monica Brigida",
+        "S. Bussino",
+        "Francesco Saverio Cafagna",
+        "M. Calicchio",
+        "D. Campana",
+        "M. Carboni",
+        "S. Cecchini",
+        "F. Cei",
+        "V. Chiarella",
+        "B. C. Choudhary",
+        "S. Coutu",
+        "G. de Cataldo",
+        "H. Dekhissi",
+        "Carlo Marzo",
+        "I. De Mitri",
+        "Jamal Eddine Derkaoui",
+        "M. De Vincenzi",
+        "Alessandra Di Credico",
+        "O. Enriquez",
+        "Cecilia Favuzzi",
+        "C. Forti",
+        "P. Fusco",
+        "G. Giacomelli",
+        "Teresa Giannini",
+        "N. Giglietto",
+        "M. Giorgini",
+        "Marco Grassi",
+        "L. Gray",
+        "A. Grillo",
+        "Fausto Guarino",
+        "C. Gustavino",
+        "Alec Habig",
+        "K. Hanson",
+        "R. Heinz",
+        "E. Iarocci",
+        "E. Katsavounidis",
+        "I. Katsavounidis",
+        "E. Kearns",
+        "H. Kim",
+        "S. Kyriazopoulou",
+        "Ernesto Lamanna",
+        "C. Lane",
+        "D.S. Levin",
+        "Paolo Lipari",
+        "N.P. Longley",
+        "M. J. Longo",
+        "F. Loparco",
+        "Fatiha Maaroufi",
+        "G. Mancarella",
+        "G. Mandrioli",
+        "S. Manzoor",
+        "Annarita Margiotta",
+        "A. Marini",
+        "Donald V. Martello",
+        "A. Marzari‐Chiesa",
+        "Mario Nicola Mazziotta",
+        "Douglas G. Michael",
+        "S. Mikheyev",
+        "L. Miller",
+        "Piero Monacelli",
+        "Teresa Montaruli",
+        "Marco Monteno",
+        "S. Mufson",
+        "James A. Musser",
+        "Donato Nicolò",
+        "R. Nolty",
+        "C. Okada",
+        "C. Orth",
+        "G. Osteria",
+        "M. Ouchrif",
+        "Ornella Palamara",
+        "V. Patera",
+        "Laura Patrizii",
+        "R. Pazzi",
+        "Charles W. Peck",
+        "Lorenzo Perrone",
+        "S. Petrera",
+        "P. Pistilli",
+        "V. A. Popa",
+        "A. Rainó",
+        "J. Reynoldson",
+        "Francesco Ronga",
+        "C. Satriano",
+        "Luigi Satta",
+        "E. Scapparone"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2001",
+      "doi": "10.1086/318281",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neutrino astronomy",
+        "MACRO detector",
+        "gamma-ray bursts",
+        "neutrino flux upper limits",
+        "WIMPs",
+        "dark matter annihilation",
+        "upward-going muons",
+        "Gran Sasso National Laboratory",
+        "Astrophysics and Cosmic Phenomena",
+        "Neutrino Physics Research",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Discovery potential of multiton xenon detectors in neutrino electromagnetic properties",
+      "snippet": "Next-generation xenon detectors with multiton-year exposure are powerful direct probes of dark matter candidates, in particular the favorite weakly interacting massive particles. Coupled with the features of low thresholds and backgrounds, they are also excellent telescopes of solar neutrinos. In this paper, we study the discovery potential of ton-scale xenon detectors in electromagnetic moments of solar neutrinos. Relevant neutrino-atom scattering processes are calculated by applying a state-of-the-art atomic many-body method---relativistic random phase approximation. Limits on these moments ",
+      "full_text": "Next-generation xenon detectors with multiton-year exposure are powerful direct probes of dark matter candidates, in particular the favorite weakly interacting massive particles. Coupled with the features of low thresholds and backgrounds, they are also excellent telescopes of solar neutrinos. In this paper, we study the discovery potential of ton-scale xenon detectors in electromagnetic moments of solar neutrinos. Relevant neutrino-atom scattering processes are calculated by applying a state-of-the-art atomic many-body method---relativistic random phase approximation. Limits on these moments are derived from existing data and estimated with future experiment specifications. With one ton-year exposure, XENON-1T can improve the effective millicharge constraint by a factor of 2. With LZ and DARWIN, the projected improvement on the solar neutrino effective millicharge (magnetic moment) is around 7 (2) times smaller than the current bound. If LZ can keep the same background level and push the electron recoil threshold to 0.5 keV, the projected improvement on the millicharge (magnetic moment) is about 10 (3) times smaller than the current bound. An unconventional setup of placing a strong $^{51}\\mathrm{Cr}$ neutrino source by a ton-scale xenon detector is also considered.",
+      "url": "https://openalex.org/W2921038044",
+      "_adapter": "openalex",
+      "authors": [
+        "Chung-Chun Hsieh",
+        "Lakhwinder Singh",
+        "Chih-Pan Wu",
+        "Jiunn-Wei Chen",
+        "Hsin-Chang Chi",
+        "C.-P. Liu",
+        "Mukesh Kumar Pandey",
+        "Henry Tsz-King Wong"
+      ],
+      "venue": "Physical review. D/Physical review. D.",
+      "publication_date": "2019",
+      "doi": "10.1103/physrevd.100.073001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solar neutrinos",
+        "neutrino magnetic moment",
+        "relativistic random phase approximation",
+        "XENON1T",
+        "LZ",
+        "Charles Darwin",
+        "xenon detectors",
+        "discovery potential",
+        "Neutrino Physics Research",
+        "Dark Matter and Cosmic Phenomena",
+        "Particle Detector Development and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists have found how to make people hallucinate, and how to measure what they see",
+      "snippet": "Scientists have found how to make people hallucinate, and how to measure what they see",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.tdey3mryh",
+      "_adapter": "crossref",
+      "authors": [
+        "Joel Pearson"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.tdey3mryh",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How many ants live on Earth? Scientists finally have an answer",
+      "snippet": "How many ants live on Earth? Scientists finally have an answer",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.ade9596",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Articles DO Group",
+      "publication_date": "2022",
+      "doi": "10.1126/science.ade9596",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Exclusive: Have scientists found Leonardo da Vinci’s DNA?",
+      "snippet": "Exclusive: Have scientists found Leonardo da Vinci’s DNA?",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.zdq8w5s",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Articles DO Group",
+      "publication_date": "2026",
+      "doi": "10.1126/science.zdq8w5s",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists May Have Finally Found Out What Causes Dyslexia",
+      "snippet": "Scientists May Have Finally Found Out What Causes Dyslexia",
+      "full_text": null,
+      "url": "https://doi.org/10.31988/scitrends.4025",
+      "_adapter": "crossref",
+      "authors": [
+        "Mohendra Shiwnarain"
+      ],
+      "venue": "Science Trends",
+      "publication_date": "2017",
+      "doi": "10.31988/scitrends.4025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How many oral cancers have you found—or missed—lately?",
+      "snippet": "How many oral cancers have you found—or missed—lately?",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/00325481.1989.11704452",
+      "_adapter": "crossref",
+      "authors": [
+        "Mark R. Curtis"
+      ],
+      "venue": "Postgraduate Medicine",
+      "publication_date": "1989",
+      "doi": "10.1080/00325481.1989.11704452",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists may have found an antidote to death cap mushroom poisoning",
+      "snippet": "Scientists may have found an antidote to death cap mushroom poisoning",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.adi7886",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Articles DO Group",
+      "publication_date": "2023",
+      "doi": "10.1126/science.adi7886",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists may have found magic ingredient behind ancient Rome’s self-healing concrete",
+      "snippet": "Scientists may have found magic ingredient behind ancient Rome’s self-healing concrete",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.adg5743",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Articles DO Group",
+      "publication_date": "2023",
+      "doi": "10.1126/science.adg5743",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientists have found a way to turn trash bags into fuel",
+      "snippet": "Scientists have found a way to turn trash bags into fuel",
+      "full_text": null,
+      "url": "https://doi.org/10.1126/science.aag0624",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AAAS Article DO Group 1",
+      "publication_date": "2021",
+      "doi": "10.1126/science.aag0624",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
+      "snippet": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were la",
+      "full_text": "On 2017 August 17 a binary neutron star coalescence candidate (later designated GW170817) with merger time 12:41:04 UTC was observed through gravitational waves by the Advanced LIGO and Advanced Virgo detectors. The Fermi Gamma-ray Burst Monitor independently detected a gamma-ray burst (GRB 170817A) with a time delay of $\\sim$1.7 s with respect to the merger time. From the gravitational-wave signal, the source was initially localized to a sky region of 31 deg$^2$ at a luminosity distance of $40^{+8}_{-8}$ Mpc and with component masses consistent with neutron stars. The component masses were later measured to be in the range 0.86 to 2.26 Msun. An extensive observing campaign was launched across the electromagnetic spectrum leading to the discovery of a bright optical transient (SSS17a, now with the IAU identification of AT 2017gfo) in NGC 4993 (at $\\sim$40 Mpc) less than 11 hours after the merger by the One-Meter, Two Hemisphere (1M2H) team using the 1 m Swope Telescope. The optical transient was independently detected by multiple teams within an hour. Subsequent observations targeted the object and its environment. Early ultraviolet observations revealed a blue transient that faded within 48 hours. Optical and infrared observations showed a redward evolution over $\\sim$10 days. Following early non-detections, X-ray and radio emission were discovered at the transient's position $\\sim$9 and $\\sim$16 days, respectively, after the merger. Both the X-ray and radio emission likely arise from a physical process that is distinct from the one that generates the UV/optical/near-infrared emission. No ultra-high-energy gamma-rays and no neutrino candidates consistent with the source were found in follow-up searches. (Abridged)",
+      "url": "https://arxiv.org/abs/1710.05833v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "Virgo Collaboration",
+        "Fermi GBM",
+        "INTEGRAL",
+        "IceCube Collaboration",
+        "AstroSat Cadmium Zinc Telluride Imager Team",
+        "IPN Collaboration",
+        "The Insight-Hxmt Collaboration",
+        "ANTARES Collaboration",
+        "The Swift Collaboration",
+        "AGILE Team",
+        "The 1M2H Team",
+        "The Dark Energy Camera GW-EM Collaboration",
+        "the DES Collaboration",
+        "The DLT40 Collaboration",
+        "GRAWITA",
+        ":",
+        "GRAvitational Wave Inaf TeAm",
+        "The Fermi Large Area Telescope Collaboration",
+        "ATCA",
+        ":",
+        "Australia Telescope Compact Array",
+        "ASKAP",
+        ":",
+        "Australian SKA Pathfinder",
+        "Las Cumbres Observatory Group",
+        "OzGrav",
+        "DWF",
+        "AST3",
+        "CAASTRO Collaborations",
+        "The VINROUGE Collaboration",
+        "MASTER Collaboration",
+        "J-GEM",
+        "GROWTH",
+        "JAGWAR",
+        "Caltech- NRAO",
+        "TTU-NRAO",
+        "NuSTAR Collaborations",
+        "Pan-STARRS",
+        "The MAXI Team",
+        "TZAC Consortium",
+        "KU Collaboration",
+        "Nordic Optical Telescope",
+        "ePESSTO",
+        "GROND",
+        "Texas Tech University",
+        "SALT Group",
+        "TOROS",
+        ":",
+        "Transient Robotic Observatory of the South Collaboration",
+        "The BOOTES Collaboration",
+        "MWA",
+        ":",
+        "Murchison Widefield Array",
+        "The CALET Collaboration",
+        "IKI-GW Follow-up Collaboration",
+        "H. E. S. S. Collaboration",
+        "LOFAR Collaboration",
+        "LWA",
+        ":",
+        "Long Wavelength Array",
+        "HAWC Collaboration",
+        "The Pierre Auger Collaboration",
+        "ALMA Collaboration",
+        "Euro VLBI Team",
+        "Pi of the Sky Collaboration",
+        "The Chandra Team at McGill University",
+        "DFN",
+        ":",
+        "Desert Fireball Network",
+        "ATLAS",
+        "High Time Resolution Universe Survey",
+        "RIMAS",
+        "RATIR",
+        "SKA South Africa/MeerKAT"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-16",
+      "doi": "10.3847/2041-8213/aa91c9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.05833v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Lunar-like silicate material forms the Earth quasisatellite (469219) 2016 HO3 Kamo`oalewa",
+      "snippet": "Little is known about Earth quasi-satellites, a class of near-Earth small solar system bodies that orbit the sun but remain close to the Earth, because they are faint and difficult to observe. Here we use the Large Binocular Telescope (LBT) and the Lowell Discovery Telescope (LDT) to conduct a comprehensive physical characterization of quasi-satellite (469219) Kamo`oalewa and assess its affinity with other groups of near-Earth objects. We find that (469219) Kamo`oalewa rotates with a period of 28.3 (+1.8/-1.3) minutes and displays a reddened reflectance spectrum from 0.4-2.2 microns. This spec",
+      "full_text": "Little is known about Earth quasi-satellites, a class of near-Earth small solar system bodies that orbit the sun but remain close to the Earth, because they are faint and difficult to observe. Here we use the Large Binocular Telescope (LBT) and the Lowell Discovery Telescope (LDT) to conduct a comprehensive physical characterization of quasi-satellite (469219) Kamo`oalewa and assess its affinity with other groups of near-Earth objects. We find that (469219) Kamo`oalewa rotates with a period of 28.3 (+1.8/-1.3) minutes and displays a reddened reflectance spectrum from 0.4-2.2 microns. This spectrum is indicative of a silicate-based composition, but with reddening beyond what is typically seen amongst asteroids in the inner solar system. We compare the spectrum to those of several material analogs and conclude that the best match is with lunar-like silicates. This interpretation implies extensive space weathering and raises the prospect that Kamo`oalewa could comprise lunar material.",
+      "url": "https://arxiv.org/abs/2111.06372v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Benjamin N. L. Sharkey",
+        "Vishnu Reddy",
+        "Renu Malhotra",
+        "Audrey Thirouin",
+        "Olga Kuhn",
+        "Albert Conrad",
+        "Barry Rothberg",
+        "Juan A. Sanchez",
+        "David Thompson",
+        "Christian Veillet"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-11-11",
+      "doi": "10.1038/s43247-021-00303-7",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.06372v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Origin of moderately volatile elements in Earth inferred from mass-dependent Ge isotope variations among chondrites",
+      "snippet": "The bulk silicate Earth (BSE) is depleted in moderately volatile elements, indicating Earth formed from a mixture of volatile-rich and -poor materials. To better constrain the origin and nature of Earth's volatile-rich building blocks, we determined the mass-dependent isotope compositions of Ge in carbonaceous (CC) and enstatite chondrites. We find that, similar to other moderately volatile elements, the Ge isotope variations among the chondrites reflect mixing between volatile-rich, isotopically heavy matrix and volatile-poor, isotopically light chondrules. The Ge isotope composition of the B",
+      "full_text": "The bulk silicate Earth (BSE) is depleted in moderately volatile elements, indicating Earth formed from a mixture of volatile-rich and -poor materials. To better constrain the origin and nature of Earth's volatile-rich building blocks, we determined the mass-dependent isotope compositions of Ge in carbonaceous (CC) and enstatite chondrites. We find that, similar to other moderately volatile elements, the Ge isotope variations among the chondrites reflect mixing between volatile-rich, isotopically heavy matrix and volatile-poor, isotopically light chondrules. The Ge isotope composition of the BSE is within the chondritic range and can be accounted for as a ~2:1 mixture of CI and enstatite chondrite-derived Ge. This mixing ratio appears to be distinct from the ~1:2 ratio inferred for Zn, reflecting the different geochemical behavior of Ge (siderophile) and Zn (lithophile), and suggesting the late-stage addition of volatile-rich CC materials to Earth. On dynamical grounds it has been argued that Earth accreted CC material through a few Moon-sized embryos, in which case the Ge isotope results imply that these objects were volatile-rich, presumably because they were either undifferentiated or accreted volatile-rich objects themselves before being accreted by Earth.",
+      "url": "https://arxiv.org/abs/2505.06604v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elias Wölfer",
+        "Christoph Burkhardt",
+        "Francis Nimmo",
+        "Thorsten Kleine"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-10",
+      "doi": "10.1016/j.epsl.2025.119435",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.06604v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Earth and Terrestrial Planet Formation",
+      "snippet": "The growth and composition of Earth is a direct consequence of planet formation throughout the Solar System. We discuss the known history of the Solar System, the proposed stages of growth and how the early stages of planet formation may be dominated by pebble growth processes. Pebbles are small bodies whose strong interactions with the nebula gas lead to remarkable new accretion mechanisms for the formation of planetesimals and the growth of planetary embryos. Many of the popular models for the later stages of planet formation are presented. The classical models with the giant planets on fixe",
+      "full_text": "The growth and composition of Earth is a direct consequence of planet formation throughout the Solar System. We discuss the known history of the Solar System, the proposed stages of growth and how the early stages of planet formation may be dominated by pebble growth processes. Pebbles are small bodies whose strong interactions with the nebula gas lead to remarkable new accretion mechanisms for the formation of planetesimals and the growth of planetary embryos. Many of the popular models for the later stages of planet formation are presented. The classical models with the giant planets on fixed orbits are not consistent with the known history of the Solar System, fail to create a high Earth/Mars mass ratio, and, in many cases, are also internally inconsistent. The successful Grand Tack model creates a small Mars, a wet Earth, a realistic asteroid belt and the mass-orbit structure of the terrestrial planets. In the Grand Tack scenario, growth curves for Earth most closely match a Weibull model. The feeding zones, which determine the compositions of Earth and Venus follow a particular pattern determined by Jupiter, while the feeding zones of Mars and Theia, the last giant impactor on Earth, appear to randomly sample the terrestrial disk. The late accreted mass samples the disk nearly evenly.",
+      "url": "https://arxiv.org/abs/1502.03852v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Seth A. Jacobson",
+        "Kevin J. Walsh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-02-12",
+      "doi": "10.1002/9781118860359.ch3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1502.03852v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Quantum scientists for disarmament: a manifesto",
+      "snippet": "We, as researchers in quantum science and technology, are publishing this manifesto to express our deep concerns about the current geopolitical situation and the global race to rearm. We firmly oppose all forms of militarization in our societies and, in particular, within the academic world. We categorically reject the use of our research for military applications, population control, or surveillance. We stand against the practice of military funding for research. This manifesto is a call to action: to confront the elephant in the room of quantum research, and to unite all researchers who shar",
+      "full_text": "We, as researchers in quantum science and technology, are publishing this manifesto to express our deep concerns about the current geopolitical situation and the global race to rearm. We firmly oppose all forms of militarization in our societies and, in particular, within the academic world. We categorically reject the use of our research for military applications, population control, or surveillance. We stand against the practice of military funding for research. This manifesto is a call to action: to confront the elephant in the room of quantum research, and to unite all researchers who share our views. Our main goals are: i) To express, as a unified collective, our rejection of the use of our research for military purposes; ii) To open a debate in our community about the ethical implications of quantum research for military purposes; iii) To create a forum where concerned scientists can share their opinions and join forces in support of demilitarized research; iv) To advocate for the establishment of a public database listing all research projects at public universities funded by military or defense agencies. In what follows, we lay out our concerns and the rationale behind our opposition to the militarization of quantum research.",
+      "url": "https://arxiv.org/abs/2601.14282v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Quantum Scientists for Disarmament"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.14282v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Atmospheric dynamics of Earth-like tidally locked aquaplanets",
+      "snippet": "We present simulations of atmospheres of Earth-like aquaplanets that are tidally locked to their star, that is, planets whose orbital period is equal to the rotation period about their spin axis, so that one side always faces the star and the other side is always dark. As extreme cases illustrating the effects of slow and rapid rotation, we consider planets with rotation periods equal to one current Earth year and one current Earth day. The dynamics responsible for the surface climate (e.g., winds, temperature, precipitation) and the general circulation of the atmosphere are discussed in light",
+      "full_text": "We present simulations of atmospheres of Earth-like aquaplanets that are tidally locked to their star, that is, planets whose orbital period is equal to the rotation period about their spin axis, so that one side always faces the star and the other side is always dark. As extreme cases illustrating the effects of slow and rapid rotation, we consider planets with rotation periods equal to one current Earth year and one current Earth day. The dynamics responsible for the surface climate (e.g., winds, temperature, precipitation) and the general circulation of the atmosphere are discussed in light of existing theories of atmospheric circulations. For example, as expected from the increasing importance of Coriolis accelerations relative to inertial accelerations as the rotation rate increases, the winds are approximately isotropic and divergent at leading order in the slowly rotating atmosphere but are predominantly zonal and rotational in the rapidly rotating atmosphere. Free-atmospheric horizontal temperature variations in the slowly rotating atmosphere are generally weaker than in the rapidly rotating atmosphere. Interestingly, the surface temperature on the night side of the planets does not fall below ~240 K in either the rapidly or slowly rotating atmosphere; that is, heat transport from the day side to the night side of the planets efficiently reduces temperature contrasts in either case. Rotational waves shape the distribution of winds, temperature, and precipitation in the rapidly rotating atmosphere; in the slowly rotating atmosphere, these distributions are controlled by simpler divergent circulations. The results are of interest in the study of tidally locked terrestrial exoplanets and as illustrations of how planetary rotation and the insolation distribution shape climate.",
+      "url": "https://arxiv.org/abs/1001.5117v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Timothy M. Merlis",
+        "Tapio Schneider"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-01-28",
+      "doi": "10.3894/JAMES.2010.2.13",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1001.5117v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Formation and Dynamics of Super-Earth Planets",
+      "snippet": "Super-Earths, objects slightly larger than Earth and slightly smaller than Uranus, have found a special place in exoplanetary science. As a new class of planetary bodies, these objects have challenged models of planet formation at both ends of the spectrum and have triggered a great deal of research on the composition and interior dynamics of rocky planets in connection to their masses and radii. Being relatively easier to detect than an Earth-sized planet at 1 AU around a G star, super-Earths have become the focus of worldwide observational campaigns to search for habitable planets. With a ra",
+      "full_text": "Super-Earths, objects slightly larger than Earth and slightly smaller than Uranus, have found a special place in exoplanetary science. As a new class of planetary bodies, these objects have challenged models of planet formation at both ends of the spectrum and have triggered a great deal of research on the composition and interior dynamics of rocky planets in connection to their masses and radii. Being relatively easier to detect than an Earth-sized planet at 1 AU around a G star, super-Earths have become the focus of worldwide observational campaigns to search for habitable planets. With a range of masses that allows these objects to retain moderate atmospheres and perhaps even plate tectonics, super-Earths may be habitable if they maintain long-term orbits in the habitable zones of their host stars. Given that in the past two years a few such potentially habitable super-Earths have in fact been discovered, it is necessary to develop a deep understanding of the formation and dynamical evolution of these objects. This article reviews the current state of research on the formation of super-Earths and discusses different models of their formation and dynamical evolution.",
+      "url": "https://arxiv.org/abs/1306.5567v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nader Haghighipour"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-06-24",
+      "doi": "10.1146/annurev-earth-042711-105340",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1306.5567v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How long do top scientists maintain their stardom? An analysis by region, gender and discipline: evidence from Italy",
+      "snippet": "We investigate the question of how long top scientists retain their stardom. We observe the research performance of all Italian professors in the sciences over three consecutive four-year periods, between 2001 and 2012. The top scientists of the first period are identified on the basis of research productivity, and their performance is then tracked through time. The analyses demonstrate that more than a third of the nation's top scientists maintain this status over the three consecutive periods, with higher shares occurring in the life sciences and lower ones in engineering. Compared to males,",
+      "full_text": "We investigate the question of how long top scientists retain their stardom. We observe the research performance of all Italian professors in the sciences over three consecutive four-year periods, between 2001 and 2012. The top scientists of the first period are identified on the basis of research productivity, and their performance is then tracked through time. The analyses demonstrate that more than a third of the nation's top scientists maintain this status over the three consecutive periods, with higher shares occurring in the life sciences and lower ones in engineering. Compared to males, females are less likely to maintain top status. There are also regional differences, among which top status is less likely to survive in southern Italy than in the north. Finally we investigate the longevity of unproductive professors, and then check whether the career progress of the top and unproductive scientists is aligned with their respective performances. The results appear to have implications for national policies on academic recruitment and advancement.",
+      "url": "https://arxiv.org/abs/1810.12647v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Giovanni Abramo",
+        "Ciriaco Andrea D'Angelo",
+        "Anastasiia Soldatenkova"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-30",
+      "doi": "10.1007/s11192-016-2193-x",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.12647v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "New Techniques for Neutrino Detection",
+      "snippet": "New Techniques for Neutrino Detection",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9781800612617_0006",
+      "_adapter": "crossref",
+      "authors": [
+        "Amy Connolly"
+      ],
+      "venue": "Large Area Networked Detectors for Particle Astrophysics",
+      "publication_date": "2022",
+      "doi": "10.1142/9781800612617_0006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Status and recent results of the acoustic neutrino detection test system AMADEUS",
+      "snippet": "Status and recent results of the acoustic neutrino detection test system AMADEUS",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.nima.2010.11.157",
+      "_adapter": "crossref",
+      "authors": [
+        "R. Lahmann"
+      ],
+      "venue": "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment",
+      "publication_date": "2012",
+      "doi": "10.1016/j.nima.2010.11.157",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Future large volume neutrino detectors",
+      "snippet": "Future large volume neutrino detectors",
+      "full_text": null,
+      "url": "https://doi.org/10.22323/1.266.0016",
+      "_adapter": "crossref",
+      "authors": [
+        "Sara Bolognesi"
+      ],
+      "venue": "Proceedings of INFN Workshop on Future Detectors  — PoS(IFD2015)",
+      "publication_date": "2017",
+      "doi": "10.22323/1.266.0016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "THEORETICAL IMPLICATIONS OF RECENT NEUTRINO DISCOVERIES",
+      "snippet": "THEORETICAL IMPLICATIONS OF RECENT NEUTRINO DISCOVERIES",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789812792129_0053",
+      "_adapter": "crossref",
+      "authors": [
+        "RABINDRA N. MOHAPATRA"
+      ],
+      "venue": "COSMO-99",
+      "publication_date": "2000",
+      "doi": "10.1142/9789812792129_0053",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Impact of Spectral Photon Sorting in Large-Scale Neutrino Detectors",
+      "snippet": "Impact of Spectral Photon Sorting in Large-Scale Neutrino Detectors",
+      "full_text": null,
+      "url": "https://doi.org/10.26226/morressier.5fb692d74d4e91fe5c54c242",
+      "_adapter": "crossref",
+      "authors": [
+        "Samuel Young"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.26226/morressier.5fb692d74d4e91fe5c54c242",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Common simulation tools for large volume neutrino detectors",
+      "snippet": "Common simulation tools for large volume neutrino detectors",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.nima.2012.11.172",
+      "_adapter": "crossref",
+      "authors": [
+        "A. Margiotta"
+      ],
+      "venue": "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment",
+      "publication_date": "2013",
+      "doi": "10.1016/j.nima.2012.11.172",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neutrino Detection with Two-Phase Emission Detectors",
+      "snippet": "Neutrino Detection with Two-Phase Emission Detectors",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789811231094_0006",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Two-Phase Emission Detectors",
+      "publication_date": "2021",
+      "doi": "10.1142/9789811231094_0006",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Report of the Solar and Atmospheric Neutrino Experiments Working Group of the APS Multidivisional Neutrino Study",
+      "snippet": "Both the first evidence and the first discoveries of neutrino flavor transformation have come from experiments which use neutrino beams provided by Nature. These discoveries were remarkable not only because they were unexpected--they were discoveries in the purest sense--but that they were made initially by experiments whose primary goals were aimed at other physics. Future solar and atmospheric neutrino experiments will also be sensitive to a broad range of physics and thus to new and unexpected phenomena. We discuss here the physics which can be done by new solar and atmospheric neutrino exp",
+      "full_text": "Both the first evidence and the first discoveries of neutrino flavor transformation have come from experiments which use neutrino beams provided by Nature. These discoveries were remarkable not only because they were unexpected--they were discoveries in the purest sense--but that they were made initially by experiments whose primary goals were aimed at other physics. Future solar and atmospheric neutrino experiments will also be sensitive to a broad range of physics and thus to new and unexpected phenomena. We discuss here the physics which can be done by new solar and atmospheric neutrino experiments and what we believe to be the highest priorities for the next generation of detectors.",
+      "url": "https://arxiv.org/abs/hep-ex/0412016v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Solar / Atmospheric Neutrino Experiments Working Group"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-12-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ex/0412016v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Very Long Baseline Neutrino Oscillation Experiment for Precise Determination of Oscillation Parameters and Search for nu_mu -> nu_e Appearance and CP Violation",
+      "snippet": "The possibility of making a low cost, very intense (1MW) high energy proton source at the Brookhaven Alternating Gradient Synchrotron (BNL-AGS) along with the forthcoming new large underground detectors (approaching 1 MT in mass) at the National Underground Science and Engineering Laboratory (NUSEL) in Homestake, South Dakota or at the Waste Isolation Pilot Plant (WIPP) in Carlsbad, New Mexico, allows us to propose a program of experiments that will address fundamental aspects of neutrino oscillations and CP-invariance violation. This program is unique because of the very long baseline of more",
+      "full_text": "The possibility of making a low cost, very intense (1MW) high energy proton source at the Brookhaven Alternating Gradient Synchrotron (BNL-AGS) along with the forthcoming new large underground detectors (approaching 1 MT in mass) at the National Underground Science and Engineering Laboratory (NUSEL) in Homestake, South Dakota or at the Waste Isolation Pilot Plant (WIPP) in Carlsbad, New Mexico, allows us to propose a program of experiments that will address fundamental aspects of neutrino oscillations and CP-invariance violation. This program is unique because of the very long baseline of more than 2500 km from BNL to the underground laboratory in the West. We used the running scenario of a low energy, wide band neutrino beam with 1 MW AGS, 500 kT of fiducial mass water Cherenkov detector, and 5x10^7 seconds of running time. In this report we show that with these conditions we precisely measure dm^2_32 and sin^2(2theta_23) and have excellent sensitivity to sin^2(2theta_13) with a distinctive signal spectrum. If sin^2(2theta_13) > 0.01 the experiment is sensitive to the CP-violating phase in the mixing matrix with only neutrino running. By running in the anti-neutrino mode we distinguish between the cases dm^2_31 > 0 versus dm^2_31 < 0 using distinctive distortions to the electron or positron spectrum. Lastly, the very long baseline allows the measurement of dm^2_21 (in the LMA region) with approximately the same resolution as KAMLAND but in the nu_mu -> nu_e appearance channel.",
+      "url": "https://arxiv.org/abs/hep-ex/0211001v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "BNL Neutrino Working Group",
+        "M. Diwan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-10-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ex/0211001v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Neutrino Factory and Beta Beam Experiments and Development",
+      "snippet": "The long-term prospects for fully exploring three-flavor mixing in the neutrino sector depend upon an ongoing and increased investment in the appropriate accelerator R&D. Two new concepts have been proposed that would revolutionize neutrino experiments, namely the Neutrino Factory and the Beta Beam facility. These new facilities would dramatically improve our ability to test the three-flavor mixing framework, measure \\textsl{CP} violation in the lepton sector, and perhaps determine the neutrino mass hierarchy, and, if necessary, probe extremely small values of the mixing angle $θ_{13}$. The st",
+      "full_text": "The long-term prospects for fully exploring three-flavor mixing in the neutrino sector depend upon an ongoing and increased investment in the appropriate accelerator R&D. Two new concepts have been proposed that would revolutionize neutrino experiments, namely the Neutrino Factory and the Beta Beam facility. These new facilities would dramatically improve our ability to test the three-flavor mixing framework, measure \\textsl{CP} violation in the lepton sector, and perhaps determine the neutrino mass hierarchy, and, if necessary, probe extremely small values of the mixing angle $θ_{13}$. The stunning sensitivity that could be achieved with a Neutrino Factory is described, together with our present understanding of the corresponding sensitivity that might be achieved with a Beta Beam facility. In the Beta Beam case, additional study is required to better understand the optimum Beta Beam energy, and the achievable sensitivity. Neither a Neutrino Factory nor a Beta Beam facility could be built without significant R&D. An impressive Neutrino Factory R&D effort has been ongoing in the U.S. and elsewhere over the last few years and significant progress has been made towards optimizing the design, developing and testing the required accelerator components, and significantly reducing the cost. The recent progress is described here.",
+      "url": "https://arxiv.org/abs/physics/0411123v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. Albright",
+        "V. Barger",
+        "J. Beacom",
+        "S. Brice",
+        "J. J. Gomez-Cadenas",
+        "M. Goodman",
+        "D. Harris",
+        "P. Huber",
+        "A. Jansson",
+        "M. Lindner",
+        "O. Mena",
+        "P. Rapidis",
+        "K. Whisnant",
+        "W. Winter",
+        "The Neutrino Factory",
+        "Muon Collider Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-11-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0411123v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Reactor Monitoring with Neutrinos",
+      "snippet": "The fundamental knowledge on neutrinos acquired in the recent years open the possibility of applied neutrino physics. Among it the automatic and non intrusive monitoring of nuclear reactor by its antineutrino signal could be very valuable to IAEA in charge of the control of nuclear power plants. Several efforts worldwide have already started.",
+      "full_text": "The fundamental knowledge on neutrinos acquired in the recent years open the possibility of applied neutrino physics. Among it the automatic and non intrusive monitoring of nuclear reactor by its antineutrino signal could be very valuable to IAEA in charge of the control of nuclear power plants. Several efforts worldwide have already started.",
+      "url": "https://arxiv.org/abs/0704.0891v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Cribier"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-04-06",
+      "doi": "10.1016/j.nuclphysbps.2011.03.094",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0704.0891v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Toroidal Magnetised Iron Neutrino Detector (MIND) for a Neutrino Factory",
+      "snippet": "A neutrino factory has unparalleled physics reach for the discovery and measurement of CP violation in the neutrino sector. A far detector for a neutrino factory must have good charge identification with excellent background rejection and a large mass. An elegant solution is to construct a magnetized iron neutrino detector (MIND) along the lines of MINOS, where iron plates provide a toroidal magnetic field and scintillator planes provide 3D space points. In this report, the current status of a simulation of a toroidal MIND for a neutrino factory is discussed in light of the recent measurements",
+      "full_text": "A neutrino factory has unparalleled physics reach for the discovery and measurement of CP violation in the neutrino sector. A far detector for a neutrino factory must have good charge identification with excellent background rejection and a large mass. An elegant solution is to construct a magnetized iron neutrino detector (MIND) along the lines of MINOS, where iron plates provide a toroidal magnetic field and scintillator planes provide 3D space points. In this report, the current status of a simulation of a toroidal MIND for a neutrino factory is discussed in light of the recent measurements of large $θ_{13}$. The response and performance using the 10 GeV neutrino factory configuration are presented. It is shown that this setup has equivalent $δ_{CP}$ reach to a MIND with a dipole field and is sensitive to the discovery of CP violation over 85% of the values of $δ_{CP}$.",
+      "url": "https://arxiv.org/abs/1306.5327v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. Bross",
+        "R. Wands",
+        "R. Bayes",
+        "A. Laing",
+        "F. J. P. Soler",
+        "A. Cervera Villanueva",
+        "T. Ghosh",
+        "J. J. Gómez Cadenas",
+        "P. Hernández",
+        "J. Martín-Albo",
+        "J. Burguet-Castell"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-06-22",
+      "doi": "10.1103/PhysRevSTAB.16.081002",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1306.5327v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Acoustic Neutrino Detection in Ice: Past, Present, and Future",
+      "snippet": "Acoustic neutrino detection is a promising technique to instrument the large volumes required to measure the small expected flux of ultra-high energy cosmogenic neutrinos. Using ice as detection medium allows for coincident detection of neutrino interactions with acoustic sensors, radio antennas and optical light sensors with the benefit of cross calibration possibilities or independent measurements of the the same event. We review the past development of the field and discuss its current status and challenges. Results from site exploration studies, mainly by the South Pole Acoustic Test Setup",
+      "full_text": "Acoustic neutrino detection is a promising technique to instrument the large volumes required to measure the small expected flux of ultra-high energy cosmogenic neutrinos. Using ice as detection medium allows for coincident detection of neutrino interactions with acoustic sensors, radio antennas and optical light sensors with the benefit of cross calibration possibilities or independent measurements of the the same event. We review the past development of the field and discuss its current status and challenges. Results from site exploration studies, mainly by the South Pole Acoustic Test Setup (SPATS) which has been codeployed with the IceCube neutrino telescope at South Pole, and current physics results are presented. Current ideas for the design, calibration, and deployment of acoustic sensors for new projects are shown. The possible role of the acoustic technique in future in-ice neutrino detectors is discussed.",
+      "url": "https://arxiv.org/abs/1210.7974v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Timo Karg"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-10-30",
+      "doi": "10.1063/1.4807541",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1210.7974v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Prospects of the search for neutrino bursts from Supernovae with Baksan Large Volume Scintillation Detector",
+      "snippet": "Observing a high-statistics neutrino signal from the supernova explosions in the Galaxy is a major goal of low-energy neutrino astronomy. The prospects for detecting all flavors of neutrinos and antineutrinos from the core-collapse supernova (ccSN) in operating and forthcoming large liquid scintillation detectors (LLSD) are widely discussed now. One of proposed LLSD is Baksan Large Volume Scintillation Detector (BLVSD). This detector will be installed at the Baksan Neutrino Observatory (BNO) of the Institute for Nuclear Research, Russian Academy of Sciences, at a depth of 4800 m.w.e. Low-energ",
+      "full_text": "Observing a high-statistics neutrino signal from the supernova explosions in the Galaxy is a major goal of low-energy neutrino astronomy. The prospects for detecting all flavors of neutrinos and antineutrinos from the core-collapse supernova (ccSN) in operating and forthcoming large liquid scintillation detectors (LLSD) are widely discussed now. One of proposed LLSD is Baksan Large Volume Scintillation Detector (BLVSD). This detector will be installed at the Baksan Neutrino Observatory (BNO) of the Institute for Nuclear Research, Russian Academy of Sciences, at a depth of 4800 m.w.e. Low-energy neutrino astronomy is one of the main lines of research of the BLVSD.",
+      "url": "https://arxiv.org/abs/1508.01389v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. B. Petkov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-06",
+      "doi": "10.1134/S1063779616060204",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1508.01389v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:15:43+0100"
+}

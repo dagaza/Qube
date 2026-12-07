@@ -1,0 +1,1556 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_phys_mond_galaxies",
+  "path": "scientific_evidence",
+  "category": "physics",
+  "description": "",
+  "query_raw": "@[tool:evidence] Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up?",
+  "query_clean": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up?",
+  "retrieval_query": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up?",
+  "standalone_question": "Recent observational tests of MOND against dark matter",
+  "gold_subject": "MOND",
+  "gold_facet": "observational tests against dark matter",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:03:55+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "inspire_hep": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up",
+      "crossref": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up",
+      "inspire_hep": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up",
+      "arxiv": "Has recent galaxy data ruled out MOND as an alternative to dark matter, or does it still hold up"
+    },
+    "standalone": {
+      "openalex": "Recent observational tests of MOND against dark matter",
+      "crossref": "Recent observational tests of MOND against dark matter",
+      "inspire_hep": "Recent observational tests of MOND against dark matter",
+      "arxiv": "Recent observational tests of MOND against dark matter"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 724.9,
+      "crossref": 5824.0,
+      "arxiv": 2259.7,
+      "inspire_hep": 385.6
+    },
+    "standalone": {
+      "openalex": 682.7,
+      "crossref": 9728.5,
+      "arxiv": 3133.7,
+      "inspire_hep": 335.9
+    }
+  },
+  "gold_route_discipline": "physics",
+  "candidates": [
+    {
+      "title": "Reconciling MOND and dark matter?",
+      "snippet": "Observations of galaxies suggest a one-to-one analytic relation between the inferred gravity of dark matter at any radius and the enclosed baryonic mass, a relation summarized by Milgrom's law of modified Newtonian dynamics (MOND). However, present-day covariant versions of MOND usually require some additional fields contributing to the geometry, as well as an additional hot dark matter component to explain cluster dynamics and cosmology. Here, we envisage a slightly more mundane explanation, suggesting that dark matter does exist but is the source of MOND-like phenomenology in galaxies. We as",
+      "full_text": "Observations of galaxies suggest a one-to-one analytic relation between the inferred gravity of dark matter at any radius and the enclosed baryonic mass, a relation summarized by Milgrom's law of modified Newtonian dynamics (MOND). However, present-day covariant versions of MOND usually require some additional fields contributing to the geometry, as well as an additional hot dark matter component to explain cluster dynamics and cosmology. Here, we envisage a slightly more mundane explanation, suggesting that dark matter does exist but is the source of MOND-like phenomenology in galaxies. We assume a canonical action for dark matter, but also add an interaction term between baryonic matter, gravity, and dark matter, such that standard matter effectively obeys the MOND field equation in galaxies. We show that even the simplest realization of the framework leads to a model which reproduces some phenomenological predictions of cold dark matter (CDM) and MOND at those scales where these are most successful. We also devise a more general form of the interaction term, introducing the medium density as a new order parameter. This allows for new physical effects which should be amenable to observational tests in the near future. Hence, this very general framework, which can be furthermore related to a generalized scalar-tensor theory, opens the way to a possible unification of the successes of CDM and MOND at different scales.",
+      "url": "https://openalex.org/W2041257835",
+      "_adapter": "openalex",
+      "authors": [
+        "Jean-Philippe Bruneton",
+        "Stefano Liberati",
+        "Lorenzo Sindoni",
+        "Benoît Famaey"
+      ],
+      "venue": "Journal of Cosmology and Astroparticle Physics",
+      "publication_date": "2009",
+      "doi": "10.1088/1475-7516/2009/03/021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "galaxy rotation curves",
+        "cold dark matter",
+        "scalar-tensor gravity",
+        "cluster dynamics",
+        "cosmology",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "New Physics at Low Accelerations (MOND): an Alternative to Dark Matter",
+      "snippet": "I describe the MOND paradigm, which posits a departure from standard physics below a certain acceleration scale. This acceleration as deduced from the dynamics in galaxies is found mysteriously to agree with the cosmic acceleration scales defined by the present day expansion rate and by the density of ‘dark energy’. I put special emphasis on phenomenology and on critical comparison with the competing paradigm based on classical dynamics plus cold dark matter. I also describe briefly nonrelativistic and relativistic MOND theories.",
+      "full_text": "I describe the MOND paradigm, which posits a departure from standard physics below a certain acceleration scale. This acceleration as deduced from the dynamics in galaxies is found mysteriously to agree with the cosmic acceleration scales defined by the present day expansion rate and by the density of ‘dark energy’. I put special emphasis on phenomenology and on critical comparison with the competing paradigm based on classical dynamics plus cold dark matter. I also describe briefly nonrelativistic and relativistic MOND theories.",
+      "url": "https://openalex.org/W2104573217",
+      "_adapter": "openalex",
+      "authors": [
+        "Mordehai Milgrom",
+        "Jean‐Michel Alimi",
+        "André Fuözfa"
+      ],
+      "venue": "AIP conference proceedings",
+      "publication_date": "2010",
+      "doi": "10.1063/1.3462627",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "modified gravity",
+        "dark matter alternatives",
+        "galaxy dynamics",
+        "dark energy",
+        "cold dark matter comparison",
+        "phenomenology (physics)",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An extensive study of dynamical friction in dwarf galaxies: the role of stars, dark matter, halo profiles and MOND",
+      "snippet": "We investigate the in-spiralling time-scales of globular clusters (GCs) in dwarf spheroidal (dSph) and dwarf elliptical (dE) galaxies, due to dynamical friction (DF). We address the problem of these time-scales having been variously estimated in the literature as much shorter than a Hubble time. Using self-consistent two-component (dark matter and stars) models, we explore mechanisms which may yield extended DF time-scales in such systems in order to explain why dwarf galaxies often show GC systems. As a general rule, dark matter and stars both give a comparable contribution to the dynamical d",
+      "full_text": "We investigate the in-spiralling time-scales of globular clusters (GCs) in dwarf spheroidal (dSph) and dwarf elliptical (dE) galaxies, due to dynamical friction (DF). We address the problem of these time-scales having been variously estimated in the literature as much shorter than a Hubble time. Using self-consistent two-component (dark matter and stars) models, we explore mechanisms which may yield extended DF time-scales in such systems in order to explain why dwarf galaxies often show GC systems. As a general rule, dark matter and stars both give a comparable contribution to the dynamical drag. By exploring various possibilities for their gravitational make-up, it is shown that these studies help to constrain the parameters of the dark matter haloes in these galaxies, as well as to test alternatives to dark matter. Under the assumption of a dark halo having a central density core with a typical King core radius somewhat larger than the observed stellar core radius, DF time-scales are naturally extended upwards of a Hubble time. Cuspy dark haloes yield time-scales ≲4.5 Gyr, for any dark halo parameters in accordance with observations of stellar line-of-sight velocity dispersion in dSph galaxies. We confirm, after a detailed formulation of the DF problem under the alternative hypothesis of modified Newtonian dynamics (MOND) and in the lack of any dark matter, that due to the enhanced dynamical drag of the stars, the DF time-scales in MOND would be extremely short. Taking the well-measured structural parameters of the Fornax dSph and its GC system as a case study, we conclude that requiring DF time-scales comparable to the Hubble time strongly favours dark haloes with a central core.",
+      "url": "https://openalex.org/W1926594653",
+      "_adapter": "openalex",
+      "authors": [
+        "F. Javier Sánchez-Salcedo",
+        "J. Reyes-Iturbide",
+        "X. Hernández"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "2006",
+      "doi": "10.1111/j.1365-2966.2006.10602.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dynamical friction",
+        "globular clusters",
+        "dwarf spheroidal galaxies",
+        "dwarf elliptical galaxies",
+        "dark matter halos",
+        "MOND",
+        "Fornax cluster",
+        "two-component model",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Stellar, planetary, and galactic studies",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MOND vs. dark matter in light of historical parallels",
+      "snippet": "MOND vs. dark matter in light of historical parallels",
+      "full_text": null,
+      "url": "https://openalex.org/W3010304931",
+      "_adapter": "openalex",
+      "authors": [
+        "Mordehai Milgrom"
+      ],
+      "venue": "Studies in History and Philosophy of Science Part B Studies in History and Philosophy of Modern Physics",
+      "publication_date": "2020",
+      "doi": "10.1016/j.shpsb.2020.02.004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "mass discrepancy",
+        "galaxy dynamics",
+        "Copernican revolution",
+        "emergence of quantum mechanics",
+        "paradigm shift",
+        "history of cosmology",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "History and Developments in Astronomy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Alternative to particle dark matter",
+      "snippet": "We propose an alternative to particle dark matter that borrows ingredients of modified Newtonian dynamics (MOND) while adding new key components. The first new feature is a dark matter fluid, in the form of a scalar field with small equation of state and sound speed. This component is critical in reproducing the success of cold dark matter for the expansion history and the growth of linear perturbations, but does not cluster significantly on nonlinear scales. Instead, the missing mass problem on nonlinear scales is addressed by a modification of the gravitational force law. The force law appro",
+      "full_text": "We propose an alternative to particle dark matter that borrows ingredients of modified Newtonian dynamics (MOND) while adding new key components. The first new feature is a dark matter fluid, in the form of a scalar field with small equation of state and sound speed. This component is critical in reproducing the success of cold dark matter for the expansion history and the growth of linear perturbations, but does not cluster significantly on nonlinear scales. Instead, the missing mass problem on nonlinear scales is addressed by a modification of the gravitational force law. The force law approximates MOND at large and intermediate accelerations, and therefore reproduces the empirical success of MOND at fitting galactic rotation curves. At ultralow accelerations, the force law reverts to an inverse-square law, albeit with a larger Newton's constant. This latter regime is important in galaxy clusters and is consistent with their observed isothermal profiles, provided the characteristic acceleration scale of MOND is mildly varying with scale or mass, such that it is 12 times higher in clusters than in galaxies. We present an explicit relativistic theory in terms of two scalar fields. The first scalar field is governed by a Dirac-Born-Infeld action and behaves as a dark matter fluid on large scales. The second scalar field also has single-derivative interactions and mediates a fifth force that modifies gravity on nonlinear scales. Both scalars are coupled to matter via an effective metric that depends locally on the fields. The form of this effective metric implies the equality of the two scalar gravitational potentials, which ensures that lensing and dynamical mass estimates agree. Further work is needed in order to make both the acceleration scale of MOND and the fraction at which gravity reverts to an inverse-square law explicitly dynamical quantities, varying with scale or mass.",
+      "url": "https://openalex.org/W1977269659",
+      "_adapter": "openalex",
+      "authors": [
+        "Justin Khoury"
+      ],
+      "venue": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "publication_date": "2015",
+      "doi": "10.1103/physrevd.91.024022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter alternatives",
+        "scalar field dark matter",
+        "modified gravity",
+        "fifth force",
+        "Dirac-Born-Infeld action",
+        "galaxy rotation curves",
+        "galaxy clusters",
+        "effective metric",
+        "gravitational lensing",
+        "structure growth",
+        "cold dark matter",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Alternatives to dark matter and dark energy",
+      "snippet": "Alternatives to dark matter and dark energy",
+      "full_text": null,
+      "url": "https://openalex.org/W2039997372",
+      "_adapter": "openalex",
+      "authors": [
+        "Philip D. Mannheim"
+      ],
+      "venue": "Progress in Particle and Nuclear Physics",
+      "publication_date": "2005",
+      "doi": "10.1016/j.ppnp.2005.08.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "dark energy",
+        "modified gravity",
+        "general covariance",
+        "equivalence principle",
+        "Einstein field equations",
+        "energy-momentum tensor",
+        "cosmological constant problem",
+        "galaxy dynamics",
+        "Cosmology and Gravitation Theories",
+        "Relativity and Gravitational Theory",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Methodological reflections on the MOND/dark matter debate",
+      "snippet": "Methodological reflections on the MOND/dark matter debate",
+      "full_text": null,
+      "url": "https://openalex.org/W4385436872",
+      "_adapter": "openalex",
+      "authors": [
+        "Patrick M. Duerr",
+        "William J. Wolf"
+      ],
+      "venue": "Studies in History and Philosophy of Science Part A",
+      "publication_date": "2023",
+      "doi": "10.1016/j.shpsa.2023.07.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "modified gravity",
+        "LambdaCDM model",
+        "Karl Popper",
+        "Kuhn",
+        "Imre Lakatos",
+        "Laudan",
+        "theory appraisal",
+        "philosophy of physics",
+        "Cosmology and Gravitation Theories",
+        "Logic and Philosophy of Science",
+        "Philosophy of Biology and Scientific Explanation"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Testing galaxy formation and dark matter with low surface brightness galaxies",
+      "snippet": "Galaxies are the basic structural element of the universe; galaxy formation theory seeks to explain how these structures came to be. I trace some of the foundational ideas in galaxy formation, with emphasis on the need for non-baryonic cold dark matter. Many elements of early theory did not survive contact with observations of low surface brightness galaxies, leading to the need for auxiliary hypotheses like feedback. The failure points often trace to the surprising predictive successes of an alternative to dark matter, the Modified Newtonian Dynamics (MOND). While dark matter models are flexi",
+      "full_text": "Galaxies are the basic structural element of the universe; galaxy formation theory seeks to explain how these structures came to be. I trace some of the foundational ideas in galaxy formation, with emphasis on the need for non-baryonic cold dark matter. Many elements of early theory did not survive contact with observations of low surface brightness galaxies, leading to the need for auxiliary hypotheses like feedback. The failure points often trace to the surprising predictive successes of an alternative to dark matter, the Modified Newtonian Dynamics (MOND). While dark matter models are flexible in accommodating observations, they do not provide the predictive capacity of MOND. If the universe is made of cold dark matter, why does MOND get any predictions right?",
+      "url": "https://openalex.org/W3133763666",
+      "_adapter": "openalex",
+      "authors": [
+        "Stacy McGaugh"
+      ],
+      "venue": "Studies in History and Philosophy of Science Part A",
+      "publication_date": "2021",
+      "doi": "10.1016/j.shpsa.2021.05.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "galaxy formation",
+        "dark matter",
+        "low surface brightness galaxies",
+        "cold dark matter",
+        "MOND",
+        "feedback",
+        "non-baryonic matter",
+        "history of cosmology",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Interesting Equation Yields the Mond but Does Not Rule Out the Existence of Dark Matter",
+      "snippet": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the expansion equation describing the universe, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the galaxies, and then studies what will happen. Surprisingly, we obtained all the formulas assumed in MOND, including a concrete interpolation function between the centripetal acceleration and the Newtonian acceleration. But at the same time, something different from MOND was also obtained, that is, the critical acceleration, a0 in MOND, does not need to",
+      "full_text": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the expansion equation describing the universe, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the galaxies, and then studies what will happen. Surprisingly, we obtained all the formulas assumed in MOND, including a concrete interpolation function between the centripetal acceleration and the Newtonian acceleration. But at the same time, something different from MOND was also obtained, that is, the critical acceleration, a0 in MOND, does not need to be a constant, but increases with the mass of the galaxy increases, and with the action of viscosity coefficient, the rotational galaxies will gradually expand radially over time at a extreme small expansion rate, just like the expansion of the universe. However, unlike MOND, the model in this paper cannot rule out the existence of dark matter. Instead, the mass of dark matter can be used to help to adjust the value of A0 (here it just to distinguish from a0 in MOND, and A0 and a0 have the same meaning in the equation), thereby helping to better fit the radial acceleration relation (RAR) curve of galaxies. However, unlike ΛCDM, even if dark matter exists, it does not need to be carefully adjusted to meet the asymptotically flat rotational velocity curve of galaxies. The rotational curve of galaxies with this characteristic can be also achieved under the viscous dynamics of the galaxy itself.",
+      "url": "https://doi.org/10.20944/preprints202502.1612.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Jinwen Hu"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202502.1612.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Interesting Equation Yields the Mond but Does Not Rule Out the Existence of Dark Matter",
+      "snippet": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the ΛCDM model to describe the expansion of universe, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the disk galaxies, and then studies what will happen. Surprisingly, we obtained all the formulas assumed in MOND, including a concrete interpolation function between the centripetal acceleration and the Newtonian acceleration, which however is empirical in MOND. But at the same time, something different from MOND was also obtained, that is, the crit",
+      "full_text": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the ΛCDM model to describe the expansion of universe, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the disk galaxies, and then studies what will happen. Surprisingly, we obtained all the formulas assumed in MOND, including a concrete interpolation function between the centripetal acceleration and the Newtonian acceleration, which however is empirical in MOND. But at the same time, something different from MOND was also obtained, that is, the critical acceleration, a0 in MOND, does not need to be a constant, but increases with the mass of the galaxy increases, and with the action of viscosity coefficient, the rotational galaxies will gradually expand radially over time at a extreme small expansion rate, just like the expansion of universe. However, unlike MOND, the model in this paper cannot rule out the existence of dark matter assumed in ΛCDM (in fact, we tend to consider the idea of this paper to be a further optimization of ΛCDM rather than an alternative to ΛCDM). Instead, the mass of dark matter can be used to help to adjust the value of A0 (here it just to distinguish from a0 in MOND, and A0 and a0 have the same meaning in the equation), thereby helping to better fit the radial acceleration relation (RAR) curve of galaxies. However, unlike ΛCDM, even if dark matter exists, it does not need to be carefully adjusted to meet the asymptotically flat rotational velocity curve of disk galaxies, which adjustment is considered to be unnatural by Milgrom and leading to the proposal of MOND. And the rotational curve of disk galaxies with this characteristic can be also achieved naturally under the viscous dynamics of the galaxy itself.",
+      "url": "https://doi.org/10.20944/preprints202502.1612.v2",
+      "_adapter": "crossref",
+      "authors": [
+        "Jinwen Hu"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202502.1612.v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An Interesting Equation Leads to the MOND but Does not Rule out the Existence of Dark Matter",
+      "snippet": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the ΛCDM model to describe the expansion of universe, driven by curiosity, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the disk galaxies, despite the physical spatial scale of the two objects of study are different, and then study what will happen. Coincidentally and surprisingly, we found that this equation can derive all the formulas assumed in MOND, especially the concrete interpolation function between the centripetal acceleration and the Ne",
+      "full_text": "Inspired by the idea in Ref. [16], which introduced a viscosity coefficient into the ΛCDM model to describe the expansion of universe, driven by curiosity, we also attempt to introduce such a positive viscosity coefficient into the rotational motion equation describing the disk galaxies, despite the physical spatial scale of the two objects of study are different, and then study what will happen. Coincidentally and surprisingly, we found that this equation can derive all the formulas assumed in MOND, especially the concrete interpolation function between the centripetal acceleration and the Newtonian acceleration, which however is empirical in MOND. But at the same time, something different from MOND was also obtained, that is, the critical acceleration, a0 in MOND, does not need to be a constant, but increases with the mass of the galaxy increases, and with the action of viscosity coefficient, the rotational galaxies will gradually expand radially over time at an extreme small expansion rate, just like the expansion of universe. However, unlike MOND, the model in this paper cannot rule out the existence of dark matter assumed in ΛCDM (in fact, we tend to consider the idea of this paper to be a further optimization of ΛCDM rather than an alternative to ΛCDM). Instead, the mass of dark matter can be used to help to adjust the value of A0 (here it just to distinguish from a0 in MOND, and A0 and a0 in the equation have the same meaning), thereby helping to better fit the radial acceleration relation (RAR) curve of galaxies. However, unlike ΛCDM, even if dark matter exists, it does not need to be carefully adjusted to meet the asymptotically flat rotational velocity curve of disk galaxies, which is considered to be unnatural by Milgrom and leading to the proposal of MOND. And the rotational curve of disk galaxies with this characteristic can be also achieved naturally under the viscous dynamics of the galaxy itself.",
+      "url": "https://doi.org/10.20944/preprints202502.1612.v3",
+      "_adapter": "crossref",
+      "authors": [
+        "Jinwen Hu"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202502.1612.v3",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Non-Associative Sedenionic Quantum Gravity: Implications for Galaxy Rotation Curves and Cluster Mass Profiles without Dark Matter or Mond",
+      "snippet": "We investigate the astrophysical implications of Sedenionic Quantum Gravity (SQG), a theoretical framework derived from the non-associative structure of sedenion algebra. In this approach, the antisymmetric sector of the sedenionic field generates an effective Yukawa-type correction to the gravitational interaction, introducing a finite interaction range that modifies gravitational dynamics on galactic and cluster scales. In the weak-field limit, the antisymmetric sector produces a massive field equation whose solution yields a Yukawa-type modification to the gravitational potential. We test t",
+      "full_text": "We investigate the astrophysical implications of Sedenionic Quantum Gravity (SQG), a theoretical framework derived from the non-associative structure of sedenion algebra. In this approach, the antisymmetric sector of the sedenionic field generates an effective Yukawa-type correction to the gravitational interaction, introducing a finite interaction range that modifies gravitational dynamics on galactic and cluster scales. In the weak-field limit, the antisymmetric sector produces a massive field equation whose solution yields a Yukawa-type modification to the gravitational potential. We test the phenomenological consequences of this framework using rotation curves of three well-studied spiral galaxies— NGC 2403, NGC 3198, and NGC 5055—and hydrostatic mass profiles of two relaxed galaxy clusters, Abell 2029 and Abell 478, derived from X-ray observations of the intracluster medium. Using a stretched-exponential baryonic density distribution and least-squares fitting, the SQG model successfully reproduces the rapid inner rise and extended quasi-flat behavior observed in galaxy rotation curves as well as the circular-velocity profiles of galaxy clusters, without invoking dark matter halos or MOND-like prescriptions. The model is also consistent with the baryonic Tully–Fisher relation as an emergent scaling behavior of the Yukawa-modified gravitational interaction and may provide a plausible explanation for cluster-merger phenomena such as the Bullet Cluster through the antisymmetric, nonlocal gravitational sector. These results suggest that the non-associative algebraic structure underlying SQG may provide a unified explanation for gravitational phenomena traditionally attributed to dark matter across multiple astrophysical scales.",
+      "url": "https://doi.org/10.66311/3068-9090.02.02.04",
+      "_adapter": "crossref",
+      "authors": [
+        "Jau Tang"
+      ],
+      "venue": "International Journal of Quantum Technologies",
+      "publication_date": "2026",
+      "doi": "10.66311/3068-9090.02.02.04",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Quantum-Corrected Gravity from Non-Associative Gauge Theory: A Preliminary Study of Galaxy Rotation Curves Without Dark Matter or Mond",
+      "snippet": "We develop a modified gravitational model based on a non-associative gauge theory derived from algebraic spinor dynamics, which introduces a Yukawa-type correction to the Newtonian potential. This correction arises from the antisymmetric sector of the field tensor constructed on a discrete causal lattice using complexified sedenion algebra. The resulting dual-field structure modifies gravity at intermediate and large scales while remaining consistent with classical behavior at short ranges. We apply this framework to a sample of four astrophysical systems—two spiral galaxies (NGC 2403 and NGC ",
+      "full_text": "We develop a modified gravitational model based on a non-associative gauge theory derived from algebraic spinor dynamics, which introduces a Yukawa-type correction to the Newtonian potential. This correction arises from the antisymmetric sector of the field tensor constructed on a discrete causal lattice using complexified sedenion algebra. The resulting dual-field structure modifies gravity at intermediate and large scales while remaining consistent with classical behavior at short ranges. We apply this framework to a sample of four astrophysical systems—two spiral galaxies (NGC 2403 and NGC 5055) and two galaxy clusters (Abell 2029 and Abell 2199)—chosen to represent both rotationally and pressure-supported dynamics. Unlike our earlier formulation, baryonic mass profiles are now derived from observationally motivated stellar and gas decompositions (e.g., exponential disks, HI maps, X-ray gas profiles), rather than generalized functional assumptions. The modified potential shows improved agreement with observed velocity and mass profiles, without invoking non-baryonic dark matter. We also analyze model complexity using Akaike and Bayesian criteria. While these results are promising, we emphasize that this is an initial study limited to a small sample, and further validation across larger galaxy sets is required. The present analysis focuses on a small sample of galaxies, primarily to test the viability of the operator-based corrections under controlled conditions. We selected systems with well-characterized inner baryonic profiles and flat rotation curves within the radial range probed by current observations (typically within 10–20 kpc). While this region is still partly dominated by baryonic matter, it serves as a baseline for identifying whether operator-based corrections produce measurable effects in the inner halo. We acknowledge that dark matter–like deviations typically become prominent beyond this range. Therefore, future work will expand the dataset to include extended HI rotation curves and Gaia stellar halo measurements, allowing a more robust test at large radii. We adopt photometrically derived disk scale lengths and assume exponential stellar profiles. Where available, HI gas profiles are included using standard mass–distance relations. The stellar mass-to-light ratio (M/L) is held fixed based on stellar population synthesis models (e.g., Kroupa IMF), primarily to isolate the effect of the operator-based gravitational corrections. We acknowledge that degeneracies exist between baryonic parameters (such as disk mass and scale radius) and gravitational model parameters (e.g., the Yukawa coupling strength α and range λ). In future work, a joint fitting approach using Bayesian sampling methods will be implemented to explore these degeneracies more thoroughly. However, our current approach allows a direct test of whether the operator model can reproduce rotation curves given physically reasonable baryonic inputs.",
+      "url": "https://doi.org/10.66311/3068-9090.02.01.10",
+      "_adapter": "crossref",
+      "authors": [
+        "Jau Tang",
+        "Qiang Tang"
+      ],
+      "venue": "International Journal of Quantum Technologies",
+      "publication_date": "2026",
+      "doi": "10.66311/3068-9090.02.01.10",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "An alternative to dark matter: MOND",
+      "snippet": "An alternative to dark matter: MOND",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s1387-6473(02)00241-5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "New Astronomy Reviews",
+      "publication_date": "2002",
+      "doi": "10.1016/s1387-6473(02)00241-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Toward a MOND-Like Solution to the Galaxy Dark Matter Problem from Minimum Unruh Temperature and Geometric-Mean CMB Temperature",
+      "snippet": "A recurring geometric-mean structure appears in several horizon-thermodynamic approaches to cosmology. In particular, recent work has proposed that the cosmic microwave background temperature may be expressible as a geometric mean between the minimum and maximum Hawking temperatures available in the Hubble sphere, $T_{\\rm cmb}=\\sqrt{T_{\\min}T_{\\max}}$, or, in a closely related formulation, as the geometric mean of minimum and maximum Unruh temperatures, $T_{\\rm cmb}=\\sqrt{T_{U,\\min}T_{U,\\max}}$. Since the Unruh temperature is linear in acceleration, $T_U=\\frac{\\hbar a}{2\\pi k_B c}$, a geometri",
+      "full_text": "A recurring geometric-mean structure appears in several horizon-thermodynamic approaches to cosmology. In particular, recent work has proposed that the cosmic microwave background temperature may be expressible as a geometric mean between the minimum and maximum Hawking temperatures available in the Hubble sphere, $T_{\\rm cmb}=\\sqrt{T_{\\min}T_{\\max}}$, or, in a closely related formulation, as the geometric mean of minimum and maximum Unruh temperatures, $T_{\\rm cmb}=\\sqrt{T_{U,\\min}T_{U,\\max}}$. Since the Unruh temperature is linear in acceleration, $T_U=\\frac{\\hbar a}{2\\pi k_B c}$, a geometric mean in Unruh-temperature space is automatically a geometric mean in acceleration space. This paper explores whether the deep-galaxy acceleration relation $g_{\\rm obs}\\simeq \\sqrt{g_N g_{\\min}}$ can be interpreted as the gravitational analogue of the same geometric-mean horizon principle. Here \\(g_N=GM/r^2\\) is the Newtonian acceleration generated by baryonic matter, and \\(g_{\\min}\\) is a universal minimum or horizon acceleration scale. The resulting low-acceleration law immediately yields $v^4=GMg_{\\min}$, which has the baryonic Tully--Fisher form. This approach does not begin with a modified velocity law; instead, the geometric-mean acceleration is taken as the fundamental low-acceleration postulate.",
+      "url": "https://doi.org/10.33774/coe-2026-481kx",
+      "_adapter": "crossref",
+      "authors": [
+        "Espen Haug"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33774/coe-2026-481kx",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Galaxy mass models: MOND versus dark matter haloes",
+      "snippet": "Galaxy mass models: MOND versus dark matter haloes",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/mnras/stu100",
+      "_adapter": "crossref",
+      "authors": [
+        "Toky H. Randriamampandry",
+        "Claude Carignan"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "2014",
+      "doi": "10.1093/mnras/stu100",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Severe Challenge to the Modified Newtonian Dynamics Phenomenology in Our Galaxy",
+      "snippet": "Modified Newtonian dynamics (MOND) is one of the most popular alternative theories of dark matter to explain the missing mass problem in galaxies. Although it remains controversial regarding MOND as a fundamental theory, MOND phenomenology has been shown to widely apply in different galaxies, which poses challenges to the standard Lambda cold dark matter model. In this article, we derive analytically the galactic rotation curve gradient in the MOND framework and present a rigorous analysis to examine the MOND phenomenology in our Galaxy. By assuming a benchmark baryonic disk density profile an",
+      "full_text": "Modified Newtonian dynamics (MOND) is one of the most popular alternative theories of dark matter to explain the missing mass problem in galaxies. Although it remains controversial regarding MOND as a fundamental theory, MOND phenomenology has been shown to widely apply in different galaxies, which poses challenges to the standard Lambda cold dark matter model. In this article, we derive analytically the galactic rotation curve gradient in the MOND framework and present a rigorous analysis to examine the MOND phenomenology in our Galaxy. By assuming a benchmark baryonic disk density profile and two popular families of MOND interpolating functions, we show for the first time that the recent discovery of the declining Galactic rotation curve in the outer region (R ≈ 17–23 kpc) can almost rule out the MOND phenomenology at more than 5σ. This strongly supports some of the previous studies claiming that MOND is neither a fundamental theory nor a universal description of galactic properties.",
+      "url": "https://arxiv.org/abs/2309.05252",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Chan, Man Ho",
+        "Law, Ka Chung"
+      ],
+      "venue": "Astrophys.J.",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2696341",
+      "citation_count": 7,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On the couplings of vector mesons in AdS / QCD",
+      "snippet": "We address, in the AdS/CFT context, the issue of the universality of the couplings of the rho meson to other hadrons. Exploring some models, we find that generically the rho-dominance prediction f_\\rho g_{\\rho H H}=m_\\rho^2 does not hold, and that g_{\\rho H H} is not independent of the hadron H. However, we prove that, in any model within the AdS/QCD context, there are two limiting regimes where the g_{\\rho H H}, along with the couplings of all excited vector mesons as well, become H-independent: (1) when H is created by an operator of large dimension, and (2) when H is a highly-excited hadron",
+      "full_text": "We address, in the AdS/CFT context, the issue of the universality of the couplings of the rho meson to other hadrons. Exploring some models, we find that generically the rho-dominance prediction f_\\rho g_{\\rho H H}=m_\\rho^2 does not hold, and that g_{\\rho H H} is not independent of the hadron H. However, we prove that, in any model within the AdS/QCD context, there are two limiting regimes where the g_{\\rho H H}, along with the couplings of all excited vector mesons as well, become H-independent: (1) when H is created by an operator of large dimension, and (2) when H is a highly-excited hadron. We also find a sector of a particular model where universality for the rho coupling is exact. Still, in none of these cases need it be true that f_\\rho g_\\rho=m_\\rho^2, although we find empirically that the relation does hold approximately (up to a factor of order two) within the models we have studied.",
+      "url": "https://arxiv.org/abs/hep-th/0409118",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Hong, Sungho",
+        "Yoon, Sukjin",
+        "Strassler, Matthew J."
+      ],
+      "venue": "JHEP",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "659058",
+      "citation_count": 111,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On the ongoing experiments looking for higher-order interference: What are they really testing?",
+      "snippet": "The existence of higher than pairwise quantum interference in the set-up, in which there are more than two slits, is currently under experimental investigation. However, it is still unclear what the confirmation of existence of such interference would mean for quantum theory -- whether that usual quantum mechanics is merely a limiting case of some more general theory or whether that some assumption of quantum theory taken as a fundamental one does not actually hold true. The present paper tries to understand why quantum theory is limited only to a certain kind of interference.",
+      "full_text": "The existence of higher than pairwise quantum interference in the set-up, in which there are more than two slits, is currently under experimental investigation. However, it is still unclear what the confirmation of existence of such interference would mean for quantum theory -- whether that usual quantum mechanics is merely a limiting case of some more general theory or whether that some assumption of quantum theory taken as a fundamental one does not actually hold true. The present paper tries to understand why quantum theory is limited only to a certain kind of interference.",
+      "url": "https://arxiv.org/abs/1611.06461",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Bolotin, Arkady"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "3034228",
+      "citation_count": 3,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Design of Miniature Waveguides and Diamond Window Assembly for RF Extraction and Vacuum Isolation for the CWA",
+      "snippet": "This paper outlines the design of a diamond vacuum window and a millimeter wavelength (mmWave) waveguide assembly that will hold vacuum but still allow the mmWaves to propagate out of the structure for diagnosis and thermal management purposes. Currently under development at Argonne is a corrugated wakefield accelerator (CWA) that will operate at mmWave frequencies, with its fundamental mode of operation at 180 GHz, and relatively high power levels, up to 600 W. The fundamental mode needs to be extracted from the accelerator at approximately every 0.5 m to prevent the unwanted heating of the a",
+      "full_text": "This paper outlines the design of a diamond vacuum window and a millimeter wavelength (mmWave) waveguide assembly that will hold vacuum but still allow the mmWaves to propagate out of the structure for diagnosis and thermal management purposes. Currently under development at Argonne is a corrugated wakefield accelerator (CWA) that will operate at mmWave frequencies, with its fundamental mode of operation at 180 GHz, and relatively high power levels, up to 600 W. The fundamental mode needs to be extracted from the accelerator at approximately every 0.5 m to prevent the unwanted heating of the accelerator structure. Therefore, the structure is intentionally designed so this fundamental mode does not propagate further, instead it is transmitted through the waveguide assembly under vacuum and out via the vacuum window. As a result of the relatively high mmWave power densities, CVD diamond was chosen as the vacuum window material, due to its low electromagnetic losses, mechanical strength, and for its superior thermo-physical properties. Mechanically it is necessary to be able to hold the tight tolerances necessary for windows performance at millimeter wavelengths. Other mechanical difficulties involve assembly of the window due to CVD diamond material and preservation of ultra high vacuum even if the integrity of the CVD diamond window is somehow compromised.",
+      "url": "https://inspirehep.net/literature/1978406",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Popovic, Branko",
+        "Lee, Soonhong",
+        "Siy, Alexander",
+        "Sorsher, Semyon",
+        "Suthar, Kamlesh",
+        "Trakhtenberg, Emil",
+        "Waldschmidt, Geoff",
+        "Zholents, Alexander"
+      ],
+      "venue": "JACoW",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "1978406",
+      "citation_count": 1,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Theory of quantum circuits with Abelian symmetries",
+      "snippet": "Quantum circuits with gates (local unitaries) respecting a global symmetry have broad applications in quantum information science and related fields, such as condensed-matter theory and quantum thermodynamics. However, despite their widespread use, fundamental properties of such circuits are not well understood. Recently, it was found that generic unitaries respecting a global symmetry cannot be realized, even approximately, using gates that respect the same symmetry. This observation raises important open questions: What unitary transformations can be realized with <math><mi>k</mi></math>-loc",
+      "full_text": "Quantum circuits with gates (local unitaries) respecting a global symmetry have broad applications in quantum information science and related fields, such as condensed-matter theory and quantum thermodynamics. However, despite their widespread use, fundamental properties of such circuits are not well understood. Recently, it was found that generic unitaries respecting a global symmetry cannot be realized, even approximately, using gates that respect the same symmetry. This observation raises important open questions: What unitary transformations can be realized with <math><mi>k</mi></math>-local gates that respect a global symmetry? In other words, in the presence of a global symmetry, how does the locality of interactions constrain the possible time evolution of a composite system? In this work, we address these questions for the case of Abelian (commutative) symmetries and develop constructive methods for synthesizing circuits with such symmetries. Remarkably, as a corollary, we find that, while the locality of interactions still imposes additional constraints on realizable unitaries, certain restrictions observed in the case of non-Abelian symmetries do not apply to circuits with Abelian symmetries. For instance, in circuits with a general non-Abelian symmetry such as <math><mrow><mi>SU</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow></math>, the unitary realized in a subspace with one irreducible representation (charge) of the symmetry dictates the realized unitaries in multiple other sectors with inequivalent representations of the symmetry. Furthermore, in certain sectors, rather than all unitaries respecting the symmetry, the realizable unitaries are the symplectic or orthogonal subgroups of this group. We prove that none of these restrictions appears in the case of Abelian symmetries. This result suggests that global non-Abelian symmetries may affect the thermalization of quantum systems in ways not possible under Abelian symmetries.",
+      "url": "https://arxiv.org/abs/2302.12466",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Marvian, Iman"
+      ],
+      "venue": "Phys.Rev.Res.",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2636320",
+      "citation_count": 36,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Fossil imprints of the first generation supernova ejecta in extremely metal-deficient stars",
+      "snippet": "Using results of nucleosynthesis calculations for theoretical core-collapse supernova models with various progenitor's masses, it is shown that abundance patterns of C, Mg, Si, Ca, and H seen in extremely metal-deficient stars with [Fe/H] < -2.5 follow those seen in the individual first generation supernova remnants (SNRs). This suggests that most of the stars with [Fe/H] < -2.5 were made from individual supernova (SN) events. To obtain the ratio of heavy elements to hydrogen, a formula is derived to estimate the mass of hydrogen swept up by a SNR when it occurs in the interstellar matter with",
+      "full_text": "Using results of nucleosynthesis calculations for theoretical core-collapse supernova models with various progenitor's masses, it is shown that abundance patterns of C, Mg, Si, Ca, and H seen in extremely metal-deficient stars with [Fe/H] < -2.5 follow those seen in the individual first generation supernova remnants (SNRs). This suggests that most of the stars with [Fe/H] < -2.5 were made from individual supernova (SN) events. To obtain the ratio of heavy elements to hydrogen, a formula is derived to estimate the mass of hydrogen swept up by a SNR when it occurs in the interstellar matter with the primordial abundances. We use [Mg/H] to indicate the metallicities instead of [Fe/H]. The metallicities [Mg/H] predicted from these SNRs range from ~-4 to ~-1.5 and the mass of Mg in a SN is well correlated with its progenitor's mass. Thus the observed [Mg/H] in an extremely metal deficient star has a correspondence to the progenitor's mass. A larger [Mg/H] corresponds to a larger progenitor's mass. Therefore, so called `age-metallicity relation' does not hold for stars with [Fe/H] < -2.5. In contrast, the [Mg/Fe] ratios in the theoretical SNRs have a different trend from those in extremely metal-deficient stars. It is also shown that the observed trend of [Mg/Fe] can predict the Fe yield of each SN given the correspondence of [Mg/H] to the progenitor's mass. The Fe yields thus obtained are consistent with those derived from SN light curve analyses. This indicates that there is still a problem in modelling a core-collapse supernova at its beginning of explosion or mass cut.",
+      "url": "https://arxiv.org/abs/astro-ph/9809203",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Shigeyama, Toshikazu",
+        "Tsujimoto, Takuji"
+      ],
+      "venue": "Astrophys.J.Lett.",
+      "publication_date": "1998",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "490282",
+      "citation_count": 91,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Positivity bounds in scalar-QED EFT at one-loop level",
+      "snippet": "Understanding the implication of positivity bounds on loop-generated dim-8 operator coefficients is a nontrivial task, as these bounds only strictly hold when all the contributions are included in the dispersion relation up to a certain loop order in the UV theory. As a step towards more realistic gauge theories such as the Standard Model, in this paper we study the positivity bounds in the Scalar QED Effective Field Theory (EFT) from the scalar-photon scattering (γϕ → γϕ) and the photon-photon scattering (γγ → γγ), derived from the dispersion relation of the full one-loop EFT amplitudes. Assu",
+      "full_text": "Understanding the implication of positivity bounds on loop-generated dim-8 operator coefficients is a nontrivial task, as these bounds only strictly hold when all the contributions are included in the dispersion relation up to a certain loop order in the UV theory. As a step towards more realistic gauge theories such as the Standard Model, in this paper we study the positivity bounds in the Scalar QED Effective Field Theory (EFT) from the scalar-photon scattering (γϕ → γϕ) and the photon-photon scattering (γγ → γγ), derived from the dispersion relation of the full one-loop EFT amplitudes. Assuming the UV theory is weakly coupled and all heavy particles have spin ≤ 1, the leading dim-8 interaction for both amplitudes are generated at the one-loop level in the UV theory. Gauge invariance imposes strong constraints on the loop structures, while potential IR divergences also require careful treatments. Our findings reveal that, for γϕ → γϕ, while the tree-level bound does not necessarily hold, the one-loop β-function of the corresponding coefficient always tends to restore the tree-level bound in the IR, unless its actual loop order in the UV theory is further suppressed. For γγ → γγ, on the other hand, the tree-level positivity bound is still robust at the one-loop level in the UV theory. These findings are verified in two example UV models with a heavy scalar extension. Importantly, the bounds on the β-functions that we obtain should be considered as an accidental feature at one loop, rather than a fundamental property of the theory.",
+      "url": "https://arxiv.org/abs/2507.06302",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Ye, Yunxiao",
+        "Cao, Xiao",
+        "Wu, Yu-Hang",
+        "Gu, Jiayin"
+      ],
+      "venue": "JHEP",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2944126",
+      "citation_count": 15,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Baryon Number Transfer Could Delay Quark–Hadron Transition in Cosmology",
+      "snippet": "In the early Universe, strongly interacting matter was a quark–gluon plasma. Both lattice computations and heavy ion collision experiments, however, tell us that, in the absence of chemical potentials, no plasma survives at T &lt; ∼ 150 MeV. The cosmological Quark–Hadron transition, however, seems to have been a crossover; cosmological consequences envisaged when it was believed to be a phase transition no longer hold. In this paper, we discuss whether even a crossover transition can leave an imprint that cosmological observations can seek or, vice versa, if there are questions cosmology shoul",
+      "full_text": "In the early Universe, strongly interacting matter was a quark–gluon plasma. Both lattice computations and heavy ion collision experiments, however, tell us that, in the absence of chemical potentials, no plasma survives at T &lt; ∼ 150 MeV. The cosmological Quark–Hadron transition, however, seems to have been a crossover; cosmological consequences envisaged when it was believed to be a phase transition no longer hold. In this paper, we discuss whether even a crossover transition can leave an imprint that cosmological observations can seek or, vice versa, if there are questions cosmology should address to QCD specialists. In particular, we argue that it is still unclear how baryons (not hadrons) could form at the cosmological transition. A critical role should be played by diquark states, whose abundance in the early plasma needs to be accurately evaluated. We estimate that, if the number of quarks belonging to a diquark state, at the beginning of the cosmological transition, is &lt; ∼ 1 : 10 6 , its dynamics could be modified by the process of B-transfer from plasma to hadrons. In turn, by assuming B-transfer to cause just mild perturbations and, in particular, no entropy input, we study the deviations from the tracking regime, in the frame of SCDEW models. We find that, in some cases, residual deviations could propagate down to primeval nuclesynthesis.",
+      "url": "https://arxiv.org/abs/1610.05519",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Bonometto, Silvio A.",
+        "Mainini, Roberto"
+      ],
+      "venue": "Universe",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1492504",
+      "citation_count": 3,
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "inspire_hep",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions",
+      "snippet": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alt",
+      "full_text": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alternative theoretical framework. We then show that many of these puzzling observations are predicted by one single relation - Milgrom's law - involving an acceleration constant a0 (or a characteristic surface density Σ† = a0/G) on the order of the square-root of the cosmological constant in natural units. This relation can at present most easily be interpreted as the effect of a single universal force law resulting from a modification of Newtonian dynamics (MOND) on galactic scales. We exhaustively review the current observational successes and problems of this alternative paradigm at all astrophysical scales, and summarize the various theoretical attempts (TeVeS, GEA, BIMOND, and others) made to effectively embed this modification of Newtonian dynamics within a relativistic theory of gravity.",
+      "url": "https://openalex.org/W2161525754",
+      "_adapter": "openalex",
+      "authors": [
+        "Benoît Famaey",
+        "Stacy McGaugh"
+      ],
+      "venue": "Living Reviews in Relativity",
+      "publication_date": "2012",
+      "doi": "10.12942/lrr-2012-10",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "mass discrepancy",
+        "galaxy rotation curves",
+        "TeVeS",
+        "GEA",
+        "cosmological constant",
+        "extragalactic systems",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Stellar, planetary, and galactic studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Observational tests and theoretical developments of hybrid MOND dark matter models",
+      "snippet": "The putative effects of dark matter are most easily explained by a collisionless fluid on cosmological scales and by Modified Newtonian Dynamics (MOND) on galactic scales. Hybrid MOND dark matter models combine the successes of dark matter on cosmological scales and those of MOND on galactic scales. An example of such a model is superfluid dark matter (SFDM) which postulates that this differing behavior with scale is caused by a single underlying substance with two phases. In this thesis, I highlight successful observational tests of SFDM regarding strong lensing and the Milky Way rotation cur",
+      "full_text": "The putative effects of dark matter are most easily explained by a collisionless fluid on cosmological scales and by Modified Newtonian Dynamics (MOND) on galactic scales. Hybrid MOND dark matter models combine the successes of dark matter on cosmological scales and those of MOND on galactic scales. An example of such a model is superfluid dark matter (SFDM) which postulates that this differing behavior with scale is caused by a single underlying substance with two phases. In this thesis, I highlight successful observational tests of SFDM regarding strong lensing and the Milky Way rotation curve. I also discuss three problems due to the double role of the aforementioned single underlying substance and show how these may be avoided. Finally, I introduce a novel Cherenkov radiation constraint for hybrid MOND dark matter models. This constraint is different from standard modified gravity Cherenkov radiation constraints because such hybrid models allow even non-relativistic objects like stars to emit Cherenkov radiation.",
+      "url": "https://openalex.org/W4280564222",
+      "_adapter": "openalex",
+      "authors": [
+        "Tobias Mistele"
+      ],
+      "venue": "Publication Server of Goethe University Frankfurt am Main (Goethe University Frankfurt)",
+      "publication_date": "2022",
+      "doi": "10.21248/gups.68018",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "superfluid dark matter",
+        "MOND",
+        "strong gravitational lensing",
+        "Milky Way rotation curve",
+        "Cherenkov radiation",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Search for Dark Matter, Einstein's Cosmology and MOND",
+      "snippet": "The discovery of dark matter particles would conclusively reject the MOND theory. MOND may violate Einstein's Strong Equivalence principle. However, as we show, there is already evidence that MOND is likely not required. MOND was invented to explain the rotation velocities of stars far into the galactic halos. Dark Matter also explains this same effect. These both use a gravity probe of the I/R^2 law. We show that non gravity probes determine the same value for the amount of dark matter that does not involve modifications of gravity. Using Occam's Razor this coincidence is best explained by th",
+      "full_text": "The discovery of dark matter particles would conclusively reject the MOND theory. MOND may violate Einstein's Strong Equivalence principle. However, as we show, there is already evidence that MOND is likely not required. MOND was invented to explain the rotation velocities of stars far into the galactic halos. Dark Matter also explains this same effect. These both use a gravity probe of the I/R^2 law. We show that non gravity probes determine the same value for the amount of dark matter that does not involve modifications of gravity. Using Occam's Razor this coincidence is best explained by the existence of dark matter.",
+      "url": "https://openalex.org/W1557740281",
+      "_adapter": "openalex",
+      "authors": [
+        "D. Cline"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005",
+      "doi": "10.48550/arxiv.astro-ph/0510576",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "dark matter",
+        "MOND",
+        "modified gravity",
+        "strong equivalence principle",
+        "Einstein's general relativity",
+        "galaxy rotation curves",
+        "Galactic halo",
+        "dark matter density",
+        "Occam's razor",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MOND and the lensing fundamental plane: no need for dark matter on galaxy scales",
+      "snippet": "Bolton et al. have derived a mass-based fundamental plane using photometric and spectroscopic observations of 36 strong gravitational lenses. The lensing allows a direct determination of the mass-surface density and so avoids the usual dependence on mass-to-light ratio. We consider this same sample in the context of Modified Newtonian dynamics (MOND) and demonstrate that the observed mass-based fundamental plane coincides with the MOND fundamental plane determined previously for a set of polytropic spheres chosen to match the observed range of effective radii and velocity dispersions in ellipt",
+      "full_text": "Bolton et al. have derived a mass-based fundamental plane using photometric and spectroscopic observations of 36 strong gravitational lenses. The lensing allows a direct determination of the mass-surface density and so avoids the usual dependence on mass-to-light ratio. We consider this same sample in the context of Modified Newtonian dynamics (MOND) and demonstrate that the observed mass-based fundamental plane coincides with the MOND fundamental plane determined previously for a set of polytropic spheres chosen to match the observed range of effective radii and velocity dispersions in elliptical galaxies. Moreover, the observed projected mass within one-half of an effective radius is consistent with the mass in visible stars plus a small additional component of ‘phantom dark matter’ resulting from the MOND contribution to photon deflection.",
+      "url": "https://openalex.org/W2126813098",
+      "_adapter": "openalex",
+      "authors": [
+        "R. H. Sanders",
+        "D. D. Land"
+      ],
+      "venue": "Monthly Notices of the Royal Astronomical Society",
+      "publication_date": "2008",
+      "doi": "10.1111/j.1365-2966.2008.13378.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "strong gravitational lensing",
+        "dark matter",
+        "elliptical galaxies",
+        "surface density",
+        "effective radius",
+        "velocity dispersion",
+        "photon deflection",
+        "polytropic spheres",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories",
+        "Astrophysical Phenomena and Observations"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The MOND paradigm",
+      "snippet": "I review briefly different aspects of the MOND paradigm, with emphasis on phenomenology, epitomized here by many MOND laws of galactic motion--analogous to Kepler's laws of planetary motion. I then comment on the possible roots of MOND in cosmology, possibly the deepest and most far reaching aspect of MOND. This is followed by a succinct account of existing underlying theories. I also reflect on the implications of MOND's successes for the dark matter (DM) paradigm: MOND predictions imply that baryons alone accurately determine the full field of each and every individual galactic object. This ",
+      "full_text": "I review briefly different aspects of the MOND paradigm, with emphasis on phenomenology, epitomized here by many MOND laws of galactic motion--analogous to Kepler's laws of planetary motion. I then comment on the possible roots of MOND in cosmology, possibly the deepest and most far reaching aspect of MOND. This is followed by a succinct account of existing underlying theories. I also reflect on the implications of MOND's successes for the dark matter (DM) paradigm: MOND predictions imply that baryons alone accurately determine the full field of each and every individual galactic object. This conflicts with the expectations in the DM paradigm because of the haphazard formation and evolution of galactic objects and the very different influences that baryons and DM are subject to during the evolution, as evidenced, e.g., by the very small baryon-to-DM fraction in galaxies (compared with the cosmic value). All this should disabuse DM advocates of the thought that DM will someday be able to reproduce MOND: It is inconceivable that the modicum of baryons left over in galaxies can be made to determine everything if a much heavier DM component is present.",
+      "url": "https://openalex.org/W1819767137",
+      "_adapter": "openalex",
+      "authors": [
+        "Mordehai Milgrom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2008",
+      "doi": "10.48550/arxiv.0801.3133",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "MOND",
+        "galaxy rotation curves",
+        "dark matter",
+        "baryon-to-dark matter ratio",
+        "galaxy formation and evolution",
+        "dark matter alternatives",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Observational Tests Capable of Validating a Dark Matter Explanation Without Exotic Matter",
+      "snippet": "Observing S301 will make it possible to measure the angular momentum of SgrA*. General Relativity (GR), predicts nodal precession of $\\Delta \\Omega_{LT} \\approx 10^{-3} rad/rev$. There exists a strong-field gravitomagnetic-type theory that explains dark matter (DM) through gravitational fields (without exotic matter) generating angular momenta greater than those predicted by GR. This DM explanation comes from linearized general relativity (GRL). We propose applying such fields to the supermassive black hole (SBH) SgrA*, a step that slightly extends the theory's explanatory framework for DM. Ho",
+      "full_text": "Observing S301 will make it possible to measure the angular momentum of SgrA*. General Relativity (GR), predicts nodal precession of $\\Delta \\Omega_{LT} \\approx 10^{-3} rad/rev$. There exists a strong-field gravitomagnetic-type theory that explains dark matter (DM) through gravitational fields (without exotic matter) generating angular momenta greater than those predicted by GR. This DM explanation comes from linearized general relativity (GRL). We propose applying such fields to the supermassive black hole (SBH) SgrA*, a step that slightly extends the theory's explanatory framework for DM. However, it is quite plausible that SBH also harbor such fields, thereby generating such angular momenta. First, we define observationally derived parameter values for SgrA*, S2, and S301. We verify that these values are consistent with the currently expected and observed precession rates for S2 and S301. Second, we employ GRL to recover the already known expression for the black hole's angular momentum, allowing for an interpretation of this angular momentum within the GRL framework. Third, we calculate the potential precession effects induced by this DM solution. We demonstrate that, for S2, these precessions are too weak to be measured, in agreement with observation. But conversely, we demonstrate that, for S301, this DM solution could yield precession rates up to seven times higher than those expected from GR, $\\Delta \\Omega_{LT} \\approx 7 \\times 10^{-3} rad/rev$. Fourth, we propose a calculation of these GRL fields by initiating an elementary quantum theory of gravity. By this way, we also demonstrate that any measurement showing greater precession for S301 would not necessarily invalidate GR, as this DM solution is fully compatible with it; rather, it would confirm the existence of new gravitational fields driving the Lense-Thirring effect and would provide initial proof of the validity of this DM solution. Such new fields would constitute the first evidence for the necessity of a quantum theory of gravity, the fundamental elements of which are proposed in this article.",
+      "url": "https://doi.org/10.20944/preprints202610.2585.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Stephane Le Corre"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.20944/preprints202610.2585.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Non-Baryonic Dark Matter",
+      "snippet": "Non-Baryonic Dark Matter",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-011-3510-8_9",
+      "_adapter": "crossref",
+      "authors": [
+        "S. Sarkar"
+      ],
+      "venue": "Observational Tests of Cosmological Inflation",
+      "publication_date": "1991",
+      "doi": "10.1007/978-94-011-3510-8_9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MOND vs. Dark Matter, Part II",
+      "snippet": "MOND vs. Dark Matter, Part II",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctv22jnqcn.12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Cosmological Conundrums",
+      "publication_date": "2020",
+      "doi": "10.2307/j.ctv22jnqcn.12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Dark Matter, MOND and Cosmology",
+      "snippet": "Dark Matter, MOND and Cosmology",
+      "full_text": null,
+      "url": "https://doi.org/10.1017/cbo9781316651568.010",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Deconstructing Cosmology",
+      "publication_date": "2016",
+      "doi": "10.1017/cbo9781316651568.010",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "MOND vs. Dark Matter, Part II",
+      "snippet": "MOND vs. Dark Matter, Part II",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctv22jnqm8.13",
+      "_adapter": "crossref",
+      "authors": [
+        "Howard Burton",
+        "Justin Khoury"
+      ],
+      "venue": "Conversations About Astrophysics &amp; Cosmology",
+      "publication_date": "2020",
+      "doi": "10.2307/j.ctv22jnqm8.13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Lessons from Inflation and Cold Dark Matter",
+      "snippet": "Lessons from Inflation and Cold Dark Matter",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-011-3510-8_6",
+      "_adapter": "crossref",
+      "authors": [
+        "P. J. E. Peebles"
+      ],
+      "venue": "Observational Tests of Cosmological Inflation",
+      "publication_date": "1991",
+      "doi": "10.1007/978-94-011-3510-8_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Observational tests of wave VS. particle dark matter predictions for early galaxy formation in the hubble frontier fields",
+      "snippet": "Observational tests of wave VS. particle dark matter predictions for early galaxy formation in the hubble frontier fields",
+      "full_text": null,
+      "url": "https://doi.org/10.5353/th_991044081528803414",
+      "_adapter": "crossref",
+      "authors": [
+        "Yi-lok, Enoch Leung"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.5353/th_991044081528803414",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Modified Newtonian Dynamics (MOND): Observational Phenomenology and Relativistic Extensions",
+      "snippet": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alt",
+      "full_text": "A wealth of astronomical data indicate the presence of mass discrepancies in the Universe. The motions observed in a variety of classes of extragalactic systems exceed what can be explained by the mass visible in stars and gas. Either (i) there is a vast amount of unseen mass in some novel form - dark matter - or (ii) the data indicate a breakdown of our understanding of dynamics on the relevant scales, or (iii) both. Here, we first review a few outstanding challenges for the dark matter interpretation of mass discrepancies in galaxies, purely based on observations and independently of any alternative theoretical framework. We then show that many of these puzzling observations are predicted by one single relation - Milgrom's law - involving an acceleration constant (or a characteristic surface density) of the order of the square-root of the cosmological constant in natural units. This relation can at present most easily be interpreted as the effect of a single universal force law resulting from a modification of Newtonian dynamics (MOND) on galactic scales. We exhaustively review the current observational successes and problems of this alternative paradigm at all astrophysical scales, and summarize the various theoretical attempts (TeVeS, GEA, BIMOND, and others) made to effectively embed this modification of Newtonian dynamics within a relativistic theory of gravity.",
+      "url": "https://arxiv.org/abs/1112.3960",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Famaey, Benoit",
+        "McGaugh, Stacy"
+      ],
+      "venue": "Living Rev.Rel.",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1082173",
+      "citation_count": 921,
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "inspire_hep",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Novel Test for MOND: Gravitational Lensing by Disc Galaxies",
+      "snippet": "Disc galaxies represent a promising laboratory for the study of gravitational physics, including alternatives to dark matter, owing to the possibility of coupling rotation curves' dynamical data with strong gravitational lensing observations. In particular, Euclid, DES and LSST are predicted to observe hundreds of thousands of gravitational lenses. Here, we investigate disc galaxy strong gravitational lensing in the MOND framework. We employ the concept of equivalent Newtonian systems within the quasi-linear MOND formulation to make use of the standard lensing formalism. We derive the phantom ",
+      "full_text": "Disc galaxies represent a promising laboratory for the study of gravitational physics, including alternatives to dark matter, owing to the possibility of coupling rotation curves' dynamical data with strong gravitational lensing observations. In particular, Euclid, DES and LSST are predicted to observe hundreds of thousands of gravitational lenses. Here, we investigate disc galaxy strong gravitational lensing in the MOND framework. We employ the concept of equivalent Newtonian systems within the quasi-linear MOND formulation to make use of the standard lensing formalism. We derive the phantom dark matter distribution predicted for realistic disc galaxy models and study the impact of morphological and mass parameters on the expected lensing. We find purely MONDian effects dominate the lensing and generate non-trivial correlations between the lens parameters and the lensing cross section. Moreover, we show that the standard realisation of MOND predicts a substantial increase in the number count of disc galaxy lenses compared to the dark matter-driven predictions, making it distinguishable from the latter in upcoming surveys. Finally, we argue that disc galaxy gravitational lensing, coupled to additional astronomical observations, can be used to constrain the interpolating function of MOND.",
+      "url": "https://arxiv.org/abs/2411.17888v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christopher Harvey-Hawes",
+        "Marco Galoppo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.17888v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Constraints on dark energy from H II starburst galaxy apparent magnitude versus redshift data",
+      "snippet": "In this paper we use H II starburst galaxy apparent magnitude versus redshift data from Siegel et al. (2005) to constrain dark energy cosmological model parameters. These constraints are generally consistent with those derived using other data sets, but are not as restrictive as the tightest currently available constraints.",
+      "full_text": "In this paper we use H II starburst galaxy apparent magnitude versus redshift data from Siegel et al. (2005) to constrain dark energy cosmological model parameters. These constraints are generally consistent with those derived using other data sets, but are not as restrictive as the tightest currently available constraints.",
+      "url": "https://arxiv.org/abs/1110.5626v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Data Mania",
+        "Bharat Ratra"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-10-25",
+      "doi": "10.1016/j.physletb.2012.07.011",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1110.5626v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Dark Energy Survey",
+      "snippet": "We describe the Dark Energy Survey (DES), a proposed optical-near infrared survey of 5000 sq. deg of the South Galactic Cap to ~24th magnitude in SDSS griz, that would use a new 3 sq. deg CCD camera to be mounted on the Blanco 4-m telescope at Cerro Telolo Inter-American Observatory (CTIO). The survey data will allow us to measure the dark energy and dark matter densities and the dark energy equation of state through four independent methods: galaxy clusters, weak gravitational lensing tomography, galaxy angular clustering, and supernova distances. These methods are doubly complementary: they ",
+      "full_text": "We describe the Dark Energy Survey (DES), a proposed optical-near infrared survey of 5000 sq. deg of the South Galactic Cap to ~24th magnitude in SDSS griz, that would use a new 3 sq. deg CCD camera to be mounted on the Blanco 4-m telescope at Cerro Telolo Inter-American Observatory (CTIO). The survey data will allow us to measure the dark energy and dark matter densities and the dark energy equation of state through four independent methods: galaxy clusters, weak gravitational lensing tomography, galaxy angular clustering, and supernova distances. These methods are doubly complementary: they constrain different combinations of cosmological model parameters and are subject to different systematic errors. By deriving the four sets of measurements from the same data set with a common analysis framework, we will obtain important cross checks of the systematic errors and thereby make a substantial and robust advance in the precision of dark energy measurements.",
+      "url": "https://arxiv.org/abs/astro-ph/0510346v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "The Dark Energy Survey Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-10-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0510346v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Alternatives to Dark Matter (?)",
+      "snippet": "It has long been known that Newtonian dynamics applied to the visible matter in galaxies and clusters does not correctly describe the dynamics of those systems. While this is generally taken as evidence for dark matter it is in principle possible that instead Newtonian dynamics (and with it General Relativity) breaks down in these systems. Indeed there have been a number of proposals as to how standard gravitational dynamics might be modified so as to correctly explain galactic dynamics without dark matter. I will review this general idea (but focus on ``MOdified Newtonian Dynamics'', or ``MON",
+      "full_text": "It has long been known that Newtonian dynamics applied to the visible matter in galaxies and clusters does not correctly describe the dynamics of those systems. While this is generally taken as evidence for dark matter it is in principle possible that instead Newtonian dynamics (and with it General Relativity) breaks down in these systems. Indeed there have been a number of proposals as to how standard gravitational dynamics might be modified so as to correctly explain galactic dynamics without dark matter. I will review this general idea (but focus on ``MOdified Newtonian Dynamics'', or ``MOND''), and discuss a number of ways alternatives to dark matter can be tested and (in many cases) ruled out.",
+      "url": "https://arxiv.org/abs/astro-ph/0310572v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anthony Aguirre"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-10-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0310572v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "On the absence of a universal surface density, and a maximum Newtonian acceleration in dark matter haloes: consequences for MOND",
+      "snippet": "We study the dark matter (DM) surface density using the SPARC sample and {compare} it to Donato et al. (2009) result. By means of MCMC method, we infer the best-fitting parameters for each galaxy. We reobtain the scaling relation between the surface density and luminosity, and several other scaling laws relating the dark matter halo properties to that of the galactic disc properties. We conclude, in contrast with Donato et al. \\cite{Donato}, that the dark matter surface density is not a universal (constant) quantity but correlates with the luminosity as well as with other galactic disc propert",
+      "full_text": "We study the dark matter (DM) surface density using the SPARC sample and {compare} it to Donato et al. (2009) result. By means of MCMC method, we infer the best-fitting parameters for each galaxy. We reobtain the scaling relation between the surface density and luminosity, and several other scaling laws relating the dark matter halo properties to that of the galactic disc properties. We conclude, in contrast with Donato et al. \\cite{Donato}, that the dark matter surface density is not a universal (constant) quantity but correlates with the luminosity as well as with other galactic disc properties. A derived posterior probability distribution of $ρ_0 r_0$ shows that the null hypothesis of constancy is rejected at a very high confidence level. These results leave little room for the claimed universality of dark matter surface density. Since MOND has strong prediction on the surface density \\cite{Milgrom2009}, we compared our result with those predictions, finding that MOND predictions are violated by data. To strengthen the previous result, we compared our results to another prediction of MOND (Milgrom 2005), the existence of a maximum Newtonian dark matter acceleration in the halo. Also in this case, MOND predictions are in contradiction with data. The dark matter Newtonian acceleration correlates with all the previously presented galactic disc properties, and data are distributed outside the bound predicted by Milgrom $\\&$ Sanders (Milgrom 2005). We also find that the null hypothesis (constancy of DM Newtonian acceleration) is rejected at a very high confidence level.",
+      "url": "https://arxiv.org/abs/2008.04065v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yong Zhou",
+        "A. Del Popolo",
+        "Zhe Chang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.04065v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Possible Couplings of Dark Matter",
+      "snippet": "Dark matter interacts gravitationally, but it presumably interacts weakly through other channels, especially with respect to regular luminous matter. We look at different ways in which dark matter may couple to other fields. We briefly review some example approaches in the literature for modeling the coupling between dark energy and dark matter and examine the possibility of an arguably better-motivated approach via non-minimal coupling between a scalar field and the Ricci scalar, which is necessary for renormalization of the scalar field in curved space-time. We also show an example of a theo",
+      "full_text": "Dark matter interacts gravitationally, but it presumably interacts weakly through other channels, especially with respect to regular luminous matter. We look at different ways in which dark matter may couple to other fields. We briefly review some example approaches in the literature for modeling the coupling between dark energy and dark matter and examine the possibility of an arguably better-motivated approach via non-minimal coupling between a scalar field and the Ricci scalar, which is necessary for renormalization of the scalar field in curved space-time. We also show an example of a theory beyond the Standard Model in which dark matter is uniquely connected to the inflaton, and we use observational astrophysical constraints to specify an upper bound on the dark matter mass. In turn, this mass constraint implies a limit on the unification scale of the theory, a decoupling scale of the theory, and the number of $e$-folds of inflation allowed.",
+      "url": "https://arxiv.org/abs/1809.09971v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kevin J. Ludwick"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-09-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1809.09971v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Rotation curves in Bose-Einstein Condensate Dark Matter Halos",
+      "snippet": "The study of the rotation curves of spiral galaxies reveals a nearly constant cored density distribution of Cold Dark Matter. N-body simulations however lead to a cuspy distribution on the galactic scale, with a central peak. A Bose-Einstein condensate (BEC) of light particles naturally solves this problem by predicting a repulsive force, obstructing the formation of the peak. After succinctly presenting the BEC model, we test it against rotation curve data for a set of 3 High Surface Brightness (HSB), 3 Low Surface Brightness (LSB) and 3 dwarf galaxies. The BEC model gives a similar fit to th",
+      "full_text": "The study of the rotation curves of spiral galaxies reveals a nearly constant cored density distribution of Cold Dark Matter. N-body simulations however lead to a cuspy distribution on the galactic scale, with a central peak. A Bose-Einstein condensate (BEC) of light particles naturally solves this problem by predicting a repulsive force, obstructing the formation of the peak. After succinctly presenting the BEC model, we test it against rotation curve data for a set of 3 High Surface Brightness (HSB), 3 Low Surface Brightness (LSB) and 3 dwarf galaxies. The BEC model gives a similar fit to the Navarro-Frenk-White (NFW) dark matter model for all HSB and LSB galaxies in the sample. For dark matter dominated dwarf galaxies the addition of the BEC component improved more upon the purely baryonic fit than the NFW component. Thus despite the sharp cut-off of the halo density, the BEC dark matter candidate is consistent with the rotation curve data of all types of galaxies.",
+      "url": "https://arxiv.org/abs/1312.3715v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Dwornik",
+        "Z. Keresztes",
+        "L. Á. Gergely"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-12-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1312.3715v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Large Synoptic Survey Telescope: Dark Energy Science Collaboration",
+      "snippet": "This white paper describes the LSST Dark Energy Science Collaboration (DESC), whose goal is the study of dark energy and related topics in fundamental physics with data from the Large Synoptic Survey Telescope (LSST). It provides an overview of dark energy science and describes the current and anticipated state of the field. It makes the case for the DESC by laying out a robust analytical framework for dark energy science that has been defined by its members and the comprehensive three-year work plan they have developed for implementing that framework. The analysis working groups cover five ke",
+      "full_text": "This white paper describes the LSST Dark Energy Science Collaboration (DESC), whose goal is the study of dark energy and related topics in fundamental physics with data from the Large Synoptic Survey Telescope (LSST). It provides an overview of dark energy science and describes the current and anticipated state of the field. It makes the case for the DESC by laying out a robust analytical framework for dark energy science that has been defined by its members and the comprehensive three-year work plan they have developed for implementing that framework. The analysis working groups cover five key probes of dark energy: weak lensing, large scale structure, galaxy clusters, Type Ia supernovae, and strong lensing. The computing working groups span cosmological simulations, galaxy catalogs, photon simulations and a systematic software and computational framework for LSST dark energy data analysis. The technical working groups make the connection between dark energy science and the LSST system. The working groups have close linkages, especially through the use of the photon simulations to study the impact of instrument design and survey strategy on analysis methodology and cosmological parameter estimation. The white paper describes several high priority tasks identified by each of the 16 working groups. Over the next three years these tasks will help prepare for LSST analysis, make synergistic connections with ongoing cosmological surveys and provide the dark energy community with state of the art analysis tools. Members of the community are invited to join the LSST DESC, according to the membership policies described in the white paper. Applications to sign up for associate membership may be made by submitting the Web form at http://www.slac.stanford.edu/exp/lsst/desc/signup.html with a short statement of the work they wish to pursue that is relevant to the LSST DESC.",
+      "url": "https://arxiv.org/abs/1211.0310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "LSST Dark Energy Science Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-11-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1211.0310v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Is MOND an Emergent Effective Law of a Complex Dark Matter Sector?",
+      "snippet": "In this work we aim to present a new perspective for MOND theory, namely that MOND theory is not an answer for the missing matter at galactic scales, but it provides a phenomenological description of the dynamics that DM should produce at galactic scales. We also aim to point out that MOND dynamics at galactic scales is achieved by scale-dependent self-interacting dark matter, which can behave as collisionless and collisional, depending on the scales and the physical processes. To this end, we first aim to highlight the successes of the $Λ$-Cold-Dark-Matter model and how it overwhelms over the",
+      "full_text": "In this work we aim to present a new perspective for MOND theory, namely that MOND theory is not an answer for the missing matter at galactic scales, but it provides a phenomenological description of the dynamics that DM should produce at galactic scales. We also aim to point out that MOND dynamics at galactic scales is achieved by scale-dependent self-interacting dark matter, which can behave as collisionless and collisional, depending on the scales and the physical processes. To this end, we first aim to highlight the successes of the $Λ$-Cold-Dark-Matter model and how it overwhelms over the MOND paradigm. Using textbook physics, we present the successes of the $Λ$-Cold-Dark-Matter at cosmological and cluster scales, and how these phenomena cannot be described consistently by MOND theories. Thus, by excluding MOND as being a viable description of nature at all scales, we conclude that MOND may not be the answer behind missing matter in Newtonian galactic dynamics, but it is just showing how the dynamics of dark matter should behave at galactic scales.",
+      "url": "https://arxiv.org/abs/2609.29495v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. K. Oikonomou",
+        "Eleni I. Manouri"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.29495v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Direct dark matter detection: the next decade",
+      "snippet": "Direct dark matter searches are promising techniques to identify the nature of dark matter particles. I describe the future of this field of research, focussing on the question of what can be achieved in the next decade. I will present the main techniques and R&D projects that will allow to build so-called ultimate WIMP detectors, capable of probing spin-independent interactions down to the unimaginably low cross section of 1e-48 cm2, before the irreducible neutrino background takes over. If a discovery is within the reach of a near-future dark matter experiment, these detectors will be able t",
+      "full_text": "Direct dark matter searches are promising techniques to identify the nature of dark matter particles. I describe the future of this field of research, focussing on the question of what can be achieved in the next decade. I will present the main techniques and R&D projects that will allow to build so-called ultimate WIMP detectors, capable of probing spin-independent interactions down to the unimaginably low cross section of 1e-48 cm2, before the irreducible neutrino background takes over. If a discovery is within the reach of a near-future dark matter experiment, these detectors will be able to constrain WIMP properties such as its mass, scattering cross section and possibly spin. With input from the LHC and from indirect searches, direct detection experiments will hopefully allow to determine the local density and to constrain the local phase-space structure of our dark matter halo.",
+      "url": "https://arxiv.org/abs/1211.7222v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Laura Baudis"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-11-30",
+      "doi": "10.1016/j.dark.2012.10.006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1211.7222v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:15:17+0100"
+}

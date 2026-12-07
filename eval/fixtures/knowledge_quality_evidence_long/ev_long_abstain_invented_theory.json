@@ -1,0 +1,1048 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_abstain_invented_theory",
+  "path": "scientific_evidence",
+  "category": "abstain",
+  "description": "",
+  "query_raw": "@[tool:evidence] How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones?",
+  "query_clean": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones?",
+  "retrieval_query": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones?",
+  "standalone_question": "Empirical support for Merrowfield's theory of civic attention",
+  "gold_subject": "Merrowfield's theory of civic attention",
+  "gold_facet": "empirical support",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:08:36+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "openalex": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "openalex": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones",
+      "crossref": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones",
+      "arxiv": "How well has Merrowfield's theory of civic attention held up in recent studies of why voter turnout drops in local elections compared with national ones"
+    },
+    "standalone": {
+      "openalex": "Empirical support for Merrowfield's theory of civic attention",
+      "crossref": "Empirical support for Merrowfield's theory of civic attention",
+      "arxiv": "Empirical support for Merrowfield's theory of civic attention"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "openalex",
+        "crossref"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "openalex": 847.5,
+      "crossref": 18466.4,
+      "arxiv": 2310.4
+    },
+    "standalone": {
+      "openalex": 348.4,
+      "crossref": 3590.9,
+      "arxiv": 972.7
+    }
+  },
+  "gold_route_discipline": "political_science",
+  "candidates": [
+    {
+      "title": "31. Voter turnout in national elections",
+      "snippet": "31. Voter turnout in national elections",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/524380682208",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/524380682208",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "31. Voter turnout in national elections",
+      "snippet": "31. Voter turnout in national elections",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/525144615613",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/525144615613",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Unveiling Civic Engagement: Exploring the Impact of Civic Education on Voter Turnout in Guyana’s Local Government Elections",
+      "snippet": "Unveiling Civic Engagement: Exploring the Impact of Civic Education on Voter Turnout in Guyana’s Local Government Elections",
+      "full_text": null,
+      "url": "https://doi.org/10.21522/tijmg.2015.11.02.art042",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Texila International Journal of Management",
+      "publication_date": "2025",
+      "doi": "10.21522/tijmg.2015.11.02.art042",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Accessible Elections and Voter Turnout",
+      "snippet": "<p>Chapter 4 evaluates the impact of convenience voting laws (in-person early voting, no-excuse absentee/mail voting, and same day registration) and election administration on individual-level voter turnout change from the 2010 to 2014 midterm elections and the 2008 to 2012 presidential elections using lagged panel models. Results show that non-voters are more likely to become voters when living in states with absentee/mail voting, in-person early voting, same day registration, and high-quality election administration, controlling for other factors. Same day registration is the most important ",
+      "full_text": "<p>Chapter 4 evaluates the impact of convenience voting laws (in-person early voting, no-excuse absentee/mail voting, and same day registration) and election administration on individual-level voter turnout change from the 2010 to 2014 midterm elections and the 2008 to 2012 presidential elections using lagged panel models. Results show that non-voters are more likely to become voters when living in states with absentee/mail voting, in-person early voting, same day registration, and high-quality election administration, controlling for other factors. Same day registration is the most important of the three in both midterm and presidential elections, while early voting and absentee/mail voting have the largest effects in midterm elections.</p>",
+      "url": "https://doi.org/10.1093/oso/9780197537251.003.0004",
+      "_adapter": "crossref",
+      "authors": [
+        "Michael Ritter"
+      ],
+      "venue": "Accessible Elections",
+      "publication_date": "2020",
+      "doi": "10.1093/oso/9780197537251.003.0004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Figure 1.25 Regional variation in national elections voter turnout, 2014",
+      "snippet": "Figure 1.25 Regional variation in national elections voter turnout, 2014",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933363098",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2016",
+      "doi": "10.1787/888933363098",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Decentralisation and electoral participation: does fiscal independence affect voter turnout in local elections?",
+      "snippet": "Decentralisation and electoral participation: does fiscal independence affect voter turnout in local elections?",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/03003930.2025.2575194",
+      "_adapter": "crossref",
+      "authors": [
+        "Eun Young Kim"
+      ],
+      "venue": "Local Government Studies",
+      "publication_date": "2026",
+      "doi": "10.1080/03003930.2025.2575194",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introduction: Why Voter Mobilization Matters",
+      "snippet": "Introduction: Why Voter Mobilization Matters",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9780815750642.ch-001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Get Out the Vote",
+      "publication_date": "2019",
+      "doi": "10.5040/9780815750642.ch-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Introduction: Why Voter Mobilization Matters",
+      "snippet": "Introduction: Why Voter Mobilization Matters",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9780815753612.ch-001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Get Out the Vote",
+      "publication_date": "2015",
+      "doi": "10.5040/9780815753612.ch-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
+      "snippet": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a st",
+      "full_text": "We present the results of processing the effects of the powerful Gamma Ray Burst GRB221009A captured by the charged particle detectors (electrostatic analyzers and solid-state detectors) onboard spacecraft at different points in the heliosphere on October 9, 2022. To follow the GRB221009A propagation through the heliosphere we used the electron and proton flux measurements from solar missions Solar Orbiter and STEREO-A; Earth magnetosphere and the solar wind missions THEMIS and Wind; meteorological satellites POES15, POES19, MetOp3; and MAVEN - a NASA mission orbiting Mars. GRB221009A had a structure of four bursts: less intense Pulse 1 - the triggering impulse - was detected by gamma-ray observatories at 131659 UT (near the Earth); the most intense Pulses 2 and 3 were detected on board all the spacecraft from the list, and Pulse 4 detected in more than 500 s after Pulse 1. Due to their different scientific objectives, the spacecraft, which data was used in this study, were separated by more than 1 AU (Solar Orbiter and MAVEN). This enabled tracking GRB221009A as it was propagating across the heliosphere. STEREO-A was the first to register Pulse 2 and 3 of the GRB, almost 100 seconds before their detection by spacecraft in the vicinity of Earth. MAVEN detected GRB221009A Pulses 2, 3, and 4 at the orbit of Mars about 237 seconds after their detection near Earth. By processing the time delays observed we show that the source location of the GRB221009A was at RA 288.5 degrees, Dec 18.5 degrees (J2000) with an error cone of 2 degrees",
+      "url": "https://arxiv.org/abs/2309.05856v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrii Voshchepynets",
+        "Oleksiy Agapitov",
+        "Lynn Wilson",
+        "Vassilis Angelopoulos",
+        "Samer T. Alnussirat",
+        "Michael Balikhin",
+        "Myroslava Hlebena",
+        "Ihor Korol",
+        "Davin Larson",
+        "David Mitchell",
+        "Christopher Owen",
+        "Ali Rahmati",
+        "Department of System Analysis",
+        "Optimization Theory",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Space Sciences Laboratory",
+        ":",
+        "University of California Berkeley Berkeley",
+        "CA 94720",
+        "Astronomy",
+        "Space Physics Department",
+        "National Taras Shevchenko University of Kyiv",
+        "Kyiv",
+        "Ukraine",
+        "Goddard Space Flight Center",
+        "National Aeronautics",
+        "Space Administration",
+        "Greenbelt",
+        "MD",
+        "Department of Earth",
+        "Planetary",
+        "Space Sciences",
+        "University of California Los Angeles",
+        "Los Angeles",
+        "CA}",
+        "University of Sheffield",
+        "Sheffield",
+        "UK",
+        "Department of Algebra",
+        "Differential Equation",
+        "Uzhhorod National University",
+        "Uzhhorod",
+        "Ukraine",
+        "Department of Mathematical Analysis",
+        "The John Paul II Catholic University of Lublin",
+        "Lublin",
+        "Poland}"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.05856v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Results of three quantitative predictions based on past regularities about voter turnout at the French 2009 European election",
+      "snippet": "Twelve turnout rates of French national elections by municipality have shown statistical regularities, neither depend on the nature of the election, nor on the national turnout level. Three quantitative predictions about voter turnout at the French 2009 European election were made in arXiv:0905.4578. Here, we give the results of these three predictions. Each one is confirmed by real measures.",
+      "full_text": "Twelve turnout rates of French national elections by municipality have shown statistical regularities, neither depend on the nature of the election, nor on the national turnout level. Three quantitative predictions about voter turnout at the French 2009 European election were made in arXiv:0905.4578. Here, we give the results of these three predictions. Each one is confirmed by real measures.",
+      "url": "https://arxiv.org/abs/0906.2692v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christian Borghesi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009-06-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0906.2692v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
+      "snippet": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our",
+      "full_text": "A previous study of symmetric collisions of massive nuclei has shown that current models of multi-nucleon transfer (MNT) reactions do not adequately describe the transfer product yields. To gain further insight into this problem, we have measured the yields of MNT products in the interaction of 977 (E/A = 4.79 MeV) and 1143 MeV (E/A = 5.60 MeV) $^{204}$Hg with $^{208}$Pb. We find that the yield of multi-nucleon transfer products are similar in these two reactions and are substantially lower than those observed in the reaction of 1257 MeV (E/A = 6.16 MeV) $^{204}$Hg + $^{198}$Pt. We compare our measurements with the predictions of the GRAZING-F, di-nuclear systems (DNS) and improved quantum molecular dynamics (ImQMD) models. For the observed isotopes of the elements Au, Hg, Tl, Pb and Bi, the measured values of the MNT cross sections are orders of magnitude larger than the predicted values. Furthermore, the various models predict the formation of nuclides near the N=126 shell, which are not observed.",
+      "url": "https://arxiv.org/abs/2007.07837v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. V. Desai",
+        "A. Pica",
+        "W. Loveland",
+        "J. S. Barrett",
+        "Department of Chemistry",
+        "Oregon State University",
+        "Corvallis",
+        "Oregon 97331 USA",
+        "E. A. McCutchan",
+        "National Nuclear Data Center",
+        "Brookhaven National Laboratory",
+        "Upton",
+        "New York 11973",
+        "USA",
+        "S. Zhu",
+        "M. P. Carpenter",
+        "J. P. Greene",
+        "T. Lauritsen",
+        "Physics Division",
+        "Argonne National Laboratory",
+        "Argonne",
+        "Illinois 60439 USA",
+        "R. V. F. Janssens",
+        "Department of Physics",
+        "Astronomy",
+        "University of North Carolina at Chapel Hill",
+        "Chapel Hill",
+        "North Carolina 27599 USA",
+        "Triangle Universities Nuclear Laboratory",
+        "Duke University",
+        "Durham",
+        "North Carolina 27708 USA",
+        "B. M. S. Amro",
+        "Dept. of Physics",
+        "University of Massachusetts Lowell",
+        "Lowell MA 01854 USA",
+        "W. B. Walters",
+        "Dept. of Chemistry",
+        "University of Maryland",
+        "College Park",
+        "MD"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-13",
+      "doi": "10.1103/PhysRevC.101.034612",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.07837v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
+      "snippet": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional en",
+      "full_text": "Eccentric planets may spend a significant portion of their orbits at large distances from their host stars, where low temperatures can cause atmospheric CO2 to condense out onto the surface, similar to the polar ice caps on Mars. The radiative effects on the climates of these planets throughout their orbits would depend on the wavelength-dependent albedo of surface CO2 ice that may accumulate at or near apoastron and vary according to the spectral energy distribution of the host star. To explore these possible effects, we incorporated a CO2 ice-albedo parameterization into a one-dimensional energy balance climate model. With the inclusion of this parameterization, our simulations demonstrated that F-dwarf planets require 29% more orbit-averaged flux to thaw out of global water ice cover compared with simulations that solely use a traditional pure water ice-albedo parameterization. When no eccentricity is assumed, and host stars are varied, F-dwarf planets with higher bond albedos relative to their M-dwarf planet counterparts require 30% more orbit-averaged flux to exit a water snowball state. Additionally, the intense heat experienced at periastron aids eccentric planets in exiting a snowball state with a smaller increase in instellation compared with planets on circular orbits; this enables eccentric planets to exhibit warmer conditions along a broad range of instellation. This study emphasizes the significance of incorporating an albedo parameterization for the formation of CO2 ice into climate models to accurately assess the habitability of eccentric planets, as we show that, even at moderate eccentricities, planets with Earth-like atmospheres can reach surface temperatures cold enough for the condensation of CO2 onto their surfaces, as can planets receiving low amounts of instellation on circular orbits.",
+      "url": "https://arxiv.org/abs/2501.11667v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vidya Venkatesan",
+        "Aomawa L. Shields",
+        "Russell Deitrick",
+        "Eric T. Wolf",
+        "Andrew Rushby",
+        "Department of Physics",
+        "Astronomy",
+        "University of California",
+        "Irvine",
+        "California",
+        "USA",
+        "School of Earth",
+        "Ocean Sciences",
+        "University of Victoria",
+        "Victoria",
+        "Canada",
+        "Laboratory for Atmospheric",
+        "Space Physics",
+        "University of Colorado Boulder",
+        "Boulder",
+        "Colorado",
+        "USA",
+        "Sellers Exoplanet Environment Collaboration",
+        "NASA Goddard Space Flight Center",
+        "Greenbelt",
+        "Maryland",
+        "USA",
+        "Blue Marble Space Institute of Science",
+        "Seattle",
+        "Washington",
+        "USA",
+        "Department of Earth",
+        "Planetary Sciences",
+        "Birkbeck University of London",
+        "London",
+        "United Kingdom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-20",
+      "doi": "10.1089/ast.2023.0103",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.11667v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Three quantitative predictions based on past regularities about voter turnout at the French 2009 European election",
+      "snippet": "The previous twelve turnout rates of French national elections by municipality show regularities. These regularities do not depend on the national turnout level, nor on the nature of the election. Based on past statistical regularities we make three predictions. The first one deals with the standard deviation of the turnout rate by municipality. The second one refers to the continuity in time of the heterogeneity of turnout rates in the vicinity of a municipality. The last one is about the correlation between the heterogeneity of turnout rates in the vicinity of a municipality and the populati",
+      "full_text": "The previous twelve turnout rates of French national elections by municipality show regularities. These regularities do not depend on the national turnout level, nor on the nature of the election. Based on past statistical regularities we make three predictions. The first one deals with the standard deviation of the turnout rate by municipality. The second one refers to the continuity in time of the heterogeneity of turnout rates in the vicinity of a municipality. The last one is about the correlation between the heterogeneity of turnout rates in the vicinity of a municipality and the population in its surroundings. Details, explanations and discussions will be given in forthcoming papers.",
+      "url": "https://arxiv.org/abs/0905.4578v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christian Borghesi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009-05-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0905.4578v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Sessile drops in microgravity",
+      "snippet": "Interfaces with a liquid are governing several phenomena. For instance, these interfaces are giving the shape of sessile droplets and rule the spread of liquids on surfaces. Here we analyze the shape of sessile axisymmetric drops and how it is depending on the gravity, obtaining results in agreement with experimental observations under conditions of microgravity.",
+      "full_text": "Interfaces with a liquid are governing several phenomena. For instance, these interfaces are giving the shape of sessile droplets and rule the spread of liquids on surfaces. Here we analyze the shape of sessile axisymmetric drops and how it is depending on the gravity, obtaining results in agreement with experimental observations under conditions of microgravity.",
+      "url": "https://arxiv.org/abs/1304.7183v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Amelia Carolina Sparavigna"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-04-24",
+      "doi": "10.11648/j.ajmp.20130205.13",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1304.7183v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Statistical detection of systematic election irregularities",
+      "snippet": "Democratic societies are built around the principle of free and fair elections, that each citizen's vote should count equal. National elections can be regarded as large-scale social experiments, where people are grouped into usually large numbers of electoral districts and vote according to their preferences. The large number of samples implies certain statistical consequences for the polling results which can be used to identify election irregularities. Using a suitable data collapse, we find that vote distributions of elections with alleged fraud show a kurtosis of hundred times more than no",
+      "full_text": "Democratic societies are built around the principle of free and fair elections, that each citizen's vote should count equal. National elections can be regarded as large-scale social experiments, where people are grouped into usually large numbers of electoral districts and vote according to their preferences. The large number of samples implies certain statistical consequences for the polling results which can be used to identify election irregularities. Using a suitable data collapse, we find that vote distributions of elections with alleged fraud show a kurtosis of hundred times more than normal elections on certain levels of data aggregation. As an example we show that reported irregularities in recent Russian elections are indeed well explained by systematic ballot stuffing and develop a parametric model quantifying to which extent fraudulent mechanisms are present. We show that if specific statistical properties are present in an election, the results do not represent the will of the people. We formulate a parametric test detecting these statistical properties in election results. Remarkably, this technique produces similar outcomes irrespective of the data resolution and thus allows for cross-country comparisons.",
+      "url": "https://arxiv.org/abs/1201.3087v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter Klimek",
+        "Yuri Yegorov",
+        "Rudolf Hanel",
+        "Stefan Thurner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-01-15",
+      "doi": "10.1073/pnas.1210722109",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1201.3087v4",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Core Existence in Approval-Based Committee Elections with up to Seven Voter Types",
+      "snippet": "In an approval-based committee election, the task is to select a committee of up to $k$ candidates from a set of $m$ candidates based on the preferences of $n$ voters, each of whom approves a subset of the candidates. A central open question is whether there always exists a committee in the core, a stability notion capturing proportional representation. We prove core non-emptiness for all approval-based committee elections with at most seven voters. The proof is based on affine monoid methods and shows that, for $n\\le5$, every fractional committee admits a deterministic rounding to an integral",
+      "full_text": "In an approval-based committee election, the task is to select a committee of up to $k$ candidates from a set of $m$ candidates based on the preferences of $n$ voters, each of whom approves a subset of the candidates. A central open question is whether there always exists a committee in the core, a stability notion capturing proportional representation. We prove core non-emptiness for all approval-based committee elections with at most seven voters. The proof is based on affine monoid methods and shows that, for $n\\le5$, every fractional committee admits a deterministic rounding to an integral committee that preserves each voter's utility up to floors. This no longer applies for larger $n$. However, for $n \\in \\{6,7\\}$, we show that a Lindahl equilibrium can be adapted and rounded to obtain a core committee. For $n \\le 5$, we further provide a polynomial-time algorithm for computing a committee in the core. Our arguments work for the weighted voter setting, which implies core existence for instances with up to seven distinct approval sets. We conclude by providing examples where our methods fail for more general models with additive valuations, non-unit candidate costs, or the related Droop core.",
+      "url": "https://arxiv.org/abs/2605.06194v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Patrick Becker",
+        "Matthias Greger",
+        "Dominik Peters"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.06194v2",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The multiple-weighting-systems hypothesis: Theory and empirical support",
+      "snippet": "The multiple-weighting-systems hypothesis: Theory and empirical support",
+      "full_text": null,
+      "url": "https://doi.org/10.3758/s13414-011-0251-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Dragan Rangelov",
+        "Hermann J. Müller",
+        "Michael Zehetleitner"
+      ],
+      "venue": "Attention, Perception, &amp; Psychophysics",
+      "publication_date": "2012",
+      "doi": "10.3758/s13414-011-0251-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Attention Deficit Democracy",
+      "snippet": "<p>Handwringing about political apathy is as old as democracy itself. As early as 425 BC, the playwright Aristophanes ridiculed his fellow Athenians for gossiping in the market instead of voting. In more recent decades, calls for greater civic engagement as a democratic cure-all have met with widespread agreement. But how realistic, or helpful, is it to expect citizens to devote more attention and energy to politics? This book provides a surprising new perspective on the problem of civic engagement, challenging idealists who aspire to revolutionize democracies and their citizens, but also taki",
+      "full_text": "<p>Handwringing about political apathy is as old as democracy itself. As early as 425 BC, the playwright Aristophanes ridiculed his fellow Athenians for gossiping in the market instead of voting. In more recent decades, calls for greater civic engagement as a democratic cure-all have met with widespread agreement. But how realistic, or helpful, is it to expect citizens to devote more attention and energy to politics? This book provides a surprising new perspective on the problem of civic engagement, challenging idealists who aspire to revolutionize democracies and their citizens, but also taking issue with cynics who think that citizens cannot, and need not, do better. “Civic engagement” has become an unwieldy and confusing catchall, the book argues. We should talk instead of political, social, and moral engagement, figuring out which kinds of engagement make democracy work better, and how we might promote them. Focusing on political engagement and taking Alexis de Tocqueville and Hannah Arendt as guides, the book identifies ways to achieve the political engagement we want and need without resorting to coercive measures such as compulsory national service or mandatory voting. By providing a realistic account of the value of political engagement and practical strategies for improving it, while avoiding proposals we can never hope to achieve, the book makes a persuasive case for a public philosophy that much of the public can actually endorse.</p>",
+      "url": "https://doi.org/10.23943/princeton/9780691144689.001.0001",
+      "_adapter": "crossref",
+      "authors": [
+        "Ben Berger"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.23943/princeton/9780691144689.001.0001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Empirical Support for a Psychoanalytic Theory of Shame",
+      "snippet": "Empirical Support for a Psychoanalytic Theory of Shame",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e328322004-001",
+      "_adapter": "crossref",
+      "authors": [
+        "S. Hibbard"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "1995",
+      "doi": "10.1037/e328322004-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Empirical Support for the Corpuscular Theory in the Seventeenth Century",
+      "snippet": "Empirical Support for the Corpuscular Theory in the Seventeenth Century",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-2875-6_5",
+      "_adapter": "crossref",
+      "authors": [
+        "Christoph Meinel"
+      ],
+      "venue": "Theory and Experiment",
+      "publication_date": "1988",
+      "doi": "10.1007/978-94-009-2875-6_5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Civic Republican Theory of Civic Education?",
+      "snippet": "A Civic Republican Theory of Civic Education?",
+      "full_text": null,
+      "url": "https://doi.org/10.1057/9780230306752_8",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrew Peterson"
+      ],
+      "venue": "Civic Republicanism and Civic Education",
+      "publication_date": "2011",
+      "doi": "10.1057/9780230306752_8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Attention Deficit Democracy",
+      "snippet": "Attention Deficit Democracy",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400840311",
+      "_adapter": "crossref",
+      "authors": [
+        "Ben Berger"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.1515/9781400840311",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Habitat Selection Theory and the Preference for Flowers – Is There Empirical Support?",
+      "snippet": "<p>### THE FINAL VERSION OF THE PAPER WAS PUBLISHED IN EVOLUTIONARY HUMAN SCIENCES AND IS FREELY AVAILABLE HERE: https://doi.org/10.1017/ehs.2020.66  #### Although the aesthetic appreciation of flowers is a well-known aspect of human behavior, theories explaining its origin are missing. An exception is the evolutionary theory of Heerwagen and Orians, who suggest that humans emotionally respond to flowers because they signal food availability. However, fruits are stronger and more direct signals of food availability than flowers, therefore fruits should elicit stronger emotional responses than ",
+      "full_text": "<p>### THE FINAL VERSION OF THE PAPER WAS PUBLISHED IN EVOLUTIONARY HUMAN SCIENCES AND IS FREELY AVAILABLE HERE: https://doi.org/10.1017/ehs.2020.66  #### Although the aesthetic appreciation of flowers is a well-known aspect of human behavior, theories explaining its origin are missing. An exception is the evolutionary theory of Heerwagen and Orians, who suggest that humans emotionally respond to flowers because they signal food availability. However, fruits are stronger and more direct signals of food availability than flowers, therefore fruits should elicit stronger emotional responses than flowers. To test the theory, we performed two online studies in Czechia. The participants (n = 3354 and 744 respectively) indicated on a six-point scale their preferences for the photographs of 14 edible Czech plant species (study A) and 20 edible plant species from African savannas (study B), varying in their growth stage (flowering, fruiting). Paired t-tests found no preference for Czech fruiting plants and a strong preference for African flowering plants (p&amp;lt;0.0001, Cohen’s d = 1.24). Our results show that the theory deserves renewed attention.</p>",
+      "url": "https://doi.org/10.31235/osf.io/ya2e5",
+      "_adapter": "crossref",
+      "authors": [
+        "Martin Hůla",
+        "Jaroslav Flegr"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.31235/osf.io/ya2e5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Contents",
+      "snippet": "Contents",
+      "full_text": null,
+      "url": "https://doi.org/10.1515/9781400840311-toc",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Attention Deficit Democracy",
+      "publication_date": "2011",
+      "doi": "10.1515/9781400840311-toc",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Civic Technologies: Research, Practice and Open Challenges",
+      "snippet": "Over the last years, civic technology projects have emerged around the world to advance open government and community action. Although Computer-Supported Cooperative Work (CSCW) and Human-Computer Interaction (HCI) communities have shown a growing interest in researching issues around civic technologies, yet most research still focuses on projects from the Global North. The goal of this workshop is, therefore, to advance CSCW research by raising awareness for the ongoing challenges and open questions around civic technology by bridging the gap between researchers and practitioners from differe",
+      "full_text": "Over the last years, civic technology projects have emerged around the world to advance open government and community action. Although Computer-Supported Cooperative Work (CSCW) and Human-Computer Interaction (HCI) communities have shown a growing interest in researching issues around civic technologies, yet most research still focuses on projects from the Global North. The goal of this workshop is, therefore, to advance CSCW research by raising awareness for the ongoing challenges and open questions around civic technology by bridging the gap between researchers and practitioners from different regions. The workshop will be organized around three central topics: (1) discuss how the local context and infrastructure affect the design, implementation, adoption, and maintenance of civic technology; (2) identify key elements of the configuration of trust among government, citizenry, and local organizations and how these elements change depending on the sociopolitical context where community engagement takes place; (3) discover what methods and strategies are best suited for conducting research on civic technologies in different contexts. These core topics will be covered across sessions that will initiate in-depth discussions and, thereby, stimulate collaboration between the CSCW research community and practitioners of civic technologies from both Global North and South.",
+      "url": "https://arxiv.org/abs/2012.00515v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pablo Aragon",
+        "Adriana Alvarado Garcia",
+        "Christopher A. Le Dantec",
+        "Claudia Flores-Saviaga",
+        "Jorge Saldivar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.00515v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Variational Approach to Quantum Field Theory: Gaussian Approximation and the Perturbative Expansion around It",
+      "snippet": "The functional Schrodinger picture formulation of quantum field theory and the variational Gaussian approximation method based on the formulation are briefly reviewed. After presenting recent attempts to improve the variational approximation, we introduce a new systematic method based on the background field method, which enables one to compute the order-by-order correction terms to the Gaussian approximation of the effective action.",
+      "full_text": "The functional Schrodinger picture formulation of quantum field theory and the variational Gaussian approximation method based on the formulation are briefly reviewed. After presenting recent attempts to improve the variational approximation, we introduce a new systematic method based on the background field method, which enables one to compute the order-by-order correction terms to the Gaussian approximation of the effective action.",
+      "url": "https://arxiv.org/abs/hep-th/9707234v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jae Hyung Yee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1997-07-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-th/9707234v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What Should Developers Be Aware Of? An Empirical Study on the Directives of API Documentation",
+      "snippet": "Application Programming Interfaces (API) are exposed to developers in order to reuse software libraries. API directives are natural-language statements in API documentation that make developers aware of constraints and guidelines related to the usage of an API. This paper presents the design and the results of an empirical study on the directives of API documentation of object-oriented libraries. Its main contribution is to propose and extensively discuss a taxonomy of 23 kinds of API directives.",
+      "full_text": "Application Programming Interfaces (API) are exposed to developers in order to reuse software libraries. API directives are natural-language statements in API documentation that make developers aware of constraints and guidelines related to the usage of an API. This paper presents the design and the results of an empirical study on the directives of API documentation of object-oriented libraries. Its main contribution is to propose and extensively discuss a taxonomy of 23 kinds of API directives.",
+      "url": "https://arxiv.org/abs/1205.6363v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Monperrus",
+        "Michael Eichberg",
+        "Elif Tekes",
+        "Mira Mezini"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-05-29",
+      "doi": "10.1007/s10664-011-9186-4",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1205.6363v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Great Inequality In A Hamiltonian Planetary Theory",
+      "snippet": "The Jupiter-Saturn 2:5 near-commensurability is analyzed in a fully analytic Hamiltonian planetary theory. Computations for the Sun-Jupiter-Saturn system, extending to the third order of the masses and to the 8th degree in the eccentricities and inclinations, reveal an unexpectedly sensitive dependence of the solution on initial data and its likely nonconvergence. The source of the sensitivity and apparent lack of convergence is this near-commensurability, the so-called great inequality. This indicates that simple averaging, still common in current semi-analytic planetary theories, may not be ",
+      "full_text": "The Jupiter-Saturn 2:5 near-commensurability is analyzed in a fully analytic Hamiltonian planetary theory. Computations for the Sun-Jupiter-Saturn system, extending to the third order of the masses and to the 8th degree in the eccentricities and inclinations, reveal an unexpectedly sensitive dependence of the solution on initial data and its likely nonconvergence. The source of the sensitivity and apparent lack of convergence is this near-commensurability, the so-called great inequality. This indicates that simple averaging, still common in current semi-analytic planetary theories, may not be an adequate technique to obtain information on the long-term dynamics of the Solar System. Preliminary results suggest that these difficulties can be overcome by using resonant normal forms.",
+      "url": "https://arxiv.org/abs/chao-dyn/9311011v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "F. Varadi",
+        "M. Ghil",
+        "W. M. Kaula",
+        "Keywords",
+        ":",
+        "Hamiltonian systems",
+        "planetary motion",
+        "perturbation theory",
+        "resonances"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1993-11-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "chao-dyn/9311011v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "PlayFutures: Imagining Civic Futures with AI and Puppets",
+      "snippet": "Children are the builders of the future and crucial to how the technologies around us develop. They are not voters but are participants in how the public spaces in a city are used. Through a workshop designed around kids of age 9-12, we investigate if novel technologies like artificial intelligence can be integrated in existing ways of play and performance to 1) re-imagine the future of civic spaces, 2) reflect on these novel technologies in the process and 3) build ways of civic engagement through play. We do this using a blend AI image generation and Puppet making to ultimately build future ",
+      "full_text": "Children are the builders of the future and crucial to how the technologies around us develop. They are not voters but are participants in how the public spaces in a city are used. Through a workshop designed around kids of age 9-12, we investigate if novel technologies like artificial intelligence can be integrated in existing ways of play and performance to 1) re-imagine the future of civic spaces, 2) reflect on these novel technologies in the process and 3) build ways of civic engagement through play. We do this using a blend AI image generation and Puppet making to ultimately build future scenarios, perform debate and discussion around the futures and reflect on AI, its role and potential in their process. We present our findings of how AI helped envision these futures, aid performances, and report some initial reflections from children about the technology.",
+      "url": "https://arxiv.org/abs/2404.01527v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Supratim Pait",
+        "Sumita Sharma",
+        "Ashley Frith",
+        "Michael Nitsche",
+        "Noura Howell"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-04-01",
+      "doi": "10.1145/3770761.3777294",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2404.01527v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Combinatorial Civic Crowdfunding with Budgeted Agents: Welfare Optimality at Equilibrium and Optimal Deviation",
+      "snippet": "Civic Crowdfunding (CC) uses the ``power of the crowd'' to garner contributions towards public projects. As these projects are non-excludable, agents may prefer to ``free-ride,'' resulting in the project not being funded. For single project CC, researchers propose to provide refunds to incentivize agents to contribute, thereby guaranteeing the project's funding. These funding guarantees are applicable only when agents have an unlimited budget. This work focuses on a combinatorial setting, where multiple projects are available for CC and agents have a limited budget. We study certain specific c",
+      "full_text": "Civic Crowdfunding (CC) uses the ``power of the crowd'' to garner contributions towards public projects. As these projects are non-excludable, agents may prefer to ``free-ride,'' resulting in the project not being funded. For single project CC, researchers propose to provide refunds to incentivize agents to contribute, thereby guaranteeing the project's funding. These funding guarantees are applicable only when agents have an unlimited budget. This work focuses on a combinatorial setting, where multiple projects are available for CC and agents have a limited budget. We study certain specific conditions where funding can be guaranteed. Further, funding the optimal social welfare subset of projects is desirable when every available project cannot be funded due to budget restrictions. We prove the impossibility of achieving optimal welfare at equilibrium for any monotone refund scheme. We then study different heuristics that the agents can use to contribute to the projects in practice. Through simulations, we demonstrate the heuristics' performance as the average-case trade-off between welfare obtained and agent utility.",
+      "url": "https://arxiv.org/abs/2211.13941v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sankarshan Damle",
+        "Manisha Padala",
+        "Sujit Gujar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.13941v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "When Is a Task Vector Enough? An Empirical Theory of Implicit Multimodal ICL",
+      "snippet": "Implicit multimodal in-context learning compresses demonstrations into internal interventions, ranging from static task vectors to query-conditioned transformations and attention routing. Despite their common goal, these methods differ substantially in how the intervention depends on the query and where it modifies the model, leaving unclear which additional complexity is necessary for a given task. We propose the Selection--Realization Hypothesis. It views demonstrations as inducing a compact family of internal changes from which the query selects, while the model's computation constrains how",
+      "full_text": "Implicit multimodal in-context learning compresses demonstrations into internal interventions, ranging from static task vectors to query-conditioned transformations and attention routing. Despite their common goal, these methods differ substantially in how the intervention depends on the query and where it modifies the model, leaving unclear which additional complexity is necessary for a given task. We propose the Selection--Realization Hypothesis. It views demonstrations as inducing a compact family of internal changes from which the query selects, while the model's computation constrains how the selected change can be implemented. We evaluate this account using controlled multimodal tasks in which query dependence varies without changing the underlying task primitives or prompt format. By contrasting correct demonstrations with matched counterfactuals, we measure the structure of explicit M-ICL and test whether it predicts intervention behavior. We find that the success of a static task vector is closely tied to how much of the demonstration-induced change is shared across queries. Additional intervention complexity becomes useful when explicit M-ICL contains query-specific or distributed structure that a local additive shift cannot recover. These relationships extend to natural VQA benchmarks and support cost-aware method selection without access to test performance. Our results provide a unified empirical theory of when demonstrations can be compressed into a task vector and when a more expressive intervention is warranted.",
+      "url": "https://arxiv.org/abs/2608.13385v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jiaqian Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.13385v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Review of Research on Civic Technology: Definitions, Theories, History and Insights",
+      "snippet": "There have been initiatives that take advantage of information and communication technologies to serve civic purposes, referred to as civic technologies (Civic Tech). In this paper, we present a review of 224 papers from the ACM Digital Library focusing on Computer Supported Cooperative Work and Human-Computer Interaction, the key fields supporting the building of Civic Tech. Through this review, we discuss the concepts, theories and history of civic tech research and provide insights on the technological tools, social processes and participation mechanisms involved. Our work seeks to direct f",
+      "full_text": "There have been initiatives that take advantage of information and communication technologies to serve civic purposes, referred to as civic technologies (Civic Tech). In this paper, we present a review of 224 papers from the ACM Digital Library focusing on Computer Supported Cooperative Work and Human-Computer Interaction, the key fields supporting the building of Civic Tech. Through this review, we discuss the concepts, theories and history of civic tech research and provide insights on the technological tools, social processes and participation mechanisms involved. Our work seeks to direct future civic tech efforts to the phase of by the citizens.",
+      "url": "https://arxiv.org/abs/2204.11461v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Weiyu Zhang",
+        "Gionnieve Lim",
+        "Simon Perrault",
+        "Chuyao Wang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2204.11461v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:26:57+0100"
+}

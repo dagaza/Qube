@@ -1,0 +1,2099 @@
+{
+  "schema_version": 2,
+  "id": "ev_long_psych_emdr_ptsd",
+  "path": "scientific_evidence",
+  "category": "psychology",
+  "description": "",
+  "query_raw": "@[tool:evidence] Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing?",
+  "query_clean": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing?",
+  "retrieval_query": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing?",
+  "standalone_question": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
+  "gold_subject": "EMDR",
+  "gold_facet": "effectiveness for PTSD and role of eye movements",
+  "budget": 3,
+  "history": [],
+  "captured_at": "2026-12-07T15:05:40+0100",
+  "capture_profile": "balanced",
+  "production_depth": {
+    "pubmed": 3,
+    "cdc": 3,
+    "clinicaltrials_gov": 3,
+    "openfda": 3,
+    "openalex": 3,
+    "europe_pmc": 3,
+    "crossref": 3,
+    "arxiv": 3
+  },
+  "adapter_queries": {
+    "production": {
+      "pubmed": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "cdc": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "clinicaltrials_gov": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "openfda": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "openalex": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "europe_pmc": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "crossref": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing",
+      "arxiv": "Does EMDR therapy work better than standard talking therapy for PTSD, or are the eye movements doing nothing"
+    },
+    "standalone": {
+      "openalex": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
+      "pubmed": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
+      "crossref": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
+      "arxiv": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements"
+    }
+  },
+  "routes": {
+    "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
+    },
+    "standalone": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "production": {
+      "pubmed": 973.9,
+      "cdc": 6744.1,
+      "clinicaltrials_gov": 244.6,
+      "openfda": 1045.4,
+      "openalex": 811.8,
+      "europe_pmc": 921.0,
+      "crossref": 6641.4,
+      "arxiv": 1409.7
+    },
+    "standalone": {
+      "openalex": 670.6,
+      "crossref": 11644.8,
+      "arxiv": 1021.2,
+      "pubmed": 939.6
+    }
+  },
+  "adapters_skipped_no_key": {
+    "production": [
+      "nice"
+    ]
+  },
+  "gold_route_discipline": "psychology",
+  "candidates": [
+    {
+      "title": "Stepping back to see the big picture: when obstacles elicit global processing.",
+      "snippet": "Can obstacles prompt people to look at the \"big picture\" and open up their minds? Do the cognitive effects of obstacles extend beyond the tasks with which they interfere? These questions were addressed in 6 studies involving both physical and nonphysical obstacles and different measures of global versus local processing styles. Perceptual scope increased after participants solved anagrams in the presence, rather than the absence, of an auditory obstacle (random words played in the background; Study 1), particularly among individuals low in volatility (i.e., those who are inclined to stay engag",
+      "full_text": "Can obstacles prompt people to look at the \"big picture\" and open up their minds? Do the cognitive effects of obstacles extend beyond the tasks with which they interfere? These questions were addressed in 6 studies involving both physical and nonphysical obstacles and different measures of global versus local processing styles. Perceptual scope increased after participants solved anagrams in the presence, rather than the absence, of an auditory obstacle (random words played in the background; Study 1), particularly among individuals low in volatility (i.e., those who are inclined to stay engaged and finish what they do; Study 4). It also increased immediately after participants encountered a physical obstacle while navigating a maze (Study 3A) and when compared with doing nothing (Study 3B). Conceptual scope increased after participants solved anagrams while hearing random numbers framed as an \"obstacle to overcome\" rather than a \"distraction to ignore\" (Study 2) and after participants navigated a maze with a physical obstacle, compared with a maze without a physical obstacle, but only when trait (Study 5) or state (Study 6) volatility was low. Results suggest that obstacles trigger an \"if obstacle, then start global processing\" response, primarily when people are inclined to stay engaged and finish ongoing activities. Implications for dealing with life's obstacles and related research are discussed.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21875228/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Marguc, Janina",
+        "Förster, Jens",
+        "Van Kleef, Gerben A"
+      ],
+      "venue": "Journal of personality and social psychology",
+      "publication_date": "2011-Nov",
+      "doi": "10.1037/a0025013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "21875228",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Adolescent",
+        "Adult",
+        "Cognition",
+        "Eye Movements",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Neuropsychological Tests",
+        "Perception",
+        "Problem Solving",
+        "Thinking",
+        "Young Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Time course of eye and head deviation in spatial neglect.",
+      "snippet": "Spatial neglect is characterized by a deviation of the eyes and the head during active search, as well as at rest. Here the authors investigate the hitherto unknown relationship between these striking behaviors in the course of recovery. Gaze, eye-in-head, and head-on-trunk positions were recorded separately under two experimental conditions: (i) at rest (i.e., without any specific requirements, doing nothing) and (ii) during active exploratory search in a large visual array of 240 degrees x 80 degrees over a 10-month period. The authors observed a parallel decrease of eye and head (= gaze) de",
+      "full_text": "Spatial neglect is characterized by a deviation of the eyes and the head during active search, as well as at rest. Here the authors investigate the hitherto unknown relationship between these striking behaviors in the course of recovery. Gaze, eye-in-head, and head-on-trunk positions were recorded separately under two experimental conditions: (i) at rest (i.e., without any specific requirements, doing nothing) and (ii) during active exploratory search in a large visual array of 240 degrees x 80 degrees over a 10-month period. The authors observed a parallel decrease of eye and head (= gaze) deviation in both conditions, accompanied by a comparable decline in neglect severity. The results strengthen the view that the marked gaze deviation toward the ipsilesional side in patients with spatial neglect is due to a very elementary disturbance of human spatial information processing.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18999342/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Fruhmann Berger, Monika",
+        "Johannsen, Leif",
+        "Karnath, Hans-Otto"
+      ],
+      "venue": "Neuropsychology",
+      "publication_date": "2008-Nov",
+      "doi": "10.1037/a0013351",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "18999342",
+      "publication_types": [
+        "Clinical Trial",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Aged",
+        "Brain Damage, Chronic",
+        "Exploratory Behavior",
+        "Eye Movements",
+        "Female",
+        "Functional Laterality",
+        "Head Movements",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Perceptual Disorders",
+        "Psychological Tests",
+        "Psychomotor Performance",
+        "Space Perception",
+        "Stroke",
+        "Time Factors",
+        "Visual Perception"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Spontaneous eye and head position in patients with spatial neglect.",
+      "snippet": "The most prominent deficit in patients with spatial neglect is a bias of their active behaviour, i. e. a deviation of exploratory movements towards the right. When searching for targets, copying, or reading, the patients direct their eye and hand movements towards the ipsilesional side, leading to neglect of the contralesional side. The present study investigated whether spatial neglect is predominantly linked with such active behaviour or if it is obvious also without any explicit requirements, namely in the patients' spontaneous eye and head position. To address this issue we investigated th",
+      "full_text": "The most prominent deficit in patients with spatial neglect is a bias of their active behaviour, i. e. a deviation of exploratory movements towards the right. When searching for targets, copying, or reading, the patients direct their eye and hand movements towards the ipsilesional side, leading to neglect of the contralesional side. The present study investigated whether spatial neglect is predominantly linked with such active behaviour or if it is obvious also without any explicit requirements, namely in the patients' spontaneous eye and head position. To address this issue we investigated the patients' spontaneous resting position while \"doing nothing\", i. e. just sitting and waiting for an experiment to start. Using magnetic search coil technique, we recorded spontaneous eye-in-head and head-on-trunk orientation in that waiting period in 24 patients with and without spatial neglect. In contrast to controls, neglect patients showed a marked deviation of spontaneous eye and head orientation of about 30 degrees (= gaze position) towards the right. The findings strengthen the view that one component of the behaviour in neglect patients is due to a very elementary disturbance of spatial information processing. The deviation of eye and head may be understood as a pathological adjustment of the subject's normal resting position to a more rightward position. While the position in healthy subjects is in line with trunk orientation, this \"default position\" is shifted to a new origin in patients with spatial neglect.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15895307/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Fruhmann-Berger, Monika",
+        "Karnath, Hans-Otto"
+      ],
+      "venue": "Journal of neurology",
+      "publication_date": "2005-Oct",
+      "doi": "10.1007/s00415-005-0831-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "15895307",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Aged",
+        "Brain Damage, Chronic",
+        "Case-Control Studies",
+        "Eye Movements",
+        "Female",
+        "Functional Laterality",
+        "Head",
+        "Humans",
+        "Magnetoencephalography",
+        "Male",
+        "Middle Aged",
+        "Space Perception",
+        "Stroke",
+        "Visual Perception"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "I Won’t Do EMDR! The Use of the “Sleeping Dogs” Method to Overcome Children’s Resistance to EMDR Therapy",
+      "snippet": "This article provides a comprehensive review of the challenges faced by chronically abused children and their treatment providers. The main aim of this pilot study was to explore whether chronically traumatized children, who presented as unable or unwilling to engage in eye movement desensitization and reprocessing (EMDR) therapy, could be prepared with the “Sleeping Dogs” method to complete EMDR therapy. The second aim was to determine whether there was sufficient reduction in posttraumatic stress symptoms to enable positive placement decisions. Participants were 14 children, age 3–9 years (M",
+      "full_text": "This article provides a comprehensive review of the challenges faced by chronically abused children and their treatment providers. The main aim of this pilot study was to explore whether chronically traumatized children, who presented as unable or unwilling to engage in eye movement desensitization and reprocessing (EMDR) therapy, could be prepared with the “Sleeping Dogs” method to complete EMDR therapy. The second aim was to determine whether there was sufficient reduction in posttraumatic stress symptoms to enable positive placement decisions. Participants were 14 children, age 3–9 years (M = 5.1), refusing to participate in EMDR therapy. All were living in residential care (n = 12) or with foster families (n = 2) and were considered stuck cases because of their severe problems. With the treatment package of “Sleeping Dogs” plus EMDR therapy, all children completed EMDR therapy in an average of 7.57 sessions leading to the resolution of all identified traumatic memories. At posttest, the Trauma Symptom Checklist for Young Children showed a significant reduction of scores on the Intrusion and Depression subscales. Two thirds of the children (n = 8) who were in residential care at study onset were placed in foster families within 2 months after the last session, some even during treatment. This is the first study on the “Sleeping Dogs” method and even though the limited sample size and research design restricts generalization of results, the present findings suggest important directions for future study.",
+      "url": "https://openalex.org/W2766700288",
+      "_adapter": "openalex",
+      "authors": [
+        "Arianne Struik",
+        "Judith B. M. Ensink",
+        "Ramón Lindauer"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2017",
+      "doi": "10.1891/1933-3196.11.4.166",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "posttraumatic stress symptoms",
+        "residential care",
+        "foster care placement",
+        "trauma-focused psychotherapy",
+        "intrusive memories",
+        "depression",
+        "Posttraumatic Stress Disorder Research",
+        "Child Abuse and Trauma",
+        "Child Therapy and Development"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Application of EMDR Therapy for Borderline Personality Disorder",
+      "snippet": "There is a growing interest in the use of eye movement desensitization and reprocessing (EMDR) therapy beyond posttraumatic stress disorder (PTSD) where its application is well established. With strong scholarly consensus that early traumatic and adverse life experiences contribute to the development of borderline personality disorder (BPD), EMDR would appear to offer much to the treatment of persons with BPD. However, given the specific characteristics of these clients, the application of EMDR therapy to their treatment can be challenging and necessitates several minor adaptations of the stan",
+      "full_text": "There is a growing interest in the use of eye movement desensitization and reprocessing (EMDR) therapy beyond posttraumatic stress disorder (PTSD) where its application is well established. With strong scholarly consensus that early traumatic and adverse life experiences contribute to the development of borderline personality disorder (BPD), EMDR would appear to offer much to the treatment of persons with BPD. However, given the specific characteristics of these clients, the application of EMDR therapy to their treatment can be challenging and necessitates several minor adaptations of the standard EMDR procedures for PTSD. This article provides an orientation to principles and strategies for safely and effectively preparing clients with BPD for EMDR therapy and for accessing and reprocessing the traumatic origins of BPD. Clinical examples are provided throughout.",
+      "url": "https://openalex.org/W2332194741",
+      "_adapter": "openalex",
+      "authors": [
+        "Dolores Mosquera",
+        "Andrew M. Leeds",
+        "Anabel González"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2014",
+      "doi": "10.1891/1933-3196.8.2.74",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "borderline personality disorder",
+        "trauma",
+        "adverse childhood experiences",
+        "treatment adaptation",
+        "client preparation",
+        "Personality Disorders and Psychopathology",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "EMDR Therapy Overview",
+      "snippet": "This chapter summarizes the information covered in the most recent Eye movement desensitization and reprocessing (EMDR) therapy trainings, as well as Dr. Francine Shapiro’s primary text, to provide additional clarity to the newly trained clinician. It looks at different ways trauma can be conceptualized and includes a reintroduction to the Adaptive Information Processing model, the concept of the three-pronged approach, targets associated with EMDR therapy, and clinical guidelines pertinent to EMDR therapy. The chapter provides references to educational learning materials, research, other rele",
+      "full_text": "This chapter summarizes the information covered in the most recent Eye movement desensitization and reprocessing (EMDR) therapy trainings, as well as Dr. Francine Shapiro’s primary text, to provide additional clarity to the newly trained clinician. It looks at different ways trauma can be conceptualized and includes a reintroduction to the Adaptive Information Processing model, the concept of the three-pronged approach, targets associated with EMDR therapy, and clinical guidelines pertinent to EMDR therapy. The chapter provides references to educational learning materials, research, other relevant supplementary information, and key points that are important to remember during the EMDR therapy learning process. Although the EMDR therapy principles, protocols, and procedures have been simplified with tables and figures, it is not a mechanistic approach. EMDR therapy is a fluid process, and the results will vary from client to client. Formal training in EMDR therapy allows clinicians to initiate understanding its model, methodology, and mechanism.",
+      "url": "https://openalex.org/W4236018704",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Springer Publishing Company eBooks",
+      "publication_date": "2020",
+      "doi": "10.1891/9780826182494.0001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "trauma",
+        "adaptive information processing model",
+        "clinical guidelines",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "EMDR Therapy Overview",
+      "snippet": "In this chapter, an overview of EMDR therapy is presented in terms of Shapiro’s Adaptive Information Processing (AIP) model, the three-pronged approach (i.e., past, present, future), and the model, methodology, and mechanism of underlying this full-bodied psychotherapeutic approach. Additional information is provided on target possibilities, bilateral stimulation, useful metaphors, ancillary targets, eye movement desensitization (EMD) and other important considerations.",
+      "full_text": "In this chapter, an overview of EMDR therapy is presented in terms of Shapiro’s Adaptive Information Processing (AIP) model, the three-pronged approach (i.e., past, present, future), and the model, methodology, and mechanism of underlying this full-bodied psychotherapeutic approach. Additional information is provided on target possibilities, bilateral stimulation, useful metaphors, ancillary targets, eye movement desensitization (EMD) and other important considerations.",
+      "url": "https://openalex.org/W4404187985",
+      "_adapter": "openalex",
+      "authors": [],
+      "venue": "Springer Publishing Company eBooks",
+      "publication_date": "2024",
+      "doi": "10.1891/9780826183088.0001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "adaptive information processing model",
+        "bilateral stimulation",
+        "trauma treatment",
+        "therapeutic target",
+        "metaphor in psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) therapy as a treatment for depression",
+      "snippet": "This study examined the efficacy of EMDR therapy as a treatment for unipolar depression. Results provide preliminary evidence for the efficacy of EMDR therapy. Of the 12 participants that received 10 sessions of EMDR therapy, four met the criteria for “Recovered,” six “Improved” and two reported no change in severity of depressive symptoms. Results further indicated that participants who experienced decline in depressive symptoms within the first six sessions of treatment had a higher probability to be meet the criteria for “Recovered.” A small sample comparison between EMDR therapy (n = 4) an",
+      "full_text": "This study examined the efficacy of EMDR therapy as a treatment for unipolar depression. Results provide preliminary evidence for the efficacy of EMDR therapy. Of the 12 participants that received 10 sessions of EMDR therapy, four met the criteria for “Recovered,” six “Improved” and two reported no change in severity of depressive symptoms. Results further indicated that participants who experienced decline in depressive symptoms within the first six sessions of treatment had a higher probability to be meet the criteria for “Recovered.” A small sample comparison between EMDR therapy (n = 4) and CBT (n = 4) did not find any significant difference in terms of treatment outcome. In phase 2, participants in both groups either improved or recovered after 10 sessions of treatment. Sudden gains analysis indicated that 5 out of 12 EMDR therapy participants had sudden gains. Participants in sudden gains group were more likely to meet “Recovered” criteria than participants in no-gains group. Examination of attention bias found that depression was positively related to negative affect fixation duration and negatively related to positive affect fixation duration when only using female affect images. These findings support previous research that used attention bias to differentiate depressed and non-depressed persons. Clinical implication and further research are discussed.",
+      "url": "https://openalex.org/W2800330581",
+      "_adapter": "openalex",
+      "authors": [
+        "Tom Su"
+      ],
+      "venue": "K-State Research Exchange (Kansas State University)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "major depressive disorder",
+        "depression treatment efficacy",
+        "cognitive behavioral therapy comparison",
+        "sudden gains",
+        "attentional bias",
+        "negative affect",
+        "positive affect",
+        "Psychotherapy Techniques and Applications",
+        "Posttraumatic Stress Disorder Research",
+        "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do clients experience intensive EMDR for PTSD? A phenomenological analysis",
+      "snippet": "There is a dearth of qualitative research exploring the benefits and challenges of intensive Eye Movement Desensitisation and Reprocessing (EMDR) from the clients’ perspective. Currently, research into intensive EMDR, which involves multiple therapy sessions over consecutive days, is dominated by quantitative research seeking to explore its efficacy among different population. However, these studies indicate that intensive treatment for PTSD may offer an improved clients’ experience, faster reduction in symptoms, greater symptom reduction, and reduced dropout rates (Najavits, 2015). The aim of",
+      "full_text": "There is a dearth of qualitative research exploring the benefits and challenges of intensive Eye Movement Desensitisation and Reprocessing (EMDR) from the clients’ perspective. Currently, research into intensive EMDR, which involves multiple therapy sessions over consecutive days, is dominated by quantitative research seeking to explore its efficacy among different population. However, these studies indicate that intensive treatment for PTSD may offer an improved clients’ experience, faster reduction in symptoms, greater symptom reduction, and reduced dropout rates (Najavits, 2015). The aim of this study is to understand what might be lost and gained from intensive delivery of EMDR from the participants’ perspective, and to explore participants’ experiences whilst considering contextual factors such as culture, society, and environment. The study also aims to understand the impact of intensive EMDR on the participants’ sense of self. Interpretative phenomenological analysis (IPA) was used to analyse data generated from 10 individual interviews with participants who had experienced intensive EMDR treatment for PTSD. The participants were selected through purposeful sampling and data gathered from interviews conducted via video conferencing software. Two Personal Experiential Themes (PETs) were identified: (1) ‘The importance of psychological safety’ and (2) ‘The changing self’. The PET of the importance of psychological safety generated two emergent themes of ‘A protected space’ defined as a protected bubble segregated from participants’ usual lives, and ‘The importance of a continued connection’, a connection with a part of the process which felt safe and reassuring. The PET of ‘the changing self’ generated two emergent themes of a ‘Wow! moment’, a sudden and visceral moment of insight which was pleasing, and ‘Living the way I always wanted’ a sense of feeling and behaving in a way which is closer to the authentic self. Intensive EMDR can be experienced as safe, facilitating agency and engagement, and affecting a meaningful change, which was valued by participants. These findings concur with Shapiro's (2001) assertion that EMDR is a humanistic and integrative psychotherapy, and correspond with established humanistic theories such as Maslow's (1954) hierarchy of needs. Implications for practice are that intensive EMDR may offer a safe, efficient, and cost-effective approach to the treatment of PTSD.",
+      "url": "https://openalex.org/W7204325850",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah-Jane Butler"
+      ],
+      "venue": "UWE Research Repository (UWE Bristol)",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "customer experience",
+        "psychological safety",
+        "selfhood",
+        "humanistic psychotherapy",
+        "Maslow's hierarchy of needs",
+        "treatment discontinuation",
+        "psychotherapy engagement",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How Eye Movement Desensitization and Reprocessing (EMDR) Trained Therapists Stabilize Clients Prior to Reprocessing with EMDR Therapy",
+      "snippet": "Helping clients develop resources and stability required to tolerate reprocessing memories can be a considerable part of psychotherapy, particularly with clients who are suffering symptoms related to complex developmental trauma or cumulative multiple-event trauma. There is a paucity of research regarding how experienced EMDR Therapy practitioners experience helping their clients to develop resources required to tolerate reprocessing of trauma memories. This dissertation is an in-depth study of five participants, each a licensed mental health practitioner in the State of Washington, who are tr",
+      "full_text": "Helping clients develop resources and stability required to tolerate reprocessing memories can be a considerable part of psychotherapy, particularly with clients who are suffering symptoms related to complex developmental trauma or cumulative multiple-event trauma. There is a paucity of research regarding how experienced EMDR Therapy practitioners experience helping their clients to develop resources required to tolerate reprocessing of trauma memories. This dissertation is an in-depth study of five participants, each a licensed mental health practitioner in the State of Washington, who are trained in EMDR and experienced working with clients who are suffering symptoms of trauma. Each participant was interviewed and the interviews were analyzed using Interpretive Phenomenal Analysis. Four primary themes were identified: Therapist Experience, Trauma Conceptualization, Stabilization, and All these Tools. Each participant described their experience in the context of their own motivators, their own conceptualization of what their clients were experiencing, and their understandings of what worked in helping their clients to stabilize throughout the process of therapy. Participants acknowledged the significant role that EMDR Therapy training had in shaping both their understanding and treatment of trauma. They also described the complexity of working with traumatized clients and the importance of common factors, such as relationship, trust, and safety in their work. This dissertation is available in open access at AURA, http://aura.antioch.",
+      "url": "https://openalex.org/W2771482806",
+      "_adapter": "openalex",
+      "authors": [
+        "Edward H Brendler"
+      ],
+      "venue": "OhioLink ETD Center (Ohio Library and Information Network)",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "therapist experience",
+        "trauma stabilization",
+        "therapist training",
+        "therapeutic relationship",
+        "common factors in psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The effectiveness of EMDR therapy on clients with addictions",
+      "snippet": "This study was undertaken to determine how effective Eye Movement Desensitization and Reprocessing (EMDR) therapy is in helping clients to lessen or end their cycle of SUDs and behavioral addictions in the long term. Secondly, this study aimed to determine whether or not EMDR therapy increases a client's likelihood of relapse, and whether or not relapse affects the outcome of treatment. Furthermore, this study looked at whether or not clients need to have abstained from their addictive substance for an extended period of time in order for EMDR therapy to be successful in their addictions treat",
+      "full_text": "This study was undertaken to determine how effective Eye Movement Desensitization and Reprocessing (EMDR) therapy is in helping clients to lessen or end their cycle of SUDs and behavioral addictions in the long term. Secondly, this study aimed to determine whether or not EMDR therapy increases a client's likelihood of relapse, and whether or not relapse affects the outcome of treatment. Furthermore, this study looked at whether or not clients need to have abstained from their addictive substance for an extended period of time in order for EMDR therapy to be successful in their addictions treatment. The final question that this study intended to answer was whether or not there is a correlation between proposed key components of EMDR treatment and more positive treatment outcomes for people with addictions. Data was collected with a questionnaire designed on Survey Monkey. EMDR therapists registered with The EMDR International Association (EMDRIA) were emailed a link to the survey and asked to respond to the survey themselves (if they met the criteria for participation) and to pass the survey onto current or former clients and people they know who have received EMDR therapy. The survey was also passed on directly to people in my professional network of therapists. The major findings of the research were that EMDR therapy correlates with a significant reduction in research participants' felt degree of addiction to both substances and addictive behaviors. Moreover, these results were maintained over time. Cravings to engage in the said behavioral addiction or SUD most frequently decreased after EMDR therapy sessions. Relapse to alcohol or drug use that research subjects attributed to an EMDR session was rare. In addition, the data revealed that having abstained for periods of time prior to engaging in EMDR therapy does not correlate with more positive treatment outcomes",
+      "url": "https://openalex.org/W2462909124",
+      "_adapter": "openalex",
+      "authors": [
+        "Jennifer L Franklin"
+      ],
+      "venue": "Smith ScholarWorks (Smith College)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "substance use disorders",
+        "behavioral addiction",
+        "relapse",
+        "treatment outcomes",
+        "abstinence duration",
+        "craving",
+        "addiction treatment",
+        "Posttraumatic Stress Disorder Research",
+        "Substance Abuse Treatment and Outcomes",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Scientific Evaluation of EMDR Psychotherapy for the Treatment of Psychological Trauma Summary: Scientific evaluation of EMDR psychotherapy",
+      "snippet": "A recently described integrative psychotherapy, Eye Movement Desensitization and Reprocessing (EMDR), developed by F. Shapiro since 1989, has been confronted to the validation procedure used in pharmacological treatment (randomized control trials). This paper is a current review of the scientific validation steps of EMDR psychotherapy and its mechanisms of action. This EMDR therapy, focused on the resolutions of traumas, was started by treating patients with post-traumatic stress disorders (PTSD). The integrative EMDR protocol obtained the highest level of efficiency, for PTSD treatment. The e",
+      "full_text": "A recently described integrative psychotherapy, Eye Movement Desensitization and Reprocessing (EMDR), developed by F. Shapiro since 1989, has been confronted to the validation procedure used in pharmacological treatment (randomized control trials). This paper is a current review of the scientific validation steps of EMDR psychotherapy and its mechanisms of action. This EMDR therapy, focused on the resolutions of traumas, was started by treating patients with post-traumatic stress disorders (PTSD). The integrative EMDR protocol obtained the highest level of efficiency, for PTSD treatment. The efficiency of the protocol is now under study and scientific evaluation for troubles in which the trauma experiences are triggers or factors of maintenance of the troubles: anxiety, depression, phobia, sexual troubles, schizophrenia, etc. This new integrative psychotherapy follows the pathways and the timing observed for the evaluation and the validation of other therapies.",
+      "url": "https://openalex.org/W2940773123",
+      "_adapter": "openalex",
+      "authors": [
+        "F. Haour",
+        "Emmanuelle Dobbelaere",
+        "Camille Beaurepaire"
+      ],
+      "venue": "Journal of Neurology and Neuromedicine",
+      "publication_date": "2019",
+      "doi": "10.29245/2572.942x/2019/2.1234",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "psychological trauma",
+        "post-traumatic stress disorder",
+        "trauma-focused psychotherapy",
+        "mechanism of action",
+        "treatment efficacy",
+        "anxiety disorders",
+        "depression",
+        "phobia",
+        "schizophrenia",
+        "sexual dysfunction",
+        "integrative psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Interhemispheric Interaction and Saccadic Horizontal Eye MovementsImplications for Episodic Memory, EMDR, and PTSD",
+      "snippet": "The growing body of literature on the effects of bilateral saccadic eye movements, patterned after those employed in eye movement desensitization and reprocessing (EMDR), on memory is reviewed. Research indicates that engaging in bilateral saccadic eye movements prior to lab-based memory testing results in significant improvement in episodic memory across a wide range of memory tests. Other effects of these types of eye movements on hemispheric activation and emotional state are also discussed. The findings are interpreted within a framework suggesting that bilateral saccadic eye movements, su",
+      "full_text": "The growing body of literature on the effects of bilateral saccadic eye movements, patterned after those employed in eye movement desensitization and reprocessing (EMDR), on memory is reviewed. Research indicates that engaging in bilateral saccadic eye movements prior to lab-based memory testing results in significant improvement in episodic memory across a wide range of memory tests. Other effects of these types of eye movements on hemispheric activation and emotional state are also discussed. The findings are interpreted within a framework suggesting that bilateral saccadic eye movements, such as those employed in EMDR, increase interaction between the left and right cerebral hemispheres. This framework is also used to explain the effects of such eye movements on memory during EMDR treatment of posttraumatic stress disorder.",
+      "url": "https://openalex.org/W2011918894",
+      "_adapter": "openalex",
+      "authors": [
+        "Ruth E. Propper",
+        "Stephen D. Christman"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2008",
+      "doi": "10.1891/1933-3196.2.4.269",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "episodic memory",
+        "interhemispheric interaction",
+        "hemispheric activation",
+        "post-traumatic stress disorder",
+        "memory enhancement",
+        "emotional state",
+        "Memory Processes and Influences",
+        "Posttraumatic Stress Disorder Research",
+        "Hemispheric Asymmetry in Neuroscience"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trauma‐focused treatment of a client with Complex PTSD and comorbid pathology using EMDR therapy",
+      "snippet": "OBJECTIVE: Complex post-traumatic stress disorder (CPTSD) is a classification within the International Classification of Diseases, 11th Revision (ICD-11) that, besides the DSM-5 symptom clusters of post-post-traumatic stress disorder (PTSD), includes the presence of negative self-concept, difficulties in regulating emotions and relationship skills. The purpose of the present study was to provide guidance on how to deliver Eye Movement Desensitization and Reprocessing (EMDR) therapy in the context of CPTSD, based on current clinical knowledge and the latest scientific research findings. METHOD:",
+      "full_text": "OBJECTIVE: Complex post-traumatic stress disorder (CPTSD) is a classification within the International Classification of Diseases, 11th Revision (ICD-11) that, besides the DSM-5 symptom clusters of post-post-traumatic stress disorder (PTSD), includes the presence of negative self-concept, difficulties in regulating emotions and relationship skills. The purpose of the present study was to provide guidance on how to deliver Eye Movement Desensitization and Reprocessing (EMDR) therapy in the context of CPTSD, based on current clinical knowledge and the latest scientific research findings. METHOD: This paper describes the treatment of a 52-year-old woman with CPTSD and borderline personality disorder for which immediate trauma-focused EMDR therapy was used. RESULTS: First, a description of what EMDR therapy entails and some important treatment strategies that the therapist may employ to assist in trauma-focused treatment of clients with CPTSD using EMDR therapy are outlined. CONCLUSION: The treatment results are in line with mounting evidence supporting the notion that EMDR therapy is a safe and potentially effective treatment alternative for individuals with CPTSD or personality problems.",
+      "url": "https://openalex.org/W4365483739",
+      "_adapter": "openalex",
+      "authors": [
+        "Ad de Jongh",
+        "Laurian Hafkemeijer"
+      ],
+      "venue": "Journal of Clinical Psychology",
+      "publication_date": "2023",
+      "doi": "10.1002/jclp.23521",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "complex PTSD",
+        "EMDR",
+        "trauma-focused psychotherapy",
+        "borderline personality disorder",
+        "comorbid pathology",
+        "ICD-11",
+        "negative self-concept",
+        "emotion regulation",
+        "relationship skills",
+        "treatment options",
+        "Posttraumatic Stress Disorder Research",
+        "Personality Disorders and Psychopathology",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Psychological and Brain Connectivity Changes Following Trauma-Focused CBT and EMDR Treatment in Single-Episode PTSD Patients",
+      "snippet": "Among the different therapeutic alternatives for post-traumatic stress disorder (PTSD), Trauma-Focused Cognitive-Behavioral Therapy (TF-CBT) and Eye Movement Desensitization and Reprocessing (EMDR) Therapy have shown promising results in helping patients cope with PTSD symptoms. However, given the different theoretical and methodological substrate of TF-CBT and EMDR, a potentially different impact on the brain for the two interventions could be hypothesized, as well as an interaction between trauma-specific PTSD symptomatology and response to a given psychotherapy. In this study, we monitored ",
+      "full_text": "Among the different therapeutic alternatives for post-traumatic stress disorder (PTSD), Trauma-Focused Cognitive-Behavioral Therapy (TF-CBT) and Eye Movement Desensitization and Reprocessing (EMDR) Therapy have shown promising results in helping patients cope with PTSD symptoms. However, given the different theoretical and methodological substrate of TF-CBT and EMDR, a potentially different impact on the brain for the two interventions could be hypothesized, as well as an interaction between trauma-specific PTSD symptomatology and response to a given psychotherapy. In this study, we monitored psychological and spontaneous functional connectivity fMRI patterns in two groups of PTSD patients who suffered by the same traumatic event (i.e., natural disaster), before and after a cycle of psychotherapy sessions based on TF-CBT and EMDR. Thirty-seven (37) PTSD patients were enrolled from a larger sample of people exposed to a single, acute psychological stress (i.e., 2002 earthquake in San Giuliano di Puglia, Italy). Patients were randomly assigned to TF-CBT (n = 14) or EMDR (n = 17) psychotherapy. Clinical assessment was performed using the Clinician-Administered PTSD Scale (CAPS), the Davidson Trauma Scale (DTS) and the Work and Social Adjustment Scale (WSAS), both at baseline and after treatment. All patients underwent a fMRI data acquisition session before and after treatment, aimed at characterizing their functional connectivity (FC) profile at rest, as well as potential connectivity changes associated with the clinical impact of psychotherapy. Both EMDR and TF-CBT induced statistically significant changes in clinical scores, with no difference in the clinical impact of the two treatments. Specific changes in FC correlated with the improvement at the different clinical scores, and differently for EMDR and TF-CBT. However, a similarity in the connectivity changes associated with changes in CAPS in both groups was also observed. Specifically, changes at CAPS in the entire sample correlated with an (i) increase in connectivity between the bilateral superior medial frontal gyrus and right temporal pole, and a (ii) decrease in connectivity between left cuneus and left temporal pole. Results point to a similar, beneficial psychological impact of EMDR and TF-CBT for treatment of natural-disaster PTSD patients. Neuroimaging data suggest a similar neurophysiological substrate for clinical improvement following EMDR and TF-CBT, involving changes affecting bilateral temporal pole connectivity.",
+      "url": "https://openalex.org/W2917364645",
+      "_adapter": "openalex",
+      "authors": [
+        "Emiliano Santarnecchi",
+        "Letizia Bossini",
+        "Giampaolo Vatti",
+        "Andrea M. Fagiolini",
+        "Patrizia La Porta",
+        "Giorgio Di Lorenzo",
+        "Alberto Siracusano",
+        "Símone Rossi",
+        "Alessandro Rossi"
+      ],
+      "venue": "Frontiers in Psychology",
+      "publication_date": "2019",
+      "doi": "10.3389/fpsyg.2019.00129",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "post-traumatic stress disorder",
+        "trauma-focused cognitive behavioral therapy",
+        "EMDR",
+        "functional connectivity",
+        "temporal pole",
+        "cuneus",
+        "treatment response",
+        "Posttraumatic Stress Disorder Research",
+        "Traumatic Brain Injury Research",
+        "Functional Brain Connectivity Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Psychotherapies for PTSD: what do they have in common?",
+      "snippet": "Over the past three decades, research and clinical practice related to the field of traumatic stress have developed tremendously. In parallel with the steady accumulation of basic knowledge, therapeutic approaches have been developed to treat people suffering from posttraumatic stress disorder (PTSD) and other trauma-related psychological problems. Today, a number of evidence-based treatments are available. They differ in various ways; however, they also have a number of commonalities. Given this situation, clinicians may wonder which treatment program to use, or more specifically, which treat",
+      "full_text": "Over the past three decades, research and clinical practice related to the field of traumatic stress have developed tremendously. In parallel with the steady accumulation of basic knowledge, therapeutic approaches have been developed to treat people suffering from posttraumatic stress disorder (PTSD) and other trauma-related psychological problems. Today, a number of evidence-based treatments are available. They differ in various ways; however, they also have a number of commonalities. Given this situation, clinicians may wonder which treatment program to use, or more specifically, which treatment components are critical for a successful therapy. In this article, seven pioneers who have developed empirically supported psychotherapies for trauma-related disorders were asked to compose an essay of three parts: first, to provide a brief summary of the treatment they have developed; second, to identify three key interventions that are common and critical in treating PTSD; and third, to suggest important topics and future directions for research. The paper ends with a summary highlighting the identified commonalities (psychoeducation; emotion regulation and coping skills; imaginal exposure; cognitive processing, restructuring, and/or meaning making; emotions; and memory processes), pointing to future directions such as trying to better understand the underlying mechanisms of action, and developing treatments that are tailored to the needs of different patient groups.",
+      "url": "https://openalex.org/W1755198206",
+      "_adapter": "openalex",
+      "authors": [
+        "Ulrich Schnyder",
+        "Anke Ehlers",
+        "Thomas R. Elbert",
+        "Edna B. Foa",
+        "Berthold P. R. Gersons",
+        "Patricia A. Resick",
+        "Francine Shapiro",
+        "Marylène Cloître"
+      ],
+      "venue": "European Journal of Psychotraumatology",
+      "publication_date": "2015",
+      "doi": "10.3402/ejpt.v6.28186",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "post-traumatic stress disorder",
+        "trauma-focused psychotherapy",
+        "empirically supported treatments",
+        "psychoeducation",
+        "emotion regulation",
+        "coping strategies",
+        "imaginal exposure",
+        "cognitive processes",
+        "meaning-making",
+        "memory processes",
+        "mechanism of action",
+        "treatment tailoring",
+        "trauma-related disorders",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eye Movements Matter, But Why? Psychophysiological Correlates of EMDR Therapy to Treat Trauma in Timor-Leste",
+      "snippet": "This preliminary study examined the physiological correlates of eye movement desensitization and reprocessing (EMDR) therapy when effectively used to treat trauma symptoms in a postconflict, developing nation, Timor-Leste. Participants were 20 Timorese adults with posttraumatic stress disorder (PTSD) symptoms treated with EMDR therapy. PTSD, depression, and anxiety decreased significantly after an average of 4.15 (SD = 2.06) sessions. Continuous measures of heart rate, skin conductance, and respiration were collected during the first and last desensitization sessions. Physiological activity de",
+      "full_text": "This preliminary study examined the physiological correlates of eye movement desensitization and reprocessing (EMDR) therapy when effectively used to treat trauma symptoms in a postconflict, developing nation, Timor-Leste. Participants were 20 Timorese adults with posttraumatic stress disorder (PTSD) symptoms treated with EMDR therapy. PTSD, depression, and anxiety decreased significantly after an average of 4.15 (SD = 2.06) sessions. Continuous measures of heart rate, skin conductance, and respiration were collected during the first and last desensitization sessions. Physiological activity decreased in EMDR desensitization sessions, and eye movement sets were associated with an immediate significant decrease in heart rate and an increase in skin conductance, consistent with an orienting response. This response habituated within and across eye movement sets. These findings suggest that effective EMDR therapy is associated with de-arousal within sessions and that eye movement sets are associated with distinct physiological changes that may aid memory processing. The findings offer insight into the working mechanisms of EMDR when used to treat PTSD symptoms in a real-world, cross-cultural, postwar/conflict setting.",
+      "url": "https://openalex.org/W2344183743",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah J. Schubert",
+        "Christopher William Lee",
+        "Peter D. Drummond"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2016",
+      "doi": "10.1891/1933-3196.10.2.70",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "trauma treatment",
+        "heart rate",
+        "skin conductance",
+        "respiration",
+        "orienting response",
+        "habituation",
+        "memory processes",
+        "Timor-Leste",
+        "cross-cultural psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neurocognitive functioning over the course of trauma‐focused psychotherapy for PTSD: Changes in verbal memory and executive functioning",
+      "snippet": "OBJECTIVES: Individuals with post-traumatic stress disorder (PTSD) have neurocognitive deficits in verbal memory and executive functioning. In this study, we examined whether memory and executive functioning changed over the course of treatment and which clinical variables were associated with change. DESIGN: Neuropsychological assessments were administered at baseline and endpoint of a randomized controlled trial as secondary outcome. METHODS: Trauma survivors (n = 88) diagnosed with PTSD received trauma-focused psychotherapy within a 17-week randomized controlled trial. Neuropsychological te",
+      "full_text": "OBJECTIVES: Individuals with post-traumatic stress disorder (PTSD) have neurocognitive deficits in verbal memory and executive functioning. In this study, we examined whether memory and executive functioning changed over the course of treatment and which clinical variables were associated with change. DESIGN: Neuropsychological assessments were administered at baseline and endpoint of a randomized controlled trial as secondary outcome. METHODS: Trauma survivors (n = 88) diagnosed with PTSD received trauma-focused psychotherapy within a 17-week randomized controlled trial. Neuropsychological tests were the California Verbal Learning Test, Rivermead Behavioural Memory Test, Stroop Color Word Test, and Trail Making Test. RESULTS: Significant, small- to medium-sized improvements in verbal memory, information processing speed, and executive functioning were found after trauma-focused psychotherapy (Cohen's d 0.16-0.68). Greater PTSD symptom decrease was significantly related to better post-treatment neurocognitive performance (all p < .005). Patients with comorbid depression improved more than patients with PTSD alone on interference tasks (p < .01). No differences emerged between treatment conditions and between patients on serotonergic antidepressants and those who were not. CONCLUSIONS: This study suggests that neurocognitive deficits in PTSD can improve over the course of trauma-focused psychotherapy and are therefore at least partly reversible. Improvements over treatment are in line with previous neuropsychological and neuroimaging studies and effect sizes exceed those of practice effects. Future research should determine whether these changes translate into improved functioning in the daily lives of the patients. PRACTITIONER POINTS: Patients with PTSD have difficulties performing verbal memory tasks (e.g., remembering a grocery list, recall of a story) and executive functioning tasks (e.g., shifting attention between two tasks, ignoring irrelevant information to complete a task). Verbal memory, information processing speed, and executive functioning significantly improved in patients with post-traumatic stress disorder over the course of trauma-focused psychotherapy. Improvements were equal in size for two different trauma-focused psychotherapies (Eye movement desensitization and reprocessing therapy and brief eclectic psychotherapy for PTSD). Medium-sized effects were found for recall of a story, whereas effects in other aspects of verbal memory, information processing speed, and executive functioning were small-sized. No causal attributions can be made because we could not include a control group without treatment for ethical reasons. Findings may be more reflective of patients who completed treatment than patients who prematurely dropped out as completers were overrepresented in our sample.",
+      "url": "https://openalex.org/W2799751912",
+      "_adapter": "openalex",
+      "authors": [
+        "Mirjam J. Nijdam",
+        "Irene J. M. Martens",
+        "Johannes B. Reitsma",
+        "Berthold P. R. Gersons",
+        "Miranda Olff"
+      ],
+      "venue": "British Journal of Clinical Psychology",
+      "publication_date": "2018",
+      "doi": "10.1111/bjc.12183",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "post-traumatic stress disorder",
+        "trauma-focused psychotherapy",
+        "verbal memory",
+        "executive function",
+        "processing speed",
+        "neurocognitive impairment",
+        "EMDR",
+        "comorbid depression",
+        "serotonergic antidepressants",
+        "treatment response",
+        "Posttraumatic Stress Disorder Research",
+        "Traumatic Brain Injury Research",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The impact of eye movements and tones on disturbing memories involving PTSD and other mental disorders",
+      "snippet": "The impact of eye movements and tones on disturbing memories involving PTSD and other mental disorders",
+      "full_text": null,
+      "url": "https://openalex.org/W2124813863",
+      "_adapter": "openalex",
+      "authors": [
+        "Ad de Jongh",
+        "Robert Ernst",
+        "Lisa Marques",
+        "Hellen K. Hornsveld"
+      ],
+      "venue": "Journal of Behavior Therapy and Experimental Psychiatry",
+      "publication_date": "2013",
+      "doi": "10.1016/j.jbtep.2013.07.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "eye movements",
+        "EMDR",
+        "post-traumatic stress disorder",
+        "working memory",
+        "memory reconsolidation",
+        "tone",
+        "memory retrieval",
+        "mental illness",
+        "Posttraumatic Stress Disorder Research",
+        "Memory Processes and Influences",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The effect of twice-weekly versus once-weekly sessions of either imagery rescripting or eye movement desensitization and reprocessing for adults with PTSD from childhood trauma (IREM-Freq): a study protocol for an international randomized clinical trial.",
+      "snippet": "Trauma-focused treatments for posttraumatic stress disorder (PTSD) are commonly delivered either once or twice a week. Initial evidence suggests that session frequency affects treatment response, but very few trials have investigated the effect of session frequency. The present study's aim is to compare treatment outcomes of twice-weekly versus once-weekly sessions of two treatments for PTSD related to childhood trauma, imagery rescripting (ImRs) and eye movement desensitization and reprocessing (EMDR). We hypothesize that both treatments will be more effective when delivered twice than once a",
+      "full_text": "Trauma-focused treatments for posttraumatic stress disorder (PTSD) are commonly delivered either once or twice a week. Initial evidence suggests that session frequency affects treatment response, but very few trials have investigated the effect of session frequency. The present study's aim is to compare treatment outcomes of twice-weekly versus once-weekly sessions of two treatments for PTSD related to childhood trauma, imagery rescripting (ImRs) and eye movement desensitization and reprocessing (EMDR). We hypothesize that both treatments will be more effective when delivered twice than once a week. How session frequency impacts treatment response, whether treatment type moderates the frequency effect, and which treatment type and frequency works best for whom will also be investigated. The IREM-Freq trial is an international multicenter randomized clinical trial conducted in mental healthcare centers across Australia, Germany, and the Netherlands. We aim to recruit 220 participants, who will be randomized to one of four conditions: (1) EMDR once a week, (2) EMDR twice a week, (3) ImRs once a week, or (4) ImRs twice a week. Treatment consists of 12 sessions. Data are collected at baseline until one-year follow-up. The primary outcome measure is clinician-rated PTSD symptom severity. Secondary outcome measures include self-reported PTSD symptom severity, complex PTSD symptoms, trauma-related cognitions and emotions, depressive symptoms, dissociation, quality of life, and functioning. Process measures include memory, learning, therapeutic alliance, motivation, reluctance, and avoidance. Additional investigations will focus on predictors of treatment outcome and PTSD severity, change mechanisms of EMDR and ImRs, the role of emotions, cognitions, and memory, the optimization of treatment selection, learned helplessness, perspectives of patients and therapists, the network structure of PTSD symptoms, and sudden treatment gains. This study will extend our knowledge on trauma-focused treatments for PTSD related to childhood trauma and, more specifically, the importance of session frequency. More insight into the optimal session frequency could lead to improved treatment outcomes and less dropout, and in turn, to a reduction of healthcare costs. Moreover, the additional investigations will broaden our understanding of how the treatments work and variables that affect treatment outcome. Netherlands Trial Register NL6965, registered 25/04/2018. © 2021. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34838102/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wibbelink, Carlijn J M",
+        "Lee, Christopher W",
+        "Bachrach, Nathan",
+        "Dominguez, Sarah K",
+        "Ehring, Thomas",
+        "van Es, Saskia M",
+        "Fassbinder, Eva",
+        "Köhne, Sandra",
+        "Mascini, Magda",
+        "Meewisse, Marie-Louise",
+        "Menninga, Simone",
+        "Morina, Nexhmedin",
+        "Rameckers, Sophie A",
+        "Thomaes, Kathleen",
+        "Walton, Carla J",
+        "Wigard, Ingrid G",
+        "Arntz, Arnoud"
+      ],
+      "venue": "Trials",
+      "publication_date": "2021-Nov",
+      "doi": "10.1186/s13063-021-05712-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "34838102",
+      "publication_types": [
+        "Clinical Trial Protocol",
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Eye Movement Desensitization Reprocessing",
+        "Eye Movements",
+        "Humans",
+        "Imagery, Psychotherapy",
+        "Multicenter Studies as Topic",
+        "Quality of Life",
+        "Randomized Controlled Trials as Topic",
+        "Stress Disorders, Post-Traumatic",
+        "Treatment Outcome"
+      ],
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A qualitative study of therapists' use of empirically supported techniques for PTSD.",
+      "snippet": "<h4>Introduction</h4>Understanding how practicing therapists implement and perceive exposure techniques, as well as other empirically supported treatment components for posttraumatic stress disorder (PTSD), such as those found in cognitive-behavioral therapy (CBT) and eye movement desensitization and reprocessing (EMDR), is essential for improving the delivery of effective interventions. This study aims to contribute to that effort by exploring the experiences and attitudes of therapists who treat PTSD in clinical practice.<h4>Methods</h4>As part of a broader mixed-methods inquiry, in-depth in",
+      "full_text": "<h4>Introduction</h4>Understanding how practicing therapists implement and perceive exposure techniques, as well as other empirically supported treatment components for posttraumatic stress disorder (PTSD), such as those found in cognitive-behavioral therapy (CBT) and eye movement desensitization and reprocessing (EMDR), is essential for improving the delivery of effective interventions. This study aims to contribute to that effort by exploring the experiences and attitudes of therapists who treat PTSD in clinical practice.<h4>Methods</h4>As part of a broader mixed-methods inquiry, in-depth interviews were conducted.<h4>Results</h4>Findings aligned with several <i>a priori</i> themes, while additional themes also emerged from the data. The findings suggest that therapists often employ a client-centered integration of CBT and EMDR techniques. There was also a noted reluctance to use exposure sessions in CBT for PTSD, particularly when therapists interpreted exposure primarily as <i>in vivo</i> exposure. While many interviewees equated exposure techniques with <i>in vivo</i> sessions, some viewed EMDR as a form of imaginal exposure.<h4>Discussion</h4>These findings contribute to the growing body of qualitative research on therapist-related factors that influence the implementation of effective PTSD interventions. Additional themes are discussed, along with implications for improving intervention delivery and directions for future research.",
+      "url": "https://doi.org/10.3389/fpsyg.2025.1542478",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Neill E",
+        "Zarling A",
+        "Weems CF"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-08-01",
+      "doi": "10.3389/fpsyg.2025.1542478",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40823431",
+      "subject_terms": [
+        "Traumatic",
+        "Qualitative",
+        "Cbt",
+        "Ptsd",
+        "Therapist",
+        "Emdr"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do I manage functional visual loss.",
+      "snippet": "Functional visual loss is a subtype of functional neurological disorder (FND) and is a common cause of visual impairment seen in both general and neuro-ophthalmological practice. Ophthalmologists can generally diagnose functional visual loss reasonably confidently but often find it harder to know what to say to the patient, how to approach, or even whether to attempt, treatment. There is little evidence-based treatment despite studies showing up to 60% of adults having impactful symptoms on long-term follow-up. The last 20 years has seen large changes in how we understand, approach, and manage",
+      "full_text": "Functional visual loss is a subtype of functional neurological disorder (FND) and is a common cause of visual impairment seen in both general and neuro-ophthalmological practice. Ophthalmologists can generally diagnose functional visual loss reasonably confidently but often find it harder to know what to say to the patient, how to approach, or even whether to attempt, treatment. There is little evidence-based treatment despite studies showing up to 60% of adults having impactful symptoms on long-term follow-up. The last 20 years has seen large changes in how we understand, approach, and manage FND more widely. In this article, we set out our practical approach to managing functional visual loss which includes : 1) Make a positive diagnosis based on investigations that demonstrate normal vision in the presence of subjectively impaired vision, not just because tests or ocular exam is normal; 2) Explain and label the condition with an emphasis on these positive diagnostic features, not reassurance; 3) Consider eye or brain comorbidities such as migraine, idiopathic intracranial hypertension or amblyopia; 4) Consider working with an orthoptist using diagnostic tests in a positive way to highlight the possibility of better vision; 5) Develop simple treatment strategies for photophobia; 6) Consider psychological factors and comorbidity as part of assessment and therapy, but keep a broader view of aetiology and don't use this to make a diagnosis; 7) Other treatment modalities including hypnotherapy, transcranial magnetic stimulation and more advanced forms of visual feedback are promising candidates for functional visual loss treatment in the future.",
+      "url": "https://doi.org/10.1038/s41433-024-03126-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Ramsay N",
+        "McKee J",
+        "Al-Ani G",
+        "Stone J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-05-22",
+      "doi": "10.1038/s41433-024-03126-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "38778139",
+      "subject_terms": [
+        "Humans",
+        "Vision Disorders",
+        "Visual Acuity"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A FLASH OF HOPE: Eye Movement Desensitization and Reprocessing (EMDR) Therapy.",
+      "snippet": "DEPARTMENT EDITORS Julie P. Gentile, MD Professor and Chair, Department of Psychiatry, Wright State University, Boonshoft School of Medicine, Dayton, Ohio Allison E. Cowan, MD Associate Professor, Department of Psychiatry, Wright State University, Boonshoft School of Medicine, Dayton, Ohio EDITORS' NOTE The patient cases presented in Psychotherapy Rounds are composite cases written to illustrate certain diagnostic characteristics and to instruct on treatment techniques. The composite cases are not real patients in treatment. Any resemblance to a real patient is purely coincidental. ABSTRACT Ey",
+      "full_text": "DEPARTMENT EDITORS Julie P. Gentile, MD Professor and Chair, Department of Psychiatry, Wright State University, Boonshoft School of Medicine, Dayton, Ohio Allison E. Cowan, MD Associate Professor, Department of Psychiatry, Wright State University, Boonshoft School of Medicine, Dayton, Ohio EDITORS' NOTE The patient cases presented in Psychotherapy Rounds are composite cases written to illustrate certain diagnostic characteristics and to instruct on treatment techniques. The composite cases are not real patients in treatment. Any resemblance to a real patient is purely coincidental. ABSTRACT Eye movement desensitization and reprocessing (EMDR) is a specific treatment modality that utilizes bilateral stimulation to help individuals who have experienced trauma. This stimulation can occur in a variety of forms, including left-right eye movements, tapping on the knees, headphones, or handheld buzzers, known as tappers. This type of psychotherapy allows the individuals to redefine their self-assessment and responses to a given traumatic event in eight defined steps. While EMDR is relatively new type of psychotherapy, existing literature has demonstrated positive results using this form of therapy when treating patients with post-traumatic stress disorder (PTSD) by utilizing eye movements to detract from negative conceptualizations as a response to a specific trigger, while reaffirming positive self-assessments. Research indicates that EMDR could be a promising treatment for mental health issues other than PTSD, including bipolar disorder, substance use disorders, and depressive disorders. In this article, the eight fundamental processes of EMDR are illustrated through a composite case vignette and examined alongside relevant research regarding its efficacy in treating PTSD.",
+      "url": "https://europepmc.org/article/PMC/7839656",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Gainer D",
+        "Alam S",
+        "Alam H",
+        "Redding H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2020-07-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "33520399",
+      "subject_terms": [
+        "Trauma",
+        "Post-traumatic Stress Disorder",
+        "Eye Movement Desensitization And Reprocessing",
+        "psychotherapy",
+        "Emdr"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Uses of Energy Psychology Following Catastrophic Events.",
+      "snippet": "Energy psychology, as most widely practiced, integrates the manual stimulation of acupuncture points with imaginal exposure, cognitive restructuring, and other evidence-based psychotherapeutic procedures. Efficacy for energy psychology protocols has been established in more than 120 clinical trials, with meta-analyses showing strong effect sizes for PTSD, anxiety, and depression. The approach has been applied in the wake of natural and human-made disasters in more than 30 countries. Four tiers of energy psychology interventions following the establishment of safety, trust, and rapport are desc",
+      "full_text": "Energy psychology, as most widely practiced, integrates the manual stimulation of acupuncture points with imaginal exposure, cognitive restructuring, and other evidence-based psychotherapeutic procedures. Efficacy for energy psychology protocols has been established in more than 120 clinical trials, with meta-analyses showing strong effect sizes for PTSD, anxiety, and depression. The approach has been applied in the wake of natural and human-made disasters in more than 30 countries. Four tiers of energy psychology interventions following the establishment of safety, trust, and rapport are described, including (1) immediate relief/stabilization, (2) reducing limbic arousal to trauma-based triggers, (3) overcoming complex psychological difficulties, and (4) promoting optimal functioning. The first tier is most pertinent in psychological first aid immediately following a disaster, with the subsequent tiers progressively being introduced over time with complex stress reactions and chronic disorders. Advantages of adding the stimulation of acupuncture points to a conventional exposure approach are identified, and challenges around cultural sensitivities and unintended effects are discussed. After establishing a framework for introducing energy psychology in disaster relief efforts, reports from a sampling of settings are presented, based on interviews with this paper's author. These include accounts of relief work with survivors of mass shootings, genocide, ethnic warfare, earthquakes, hurricanes, tornadoes, floods, wildfires, and the COVID-19 pandemic. Hundreds of other reports from the field show a pattern of strong outcomes following the use of energy psychology in the days or weeks after a disaster and in the subsequent treatment of trauma-based psychological problems. Many of these accounts corroborate one another in terms of rapid relief and long-term benefits. Finally, examples of more efficient delivery methods utilizing large groups, lay counselors, digital technology, and cultivating community resilience are presented.",
+      "url": "https://doi.org/10.3389/fpsyg.2022.856209",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Feinstein D"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-04-25",
+      "doi": "10.3389/fpsyg.2022.856209",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "35548526",
+      "subject_terms": [
+        "Acupuncture",
+        "Disasters",
+        "Acupressure",
+        "Energy Psychology",
+        "Emotional Freedom Techniques",
+        "Catastrophic Events",
+        "Thought Field Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Tell me all about it: Narrated memories are less emotional than imagined memories.",
+      "snippet": "People often re-live memories by talking about them. Verbal thinking is usually less emotive than imagery-based thinking but it is not known if this finding generalises to recollection. We tested if narrating memories aloud reduces their affective charge compared with recollecting them using imagery. Participants were randomised to two conditions: imagery (recalling the memory silently as vividly as possible) or narration (describing the memory out loud as clearly as possible). After practicing with a neutral topic, they recalled three aversive (Experiments 1 and 2) or three happy (Experiment ",
+      "full_text": "People often re-live memories by talking about them. Verbal thinking is usually less emotive than imagery-based thinking but it is not known if this finding generalises to recollection. We tested if narrating memories aloud reduces their affective charge compared with recollecting them using imagery. Participants were randomised to two conditions: imagery (recalling the memory silently as vividly as possible) or narration (describing the memory out loud as clearly as possible). After practicing with a neutral topic, they recalled three aversive (Experiments 1 and 2) or three happy (Experiment 3) memories using narration or imagery, and rated emotionality of the memory after each recall. Before and after the procedure, they completed the PANAS to measure effects on mood. Experiments 2 and 3 included a 24 h follow-up. Emotionality was consistently lower following narrated recollection than imaginal recollection: narrated <i>M</i> = 5.3, <i>SD</i> = 2.5; imaginal <i>M</i> = 7.2, <i>SD</i> = 2.0; effect size (difference in mean values divided by overall <i>SD</i>) = 0.78. Negative affect increased after recollection of aversive memories and positive affect decreased, but there were no effects of condition upon mood. Recalling a positive memory had no effect on mood. Follow-up data showed no lasting effects of recall mode on availability of memories or mood. We conclude that narration of emotional autobiographical memories reduces the emotionality of the recollection, but does not differentially change mood compared with image-based recall.",
+      "url": "https://doi.org/10.1177/17470218221126720",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Andrade J",
+        "IJdema T",
+        "Vadasz N",
+        "May J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-10-07",
+      "doi": "10.1177/17470218221126720",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "36083023",
+      "subject_terms": [
+        "emotion",
+        "Mental Imagery",
+        "Autobiographical Memory",
+        "Talking Therapies",
+        "Humans",
+        "Emotions",
+        "Affect",
+        "Cognition",
+        "Mental Recall",
+        "Memory, Episodic"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Experiences of healthcare and administrative staff working with asylum seekers in the current polycrisis context: a qualitative study.",
+      "snippet": "<h4>Background</h4>Healthcare and administrative staff working with asylum seekers are at risk of burnout, compassion fatigue and vicarious traumatization. Moreover, they face a series of crises, with the refugee crisis in 2015-2016, the Covid-19 pandemic, the war in Ukraine and climate change, complexifying their daily practice and increasing the number of asylum seekers. Despite this alarming context, scarce research has explored the personal experiences of healthcare and administrative staff working with asylum seekers. In response, this qualitative study aimed to explore their work-related",
+      "full_text": "<h4>Background</h4>Healthcare and administrative staff working with asylum seekers are at risk of burnout, compassion fatigue and vicarious traumatization. Moreover, they face a series of crises, with the refugee crisis in 2015-2016, the Covid-19 pandemic, the war in Ukraine and climate change, complexifying their daily practice and increasing the number of asylum seekers. Despite this alarming context, scarce research has explored the personal experiences of healthcare and administrative staff working with asylum seekers. In response, this qualitative study aimed to explore their work-related experiences, resources and needs in the current polycrisis context in Switzerland.<h4>Methods</h4>Participants (N = 24) were part of the front-line care team working with asylum seekers in the Canton of Vaud (Switzerland). The sample included nurses, administrative staff, physicians and psychologists. They participated in semi-structured interviews exploring the personal experiences of their work, difficulties and challenges encountered and their resources and needs. Inductive content analysis was used to organize data and identify themes.<h4>Results</h4>Main findings highlighted a significant emotional burden for staff related to their patients' migratory journey and experiences in the asylum system. Next, participants expressed various challenges associated with their work, such as heavy workload, lack of partners in the healthcare network, communication barriers and the polycrisis context. Further, findings documented that participants' strong intrinsic motivation and personal and institutional resources support them in overcoming these difficulties. Finally, participants made some suggestions for the improvement of their working environment, including promotion of exchange between colleagues, collaboration with partners and hiring additional staff.<h4>Conclusions</h4>Healthcare and administrative staff working with asylum seekers are exposed to multiple challenges and emotional difficulties linked to their patients' experiences. Findings suggest the need to address the well-being of this population by developing measures to enhance support for them at individual and structural levels, particularly within the current polycrisis context.",
+      "url": "https://doi.org/10.1186/s12913-025-12758-x",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Grosjean L",
+        "Sancosme Y",
+        "Morisod K",
+        "François A",
+        "Caitlin R",
+        "Jachmann A",
+        "Grazioli VS",
+        "Bodenmann P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-04-30",
+      "doi": "10.1186/s12913-025-12758-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40307844",
+      "subject_terms": [
+        "Experiences",
+        "Qualitative Study",
+        "Asylum Seekers",
+        "Healthcare Staff",
+        "Administrative Staff",
+        "Polycrisis",
+        "Humans",
+        "Attitude of Health Personnel",
+        "Burnout, Professional",
+        "Qualitative Research",
+        "Adult",
+        "Middle Aged",
+        "Health Personnel",
+        "Refugees",
+        "Switzerland",
+        "Female"
+      ],
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "snippet": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s11606-025-09516-4",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-10-01",
+      "doi": "10.1007/s11606-025-09516-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "40676363",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Recognition of the neurobiological insults imposed by complex trauma and the implications for psychotherapeutic interventions.",
+      "snippet": "Considerable research has been conducted on particular approaches to the psychotherapy of post-traumatic stress disorder (PTSD). However, the evidence indicates that modalities tested in randomised controlled trials (RCTs) are far from 100% applicable and effective and the RCT model itself is inadequate for evaluating treatments of conditions with complex presentations and frequently multiple comorbidities. Evidence at levels 2 and 3 cannot be ignored. Expert-led interventions consistent with the emerging understanding of affective neuroscience are needed and not the unthinking application of ",
+      "full_text": "Considerable research has been conducted on particular approaches to the psychotherapy of post-traumatic stress disorder (PTSD). However, the evidence indicates that modalities tested in randomised controlled trials (RCTs) are far from 100% applicable and effective and the RCT model itself is inadequate for evaluating treatments of conditions with complex presentations and frequently multiple comorbidities. Evidence at levels 2 and 3 cannot be ignored. Expert-led interventions consistent with the emerging understanding of affective neuroscience are needed and not the unthinking application of a dominant therapeutic paradigm with evidence for PTSD but not complex PTSD. The over-optimistic claims for the effectiveness of cognitive-behavioural therapy (CBT) and misrepresentation of other approaches do not best serve a group of patients greatly in need of help; excluding individuals with such disorders as untreatable or treatment-resistant when viable alternatives exist is not acceptable.",
+      "url": "https://doi.org/10.1192/pb.bp.114.047134",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Corrigan FM",
+        "Hull AM"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2015-04-01",
+      "doi": "10.1192/pb.bp.114.047134",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "26191438",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Cases Illustrating EMDR Treatment of PTSD",
+      "snippet": "Cases Illustrating EMDR Treatment of PTSD",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826131171.0012",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "A Guide to the Standard EMDR Therapy Protocols for Clinicians, Supervisors, and Consultants",
+      "publication_date": "2018",
+      "doi": "10.1891/9780826131171.0012",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "EMDR as therapy for conditions other than PTSD: a systematic review.",
+      "snippet": "<p>Eye Movement Desensitization and Reprocessing (EMDR) is a treatment for post-traumatic stressdisorder (PTSD). The technique is known to stimulate the capacity to reprocess maladaptive memoriesthat are thought to be central to this pathology. Here we investigate if EMDR therapy can be used in otherconditions than PTSD. We conducted a systematic literature search on PubMed, ScienceDirect, Scopus, and Web of Science. Wesearched for published empirical findings on EMDR, excluding those centred on trauma and PTSD,published up to 2020. The results were classified by psychiatric categories.   Nine",
+      "full_text": "<p>Eye Movement Desensitization and Reprocessing (EMDR) is a treatment for post-traumatic stressdisorder (PTSD). The technique is known to stimulate the capacity to reprocess maladaptive memoriesthat are thought to be central to this pathology. Here we investigate if EMDR therapy can be used in otherconditions than PTSD. We conducted a systematic literature search on PubMed, ScienceDirect, Scopus, and Web of Science. Wesearched for published empirical findings on EMDR, excluding those centred on trauma and PTSD,published up to 2020. The results were classified by psychiatric categories.   Ninety articles met our research criteria. A positive effect was reported in addictions, somatoformdisorders, sexual dysfunction, eating disorder, disorders of adult personality, mood disorders, reaction tosevere stress, anxiety disorders, performance anxiety, Obsessive-Compulsive Disorder (OCD), pain,neurodegenerative disorders, paedopsychiatry and sleep. The evidence was more consistent in pain, OCD,mood disorders, and reaction to severe stress.EMDR’s efficiency across numerous pathological situations, highlighted the central role of affectivememory in several psychiatric and non-psychiatric conditions. Furthermore, EMDR seems to besuccessful in usually uncooperative (e.g. Dementia) or unproductive cases (e.g. aphasia). Moreover, insome severe medical situations were psychologic distress was an obstacle, EMDR allowed thecontinuation of treatment-as-usual. Our review suggests that it is a safe and economical therapeuticoption, and its effect in non-pathological situations opens new avenues for translational research. Overallmore methodologically rigorous studies are needed.</p>",
+      "url": "https://doi.org/10.31234/osf.io/jyp4e",
+      "_adapter": "crossref",
+      "authors": [
+        "Charles Scelles",
+        "LUIS CARLO BULNES"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.31234/osf.io/jyp4e",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "When EMDR Therapy Does Not Work (With Some Therapists)",
+      "snippet": "When EMDR Therapy Does Not Work (With Some Therapists)",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826158239.0011",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "A Clinician’s Guide for Treating Active Military and Veteran Populations with EMDR Therapy",
+      "publication_date": "2020",
+      "doi": "10.1891/9780826158239.0011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Tones inferior to eye movements in the EMDR treatment of PTSD",
+      "snippet": "Tones inferior to eye movements in the EMDR treatment of PTSD",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.brat.2012.02.001",
+      "_adapter": "crossref",
+      "authors": [
+        "Marcel A. van den Hout",
+        "Marleen M. Rijkeboer",
+        "Iris M. Engelhard",
+        "Irene Klugkist",
+        "Hellen Hornsveld",
+        "Marieke J.B. Toffolo",
+        "Danielle C. Cath"
+      ],
+      "venue": "Behaviour Research and Therapy",
+      "publication_date": "2012",
+      "doi": "10.1016/j.brat.2012.02.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Clinical practice guideline for the treatment of posttraumatic stress disorder (PTSD): Eye movement and desensitization and reprocessing therapy (EMDR)",
+      "snippet": "Clinical practice guideline for the treatment of posttraumatic stress disorder (PTSD): Eye movement and desensitization and reprocessing therapy (EMDR)",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e516172017-001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2017",
+      "doi": "10.1037/e516172017-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Does Therapy Work?",
+      "snippet": "Does Therapy Work?",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt183p0xg.8",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Therapy Industry",
+      "publication_date": "2013",
+      "doi": "10.2307/j.ctt183p0xg.8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Appendix B: EMDR Therapy Summary Sheet and EMDR Therapy Session Form",
+      "snippet": "Appendix B: EMDR Therapy Summary Sheet and EMDR Therapy Session Form",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826131652.ap02",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Eye Movement Desensitization and Reprocessing EMDR Therapy Scripted Protocols and Summary Sheets",
+      "publication_date": "2015",
+      "doi": "10.1891/9780826131652.ap02",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy",
+      "snippet": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826123183.0005",
+      "_adapter": "crossref",
+      "authors": [
+        "Miller Paul William",
+        "Farrell Derek"
+      ],
+      "venue": "EMDR Therapy for Schizophrenia and Other Psychoses",
+      "publication_date": "2018",
+      "doi": "10.1891/9780826123183.0005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Stutter Diagnosis and Therapy System Based on Deep Learning",
+      "snippet": "Stuttering, also called stammering, is a communication disorder that breaks the continuity of the speech. This program of work is an attempt to develop automatic recognition procedures to assess stuttered dysfluencies and use these assessments to filter out speech therapies for an individual. Stuttering may be in the form of repetitions, prolongations or abnormal stoppages of sounds and syllables. Our system aims to help stutterers by diagnosing the severity and type of stutter and also by suggesting appropriate therapies for practice by learning the correlation between stutter descriptors and",
+      "full_text": "Stuttering, also called stammering, is a communication disorder that breaks the continuity of the speech. This program of work is an attempt to develop automatic recognition procedures to assess stuttered dysfluencies and use these assessments to filter out speech therapies for an individual. Stuttering may be in the form of repetitions, prolongations or abnormal stoppages of sounds and syllables. Our system aims to help stutterers by diagnosing the severity and type of stutter and also by suggesting appropriate therapies for practice by learning the correlation between stutter descriptors and the effectiveness of speech therapies on them. This paper focuses on the implementation of a stutter diagnosis agent using Gated Recurrent CNN on MFCC audio features and therapy recommendation agent using SVM. It also presents the results obtained and various key findings of the system developed.",
+      "url": "https://arxiv.org/abs/2007.08003v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gresha Bhatia",
+        "Binoy Saha",
+        "Mansi Khamkar",
+        "Ashish Chandwani",
+        "Reshma Khot"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.08003v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Measuring the \"Interaction Gap\" in Drama Therapy with AI",
+      "snippet": "Generative AI is increasingly being introduced into expressive arts therapy, where it is often credited with offering a non-judgmental environment that supports psychological safety. Existing HCI work has largely positioned AI as a co-creative material or as a bridge/mediator into human-led care. This paper explores a different position. When a patient performs the same drama therapy task with an AI partner and with a human partner, the resulting self-presentations tend to differ in patterned ways. We propose treating this difference, the Interaction Gap, as a diagnostic lens within drama ther",
+      "full_text": "Generative AI is increasingly being introduced into expressive arts therapy, where it is often credited with offering a non-judgmental environment that supports psychological safety. Existing HCI work has largely positioned AI as a co-creative material or as a bridge/mediator into human-led care. This paper explores a different position. When a patient performs the same drama therapy task with an AI partner and with a human partner, the resulting self-presentations tend to differ in patterned ways. We propose treating this difference, the Interaction Gap, as a diagnostic lens within drama therapy. Rather than asking which context elicits a truer self, the lens reads the difference between the two performances as information about the social pressures shaping self-expression in each context. We sketch a starting point for task design and measurement signals grounded in drama therapy's existing use of role and aesthetic distance, and raise provocations for workshop discussion: the observer effect and privacy paradox that measurement introduces, and the question of whose lens the gap is.",
+      "url": "https://arxiv.org/abs/2608.29292v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sora Kang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.29292v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A suggestion for B-10 imaging during boron neutron capture therapy",
+      "snippet": "Selective accumulation of B-10 compound in tumour tissue is a fundamental condition for the achievement of BNCT (Boron Neutron Capture Therapy), since the effectiveness of therapy irradiation derives just from neutron capture reaction of B-10. Hence, the determination of the B-10 concentration ratio, between tumour and healthy tissue, and a control of this ratio, during the therapy, are essential to optimise the effectiveness of the BNCT, which it is known to be based on the selective uptake of B-10 compound. In this work, experimental methods are proposed and evaluated for the determination i",
+      "full_text": "Selective accumulation of B-10 compound in tumour tissue is a fundamental condition for the achievement of BNCT (Boron Neutron Capture Therapy), since the effectiveness of therapy irradiation derives just from neutron capture reaction of B-10. Hence, the determination of the B-10 concentration ratio, between tumour and healthy tissue, and a control of this ratio, during the therapy, are essential to optimise the effectiveness of the BNCT, which it is known to be based on the selective uptake of B-10 compound. In this work, experimental methods are proposed and evaluated for the determination in vivo of B-10 compound in biological samples, in particular based on neutron radiography and gammaray spectroscopy by telescopic system. Measures and Monte Carlo calculations have been performed to investigate the possibility of executing imaging of the 10B distribution, both by radiography with thermal neutrons, using 6LiF/ZnS:Ag scintillator screen and a CCD camera, and by spectroscopy, based on the revelation of gamma-ray reaction products from B-10 and the H. A rebuilding algorithm has been implemented. The present study has been done for the standard case of B-10 uptake, as well as for proposed case in which, to the same carrier, is also synthesized Gd-157, in the amount of is used like a contrast agent in NMRI.",
+      "url": "https://arxiv.org/abs/0712.0501v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Cortesi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-12-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0712.0501v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Usability of a Robot's Realistic Facial Expressions and Peripherals in Autistic Children's Therapy",
+      "snippet": "Robot-assisted therapy is an emerging form of therapy for autistic children, although designing effective robot behaviors is a challenge for effective implementation of such therapy. A series of usability tests assessed trends in the effectiveness of modelling a robot's facial expressions on realistic facial expressions and of adding peripherals enabling child-led control of emotion learning activities with autistic children. Nineteen autistic children interacted with a small humanoid robot and an adult therapist in several emotion-learning activities that featured realistic facial expressions",
+      "full_text": "Robot-assisted therapy is an emerging form of therapy for autistic children, although designing effective robot behaviors is a challenge for effective implementation of such therapy. A series of usability tests assessed trends in the effectiveness of modelling a robot's facial expressions on realistic facial expressions and of adding peripherals enabling child-led control of emotion learning activities with autistic children. Nineteen autistic children interacted with a small humanoid robot and an adult therapist in several emotion-learning activities that featured realistic facial expressions modelled on either a pre-existing database or live facial mirroring, and that used peripherals (tablets or tangible 'squishies') to enable child-led activities. Both types of realistic facial expressions by the robot were less effective than exaggerated expressions, with the mirroring being unintuitive for children. The tablet was usable but required more feedback and lower latency, while the tactile tangibles were engaging aids.",
+      "url": "https://arxiv.org/abs/2007.12236v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jamy Li",
+        "Daniel Davison",
+        "Bob Schadenberg",
+        "Pauline Chevalier",
+        "Alyssa Alcorn",
+        "Alria Williams",
+        "Suncica Petrovic",
+        "Snezana Babovic Dimitrijevic",
+        "Jie Shen",
+        "Liz Pellicano",
+        "Vanessa Evers"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-07-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2007.12236v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Proceedings of the SREC (Social Robots in Therapy and Care) Workshop at HRI 2019",
+      "snippet": "Robot-Assisted Therapy (RAT) has successfully been used in Human Robot Interaction (HRI) research by including social robots in health-care interventions by virtue of their ability to engage human users in both social and emotional dimensions. Robots used for these tasks must be designed with several user groups in mind, including both individuals receiving therapy and care professionals responsible for the treatment. These robots must also be able to perceive their context of use, recognize human actions and intentions, and follow the therapeutic goals to perform meaningful and personalized t",
+      "full_text": "Robot-Assisted Therapy (RAT) has successfully been used in Human Robot Interaction (HRI) research by including social robots in health-care interventions by virtue of their ability to engage human users in both social and emotional dimensions. Robots used for these tasks must be designed with several user groups in mind, including both individuals receiving therapy and care professionals responsible for the treatment. These robots must also be able to perceive their context of use, recognize human actions and intentions, and follow the therapeutic goals to perform meaningful and personalized treatment. Effective interactions require for robots to be capable of coordinated, timely behavior in response to social cues. This means being able to estimate and predict levels of engagement, attention, intentionality and emotional state during human-robot interactions. An additional challenge for social robots in therapy and care is the wide range of needs and conditions the different users can have during their interventions, even if they may share the same pathologies their current requirements and the objectives of their therapies can varied extensively. Therefore, it becomes crucial for robots to adapt their behaviors and interaction scenario to the specific needs, preferences and requirements of the patients they interact with. This personalization should be considered in terms of the robot behavior and the intervention scenario and must reflect the needs, preferences and requirements of the user.",
+      "url": "https://arxiv.org/abs/1909.02228v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Pablo Gomez Esteban",
+        "Daniel Hernández García",
+        "Hee Rin Lee",
+        "Marta Romeo",
+        "Emmanuel Senft",
+        "Erik Billing"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-09-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1909.02228v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "OAR-Weighted Dice Score: A spatially aware, radiosensitivity aware metric for target structure contour quality assessment",
+      "snippet": "The Dice Similarity Coefficient (DSC) is the current de facto standard to determine agreement between a reference segmentation and one generated by manual / auto-contouring approaches. This metric is useful for non-spatially important images; however, radiation therapy requires consideration of nearby Organs-at-Risk (OARs) and their radiosensitivity which are currently unaccounted for with the traditional DSC. In this work, we introduce the OAR-DSC which accounts for nearby OARs and their radiosensitivity when computing the DSC. We illustrate the importance of this through cases where two prop",
+      "full_text": "The Dice Similarity Coefficient (DSC) is the current de facto standard to determine agreement between a reference segmentation and one generated by manual / auto-contouring approaches. This metric is useful for non-spatially important images; however, radiation therapy requires consideration of nearby Organs-at-Risk (OARs) and their radiosensitivity which are currently unaccounted for with the traditional DSC. In this work, we introduce the OAR-DSC which accounts for nearby OARs and their radiosensitivity when computing the DSC. We illustrate the importance of this through cases where two proposed contours have similar DSC, but lower OAR-DSC when one contour expands closer to the surrounding OARs. This work is important because the OAR-DSC may be used by deep learning auto-contouring algorithms in a radiation therapy specific loss function, thereby progressing on the current disregard for the importance of these differences on the final radiation dose plan generation, delivery, and risks of patient toxicity.",
+      "url": "https://arxiv.org/abs/2410.20243v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lucas McCullum",
+        "Kareem A. Wahid",
+        "Barbara Marquez",
+        "Clifton D. Fuller"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-10-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2410.20243v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Hierarchical HMM for Eye Movement Classification",
+      "snippet": "In this work, we tackle the problem of ternary eye movement classification, which aims to separate fixations, saccades and smooth pursuits from the raw eye positional data. The efficient classification of these different types of eye movements helps to better analyze and utilize the eye tracking data. Different from the existing methods that detect eye movement by several pre-defined threshold values, we propose a hierarchical Hidden Markov Model (HMM) statistical algorithm for detecting fixations, saccades and smooth pursuits. The proposed algorithm leverages different features from the recor",
+      "full_text": "In this work, we tackle the problem of ternary eye movement classification, which aims to separate fixations, saccades and smooth pursuits from the raw eye positional data. The efficient classification of these different types of eye movements helps to better analyze and utilize the eye tracking data. Different from the existing methods that detect eye movement by several pre-defined threshold values, we propose a hierarchical Hidden Markov Model (HMM) statistical algorithm for detecting fixations, saccades and smooth pursuits. The proposed algorithm leverages different features from the recorded raw eye tracking data with a hierarchical classification strategy, separating one type of eye movement each time. Experimental results demonstrate the effectiveness and robustness of the proposed method by achieving competitive or better performance compared to the state-of-the-art methods.",
+      "url": "https://arxiv.org/abs/2008.07961v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ye Zhu",
+        "Yan Yan",
+        "Oleg Komogortsev"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.07961v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Bridging the Skills Gap: Evaluating an AI-Assisted Provider Platform to Support Care Providers with Empathetic Delivery of Protocolized Therapy",
+      "snippet": "Despite the high prevalence and burden of mental health conditions, there is a global shortage of mental health providers. Artificial Intelligence (AI) methods have been proposed as a way to address this shortage, by supporting providers with less extensive training as they deliver care. To this end, we developed the AI-Assisted Provider Platform (A2P2), a text-based virtual therapy interface that includes a response suggestion feature, which supports providers in delivering protocolized therapies empathetically. We studied providers with and without expertise in mental health treatment delive",
+      "full_text": "Despite the high prevalence and burden of mental health conditions, there is a global shortage of mental health providers. Artificial Intelligence (AI) methods have been proposed as a way to address this shortage, by supporting providers with less extensive training as they deliver care. To this end, we developed the AI-Assisted Provider Platform (A2P2), a text-based virtual therapy interface that includes a response suggestion feature, which supports providers in delivering protocolized therapies empathetically. We studied providers with and without expertise in mental health treatment delivering a therapy session using the platform with (intervention) and without (control) AI-assistance features. Upon evaluation, the AI-assisted system significantly decreased response times by 29.34% (p=0.002), tripled empathic response accuracy (p=0.0001), and increased goal recommendation accuracy by 66.67% (p=0.001) across both user groups compared to the control. Both groups rated the system as having excellent usability.",
+      "url": "https://arxiv.org/abs/2401.03631v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "William R. Kearns",
+        "Jessica Bertram",
+        "Myra Divina",
+        "Lauren Kemp",
+        "Yinzhou Wang",
+        "Alex Marin",
+        "Trevor Cohen",
+        "Weichao Yuwen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.03631v1",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "What is the Role of Eye Movements in Eye Movement Desensitization and Reprocessing (EMDR) for Post-Traumatic Stress Disorder (PTSD)? A Review",
+      "snippet": "Background: Controversy continues to exist regarding how EMDR works and whether its mechanisms differ from those at work in standard exposure techniques. Aims: To investigate first whether eye movement bilateral stimulation is an essential component of EMDR and, second, the current status of its theoretical basis. Method: A systematic search for relevant articles was conducted in databases using standard methodology. Results: Clinical research evidence is contradictory as to how essential EMs are in PTSD treatment. More positive support is provided by analogue studies. With regards to potentia",
+      "full_text": "Background: Controversy continues to exist regarding how EMDR works and whether its mechanisms differ from those at work in standard exposure techniques. Aims: To investigate first whether eye movement bilateral stimulation is an essential component of EMDR and, second, the current status of its theoretical basis. Method: A systematic search for relevant articles was conducted in databases using standard methodology. Results: Clinical research evidence is contradictory as to how essential EMs are in PTSD treatment. More positive support is provided by analogue studies. With regards to potential theoretical support, some evidence was found suggesting bilateral stimulation first increases access to episodic memories; and second that it could act on components of working memory which makes focusing on the traumatic memories less unpleasant and thereby improves access to these memories. Conclusions: The results suggest support for the contention that EMs are essential to this therapy and that a theoretical rationale exists for their use. Choice of EMDR over trauma-focused CBT should therefore remain a matter of patient choice and clinician expertise; it is suggested, however, that EMs may be more effective at reducing distress, and thereby allow other components of treatment to take place.",
+      "url": "https://doi.org/10.1017/s1352465812000793",
+      "_adapter": "crossref",
+      "authors": [
+        "Fiona W. Jeffries",
+        "Paul Davis"
+      ],
+      "venue": "Behavioural and Cognitive Psychotherapy",
+      "publication_date": "2013",
+      "doi": "10.1017/s1352465812000793",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "The Case for EMDR Therapy as a Complete Psychotherapy",
+      "snippet": "The Case for EMDR Therapy as a Complete Psychotherapy",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826136077.0002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Healing Addiction with EMDR Therapy",
+      "publication_date": "2021",
+      "doi": "10.1891/9780826136077.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) for PTSD &amp; Trauma in XR Using AI Agents",
+      "snippet": "Eye Movement Desensitization and Reprocessing (EMDR) is a robust, eight-phase psychotherapy technique designed to help individuals reprocess distressing or traumatic memories. This method has demonstrated efficacy in reducing Post-Traumatic Stress Disorder (PTSD) symptoms, such as intrusive thoughts and avoidance behaviors, by systematically targeting maladaptive memory networks (EMDR Institute, Inc., n.d.; Linder, 2020). However, the approach still faces practical limitations, including high dropout rates, variable therapist availability, and logistical barriers—especially in underserved area",
+      "full_text": "Eye Movement Desensitization and Reprocessing (EMDR) is a robust, eight-phase psychotherapy technique designed to help individuals reprocess distressing or traumatic memories. This method has demonstrated efficacy in reducing Post-Traumatic Stress Disorder (PTSD) symptoms, such as intrusive thoughts and avoidance behaviors, by systematically targeting maladaptive memory networks (EMDR Institute, Inc., n.d.; Linder, 2020). However, the approach still faces practical limitations, including high dropout rates, variable therapist availability, and logistical barriers—especially in underserved areas (Trauma Center NYC, n.d.; U.S. Department of Veterans Affairs, 2023). Recent advancements in Extended Reality (XR) and Artificial Intelligence (AI) offer promising solutions to these challenges. XR technologies provide immersive and customizable therapeutic environments that can replicate or simulate triggers, thereby enhancing exposure-based interventions (Inward Onward Therapy, n.d.; Vogue, n.d.). Meanwhile, AI-driven frameworks, such as the SINCLAIR Spatial Immersion Neural Computing Learning Adaptation Intelligent Reinforcement system, deploy sophisticated Machine Learning Operations (MLOps) pipelines and advanced reasoning techniques—Chain-of-Thought (CoT), Forest-of-Thought (FoT), and Trilevel Reasoning Graph (TRG)—to adaptively tailor therapy parameters in real time (Alapeti et al., 2025; Bi et al., 2024; Brown et al., 2020; Kojima et al., 2022; Zhang et al., 2024). By capturing user telemetry (e.g., eye movements, physiological cues), these AI agents propose session modifications (e.g., adjusting bilateral stimulation speed, offering grounding prompts) while preserving the authority of licensed clinicians. This paper details how XR and AI can be systematically integrated to bolster EMDR’s effectiveness in both government and commercial healthcare contexts. Compliance with U.S. Department of Veterans Affairs (VA) and Health Insurance Portability and Accountability Act (HIPAA) regulations ensures secure handling of Protected Health Information (PHI). Aligned with FDA guidance for low-risk Level I wellness products, the system remains a clinician-guided adjunct that protects patient welfare while expanding access (FedRAMP, 2023; NIST, 2002, 2020). Ultimately, the union of EMDR, XR, and AI supports more personalized treatments, reduces dropout risks, and strengthens outcomes for individuals confronting PTSD and other trauma-related disorders in both military and civilian populations.",
+      "url": "https://doi.org/10.36227/techrxiv.173894976.65408434/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Alapeti Ware",
+        "Estela Montanez"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.36227/techrxiv.173894976.65408434/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Trauma-Focused Psychotherapy Research: A Study of the Brief Eclectic Psychotherapy for PTSD Outcomes",
+      "snippet": "Trauma-Focused Psychotherapy Research: A Study of the Brief Eclectic Psychotherapy for PTSD Outcomes",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781529734881",
+      "_adapter": "crossref",
+      "authors": [
+        "Evaldas Kazlauskas"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.4135/9781529734881",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Core Psychodynamic Factors in PTSD",
+      "snippet": "<p>After briefly reviewing the psychoanalytic view of mental life, including the influence of the unconscious on mental life and symptoms, this chapter describes the impact of trauma from the psychodynamic viewpoint. Disruptions in narrative coherence, repetition and re-experiencing, intrapsychic conflicts, dissociation, defenses, intense negative affects, and disruptions in trust that result from trauma are described. Clinical examples are presented to illuminate these factors. In addition, the relevance of the patient’s pretrauma history, their attachment style and mentalization skills, and ",
+      "full_text": "<p>After briefly reviewing the psychoanalytic view of mental life, including the influence of the unconscious on mental life and symptoms, this chapter describes the impact of trauma from the psychodynamic viewpoint. Disruptions in narrative coherence, repetition and re-experiencing, intrapsychic conflicts, dissociation, defenses, intense negative affects, and disruptions in trust that result from trauma are described. Clinical examples are presented to illuminate these factors. In addition, the relevance of the patient’s pretrauma history, their attachment style and mentalization skills, and the specific nature of traumatic experience on the impact of trauma and associated symptoms is elaborated.</p>",
+      "url": "https://doi.org/10.1093/med/9780197574355.003.0002",
+      "_adapter": "crossref",
+      "authors": [
+        "Fredric N. Busch",
+        "Barbara L. Milrod",
+        "Cory K. Chen",
+        "Meriamne B. Singer"
+      ],
+      "venue": "Trauma Focused Psychodynamic Psychotherapy",
+      "publication_date": "2021",
+      "doi": "10.1093/med/9780197574355.003.0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "EMDR Phase 1, Client History—Setting the Tone for Trauma-Focused Services",
+      "snippet": "EMDR Phase 1, Client History—Setting the Tone for Trauma-Focused Services",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826149152.0005",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "EMDR THERAPY AND MINDFULNESS FOR TRAUMA-FOCUSED CARE",
+      "publication_date": "2018",
+      "doi": "10.1891/9780826149152.0005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Eye Movement Desensitization and Reprocessing (EMDR) for PTSD &amp;amp; Trauma in XR Using AI Agents",
+      "snippet": "<p>Post-Traumatic Stress Disorder (PTSD) remains a significant mental health challenge, particularly among military veterans and individuals in underserved communities. Although Eye Movement Desensitization and Reprocessing (EMDR) is a clinically validated therapy for treating PTSD, its application faces notable barriers, including therapist shortages, lengthy waitlists, high dropout rates, and logistical hurdles—especially for patients who cannot easily access specialized care.This research paper proposes a comprehensive solution by integrating EMDR’s eight-phase protocol with Extended Realit",
+      "full_text": "<p>Post-Traumatic Stress Disorder (PTSD) remains a significant mental health challenge, particularly among military veterans and individuals in underserved communities. Although Eye Movement Desensitization and Reprocessing (EMDR) is a clinically validated therapy for treating PTSD, its application faces notable barriers, including therapist shortages, lengthy waitlists, high dropout rates, and logistical hurdles—especially for patients who cannot easily access specialized care.This research paper proposes a comprehensive solution by integrating EMDR’s eight-phase protocol with Extended Reality (XR) technology and AI-driven adaptive feedback, underpinned by the SINCLAIR framework. Through real-time biometric monitoring (e.g., eye tracking, heart rate), advanced AI reasoning models (Chain-of-Thought, Forest-of-Thought, and Trilevel Reasoning Graph) dynamically adjust therapy elements such as bilateral stimulation speed or grounding prompts. This approach maintains key EMDR principles while offering unprecedented scalability, personalization, and compliance with regulatory standards (e.g., HIPAA, FDA low-risk classification).By automating repetitive tasks and customizing stimuli to each patient’s emotional state, clinicians can serve more clients without compromising quality. Moreover, telehealth-compatible XR kits help expand access to individuals in remote or underserved areas, directly addressing current capacity and accessibility gaps. Ultimately, this integrated method aims to lower dropout rates, strengthen clinical outcomes, and provide a blueprint for large-scale adoption in both government (VA, DoD) and commercial healthcare contexts—representing a vital leap forward in trauma-focused intervention.</p>",
+      "url": "https://doi.org/10.31219/osf.io/ae3g9_v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Alapeti Ware",
+        "Estela Montanez"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.31219/osf.io/ae3g9_v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Resources in EMDR and Other Trauma-Focused Psychotherapy: A Review",
+      "snippet": "The present review examines how resources have been used in trauma-focused psychotherapy with an emphasis on their use in eye movement desensitization and reprocessing (EMDR). Current practices of EMDR-trained clinicians are presented in a historical context and considering a range of contemporary approaches to ego strengthening. This article describes the use of resources as presented in the EMDR literature along with research findings. The review concludes with a call for controlled research on widely used resource-focused procedures and practice guidelines for their use in clinical applicat",
+      "full_text": "The present review examines how resources have been used in trauma-focused psychotherapy with an emphasis on their use in eye movement desensitization and reprocessing (EMDR). Current practices of EMDR-trained clinicians are presented in a historical context and considering a range of contemporary approaches to ego strengthening. This article describes the use of resources as presented in the EMDR literature along with research findings. The review concludes with a call for controlled research on widely used resource-focused procedures and practice guidelines for their use in clinical applications of EMDR.",
+      "url": "https://doi.org/10.1891/1933-3196.3.3.152",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrew M. Leeds"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2009",
+      "doi": "10.1891/1933-3196.3.3.152",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Measurement of the Flux of Ultrahigh Energy Cosmic Rays from Monocular Observations by the High Resolution Fly's Eye Experiment",
+      "snippet": "We have measured the cosmic ray spectrum above 10^17.2 eV using the two air fluorescence detectors of the High Resolution Fly's Eye observatory operating in monocular mode. We describe the detector, photo-tube and atmospheric calibrations, as well as the analysis techniques for the two detectors. We fit the spectrum to a model consisting of galactic and extra-galactic sources.",
+      "full_text": "We have measured the cosmic ray spectrum above 10^17.2 eV using the two air fluorescence detectors of the High Resolution Fly's Eye observatory operating in monocular mode. We describe the detector, photo-tube and atmospheric calibrations, as well as the analysis techniques for the two detectors. We fit the spectrum to a model consisting of galactic and extra-galactic sources.",
+      "url": "https://arxiv.org/abs/astro-ph/0208243v7",
+      "_adapter": "arxiv",
+      "authors": [
+        "The High Resolution Fly's Eye Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-08-12",
+      "doi": "10.1103/PhysRevLett.92.151101",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0208243v7",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Relating Eye-Tracking Measures With Changes In Knowledge on Search Tasks",
+      "snippet": "We conducted an eye-tracking study where 30 participants performed searches on the web. We measured their topical knowledge before and after each task. Their eye-fixations were labelled as \"reading\" or \"scanning\". The series of reading fixations in a line, called \"reading-sequences\" were characterized by their length in pixels, fixation duration, and the number of fixations making up the sequence. We hypothesize that differences in knowledge-change of participants are reflected in their eye-tracking measures related to reading. Our results show that the participants with higher change in knowl",
+      "full_text": "We conducted an eye-tracking study where 30 participants performed searches on the web. We measured their topical knowledge before and after each task. Their eye-fixations were labelled as \"reading\" or \"scanning\". The series of reading fixations in a line, called \"reading-sequences\" were characterized by their length in pixels, fixation duration, and the number of fixations making up the sequence. We hypothesize that differences in knowledge-change of participants are reflected in their eye-tracking measures related to reading. Our results show that the participants with higher change in knowledge differ significantly in terms of their total reading-sequence-length, reading-sequence-duration, and number of reading fixations, when compared to participants with lower knowledge-change.",
+      "url": "https://arxiv.org/abs/1805.02399v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nilavra Bhattacharya",
+        "Jacek Gwizdka"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-07",
+      "doi": "10.1145/3204493.3204579",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.02399v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Synthetic Eye Movement Dataset for Script Reading Detection: Real Trajectory Replay on a 3D Simulator",
+      "snippet": "Large vision-language models have achieved remarkable capabilities by training on massive internet-scale data, yet a fundamental asymmetry persists: while LLMs can leverage self-supervised pretraining on abundant text and image data, the same is not true for many behavioral modalities. Video-based behavioral data -- gestures, eye movements, social signals -- remains scarce, expensive to annotate, and privacy-sensitive. A promising alternative is simulation: replace real data collection with controlled synthetic generation to produce automatically labeled data at scale. We introduce infrastruct",
+      "full_text": "Large vision-language models have achieved remarkable capabilities by training on massive internet-scale data, yet a fundamental asymmetry persists: while LLMs can leverage self-supervised pretraining on abundant text and image data, the same is not true for many behavioral modalities. Video-based behavioral data -- gestures, eye movements, social signals -- remains scarce, expensive to annotate, and privacy-sensitive. A promising alternative is simulation: replace real data collection with controlled synthetic generation to produce automatically labeled data at scale. We introduce infrastructure for this paradigm applied to eye movement, a behavioral signal with applications across vision-language modeling, virtual reality, robotics, accessibility systems, and cognitive science. We present a pipeline for generating synthetic labeled eye movement video by extracting real human iris trajectories from reference videos and replaying them on a 3D eye movement simulator via headless browser automation. Applying this to the task of script-reading detection during video interviews, we release final_dataset_v1: 144 sessions (72 reading, 72 conversation) totaling 12 hours of synthetic eye movement video at 25fps. Evaluation shows that generated trajectories preserve the temporal dynamics of the source data (KS D < 0.14 across all metrics). A matched frame-by-frame comparison reveals that the 3D simulator exhibits bounded sensitivity at reading-scale movements, attributable to the absence of coupled head movement -- a finding that informs future simulator design. The pipeline, dataset, and evaluation tools are released to support downstream behavioral classifier development at the intersection of behavioral modeling and vision-language systems.",
+      "url": "https://arxiv.org/abs/2604.05475v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kidus Zewde",
+        "Yuchen Zhou",
+        "Dennis Ng",
+        "Neo Tiangratanakul",
+        "Tommy Duong",
+        "Ankit Raj",
+        "Yuxin Zhang",
+        "Xingyu Shen",
+        "Simiao Ren"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2604.05475v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "A Study of the Composition of Ultra High Energy Cosmic Rays Using the High Resolution Fly's Eye",
+      "snippet": "The composition of Ultra High Energy Cosmic Rays (UHECR) is measured with the High Resolution Fly's Eye cosmic ray observatory (HiRes) data using the Xmax technique. Data were collected in stereo between 1999 November and 2001 September. The data are reconstructed with well-determined geometry. Measurements of the atmospheric transmission are incorporated in the reconstruction. The detector resolution is found to be 30 g cm^-2 in Xmax and 13% in Energy. The Xmax elongation rate between 10^18.0 eV and 10^19.4 eV is measured to be 54.5 +/- 6.5 (stat) +/- 4.5 (sys) g cm^-2 per decade. This is com",
+      "full_text": "The composition of Ultra High Energy Cosmic Rays (UHECR) is measured with the High Resolution Fly's Eye cosmic ray observatory (HiRes) data using the Xmax technique. Data were collected in stereo between 1999 November and 2001 September. The data are reconstructed with well-determined geometry. Measurements of the atmospheric transmission are incorporated in the reconstruction. The detector resolution is found to be 30 g cm^-2 in Xmax and 13% in Energy. The Xmax elongation rate between 10^18.0 eV and 10^19.4 eV is measured to be 54.5 +/- 6.5 (stat) +/- 4.5 (sys) g cm^-2 per decade. This is compared to predictions using the QGSJet01 and SIBYLL 2.1 hadronic interaction models for both protons and iron nuclei. CORSIKA-generated Extensive Air Showers (EAS) are incorporated directly into a detailed detector Monte Carlo program. The elongation rate and the Xmax distribution widths are consistent with a constant or slowly changing and predominantly light composition. A simple model containing only protons and iron nuclei is compared to QGSJet and SIBYLL. The best agreement between the model and the data is at 80% protons for QGSJet and 60% protons for SIBYLL.",
+      "url": "https://arxiv.org/abs/astro-ph/0407622v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "The High Resolution Fly's Eye Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2004-07-29",
+      "doi": "10.1086/427931",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0407622v3",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Advanced statistical methods for eye movement analysis and modeling: a gentle introduction",
+      "snippet": "In this Chapter we show that by considering eye movements, and in particular, the resulting sequence of gaze shifts, a stochastic process, a wide variety of tools become available for analyses and modelling beyond conventional statistical methods. Such tools encompass random walk analyses and more complex techniques borrowed from the pattern recognition and machine learning fields. After a brief, though critical, probabilistic tour of current computational models of eye movements and visual attention, we lay down the basis for gaze shift pattern analysis. To this end, the concepts of Markov Pr",
+      "full_text": "In this Chapter we show that by considering eye movements, and in particular, the resulting sequence of gaze shifts, a stochastic process, a wide variety of tools become available for analyses and modelling beyond conventional statistical methods. Such tools encompass random walk analyses and more complex techniques borrowed from the pattern recognition and machine learning fields. After a brief, though critical, probabilistic tour of current computational models of eye movements and visual attention, we lay down the basis for gaze shift pattern analysis. To this end, the concepts of Markov Processes, the Wiener process and related random walks within the Gaussian framework of the Central Limit Theorem will be introduced. Then, we will deliberately violate fundamental assumptions of the Central Limit Theorem to elicit a larger perspective, rooted in statistical physics, for analysing and modelling eye movements in terms of anomalous, non-Gaussian, random walks and modern foraging theory. Eventually, by resorting to machine learning techniques, we discuss how the analyses of movement patterns can develop into the inference of hidden patterns of the mind: inferring the observer's task, assessing cognitive impairments, classifying expertise.",
+      "url": "https://arxiv.org/abs/1506.07194v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Giuseppe Boccignone"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-06-23",
+      "doi": "10.1007/978-3-030-20085-5_9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1506.07194v4",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "Neural Topic Modeling of Psychotherapy Sessions",
+      "snippet": "In this work, we compare different neural topic modeling methods in learning the topical propensities of different psychiatric conditions from the psychotherapy session transcripts parsed from speech recordings. We also incorporate temporal modeling to put this additional interpretability to action by parsing out topic similarities as a time series in a turn-level resolution. We believe this topic modeling framework can offer interpretable insights for the therapist to optimally decide his or her strategy and improve psychotherapy effectiveness.",
+      "full_text": "In this work, we compare different neural topic modeling methods in learning the topical propensities of different psychiatric conditions from the psychotherapy session transcripts parsed from speech recordings. We also incorporate temporal modeling to put this additional interpretability to action by parsing out topic similarities as a time series in a turn-level resolution. We believe this topic modeling framework can offer interpretable insights for the therapist to optimally decide his or her strategy and improve psychotherapy effectiveness.",
+      "url": "https://arxiv.org/abs/2204.10189v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Baihan Lin",
+        "Djallel Bouneffouf",
+        "Guillermo Cecchi",
+        "Ravi Tejwani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2204.10189v2",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": null
+    },
+    {
+      "title": "How do eyes and brain search a randomly structured uninformative scene? Exploiting a basic interplay of attention and memory",
+      "snippet": "We tracked the eye movements of seven young and seven older adults performing a conjunctive visual search task similar to that performed by two highly trained monkeys in an original influential study of Motter and Belky (1998a, 1998b). We obtained results consistent with theirs regarding elements of perception, selection, attention and object recognition, but we found a much greater role played by long-range memory. A design inadequacy in the original Motter-Belky study is not sufficient to explain such discrepancy, nor is the high level of training of their monkeys. Perhaps monkeys and humans",
+      "full_text": "We tracked the eye movements of seven young and seven older adults performing a conjunctive visual search task similar to that performed by two highly trained monkeys in an original influential study of Motter and Belky (1998a, 1998b). We obtained results consistent with theirs regarding elements of perception, selection, attention and object recognition, but we found a much greater role played by long-range memory. A design inadequacy in the original Motter-Belky study is not sufficient to explain such discrepancy, nor is the high level of training of their monkeys. Perhaps monkeys and humans do not use mnemonic resources compatibly already in basic visual search tasks, contrary to a common expectation, further supported by cortical representation studies. We also found age-related differences in various measures of eye movements, consistently indicating slightly reduced conspicuity areas for the older adults, hence, correspondingly reduced processing and memory capacities. However, because of sample size and age differential limitations, statistically significant differences were found only for a few variables, most notably overall reaction times. Results reported here provide the basis for demonstrating the formation of spiraling or circulating patterns in the eye movement trajectories and for developing corresponding computational models and simulations.",
+      "url": "https://arxiv.org/abs/2004.02873v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lorenzo Resca",
+        "Pamela M. Greenwood",
+        "Terrance D. Keech"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-04-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2004.02873v1",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": null
+    }
+  ],
+  "routes_added_at": "2026-12-07T15:17:51+0100"
+}

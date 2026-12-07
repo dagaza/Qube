@@ -77,6 +77,7 @@ directory, outside the repo; the fixture keeps per-page metadata (D107)::
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 import time
@@ -111,8 +112,69 @@ _last_latency: dict[str, float] = {}
 # its own arm so S53 can replay routing by meaning. Set per case by ``capture_case``.
 _case_gold_discipline: list[str] = []
 # Plan S49 (V177): read timeouts longer than production's, so a slow host's rows
-# are captured and its latency measured instead of recorded as an outage.
-CAPTURE_TIMEOUT_S: dict[str, float] = {"europe_pmc": 60.0}
+# are captured and its latency measured instead of recorded as an outage. The
+# platform caps every request at ``egress_policy.MAX_USER_TIMEOUT_SEC`` (30 s);
+# the capture lifts that cap for these calls only (``_capture_timeout``). On
+# 2026-12-07 Crossref and arXiv also timed out at their 10 s default, and bioRxiv
+# and ChemRxiv (Europe PMC's host) at 12 s.
+CAPTURE_TIMEOUT_S: dict[str, float] = {
+    "europe_pmc": 60.0,
+    "biorxiv": 60.0,
+    "chemrxiv": 60.0,
+    "crossref": 60.0,
+    "arxiv": 60.0,
+}
+# Plan S49: production's circuit breaker opens a host for 300 s after 3 failures
+# within 60 s, in one app session. A capture asks every case back to back, so one
+# slow spell would block the cases after it; during a scientific sweep the
+# threshold is out of reach, and each call reaches its host as a fresh turn's would.
+CAPTURE_CIRCUIT_THRESHOLD = 1_000_000
+
+
+@contextlib.contextmanager
+def _capture_circuit():
+    import os
+
+    key = "QUBE_CIRCUIT_FAILURE_THRESHOLD"
+    before = os.environ.get(key)
+    os.environ[key] = str(CAPTURE_CIRCUIT_THRESHOLD)
+    try:
+        yield
+    finally:
+        if before is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = before
+
+
+def _takes_timeout(fn: Any) -> bool:
+    import inspect
+
+    try:
+        params = inspect.signature(fn).parameters.values()
+    except (TypeError, ValueError):
+        return False
+    return any(p.name == "timeout" or p.kind is inspect.Parameter.VAR_KEYWORD for p in params)
+
+
+@contextlib.contextmanager
+def _capture_timeout(adapter_id: str, fn: Any = None):
+    """Keyword arguments for one capture call, with the platform cap lifted if needed.
+
+    Only a search function that takes ``timeout`` gets one.
+    """
+    from core.knowledge import egress_policy
+
+    timeout = CAPTURE_TIMEOUT_S.get(adapter_id)
+    if timeout is None or (fn is not None and not _takes_timeout(fn)):
+        yield {}
+        return
+    cap = egress_policy.MAX_USER_TIMEOUT_SEC
+    egress_policy.MAX_USER_TIMEOUT_SEC = max(cap, timeout)
+    try:
+        yield {"timeout": timeout}
+    finally:
+        egress_policy.MAX_USER_TIMEOUT_SEC = cap
 # Plan S49: key-required adapters left out without a key, as production leaves
 # them out (S22, D35), in the most recent scientific capture.
 _last_key_skips: list[str] = []
@@ -239,19 +301,32 @@ def _query_scientific_adapters(
     429, quota; S12 ``failed_sources``) and that returned nothing is left out
     of both maps and listed in ``_last_failed``: an outage is not an empty result.
     """
-    from core.knowledge.adapters.registry import get_search_function
-    from core.knowledge.http_metrics import (
-        begin_turn_http_metrics,
-        failed_sources,
-        snapshot_turn_http_summary,
-    )
-    from core.knowledge.scientific_query_planner import adapter_query_for, plan_scientific_query
+    from core.knowledge.scientific_query_planner import plan_scientific_query
 
     plan = plan_scientific_query(query, semantic_query=query)
     results: dict[str, list[dict]] = {}
     adapter_queries: dict[str, str] = {}
     _last_failed.clear()
     _last_latency.clear()
+    with _capture_circuit():
+        return _sweep_scientific_adapters(plan, adapter_ids, depth, results, adapter_queries)
+
+
+def _sweep_scientific_adapters(
+    plan: Any,
+    adapter_ids: list[str],
+    depth: int,
+    results: dict[str, list[dict]],
+    adapter_queries: dict[str, str],
+) -> tuple[dict[str, list[dict]], dict[str, str]]:
+    from core.knowledge.adapters.registry import get_search_function
+    from core.knowledge.http_metrics import (
+        begin_turn_http_metrics,
+        failed_sources,
+        snapshot_turn_http_summary,
+    )
+    from core.knowledge.scientific_query_planner import adapter_query_for
+
     for aid in adapter_ids:
         fn = get_search_function(aid)
         if fn is None:
@@ -260,12 +335,10 @@ def _query_scientific_adapters(
         _pace(aid)
         begin_turn_http_metrics()
         raised = False
-        kwargs: dict[str, Any] = {"max_results": depth}
-        if aid in CAPTURE_TIMEOUT_S:
-            kwargs["timeout"] = CAPTURE_TIMEOUT_S[aid]
         started = time.monotonic()
         try:
-            rows = fn(q, **kwargs) or []
+            with _capture_timeout(aid, fn) as extra:
+                rows = fn(q, max_results=depth, **extra) or []
         except Exception as exc:  # adapter failures are recorded, not fatal
             print(f"    ! {aid} failed: {exc}", file=sys.stderr)
             rows, raised = [], True
@@ -310,6 +383,8 @@ def _capture_scientific(query: str, depth: int) -> tuple[dict[str, list[dict]], 
 
 
 def add_routes(fixture: dict[str, Any], *, depth: int) -> int:
+    from core.knowledge.adapter_key_gate import split_keyless
+
     """Extend a scientific fixture with the adapters its S13 arms need (in place).
 
     Each variant is re-routed with the query it was captured with. Adapters the
@@ -328,7 +403,12 @@ def add_routes(fixture: dict[str, Any], *, depth: int) -> int:
         for h in c.get("retrieved") or []
         if isinstance(h, dict)
     }
-    if "standalone" in variants_seen and standalone:
+    # Plan S49: an arm whose every adapter returned nothing has no hits, but its
+    # deferred adapters still need their call.
+    standalone_captured = "standalone" in variants_seen or "standalone" in (
+        fixture.get("adapter_queries") or {}
+    ) or "standalone" in (fixture.get("deferred_adapters") or {})
+    if standalone_captured and standalone:
         queries["standalone"] = standalone
     by_key = {_row_key(c): c for c in fixture.get("candidates") or [] if isinstance(c, dict)}
     adapter_queries = fixture.setdefault("adapter_queries", {})
@@ -347,13 +427,22 @@ def add_routes(fixture: dict[str, Any], *, depth: int) -> int:
         deferred = set((fixture.get("deferred_adapters") or {}).get(variant) or ())
         stored = (fixture.get("routes") or {}).get(variant)
         # A deferred capture keeps the routes it was captured with.
-        routes = stored if deferred and stored else _scientific_routes(query)
+        routes = stored if deferred and stored else _scientific_routes(
+            query, fixture.get("gold_route_discipline") or None
+        )
         have = set((adapter_queries.get(variant) or {}).keys())
         union = list(dict.fromkeys(aid for ids in routes.values() for aid in ids))
         missing = [aid for aid in union if aid not in have and aid not in _DEFERRED]
+        # Plan S49: as the capture, never call a key-required adapter without its key (D35).
+        missing = list(split_keyless(missing)[0])
         print(f"  [{variant}] {query!r}: adding {missing or 'nothing'}")
         results, aq = _query_scientific_adapters(query, missing, depth)
         adapter_queries.setdefault(variant, {}).update(aq)
+        if _last_latency:
+            # Plan S49: the latest call's wall time replaces an earlier failed one.
+            latency_out = fixture.get("adapter_latency_ms") or {}
+            latency_out.setdefault(variant, {}).update(_last_latency)
+            fixture["adapter_latency_ms"] = latency_out
         # An arm-only adapter that did not answer stays out of the arm; one the
         # capture had deferred stays deferred until it answers.
         still = sorted((deferred - set(results)) | (set(_last_failed) & deferred))
