@@ -410,6 +410,9 @@ class MainWindow(QMainWindow):
         if self._native_engine is not None:
             self._native_engine.load_finished.connect(self._on_native_model_load_finished_ui)
             self._native_engine.status_update.connect(self._on_native_engine_status_update)
+            self._native_engine.memory_pressure_warning.connect(
+                self._on_native_memory_pressure_warning
+            )
         self._setup_tray()
         self._setup_companion()
         self._start_timers()
@@ -3319,6 +3322,14 @@ class MainWindow(QMainWindow):
         self._set_native_model_progress_loading(True)
         self._sync_native_model_eject_button()
         self._llm_worker.eject_loaded_native_model()
+
+    def _on_native_memory_pressure_warning(self, pressure: object) -> None:
+        """Toast when the model's weights don't fit in free memory (read from disk)."""
+        from core.model_memory_fit import ModelMemoryPressure
+        from core.notification_types import native_model_memory_pressure_event
+
+        if isinstance(pressure, ModelMemoryPressure):
+            self.emit_notification(native_model_memory_pressure_event(pressure))
 
     def _on_native_engine_status_update(self, message: str) -> None:
         msg = str(message or "").strip()

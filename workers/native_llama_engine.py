@@ -162,6 +162,16 @@ from core.native_engine_queue import (
     priority_label,
 )
 from core.native_engine_timing import EngineJobTiming, timing_from_cmd
+from core.model_memory_fit import (
+    ModelMemoryPressure,
+    available_memory_bytes,
+    discrete_gpu_detected,
+    estimate_file_backed_weight_bytes,
+    job_reads_show_paging,
+    load_fit_at_risk,
+    process_disk_read_bytes,
+    weights_stay_mapped,
+)
 from core.llm_debug_markers import (
     log_engine_job_timing,
     log_engine_queue_snapshot,
@@ -207,6 +217,8 @@ class NativeLlamaEngine(QThread):
 
     status_update = pyqtSignal(str)
     load_finished = pyqtSignal(bool, str)  # ok, message
+    # core.model_memory_fit.ModelMemoryPressure: weights don't fit in free memory
+    memory_pressure_warning = pyqtSignal(object)
 
     def __init__(self):
         super().__init__()
@@ -261,6 +273,11 @@ class NativeLlamaEngine(QThread):
         self._last_retrieval_context: str = ""
         self._inference_transparency_native: Optional[Dict[str, Any]] = None
         self._gpu_offload_inactive_reason: str | None = None
+        # Memory fit (core.model_memory_fit): weights held in the file cache, the
+        # loaded model's details for the toast, and the disk-read counter at job start.
+        self._file_backed_weight_bytes: int = 0
+        self._memory_fit_context: Optional[Dict[str, Any]] = None
+        self._job_disk_read_start: Optional[tuple[int, float]] = None
 
     def stop_engine(self, *, wait_ms: int = 30_000) -> None:
         """Request shutdown and optionally wait for the thread to finish."""
@@ -348,6 +365,11 @@ class NativeLlamaEngine(QThread):
         meta = dict(cmd.get("_timing_meta") or {})
         meta["queue_depth_at_start"] = self._cmd_queue.qsize()
         cmd["_timing_meta"] = meta
+        self._job_disk_read_start = None
+        if cmd.get("op") in ("generate", "chat_once") and self._file_backed_weight_bytes > 0:
+            start = process_disk_read_bytes()
+            if start is not None:
+                self._job_disk_read_start = (start, time.monotonic())
 
     def _end_active_job(self, cmd: dict, *, cancelled: bool = False) -> None:
         if cancelled:
@@ -358,6 +380,99 @@ class NativeLlamaEngine(QThread):
         cmd["finished_at"] = time.monotonic()
         self._emit_job_timing(cmd, finished_at=cmd["finished_at"])
         self._active_cmd = None
+        self._check_job_disk_reads(cmd)
+
+    def _memory_fit_after_load(self, path: str, n_gpu: int) -> Optional[ModelMemoryPressure]:
+        """Record how much of the model sits in the file cache; warn if it won't fit."""
+        self._file_backed_weight_bytes = 0
+        self._memory_fit_context = None
+        try:
+            snap = self._inference_transparency_native or {}
+            raw_layers = snap.get("model_n_layers")
+            n_layers = int(raw_layers) if raw_layers else None
+            # GPU layers requested but offload inactive: every layer runs on the CPU.
+            effective_gpu = 0 if self._gpu_offload_inactive_reason else int(n_gpu)
+            stay_mapped = weights_stay_mapped()
+            file_backed = estimate_file_backed_weight_bytes(
+                model_file_bytes=os.path.getsize(path),
+                n_layers=n_layers,
+                n_gpu_layers=effective_gpu,
+                weights_stay_mapped=stay_mapped,
+            )
+            context: Dict[str, Any] = {
+                "model_name": os.path.basename(path),
+                "n_layers": n_layers,
+                "n_gpu_layers": effective_gpu,
+                "weights_stay_mapped": stay_mapped,
+                "discrete_gpu": discrete_gpu_detected(),
+            }
+            available = available_memory_bytes()
+            at_risk = available is not None and load_fit_at_risk(
+                file_backed_bytes=file_backed, available_bytes=available
+            )
+            logger.info(
+                "[MemoryFit] model=%s file_backed=%.2f GB available=%s n_layers=%s "
+                "gpu_layers=%s at_risk=%s",
+                context["model_name"],
+                file_backed / 1024**3,
+                f"{available / 1024**3:.2f} GB" if available is not None else "unknown",
+                n_layers,
+                effective_gpu,
+                at_risk,
+            )
+            self._file_backed_weight_bytes = file_backed
+            self._memory_fit_context = context
+            if at_risk:
+                return ModelMemoryPressure(
+                    kind="predicted",
+                    file_backed_bytes=file_backed,
+                    available_bytes=int(available or 0),
+                    **context,
+                )
+        except Exception as e:
+            logger.debug("[MemoryFit] load check failed: %s", e)
+        return None
+
+    def _check_job_disk_reads(self, cmd: dict) -> None:
+        """After a generation, warn if the weights were read from disk more than once."""
+        start = self._job_disk_read_start
+        self._job_disk_read_start = None
+        context = self._memory_fit_context
+        if start is None or not context:
+            return
+        try:
+            now = process_disk_read_bytes()
+            if now is None:
+                return
+            read_bytes = max(0, now - start[0])
+            elapsed = max(0.0, time.monotonic() - start[1])
+            if not job_reads_show_paging(
+                disk_read_bytes=read_bytes,
+                file_backed_bytes=self._file_backed_weight_bytes,
+            ):
+                return
+            available = available_memory_bytes() or 0
+            logger.warning(
+                "[MemoryFit] model weights read from disk again during %s: "
+                "read=%.2f GB in %.1f s (file_backed=%.2f GB, available=%.2f GB)",
+                cmd.get("debug_caller") or cmd.get("op"),
+                read_bytes / 1024**3,
+                elapsed,
+                self._file_backed_weight_bytes / 1024**3,
+                available / 1024**3,
+            )
+            self.memory_pressure_warning.emit(
+                ModelMemoryPressure(
+                    kind="observed",
+                    file_backed_bytes=self._file_backed_weight_bytes,
+                    available_bytes=int(available),
+                    disk_read_bytes=read_bytes,
+                    elapsed_s=elapsed,
+                    **context,
+                )
+            )
+        except Exception as e:
+            logger.debug("[MemoryFit] job disk read check failed: %s", e)
 
     def get_execution_policy(self) -> ExecutionPolicy:
         """
@@ -1064,8 +1179,11 @@ class NativeLlamaEngine(QThread):
                 ready_msg += " (CPU fallback — adjust GPU layers in Settings)"
             elif self._gpu_offload_inactive_reason:
                 ready_msg += " (CPU only — GPU offload unavailable in this session)"
+            memory_pressure = self._memory_fit_after_load(path, n_gpu)
             self.load_finished.emit(True, os.path.basename(path))
             self.status_update.emit(ready_msg)
+            if memory_pressure is not None:
+                self.memory_pressure_warning.emit(memory_pressure)
             # Behavior profiling runs on a separate queued op so chat/generate is not
             # blocked behind load-time ablation (Gemma 4 can hang in diagnostic completions).
             self._stamp_enqueue_meta(
@@ -1078,6 +1196,8 @@ class NativeLlamaEngine(QThread):
             self._model_path = None
             self._inference_transparency_native = None
             self._gpu_offload_inactive_reason = None
+            self._file_backed_weight_bytes = 0
+            self._memory_fit_context = None
             self._model_reasoning_profile = None
             self._execution_mode = "unknown"
             self.execution_policy = None
@@ -1173,6 +1293,8 @@ class NativeLlamaEngine(QThread):
             self._model_path = None
             self._inference_transparency_native = None
             self._gpu_offload_inactive_reason = None
+            self._file_backed_weight_bytes = 0
+            self._memory_fit_context = None
             self._last_trace_preflight = None
             self._last_formatted_prompt = None
             self._gt_token_ids = []

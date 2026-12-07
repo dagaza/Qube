@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Added
+- **Local models:** Qube now warns you when the model doesn't fit in free memory. The weights of layers that run on the CPU are read from the model file through the system's file cache, which RAM figures count as free, so a model can look like it fits and still be read from disk for every word: replies slow to a crawl, CPU and GPU use stays low and the computer stalls. Right after a load, **Model may not fit in memory** appears when free memory can't hold those weights plus about 1 GB. After a reply, **Model is being read from disk** appears when Qube read more from disk than the weights themselves (Linux and macOS). Both say how much memory the model needs, how much is free and what helps; the hardware tuning help page explains it.
+
 ## [1.4.3] - 2026-12-07
 
 ### Added
