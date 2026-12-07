@@ -156,7 +156,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Introduction to Wild Animal Suffering: A Guide to the Issues",
@@ -193,7 +194,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Impronta, the Cognitive Heuristics of Nature",
@@ -232,7 +234,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Health Promoting Behaviors of Young Adults with Chronic Lyme Disease",
@@ -274,7 +277,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Know Your Norm\": A Comprehensive Evidence-Based Content Guide on Nutrition, Lifestyle, and Health Literacy (200 Educational Posts)",
@@ -317,7 +321,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Посібник з читання та перекладу галузевого тексту",
@@ -358,7 +363,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "English",
@@ -397,7 +403,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recent advances in understanding tourette syndrome, tic disorders and functional tics",
@@ -433,7 +440,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Long Does It Take to Recover from a Drawdown?",
@@ -458,7 +466,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "It feels instantaneous, but how long does it really take to think a thought?",
@@ -483,7 +492,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Long Does it Take for Tropical Marine Fish Stocks to Recover after Declines?Case Studies from the Southwest Coast of India",
@@ -509,7 +519,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How long does it take to recover from a concussion?",
@@ -534,7 +545,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "APA Journals Article Spotlight: Take Five: How Long a Break Do You Really Need?",
@@ -557,7 +569,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How do my eyes adjust to the dark and how long does it take?",
@@ -582,7 +595,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Postoperative Follow-Up of Extreme Carpal Tunnel Syndrome: How Long Does It Take to Recover Thumb Opposition?",
@@ -609,7 +623,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How long does laparoscopic surgery really take? Lessons learned from 1000 operative laparoscopies",
@@ -634,7 +649,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Gut microbiome dysbiosis and associated metabolome changes in tuberculosis patients resolve partially post-therapy.",
@@ -694,7 +710,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Endogenous CRISPR-Based Removal of Tetracycline Resistance in Bifidobacterium animalis subsp. lactis Through a Safe-by-Design Approach.",
@@ -743,7 +760,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Plant-based beverage fermented by a potential probiotic co-culture of Pichia kluyveri and Lactiplantibacillus plantarum: bioactive composition, bioaccessibility, and modulation of antibiotic-induced gut dysbiosis.",
@@ -796,7 +814,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Antibiotic-Driven Gut Microbiome Dysbiosis: Resistome Dynamics, Metabolic Disruption, and Paths to Restoration.",
@@ -838,7 +857,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Evaluation of autologous fecal microbiota transplantation for restoring equine gut microbiota after antibiotic-induced dysbiosis.",
@@ -882,7 +902,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Intestinal microbiome in necrotic enteritis infection of broiler and comparison of treatment alternatives.",
@@ -929,7 +950,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Early-Life Iron Exposure Influences Long-Term Gut Microbiota Recovery After Intestinal Dysbiosis.",
@@ -965,7 +987,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Role of the Gut Microbiota in Functional Recovery after Peripheral Nerve Injury: A Narrative Review.",
@@ -1000,7 +1023,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The ability of probiotic strain Escherichia coli O83:K24:H31 to modulate gut homeostasis and immune function after antibiotic-induced dysbiosis",
@@ -1037,7 +1061,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Regulation of schistosomiasis by the host gut microbiome",
@@ -1088,7 +1113,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The effects of bacteriophage cocktail treatment on healthy gut microbiota: an  <i>in vitro</i>  human colon model study",
@@ -1123,7 +1149,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Stool Dynamics and the Developing Gut Microbiome During Infancy",
@@ -1158,7 +1185,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Modelling the gut microbiota of children with malnutrition:  <i>in vitro</i>  models reveal differences in fermentability of widely consumed carbohydrates",
@@ -1193,7 +1221,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Effect of COVID-19 on Gut Microbiota: Exploring the Complex Interplay and Implications for Human Health",
@@ -1228,7 +1257,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Human milk oligosaccharide metabolism by  <i>Clostridium</i>  species suppresses inflammation and pathogen growth",
@@ -1274,7 +1304,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding the Transfer and Persistence of Antimicrobial Resistance in Aquaculture using a Model Teleost Gut System",
@@ -1311,7 +1342,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT",
@@ -1371,7 +1403,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Antibiotic perturbations to the gut microbiome",
@@ -1411,7 +1444,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Role of Probiotics in Human Gut Microbiome-Associated Diseases",
@@ -1456,7 +1490,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Acne, Microbiome, and Probiotics: The Gut–Skin Axis",
@@ -1503,7 +1538,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Antibiotics, gut microbiome and obesity",
@@ -1543,7 +1579,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Potential Impact of Probiotics on the Gut Microbiome of Athletes",
@@ -1586,7 +1623,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Targeting the Human Microbiome With Antibiotics, Probiotics, and Prebiotics: Gastroenterology Enters the Metagenomics Era",
@@ -1630,7 +1668,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Effect of Probiotics on Gut Microbiome Restoration in Post-Antibiotic Diarrhea",
@@ -1673,7 +1712,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Editorial: Impact of gut probiotic metabolites on human metabolic diseases.",
@@ -1709,7 +1749,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Microbial metabolite-mediated gut-liver axis remodeling after hepatectomy: mechanisms and therapeutic opportunities.",
@@ -1747,7 +1788,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Targeting the gut microbiota to promote motor rehabilitation after spinal cord injury: mechanisms, evidence, and translational challenges",
@@ -1785,7 +1827,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Dietary and nutritional strategies for reducing disease risk associated with antibiotic-induced dysbiosis.",
@@ -1839,7 +1882,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The impact of the gut microbiome on skeletal muscle in health and disease.",
@@ -1872,7 +1916,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Gut-derived signals in type 2 diabetes-associated dry eye: current evidence, causal uncertainty, and validation priorities.",
@@ -1913,7 +1958,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Probiotics and Prebiotics in Restoring Gastrointestinal Microbiota Dysbiosis: Emerging Alternatives to Antibiotic Therapy.",
@@ -1950,7 +1996,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Gut microbiome dynamics in acute infectious diarrhea: A conceptual framework from acute dysbiosis toward precision restoration (Review).",
@@ -1987,7 +2034,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Antibiotics and probiotics: How antibiotics affect the gut microbiome and the role of probiotics in its recovery",
@@ -2013,7 +2061,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "THE EFFECT OF ANTIBIOTICS AND PROBIOTICS  ON THE GASTROINTESTINAL  MICROBIOME",
@@ -2039,7 +2088,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "From Antibiotics to Probiotics: Sustainable Disease Management in Nile Tilapia Aquaculture",
@@ -2069,7 +2119,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Effect of intestinal microbiome, antibiotics, and probiotics in the prevention and management of ulcerative colitis",
@@ -2096,7 +2147,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Probiotics and the Gut Microbiome in Combat Sports: A Narrative Review of Performance, Recovery, and Health Pathways",
@@ -2125,7 +2177,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1Chapter 1 Gut Microbiome, Probiotics, and Gut Health: Concept, Recent Developments, and Future Insights",
@@ -2155,7 +2208,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Composition–Resistance Decoupling: Why Microbiome Recovery After Antibiotics Is Measured on the Wrong Clock",
@@ -2181,7 +2235,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Gut microbiome composition: back to baseline?",
@@ -2209,7 +2264,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Revealing the temporal dynamics of antibiotic anomalies in the infant gut microbiome with neural jump ODEs",
@@ -2241,7 +2297,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Statistical Methods for Microbiome Analysis: A brief review",
@@ -2268,7 +2325,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Microbes in the Moonlight: How the Gut Microbiota Influences Sleep",
@@ -2295,7 +2353,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Metagenomic analysis reveals shared and distinguishing features in horse and donkey gut microbiome and maternal resemblance of the microbiota in hybrid equids",
@@ -2322,7 +2381,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Aggregating Knockoffs for False Discovery Rate Control with an Application to Gut Microbiome Data",
@@ -2350,7 +2410,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bugs as Features (Part I): Concepts and Foundations for the Compositional Data Analysis of the Microbiome-Gut-Brain Axis",
@@ -2379,7 +2440,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Evidence for a multi-level trophic organization of the human gut microbiome",
@@ -2409,7 +2471,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100"

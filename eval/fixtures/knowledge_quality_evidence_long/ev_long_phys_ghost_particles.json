@@ -129,7 +129,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Modern Picture of the World for Biomedical",
@@ -163,7 +164,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Connectome-GPT-Worm - Fine-Tuning a Generative Biologically Trained (GBT) Model: Using the C. elegans Connectome for Language-Based Problems and Large Language Modelling",
@@ -199,7 +201,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Science Spoofs, Physics Pranks and Astronomical Antics",
@@ -230,7 +233,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Thinking in Babel (Poetry, Prose, Essay)",
@@ -269,7 +273,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bellevue",
@@ -297,7 +302,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "I Am Atlas",
@@ -336,7 +342,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Etude de l'accélération des rayons cosmiques par les ondes de choc des restes de supernovae dans les superbulles galactiques",
@@ -376,7 +383,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Neutrino physics with an opaque detector",
@@ -473,7 +481,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Supernova Neutrinos: Production, Oscillations and Detection",
@@ -521,7 +530,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Colloquium: Neutrino detectors as tools for nuclear security",
@@ -562,7 +572,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Theia: an advanced optical neutrino detector",
@@ -684,7 +695,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Atmospheric neutrinos and discovery of neutrino oscillations",
@@ -722,7 +734,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Detection of Neutrinos from Supernovae in Nearby Galaxies",
@@ -762,7 +775,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Neutrino Astronomy with the MACRO Detector",
@@ -899,7 +913,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Discovery potential of multiton xenon detectors in neutrino electromagnetic properties",
@@ -944,7 +959,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Scientists have found how to make people hallucinate, and how to measure what they see",
@@ -969,7 +985,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How many ants live on Earth? Scientists finally have an answer",
@@ -992,7 +1009,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exclusive: Have scientists found Leonardo da Vinci’s DNA?",
@@ -1015,7 +1033,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists May Have Finally Found Out What Causes Dyslexia",
@@ -1040,7 +1059,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How many oral cancers have you found—or missed—lately?",
@@ -1065,7 +1085,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists may have found an antidote to death cap mushroom poisoning",
@@ -1088,7 +1109,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists may have found magic ingredient behind ancient Rome’s self-healing concrete",
@@ -1111,7 +1133,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Scientists have found a way to turn trash bags into fuel",
@@ -1134,7 +1157,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1234,7 +1258,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Lunar-like silicate material forms the Earth quasisatellite (469219) 2016 HO3 Kamo`oalewa",
@@ -1269,7 +1294,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Origin of moderately volatile elements in Earth inferred from mass-dependent Ge isotope variations among chondrites",
@@ -1298,7 +1324,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Earth and Terrestrial Planet Formation",
@@ -1325,7 +1352,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Quantum scientists for disarmament: a manifesto",
@@ -1351,7 +1379,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Atmospheric dynamics of Earth-like tidally locked aquaplanets",
@@ -1378,7 +1407,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Formation and Dynamics of Super-Earth Planets",
@@ -1404,7 +1434,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How long do top scientists maintain their stardom? An analysis by region, gender and discipline: evidence from Italy",
@@ -1432,7 +1463,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "New Techniques for Neutrino Detection",
@@ -1457,7 +1489,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Status and recent results of the acoustic neutrino detection test system AMADEUS",
@@ -1487,7 +1520,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Future large volume neutrino detectors",
@@ -1512,7 +1546,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "THEORETICAL IMPLICATIONS OF RECENT NEUTRINO DISCOVERIES",
@@ -1537,7 +1572,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Impact of Spectral Photon Sorting in Large-Scale Neutrino Detectors",
@@ -1562,7 +1598,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Common simulation tools for large volume neutrino detectors",
@@ -1587,7 +1624,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Neutrino Detection with Two-Phase Emission Detectors",
@@ -1610,7 +1648,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Report of the Solar and Atmospheric Neutrino Experiments Working Group of the APS Multidivisional Neutrino Study",
@@ -1636,7 +1675,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Very Long Baseline Neutrino Oscillation Experiment for Precise Determination of Oscillation Parameters and Search for nu_mu -> nu_e Appearance and CP Violation",
@@ -1663,7 +1703,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Neutrino Factory and Beta Beam Experiments and Development",
@@ -1704,7 +1745,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Reactor Monitoring with Neutrinos",
@@ -1730,7 +1772,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Toroidal Magnetised Iron Neutrino Detector (MIND) for a Neutrino Factory",
@@ -1766,7 +1809,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Acoustic Neutrino Detection in Ice: Past, Present, and Future",
@@ -1792,7 +1836,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Prospects of the search for neutrino bursts from Supernovae with Baksan Large Volume Scintillation Detector",
@@ -1818,7 +1863,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:15:43+0100"

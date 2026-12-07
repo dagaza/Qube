@@ -123,7 +123,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The impacts of teaching growth mindset strategies to students in inquiry science 2 at Ferndale High School",
@@ -161,7 +162,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Impact of Growth Mindset on Student Confidence and Performance in Mathematics",
@@ -201,7 +203,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Growth Mindset School Community",
@@ -242,7 +245,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring the role of growth mindset in the transfer experiences of community college students",
@@ -281,7 +285,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SECONDARY BIOLOGY TEACHERS’ UNDERSTANDINGS OF GROWTH MINDSET",
@@ -323,7 +328,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Growth Mindset Intervention at the Community College Level: A Multiple Methods Examination of the Effects on Faculty and Students",
@@ -360,7 +366,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The effect of a growth mindset intervention on underprivileged students’ English intelligence mindset and academic resilience with perceived English teacher support as a moderator",
@@ -399,7 +406,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Do growth mindset interventions impact students’ academic achievement? A systematic review and meta-analysis with recommendations for best practices.",
@@ -440,7 +448,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work?",
@@ -486,7 +495,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Can growth mindset interventions improve academic achievement? A structured review of the existing evidence",
@@ -531,7 +541,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Growth Mindset Interventions and Academic Achievement: A Meta-Analysis of Implications for Educational Management",
@@ -571,7 +582,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Do rewards reinforce the growth mindset?: Joint effects of the growth mindset and incentive schemes in a field intervention.",
@@ -617,7 +629,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Impact of Growth Mindset Interventions on Students’ Motivation, Resilience, and Academic Achievement",
@@ -661,7 +674,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "An online growth mindset intervention in a sample of rural adolescent girls",
@@ -704,7 +718,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A national experiment reveals where a growth mindset improves achievement",
@@ -768,7 +783,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The effects of growth and fixed mindsets on academic procrastination among sports science students: the mediating role of locus of control.",
@@ -800,7 +816,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Effectiveness of a cognitively grounded mathematics intervention in a high school blended learning environment: achievement gains, implementation fidelity, and demographic variability.",
@@ -832,7 +849,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Associations between maths ability mindset, maths task preference and physiological responses to feedback during an arithmetic task across two primary school years.",
@@ -882,7 +900,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The relationship between growth mindset and mathematics achievement in Chinese middle school students: The role of achievement goals and grit.",
@@ -930,7 +949,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Infusing creativity into a college course: a pilot study.",
@@ -961,7 +981,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Distinct Roles of Personal and Perceived School Intelligence Mindsets in Learning Motivation and Achievement.",
@@ -994,7 +1015,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Parental academic involvement and academic engagement in adolescence: moderating effects of growth mindset across diverse educational contexts.",
@@ -1041,7 +1063,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Teacher and student mindsets in the classroom: Multilevel links with emotional support, achievement and anxiety.",
@@ -1075,7 +1098,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A, B, C or D – grades might not say all that much about what students are actually learning",
@@ -1100,7 +1124,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How AI Actually Works",
@@ -1125,7 +1150,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "APPERANCE",
@@ -1148,7 +1174,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Reconciliation by Stealth",
@@ -1173,7 +1200,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Working",
@@ -1198,7 +1226,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "ORGANIZER",
@@ -1221,7 +1250,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "THE MAKING",
@@ -1244,7 +1274,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "FOOTWORK",
@@ -1267,7 +1298,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
@@ -4124,7 +4156,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
@@ -6761,7 +6794,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Deep Search for Joint Sources of Gravitational Waves and High-Energy Neutrinos with IceCube During the Third Observing Run of LIGO and Virgo",
@@ -9004,7 +9038,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-5.0: Tests of General Relativity",
@@ -10854,7 +10889,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-4.0: Methods for Identifying and Characterizing Gravitational-wave Transients",
@@ -12691,7 +12727,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ultralight vector dark matter search using data from the KAGRA O3GK run",
@@ -14519,7 +14556,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-5.0: Observations from the Second Part of the Fourth LIGO-Virgo-KAGRA Observing Run and Updates to the Gravitational-Wave Transient Catalog",
@@ -16374,7 +16412,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Constraints on ultralight bosons from merging binary and remnant black holes observed during the second and third parts of the fourth LIGO-Virgo-KAGRA observing run",
@@ -18210,7 +18249,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Growth Mindset Interventions Impact Students’ Academic Achievement? A Systematic Review and Meta-Analysis with Recommendations for Best Practices",
@@ -18236,7 +18276,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Effect of Specific Feedback on Growth Mindset and Achievement",
@@ -18261,7 +18302,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Figure 3: Effect interventions on academic achievement by academic level.",
@@ -18284,7 +18326,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Figure 2: Effect interventions on academic achievement.",
@@ -18307,7 +18350,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Supplemental Material for Do Growth Mindset Interventions Impact Students’ Academic Achievement? A Systematic Review and Meta-Analysis With Recommendations for Best Practices",
@@ -18330,7 +18374,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Growth Mindset Interventions for Underprivileged Children: Academic Achievement and Developmental Outcomes at Aseema Foundation (Grades 1-3)",
@@ -18355,7 +18400,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Cognitive networks highlight differences and similarities in the STEM mindsets of human and LLM-simulated trainees, experts and academics",
@@ -18386,7 +18432,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Machine Learning Analysis of Heterogeneity in the Effect of Student Mindset Interventions",
@@ -18412,7 +18459,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Identifying supportive student factors for mindset interventions: A two-model machine learning approach",
@@ -18438,7 +18486,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Intrinsic motivation, Need for cognition, Grit, Growth Mindset and Academic Achievement in High School Students: Latent Profiles and Its Predictive Effects",
@@ -18466,7 +18515,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "What is essential is visible to the eye: Saliency in primary school ranking and its effect on academic achievements",
@@ -18495,7 +18545,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Psychological Determinants of Academic Integrity in the Use of Generative AI in Higher Education",
@@ -18522,7 +18573,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Flux growth of Sr(n+1)Ir(n)O(3n+1) [n=1, 2, infinity] crystals",
@@ -18553,7 +18605,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Dislocation pipe diffusion and solute segregation during the growth of metastable GeSn",
@@ -18583,7 +18636,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:07+0100"

@@ -124,7 +124,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Work with Us: How People and Organisations Can Catalyse Sustainable Change",
@@ -167,7 +168,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What We Know About Neighbourhood Change: A Literature Review",
@@ -205,7 +207,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Young people’s travel – What’s changed and why? Review and analysis",
@@ -255,7 +258,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Public Life of Older People Neighbourhoods and Networks",
@@ -295,7 +299,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring the Perspectives of Older People on the Concept of Home",
@@ -335,7 +340,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Neighbourhoods in Scottish New Towns",
@@ -378,7 +384,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Accessing the Neighbourhood: Built Environment Performance for People with Disability",
@@ -418,7 +425,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Impacts of Remote Work on Residential Space: A Review on Relocation, Multilocality, and Spatial Inequality",
@@ -462,7 +470,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Personal Adaptations to Remote Working in the Post-Pandemic City and Its Potential Impact on Residential Relocations: The Case of Istanbul",
@@ -502,7 +511,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "To move or not to move: A review of residential relocation trends after COVID-19",
@@ -547,7 +557,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Residential relocation and commuting distance under hybrid work in Paris and London",
@@ -589,7 +600,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Great Reshuffle: Remote Work and Residential Sorting",
@@ -628,7 +640,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Geography of Remote Work",
@@ -665,7 +678,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Monitoring and Analysis of Relocation and Reclamation of Residential Areas Based on Multiple Remote Sensing Indices",
@@ -705,7 +719,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A longitudinal perspective of residential relocation among Manitoba seniors",
@@ -745,7 +760,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "So many men, so little time: How people choose mates in the modern world",
@@ -770,7 +786,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "So, the NHMRC has found homeopathy doesn’t work. Now how do we get the message across?",
@@ -795,7 +812,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is it Worthwhile Continuing to Live, If No One Really Cares about You? A Different Approach to Understanding Why So Many People Are Killing Themselves and What We Can do About It",
@@ -820,7 +838,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How do people choose what food to buy? Answers depend on what you ask – so we built a research tool for African countries",
@@ -845,7 +864,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Trump has long speculated about using force against his own people. Now he has the pretext to do so",
@@ -870,7 +890,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "So Many Choices ... So Little Time... Which should I Choose?",
@@ -897,7 +918,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Transformational change is coming to how people live on Earth, UN climate adaptation report warns: Which path will humanity choose?",
@@ -922,7 +944,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Paths to Justice: Which Way Now?",
@@ -945,7 +968,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
@@ -974,7 +998,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Australian Aboriginal People: How to Misunderstand Their Science",
@@ -1000,7 +1025,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Simplications: Why and how we should rethink data of/by/for the people in smart homes and its privacy implications",
@@ -1027,7 +1053,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Toward Fairness in AI for People with Disabilities: A Research Roadmap",
@@ -1057,7 +1084,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Learning to Learn Relation for Important People Detection in Still Images",
@@ -1085,7 +1113,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Artificial Intelligence Fairness in the Context of Accessibility Research on Intelligent Systems for People who are Deaf or Hard of Hearing",
@@ -1116,7 +1145,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shifting Engagement With Cybersecurity: How People Discover and Share Cybersecurity Content at Work and at Home",
@@ -1143,7 +1173,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Security and Privacy Perspectives of People Living in Shared Home Environments",
@@ -1171,7 +1202,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Impact of Starting to Work from Home on Residential Relocation Decisions and Post-Relocation Commuting Distance",
@@ -1198,7 +1230,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Residential Relocation, and Commuting Distance under Hybrid Work in Paris and London",
@@ -1224,7 +1257,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Short-Run Model of Intraurban Residential Relocation",
@@ -1249,7 +1283,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding home-to-work distances of teleworkers. Residential mobilities and work relocation dynamics in Switzerland",
@@ -1276,7 +1311,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Great Reshuffle: Remote Work and Residential Sorting",
@@ -1302,7 +1338,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Built environment change effect on active transportation following residential and workplace relocation",
@@ -1331,7 +1368,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Generalized Costs of Relocation",
@@ -1356,7 +1394,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "TimeSenCLIP: A Time Series Vision-Language Model for Remote Sensing",
@@ -1386,7 +1425,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Double Q-Learning for Citizen Relocation During Natural Hazards",
@@ -1412,7 +1452,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Vision-Language Modeling Meets Remote Sensing: Models, Datasets and Perspectives",
@@ -1440,7 +1481,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Aggregated Deep Local Features for Remote Sensing Image Retrieval",
@@ -1469,7 +1511,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Change-Agent: Towards Interactive Comprehensive Remote Sensing Change Interpretation and Analysis",
@@ -1500,7 +1543,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Progressive Image Restoration Network for High-order Degradation Imaging in Remote Sensing",
@@ -1531,7 +1575,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Remote Sensing SpatioTemporal Vision-Language Models: A Comprehensive Survey",
@@ -1562,7 +1607,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Multi-scale Generalized Shrinkage Threshold Network for Image Blind Deblurring in Remote Sensing",
@@ -1592,7 +1638,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:10+0100"

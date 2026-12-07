@@ -179,7 +179,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 analogs: a comparison of new anti diabetic medications - presenting benefits and risks",
@@ -231,7 +232,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The role of wearable technology in the management of type 1 diabetes",
@@ -270,7 +272,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Update on technologies, medicines and treatments",
@@ -313,7 +316,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring Affordability, Accessibility, and Health Outcomes among Non-Diabetic Patients Using Anti-Obesity Injections: A Qualitative Study in Hamilton and the Niagara Region",
@@ -354,7 +358,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Innovations in Clinical Chemistry and Diabetes Management: Emerging Diagnostics and Therapeutic Approaches",
@@ -400,7 +405,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Left ventricular filling pressure, diastolic function, and heart rate",
@@ -435,7 +441,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Investigation of the Microbiota Changes in Obesity and Type 2 Diabetes: the Potential Role of Food Supplements",
@@ -478,7 +485,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 19th European Headache Congress (EHC).",
@@ -502,7 +510,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "ICE2026/JES2026 Abstract Book",
@@ -526,7 +535,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Poster Abstracts - NEXUS 2025",
@@ -550,7 +560,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts of the 7th World Parkinson Congress.",
@@ -574,7 +585,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts from the 2025 Annual Meeting of the Society of General Internal Medicine.",
@@ -598,7 +610,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "ePoster.",
@@ -622,7 +635,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "World Congress on Osteoporosis, Osteoarthritis and Musculoskeletal Diseases (WCO-IOF-ESCEO 2025).",
@@ -646,7 +660,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2025 Heart Disease and Stroke Statistics: A Report of US and Global Data From the American Heart Association.",
@@ -727,7 +742,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Interventions Actually Reduce Diabetes Distress? Evidence From RCTs",
@@ -753,7 +769,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fish oil supplements do not reduce cardiovascular deaths in people with diabetes without existing vascular disease",
@@ -779,7 +796,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -803,7 +821,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -827,7 +846,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -851,7 +871,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -875,7 +896,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -899,7 +921,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"Sodium–glucose cotransporter 2 inhibitors reduce the risk of incident type 2 diabetes in people with heart failure without diabetes: An analysis of real‐world, cohort data\"",
@@ -923,7 +946,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Algorithm and Related Application for Smart Wearable Devices to Reduce the Risk of Death and Brain Damage in Diabetic Coma",
@@ -950,7 +974,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Domain-specific Experts exist in MoE-based LLMs?",
@@ -979,7 +1004,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models",
@@ -1010,7 +1036,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SafeStep: AI-powered Travel Assistance for Elderly People with Frailty or Dementia",
@@ -1046,7 +1073,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Lagged Poincaré and auto-correlation analysis of Heart rate variability in diabetes",
@@ -1074,7 +1102,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Current and Future Perspectives of Zinc Oxide Nanoparticles in the Treatment of Diabetes Mellitus",
@@ -1101,7 +1130,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Diabetes Link: Platform for Self-Control and Monitoring People with Diabetes",
@@ -1133,7 +1163,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What do Blind and Low-Vision People Really Want from Assistive Smart Devices? Comparison of the Literature with a Focus Study",
@@ -1164,7 +1195,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy and Safety of Oral GLP-1 Receptor Agonists for Weight Loss in Adults Without Diabetes: An Updated Meta-Analysis.",
@@ -1206,7 +1238,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Model-based Evaluation of the Potential Public Health Impact of Expanding Medicare Coverage to Include Glucagon-like Peptide-1 Receptor Agonists (GLP-1 RAs) for Beneficiaries with Knee Osteoarthritis and Obesity.",
@@ -1247,7 +1280,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GLP-1-based Therapies in Obesity: Phenotype-first Care Across the Cardiovascular-kidney-liver-metabolic Continuum.",
@@ -1295,7 +1329,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Semaglutide and cardio-renal protection: Mechanistic insights from FLOW, SELECT and the NHE3 paradox.",
@@ -1329,7 +1364,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Cardiovascular Effects of a Broad Range of Interventions for Adults with Prediabetes: A Systematic Review of Randomized Controlled Trials.",
@@ -1380,7 +1416,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Cardiovascular effectiveness and musculoskeletal safety of tirzepatide, GLP-1 receptor agonists, and SGLT2 inhibitors in normal-weight adults with type 2 diabetes and established atherosclerotic cardiovascular disease: a cohort study using a federated electronic health record network.",
@@ -1433,7 +1470,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Semaglutide and optic neuritis in the FDA adverse event reporting system: a comparator-based, time-calibrated pharmacovigilance analysis.",
@@ -1481,7 +1519,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The MUSCLE-GLP1-CKD study: design and rationale of a prospective real-world cohort evaluating muscle health after subcutaneous semaglutide initiation in chronic kidney disease and type 2 diabetes.",
@@ -1534,7 +1573,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NCT05535322 — Real-world Evaluation of GLP-1 Receptor Agonists (GLP-1RA) on Efficacy and Persistence, Adherence and Therapeutic Inertia Among Type 2 Diabetes Adults With Obesity",
@@ -1560,7 +1600,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Primary Prevention of Cardiovascular and Heart Failure Events With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Their Combination in Type 2 Diabetes",
@@ -1610,7 +1651,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Cardiovascular Effects of GLP‐1 Receptor Agonists",
@@ -1654,7 +1696,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 Receptor Agonists for the Reduction of Atherosclerotic Cardiovascular Risk in Patients With Type 2 Diabetes",
@@ -1699,7 +1742,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 Receptor Agonists and Cardiovascular Disease in Patients with Type 2 Diabetes",
@@ -1743,7 +1787,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Adverse Effects of GLP-1 Receptor Agonists",
@@ -1788,7 +1833,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SGLT-2 inhibitors or GLP-1 receptor agonists for adults with type 2 diabetes: a clinical practice guideline",
@@ -1858,7 +1904,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis",
@@ -1911,7 +1958,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Cardiovascular effects of Glucagon-like peptide 1 (GLP-1) receptor agonists",
@@ -1955,7 +2003,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 receptor agonists for people with type 2 diabetes and peripheral artery disease: reducing uncertainty in clinical practice.",
@@ -2001,7 +2050,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GLP-1-Based Therapies for Cardiovascular Risk Reduction in Kazakhstan: Evidence, Affordability, Equity and Implementation Considerations.",
@@ -2041,7 +2091,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Special Issue \"Diabetes: Comorbidities, Therapeutics and Insights (3rd Edition)\".",
@@ -2067,7 +2118,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 based therapy of obesity and type 2 diabetes.",
@@ -2101,7 +2153,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Beyond the Scale: The Evolving Role of GLP1 Receptor Agonists in Modern HIV Care.",
@@ -2137,7 +2190,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Anti-obesity medications in people with kidney disease: a review.",
@@ -2166,7 +2220,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Skinny on the Use of GLP-1 Receptor Agonists in Peripheral Artery Disease.",
@@ -2201,7 +2256,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Adjunctive pharmacotherapy for obesity in type 1 diabetes: current evidence for GLP-1 receptor agonists.",
@@ -2239,7 +2295,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
@@ -2263,7 +2320,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
@@ -2287,7 +2345,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "GLP-1 Receptor Agonists Discontinuation and Cardiovascular Events in Type 2 Diabetes: A Population-Based Study",
@@ -2317,7 +2376,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Decision letter for \"&lt;scp&gt;GLP&lt;/scp&gt;‐1 receptor agonists and cardiovascular events in metabolically healthy or unhealthy obesity\"",
@@ -2341,7 +2401,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
@@ -2365,7 +2426,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
@@ -2389,7 +2451,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
@@ -2413,7 +2476,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Lower risk of death and cardiovascular events in patients with diabetes initiating GLP ‐1 receptor agonists or SGLT ‐2 inhibitors: a real‐world study on two Italian cohorts\"",
@@ -2437,7 +2501,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Utilizing AI and Social Media Analytics to Discover Adverse Side Effects of GLP-1 Receptor Agonists",
@@ -2467,7 +2532,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inference of Fine-Grained Event Causality from Blogs and Films",
@@ -2496,7 +2562,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Molecular dynamics simulations reveal the role of ceramicine B as novel PPARγ partial agonist against type 2 diabetes",
@@ -2523,7 +2590,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Automated cardiovascular magnetic resonance image analysis with fully convolutional networks",
@@ -2572,7 +2640,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Molecular determinants involved in the allosteric control of agonist affinity in the GABAB receptor by the GABAB2 subunit",
@@ -2605,7 +2674,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Copula-based Fully Bayesian Nonparametric Evaluation of Cardiovascular Risk Markers in the Mexico City Diabetes Study",
@@ -2637,7 +2707,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Zero-Dimensional Cardiovascular Modeling: A Personalized Approach to Non-Invasive Measurement and Sensitivity Analysis",
@@ -2664,7 +2735,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100"

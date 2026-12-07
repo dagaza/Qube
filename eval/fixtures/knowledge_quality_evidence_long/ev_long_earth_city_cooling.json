@@ -154,7 +154,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Cooling Access and the Future of Human Development",
@@ -195,7 +196,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The urban heat island effect in Malta and the adequacy of green roofs in its mitigation",
@@ -232,7 +234,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Urban planning – architectural report on thermal stress in the city of Warsaw",
@@ -275,7 +278,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A framework for adaptation Australian households to heat waves: Final Report",
@@ -340,7 +344,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Urban planning, design and management approaches to building urban resilience: a rapid review of the evidence",
@@ -388,7 +393,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generalised Recommendations regarding Passive Control Systems for Improved Air Quality and Climate Change MitigationDeliverable 7.2 iSCAPE project",
@@ -443,7 +449,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Heat Stress Adaptation within Informal, Low-Income Urban Settlements in Africa",
@@ -484,7 +491,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "High transpiration cooling by urban trees despite extreme summer heatwaves",
@@ -513,7 +521,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "An unusual new genus of istiodactylid pterosaur from China based on a near complete specimen",
@@ -541,7 +550,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ground Beetle (Coleoptera: Carabidae) Diversity and Body-Size Variation in Four Land Use Types in a Mountainous Area Near Beijing, China",
@@ -570,7 +580,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "New species of haematozoa from Apterygidae in New Zealand",
@@ -597,7 +608,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Book Review",
@@ -622,7 +634,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Urban Heat Conundrum - Water Conservation versus Mitigation: Part 2 Statements on Landscape Materials and Surfaces",
@@ -647,7 +660,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Urban Dislocations and the Politics of Educational Access",
@@ -672,7 +686,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "ISCRIMINATION AND LABOR FREEDOM IN THE FIELD OF EMPLOYMENT RELATIONS",
@@ -697,7 +712,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "reanalysis-era5-pressure-levels — ERA5 hourly data on pressure levels from 1940 to present",
@@ -721,7 +737,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "reanalysis-era5-single-levels — ERA5 hourly data on single levels from 1940 to present",
@@ -745,7 +762,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "reanalysis-era5-single-levels-monthly-means — ERA5 monthly averaged data on single levels from 1940 to present",
@@ -769,7 +787,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "reanalysis-era5-pressure-levels-monthly-means — ERA5 monthly averaged data on pressure levels from 1940 to present",
@@ -793,7 +812,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-lai-fapar — Leaf area index and fraction absorbed of photosynthetically active radiation 10-daily gridded data from 1981 to present",
@@ -817,7 +837,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-sea-level-global — Sea level gridded data from satellite observations for the global ocean from 1993 to present",
@@ -841,7 +862,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-methane — Methane data from 2002 to present derived from satellite observations",
@@ -865,7 +887,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "derived-gridded-glacier-mass-change — Glacier mass change gridded data from 1976 to present derived from the Fluctuations of Glaciers Database",
@@ -889,7 +912,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The effectiveness of cool and green roofs as urban heat island mitigation strategies",
@@ -931,7 +955,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Sustainable Mitigation Strategies for Urban Heat Island Effects in Urban Areas",
@@ -976,7 +1001,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Cool Pavement Strategies for Urban Heat Island Mitigation in Suburban Phoenix, Arizona",
@@ -1017,7 +1043,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Green Infrastructure as an Urban Heat Island Mitigation Strategy—A Review",
@@ -1057,7 +1084,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Mitigating the Urban Heat Island Effect in Megacity Tehran",
@@ -1099,7 +1127,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The interaction of rivers and urban form in mitigating the Urban Heat Island effect: A UK case study",
@@ -1141,7 +1170,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Urban Heat Island: Causes, Effects and Mitigation Measures - A Review",
@@ -1181,7 +1211,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Daytime Radiative Cooling: A Perspective toward Urban Heat Island Mitigation",
@@ -1221,7 +1252,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Urban Heat Island: Causes, impact and damage control measures",
@@ -1246,7 +1278,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "oncrete Jungles and Rising Temperatures: Understanding the Urban Heat Island Effect and Its Global Consequences",
@@ -1272,7 +1305,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Green and blue space significance to urban heat island mitigation",
@@ -1298,7 +1332,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Energy simulation outputs for different mitigation scenarios",
@@ -1327,7 +1362,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "UrbAlytics - Remote Sensing tools for Urban Heat Island Assessment and Climate Change Adaptation through Nature-Based Solutions",
@@ -1356,7 +1392,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Bibliometric analysis on the climatic effects of green buildings and artificial ıntelligence research trends",
@@ -1382,7 +1419,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "YASHIL INFRATUZILMA EKOLOGIK SHAHAR DIZAYNINING STRATEGIK ASOSI SIFATIDA",
@@ -1408,7 +1446,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Design and Planning Strategies to Reduce the Impact of Rising Temperature on Micro Climate of University Campuses in India",
@@ -1434,7 +1473,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "sis-energy-global-reanalysis — Global climate and energy indicators from 1950 to present derived from reanalysis",
@@ -1458,7 +1498,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-sea-ice-edge-type — Sea ice edge and type daily gridded data from 1978 to present derived from satellite observations",
@@ -1482,7 +1523,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "multi-origin-igcc-climate-change-indicators — Indicators of global climate change (IGCC) from 1750 to present",
@@ -1506,7 +1548,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-surface-radiation-budget — Surface radiation budget from 1979 to present derived from satellite observations",
@@ -1530,7 +1573,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "sis-extreme-indices-cmip6 — Climate extreme indices and heat stress indicators derived from CMIP6 global climate projections",
@@ -1554,7 +1598,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "derived-utci-historical — Thermal comfort indices derived from ERA5 reanalysis",
@@ -1578,7 +1623,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "seasonal-monthly-ocean — Seasonal forecast monthly averages of ocean variables",
@@ -1602,7 +1648,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "seasonal-monthly-pressure-levels — Seasonal forecast monthly statistics on pressure levels",
@@ -1626,7 +1673,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Potential benefits of cool roofs in reducing heat-related mortality during heatwaves in a European city",
@@ -1652,7 +1700,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Market-based approaches to promoting cool roofs in India: The effects of demonstration roofs and household education-entertainment on willingness-to-pay for cool roofs",
@@ -1678,7 +1727,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Market-based approaches to promoting cool roofs in India: The effects of demonstration roofs and household education-entertainment on willingness-to-pay for cool roofs",
@@ -1704,7 +1754,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Melbourne and Adelaide have been Australia’s most vulnerable major cities to killer heatwaves",
@@ -1729,7 +1780,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Which Special Kinds of Primes Have Been Considered?",
@@ -1752,7 +1804,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Thousands of city trees have been lost to development, when we need them more than ever",
@@ -1779,7 +1832,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "More trees can cool cities and cut death toll in heatwaves",
@@ -1804,7 +1858,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Influence of the Thermal Insulation Position in Standard and Cool Roofs on Their Contribution to Urban Heating During Heatwaves",
@@ -1832,7 +1887,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
@@ -4689,7 +4745,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
@@ -7326,7 +7383,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Deep Search for Joint Sources of Gravitational Waves and High-Energy Neutrinos with IceCube During the Third Observing Run of LIGO and Virgo",
@@ -9569,7 +9627,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-5.0: Observations from the Second Part of the Fourth LIGO-Virgo-KAGRA Observing Run and Updates to the Gravitational-Wave Transient Catalog",
@@ -11424,7 +11483,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ultralight vector dark matter search using data from the KAGRA O3GK run",
@@ -13252,7 +13312,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GWTC-4.0: Population Properties of Merging Compact Binaries",
@@ -15085,7 +15146,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Search for Compact Binary Coalescences with Sub-solar Mass Components in Data from the Second Part of LIGO-Virgo-KAGRA's Fourth Observing Run",
@@ -16929,7 +16991,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Search for gravitational waves emitted from SN 2023ixf",
@@ -18737,7 +18800,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Street-Level Urban Heat Island Mitigation: Assessing Cooling Effect of Green Infrastructure Using Urban Iot Sensor Big Data",
@@ -18764,7 +18828,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Urban heat island effect in India",
@@ -18791,7 +18856,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Dynamic Modeling of Urban Heat Island Effect and Mitigation  Strategies Based on Green Infrastructure",
@@ -18814,7 +18880,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Effective Cooling Networks: Optimizing Corridors for Urban Heat Island Mitigation",
@@ -18842,7 +18909,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Understanding Urban Heat Island Effect: Causes, Impacts, Factors, and Strategies for Better Livability and Climate Change Mitigation and Adaptation",
@@ -18870,7 +18938,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Assessing the Cooling Effect of Blue-Green Spaces: Implications for Urban Heat Island Mitigation",
@@ -18897,7 +18966,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Urban heat Island mitigation strategies in an arid climate. In outdoor thermal comfort reacheable",
@@ -18922,7 +18992,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Use of landscape metrics for the mitigation of the surface urban heat island effect in Mediterranean cities",
@@ -18950,7 +19021,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Thermal Modeling, Heat Mitigation, and Radiative Cooling for Double-Clad Fiber Amplifiers",
@@ -18979,7 +19051,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Urban Mobility",
@@ -19006,7 +19079,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Active Amplification of the Terrestrial Albedo to Mitigate Climate Change: An Exploratory Study",
@@ -19032,7 +19106,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mapping Urban Villages in China: Progress and Challenges",
@@ -19061,7 +19136,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Numerical simulation of the nocturnal cooling effect of urban trees considering the leaf area density distribution",
@@ -19089,7 +19165,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "InfraRed Investigation in Singapore (IRIS) Observatory: Urban heat island contributors and mitigators analysis using neighborhood-scale thermal imaging",
@@ -19117,7 +19194,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Detection and Simulation of Urban Heat Islands Using a Fine-Tuned Geospatial Foundation Model for Microclimate Impact Prediction",
@@ -19148,7 +19226,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Spatiotemporal gender differences in urban vibrancy",
@@ -19177,7 +19256,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:44+0100"

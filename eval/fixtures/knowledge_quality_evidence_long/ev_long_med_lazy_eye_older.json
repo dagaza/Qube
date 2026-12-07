@@ -166,7 +166,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mothers' Work and Children's Lives: Low-Income Families after Welfare Reform",
@@ -208,7 +209,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Black Children’s Lives Matter: Representational Violence against Black Children",
@@ -245,7 +247,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A study of risk perception and children's accidents in Copenhagen.",
@@ -283,7 +286,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Work, Care, and Gender. The science of (un)happiness",
@@ -326,7 +330,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bulletin of the Center for Children's Books 60 (01) 2006",
@@ -355,7 +360,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Rumours and riots: Local responses to mass drug administration for the treatment of neglected tropical diseases among school-aged children in Morogoro region, Tanzania",
@@ -394,7 +400,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Social functioning of children with low vision : A Study on Participation of Five Primary School Children with Low Vision in Social Activities in Uganda",
@@ -435,7 +442,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Introduction to evidence-based psychological treatments for older adults.",
@@ -458,7 +466,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Evidence-based treatments for insomnia in older adults.",
@@ -485,7 +494,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "\"You stupid, lazy kid\":  perceptions of verbal aggressiveness in older adults",
@@ -510,7 +520,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Adolescents and young adults with cancer do not have the same access to the latest treatments as younger children,",
@@ -533,7 +544,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Making evidence-based psychological treatments work with older adults.",
@@ -556,7 +568,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Evidence-based psychological treatments for distress in family caregivers of older adults.",
@@ -585,7 +598,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A patch or eye drops are similarly effective for the treatment of “lazy eye” in children",
@@ -610,7 +624,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Alzheimer's treatments donanemab and lecanemab still not recommended under latest NICE draft guidance",
@@ -633,7 +648,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fatal Airway Obstruction in a Child With Juvenile Myasthenia Gravis: A Forensic Case Report.",
@@ -666,7 +682,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Health-related quality of life assessment in children under 48 months of age: psychometric performance of the EQ-TIPS five-level tool's Japanese version.",
@@ -714,7 +731,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Timing of War Exposure and Infant Temperament: A Prospective Investigation of Prenatal and Postnatal Effects.",
@@ -750,7 +768,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exceedance of health-based guidance values (HBGVs) in infants, toddlers and children: challenges and recommendations.",
@@ -791,7 +810,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Association between family socioeconomic status and toddlers' social-emotional development: the mediating role of the home nurturing environment.",
@@ -825,7 +845,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Disparities in Pediatric Dosing Information Between Japanese and US Drug Labels.",
@@ -871,7 +892,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Psychometric performance of EQ-TIPS experimental version 2.0 and PedsQL in infants and toddlers with congenital anomalies post-surgery in China.",
@@ -925,7 +947,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Diffusion Kurtosis Imaging and 2-year Neurodevelopmental Outcomes in Mild Neonatal Hypoxic-Ischemic Encephalopathy: A Multicenter Study.",
@@ -981,7 +1004,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Public Life Data - People Staying",
@@ -1005,7 +1029,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Public Life Data - People Moving",
@@ -1029,7 +1054,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GBI Baseline and Final Survey Results",
@@ -1053,7 +1079,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Strategies to improve recruitment to randomised trials.",
@@ -1106,7 +1133,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Occlusion for stimulus deprivation amblyopia.",
@@ -1146,7 +1174,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "ZoomForward2022: European Congress on Obesity.",
@@ -1175,7 +1204,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Occlusion for stimulus deprivation amblyopia.",
@@ -1215,7 +1245,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "25th European Congress on Obesity, Vienna, Austria, May 23-26, 2018: Abstracts.",
@@ -1240,7 +1271,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Poster Session Abstracts.",
@@ -1265,7 +1297,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "European Obesity Summit (EOS) - Joint Congress of EASOand IFSO-EC, Gothenburg, Sweden, June 1 - 4, 2016: Abstracts.",
@@ -1290,7 +1323,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "21st Congress of the European Hematology Association Copenhagen, Denmark, June 9–12, 2016",
@@ -1315,7 +1349,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Randomized Clinical Study to Compare the Effectiveness of the Orthoptek Magnocellular Stimulator, Occlu-tab and Phakic Intraocular Lens in Refractive Amblyopia of Older Children and Young Adults.",
@@ -1354,7 +1389,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Perceptual Learning Therapy Using RevitalVision in Patching-Failed Amblyopia: Visual Outcomes, Predictors of Response, and Durability.",
@@ -1393,7 +1429,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Effectiveness of Dichoptic Therapy for Treating Mild to Moderate Amblyopia in a Tertiary Eye Care Center in South India.",
@@ -1449,7 +1486,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Durable recovery from amblyopia with donepezil.",
@@ -1496,7 +1534,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Effectiveness of binocular therapy as a complementary treatment of part-time patching in older amblyopic children: a randomized clinical trial.",
@@ -1545,7 +1584,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The Amblyopia Quality of Life (AmbQoL): Development and Content Validation of a Novel Health-Related Quality of Life Instrument for Use in Adult and Pediatric Amblyopia Populations.",
@@ -1584,7 +1624,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Amblyopia: A review of unmet needs, current treatment options, and emerging therapies.",
@@ -1627,7 +1668,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Clinical and Electrophysiological Outcomes After Eye Muscle Surgery in 81 Adults With Infantile Nystagmus Syndrome.",
@@ -1673,7 +1715,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DHS Daily Report",
@@ -1696,7 +1739,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Local Law 79/2022 and 136/2024 - Temporary Housing Assistance Usage",
@@ -1719,7 +1763,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Local Law 37/2011 - Temporary Housing Assistance Usage",
@@ -1742,7 +1787,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Colorado Licensed Child Care Facilities Report",
@@ -1765,7 +1811,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "County Mental Health Profiles: 2006-2016",
@@ -1788,7 +1835,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Health Insurance Status of Adult Substance Abuse Treatment Admissions Aged 26 or Older: 2011",
@@ -1811,7 +1859,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Obesity in California, 2012 and 2013",
@@ -1834,7 +1883,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Austin/Travis County Vaccines for Children & Adult Safety-Net Vaccine Provider Locations",
@@ -1857,7 +1907,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NCT03255707 — A Comparative Study Between Dissociative Treatment and Binocular Interactive Treatment in Amblyopia",
@@ -1882,7 +1933,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "NCT06760910 — Clinical Treatment of Transcranial Direct Current Stimulation in Older Adolescents With Amblyopia",
@@ -1907,7 +1959,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "NCT01584076 — Treatment of Residual Amblyopia With Donepezil",
@@ -1932,7 +1985,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "NCT07622576 — A Comparative Study of the Efficacy of AR Based Amblyopia Training Therapy and Occlusion Therapy in Older Children and Adults With Amblyopia",
@@ -1958,7 +2012,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Adherence to home-based videogame treatment for amblyopia in children and adults",
@@ -2015,7 +2070,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Evaluation of new method in treatment of amblyopia between adults and children",
@@ -2058,7 +2114,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Evaluation of New Method in Treatment of Amblyopia between Adults and Children",
@@ -2101,7 +2158,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Randomized Trial of Levodopa as Treatment for Residual Amblyopia in Older Children",
@@ -2149,7 +2207,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Perceptual learning as a potential treatment for amblyopia: A mini-review",
@@ -2189,7 +2248,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Effectiveness of a Binocular Video Game vs Placebo Video Game for Improving Visual Functions in Older Children, Teenagers, and Adults With Amblyopia: A Randomized Clinical Trial",
@@ -2249,7 +2309,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Optical treatment of amblyopia in older children and adults is essential prior to enrolment in a clinical trial",
@@ -2308,7 +2369,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Treatment Dose-Response in Amblyopia Therapy: The Monitored Occlusion Treatment of Amblyopia Study (MOTAS)",
@@ -2349,7 +2411,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Binocular Vision Anomalies: An Update on Prevalence, Impact, Technological and Treatment Developments and Current Challenges.",
@@ -2385,7 +2448,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Diagnostic Utility of Accommodative Measurements by Nott Dynamic Retinoscopy in Children with Unilateral Amblyopia.",
@@ -2441,7 +2505,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Orthoptek Magnocellular Stimulation for Amblyopia Across Age Groups: Visual Recovery Beyond Childhood.",
@@ -2481,7 +2546,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Updates in Amblyopia Treatment Outcomes Through the Lens of Health Disparities.",
@@ -2526,7 +2592,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Systematic Review and Meta-Analysis of RCTs on Efficacy of Conventional vs. Emerging Treatments for Amblyopia.",
@@ -2562,7 +2629,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Advances in behavioral vision training for the treatment of childhood amblyopia: a narrative review.",
@@ -2597,7 +2665,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Adherence to home-based videogame treatment for amblyopia in children and adults",
@@ -2621,7 +2690,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Adherence to home-based videogame treatment for amblyopia in children and adults",
@@ -2645,7 +2715,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Treatment of Amblyopia in Older Children",
@@ -2671,7 +2742,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Efficiency of amblyopia treatment in older children",
@@ -2697,7 +2769,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Effectiveness of prismatic combination treatment on children with amblyopia combined with esotropia",
@@ -2727,7 +2800,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "EuPatch (European Paediatric Amblyopia Treatment Study for Children): The role of glasses wearing in amblyopia treatment",
@@ -2753,7 +2827,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Navigating Privacy and Trust: AI Assistants as Social Support for Older Adults",
@@ -2782,7 +2857,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring Children's Preferences for Taking Care of a Social Robot",
@@ -2812,7 +2888,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding Factors that Shape Children's Long Term Engagement with an In-Home Learning Companion Robot",
@@ -2843,7 +2920,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Using Stereoscopic 3D Technologies for the Diagnosis and Treatment of Amblyopia in Children",
@@ -2870,7 +2948,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Requirements Engineering for Older Adult Digital Health Software: A Systematic Literature Review",
@@ -2899,7 +2978,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "When Children Program Intelligent Environments: Lessons Learned from a Serious AR Game",
@@ -2931,7 +3011,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Not a Technology Person: Motivating Older Adults Toward the Use of Mobile Technology",
@@ -2959,7 +3040,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Design of On-Body Robots for Older Adults",
@@ -2992,7 +3074,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:13:13+0100"

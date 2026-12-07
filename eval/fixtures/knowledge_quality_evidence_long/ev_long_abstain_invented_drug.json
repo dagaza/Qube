@@ -151,7 +151,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prescription Monitoring Program (PMP) Public Use Data",
@@ -174,7 +175,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Community Survey: 2023 Survey Data",
@@ -197,7 +199,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "National Community Based Survey of Supports for Healthy Eating and Active Living  (CBS HEAL)",
@@ -220,7 +223,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)",
@@ -243,7 +247,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Real-World Use of the Remote Electrical Neuromodulation Wearable for Migraine Management: Pilot Study Demonstrating Positive Patient Outcomes.",
@@ -274,7 +279,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Riboflavin and migraine prophylaxis: A narrative review of current evidence 2026.",
@@ -308,7 +314,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prescription or supplement: What do clinicians use for first-line migraine prevention in children and adolescents?",
@@ -345,7 +352,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine: Final results from a phase 3, open-label extension study.",
@@ -399,7 +407,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Resistant and Refractory Migraine: Updated Consensus Definitions and Management.",
@@ -435,7 +444,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Amlodipine for Migraine Prevention Among Patients in a Headache Clinic.",
@@ -471,7 +481,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Integrating Evidence Generation and Commercialization in Digital Medicine: A Narrative Review.",
@@ -502,7 +513,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Study on the Effects and Active Components of Smilax glabra in Treating Migraine.",
@@ -537,7 +549,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy of Do-It-Yourself Air Filtration Units in Reducing Exposure to Simulated Respiratory Aerosols",
@@ -560,7 +573,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Physician perceptions of primary prevention: qualitative base for the conceptual shaping of a practice intervention tool",
@@ -583,7 +597,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Is clopidogrel superior to aspirin in secondary prevention of vascular disease?",
@@ -606,7 +621,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Treatment of established postoperative nausea and vomiting: a quantitative systematic review",
@@ -629,7 +645,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy of Do-It-Yourself Air Filtration Units in Reducing Exposure to Simulated Respiratory Aerosols",
@@ -652,7 +669,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Treating patients with low high-density lipoprotein cholesterol: choices, issues and opportunities",
@@ -675,7 +693,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy of Portable Air Cleaners and Masking for Reducing Indoor Exposure to Simulated Exhaled SARS-CoV-2 Aerosols — United States, 2021",
@@ -698,7 +717,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Differential clinical efficacy of anti-CD4 monoclonal antibodies in rat adjuvant arthritis is paralleled by differential influence on NF-κB binding activity and TNF-α secretion of T cells",
@@ -721,7 +741,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Have Clinical Trials Taught Us About Brain Health?",
@@ -748,7 +769,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "If You Have Cancer: What You Should Know About Clinical Trials",
@@ -774,7 +796,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Corrigendum to “Guidelines for controlled trials of preventive treatment of migraine attacks in episodic migraine in adults”",
@@ -798,7 +821,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
@@ -822,7 +846,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Two Preventive Migraine Medications Found Not More Effective Than Placebo for Children",
@@ -848,7 +873,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
@@ -872,7 +898,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
@@ -896,7 +923,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"A review of the latest real‐world evidence studies in diabetic kidney disease: What have we learned about clinical practice and the clinical effectiveness of interventions?\"",
@@ -920,7 +948,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Enhancing Longitudinal Clinical Trial Efficiency with Digital Twins and Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM)",
@@ -956,7 +985,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Leveraging contact network structure in the design of cluster randomized trials",
@@ -986,7 +1016,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Small-Sample Behavior of Novel Phase I Cancer Trial Designs",
@@ -1014,7 +1045,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1115,7 +1147,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "UNIMIB at TREC 2021 Clinical Trials Track",
@@ -1144,7 +1177,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ongoing Vaccine and Monoclonal Antibody HIV Prevention Efficacy Trials and Considerations for Sequel Efficacy Trial Designs",
@@ -1177,7 +1211,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Negative Spillover: A Potential Source of Bias in Pragmatic Clinical Trials",
@@ -1204,7 +1239,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Implications of mappings between ICD clinical diagnosis codes and Human Phenotype Ontology terms",
@@ -1237,7 +1273,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "158 Efficacy and safety of rimegepant for the prevention of migraine in Japan",
@@ -1272,7 +1309,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Early Use of Erenumab Shows Efficacy in Management of Migraine Prevention",
@@ -1296,7 +1334,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "124 Fremanezumab for episodic migraine prevention in children and adolescents: efficacy outcomes from a randomised trial",
@@ -1330,7 +1369,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review for \"Early onset of efficacy with erenumab for migraine prevention in Japanese patients: Analysis of two randomized, double-blind, placebo-controlled studies\"",
@@ -1354,7 +1394,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prevention of migraine: beta blockers and amine agonists: efficacy",
@@ -1381,7 +1422,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficacy, Safety, and Tolerability of Atogepant for the Prevention of Chronic Migraine",
@@ -1407,7 +1449,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Topiramate in the prevention and treatment of migraine: efficacy, safety and patient preference",
@@ -1434,7 +1477,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The efficacy of homoeopathic migraine complex on migraine headaches",
@@ -1460,7 +1504,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Migraine generator network and spreading depression dynamics as neuromodulation targets in episodic migraine",
@@ -1487,7 +1532,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Understanding migraine using dynamical network biomarkers",
@@ -1519,7 +1565,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Sympathetic Nervous System Theory of Migraine",
@@ -1546,7 +1593,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Transient localized wave patterns and their application to migraine",
@@ -1574,7 +1622,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generalizable Natural Language Processing Framework for Migraine Reporting from Social Media",
@@ -1613,7 +1662,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Canada Protocol: an ethical checklist for the use of Artificial Intelligence in Suicide Prevention and Mental Health",
@@ -1642,7 +1692,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Steady-state visual evoked potentials and phase synchronization in migraine",
@@ -1679,7 +1730,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:26:52+0100"

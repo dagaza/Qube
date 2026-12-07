@@ -135,7 +135,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Faster Algorithms for Mining Shortest-Path Distances from Massive Time-Evolving Graphs",
@@ -168,7 +169,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Algorithms for Shortest Path Tour Problem in Large-Scale Road Network",
@@ -201,7 +203,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Label-constrained shortest path query processing on road networks",
@@ -233,7 +236,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Effective shortest travel-time path caching and estimating for location-based services",
@@ -265,7 +269,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Group Processing of Simultaneous Shortest Path Queries in Road Networks",
@@ -294,7 +299,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Edge-Based Shortest Path Caching for Location-Based Services",
@@ -324,7 +330,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Advanced Dynamic Programming in Semiring and Hypergraph Frameworks",
@@ -351,7 +358,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "LLMAP: LLM-Assisted Multi-Objective Route Planning with User Preferences",
@@ -381,7 +389,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Geo-mining: Discovery of Road and Transport Networks Using Directional Patterns",
@@ -409,7 +418,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Pretraining and Finetuning Language Models on Geospatial Networks for Accurate Address Matching",
@@ -438,7 +448,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Placing multi-modal, and multi-lingual Data in the Humanities Domain on the Map: the Mythotopia Geo-tagged Corpus",
@@ -473,7 +484,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "SpeedE: Euclidean Geometric Knowledge Graph Embedding Strikes Back",
@@ -501,7 +513,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fast Large-Scale Approximate Graph Construction for NLP",
@@ -530,7 +543,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "LLM-A*: Large Language Model Enhanced Incremental Heuristic Search on Path Planning",
@@ -561,7 +575,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Acceleration of Shortest Path and Constrained Shortest Path Computation",
@@ -602,7 +617,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "In Transit to Constant Time Shortest-Path Queries in Road Networks",
@@ -643,7 +659,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Shortest path speed up techniques : lower bounds and applications",
@@ -685,7 +702,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Preprocessing Speed-Up Techniques Is Hard",
@@ -723,7 +741,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Faster Batched Shortest Paths in Road Networks",
@@ -760,7 +779,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Shortest Paths in Road Networks: From Practice to Theory and Back",
@@ -798,7 +818,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Geometric Speed-Up Techniques for Finding Shortest Paths in Large Sparse Graphs",
@@ -842,7 +863,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "UniALT for regular language contrained shortest paths on a multi-modal transportation network",
@@ -880,7 +902,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Distributed Solution for Efficient K Shortest Paths Computation Over Dynamic Road Networks",
@@ -917,7 +940,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Point-to-point shortest paths on dynamic time-dependent road networks",
@@ -944,7 +968,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Shortest paths on dynamic graphs",
@@ -972,7 +997,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Efficient Estimation of Time-Dependent Shortest Paths Based on Shortcuts",
@@ -1004,7 +1030,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Distributed Solution for Efficient K Shortest Paths Computation over Dynamic Road Networks",
@@ -1035,7 +1062,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Accelerating Shortest Path Counting on Road Networks",
@@ -1067,7 +1095,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Exploiting Graph Structure for Accelerating the Calculation of Shortest Paths in Wordnets",
@@ -1094,7 +1123,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Sample-Efficient Human Evaluation of Large Language Models via Maximum Discrepancy Competition",
@@ -1131,7 +1161,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Hierarchical Phrase-based Translation Representations",
@@ -1162,7 +1193,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Learning to Exploit Structured Resources for Lexical Inference",
@@ -1192,7 +1224,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generalized Shortest-Paths Encoders for AMR-to-Text Generation",
@@ -1220,7 +1253,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Ranking and Semi-supervised Classification on Large Scale Graphs Using Map-Reduce",
@@ -1248,7 +1282,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Insights from Network Structure for Text Mining",
@@ -1276,7 +1311,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "KnowNet: Building a Large Net of Knowledge from the Web",
@@ -1304,7 +1340,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Extended Shortest Path Problem - Generalized Dijkstra-Moore and Bellman-Ford Algorithms",
@@ -1329,7 +1366,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shortest Path Algorithms: An Evaluation Using Real Road Networks",
@@ -1355,7 +1393,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Trafforithm - A Traffic-aware Shortest Path Algorithm in Real Road Networks with Traffic Influence Factors",
@@ -1381,7 +1420,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Faster Algorithms for Mining Shortest-Path Distances from Massive Time-Evolving Graphs",
@@ -1406,7 +1446,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DIJKSTRA-BASED ALGORITHMS FOR THE SHORTEST PATH PROBLEM WITH EDGES OF NEGATIVE LENGTH",
@@ -1432,7 +1473,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Faster parametric shortest path and minimum‐balance algorithms",
@@ -1459,7 +1501,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Much Do Aging Runners Really Slow Down? Maybe Less Than You Think",
@@ -1482,7 +1525,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How much weight do you actually need to lose? It might be a lot less than you think",
@@ -1507,7 +1551,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shortest-path percolation and structural robustness of quantum internet networks",
@@ -1534,7 +1579,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A Constrained Shortest Path Scheme for Virtual Network Service Management",
@@ -1568,7 +1614,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Cellular Automata Applications in Shortest Path Problem",
@@ -1599,7 +1646,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A parallel algorithm for the constrained shortest path problem on lattice graphs",
@@ -1625,7 +1673,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "An Empirical Evaluation of BMSSP and Dijkstra's Algorithm for the Lightning Network",
@@ -1653,7 +1702,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "When the path is never shortest: a reality check on shortest path biocomputation",
@@ -1679,7 +1729,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fast Exact Shortest Path and Distance Queries on Road Networks with Parametrized Costs",
@@ -1712,7 +1763,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability",
@@ -1743,7 +1795,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Towards effective use of constrained shortest paths in road networks",
@@ -1768,7 +1821,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "An Improved Shortest Path Algorithm for Computing One-to-One Shortest Paths on Road Networks",
@@ -1794,7 +1848,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "An efficient method to compute shortest paths in real road network",
@@ -1819,7 +1874,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Speed-Up Techniques for Shortest-Path Computations",
@@ -1845,7 +1901,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Inapproximability results for the inverse shortest paths problem with integer lengths and unique shortest paths",
@@ -1870,7 +1927,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Point-to-point shortest paths on dynamic time-dependent road networks",
@@ -1895,7 +1953,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Sketch-based Algorithms for Approximate Shortest Paths in Road Networks",
@@ -1923,7 +1982,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Shortest Paths in Microseconds",
@@ -1952,7 +2012,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Higher-order shortest paths in hypergraphs",
@@ -1980,7 +2041,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Querying Shortest Path on Large Time-Dependent Road Networks with Shortcuts",
@@ -2008,7 +2070,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Distributed Processing of k Shortest Path Queries over Dynamic Road Networks",
@@ -2040,7 +2103,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Shortest Path and Distance Queries on Road Networks: An Experimental Evaluation",
@@ -2071,7 +2135,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Collective Shortest Paths for Minimizing Congestion on Temporal Load-Aware Road Networks",
@@ -2100,7 +2165,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:53+0100"

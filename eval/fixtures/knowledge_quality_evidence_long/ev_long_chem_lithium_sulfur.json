@@ -20,7 +20,8 @@
     "arxiv": 3,
     "pubmed": 3,
     "pubchem": 3,
-    "chemrxiv": 3
+    "chemrxiv": 3,
+    "chembl": 3
   },
   "adapter_queries": {
     "production": {
@@ -29,7 +30,8 @@
       "arxiv": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
       "pubmed": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
       "pubchem": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
-      "chemrxiv": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles"
+      "chemrxiv": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles",
+      "chembl": "Why do lithium-sulfur batteries lose their capacity so quickly, and which of the recent fixes have actually made them last for hundreds of charge cycles"
     },
     "standalone": {
       "openalex": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
@@ -37,7 +39,8 @@
       "arxiv": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
       "pubchem": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
       "chemrxiv": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
-      "pubmed": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies"
+      "pubmed": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
+      "chembl": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies"
     }
   },
   "routes": {
@@ -82,21 +85,13 @@
       ]
     }
   },
-  "deferred_adapters": {
-    "production": [
-      "chembl"
-    ],
-    "standalone": [
-      "chembl"
-    ]
-  },
   "adapter_latency_ms": {
     "production": {
       "openalex": 1017.3,
       "crossref": 5524.3,
       "arxiv": 6349.7,
       "pubchem": 12408.8,
-      "chembl": 4513.3,
+      "chembl": 26940.6,
       "chemrxiv": 38578.0,
       "pubmed": 465.6
     },
@@ -105,7 +100,7 @@
       "crossref": 8269.6,
       "arxiv": 419.1,
       "pubchem": 658.3,
-      "chembl": 20266.4,
+      "chembl": 34511.1,
       "chemrxiv": 36768.2,
       "pubmed": 373.3
     }
@@ -163,7 +158,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Roadmap for a sustainable circular economy in lithium-ion and future battery technologies",
@@ -270,7 +266,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Advances in water splitting and lithium-ion batteries: pioneering sustainable energy storage and conversion technologies",
@@ -314,7 +311,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Battery Blind Spots: A Critical Examination of Lithium-Ion Sustainability in Electric Vehicles and Pathways to Greener Alternatives",
@@ -354,7 +352,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Microfluidic Membraneless Vanadium Redox Flow Battery",
@@ -395,7 +394,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Optimized data-driven measurement methods and devices for modeling diagnosis and prediction of batteries behavior",
@@ -438,7 +438,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Technical and economic feasibility of a high-temperature self-assembling battery",
@@ -473,7 +474,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Economic assessment of candidate materials for key components in a grid-scale liquid metal battery",
@@ -509,7 +511,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Thresholds: Why do we have them?",
@@ -532,7 +535,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recent advancements in carbon/sulfur electrode nanocomposites for lithium–sulfur batteries",
@@ -560,7 +564,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Why so many unions oppose vaccine mandates – even when they actually support them",
@@ -585,7 +590,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Why do adults get shorter as they age? And how much height do they actually lose?",
@@ -610,7 +616,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Recent developments in lithium–sulfur batteries",
@@ -639,7 +646,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
@@ -662,7 +670,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
@@ -685,7 +694,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Secondary cells and batteries containing alkaline or other non-acid electrolytes. Secondary lithium cells and batteries for portable applications",
@@ -708,7 +718,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Nanostructured S@VACNTs Cathode with Lithium Sulfate Barrier Layer for Exceptionally Stable Cycling in Lithium-Sulfur Batteries",
@@ -742,7 +753,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Graphene-Wrapped Sulfur Particles as a Rechargeable Lithium-Sulfur-Battery Cathode Material with High Capacity and Cycling Stability",
@@ -780,7 +792,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022",
@@ -854,7 +867,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
@@ -915,7 +929,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A One-Dimensional Energy Balance Model Parameterization for the Formation of CO2 Ice on the Surfaces of Eccentric Extrasolar Planets",
@@ -976,7 +991,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Trends and Characteristics of High-Frequency Type II Bursts Detected by CALLISTO Spectrometers",
@@ -1028,7 +1044,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Novel Lithium-Sulfur Polymer Battery Operating at Moderate Temperature",
@@ -1062,7 +1079,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Multi-nucleon transfer in the interaction of 977 MeV and 1143 MeV $^{204}$Hg with $^{208}$Pb",
@@ -1128,7 +1146,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Engineering Strategies for Suppressing the Shuttle Effect in Lithium–Sulfur Batteries",
@@ -1176,7 +1195,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Review—The Importance of Chemical Interactions between Sulfur Host Materials and Lithium Polysulfides for Advanced Lithium-Sulfur Batteries",
@@ -1221,7 +1241,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "A Perspective toward Practical Lithium–Sulfur Batteries",
@@ -1260,7 +1281,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Contiguous Interlayer/Separator System to Enable Low-Capacity Fade Lithium-Sulfur Batteries",
@@ -1305,7 +1327,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "MXenes: Synthesis strategies and lithium-sulfur battery applications",
@@ -1346,7 +1369,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Progress on the Critical Parameters for Lithium–Sulfur Batteries to be Practically Viable",
@@ -1389,7 +1413,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "2021 roadmap on lithium sulfur batteries",
@@ -1468,7 +1493,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Anode Improvement in Rechargeable Lithium–Sulfur Batteries",
@@ -1512,7 +1538,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in LithiumSulfur Batteries",
@@ -1535,7 +1562,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
@@ -1558,7 +1586,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Solvent Co‐Intercalation‐Induced Activation and Capacity Fade Mechanism of Few‐/Multi‐Layered MXenes in Lithium Ion Batteries",
@@ -1581,7 +1610,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mechanism and Kinetics of Capacity Fade in Lithium Sulfur Batteries",
@@ -1608,7 +1638,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Capacity Fade Analysis of Sulfur Cathodes in Lithium–Sulfur Batteries",
@@ -1635,7 +1666,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Dielectric Barrier Discharge (DBD) Plasma Coating of Sulfur for Mitigation of Capacity Fade in Lithium–Sulfur Batteries",
@@ -1668,7 +1700,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
@@ -1691,7 +1724,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Common Capacity Fade Mechanisms of Metal Foil Alloy Anodes with Different Compositions for Lithium Batteries",
@@ -1714,7 +1748,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Active Amplification of the Terrestrial Albedo to Mitigate Climate Change: An Exploratory Study",
@@ -1740,7 +1775,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Unveiling the origin of the capacity fade in MnO$_{2}$ zinc-ion battery cathodes through an analysis of the Mn vacancy formation",
@@ -1773,7 +1809,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "First-Principles Investigation of Anchoring Behavior of WS2 and WSe2 for Lithium-Sulfur Batteries",
@@ -1800,7 +1837,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Molecular simulations of electrolyte structure and dynamics in lithium-sulfur battery solvents",
@@ -1832,7 +1870,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "State Estimation for a Zero-Dimensional Electrochemical Model of Lithium-Sulfur Batteries",
@@ -1862,8 +1901,521 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544774",
+      "snippet": "CHEMBL3544774. Small molecule",
+      "full_text": "CHEMBL3544774. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544774",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544774",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544878",
+      "snippet": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "full_text": "CHEMBL3544878. Small molecule; C23H20F3N3O10S; MW 587.49 SMILES: NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544878",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544878",
+      "molecular_formula": "C23H20F3N3O10S",
+      "molecular_weight": "587.49",
+      "canonical_smiles": "NS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)cc2-c2ccc(C(=O)OC3O[C@H](C(=O)O)[C@@H](O)[C@H](O)[C@H]3O)cc2)cc1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL295392",
+      "snippet": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "full_text": "CHEMBL295392. Small molecule; C20H29N3O5; MW 391.47 SMILES: CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL295392",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL295392",
+      "molecular_formula": "C20H29N3O5",
+      "molecular_weight": "391.47",
+      "canonical_smiles": "CNC(=O)[C@H](Cc1ccc(OC)cc1)NC(=O)C1(CC(=O)NO)CCCCC1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544776",
+      "snippet": "CHEMBL3544776. Small molecule",
+      "full_text": "CHEMBL3544776. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544776",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544776",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL3544777",
+      "snippet": "CHEMBL3544777. Small molecule",
+      "full_text": "CHEMBL3544777. Small molecule",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL3544777",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL3544777",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2)",
+      "snippet": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2). Unknown; phase 4.0",
+      "full_text": "ALLOGENEIC T CELLS GENETICALLY MODIFIED WITH A RETROVIRAL VECTOR ENCODING FOR A TRUNCATED FORM OF THE HUMAN LOW AFFINITY NERVE GROWTH FACTOR RECEPTOR (DELTALNGFR) AND THE HERPES SIMPLEX I VIRUS THYMIDINE KINASE (HSV-TK MUT2). Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315097",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315097",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MIXTURE OF MMC AND TA",
+      "snippet": "MIXTURE OF MMC AND TA. Small molecule; C39H49FN4O11; MW 768.84 SMILES: CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C",
+      "full_text": "MIXTURE OF MMC AND TA. Small molecule; C39H49FN4O11; MW 768.84 SMILES: CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL13829",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL13829",
+      "molecular_formula": "C39H49FN4O11",
+      "molecular_weight": "768.84",
+      "canonical_smiles": "CC1(C)O[C@@H]2CC3C4CCC5=CC(=O)C=C[C@]5(C)[C@@]4(F)[C@@H](O)C[C@]3(C)[C@]2(C(=O)CO)O1.CO[C@@]12[C@H](COC(N)=O)C3=C(C(=O)C(C)=C(N)C3=O)N1C[C@@H]1N[C@@H]12",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL",
+      "snippet": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL. Small molecule; C74H80N2O24; MW 1381.44 SMILES: CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(",
+      "full_text": "MIXTURE OF DAUNORUBICIN AND PACLITAXEL. Small molecule; C74H80N2O24; MW 1381.44 SMILES: CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL411141",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL411141",
+      "molecular_formula": "C74H80N2O24",
+      "molecular_weight": "1381.44",
+      "canonical_smiles": "CC(=O)O[C@H]1C(=O)[C@@]2(C)C([C@H](OC(=O)c3ccccc3)[C@]3(O)C[C@H](OC(=O)[C@H](O)[C@@H](NC(=O)c4ccccc4)c4ccccc4)C(C)=C1C3(C)C)[C@]1(OC(C)=O)CO[C@@H]1C[C@@H]2O.COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(C)=O)C[C@@H]3OC1CC(N)C(O)C(C)O1",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "production",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SULFUR",
+      "snippet": "SULFUR. Small molecule; S8; MW 256.54; phase 4.0 SMILES: S1SSSSSSS1",
+      "full_text": "SULFUR. Small molecule; S8; MW 256.54; phase 4.0 SMILES: S1SSSSSSS1",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1235452",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1235452",
+      "molecular_formula": "S8",
+      "molecular_weight": "256.54",
+      "canonical_smiles": "S1SSSSSSS1",
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SULFUR HEXAFLUORIDE",
+      "snippet": "SULFUR HEXAFLUORIDE. Small molecule; F6S; MW 146.06; phase 4.0 SMILES: FS(F)(F)(F)(F)F",
+      "full_text": "SULFUR HEXAFLUORIDE. Small molecule; F6S; MW 146.06; phase 4.0 SMILES: FS(F)(F)(F)(F)F",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1796998",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1796998",
+      "molecular_formula": "F6S",
+      "molecular_weight": "146.06",
+      "canonical_smiles": "FS(F)(F)(F)(F)F",
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SULFUR DIOXIDE",
+      "snippet": "SULFUR DIOXIDE. Small molecule; O2S; MW 64.06; phase -1.0 SMILES: O=S=O",
+      "full_text": "SULFUR DIOXIDE. Small molecule; O2S; MW 64.06; phase -1.0 SMILES: O=S=O",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1235997",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1235997",
+      "molecular_formula": "O2S",
+      "molecular_weight": "64.06",
+      "canonical_smiles": "O=S=O",
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "TECHNETIUM TC 99M SULFUR COLLOID",
+      "snippet": "TECHNETIUM TC 99M SULFUR COLLOID. Unknown; phase 4.0",
+      "full_text": "TECHNETIUM TC 99M SULFUR COLLOID. Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1201529",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1201529",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "STANNOUS SULFUR COLLOID",
+      "snippet": "STANNOUS SULFUR COLLOID. Unknown; phase -1.0",
+      "full_text": "STANNOUS SULFUR COLLOID. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108009",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108009",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LITHIUM",
+      "snippet": "LITHIUM. Small molecule; Li; MW 6.94; phase 3.0 SMILES: [Li]",
+      "full_text": "LITHIUM. Small molecule; Li; MW 6.94; phase 3.0 SMILES: [Li]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1201333",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1201333",
+      "molecular_formula": "Li",
+      "molecular_weight": "6.94",
+      "canonical_smiles": "[Li]",
+      "max_clinical_phase": "3.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHLOROLITHIUM",
+      "snippet": "CHLOROLITHIUM. Small molecule; ClLi; MW 42.39 SMILES: [Cl-].[Li+]",
+      "full_text": "CHLOROLITHIUM. Small molecule; ClLi; MW 42.39 SMILES: [Cl-].[Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL69710",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL69710",
+      "molecular_formula": "ClLi",
+      "molecular_weight": "42.39",
+      "canonical_smiles": "[Cl-].[Li+]",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LITHIUM CARBONATE",
+      "snippet": "LITHIUM CARBONATE. Small molecule; CLi2O3; MW 73.89; phase 4.0 SMILES: O=C([O-])[O-].[Li+].[Li+]",
+      "full_text": "LITHIUM CARBONATE. Small molecule; CLi2O3; MW 73.89; phase 4.0 SMILES: O=C([O-])[O-].[Li+].[Li+]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1200826",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1200826",
+      "molecular_formula": "CLi2O3",
+      "molecular_weight": "73.89",
+      "canonical_smiles": "O=C([O-])[O-].[Li+].[Li+]",
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "standalone",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:29:21+0100"
+  "routes_added_at": "2026-12-07T16:17:46+0100"
 }

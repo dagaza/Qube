@@ -137,7 +137,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A Remote Sensing Investigation into the evolution of Folgefonna Glacier over the last 150 years",
@@ -173,7 +174,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Faster. Stronger. Better? : designing for enhanced engagement of extreme sports",
@@ -211,7 +213,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Mountain World in Danger: Climate change in the forests and mountains of Europe",
@@ -255,7 +258,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Using panarchy models to compare nature conservation dynamics of upland, sub-alpine and alpine pastures in case study areas of Cumbria, UK, and Trentino, Italy",
@@ -295,7 +299,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Climate or land use change: what affects Alpine grouse species more?",
@@ -334,7 +339,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "State of the Cryosphere Report 2025",
@@ -375,7 +381,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Backyard Effect How the Experience of Impacts of Climate Change Affects Opinion and Discourse",
@@ -417,7 +424,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Note on the Above",
@@ -442,7 +450,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Art. IV.—Notice of a Grant Engraved on Copper, Found at Kumbhi in the Saugor Territory",
@@ -467,7 +476,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstract of Meteorological Observations for the Month of April, 1853",
@@ -492,7 +502,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Literary Intelligence",
@@ -517,7 +528,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Art. I.—Sanscrit Inscription on the Slab Removed from Above the Kothoutiya Gate of the Fort Rohtas",
@@ -542,7 +554,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Remarks on Prof. Huxley's proposed Classification of Birds",
@@ -567,7 +580,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Herstellung kolloider Lösungen durch Zerstäubung von Metallen mit ultraviolettem Licht",
@@ -592,7 +606,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A 21-Dimensional Grand Unification Framework Part 2: Emergent Entropic Gravity, Multiversal Enclosure Membranes, and Informational Consciousness Couplings",
@@ -617,7 +632,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-methane — Methane data from 2002 to present derived from satellite observations",
@@ -641,7 +657,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-carbon-dioxide — Carbon dioxide data from 2002 to present derived from satellite observations",
@@ -665,7 +682,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "projections-cmip5-daily-single-levels — CMIP5 daily data on single levels",
@@ -689,7 +707,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "projections-cmip5-daily-pressure-levels — CMIP5 daily data on pressure levels",
@@ -713,7 +732,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "projections-cmip5-monthly-single-levels — CMIP5 monthly data on single levels",
@@ -737,7 +757,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "projections-cmip5-monthly-pressure-levels — CMIP5 monthly data on pressure levels",
@@ -761,7 +782,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "reanalysis-cerra-land — CERRA-Land sub-daily regional reanalysis data for Europe from 1984 to present",
@@ -785,7 +807,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "projections-cmip6 — CMIP6 climate projections",
@@ -815,7 +838,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "GlacierMIP – A model intercomparison of global-scale glacier mass-balance models and projections",
@@ -858,7 +882,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Enhancing Glacier-Climate Modeling: Integrating High-Resolution Climate Models for Improved Equilibrium Line Altitude Projections in the Alpine Glaciers",
@@ -901,7 +926,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Extrapolating glacier mass balance to the mountain-range scale: the European Alps 1900–2100",
@@ -939,7 +965,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "The impact of climate change and glacier mass loss on the hydrology in the Mont-Blanc massif",
@@ -988,7 +1015,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Towards the demise of French alpine glaciers: Parameterized modelling and perspectives on glacier evolution for the 1984-2100 period",
@@ -1032,7 +1060,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Global glacier changes: a revised assessment of committed mass losses and sampling uncertainties",
@@ -1073,7 +1102,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Past and future sea-level change from the surface mass balance of glaciers",
@@ -1114,7 +1144,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Long-term hydrological behavior of an Alpine glacier",
@@ -1154,7 +1185,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Centennial response of Greenland's three largest outlet glaciers",
@@ -1183,7 +1215,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Projected 21st-century mass change for Northern Hemisphere glaciers including frontal ablation",
@@ -1208,7 +1241,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Complex evolving patterns of mass loss from Antarctica's largest glacier",
@@ -1234,7 +1268,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Supplementary code for: \"Historical glacier change on Svalbard predicts doubling of mass loss by 2100\"",
@@ -1259,7 +1294,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "OGGM standard projections aggregated for 10 INARCH basins",
@@ -1286,7 +1322,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Relationship Between GHG Reduction and SLR Land Loss in Louisiana",
@@ -1314,7 +1351,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Damage intensity increases ice mass loss from Thwaites Glacier, Antarctica",
@@ -1343,7 +1381,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Supplementary data: Impact of a global temperature rise of 1.5 degrees Celsius on Asia's glaciers",
@@ -1371,7 +1410,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-terrestrial-water-storage — Terrestrial water storage anomaly data from 2002 to present derived from satellite gravimetry observations",
@@ -1395,7 +1435,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "derived-gridded-glacier-mass-change — Glacier mass change gridded data from 1976 to present derived from the Fluctuations of Glaciers Database",
@@ -1419,7 +1460,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "sis-energy-derived-reanalysis — Climate and energy indicators for Europe from 1979 to present derived from reanalysis",
@@ -1443,7 +1485,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "sis-ecde-aggregated-climate-indicators — Aggregated climate indicators for Europe from 1940 to 2100 derived from reanalysis and multi-model climate projections",
@@ -1467,7 +1510,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "sis-ecde-climate-indicators — Climate indicators for Europe from 1940 to 2100 derived from reanalysis and climate projections",
@@ -1491,7 +1535,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "satellite-groundwater-storage — Groundwater storage change data from 2002 to present derived from satellite gravimetry observations",
@@ -1515,7 +1560,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "sis-energy-derived-projections — Climate and energy indicators for Europe from 2005 to 2100 derived from climate projections",
@@ -1539,7 +1585,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "New Directions for the Twenty-First Century",
@@ -1562,7 +1609,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What do we really know about workers’ co-operatives?",
@@ -1587,7 +1635,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Greenland's Shrinking Glaciers",
@@ -1610,7 +1659,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Can We Predict What Happens at an Event Horizon?",
@@ -1636,7 +1686,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Learning in counterinsurgency: what do we really know?",
@@ -1659,7 +1710,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What Impact do Start-Ups Really Have on Regional or National Economic Development?",
@@ -1685,7 +1737,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Dog and Pony Shows Make a Difference? How Much Do Hearings Really Matter?",
@@ -1708,7 +1761,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Do Australian children have more problems today than twenty years ago?",
@@ -1731,7 +1785,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1831,7 +1886,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Precision Electroweak Measurements on the Z Resonance",
@@ -1864,7 +1920,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Correlation of the L-mode density limit with edge collisionality",
@@ -1902,7 +1959,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP",
@@ -1932,7 +1990,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Collisionality scaling of the tokamak density limit",
@@ -1968,7 +2027,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "MOA-2009-BLG-387Lb: A massive planet orbiting an M dwarf",
@@ -2021,7 +2081,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Galactic Chemical Evolution of phosphorus observed with IGRINS",
@@ -2082,7 +2143,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Extreme Magnification Microlensing Event OGLE-2008-BLG-279: Strong Limits on Planetary Companions to the Lens Star",
@@ -2124,7 +2186,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Local reduction of decadal glacier thickness loss through mass balance management in ski resorts",
@@ -2151,7 +2214,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Accelerated Mass Loss of Austre Lovénbreen Glacier, Svalbard: Drivers, Thresholds, and Projections",
@@ -2182,7 +2246,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Assessing the attribution of alpine glacier mass loss to anthropogenic warming over the last millennium using ensemble paleoclimate reconstructions and GCM simulations",
@@ -2209,7 +2274,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Robust attribution of global industrial-era glacier mass loss to anthropogenic climate change",
@@ -2236,7 +2302,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Supplementary material to \"Brief Communication: Recent estimates of glacier mass loss for western North America from laser altimetry\"",
@@ -2264,7 +2331,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Extrapolating glacier mass balance to the mountain range scale: the European Alps 1900–2100",
@@ -2289,7 +2357,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Modelling the fluctuations of two small alpine glaciers (Glacier de Tsanfleuron and Glacier du Sex Rouge, western Swiss Alps) throughout the Holocene (11.5 ka &amp;#8211; 2100 CE)",
@@ -2316,7 +2385,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Glaciologist traversing LeConte Glacier, North Cascades, Washington, during a glacier mass-balance observation program. Photo by Mark F. Meier.",
@@ -2339,7 +2409,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The ALPINE-ALMA [CII] survey: Survey strategy, observations and sample properties of 118 star-forming galaxies at $4<z<6$",
@@ -2374,7 +2445,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Glacier Model Intercomparison Project (GlacierMIP): Towards standardisation of global glacier projections",
@@ -2413,7 +2485,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Large-eddy Simulations of the Atmospheric Boundary Layer over an Alpine Glacier: Impact of Synoptic Flow Direction and Governing Processes",
@@ -2442,7 +2515,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The ALPINE-ALMA [CII] Survey: data processing, catalogs, and statistical source properties",
@@ -2503,7 +2577,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Radio evidence on the mass loss bi-stability jump",
@@ -2534,7 +2609,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Equatorial mass loss from Be stars",
@@ -2563,7 +2639,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Survival of Primordial Planetary Atmospheres: Mass Loss from Temperate Terrestrial Planets",
@@ -2591,7 +2668,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Pre-supernova mass loss predictions for massive stars",
@@ -2619,7 +2697,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:20:59+0100"

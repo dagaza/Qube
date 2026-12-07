@@ -163,7 +163,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Delivering CRISPR: a review of the challenges and approaches",
@@ -209,7 +210,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Delivery of CRISPR-Cas tools for in vivo genome editing therapy: Trends and challenges",
@@ -253,7 +255,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Revolutionizing in vivo therapy with CRISPR/Cas genome editing: breakthroughs, opportunities and challenges",
@@ -294,7 +297,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Nanoparticle-based advanced therapies: drug delivery and CRISPR/Cas mediated gene editing",
@@ -334,7 +338,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR-Cas9 Gene Therapy: Non-Viral Delivery and Stimuli-Responsive Nanoformulations",
@@ -380,7 +385,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Smart Genes for Resilient Agroecosystems: Genomic and CRISPR Technologies for",
@@ -424,7 +430,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Plant breeding advancements with “CRISPR-Cas” genome editing technologies will assist future food security",
@@ -464,7 +471,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The road toward AAV-mediated gene therapy of Duchenne muscular dystrophy.",
@@ -510,7 +518,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts of Scientific Presentations: 2026 AALAS National Meeting Houston, Texas",
@@ -534,7 +543,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "MicroRNA Nobel Prize: Timely Recognition and High Anticipation of Future Products-A Prospective Analysis.",
@@ -579,7 +589,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Biomaterials' Role in Improving Patient Care from Drug Testing and Delivery to Theragnostics and Regenerative Medicine.",
@@ -621,7 +632,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Bauru International Craniofacial Symposium: Comprehensive Care, Policy and Advocacy Proceedings.",
@@ -645,7 +657,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "From neuraminidase inhibitors to novel mechanisms: expanding therapeutic strategies against influenza.",
@@ -693,7 +706,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Abstracts of the 7th World Parkinson Congress.",
@@ -717,7 +731,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Posters",
@@ -741,7 +756,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Non-clinical safety considerations on genome editing using the CRISPR/Cas system",
@@ -770,7 +786,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "What is CRISPR gene editing, and how does it work?",
@@ -796,7 +813,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 2: Target genes editing by CRISPR/Cas9.",
@@ -820,7 +838,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Getting CRISPR to the Clinic",
@@ -846,7 +865,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Identification of HLB Susceptibility Genes in a Citrus Population Generated Using Multiplexed CRISPR/Cas9 Gene Editing",
@@ -872,7 +892,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "New CRISPR therapy is poised to gain first FDA approval to alter genes inside the body",
@@ -898,7 +919,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The Development of Herbicide Resistance Crop Plants Using CRISPR/Cas9-Mediated Gene Editing",
@@ -926,7 +948,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR genome-editing as a modern breeding technology: How do we do it?",
@@ -952,7 +975,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1053,7 +1077,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR-GPT for Agentic Automation of Gene-editing Experiments",
@@ -1099,7 +1124,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR SWAPnDROP -- A multifunctional system for genome editing and large-scale interspecies gene transfer",
@@ -1135,7 +1161,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Comparative Analysis of Machine Learning Algorithms for Predicting On-Target and Off-Target Effects of CRISPR-Cas13d for gene editing",
@@ -1169,7 +1196,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Fast Antibiotic resistance-Based gene editing of mammalian cells with CRISPR-Cas9 (FAB-CRISPR)",
@@ -1207,7 +1235,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Artificial Intelligence for CRISPR Guide RNA Design: Explainable Models and Off-Target Safety",
@@ -1235,7 +1264,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Collectively-enhanced optomechanical coupling in periodic arrays of scatterers",
@@ -1264,7 +1294,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Laser pointer prohibition: improving safety or driving misclassification",
@@ -1291,7 +1322,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Delivery Aspects of CRISPR/Cas for in Vivo Genome Editing",
@@ -1336,7 +1368,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Gene editing and CRISPR in the clinic: current and future perspectives",
@@ -1382,7 +1415,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Spatiotemporal control of CRISPR/Cas9 gene editing",
@@ -1428,7 +1462,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "CRISPR/Cas9 gene editing: New hope for Alzheimer's disease therapeutics",
@@ -1488,7 +1523,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Viral and nonviral nanocarriers for in vivo CRISPR-based gene editing",
@@ -1532,7 +1568,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Various Aspects of a Gene Editing System—CRISPR–Cas9",
@@ -1576,7 +1613,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Current applications and future perspective of CRISPR/Cas9 gene editing in cancer",
@@ -1625,7 +1663,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Comprehensive review of CRISPR-based gene editing: mechanisms, challenges, and applications in cancer therapy",
@@ -1670,7 +1709,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Strategies and mechanisms of precision genome engineering: From gene editing to genome writing",
@@ -1722,7 +1762,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Advances in gene transfer technologies: comparing viral and non-viral vectors for therapeutic applications.",
@@ -1764,7 +1805,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "CCR5 as a Therapeutic Target in HIV Disease: From CRISPR/Cas9 Gene Editing to Maraviroc-Mediated Inhibition.",
@@ -1809,7 +1851,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Next-generation CAR-T cell therapy against cancer: precision engineering, programmable immunity, and emerging clinical frontiers.",
@@ -1851,7 +1894,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Nanocarrier-Based Gene Delivery Systems: Mechanisms, Clinical Translation, and Future Perspectives.",
@@ -1894,7 +1938,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Advances in CRISPR Base Editing: From Molecular Evolution to Therapeutic Applications in Genomic Medicine.",
@@ -1940,7 +1985,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.",
@@ -1981,7 +2027,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Should ApoE4 gene editing therapy be approached with caution when AD is accompanied by retinal neurodegenerative diseases?",
@@ -2032,7 +2079,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Crispr-Based In Vivo Gene Editing For Rare And Previously Untreatable Diseases",
@@ -2058,7 +2106,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "CRISPR Technologies for In Vivo and Ex Vivo Gene Editing",
@@ -2084,7 +2133,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Patient safety - defining the problems, how to manage error, and strategies to address them",
@@ -2110,7 +2160,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Big Decisions—And How to Make Them",
@@ -2134,7 +2185,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Current widely-used web-based tools for CRISPR nucleases, base editors, and prime editors",
@@ -2162,7 +2214,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "CRISPR Technologies for In Vivo and Ex Vivo Gene Editing",
@@ -2188,7 +2241,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Patient safety - defining the problems, how to manage error, and strategies to address them",
@@ -2214,7 +2268,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Toward In Vivo Gene Therapy Using CRISPR",
@@ -2241,7 +2296,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Primer on the Gene Ontology",
@@ -2271,7 +2327,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Dynamic-eDiTor: Training-Free Text-Driven 4D Scene Editing with Multimodal Diffusion Transformer",
@@ -2303,7 +2360,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Gene Ontology: Pitfalls, Biases, Remedies",
@@ -2331,7 +2389,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Formalizing line editors in Coq",
@@ -2358,7 +2417,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:27:28+0100"

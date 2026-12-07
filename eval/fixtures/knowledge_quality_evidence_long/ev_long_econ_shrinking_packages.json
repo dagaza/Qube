@@ -121,7 +121,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Rate90-10 — Rate 90/10",
@@ -144,7 +145,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.TheilInd1 — Theil Index, GE(1)",
@@ -167,7 +169,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.1.TheilInd1 — Theil Index, GE(1), Rural",
@@ -190,7 +193,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.2.TheilInd1 — Theil Index, GE(1),Urban",
@@ -213,7 +217,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.GenEnt-1 — Generalized Entrophy, GE(-1)",
@@ -236,7 +241,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.GenEnt2 — Generalized Entrophy, GE(2)",
@@ -259,7 +265,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3.0.Gini_nozero — Gini Coefficient (No Zero Income)",
@@ -282,7 +289,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO_ROPI@DF_GVA_ROPI — Real gross value added by main economic activity (ROPI-adjusted for inflation) - Regions",
@@ -305,7 +313,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO_ROPI@DF_GDP_ROPI — Real gross domestic product (ROPI-adjusted for inflation) - Regions",
@@ -328,7 +337,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_REG_ECO_ROPI@DF_LPR_ROPI — Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
@@ -351,7 +361,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_INS@DF_BSI — Balance sheet and income statement of insurance companies",
@@ -374,7 +385,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_INS@DF_NB_COMP — Insurance companies and employees",
@@ -397,7 +409,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_INS@DF_UNDERWRITING — Premiums, claims and expenses of insurance companies",
@@ -420,7 +433,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_AFDD_STAT_ANNEX@DF_TAB27 — Africa's Development Dynamics (AfDD) Table 27 - Origin and destination of added value",
@@ -443,7 +457,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_EARNINGS@RMW — Real minimum wages at constant prices",
@@ -466,7 +481,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Food production and energy: how will high gas prices affect the North Carolina food supply?",
@@ -505,7 +521,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Non-cockfights : on doing/undoing gender in Shatila, Lebanon",
@@ -547,7 +564,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Language landscapes: The ESL teacher's guide to how English works",
@@ -585,7 +603,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Tesla as a Global Competitor: Strategic Control in the EV Transition",
@@ -627,7 +646,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Exploring financial and investment strategies as foundational pillars of successful African economies : a case study of Namibia",
@@ -669,7 +689,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Fabulous Future? : America and the World in 2040",
@@ -711,7 +732,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Community News Service of the 62nd Montana Legislature",
@@ -752,7 +774,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Cognitive Hacking and the Evolution of Semantic Attacks: Psychological Mechanisms, AI-Driven Tools, and Countermeasures in Contemporary Information Security: A Comprehensive Literature Review",
@@ -790,7 +813,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "1.1_YOUTH.LITERACY.RATE — Literacy rate, youth total (% of people ages 15-24)",
@@ -813,7 +837,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Cel — HOI: Mobile Phone",
@@ -836,7 +861,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Ele — HOI: Electricity",
@@ -859,7 +885,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.FPS — HOI: Finished Primary School",
@@ -882,7 +909,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Int — HOI: Internet",
@@ -905,7 +933,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.all — HOI: Mathematics Proficiency Level 2",
@@ -928,7 +957,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.prv — HOI: Mathematics Proficiency Level 2, Private schools",
@@ -951,7 +981,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "2.0.hoi.Math.pl_2.pub — HOI: Mathematics Proficiency Level 2, Public schools",
@@ -974,7 +1005,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAXBEN_PTR@DF_PTRCCUB — Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
@@ -997,7 +1029,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_FUA_TERR@DF_LAU — Local administrative units - Cities and FUAs",
@@ -1020,7 +1053,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_CBCR@DF_CBCRIII — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE group and by tax jurisdiction  - Corporate tax statistics",
@@ -1043,7 +1077,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_CBCR@DF_CBCRIV — Country-by-country reporting (CbCR) - Aggregate totals by the effective tax rate of the MNE sub-group and by tax jurisdiction - Corporate tax statistics",
@@ -1066,7 +1101,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_NECR@DF_NECRSREVFOR — Revenue forgone and net effective carbon rates",
@@ -1089,7 +1125,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_DAC2@DF_DAC2B — DAC2B: Other official flows (OOF) and export credits",
@@ -1112,7 +1149,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_TAXBEN_PTR@DF_PTRCCSA — Effective tax rates on taking up work when claiming minimum income and using childcare services",
@@ -1135,7 +1173,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "DSD_SOCX_AGG@DF_PUB_DIS_SIC — Public expenditure on disability and sickness cash benefits in % GDP",
@@ -1158,7 +1197,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Assessing Consumers' Perception of Shrinkflation in Nigeria and its Implication for Sustainable Development",
@@ -1204,7 +1244,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "CONSUMER RESPONSES TO SHRINKFLATION IN THE FMCG SECTOR: A SYSTEMATIC LITERATURE REVIEW",
@@ -1248,7 +1289,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Shortcuts to Profit: Investigating the Economics of Shrinkflation And Skimpflation",
@@ -1288,7 +1330,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "The When Prices Stay the Same, but Contents Shrink: Shrinkflation and Consumer Behavior",
@@ -1326,7 +1369,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "\"To what extent has shrinkflation impacted consumer purchasing power and product value perception in the FMCG sector during recent inflationary periods?\"",
@@ -1367,7 +1411,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "NEW INFLATION PHENOMENA FROM A BEHAVIORAL ECONOMICS PERSPECTIVE: A THEORETICAL MODELING APPROACH",
@@ -1408,7 +1453,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Competition and Inflation",
@@ -1446,7 +1492,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Retailing in times of soaring inflation: What we know, what we don't know, and a research agenda",
@@ -1482,7 +1529,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
@@ -1509,7 +1557,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Raising the Inflation Target: How Much Extra Room Does It Really Give?",
@@ -1536,7 +1585,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Much Do Oil Prices Affect Inflation?",
@@ -1562,7 +1612,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Fact Check: how much does the UK actually pay to the EU?",
@@ -1588,7 +1639,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How Much Control Over Me Does This Person Actually Have?",
@@ -1614,7 +1666,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How much does Limit Order Book Microstructure Add beyond Quote Geometry?",
@@ -1640,7 +1693,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The Security Tax: How Much Does “Don’t Tell Anyone You Own Bitcoin” Actually Cost?",
@@ -1666,7 +1720,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability",
@@ -1698,7 +1753,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Electromagnetic energy calibration of the SoLid detector with horizontal muons",
@@ -1725,7 +1781,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The CCube reconstruction algorithm for the SoLid experiment",
@@ -1752,7 +1809,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "How to Read a Research Compendium",
@@ -1781,7 +1839,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A White Paper on SoLID (Solenoidal Large Intensity Device)",
@@ -1813,7 +1872,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Introduction to High-Temperature Superconductivity for Solid State Chemists",
@@ -1840,7 +1900,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The most fundamental question of all times",
@@ -1870,7 +1931,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Prices, Profits, Proxies, and Production",
@@ -1899,7 +1961,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shrinkflation: Smaller Packages, Same Prices-Implications for inflation Measurement and Consumer Purchasing Power Author: Alexi Yazzie",
@@ -1925,7 +1988,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Figure 14. Consumers' and firms' inflation expectations",
@@ -1949,7 +2013,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "IT-Enabled Shrinkflation Management for Kopi Esensi’s Inflation-Driven Cost Challenges",
@@ -1977,7 +2042,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Shrinkflation across borders: examining Japan’s response and global implications amid rising inflation",
@@ -2005,7 +2071,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Reduflación: estrategia para lidiar con la inflación",
@@ -2033,7 +2100,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A note on the effect of inflation on consumers' expenditure",
@@ -2059,7 +2127,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Salience and Shrinkflation",
@@ -2085,7 +2154,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Inflation: a Python library for classical and quantum causal compatibility",
@@ -2114,7 +2184,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Macroeconomic Effects of Inflation Targeting: A Survey of the Empirical Literature",
@@ -2141,7 +2212,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inflection point inflation and reheating",
@@ -2169,7 +2241,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "The graceful exit from the anomaly-induced inflation: Supersymmetry as a key",
@@ -2196,7 +2269,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Inflection-point Higgs Inflation",
@@ -2224,7 +2298,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Complex Field Inflation",
@@ -2252,7 +2327,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Generalized Non-Commutative Inflation",
@@ -2280,7 +2356,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "A review of Quintessential Inflation",
@@ -2308,7 +2385,8 @@
           "route_added": true
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:18:55+0100"

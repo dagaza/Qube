@@ -146,7 +146,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Role of metal 3D printing to increase quality and resource-efficiency in the construction sector",
@@ -196,7 +197,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3D Printing of Metals",
@@ -234,7 +236,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Optimization of 4D/3D printing via machine learning: A systematic review",
@@ -284,7 +287,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Machine Learning Approaches for FDM-Based 3D Printing: A Literature Review",
@@ -325,7 +329,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Development of a metal 3D printing process for jewelry production utilizing titanium",
@@ -367,7 +372,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Additive manufacturing: expanding 3D printing horizon in industry 4.0",
@@ -408,7 +414,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Review—Electropolishing of Additive Manufactured Metal Parts",
@@ -444,7 +451,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Effects of Post-processing on the Surface Finish, Porosity, Residual Stresses, and Fatigue Performance of Additive Manufactured Metals: A Review",
@@ -489,7 +497,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "On the fatigue strength enhancement of additive manufactured AlSi10Mg parts by mechanical and thermal post-processing",
@@ -537,7 +546,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Residual Stress in Metal Additive Manufacturing",
@@ -581,7 +591,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Surface post-treatments for metal additive manufacturing: Progress, challenges, and opportunities",
@@ -625,7 +636,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Improved fatigue strength of additively manufactured Ti6Al4V by surface post processing",
@@ -671,7 +683,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Laser polishing for improving fatigue performance of additive manufactured Ti-6Al-4V parts",
@@ -716,7 +729,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Hot isostatic pressing in metal additive manufacturing: X-ray tomography reveals details of pore closure",
@@ -760,7 +774,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Fatigue behaviour of additively-manufactured metallic parts",
@@ -804,7 +819,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "for Additive Manufacturing\tPost Processing Methods  Standard Specification for Thermal Post-Processing Metal Parts Made Via Powder Bed Fusion",
@@ -829,7 +845,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
@@ -854,7 +871,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Standard for Additive Manufacturing  Post Processing Methods   Standard Specification for Thermal Post-Processing Metal Parts Made  Via Powder Bed Fusion",
@@ -879,7 +897,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Evaluating the Cost of Machined Parts",
@@ -902,7 +921,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multifunctional Printing: Incorporating Electronics into 3D Parts Made by Additive Manufacturing",
@@ -925,7 +945,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "3D printing pure tungsten parts",
@@ -948,7 +969,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "What is ‘levelling up’ and how much progress has been made?",
@@ -973,7 +995,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Machined PM parts: does the ‘X-Factor’ hold key to success?",
@@ -998,7 +1021,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "This paper has been withdrawn",
@@ -1024,7 +1048,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X",
@@ -1057,7 +1082,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Large Interferometer For Exoplanets (LIFE): IV. Ideal kernel-nulling array architectures for a space-based mid-infrared nulling interferometer",
@@ -1085,7 +1111,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Interferometer For Exoplanets (LIFE): XIII. The Value of Combining Thermal Emission and Reflected Light for the Characterization of Earth Twins",
@@ -1122,7 +1149,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Interferometer For Exoplanets (LIFE): IX. Assessing the Impact of Clouds on Atmospheric Retrievals at Mid-Infrared Wavelengths with a Venus-Twin Exoplanet",
@@ -1160,7 +1188,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Interferometer For Exoplanets (LIFE): V. Diagnostic potential of a mid-infrared space-interferometer for studying Earth analogs",
@@ -1194,7 +1223,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Large Interferometer For Exoplanets (LIFE): III. Spectral resolution, wavelength range and sensitivity requirements based on atmospheric retrieval analyses of an exo-Earth",
@@ -1231,7 +1261,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Multi-messenger Observations of a Binary Neutron Star Merger",
@@ -1331,7 +1362,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Post-Processing of Additively Manufactured Metal Parts",
@@ -1356,7 +1388,8 @@
           "rank": 0
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review2)",
@@ -1379,7 +1412,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Review: Plasma electrolytic polishing of additively manufactured metal parts: Optimizing the post processing workflow (Round1/Review1)",
@@ -1402,7 +1436,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Fräsbearbeitung von Additivbauteilen*/Milling of additively manufactured parts – post-processing potential for automation of additively manufactured serial parts",
@@ -1428,7 +1463,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Enhancing tensile and fatigue properties of additively manufactured alloys by post-processing heat treatment",
@@ -1453,7 +1489,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Predicting Inherent Fatigue Scatter of Additively Manufactured Micro-Sized Metal Parts Using Synthetic Surfaces Regenerated by Generative Adversarial Networks",
@@ -1478,7 +1515,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A review on post processing techniques of additively manufactured metal parts for improving the material properties",
@@ -1504,7 +1542,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "A holistic review on fatigue properties of additively manufactured metals",
@@ -1537,7 +1576,8 @@
           "rank": 1
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     },
     {
       "title": "Reverse Engineering of Additively Manufactured Parts: Integrating 3D Scanning and Simulation-Driven Distortion Compensation",
@@ -1566,7 +1606,8 @@
           "rank": 2
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "MM-Open5x: Practical Conformal Electronics via Multi-Material Multi-Axis Additive Manufacturing",
@@ -1596,7 +1637,8 @@
           "rank": 3
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "5-axis Multi-material Desktop Additive Manufacturing of Conformal Antennas",
@@ -1625,7 +1667,8 @@
           "rank": 4
         }
       ],
-      "label": null
+      "label": "irrelevant",
+      "label_source": "model"
     },
     {
       "title": "Machine learning for predicting fatigue properties of additively manufactured materials",
@@ -1659,7 +1702,8 @@
           "rank": 5
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Uncertainty quantification of fatigue initiation life for powder bed fusion metal additive manufacturing",
@@ -1687,7 +1731,8 @@
           "rank": 6
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
     },
     {
       "title": "Defect-based characterization of the fatigue behavior of additively manufactured titanium aluminides",
@@ -1718,7 +1763,8 @@
           "rank": 7
         }
       ],
-      "label": null
+      "label": "relevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-12-07T15:16:29+0100"
