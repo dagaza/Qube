@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Literal, Optional
 from core.discourse_patterns import has_possessive_anaphor, is_deictic_prompt, is_deictic_topic_phrase
 from core.discourse_query_rewrite import REWRITE_CONFIDENCE_MIN, ResolvedUserQuery
 from core.discourse_referent_policy import fallback_referent
+from core.discourse_retry import retry_grounded_prompt
 
 if TYPE_CHECKING:
     from core.discourse_intent import FollowUpClassification
@@ -41,6 +42,7 @@ RewriteReason = Literal[
     "anchor_rejected",
     "not_follow_up",
     "conversation_health",
+    "retry_prior_question",
 ]
 
 _PROPER_NAME = re.compile(
@@ -223,11 +225,14 @@ def resolve_discourse_prompt_rewrite(
     follow_up: "FollowUpClassification",
     discourse: "DiscourseState | None",
     allow_rewrite: bool = True,
+    retry_question: str | None = None,
 ) -> DiscoursePromptRewrite:
     """
     Decide how to ground the latest user turn for prompt history.
 
     Original DB/UI text is unchanged; this only affects inference prompt assembly.
+    ``retry_question`` is the earlier question a retry ("Try again.") stands
+    for; the model answers that question.
     """
     original = (user_message or "").strip()
     if not original:
@@ -235,6 +240,17 @@ def resolve_discourse_prompt_rewrite(
 
     if not allow_rewrite:
         return _unchanged(original, "conversation_health")
+
+    question = (retry_question or "").strip()
+    if question:
+        return DiscoursePromptRewrite(
+            original=original,
+            grounded=retry_grounded_prompt(question),
+            rewrite_anchor=None,
+            rewrite_confidence=1.0,
+            rewrite_reason="retry_prior_question",
+            applied=True,
+        )
 
     if resolved_query is not None and resolved_query.succeeded:
         anchor = _anchor_from_substitutions(resolved_query)
