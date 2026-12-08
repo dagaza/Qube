@@ -499,7 +499,7 @@ class _Captured(unittest.TestCase):
         # only S50's topic search (D128) or S51's second search (D131) found are
         # labelled and counted in those stages' tests.
         return [c for c in fx["candidates"]
-                if any(h["query"] not in ("topic", "second") for h in c["retrieved"])]
+                if any(h["query"] not in ("topic", "second", "second_production") for h in c["retrieved"])]
 
     @staticmethod
     def _key(row: dict) -> str:

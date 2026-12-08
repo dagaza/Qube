@@ -295,6 +295,7 @@ class S51CaptureTests(unittest.TestCase):
             self.assertEqual(qe.validate_fixture(fixture), [], fixture["id"])
             for cand in fixture["candidates"]:
                 hits = cand.get("retrieved") or []
+                hits = [h for h in hits if h.get("query") != "second_production"]  # D132's later arm
                 if hits and all(h.get("query") == "second" for h in hits):
                     labels[cand["label"]] += 1
         self.assertEqual(labels, {"relevant": 25, "partial": 162, "irrelevant": 674})
@@ -439,6 +440,42 @@ class SecondArmCaptureTests(unittest.TestCase):
         self.assertEqual((added, self.calls), (0, []))
         self.assertIsNone(fixture["second"]["query"])
         self.assertNotIn("second", fixture["adapter_queries"])
+
+    def test_production_first_pool_writes_its_own_arm(self) -> None:
+        # D132: the second query drawn from the whole question's pool, over production's routes.
+        fixture = self._fixture(topic=False)
+        before = len(fixture["candidates"])
+        self._run(self.tool.add_second_arm, fixture, depth=3, score_terms=self._scores, first_pool="production")
+        self.assertNotIn("second", fixture)
+        record = fixture["second_production"]
+        self.assertEqual((record["source"], record["term"], record["first_pool"]), ("term", "Amblyopia", "production"))
+        routes = fixture["routes"]["production"]
+        union = list(dict.fromkeys(a for ids in routes.values() for a in ids))
+        self.assertEqual(sorted(a for a, _ in self.calls), sorted(union))
+        self.assertEqual(fixture["routes"]["second_production"], routes)
+        self.assertEqual(fixture["adapter_queries"]["second_production"], {a: record["query"] for a in union})
+        self.assertEqual({c["label"] for c in fixture["candidates"][before:]}, {None})
+        queries = {h["query"] for c in fixture["candidates"] for h in c["retrieved"]}
+        self.assertIn("second_production", queries)
+        self.assertFalse(queries & {"topic", "second"})
+        self.assertEqual(qe.validate_fixture(fixture), [])
+        pool = qe.fixture_pool(fixture, query_mode="production", pool_mode="widened")
+        self.assertTrue(all(any(h["query"] == "production" for h in r["retrieved"]) for r in pool))
+
+    def test_both_arms_keep_apart(self) -> None:
+        fixture = self._fixture()
+        self._run(self.tool.add_second_arm, fixture, depth=3, score_terms=self._scores)
+        calls = len(self.calls)
+        self._run(self.tool.add_second_arm, fixture, depth=3, score_terms=self._scores, first_pool="production")
+        self.assertEqual(fixture["second"]["first_pool"], "topic")
+        self.assertEqual(fixture["second_production"]["first_pool"], "production")
+        self.assertGreater(len(self.calls), calls)  # the production arm searches for itself
+        self.assertTrue(set(fixture["adapter_queries"]).issuperset({"second", "second_production"}))
+
+    def test_an_unknown_first_pool_is_refused(self) -> None:
+        fixture = self._fixture()
+        with self.assertRaises(SystemExit):
+            self._run(self.tool.add_second_arm, fixture, depth=3, score_terms=self._scores, first_pool="standalone")
 
     def test_a_subject_no_row_names_is_not_searched(self) -> None:
         fixture = self._fixture()

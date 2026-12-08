@@ -344,10 +344,10 @@ class _TopicCapture(unittest.TestCase):
 
     @staticmethod
     def _topic_only(fx: dict) -> list[dict]:
-        # S50's own rows: S51's later "second" hits (D131) are left out of the count.
+        # S50's own rows: S51's later "second" hits (D131, D132) are left out of the count.
         out = []
         for c in fx["candidates"]:
-            hits = [h for h in c["retrieved"] if h["query"] != "second"]
+            hits = [h for h in c["retrieved"] if h["query"] not in ("second", "second_production")]
             if hits and all(h["query"] == "topic" for h in hits):
                 out.append(c)
         return out
