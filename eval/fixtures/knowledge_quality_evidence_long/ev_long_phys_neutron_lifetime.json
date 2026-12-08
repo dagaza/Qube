@@ -32,6 +32,12 @@
       "crossref": "The neutron lifetime discrepancy between beam and bottle measurements",
       "inspire_hep": "neutron lifetime discrepancy between beam and bottle measurements",
       "arxiv": "neutron lifetime discrepancy between beam and bottle measurements"
+    },
+    "topic": {
+      "openalex": "two measuring free neutron lives different answers experiment managed settle disagreement",
+      "crossref": "two measuring free neutron lives different answers experiment managed settle disagreement",
+      "arxiv": "two measuring free neutron lives different answers experiment managed settle disagreement",
+      "inspire_hep": "two measuring free neutron lives different answers experiment managed settle disagreement"
     }
   },
   "routes": {
@@ -70,6 +76,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -84,6 +108,12 @@
       "crossref": 8098.5,
       "arxiv": 1271.7,
       "inspire_hep": 431.4
+    },
+    "topic": {
+      "openalex": 946.8,
+      "crossref": 3581.3,
+      "arxiv": 1221.0,
+      "inspire_hep": 222.0
     }
   },
   "gold_route_discipline": "physics",
@@ -163,6 +193,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -207,6 +242,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -287,6 +327,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -367,6 +412,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 6
         }
@@ -18743,7 +18793,622 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "A two-ion balance for high precision mass spectrometry",
+      "snippet": "Thesis (Ph. D.)--Massachusetts Institute of Technology, Dept. of Physics, 2003.",
+      "full_text": "Thesis (Ph. D.)--Massachusetts Institute of Technology, Dept. of Physics, 2003.",
+      "url": "https://openalex.org/W2183697033",
+      "_adapter": "openalex",
+      "authors": [
+        "Simon Rainville"
+      ],
+      "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+      "publication_date": "2003",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "high-precision mass spectrometry",
+        "ion homeostasis",
+        "mass measurement",
+        "Mass Spectrometry Techniques and Applications",
+        "Atomic and Molecular Physics",
+        "Particle accelerators and beam dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stellar structure and compact objects before 1940: Towards relativistic astrophysics",
+      "snippet": "Since the mid-1920s, different strands of research used stars as “physics laboratories” for investigating the nature of matter under extreme densities and pressures, impossible to realize on Earth. To trace this process this paper is following the evolution of the concept of a dense core in stars, which was important both for an understanding of stellar evolution and as a testing ground for the fast-evolving field of nuclear physics. In spite of the divide between physicists and astrophysicists, some key actors working in the cross-fertilized soil of overlapping but different scientific cultur",
+      "full_text": "Since the mid-1920s, different strands of research used stars as “physics laboratories” for investigating the nature of matter under extreme densities and pressures, impossible to realize on Earth. To trace this process this paper is following the evolution of the concept of a dense core in stars, which was important both for an understanding of stellar evolution and as a testing ground for the fast-evolving field of nuclear physics. In spite of the divide between physicists and astrophysicists, some key actors working in the cross-fertilized soil of overlapping but different scientific cultures formulated models and tentative theories that gradually evolved into more realistic and structured astrophysical objects. These investigations culminated in the first contact with general relativity in 1939, when J. Robert Oppenheimer and his students George Volkoff and Hartland Snyder systematically applied the theory to the dense core of a collapsing neutron star. This pioneering application of Einstein’s theory to an astrophysical compact object can be regarded as a milestone in the path eventually leading to the emergence of relativistic astrophysics in the early 1960s.",
+      "url": "https://openalex.org/W2609897661",
+      "_adapter": "openalex",
+      "authors": [
+        "Luisa Bonolis"
+      ],
+      "venue": "The European Physical Journal H",
+      "publication_date": "2017",
+      "doi": "10.1140/epjh/e2017-80014-4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "stellar structure",
+        "compact stars",
+        "neutron stars",
+        "stellar collapse",
+        "general relativity",
+        "history of astrophysics",
+        "history of nuclear physics",
+        "relativistic astrophysics",
+        "History and Developments in Astronomy",
+        "History of Science and Medicine",
+        "Relativity and Gravitational Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reverse Engineering Reality. _The observers-first computational architecture of our Universe_",
+      "snippet": "We usually assume an objective world exists \"out there,\" independent of anyone looking at it. This book drops that assumption. It starts with something we do have access to: a perspective. Every observer holds a finite amount of information about the world. Where two observers' views overlap, their descriptions have to agree. That single requirement turns out to be enormously restrictive. The book works through the consequences one question at a time: why the Universe is hard to reverse engineer, why there is anything at all, why a universe would need anybody in it, and why two descriptions of",
+      "full_text": "We usually assume an objective world exists \"out there,\" independent of anyone looking at it. This book drops that assumption. It starts with something we do have access to: a perspective. Every observer holds a finite amount of information about the world. Where two observers' views overlap, their descriptions have to agree. That single requirement turns out to be enormously restrictive. The book works through the consequences one question at a time: why the Universe is hard to reverse engineer, why there is anything at all, why a universe would need anybody in it, and why two descriptions of the same thing ever agree. Each chapter is a question, and the answers build on each other.",
+      "url": "https://openalex.org/W7221378999",
+      "_adapter": "openalex",
+      "authors": [
+        "Bernhard Mueller"
+      ],
+      "venue": "PhilPapers (PhilPapers Foundation)",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "observer perspective",
+        "reverse engineering",
+        "computational universe",
+        "observer data",
+        "observer agreement",
+        "existence of the universe",
+        "observer-dependent reality",
+        "philosophy of physics",
+        "Philosophy and Theoretical Science",
+        "Epistemology, Ethics, and Metaphysics",
+        "Philosophy of Biology and Scientific Explanation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Poverty of Indian Political Theory†",
+      "snippet": "Non-Western societies have frequently and rightly complained that Western political theory is ethnocentric and has a limited explanatory power when applied outside the West. One would have thought that they would therefore produce both a well-considered critique of its central categories and modes of inquiry, and an original body of ideas capable of illuminating their political experiences. Surprising as it may seem, this is not the case. No contemporary non-Western society, not even Japan, has produced much original political theory. Reasons for the underdevelopment of political theory vary f",
+      "full_text": "Non-Western societies have frequently and rightly complained that Western political theory is ethnocentric and has a limited explanatory power when applied outside the West. One would have thought that they would therefore produce both a well-considered critique of its central categories and modes of inquiry, and an original body of ideas capable of illuminating their political experiences. Surprising as it may seem, this is not the case. No contemporary non-Western society, not even Japan, has produced much original political theory. Reasons for the underdevelopment of political theory vary from country to country. In the erstwhile Communist countries, intellectual creativity was stifled by ideological dogma and political repression. In the case of Japan such factors as the lack of a long-established tradition of political thought, the dominance of the practical impulse and the absence of serious political disagreements seem to have played an important part. In this chapter the author intends to concentrate on post-independence India, and to explore why a free and lively society with a rich tradition of philosophical inquiry has not thrown up much original political theory.",
+      "url": "https://openalex.org/W321557346",
+      "_adapter": "openalex",
+      "authors": [
+        "Bhikhu C. Parekh"
+      ],
+      "venue": "Routledge eBooks",
+      "publication_date": "2017",
+      "doi": "10.4324/9780203702284-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "non-Western political thought",
+        "ethnocentrism",
+        "post-independence India",
+        "intellectual repression",
+        "Japanese political thought",
+        "Political Philosophy and Ethics",
+        "Indian History and Philosophy",
+        "Political Theory and Influence"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Citation-Faithfulness Illusion: Measuring Whether Grounded Answers Preserve Source Disagreement",
+      "snippet": "The Citation-Faithfulness Illusion: Measuring Whether Grounded Answers Preserve Source Disagreement",
+      "full_text": null,
+      "url": "https://doi.org/10.18653/2026.groundlm-1.17",
+      "_adapter": "crossref",
+      "authors": [
+        "Rob Sneiderman"
+      ],
+      "venue": "Proceedings of the 1st Workshop on Grounding Language Models: Learning Faithfully and Efficiently (GroundLM 2026)",
+      "publication_date": "2026",
+      "doi": "10.18653/2026.groundlm-1.17",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Two Physically Different Neutron Beta-Decay Half-Life Calculations are in Exact Agreement with the NIST Beam Experiment",
+      "snippet": "Two Physically Different Neutron Beta-Decay Half-Life Calculations are in Exact Agreement with the NIST Beam Experiment",
+      "full_text": null,
+      "url": "https://doi.org/10.2172/1576789",
+      "_adapter": "crossref",
+      "authors": [
+        "Wayne Surdoval",
+        "David Berry",
+        "Travis Shultz",
+        "Antonio Ferreira"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.2172/1576789",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring the neutrino-oxygen neutral current quasielastic cross section using the accelerator neutrino neutron interaction experiment",
+      "snippet": "Measuring the neutrino-oxygen neutral current quasielastic cross section using the accelerator neutrino neutron interaction experiment",
+      "full_text": null,
+      "url": "https://doi.org/10.31274/td-20260804-237",
+      "_adapter": "crossref",
+      "authors": [
+        "Steven Doran"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.31274/td-20260804-237",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gravitational waves could settle the disagreement over the universe’s expansion",
+      "snippet": "Gravitational waves could settle the disagreement over the universe’s expansion",
+      "full_text": null,
+      "url": "https://doi.org/10.1063/pt.6.1.20190326a",
+      "_adapter": "crossref",
+      "authors": [
+        "Christine Middleton"
+      ],
+      "venue": "Physics Today",
+      "publication_date": "2019",
+      "doi": "10.1063/pt.6.1.20190326a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring Changes in Client Lives through Microfinance : Contributions of Different Approaches",
+      "snippet": "Measuring Changes in Client Lives through Microfinance : Contributions of Different Approaches",
+      "full_text": null,
+      "url": "https://doi.org/10.1596/9452",
+      "_adapter": "crossref",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.1596/9452",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dow, Rohm &amp; Haas settle disagreement over merger",
+      "snippet": "Dow, Rohm &amp; Haas settle disagreement over merger",
+      "full_text": null,
+      "url": "https://doi.org/10.1108/prt.2009.12938dab.032",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Pigment &amp; Resin Technology",
+      "publication_date": "2009",
+      "doi": "10.1108/prt.2009.12938dab.032",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parties settle Virginia managed-care suit",
+      "snippet": "Parties settle Virginia managed-care suit",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e300092003-017",
+      "_adapter": "crossref",
+      "authors": [
+        "Jennifer Holloway"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2003",
+      "doi": "10.1037/e300092003-017",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Consensus as Managed Disagreement in Cooperative Governance",
+      "snippet": "This study examines how consensus is produced in cooperative board governance, challenging the assumption that it reflects shared agreement or naturally emerges from deliberation. Drawing on semi-structured interviews with board chairs, directors, and governance professionals in Canadian cooperatives and credit unions, the analysis conceptualises consensus as a socially and institutionally mediated accomplishment. The findings identify three mechanisms through which consensus is generated: alignment-building deliberation, acceptance-based agreement, and cultural norms of collegiality. Together",
+      "full_text": "This study examines how consensus is produced in cooperative board governance, challenging the assumption that it reflects shared agreement or naturally emerges from deliberation. Drawing on semi-structured interviews with board chairs, directors, and governance professionals in Canadian cooperatives and credit unions, the analysis conceptualises consensus as a socially and institutionally mediated accomplishment. The findings identify three mechanisms through which consensus is generated: alignment-building deliberation, acceptance-based agreement, and cultural norms of collegiality. Together, these mechanisms enable collective decision-making under conditions of interdependence, while shaping which forms of disagreement are recognised, incorporated, or excluded. Building on deliberative democracy and organisational theory, the study reframes consensus as a governance process that manages disagreement by translating it into actionable forms. This perspective highlights the trade-offs between participation, efficiency, and relational stability, suggesting that consensus simultaneously enables coordination and constrains contestation in democratic governance contexts.",
+      "url": "https://doi.org/10.2139/ssrn.7357992",
+      "_adapter": "crossref",
+      "authors": [
+        "Joy Schnittker",
+        "Anthony Piscitelli"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7357992",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Search for stable hadronising squarks and gluinos with the ATLAS experiment at the LHC",
+      "snippet": "Hitherto unobserved long-lived massive particles with electric and/or colour charge are predicted by a range of theories which extend the Standard Model. In this paper a search is performed at the ATLAS experiment for slow-moving charged particles produced in proton-proton collisions at 7 TeV centre-of-mass energy at the LHC, using a data-set corresponding to an integrated luminosity of 34 pb-1. No deviations from Standard Model expectations are found. This result is interpreted in a framework of supersymmetry models in which coloured sparticles can hadronise into long-lived bound hadronic sta",
+      "full_text": "Hitherto unobserved long-lived massive particles with electric and/or colour charge are predicted by a range of theories which extend the Standard Model. In this paper a search is performed at the ATLAS experiment for slow-moving charged particles produced in proton-proton collisions at 7 TeV centre-of-mass energy at the LHC, using a data-set corresponding to an integrated luminosity of 34 pb-1. No deviations from Standard Model expectations are found. This result is interpreted in a framework of supersymmetry models in which coloured sparticles can hadronise into long-lived bound hadronic states, termed R-hadrons, and 95% CL limits are set on the production cross-sections of squarks and gluinos. The influence of R-hadron interactions in matter was studied using a number of different models, and lower mass limits for stable sbottoms and stops are found to be 294 and 309 GeV respectively. The lower mass limit for a stable gluino lies in the range from 562 to 586 GeV depending on the model assumed. Each of these constraints is the most stringent to date.",
+      "url": "https://arxiv.org/abs/1103.1984v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "The ATLAS Experiment"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-03-10",
+      "doi": "10.1016/j.physletb.2011.05.010",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1103.1984v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Two-Person Bargaining when the Disagreement Point is Private Information",
+      "snippet": "We consider two-person bargaining problems in which (only) the disagreement outcome is private (and possibly correlated) information and it is common knowledge that disagreement is inefficient. We show that if the Pareto frontier is linear, the outcome of an ex post efficient mechanism cannot depend on the disagreement payoffs. If the frontier is non-linear, the result continues to hold when the disagreement payoffs are independent or there is a player with at most two types. We discuss implications of these results for axiomatic bargaining theory and for full surplus extraction in mechanism d",
+      "full_text": "We consider two-person bargaining problems in which (only) the disagreement outcome is private (and possibly correlated) information and it is common knowledge that disagreement is inefficient. We show that if the Pareto frontier is linear, the outcome of an ex post efficient mechanism cannot depend on the disagreement payoffs. If the frontier is non-linear, the result continues to hold when the disagreement payoffs are independent or there is a player with at most two types. We discuss implications of these results for axiomatic bargaining theory and for full surplus extraction in mechanism design.",
+      "url": "https://arxiv.org/abs/2211.06830v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Eric van Damme",
+        "Xu Lang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.06830v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A new approach to the experiment intended to test the weak equivalence principle for the neutron",
+      "snippet": "A new approach to the free fall experiment with UCN is proposed. The idea is that the experiment is performed with neutrons from different equidistant lines of a discrete energy spectrum with a precisely known distance between the lines. Such a spectrum may be formed by neutron diffraction from a moving phase grating. Time-of-flight values of neutrons from different lines of the spectrum must be measured. Neither the initial neutron energy, nor the geometry parameters of the installation are required to be known in this method.",
+      "full_text": "A new approach to the free fall experiment with UCN is proposed. The idea is that the experiment is performed with neutrons from different equidistant lines of a discrete energy spectrum with a precisely known distance between the lines. Such a spectrum may be formed by neutron diffraction from a moving phase grating. Time-of-flight values of neutrons from different lines of the spectrum must be measured. Neither the initial neutron energy, nor the geometry parameters of the installation are required to be known in this method.",
+      "url": "https://arxiv.org/abs/1602.00941v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. A. Zakharov",
+        "G. V. Kulin",
+        "A. I. Frank",
+        "D. V. Kustov",
+        "S. V. Goryunov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-02",
+      "doi": "10.1088/1742-6596/746/1/012050",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.00941v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Searching for Long-Lived Particles in Free Neutron Experiments",
+      "snippet": "We explore the decay of free neutrons into exotic long-lived particles, whose decays could be detected in the next-generation free neutron experiments. We show that such a possibility is viable as long as the exotic particle is highly mass-degenerate with the neutron, avoiding exclusion by large-volume detectors. We estimate the number of observable events and identify the most promising final states from both theoretical and experimental perspectives. Our analysis highlights the unique capability of the HIBEAM-NNBAR experiment at the European Spallation Source to probe this unexplored region ",
+      "full_text": "We explore the decay of free neutrons into exotic long-lived particles, whose decays could be detected in the next-generation free neutron experiments. We show that such a possibility is viable as long as the exotic particle is highly mass-degenerate with the neutron, avoiding exclusion by large-volume detectors. We estimate the number of observable events and identify the most promising final states from both theoretical and experimental perspectives. Our analysis highlights the unique capability of the HIBEAM-NNBAR experiment at the European Spallation Source to probe this unexplored region of parameter space, opening a new avenue for exploring physics beyond the Standard Model. We estimate that several events per year could be observed in the NNBAR experiment.",
+      "url": "https://arxiv.org/abs/2506.08701v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "B. Meirose",
+        "R. Nieuwenhuis",
+        "R. Pasechnik",
+        "H. Gisbert",
+        "L. Vale Silva",
+        "D. Milstead"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.08701v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantum State of Neutrons in Magnetic Thin Films and Superlattices",
+      "snippet": "An experiment which describes the quantum states of neutrons in magnetic thin films and superlattices is reviewed.",
+      "full_text": "An experiment which describes the quantum states of neutrons in magnetic thin films and superlattices is reviewed.",
+      "url": "https://arxiv.org/abs/cond-mat/0604091v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Florin Radu",
+        "Hartmut Zabel"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-04-04",
+      "doi": "10.1080/10448630600668779",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "cond-mat/0604091v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Search for neutron-hidden neutron interbrane transitions with MURMUR, a low-noise neutron passing-through-walls experiment",
+      "snippet": "Multi-braneworld universe is at the heart of many scenarios of physics beyond the Standard Model and the cosmological model $ΛCDM$. It is thus an important concern to constrain these scenarios which also allow for experiments below the GeV scale. MURMUR is a new neutron-passing-through-walls experiment designed to constrain neutron-hidden neutron transitions in the context of braneworlds scenarios. As our visible universe could be a 3-brane embedded in a multidimensional bulk, adjacent hidden 3-branes are often expected. Their existence can be constrained as matter exchange between braneworlds",
+      "full_text": "Multi-braneworld universe is at the heart of many scenarios of physics beyond the Standard Model and the cosmological model $ΛCDM$. It is thus an important concern to constrain these scenarios which also allow for experiments below the GeV scale. MURMUR is a new neutron-passing-through-walls experiment designed to constrain neutron-hidden neutron transitions in the context of braneworlds scenarios. As our visible universe could be a 3-brane embedded in a multidimensional bulk, adjacent hidden 3-branes are often expected. Their existence can be constrained as matter exchange between braneworlds must occur with a swapping probability $p$. A neutron $n$ can convert into a hidden neutron $n'$ when scattered by a nucleus with cross section $σ(n \\to n')$ $\\propto$ $σ_E (n \\to n)\\ p$, where $σ_E$ is the usual elastic cross-section. Hidden neutrons could therefore be generated in the moderator medium of a nuclear reactor, where high-flux neutrons undergo many elastic collisions. All the theoretical and technological keys of this experiment soon to be installed at the nuclear research reactor BR2 (SCK.CEN, Mol, Belgium) are introduced.",
+      "url": "https://arxiv.org/abs/1810.12800v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Coraline Stasser",
+        "Michaël Sarrazin",
+        "Guy Terwagne"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-10-30",
+      "doi": "10.1051/epjconf/201921907004",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1810.12800v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Probing additional dimensions in the universe with neutron experiments",
+      "snippet": "We carry out a simple analysis of (n+3)-dimensional gravity in the context of recent work on 'large' supplementary dimensions and deduce a formula for the expected compactification radius for the n additional dimensions in the universe, as a function of the Planck and the electro-weak scales. We argue that the correspondingly modified gravitational force gives rise to effects that might be within the detection range of dedicated neutron experiments. A scattering analysis of the corresponding modified gravitational forces suggests that slow neutron scattering off atomic nuclei with null spin ma",
+      "full_text": "We carry out a simple analysis of (n+3)-dimensional gravity in the context of recent work on 'large' supplementary dimensions and deduce a formula for the expected compactification radius for the n additional dimensions in the universe, as a function of the Planck and the electro-weak scales. We argue that the correspondingly modified gravitational force gives rise to effects that might be within the detection range of dedicated neutron experiments. A scattering analysis of the corresponding modified gravitational forces suggests that slow neutron scattering off atomic nuclei with null spin may provide an experimental test for these ideas.",
+      "url": "https://arxiv.org/abs/nucl-th/0305029v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alejandro Frank",
+        "Piet van Isacker",
+        "Joaquin Gomez-Camacho"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-05-12",
+      "doi": "10.1016/j.physletb.2003.12.026",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "nucl-th/0305029v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neutron scattering by magnetic octupoles of a quantum liquid",
+      "snippet": "Neutron scattering is a powerful tool to study magnetic structures and dynamics, benefiting from a precisely established theoretical framework. The neutron dipole moment interacts with electrons in materials via their magnetic field, which can have spin and orbital origins. Yet in most experimentally studied cases the individual degrees of freedom are well described within the dipole approximation, sometimes accompanied by further terms of a multipolar expansion that usually act as minor corrections to the dipole form factor. Here we report a unique example of neutrons diffracted mainly by mag",
+      "full_text": "Neutron scattering is a powerful tool to study magnetic structures and dynamics, benefiting from a precisely established theoretical framework. The neutron dipole moment interacts with electrons in materials via their magnetic field, which can have spin and orbital origins. Yet in most experimentally studied cases the individual degrees of freedom are well described within the dipole approximation, sometimes accompanied by further terms of a multipolar expansion that usually act as minor corrections to the dipole form factor. Here we report a unique example of neutrons diffracted mainly by magnetic octupoles. This unusual situation arises in a quantum spin ice where the electronic wavefunction becomes essentially octupolar under the effect of correlations. The discovery of such a new type of quantum spin liquid that comes with a specific experimental signature in neutron scattering is remarkable, because these topical states of matter are notoriously difficult to detect.",
+      "url": "https://arxiv.org/abs/2011.10418v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nicolas Gauthier",
+        "Victor Porée",
+        "Sylvain Petit",
+        "Vladimir Pomjakushin",
+        "Elsa Lhotel",
+        "Tom Fennell",
+        "Romain Sibille"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.10418v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:15:08+0100"
+  "routes_added_at": "2026-12-07T15:15:08+0100",
+  "topic": {
+    "query": "two measuring free neutron lives different answers experiment managed settle disagreement",
+    "keyword_query": "two measuring free neutron lives different answers experiment managed settle disagreement",
+    "subject": [
+      "measuring",
+      "free",
+      "neutron",
+      "lives",
+      "experiment",
+      "managed",
+      "disagreement"
+    ],
+    "facet": [
+      "two",
+      "different",
+      "answers",
+      "settle"
+    ],
+    "captured_at": "2026-12-08T06:40:19Z"
+  }
 }

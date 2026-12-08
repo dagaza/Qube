@@ -30,6 +30,14 @@
       "acl_anthology": "How does self-attention work in transformer models",
       "openalex": "How does self-attention work in transformer models",
       "crossref": "How does self-attention work in transformer models"
+    },
+    "topic": {
+      "arxiv": "self-attention work transformer models",
+      "dblp": "self-attention work transformer models",
+      "openreview": "self-attention work transformer models",
+      "acl_anthology": "self-attention work transformer models",
+      "openalex": "self-attention work transformer models",
+      "crossref": "self-attention work transformer models"
     }
   },
   "candidates": [
@@ -63,6 +71,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -97,6 +110,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -134,6 +152,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -161,6 +184,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -199,6 +227,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -227,6 +260,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -437,6 +475,11 @@
           "query": "production",
           "adapter": "openreview",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -471,6 +514,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -511,6 +559,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -548,6 +601,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -577,6 +635,11 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -602,6 +665,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "acl_anthology",
           "rank": 4
         }
@@ -635,6 +703,11 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -704,6 +777,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -823,6 +901,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -845,6 +928,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
@@ -873,6 +962,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -898,6 +993,723 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Self-Attention of Self-Supervised Audio Transformers",
+      "snippet": "Self-supervised Audio Transformers (SAT) enable great success in many downstream speech applications like ASR, but how they work has not been widely explored yet. In this work, we present multiple strategies for the analysis of attention mechanisms in SAT. We categorize attentions into explainable categories, where we discover each category possesses its own unique functionality. We provide a visualization tool for understanding multi-head self-attention, importance ranking strategies for identifying critical attention, and attention refinement techniques to improve model performance.",
+      "full_text": "Self-supervised Audio Transformers (SAT) enable great success in many downstream speech applications like ASR, but how they work has not been widely explored yet. In this work, we present multiple strategies for the analysis of attention mechanisms in SAT. We categorize attentions into explainable categories, where we discover each category possesses its own unique functionality. We provide a visualization tool for understanding multi-head self-attention, importance ranking strategies for identifying critical attention, and attention refinement techniques to improve model performance.",
+      "url": "https://arxiv.org/abs/2006.03265v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shu-wen Yang",
+        "Andy T. Liu",
+        "Hung-yi Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-06-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2006.03265v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dilated Neighborhood Attention Transformer",
+      "snippet": "Transformers are quickly becoming one of the most heavily applied deep learning architectures across modalities, domains, and tasks. In vision, on top of ongoing efforts into plain transformers, hierarchical transformers have also gained significant attention, thanks to their performance and easy integration into existing frameworks. These models typically employ localized attention mechanisms, such as the sliding-window Neighborhood Attention (NA) or Swin Transformer's Shifted Window Self Attention. While effective at reducing self attention's quadratic complexity, local attention weakens two",
+      "full_text": "Transformers are quickly becoming one of the most heavily applied deep learning architectures across modalities, domains, and tasks. In vision, on top of ongoing efforts into plain transformers, hierarchical transformers have also gained significant attention, thanks to their performance and easy integration into existing frameworks. These models typically employ localized attention mechanisms, such as the sliding-window Neighborhood Attention (NA) or Swin Transformer's Shifted Window Self Attention. While effective at reducing self attention's quadratic complexity, local attention weakens two of the most desirable properties of self attention: long range inter-dependency modeling, and global receptive field. In this paper, we introduce Dilated Neighborhood Attention (DiNA), a natural, flexible and efficient extension to NA that can capture more global context and expand receptive fields exponentially at no additional cost. NA's local attention and DiNA's sparse global attention complement each other, and therefore we introduce Dilated Neighborhood Attention Transformer (DiNAT), a new hierarchical vision transformer built upon both. DiNAT variants enjoy significant improvements over strong baselines such as NAT, Swin, and ConvNeXt. Our large model is faster and ahead of its Swin counterpart by 1.6% box AP in COCO object detection, 1.4% mask AP in COCO instance segmentation, and 1.4% mIoU in ADE20K semantic segmentation. Paired with new frameworks, our large variant is the new state of the art panoptic segmentation model on COCO (58.5 PQ) and ADE20K (49.4 PQ), and instance segmentation model on Cityscapes (45.1 AP) and ADE20K (35.4 AP) (no extra data). It also matches the state of the art specialized semantic segmentation models on ADE20K (58.1 mIoU), and ranks second on Cityscapes (84.5 mIoU) (no extra data).",
+      "url": "https://arxiv.org/abs/2209.15001v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ali Hassani",
+        "Humphrey Shi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.15001v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-View Self-Attention Based Transformer for Speaker Recognition",
+      "snippet": "Initially developed for natural language processing (NLP), Transformer model is now widely used for speech processing tasks such as speaker recognition, due to its powerful sequence modeling capabilities. However, conventional self-attention mechanisms are originally designed for modeling textual sequence without considering the characteristics of speech and speaker modeling. Besides, different Transformer variants for speaker recognition have not been well studied. In this work, we propose a novel multi-view self-attention mechanism and present an empirical study of different Transformer vari",
+      "full_text": "Initially developed for natural language processing (NLP), Transformer model is now widely used for speech processing tasks such as speaker recognition, due to its powerful sequence modeling capabilities. However, conventional self-attention mechanisms are originally designed for modeling textual sequence without considering the characteristics of speech and speaker modeling. Besides, different Transformer variants for speaker recognition have not been well studied. In this work, we propose a novel multi-view self-attention mechanism and present an empirical study of different Transformer variants with or without the proposed attention mechanism for speaker recognition. Specifically, to balance the capabilities of capturing global dependencies and modeling the locality, we propose a multi-view self-attention mechanism for speaker Transformer, in which different attention heads can attend to different ranges of the receptive field. Furthermore, we introduce and compare five Transformer variants with different network architectures, embedding locations, and pooling methods to learn speaker embeddings. Experimental results on the VoxCeleb1 and VoxCeleb2 datasets show that the proposed multi-view self-attention mechanism achieves improvement in the performance of speaker recognition, and the proposed speaker Transformer network attains excellent results compared with state-of-the-art models.",
+      "url": "https://ieeexplore.ieee.org/iel7/9745891/9746004/09746639.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Rui Wang",
+        "Junyi Ao",
+        "Long Zhou",
+        "Shujie Liu",
+        "Zhihua Wei",
+        "Tom Ko",
+        "Qing Li",
+        "Yu Zhang"
+      ],
+      "venue": "ICASSP 2022",
+      "publication_date": "1640",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "AkHkJvH0Ur",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Attention Limits Working Memory Capacity of Transformer-Based Models",
+      "snippet": "Recent work on Transformer-based large language models (LLMs) has revealed striking limits in their working memory capacity, similar to what has been found in human behavioral studies. Specifically, these models' performance drops significantly on $\\textit{N}$-back tasks as $\\textit{N}$ increases. However, there is still a lack of mechanistic interpretability as to why this phenomenon would arise. Inspired by the executive attention theory from behavioral sciences, we hypothesize that the self-attention mechanism within Transformer-based models might be responsible for their working memory cap",
+      "full_text": "Recent work on Transformer-based large language models (LLMs) has revealed striking limits in their working memory capacity, similar to what has been found in human behavioral studies. Specifically, these models' performance drops significantly on $\\textit{N}$-back tasks as $\\textit{N}$ increases. However, there is still a lack of mechanistic interpretability as to why this phenomenon would arise. Inspired by the executive attention theory from behavioral sciences, we hypothesize that the self-attention mechanism within Transformer-based models might be responsible for their working memory capacity limits. To test this hypothesis, we train vanilla decoder-only transformers to perform $\\textit{N}$-back tasks and find that attention scores gradually aggregate to the $\\textit{N}$-back positions over training, suggesting that the model masters the task by learning a strategy to pay attention to the relationship between the current position and the $\\textit{N}$-back position. Critically, we find that the total entropy of the attention score matrix increases as $\\textit{N}$ increases, suggesting that the dispersion of attention scores might be the cause of the capacity limit observed in $\\textit{N}$-back tasks. Our findings thus offer insights into the shared role of attention in both human and artificial intelligence. Moreover, the limitations of the self-attention mechanism revealed in the current study could inform future efforts to design more powerful model architectures with enhanced working memory capacity and cognitive capabilities.",
+      "url": "https://openreview.net/forum?id=dXjQgm9kAr",
+      "_adapter": "openreview",
+      "authors": [
+        "Dongyu Gong",
+        "Hantao Zhang"
+      ],
+      "venue": "NeurIPS 2024 Workshop on Behavioral ML",
+      "publication_date": "1728",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "dXjQgm9kAr",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dual-windowed Vision Transformer with Angular Self- Attention",
+      "snippet": "Following the great success in natural language processing, transformer-based models have emerged as the competitive model against the convolutional neural networks in computer vision. Vision transformer (ViT) and its subsequent variants have exhibited promising performance in tasks such as image classification, object detection and semantic segmentation. The core  of vision transformers is the self-attention mechanism, which models the long-range dependency of different tokens. Conventionally, the attention matrix in self-attention is calculated by the scaled dot-product of \\textit{query} (Q)",
+      "full_text": "Following the great success in natural language processing, transformer-based models have emerged as the competitive model against the convolutional neural networks in computer vision. Vision transformer (ViT) and its subsequent variants have exhibited promising performance in tasks such as image classification, object detection and semantic segmentation. The core  of vision transformers is the self-attention mechanism, which models the long-range dependency of different tokens. Conventionally, the attention matrix in self-attention is calculated by the scaled dot-product of \\textit{query} (Q) and \\textit{key} (K). In this case, the attention weight would depend on norm of Q and K as well as the angle between them. In this paper, we propose a new attention mechanism named angular self-attention, which replaces the scaled dot-product operation with the angular function in order to effectively model the relationship between tokens. In particular, we  propose two forms of functions: quadratic and cosine functions, for our angular self-attention. Based on angular self-attention, we design a new vision transformer architecture called dual-windowed angular vision transformer (\\textbf{DWAViT}). DWAViT is a hierarchical-structured model characterized by the angular self-attention and a new local window mechanism. We evaluate DWAViT on multiple computer vision benchmarks, including image classification on ImageNet-1K, object detection on COCO, and semantic segmentation on ADE20K. Our experimental results also suggest that our model can achieve promising performance on the tasks while maintaining comparable computational cost with that of the baseline models (e.g., Swin Transformer).",
+      "url": "https://openreview.net/forum?id=7jgu4oXsGM",
+      "_adapter": "openreview",
+      "authors": [
+        "Weili Shi",
+        "Sheng Li"
+      ],
+      "venue": "Accepted by TMLR",
+      "publication_date": "1721",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "7jgu4oXsGM",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Spiking Transformer: Introducing Accurate Addition-Only Spiking Self-Attention for Transformer",
+      "snippet": "Transformers have demonstrated outstanding performance across a wide range of tasks, owing to their self-attention mechanism, but they are highly energy-consuming. Spiking Neural Networks have emerged as a promising energy-efficient alternative to traditional Artificial Neural Networks, leveraging event-driven computation and binary spikes for information transfer. The combination of Transformers' capabilities with the energy efficiency of SNNs offers a compelling opportunity. This paper addresses the challenge of adapting the self-attention mechanism of Transformers to the spiking paradigm by",
+      "full_text": "Transformers have demonstrated outstanding performance across a wide range of tasks, owing to their self-attention mechanism, but they are highly energy-consuming. Spiking Neural Networks have emerged as a promising energy-efficient alternative to traditional Artificial Neural Networks, leveraging event-driven computation and binary spikes for information transfer. The combination of Transformers' capabilities with the energy efficiency of SNNs offers a compelling opportunity. This paper addresses the challenge of adapting the self-attention mechanism of Transformers to the spiking paradigm by introducing a novel approach: Accurate Addition-Only Spiking Self-Attention (A^2OS^2A). Unlike existing methods that rely solely on binary spiking neurons for all components of the self-attention mechanism, our approach integrates binary, ReLU, and ternary spiking neurons. This hybrid strategy significantly improves accuracy while preserving non-multiplicative computations. Moreover, our method eliminates the need for softmax and scaling operations. Extensive experiments show that the A^2OS^2A-based Spiking Transformer outperforms existing SNN-based Transformers on several datasets, even achieving an accuracy of 78.66% on ImageNet-1K. Our work represents a significant advancement in SNN-based Transformer models, offering a more accurate and efficient solution for real-world applications.",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Guo_Spiking_Transformer_Introducing_Accurate_Addition-Only_Spiking_Self-Attention_for_Transformer_CVPR_2025_paper.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Yufei Guo",
+        "Xiaode Liu",
+        "Yuanpei Chen",
+        "Weihang Peng",
+        "Yuhan Zhang",
+        "Zhe Ma"
+      ],
+      "venue": "CVPR 2025",
+      "publication_date": "1735",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "Az93chgqZp",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dual-windowed Vision Transformer with Angular Self-Attention",
+      "snippet": "Following the great success in natural language processing, transformer-based models have emerged as the competitive model against the convolutional neural networks in computer vision. Vision transformer (ViT) and its subsequent variants have exhibited promising performance in tasks such as image classification, object detection and semantic segmentation. The core  of vision transformers is the self-attention mechanism, which models the long-range dependency of different tokens. Conventionally, the attention matrix in self-attention is calculated by the scaled dot-product of \\textit{query} (Q)",
+      "full_text": "Following the great success in natural language processing, transformer-based models have emerged as the competitive model against the convolutional neural networks in computer vision. Vision transformer (ViT) and its subsequent variants have exhibited promising performance in tasks such as image classification, object detection and semantic segmentation. The core  of vision transformers is the self-attention mechanism, which models the long-range dependency of different tokens. Conventionally, the attention matrix in self-attention is calculated by the scaled dot-product of \\textit{query} (Q) and \\textit{key} (K). In this case, the attention weight would depend on norm of Q and K as well as the angle between them. In this paper, we propose a new attention mechanism named angular self-attention, which replaces the scaled dot-product operation with the angular function in order to effectively model the relationship between tokens. In particular, we  propose two solutions: quadratic and cosine functions, for our angular self-attention. Based on angular self-attention, we design a new vision transformer architecture called dual-windowed angular vision transformer (\\textbf{DWAViT}). DWAViT is a hierarchical-structured model characterized by the angular self-attention and a new local window mechanism. We evaluate DWAViT on multiple computer vision benchmarks, including image classification on ImageNet-1K, object detection on COCO, and semantic segmentation on ADE20k. We also validate the effectiveness of our angular self-attention by investigating the performance of vision transformers with the scaled dot-product operation replaced by our angular function on several tasks.",
+      "url": "https://openreview.net/forum?id=pK6FkQv1Hq",
+      "_adapter": "openreview",
+      "authors": [],
+      "venue": "Rejected by TMLR",
+      "publication_date": "1689",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "pK6FkQv1Hq",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Relative molecule self-attention transformer",
+      "snippet": "The prediction of molecular properties is a crucial aspect in drug discovery that can save a lot of money and time during the drug design process. The use of machine learning methods to predict molecular properties has become increasingly popular in recent years. Despite advancements in the field, several challenges remain that need to be addressed, like finding an optimal pre-training procedure to improve performance on small datasets, which are common in drug discovery. In our paper, we tackle these problems by introducing Relative Molecule Self-Attention Transformer for molecular representa",
+      "full_text": "The prediction of molecular properties is a crucial aspect in drug discovery that can save a lot of money and time during the drug design process. The use of machine learning methods to predict molecular properties has become increasingly popular in recent years. Despite advancements in the field, several challenges remain that need to be addressed, like finding an optimal pre-training procedure to improve performance on small datasets, which are common in drug discovery. In our paper, we tackle these problems by introducing Relative Molecule Self-Attention Transformer for molecular representation learning. It is a novel architecture that uses relative self-attention and 3D molecular representation to capture the interactions between atoms and bonds that enrich the backbone model with domain-specific inductive biases. Furthermore, our two-step pretraining procedure allows us to tune only a few hyperparameter values to achieve good performance comparable with state-of-the-art models on a wide selection of downstream tasks. A novel graph transformer architecture for molecular property prediction is introduced. The task-agnostic methodology for pre-training this model is presented, improving target task performance with minimal hyperparameter tuning. A rigorous exploration of the design space for the self-attention layer is conducted to identify the optimal architecture.",
+      "url": "https://jcheminf.biomedcentral.com/counter/pdf/10.1186/s13321-023-00789-7",
+      "_adapter": "openreview",
+      "authors": [
+        "Lukasz Maziarka",
+        "Dawid Majchrowski",
+        "Tomasz Danel",
+        "Piotr Gainski",
+        "Jacek Tabor",
+        "Igor T. Podolak",
+        "Pawel M. Morkisz",
+        "Stanislaw Jastrzebski"
+      ],
+      "venue": "J. Cheminformatics 2024",
+      "publication_date": "1704",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "jvyK0KWtcC",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Slide-Transformer: Hierarchical Vision Transformer with Local Self-Attention",
+      "snippet": "Self-attention mechanism has been a key factor in the recent progress of Vision Transformer (ViT), which enables adaptive feature extraction from global contexts. However, existing self-attention methods either adopt sparse global attention or window attention to reduce the computation complexity, which may compromise the local feature learning or subject to some handcrafted designs. In contrast, local attention, which restricts the receptive field of each query to its own neighboring pixels, enjoys the benefits of both convolution and self-attention, namely local inductive bias and dynamic fe",
+      "full_text": "Self-attention mechanism has been a key factor in the recent progress of Vision Transformer (ViT), which enables adaptive feature extraction from global contexts. However, existing self-attention methods either adopt sparse global attention or window attention to reduce the computation complexity, which may compromise the local feature learning or subject to some handcrafted designs. In contrast, local attention, which restricts the receptive field of each query to its own neighboring pixels, enjoys the benefits of both convolution and self-attention, namely local inductive bias and dynamic feature selection. Nevertheless, current local attention modules either use inefficient Im2Col function or rely on specific CUDA kernels that are hard to generalize to devices without CUDA support. In this paper, we propose a novel local attention module, Slide Attention, which leverages common convolution operations to achieve high efficiency, flexibility and generalizability. Specifically, we first re-interpret the column-based Im2Col function from a new row-based perspective and use Depthwise Convolution as an efficient substitution. On this basis, we propose a deformed shifting module based on the re-parameterization technique, which further relaxes the fixed key/value positions to deformed features in the local region. In this way, our module realizes the local attention paradigm in both efficient and flexible manner. Extensive experiments show that our slide attention module is applicable to a variety of advanced Vision Transformer models and compatible with various hardware devices, and achieves consistently improved performances on comprehensive benchmarks.",
+      "url": "https://ieeexplore.ieee.org/iel7/10203037/10203050/10204559.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Xuran Pan",
+        "Tianzhu Ye",
+        "Zhuofan Xia",
+        "Shiji Song",
+        "Gao Huang"
+      ],
+      "venue": "CVPR 2023",
+      "publication_date": "1672",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "1iJXzcFuu9",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Guiding Attention for Self-Supervised Learning with Transformers",
+      "snippet": "- Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2019. Exploring the limits of transfer learning with a unified text-to-text transformer. arXiv preprint arXiv:1910.10683 .\n- Alessandro Raganato, Yves Scherrer, and J¨ org Tiedemann. 2020. Fixed encoder self-attention patterns in transformer-based machine translation. arXiv preprint arXiv:2002.10260 .\n- Alessandro Raganato and J¨ org Tiedemann. 2018. An analysis of enc",
+      "full_text": "- Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. 2019. Exploring the limits of transfer learning with a unified text-to-text transformer. arXiv preprint arXiv:1910.10683 .\n- Alessandro Raganato, Yves Scherrer, and J¨ org Tiedemann. 2020. Fixed encoder self-attention patterns in transformer-based machine translation. arXiv preprint arXiv:2002.10260 .\n- Alessandro Raganato and J¨ org Tiedemann. 2018. An analysis of enc",
+      "url": "https://aclanthology.org/2020.findings-emnlp.419/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Ameet Deshpande",
+        "Karthik Narasimhan"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2020",
+      "publication_date": "2020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2020.findings-emnlp.419",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Transformers are Multi-State RNNs",
+      "snippet": "## 2.2 Transformers\n\nTransformers (Vaswani et al., 2017) process sequential data non-recurrently. A transformer layer f l TRANS takes as input a sequence of token representations of hidden size d : X l = ( x l 1 , ..., x l t ) T ∈ R t × d and returns a transformed representation:\n\n<!-- formula-not-decoded -->\n\nEach transformer layer consists of two main components: self-attention (SelfAttn l ) and Feed-\n\nForward (FF l ). 4 The former operates over the entire sequence, while the latter on each to",
+      "full_text": "## 2.2 Transformers\n\nTransformers (Vaswani et al., 2017) process sequential data non-recurrently. A transformer layer f l TRANS takes as input a sequence of token representations of hidden size d : X l = ( x l 1 , ..., x l t ) T ∈ R t × d and returns a transformed representation:\n\n<!-- formula-not-decoded -->\n\nEach transformer layer consists of two main components: self-attention (SelfAttn l ) and Feed-\n\nForward (FF l ). 4 The former operates over the entire sequence, while the latter on each to",
+      "url": "https://aclanthology.org/2024.emnlp-main.1043/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Matanel Oren",
+        "Michael Hassid",
+        "Nir Yarden",
+        "Yossi Adi",
+        "Roy Schwartz"
+      ],
+      "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+      "publication_date": "2024",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2024.emnlp-main.1043",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Synthesizer: Rethinking Self-Attention in Transformer Models",
+      "snippet": "The dot product self-attention is known to be central and indispensable to state-of-the-art Transformer models. But is it really required? This paper investigates the true importance and contribution of the dot product-based self-attention mechanism on the performance of Transformer models. Via extensive experiments, we find that (1) random alignment matrices surprisingly perform quite competitively and (2) learning attention weights from token-token (query-key) interactions is useful but not that important after all. To this end, we propose \\textsc{Synthesizer}, a model that learns synthetic ",
+      "full_text": "The dot product self-attention is known to be central and indispensable to state-of-the-art Transformer models. But is it really required? This paper investigates the true importance and contribution of the dot product-based self-attention mechanism on the performance of Transformer models. Via extensive experiments, we find that (1) random alignment matrices surprisingly perform quite competitively and (2) learning attention weights from token-token (query-key) interactions is useful but not that important after all. To this end, we propose \\textsc{Synthesizer}, a model that learns synthetic attention weights without token-token interactions. In our experiments, we first show that simple Synthesizers achieve highly competitive performance when compared against vanilla Transformer models across a range of tasks, including machine translation, language modeling, text generation and GLUE/SuperGLUE benchmarks. When composed with dot product attention, we find that Synthesizers consistently outperform Transformers. Moreover, we conduct additional comparisons of Synthesizers against Dynamic Convolutions, showing that simple Random Synthesizer is not only $60\\%$ faster but also improves perplexity by a relative $3.5\\%$. Finally, we show that simple factorized Synthesizers can outperform Linformers on encoding only tasks.",
+      "url": "https://openalex.org/W3021293129",
+      "_adapter": "openalex",
+      "authors": [
+        "Yi Tay",
+        "Dara Bahri",
+        "Donald Metzler",
+        "Da-Cheng Juan",
+        "Zhe Zhao",
+        "Che Zheng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020",
+      "doi": "10.48550/arxiv.2005.00743",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "self-attention",
+        "dot-product attention",
+        "dynamic convolution",
+        "Linformer",
+        "transformer models",
+        "machine translation",
+        "language modeling",
+        "text generation",
+        "GLUE benchmark",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Advanced Neural Network Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Synthesizer: Rethinking Self-Attention for Transformer Models",
+      "snippet": "The dot product self-attention is known to be central and indispensable to state-of-the-art Transformer models. But is it really required? This paper investigates the true importance and contribution of the dot product-based self-attention mechanism on the performance of Transformer models. Via extensive experiments, we find that (1) random alignment matrices surprisingly perform quite competitively and (2) learning attention weights from token-token (query-key) interactions is useful but not that important after all. To this end, we propose \\textsc{Synthesizer}, a model that learns synthetic ",
+      "full_text": "The dot product self-attention is known to be central and indispensable to state-of-the-art Transformer models. But is it really required? This paper investigates the true importance and contribution of the dot product-based self-attention mechanism on the performance of Transformer models. Via extensive experiments, we find that (1) random alignment matrices surprisingly perform quite competitively and (2) learning attention weights from token-token (query-key) interactions is useful but not that important after all. To this end, we propose \\textsc{Synthesizer}, a model that learns synthetic attention weights without token-token interactions. In our experiments, we first show that simple Synthesizers achieve highly competitive performance when compared against vanilla Transformer models across a range of tasks, including machine translation, language modeling, text generation and GLUE/SuperGLUE benchmarks. When composed with dot product attention, we find that Synthesizers consistently outperform Transformers. Moreover, we conduct additional comparisons of Synthesizers against Dynamic Convolutions, showing that simple Random Synthesizer is not only $60%$ faster but also improves perplexity by a relative $3.5%$. Finally, we show that simple factorized Synthesizers can outperform Linformers on encoding only tasks.",
+      "url": "https://openalex.org/W3166398787",
+      "_adapter": "openalex",
+      "authors": [
+        "Yi Tay",
+        "Dara Bahri",
+        "Donald Metzler",
+        "Da-Cheng Juan",
+        "Zhe Zhao",
+        "Che Zheng"
+      ],
+      "venue": "International Conference on Machine Learning",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "self-attention",
+        "dot-product attention",
+        "dynamic convolution",
+        "Linformer",
+        "transformer models",
+        "machine translation",
+        "language modeling",
+        "text generation",
+        "GLUE benchmark",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Advanced Neural Network Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Theoretical Limitations of Self-Attention in Neural Sequence Models",
+      "snippet": "Transformers are emerging as the new workhorse of NLP, showing great success across tasks. Unlike LSTMs, transformers process input sequences entirely through self-attention. Previous work has suggested that the computational capabilities of self-attention to process hierarchical structures are limited. In this work, we mathematically investigate the computational power of self-attention to model formal languages. Across both soft and hard attention, we show strong theoretical limitations of the computational abilities of self-attention, finding that it cannot model periodic finite-state langu",
+      "full_text": "Transformers are emerging as the new workhorse of NLP, showing great success across tasks. Unlike LSTMs, transformers process input sequences entirely through self-attention. Previous work has suggested that the computational capabilities of self-attention to process hierarchical structures are limited. In this work, we mathematically investigate the computational power of self-attention to model formal languages. Across both soft and hard attention, we show strong theoretical limitations of the computational abilities of self-attention, finding that it cannot model periodic finite-state languages, nor hierarchical structure, unless the number of layers or heads increases with input length. These limitations seem surprising given the practical success of self-attention and the prominent role assigned to hierarchical structure in linguistics, suggesting that natural language can be approximated well with models that are too weak for the formal languages typically assumed in theoretical linguistics.",
+      "url": "https://openalex.org/W2952744660",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Hahn"
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "publication_date": "2020",
+      "doi": "10.1162/tacl_a_00306",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "self-attention",
+        "transformer models",
+        "computational power",
+        "formal languages",
+        "hierarchy",
+        "soft attention",
+        "hard attention",
+        "sequence models",
+        "theoretical limitations",
+        "natural language",
+        "Natural Language Processing Techniques",
+        "semigroups and automata theory",
+        "Topic Modeling"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Image Transformer",
+      "snippet": "Image generation has been successfully cast as an autoregressive sequence generation or transformation problem. Recent work has shown that self-attention is an effective way of modeling textual sequences. In this work, we generalize a recently proposed model architecture based on self-attention, the Transformer, to a sequence modeling formulation of image generation with a tractable likelihood. By restricting the self-attention mechanism to attend to local neighborhoods we significantly increase the size of images the model can process in practice, despite maintaining significantly larger rece",
+      "full_text": "Image generation has been successfully cast as an autoregressive sequence generation or transformation problem. Recent work has shown that self-attention is an effective way of modeling textual sequences. In this work, we generalize a recently proposed model architecture based on self-attention, the Transformer, to a sequence modeling formulation of image generation with a tractable likelihood. By restricting the self-attention mechanism to attend to local neighborhoods we significantly increase the size of images the model can process in practice, despite maintaining significantly larger receptive fields per layer than typical convolutional neural networks. While conceptually simple, our generative models significantly outperform the current state of the art in image generation on ImageNet, improving the best published negative log-likelihood on ImageNet from 3.83 to 3.77. We also present results on image super-resolution with a large magnification ratio, applying an encoder-decoder configuration of our architecture. In a human evaluation study, we find that images generated by our super-resolution model fool human observers three times more often than the previous state of the art.",
+      "url": "https://openalex.org/W4295224299",
+      "_adapter": "openalex",
+      "authors": [
+        "Niki Jitendra Parmar",
+        "Ashish Vaswani",
+        "Jakob Uszkoreit",
+        "Łukasz Kaiser",
+        "Noam Shazeer",
+        "Alexander Ku",
+        "Dustin Tran"
+      ],
+      "venue": "International Conference on Machine Learning",
+      "publication_date": "2018",
+      "doi": "10.48550/arxiv.1802.05751",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "image generation",
+        "self-attention",
+        "transformer models",
+        "local attention",
+        "image super-resolution",
+        "ImageNet",
+        "encoder-decoder architecture",
+        "Generative Adversarial Networks and Image Synthesis",
+        "Advanced Neural Network Applications",
+        "Advanced Image Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Generic Attention-model Explainability for Interpreting Bi-Modal and Encoder-Decoder Transformers",
+      "snippet": "Transformers are increasingly dominating multi-modal reasoning tasks, such as visual question answering, achieving state-of-the-art results thanks to their ability to contextualize information using the self-attention and co-attention mechanisms. These attention modules also play a role in other computer vision tasks including object detection and image segmentation. Unlike Transformers that only use self-attention, Transformers with co-attention require to consider multiple attention maps in parallel in order to highlight the information that is relevant to the prediction in the model’s input",
+      "full_text": "Transformers are increasingly dominating multi-modal reasoning tasks, such as visual question answering, achieving state-of-the-art results thanks to their ability to contextualize information using the self-attention and co-attention mechanisms. These attention modules also play a role in other computer vision tasks including object detection and image segmentation. Unlike Transformers that only use self-attention, Transformers with co-attention require to consider multiple attention maps in parallel in order to highlight the information that is relevant to the prediction in the model’s input. In this work, we propose the first method to explain prediction by any Transformer-based architecture, including bi-modal Transformers and Transformers with co-attentions. We provide generic solutions and apply these to the three most commonly used of these architectures: (i) pure self-attention, (ii) self-attention combined with co-attention, and (iii) encoder-decoder attention. We show that our method is superior to all existing methods which are adapted from single modality explainability. Our code is available at: https://github.com/hila-chefer/Transformer-MM-Explainability.",
+      "url": "https://openalex.org/W3159344844",
+      "_adapter": "openalex",
+      "authors": [
+        "Hila Chefer",
+        "Shir Gur",
+        "Lior Wolf"
+      ],
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "publication_date": "2021",
+      "doi": "10.1109/iccv48922.2021.00045",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "attention maps",
+        "explainability",
+        "multimodal transformer",
+        "co-attention",
+        "self-attention",
+        "encoder-decoder attention",
+        "visual question answering",
+        "multimodal reasoning",
+        "attention visualization",
+        "Explainable Artificial Intelligence (XAI)",
+        "Multimodal Machine Learning Applications",
+        "Visual Attention and Saliency Detection"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficient Content-Based Sparse Attention with Routing Transformers",
+      "snippet": "Self-attention has recently been adopted for a wide range of sequence modeling problems. Despite its effectiveness, self-attention suffers from quadratic computation and memory requirements with respect to sequence length. Successful approaches to reduce this complexity focused on attending to local sliding windows or a small set of locations independent of content. Our work proposes to learn dynamic sparse attention patterns that avoid allocating computation and memory to attend to content unrelated to the query of interest. This work builds upon two lines of research: It combines the modelin",
+      "full_text": "Self-attention has recently been adopted for a wide range of sequence modeling problems. Despite its effectiveness, self-attention suffers from quadratic computation and memory requirements with respect to sequence length. Successful approaches to reduce this complexity focused on attending to local sliding windows or a small set of locations independent of content. Our work proposes to learn dynamic sparse attention patterns that avoid allocating computation and memory to attend to content unrelated to the query of interest. This work builds upon two lines of research: It combines the modeling flexibility of prior work on content-based sparse attention with the efficiency gains from approaches based on local, temporal sparse attention. Our model, the Routing Transformer, endows self-attention with a sparse routing module based on online k-means while reducing the overall complexity of attention to O( n 1.5 d) from O( n 2 d) for sequence length n and hidden dimension d. We show that our model outperforms comparable sparse attention models on language modeling on Wikitext-103 (15.8 vs 18.3 perplexity), as well as on image generation on ImageNet-64 (3.43 vs 3.44 bits/dim) while using fewer self-attention layers. Additionally, we set a new state-of-the-art on the newly released PG-19 data-set, obtaining a test perplexity of 33.2 with a 22 layer Routing Transformer model trained on sequences of length 8192. We open-source the code for Routing Transformer in Tensorflow. 1",
+      "url": "https://openalex.org/W2997517014",
+      "_adapter": "openalex",
+      "authors": [
+        "Aurko Roy",
+        "Mohammad Saffar",
+        "Ashish Vaswani",
+        "David Grangier"
+      ],
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "publication_date": "2021",
+      "doi": "10.1162/tacl_a_00353",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sparse attention",
+        "self-attention",
+        "computational efficiency",
+        "memory efficiency",
+        "language modeling",
+        "image generation",
+        "long sequence modeling",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Advanced Neural Network Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "snippet": "Review for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/2058-9565/ae8b21/v2/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1088/2058-9565/ae8b21/v2/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "snippet": "Review for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/2058-9565/ae8b21/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1088/2058-9565/ae8b21/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "snippet": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/2058-9565/ae8b21/v1/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1088/2058-9565/ae8b21/v1/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "snippet": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/2058-9565/ae8b21/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1088/2058-9565/ae8b21/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "snippet": "Decision letter for \"Quantum Adaptive Self-Attention for Quantum Transformer Models\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/2058-9565/ae8b21/v3/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1088/2058-9565/ae8b21/v3/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -906,6 +1718,20 @@
   ],
   "routes": {
     "production": {
+      "production": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "arxiv",
         "dblp",
@@ -1085,5 +1911,27 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "arxiv": 1216.7,
+      "dblp": 144.7,
+      "openreview": 2107.1,
+      "acl_anthology": 1900.4,
+      "openalex": 1063.9,
+      "crossref": 4122.2
+    }
+  },
+  "topic": {
+    "query": "self-attention work transformer models",
+    "keyword_query": "self-attention work transformer models",
+    "subject": [
+      "self-attention",
+      "work",
+      "transformer",
+      "models"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:04Z"
   }
 }

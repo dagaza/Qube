@@ -27,6 +27,11 @@
     "standalone": {
       "openalex": "What is the impact of invasive Burmese pythons on mammals in the Everglades",
       "arxiv": "What is the impact of invasive Burmese pythons on mammals in the Everglades"
+    },
+    "topic": {
+      "openalex": "Burmese python impact Everglades mammals",
+      "crossref": "Burmese python impact Everglades mammals",
+      "arxiv": "Burmese python impact Everglades mammals"
     }
   },
   "candidates": [
@@ -68,6 +73,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -111,6 +121,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -144,6 +159,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -175,6 +195,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -199,6 +224,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 4
         }
@@ -229,6 +259,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 5
         }
@@ -265,6 +300,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -299,6 +339,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -333,6 +378,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -361,6 +411,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -397,6 +452,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -432,6 +492,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -464,6 +529,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -816,6 +886,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -844,6 +919,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -872,6 +952,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -900,9 +985,232 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
-      "label": null
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Invasive Burmese pythons alter host use and virus infection in the vector of a zoonotic virus",
+      "snippet": "The composition of wildlife communities can have strong effects on transmission of zoonotic vector-borne pathogens, with more diverse communities often supporting lower infection prevalence in vectors (dilution effect). The introduced Burmese python, Python bivittatus, is eliminating large and medium-sized mammals throughout southern Florida, USA, impacting local communities and the ecology of zoonotic pathogens. We investigated invasive predator-mediated impacts on ecology of Everglades virus (EVEV), a zoonotic pathogen endemic to Florida that circulates in mosquito-rodent cycle. Using binomi",
+      "full_text": "The composition of wildlife communities can have strong effects on transmission of zoonotic vector-borne pathogens, with more diverse communities often supporting lower infection prevalence in vectors (dilution effect). The introduced Burmese python, Python bivittatus, is eliminating large and medium-sized mammals throughout southern Florida, USA, impacting local communities and the ecology of zoonotic pathogens. We investigated invasive predator-mediated impacts on ecology of Everglades virus (EVEV), a zoonotic pathogen endemic to Florida that circulates in mosquito-rodent cycle. Using binomial generalized linear mixed effects models of field data at areas of high and low python densities, we show that increasing diversity of dilution host (non-rodent mammals) is associated with decreasing blood meals on amplifying hosts (cotton rats), and that increasing cotton rat host use is associated with increasing EVEV infection in vector mosquitoes. The Burmese python has caused a dramatic decrease in mammal diversity in southern Florida, which has shifted vector host use towards EVEV amplifying hosts (rodents), resulting in an indirect increase in EVEV infection prevalence in vector mosquitoes, putatively elevating human transmission risk. Our results indicate that an invasive predator can impact wildlife communities in ways that indirectly affect human health, highlighting the need for conserving biological diversity and natural communities.",
+      "url": "https://openalex.org/W3174193758",
+      "_adapter": "openalex",
+      "authors": [
+        "Nathan Daniel Burkett-Cadena",
+        "Erik M. Blosser",
+        "Anne A. Loggins",
+        "Monica C. Valente",
+        "Maureen T. Long",
+        "Lindsay P. Campbell",
+        "Lawrence E. Reeves",
+        "Irka Bargielowski",
+        "Robert A. McCleery"
+      ],
+      "venue": "Communications Biology",
+      "publication_date": "2021",
+      "doi": "10.1038/s42003-021-02347-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Burmese python",
+        "Python bivittatus",
+        "invasive predators",
+        "mosquito vectors",
+        "Sigmodon hispidus",
+        "dilution effect",
+        "host use",
+        "infection prevalence",
+        "mammal diversity",
+        "South Florida",
+        "human health risk",
+        "Mosquito-borne diseases and control",
+        "Zoonotic diseases and public health",
+        "Viral Infections and Vectors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Challenges to a molecular approach to prey identification in the Burmese python,<i>Python molurus bivittatus</i>",
+      "snippet": "Molecular approaches to prey identification are increasingly useful in elucidating predator–prey relationships, and we aimed to investigate the feasibility of these methods to document the species identities of prey consumed by invasive Burmese pythons in Florida. We were particularly interested in the diet of young snakes, because visual identification of prey from this size class has proven difficult. We successfully extracted DNA from the gastrointestinal contents of 43 young pythons, as well as from several control samples, and attempted amplification of DNA mini-barcodes, a 130-bp region ",
+      "full_text": "Molecular approaches to prey identification are increasingly useful in elucidating predator–prey relationships, and we aimed to investigate the feasibility of these methods to document the species identities of prey consumed by invasive Burmese pythons in Florida. We were particularly interested in the diet of young snakes, because visual identification of prey from this size class has proven difficult. We successfully extracted DNA from the gastrointestinal contents of 43 young pythons, as well as from several control samples, and attempted amplification of DNA mini-barcodes, a 130-bp region of COX1 . Using a PNA clamp to exclude python DNA, we found that prey DNA was not present in sufficient quality for amplification of this locus in 86% of our samples. All samples from the GI tracts of young pythons contained only hair, and the six samples we were able to identify to species were hispid cotton rats. This suggests that young Burmese pythons prey predominantly on small mammals and that prey diversity among snakes of this size class is low. We discuss prolonged gastrointestinal transit times and extreme gastric breakdown as possible causes of DNA degradation that limit the success of a molecular approach to prey identification in Burmese pythons.",
+      "url": "https://doi.org/10.7717/peerj.1445",
+      "_adapter": "crossref",
+      "authors": [
+        "Bryan G. Falk",
+        "Robert N. Reed"
+      ],
+      "venue": "PeerJ",
+      "publication_date": "2015",
+      "doi": "10.7717/peerj.1445",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of invasive Burmese pythons in Everglades National Park",
+      "snippet": "Effects of invasive Burmese pythons in Everglades National Park",
+      "full_text": null,
+      "url": "https://doi.org/10.1036/1097-8542.yb140237",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "AccessScience",
+      "publication_date": "2015",
+      "doi": "10.1036/1097-8542.yb140237",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Management of invasive snakes in coastal environments: A baseline assessment of the Burmese python invasion in the Florida Everglades",
+      "snippet": "Management of invasive snakes in coastal environments: A baseline assessment of the Burmese python invasion in the Florida Everglades",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.marpolbul.2022.113996",
+      "_adapter": "crossref",
+      "authors": [
+        "Stephen P. Leatherman"
+      ],
+      "venue": "Marine Pollution Bulletin",
+      "publication_date": "2022",
+      "doi": "10.1016/j.marpolbul.2022.113996",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Birds Consumed by the Invasive Burmese Python (\n            <i>Python molurus bivittatus</i>\n            ) in Everglades National Park, Florida, USA",
+      "snippet": "Birds Consumed by the Invasive Burmese Python (\n            <i>Python molurus bivittatus</i>\n            ) in Everglades National Park, Florida, USA",
+      "full_text": null,
+      "url": "https://doi.org/10.1676/10-092.1",
+      "_adapter": "crossref",
+      "authors": [
+        "Carla J. Dove",
+        "Ray W. Snow",
+        "Michael R. Rochford",
+        "Frank J. Mazzotti"
+      ],
+      "venue": "The Wilson Journal of Ornithology",
+      "publication_date": "2011",
+      "doi": "10.1676/10-092.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Incubation Temperature and Sex Ratio of a <i>Python bivittatus</i> (Burmese Python) Clutch Hatched in Everglades National Park, Florida",
+      "snippet": "Incubation Temperature and Sex Ratio of a <i>Python bivittatus</i> (Burmese Python) Clutch Hatched in Everglades National Park, Florida",
+      "full_text": null,
+      "url": "https://doi.org/10.1656/058.015.sp803",
+      "_adapter": "crossref",
+      "authors": [
+        "Alexander J. Wolf",
+        "Theresa M. Walters",
+        "Michael R. Rochford",
+        "Ray W. Snow",
+        "Frank J. Mazzotti"
+      ],
+      "venue": "Southeastern Naturalist",
+      "publication_date": "2016",
+      "doi": "10.1656/058.015.sp803",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Retrieval-Augmented Foundation Models for Water Level Prediction in the Everglades",
+      "snippet": "Accurate water level forecasting in the Everglades is essential for flood mitigation, drought management, water resource planning, and biodiversity conservation. While recent time-series foundation models have shown strong performance on generic tasks (represented in their pre-training), their effectiveness in domain-specific applications remains insufficiently understood. In this work, we curate a domain-specific dataset for water-level forecasting in the Everglades and observe that the performance of current state-of-the-art models remains limited. To address this gap, we leverage a retrieva",
+      "full_text": "Accurate water level forecasting in the Everglades is essential for flood mitigation, drought management, water resource planning, and biodiversity conservation. While recent time-series foundation models have shown strong performance on generic tasks (represented in their pre-training), their effectiveness in domain-specific applications remains insufficiently understood. In this work, we curate a domain-specific dataset for water-level forecasting in the Everglades and observe that the performance of current state-of-the-art models remains limited. To address this gap, we leverage a retrieval-augmented mechanism that retrieves analogous multivariate hydrological episodes from an external archive of historical observations to enrich the input context of those pre-trained models. We study two retrieval strategies, statistical similarity-based retrieval and mutual information-based retrieval, and analyze how incorporating retrieved historical contexts affects predictive performance. Extensive experiments show that retrieval augmentation consistently improves long-horizon water level forecasts and yields disproportionately larger gains during extreme events, which is particularly critical for environmental decision-making. Our study provides empirical evidence that analog-based retrieval can benefit pretrained time-series foundation models in environmental science, offering practical insights into their strengths, limitations, and failure modes when applied to hydrological forecasting in the Everglades. Although evaluated in the Everglades, the proposed framework is general and can be applied to other hydrological systems given time series data. The code and data have been made publicly available at https://github.com/rahuul2992000/WaterRAF.",
+      "url": "https://arxiv.org/abs/2508.04888v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rahuul Rangaraj",
+        "Jimeng Shi",
+        "Rajendra Paudel",
+        "Giri Narasimhan",
+        "Yanzhao Wu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-08-06",
+      "doi": "10.1145/3770855.3818897",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2508.04888v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "recaptures": {
@@ -1034,5 +1342,39 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 726.9,
+      "crossref": 4107.3,
+      "arxiv": 600.6
+    }
+  },
+  "topic": {
+    "query": "Burmese python impact Everglades mammals",
+    "keyword_query": "Burmese python impact Everglades mammals",
+    "subject": [
+      "Burmese",
+      "python",
+      "impact",
+      "Everglades",
+      "mammals"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:26Z"
   }
 }

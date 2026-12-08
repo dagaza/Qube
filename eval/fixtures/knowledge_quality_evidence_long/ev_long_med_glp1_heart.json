@@ -44,6 +44,16 @@
       "europe_pmc": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
       "crossref": "GLP-1 receptor agonists and cardiovascular events in people without diabetes",
       "arxiv": "GLP-1 receptor agonists and cardiovascular events in people without diabetes"
+    },
+    "topic": {
+      "pubmed": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "cdc": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "clinicaltrials_gov": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "openfda": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "openalex": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "europe_pmc": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "crossref": "GLP-1 weekly injections reduce heart attacks diabetes",
+      "arxiv": "GLP-1 weekly injections reduce heart attacks diabetes"
     }
   },
   "routes": {
@@ -96,6 +106,31 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -118,6 +153,16 @@
       "europe_pmc": 18303.9,
       "crossref": 6930.7,
       "arxiv": 737.4
+    },
+    "topic": {
+      "pubmed": 1512.0,
+      "cdc": 11406.8,
+      "clinicaltrials_gov": 274.3,
+      "openfda": 873.9,
+      "openalex": 976.3,
+      "europe_pmc": 320.4,
+      "crossref": 2217.5,
+      "arxiv": 627.8
     }
   },
   "adapters_skipped_no_key": {
@@ -125,6 +170,9 @@
       "nice"
     ],
     "standalone": [
+      "nice"
+    ],
+    "topic": [
       "nice"
     ]
   },
@@ -972,6 +1020,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1033,6 +1087,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -1100,6 +1160,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1127,6 +1193,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
           "route_added": true
         }
       ],
@@ -2530,6 +2602,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2737,7 +2815,1821 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Dapagliflozin Alone or Combined With Semaglutide: Cardiovascular and Renal Outcomes Among Patients With Type 2 Diabetes Mellitus in a 6-Month Real-World Retrospective Cohort Study in Saudi Arabia.",
+      "snippet": "Type 2 diabetes mellitus (T2DM) is a growing global health concern linked to increased cardiovascular and renal complications. Two emerging therapeutic classes, sodium-glucose cotransporter-2 inhibitors (SGLT2i) and glucagon like peptide-1 receptor agonists (GLP-1 RAs), have shown independent cardiometabolic benefits. However, limited realworld data exist on the comparative impact of combining these therapies versus using SGLT2i alone. To compare the cardiovascular and renal outcomes of dapagliflozin monotherapy versus combination therapy with once-weekly injectable semaglutide among patients ",
+      "full_text": "Type 2 diabetes mellitus (T2DM) is a growing global health concern linked to increased cardiovascular and renal complications. Two emerging therapeutic classes, sodium-glucose cotransporter-2 inhibitors (SGLT2i) and glucagon like peptide-1 receptor agonists (GLP-1 RAs), have shown independent cardiometabolic benefits. However, limited realworld data exist on the comparative impact of combining these therapies versus using SGLT2i alone. To compare the cardiovascular and renal outcomes of dapagliflozin monotherapy versus combination therapy with once-weekly injectable semaglutide among patients with type 2 diabetes mellitus (T2DM). In this retrospective cohort study, 539 adult patients with confirmed type 2 diabetes mellitus (T2DM; baseline HbA1c ≥6.5%) treated at King Abdulaziz Hospital, Al-Ahsa, were followed over six months. Patients received either dapagliflozin alone or in combination with semaglutide. Generalized Estimating Equations (GEE) were used to assess changes in glycemic control, cardiovascular events, lipid profile, and renal function, adjusting for time and sex. Both groups showed significant metabolic improvements over six months. Dapagliflozin monotherapy was associated with greater HbA1c reduction. Combination therapy was associated with higher HDL levels, improved eGFR, and a lower relative risk of heart failure (RR = 0.43, p = 0.04); the reduction in myocardial infarction risk (RR = 0.61, p = 0.13) did not reach statistical significance. No significant difference was observed in stroke risk. Most cardiovascular and renal markers improved modestly. Combination therapy was associated with favorable renal outcomes and a reduction in heart failure risk, despite inferior glycemic control and a non-significant trend toward reduced myocardial infarction risk. These findings suggest potential complementary effects of SGLT2i and GLP-1 RA treatment in high-risk patients. However, due to the retrospective, non-randomized design, causal relationships cannot be inferred, and residual confounding may exist. Prospective trials are warranted to confirm these associations and guide treatment optimization. © 2026 by Alharajin et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42802824/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Alharajin, Rasmah",
+        "AlTaweel, Muneera",
+        "AlSubaiee, Maram",
+        "Al Makhloof, Saleh",
+        "Almusaad, Abdulmohsen",
+        "Alarfaj, Abdulrahman",
+        "AlKhayyal, Ahmad",
+        "Altharman, Noor",
+        "Alalawi, Ahmed",
+        "Almannai, Noora",
+        "Alohaymid, Munirah",
+        "Alsaad, Afnan",
+        "Alotaibi, Turkiah",
+        "Alkhaldi, Reem",
+        "Almoaibed, Ghusoon",
+        "Alrashada, Jawaher",
+        "Alarfaj, Abdullatif",
+        "Alqarni, Turki",
+        "Alshahrani, Abdullah",
+        "Aldossary, Ibraheem",
+        "Khashwayn, Seham",
+        "Al Qarni, Ali",
+        "Taleb, Yaqob",
+        "Alshaikh Husain, Mareyah"
+      ],
+      "venue": "Journal of the ASEAN Federation of Endocrine Societies",
+      "publication_date": "2026-Aug",
+      "doi": "10.15605/jafes.041.02.6171",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42802824",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Semaglutide",
+        "Diabetes Mellitus, Type 2",
+        "Retrospective Studies",
+        "Female",
+        "Glucagon-Like Peptides",
+        "Benzhydryl Compounds",
+        "Male",
+        "Drug Therapy, Combination",
+        "Middle Aged",
+        "Glucosides",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Hypoglycemic Agents",
+        "Cardiovascular Diseases",
+        "Saudi Arabia",
+        "Aged",
+        "Treatment Outcome",
+        "Glycated Hemoglobin"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cardiovascular Outcomes with Tirzepatide versus Dulaglutide in Type 2 Diabetes.",
+      "snippet": "Tirzepatide, a dual incretin agonist of the glucagon-like peptide-1 and glucose-dependent insulinotropic polypeptide receptors, has favorable effects on glycemic control and body weight. The effects on cardiovascular outcomes are uncertain. We conducted an active-comparator-controlled, double-blind, noninferiority trial in which patients with type 2 diabetes and atherosclerotic cardiovascular disease were randomly assigned in a 1:1 ratio to receive a weekly subcutaneous injection of tirzepatide (up to 15 mg) or dulaglutide (1.5 mg), an agent that has been shown to reduce the incidence of cardi",
+      "full_text": "Tirzepatide, a dual incretin agonist of the glucagon-like peptide-1 and glucose-dependent insulinotropic polypeptide receptors, has favorable effects on glycemic control and body weight. The effects on cardiovascular outcomes are uncertain. We conducted an active-comparator-controlled, double-blind, noninferiority trial in which patients with type 2 diabetes and atherosclerotic cardiovascular disease were randomly assigned in a 1:1 ratio to receive a weekly subcutaneous injection of tirzepatide (up to 15 mg) or dulaglutide (1.5 mg), an agent that has been shown to reduce the incidence of cardiovascular events. The primary end point was a composite of death from cardiovascular causes, myocardial infarction, or stroke and was tested for noninferiority of tirzepatide to dulaglutide with a margin of 1.05 for the upper limit of the 95.3% confidence interval for the hazard ratio. An upper limit of less than 1.00 was considered to indicate superiority of tirzepatide to dulaglutide. A total of 13,299 patients underwent randomization; 134 were subsequently excluded because they did not meet inclusion criteria. The modified intention-to-treat population thus included 6586 patients in the tirzepatide group and 6579 in the dulaglutide group. The mean (±SD) age of the patients was 64.1±8.8 years, 29.0% were women, the mean body-mass index (the weight in kilograms divided by the square of the height in meters) was 32.6±5.5, the mean glycated hemoglobin level was 8.4±0.9%, and the mean duration of diabetes was 14.7±8.8 years. A primary end-point event occurred in 801 patients (12.2%) in the tirzepatide group and 862 (13.1%) in the dulaglutide group (hazard ratio, 0.92; 95.3% confidence interval, 0.83 to 1.01; P = 0.003 for noninferiority; P = 0.09 for superiority). The incidence of adverse events appeared to be similar in the two groups, although more gastrointestinal adverse events were observed in the tirzepatide group. Among patients with type 2 diabetes and atherosclerotic cardiovascular disease, tirzepatide was noninferior to dulaglutide with respect to a composite of death from cardiovascular causes, myocardial infarction, or stroke. (Funded by Eli Lilly; SURPASS-CVOT ClinicalTrials.gov number, NCT04255433.). Copyright © 2025 Massachusetts Medical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41406444/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Nicholls, Stephen J",
+        "Pavo, Imre",
+        "Bhatt, Deepak L",
+        "Buse, John B",
+        "Del Prato, Stefano",
+        "Kahn, Steven E",
+        "Lincoff, A Michael",
+        "McGuire, Darren K",
+        "Miller, Debra",
+        "Nauck, Michael A",
+        "Nishiyama, Hiroshi",
+        "Nissen, Steven E",
+        "Sattar, Naveed",
+        "Weerakkody, Govinda",
+        "Wiese, Russell J",
+        "Zinman, Bernard",
+        "Zoungas, Sophia",
+        "Basile, Jan",
+        "Davies, Melanie J",
+        "Giorgino, Francesco",
+        "Kellerer, Monika",
+        "Ji, Linong",
+        "Varkonyi, Tamas",
+        "Menon, Venu",
+        "Broder, Jonathan C",
+        "Herschtal, Alan",
+        "D'Alessio, David",
+        "SURPASS-CVOT Investigators"
+      ],
+      "venue": "The New England journal of medicine",
+      "publication_date": "2025-Dec",
+      "doi": "10.1056/NEJMoa2505928",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41406444",
+      "publication_types": [
+        "Clinical Trial, Phase III",
+        "Equivalence Trial",
+        "Journal Article",
+        "Multicenter Study"
+      ],
+      "mesh_terms": [
+        "Aged",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Blood Glucose",
+        "Cardiovascular Diseases",
+        "Diabetes Mellitus, Type 2",
+        "Double-Blind Method",
+        "Glucagon-Like Peptides",
+        "Glycated Hemoglobin",
+        "Immunoglobulin Fc Fragments",
+        "Injections, Subcutaneous",
+        "Intention to Treat Analysis",
+        "Recombinant Fusion Proteins",
+        "Tirzepatide",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Treatment Outcome"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Semaglutide and cardiovascular outcomes in patients with obesity and prevalent heart failure: a prespecified analysis of the SELECT trial.",
+      "snippet": "Semaglutide, a GLP-1 receptor agonist, reduces the risk of major adverse cardiovascular events (MACE) in people with overweight or obesity, but the effects of this drug on outcomes in patients with atherosclerotic cardiovascular disease and heart failure are unknown. We report a prespecified analysis of the effect of once-weekly subcutaneous semaglutide 2·4 mg on ischaemic and heart failure cardiovascular outcomes. We aimed to investigate if semaglutide was beneficial in patients with atherosclerotic cardiovascular disease with a history of heart failure compared with placebo; if there was a d",
+      "full_text": "Semaglutide, a GLP-1 receptor agonist, reduces the risk of major adverse cardiovascular events (MACE) in people with overweight or obesity, but the effects of this drug on outcomes in patients with atherosclerotic cardiovascular disease and heart failure are unknown. We report a prespecified analysis of the effect of once-weekly subcutaneous semaglutide 2·4 mg on ischaemic and heart failure cardiovascular outcomes. We aimed to investigate if semaglutide was beneficial in patients with atherosclerotic cardiovascular disease with a history of heart failure compared with placebo; if there was a difference in outcome in patients designated as having heart failure with preserved ejection fraction compared with heart failure with reduced ejection fraction; and if the efficacy and safety of semaglutide in patients with heart failure was related to baseline characteristics or subtype of heart failure. The SELECT trial was a randomised, double-blind, multicentre, placebo-controlled, event-driven phase 3 trial in 41 countries. Adults aged 45 years and older, with a BMI of 27 kg/m 2 or greater and established cardiovascular disease were eligible for the study. Patients were randomly assigned (1:1) with a block size of four using an interactive web response system in a double-blind manner to escalating doses of once-weekly subcutaneous semaglutide over 16 weeks to a target dose of 2·4 mg, or placebo. In a prespecified analysis, we examined the effect of semaglutide compared with placebo in patients with and without a history of heart failure at enrolment, subclassified as heart failure with preserved ejection fraction, heart failure with reduced ejection fraction, or unclassified heart failure. Endpoints comprised MACE (a composite of non-fatal myocardial infarction, non-fatal stroke, and cardiovascular death); a composite heart failure outcome (cardiovascular death or hospitalisation or urgent hospital visit for heart failure); cardiovascular death; and all-cause death. The study is registered with ClinicalTrials.gov, NCT03574597. Between Oct 31, 2018, and March 31, 2021, 17 604 patients with a mean age of 61·6 years (SD 8·9) and a mean BMI of 33·4 kg/m 2 (5·0) were randomly assigned to receive semaglutide (8803 [50·0%] patients) or placebo (8801 [50·0%] patients). 4286 (24·3%) of 17 604 patients had a history of investigator-defined heart failure at enrolment: 2273 (53·0%) of 4286 patients had heart failure with preserved ejection fraction, 1347 (31·4%) had heart failure with reduced ejection fraction, and 666 (15·5%) had unclassified heart failure. Baseline characteristics were similar between patients with and without heart failure. Patients with heart failure had a higher incidence of clinical events. Semaglutide improved all outcome measures in patients with heart failure at random assignment compared with those without heart failure (hazard ratio [HR] 0·72, 95% CI 0·60-0·87 for MACE; 0·79, 0·64-0·98 for the heart failure composite endpoint; 0·76, 0·59-0·97 for cardiovascular death; and 0·81, 0·66-1·00 for all-cause death; all p interaction >0·19). Treatment with semaglutide resulted in improved outcomes in both the heart failure with reduced ejection fraction (HR 0·65, 95% CI 0·49-0·87 for MACE; 0·79, 0·58-1·08 for the composite heart failure endpoint) and heart failure with preserved ejection fraction groups (0·69, 0·51-0·91 for MACE; 0·75, 0·52-1·07 for the composite heart failure endpoint), although patients with heart failure with reduced ejection fraction had higher absolute event rates than those with heart failure with preserved ejection fraction. For MACE and the heart failure composite, there were no significant differences in benefits across baseline age, sex, BMI, New York Heart Association status, and diuretic use. Serious adverse events were less frequent with semaglutide versus placebo, regardless of heart failure subtype. In patients with atherosclerotic cardiovascular diease and overweight or obesity, treatment with",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39181597/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Deanfield, John",
+        "Verma, Subodh",
+        "Scirica, Benjamin M",
+        "Kahn, Steven E",
+        "Emerson, Scott S",
+        "Ryan, Donna",
+        "Lingvay, Ildiko",
+        "Colhoun, Helen M",
+        "Plutzky, Jorge",
+        "Kosiborod, Mikhail N",
+        "Hovingh, G Kees",
+        "Hardt-Lindberg, Søren",
+        "Frenkel, Ofir",
+        "Weeke, Peter E",
+        "Rasmussen, Søren",
+        "Goudev, Assen",
+        "Lang, Chim C",
+        "Urina-Triana, Miguel",
+        "Pietilä, Mikko",
+        "Lincoff, A Michael",
+        "SELECT Trial Investigators"
+      ],
+      "venue": "Lancet (London, England)",
+      "publication_date": "2024-Aug",
+      "doi": "10.1016/S0140-6736(24)01498-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "39181597",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Multicenter Study",
+        "Clinical Trial, Phase III",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Glucagon-Like Peptides",
+        "Heart Failure",
+        "Male",
+        "Female",
+        "Middle Aged",
+        "Double-Blind Method",
+        "Aged",
+        "Obesity",
+        "Stroke Volume",
+        "Treatment Outcome",
+        "Cardiovascular Diseases",
+        "Hypoglycemic Agents",
+        "Injections, Subcutaneous",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparison of tirzepatide and dulaglutide on major adverse cardiovascular events in participants with type 2 diabetes and atherosclerotic cardiovascular disease: SURPASS-CVOT design and baseline characteristics.",
+      "snippet": "Tirzepatide, a once-weekly GIP/GLP-1 receptor agonist, reduces blood glucose and body weight in people with type 2 diabetes. The cardiovascular (CV) safety and efficacy of tirzepatide have not been definitively assessed in a cardiovascular outcomes trial. Tirzepatide is being studied in a randomized, double-blind, active-controlled CV outcomes trial. People with type 2 diabetes aged ≥40 years, with established atherosclerotic CV disease, HbA1c ≥7% to ≤10.5%, and body mass index ≥25 kg/m 2 were randomized 1:1 to once weekly subcutaneous injection of either tirzepatide up to 15 mg or dulaglutide",
+      "full_text": "Tirzepatide, a once-weekly GIP/GLP-1 receptor agonist, reduces blood glucose and body weight in people with type 2 diabetes. The cardiovascular (CV) safety and efficacy of tirzepatide have not been definitively assessed in a cardiovascular outcomes trial. Tirzepatide is being studied in a randomized, double-blind, active-controlled CV outcomes trial. People with type 2 diabetes aged ≥40 years, with established atherosclerotic CV disease, HbA1c ≥7% to ≤10.5%, and body mass index ≥25 kg/m 2 were randomized 1:1 to once weekly subcutaneous injection of either tirzepatide up to 15 mg or dulaglutide 1.5 mg. The primary outcome is time to first occurrence of any major adverse cardiovascular event (MACE), defined as CV death, myocardial infarction, or stroke. The trial is event-driven and planned to continue until ≥1,615 participants experience an adjudication-confirmed component of MACE. The primary analysis is noninferiority for time to first MACE of tirzepatide vs dulaglutide by demonstrating an upper confidence limit <1.05, which will also confirm superiority vs a putative placebo, and also to determine whether tirzepatide produces a greater CV benefit than dulaglutide (superiority analysis). Over 2 years, 13,299 people at 640 sites in 30 countries across all world regions were randomized. The mean age of randomized participants at baseline was 64.1 years, diabetes duration 14.7 years, HbA1c 8.4%, and BMI 32.6 kg/m 2 . Overall, 65.0% had coronary disease, of whom 47.3% reported prior myocardial infarction and 57.4% had prior coronary revascularization. 19.1% of participants had a prior stroke and 25.3% had peripheral artery disease. The trial is fully recruited and ongoing. SURPASS-CVOT will provide definitive evidence as to the CV safety and efficacy of tirzepatide as compared with dulaglutide, a GLP-1 receptor agonist with established CV benefit. Copyright © 2023 The Authors. Published by Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37758044/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Nicholls, Stephen J",
+        "Bhatt, Deepak L",
+        "Buse, John B",
+        "Prato, Stefano Del",
+        "Kahn, Steven E",
+        "Lincoff, A Michael",
+        "McGuire, Darren K",
+        "Nauck, Michael A",
+        "Nissen, Steven E",
+        "Sattar, Naveed",
+        "Zinman, Bernard",
+        "Zoungas, Sophia",
+        "Basile, Jan",
+        "Bartee, Amy",
+        "Miller, Debra",
+        "Nishiyama, Hiroshi",
+        "Pavo, Imre",
+        "Weerakkody, Govinda",
+        "Wiese, Russell J",
+        "D'Alessio, David",
+        "SURPASS-CVOT investigators"
+      ],
+      "venue": "American heart journal",
+      "publication_date": "2024-Jan",
+      "doi": "10.1016/j.ahj.2023.09.007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "37758044",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Clinical Trial Protocol"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Middle Aged",
+        "Atherosclerosis",
+        "Cardiovascular Diseases",
+        "Diabetes Mellitus, Type 2",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Glycated Hemoglobin",
+        "Hypoglycemic Agents",
+        "Myocardial Infarction",
+        "Stroke",
+        "Treatment Outcome",
+        "Double-Blind Method",
+        "Tirzepatide",
+        "Randomized Controlled Trials as Topic",
+        "Equivalence Trials as Topic",
+        "Glucagon-Like Peptides",
+        "Immunoglobulin Fc Fragments",
+        "Recombinant Fusion Proteins"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cardiovascular and Renal Outcomes with Efpeglenatide in Type 2 Diabetes.",
+      "snippet": "Four glucagon-like peptide-1 (GLP-1) receptor agonists that are structurally similar to human GLP-1 have been shown to reduce the risk of adverse cardiovascular events among persons with type 2 diabetes. The effect of an exendin-based GLP-1 receptor agonist, efpeglenatide, on cardiovascular and renal outcomes in patients with type 2 diabetes who are also at high risk for adverse cardiovascular events is uncertain. In this randomized, placebo-controlled trial conducted at 344 sites across 28 countries, we evaluated efpeglenatide in participants with type 2 diabetes and either a history of cardi",
+      "full_text": "Four glucagon-like peptide-1 (GLP-1) receptor agonists that are structurally similar to human GLP-1 have been shown to reduce the risk of adverse cardiovascular events among persons with type 2 diabetes. The effect of an exendin-based GLP-1 receptor agonist, efpeglenatide, on cardiovascular and renal outcomes in patients with type 2 diabetes who are also at high risk for adverse cardiovascular events is uncertain. In this randomized, placebo-controlled trial conducted at 344 sites across 28 countries, we evaluated efpeglenatide in participants with type 2 diabetes and either a history of cardiovascular disease or current kidney disease (defined as an estimated glomerular filtration rate of 25.0 to 59.9 ml per minute per 1.73 m 2 of body-surface area) plus at least one other cardiovascular risk factor. Participants were randomly assigned in a 1:1:1 ratio to receive weekly subcutaneous injections of efpeglenatide at a dose of 4 or 6 mg or placebo. Randomization was stratified according to use of sodium-glucose cotransporter 2 inhibitors. The primary outcome was the first major adverse cardiovascular event (MACE; a composite of nonfatal myocardial infarction, nonfatal stroke, or death from cardiovascular or undetermined causes). A total of 4076 participants were enrolled; 2717 were assigned to receive efpeglenatide and 1359 to receive placebo. During a median follow-up of 1.81 years, an incident MACE occurred in 189 participants (7.0%) assigned to receive efpeglenatide (3.9 events per 100 person-years) and 125 participants (9.2%) assigned to receive placebo (5.3 events per 100 person-years) (hazard ratio, 0.73; 95% confidence interval [CI], 0.58 to 0.92; P<0.001 for noninferiority; P = 0.007 for superiority). A composite renal outcome event (a decrease in kidney function or macroalbuminuria) occurred in 353 participants (13.0%) assigned to receive efpeglenatide and in 250 participants (18.4%) assigned to receive placebo (hazard ratio, 0.68; 95% CI, 0.57 to 0.79; P<0.001). Diarrhea, constipation, nausea, vomiting, or bloating occurred more frequently with efpeglenatide than with placebo. In this trial involving participants with type 2 diabetes who had either a history of cardiovascular disease or current kidney disease plus at least one other cardiovascular risk factor, the risk of cardiovascular events was lower among those who received weekly subcutaneous injections of efpeglenatide at a dose of 4 or 6 mg than among those who received placebo. (Funded by Sanofi; AMPLITUDE-O ClinicalTrials.gov number, NCT03496298.). Copyright © 2021 Massachusetts Medical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34215025/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gerstein, Hertzel C",
+        "Sattar, Naveed",
+        "Rosenstock, Julio",
+        "Ramasundarahettige, Chinthanie",
+        "Pratley, Richard",
+        "Lopes, Renato D",
+        "Lam, Carolyn S P",
+        "Khurmi, Nardev S",
+        "Heenan, Laura",
+        "Del Prato, Stefano",
+        "Dyal, Leanne",
+        "Branch, Kelley",
+        "AMPLITUDE-O Trial Investigators"
+      ],
+      "venue": "The New England journal of medicine",
+      "publication_date": "2021-Sep",
+      "doi": "10.1056/NEJMoa2108269",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "34215025",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Aged",
+        "Cardiovascular Diseases",
+        "Diabetes Mellitus, Type 2",
+        "Female",
+        "Heart Disease Risk Factors",
+        "Humans",
+        "Hypoglycemic Agents",
+        "Injections, Subcutaneous",
+        "Kidney Diseases",
+        "Male",
+        "Middle Aged",
+        "Proline",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art.",
+      "snippet": "GLP-1 receptor agonists (GLP-1 RAs) with exenatide b.i.d. first approved to treat type 2 diabetes in 2005 have been further developed to yield effective compounds/preparations that have overcome the original problem of rapid elimination (short half-life), initially necessitating short intervals between injections (twice daily for exenatide b.i.d.). To summarize current knowledge about GLP-1 receptor agonist. At present, GLP-1 RAs are injected twice daily (exenatide b.i.d.), once daily (lixisenatide and liraglutide), or once weekly (exenatide once weekly, dulaglutide, albiglutide, and semagluti",
+      "full_text": "GLP-1 receptor agonists (GLP-1 RAs) with exenatide b.i.d. first approved to treat type 2 diabetes in 2005 have been further developed to yield effective compounds/preparations that have overcome the original problem of rapid elimination (short half-life), initially necessitating short intervals between injections (twice daily for exenatide b.i.d.). To summarize current knowledge about GLP-1 receptor agonist. At present, GLP-1 RAs are injected twice daily (exenatide b.i.d.), once daily (lixisenatide and liraglutide), or once weekly (exenatide once weekly, dulaglutide, albiglutide, and semaglutide). A daily oral preparation of semaglutide, which has demonstrated clinical effectiveness close to the once-weekly subcutaneous preparation, was recently approved. All GLP-1 RAs share common mechanisms of action: augmentation of hyperglycemia-induced insulin secretion, suppression of glucagon secretion at hyper- or euglycemia, deceleration of gastric emptying preventing large post-meal glycemic increments, and a reduction in calorie intake and body weight. Short-acting agents (exenatide b.i.d., lixisenatide) have reduced effectiveness on overnight and fasting plasma glucose, but maintain their effect on gastric emptying during long-term treatment. Long-acting GLP-1 RAs (liraglutide, once-weekly exenatide, dulaglutide, albiglutide, and semaglutide) have more profound effects on overnight and fasting plasma glucose and HbA 1c , both on a background of oral glucose-lowering agents and in combination with basal insulin. Effects on gastric emptying decrease over time (tachyphylaxis). Given a similar, if not superior, effectiveness for HbA 1c reduction with additional weight reduction and no intrinsic risk of hypoglycemic episodes, GLP-1RAs are recommended as the preferred first injectable glucose-lowering therapy for type 2 diabetes, even before insulin treatment. However, GLP-1 RAs can be combined with (basal) insulin in either free- or fixed-dose preparations. More recently developed agents, in particular semaglutide, are characterized by greater efficacy with respect to lowering plasma glucose as well as body weight. Since 2016, several cardiovascular (CV) outcome studies have shown that GLP-1 RAs can effectively prevent CV events such as acute myocardial infarction or stroke and associated mortality. Therefore, guidelines particularly recommend treatment with GLP-1 RAs in patients with pre-existing atherosclerotic vascular disease (for example, previous CV events). The evidence of similar effects in lower-risk subjects is not quite as strong. Since sodium/glucose cotransporter-2 (SGLT-2) inhibitor treatment reduces CV events as well (with the effect mainly driven by a reduction in heart failure complications), the individual risk of ischemic or heart failure complications should guide the choice of treatment. GLP-1 RAs may also help prevent renal complications of type 2 diabetes. Other active research areas in the field of GLP-1 RAs are the definition of subgroups within the type 2 diabetes population who particularly benefit from treatment with GLP-1 RAs. These include pharmacogenomic approaches and the characterization of non-responders. Novel indications for GLP-1 RAs outside type 2 diabetes, such as type 1 diabetes, neurodegenerative diseases, and psoriasis, are being explored. Thus, within 15 years of their initial introduction, GLP-1 RAs have become a well-established class of glucose-lowering agents that has the potential for further development and growing impact for treating type 2 diabetes and potentially other diseases. Copyright © 2020 The Authors. Published by Elsevier GmbH.. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33068776/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Nauck, Michael A",
+        "Quast, Daniel R",
+        "Wefers, Jakob",
+        "Meier, Juris J"
+      ],
+      "venue": "Molecular metabolism",
+      "publication_date": "2021-Apr",
+      "doi": "10.1016/j.molmet.2020.101102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "33068776",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Blood Glucose",
+        "Body Weight",
+        "Cardiovascular System",
+        "Diabetes Mellitus, Type 2",
+        "Exenatide",
+        "Glucagon-Like Peptide 1",
+        "Glucagon-Like Peptide-1 Receptor",
+        "Glucagon-Like Peptides",
+        "Humans",
+        "Hypoglycemia",
+        "Immunoglobulin Fc Fragments",
+        "Insulin",
+        "Liraglutide",
+        "Neurodegenerative Diseases",
+        "Peptides",
+        "Psoriasis",
+        "Recombinant Fusion Proteins",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Semaglutide",
+        "Glucagon-Like Peptide-2 Receptor"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of dulaglutide on cognitive impairment in type 2 diabetes: an exploratory analysis of the REWIND trial.",
+      "snippet": "Diabetes is an independent risk factor for cognitive impairment. We aimed to investigate the association between the glucagon-like peptide-1 (GLP-1) receptor agonist dulaglutide and cognitive impairment as an exploratory analysis within the Researching Cardiovascular Events With a Weekly Incretin in Diabetes (REWIND) trial. REWIND is a randomised, double-blind placebo-controlled trial at 371 sites in 24 countries. We included men and women (aged ≥50 years) with either established or newly diagnosed type 2 diabetes and additional cardiovascular risk factors, glycated haemoglobin of up to 9·5% (",
+      "full_text": "Diabetes is an independent risk factor for cognitive impairment. We aimed to investigate the association between the glucagon-like peptide-1 (GLP-1) receptor agonist dulaglutide and cognitive impairment as an exploratory analysis within the Researching Cardiovascular Events With a Weekly Incretin in Diabetes (REWIND) trial. REWIND is a randomised, double-blind placebo-controlled trial at 371 sites in 24 countries. We included men and women (aged ≥50 years) with either established or newly diagnosed type 2 diabetes and additional cardiovascular risk factors, glycated haemoglobin of up to 9·5% (80 mmol/mol) on a maximum of two oral glucose-lowering drugs with or without basal insulin, and a body-mass index of at least 23 kg/m 2 . Participants were randomly assigned (1:1) subcutaneous injections once a week of either dulaglutide (1·5 mg) or an equal volume of matching placebo. Randomisation was done using a computer-generated code with stratification by site. Participants and all study personnel were masked to treatment allocation until the database was locked. Participants were followed up at least every 6 months for the composite primary outcome of stroke, myocardial infarction, or death from cardiovascular or unknown causes. Cognitive function was assessed at baseline and during follow-up using the Montreal Cognitive Assessment (MoCA) and Digit Symbol Substitution Test (DSST). We present here the exploratory primary cognitive outcome, which was the first occurrence of a follow-up score on MoCA or DSST that was 1·5 SDs or more below the baseline mean score in the participant's country. All analyses were done using an intention-to-treat approach. The REWIND trial is registered with ClinicalTrials.gov, NCT01394952. Between Aug 18, 2011, and Aug 14, 2013, 9901 participants were randomly assigned to either dulaglutide (n=4949) or placebo (n=4952). During median follow-up of 5·4 (IQR 5·1-5·9) years, 8828 participants provided a baseline and one or more follow-up MoCA or DSST scores, of whom 4456 were assigned dulaglutide and 4372 were assigned placebo. The cognitive outcome occurred in 4·05 per 100 patient-years in participants assigned dulaglutide and 4·35 per 100 patient-years in people assigned placebo (hazard ratio [HR] 0·93, 95% CI 0·85-1·02; p=0·11). After post-hoc adjustment for individual standardised baseline scores, the hazard of substantive cognitive impairment was reduced by 14% in those assigned dulaglutide (HR 0·86, 95% CI 0·79-0·95; p=0·0018). Long-term treatment with dulaglutide might reduce cognitive impairment in people with type 2 diabetes. Further studies of this drug focused on brain health and cognitive function are clearly indicated. Eli Lilly and Company. Copyright © 2020 Elsevier Ltd. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32562683/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Cukierman-Yaffe, Tali",
+        "Gerstein, Hertzel C",
+        "Colhoun, Helen M",
+        "Diaz, Rafael",
+        "García-Pérez, Luis-Emilio",
+        "Lakshmanan, Mark",
+        "Bethel, Angelyn",
+        "Xavier, Denis",
+        "Probstfield, Jeffrey",
+        "Riddle, Matthew C",
+        "Rydén, Lars",
+        "Atisso, Charles Messan",
+        "Hall, Stephanie",
+        "Rao-Melacini, Purnima",
+        "Basile, Jan",
+        "Cushman, William C",
+        "Franek, Edward",
+        "Keltai, Matyas",
+        "Lanas, Fernando",
+        "Leiter, Lawrence A",
+        "Lopez-Jaramillo, Patricio",
+        "Pirags, Valdis",
+        "Pogosova, Nana",
+        "Raubenheimer, Peter J",
+        "Shaw, Jonathan E",
+        "Sheu, Wayne H-H",
+        "Temelkova-Kurktschiev, Theodora"
+      ],
+      "venue": "The Lancet. Neurology",
+      "publication_date": "2020-Jul",
+      "doi": "10.1016/S1474-4422(20)30173-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "32562683",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Aged",
+        "Cognitive Dysfunction",
+        "Diabetes Mellitus, Type 2",
+        "Double-Blind Method",
+        "Female",
+        "Glucagon-Like Peptides",
+        "Humans",
+        "Hypoglycemic Agents",
+        "Immunoglobulin Fc Fragments",
+        "Male",
+        "Middle Aged",
+        "Recombinant Fusion Proteins",
+        "Treatment Outcome"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of dulaglutide on stroke: an exploratory analysis of the REWIND trial.",
+      "snippet": "Cardiovascular outcome trials have suggested that glucagon-like peptide 1 (GLP-1) receptor agonists might reduce strokes. We analysed the effect of dulaglutide on stroke within the researching cardiovascular events with a weekly incretin in diabetes (REWIND) trial. REWIND was a multicentre, randomised, double-blind, placebo-controlled trial done at 371 sites in 24 countries. Men and women (aged ≥50 years) with established or newly detected type 2 diabetes whose HbA 1c was 9·5% or less (with no lower limit) on stable doses of up to two oral glucose-lowering drugs with or without basal insulin t",
+      "full_text": "Cardiovascular outcome trials have suggested that glucagon-like peptide 1 (GLP-1) receptor agonists might reduce strokes. We analysed the effect of dulaglutide on stroke within the researching cardiovascular events with a weekly incretin in diabetes (REWIND) trial. REWIND was a multicentre, randomised, double-blind, placebo-controlled trial done at 371 sites in 24 countries. Men and women (aged ≥50 years) with established or newly detected type 2 diabetes whose HbA 1c was 9·5% or less (with no lower limit) on stable doses of up to two oral glucose-lowering drugs with or without basal insulin therapy were eligible if their body-mass index was at least 23 kg/m 2 . Participants were randomly assigned (1:1) to weekly subcutaneous injections of either masked dulaglutide 1·5 mg or the same volume of masked placebo (containing the same excipients but without dulaglutide). Randomisation was done by a computer-generated random code with an interactive web response system with stratification by site. Participants, investigators, the trial leadership, and all other personnel were masked to treatment allocation until the trial was completed and the database was locked. During the treatment period, participants in both groups were instructed to inject study drug on the same day at around the same time, each week. Strokes were categorised as fatal or non-fatal, and as either ischaemic, haemorrhagic, or undetermined. Stroke severity was assessed using the modified Rankin scale. Participants were seen at 2 weeks, 3 months, 6 months, and then every 3 months for drug dispensing and every 6 months for detailed assessments, until 1200 confirmed primary outcomes accrued. The primary endpoint was the first occurrence of any component of the composite outcome, which comprised non-fatal myocardial infarction, non-fatal stroke, or death from cardiovascular or unknown causes. All analyses were done according to an intention-to-treat strategy that included all randomly assigned participants, irrespective of adherence. The trial is registered with ClinicalTrials.gov, number NCT01394952. Between Aug 18, 2011, and Aug 14, 2013, we screened 12 133 patients, of whom 9901 with type 2 diabetes and additional cardiovascular risk factors were randomly assigned to either dulaglutide (n=4949) or an equal volume of placebo (n=4952). During a median follow-up of 5·4 years, cerebrovascular and other cardiovascular outcomes were ascertained and adjudicated. 158 (3·2%) of 4949 participants assigned to dulaglutide and 205 (4·1%) of 4952 participants assigned to placebo had a stroke during follow-up (hazard ratio [HR] 0·76, 95% CI 0·62-0·94; p=0·010). Dulaglutide reduced ischaemic stroke (0·75, 0·59-0·94, p=0·012) but had no effect on haemorrhagic stroke (1·05, 0·55-1·99; p=0·89). Dulaglutide also reduced the composite of non-fatal stroke or all-cause death (0·88, 0·79-0·98; p=0·017) and disabling stroke (0·74, 0·56-0·99; p=0·042). The degree of disability after stroke did not differ by treatment group. Long-term dulaglutide use might reduce clinically relevant ischaemic stroke in people with type 2 diabetes but does not affect stroke severity. Eli Lilly and Company. Copyright © 2020 Elsevier Ltd. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31924562/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gerstein, Hertzel C",
+        "Hart, Robert",
+        "Colhoun, Helen M",
+        "Diaz, Rafael",
+        "Lakshmanan, Mark",
+        "Botros, Fady T",
+        "Probstfield, Jeffrey",
+        "Riddle, Matthew C",
+        "Rydén, Lars",
+        "Atisso, Charles Messan",
+        "Dyal, Leanne",
+        "Hall, Stephanie",
+        "Avezum, Alvaro",
+        "Basile, Jan",
+        "Conget, Ignacio",
+        "Cushman, William C",
+        "Hancu, Nicolae",
+        "Hanefeld, Markolf",
+        "Jansky, Petr",
+        "Keltai, Matyas",
+        "Lanas, Fernando",
+        "Leiter, Lawrence A",
+        "Lopez-Jaramillo, Patricio",
+        "Muñoz, Ernesto Germán Cardona",
+        "Pogosova, Nana",
+        "Raubenheimer, Peter J",
+        "Shaw, Jonathan E",
+        "Sheu, Wayne H-H",
+        "Temelkova-Kurktschiev, Theodora"
+      ],
+      "venue": "The lancet. Diabetes & endocrinology",
+      "publication_date": "2020-Feb",
+      "doi": "10.1016/S2213-8587(19)30423-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "31924562",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial"
+      ],
+      "mesh_terms": [
+        "Diabetes Mellitus, Type 2",
+        "Diabetic Angiopathies",
+        "Double-Blind Method",
+        "Female",
+        "Glucagon-Like Peptides",
+        "Glycated Hemoglobin",
+        "Humans",
+        "Hypoglycemic Agents",
+        "Immunoglobulin Fc Fragments",
+        "Incretins",
+        "Male",
+        "Middle Aged",
+        "Prospective Studies",
+        "Recombinant Fusion Proteins",
+        "Stroke",
+        "Treatment Outcome",
+        "Glucagon-Like Peptide-1 Receptor Agonists"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Provisional Counts of Deaths by State and Select Causes, 2020-2023",
+      "snippet": "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nProvisional counts of deaths by the week the deaths occurred, by state of occurrence, and by select underlying causes of death for 2020-2023.  The dataset also includes weekly provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.\n\nNOTE: death counts are presented with a one week lag.",
+      "full_text": "Effective September 27, 2023, this dataset will no longer be updated. Similar data are accessible from wonder.cdc.gov.\n\nProvisional counts of deaths by the week the deaths occurred, by state of occurrence, and by select underlying causes of death for 2020-2023.  The dataset also includes weekly provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.\n\nNOTE: death counts are presented with a one week lag.",
+      "url": "https://data.cdc.gov/d/muzy-jte6",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-23",
+      "document_type": "government_publication",
+      "dataset_id": "muzy-jte6",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Counts of Deaths by State and Select Causes, 2014-2019",
+      "snippet": "Final counts of deaths by the week the deaths occurred, by state of occurrence, and by select causes of death for 2014-2019.  Death counts in this dataset were derived from the National Vital Statistics System database that provides the most timely access to the data.  Therefore, counts may differ slightly from final data due to differences in processing, recoding, and imputation.",
+      "full_text": "Final counts of deaths by the week the deaths occurred, by state of occurrence, and by select causes of death for 2014-2019.  Death counts in this dataset were derived from the National Vital Statistics System database that provides the most timely access to the data.  Therefore, counts may differ slightly from final data due to differences in processing, recoding, and imputation.",
+      "url": "https://data.cdc.gov/d/3yf8-kanr",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-22",
+      "document_type": "government_publication",
+      "dataset_id": "3yf8-kanr",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AH Cumulative Provisional Death Counts by Sex, Race, and Age from 1/1/2020 to 7/4/2020",
+      "snippet": "Cumulative provisional counts of deaths sex, race/Hispanic origin, age group, and by select underlying causes of death. The dataset also includes provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death. Includes deaths that occurred between January 1, 2020 to July 4, 2020.",
+      "full_text": "Cumulative provisional counts of deaths sex, race/Hispanic origin, age group, and by select underlying causes of death. The dataset also includes provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death. Includes deaths that occurred between January 1, 2020 to July 4, 2020.",
+      "url": "https://data.cdc.gov/d/sf7h-sajc",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-22",
+      "document_type": "government_publication",
+      "dataset_id": "sf7h-sajc",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AH Cumulative Provisional COVID-19 Deaths by Sex, Race, and Age from 1/1/2020 to 7/28/2020",
+      "snippet": "Cumulative provisional counts of deaths sex, race/Hispanic origin, age group, and by select underlying causes of death.  The dataset also includes provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.  Includes deaths that occurred between January 1, 2020 to July 28, 2020.",
+      "full_text": "Cumulative provisional counts of deaths sex, race/Hispanic origin, age group, and by select underlying causes of death.  The dataset also includes provisional counts of death for COVID-19, coded to ICD-10 code U07.1 as an underlying or multiple cause of death.  Includes deaths that occurred between January 1, 2020 to July 28, 2020.",
+      "url": "https://data.cdc.gov/d/mwk9-wnfr",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-22",
+      "document_type": "government_publication",
+      "dataset_id": "mwk9-wnfr",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Adaptations to iron deficiency: cardiac functional responsiveness to norepinephrine, arterial remodeling, and the effect of beta-blockade on cardiac hypertrophy",
+      "snippet": "Background\n          Iron deficiency (ID) results in ventricular hypertrophy, believed to involve sympathetic stimulation. We hypothesized that with ID 1) intravenous norepinephrine would alter heart rate (HR) and contractility, 2) abdominal aorta would be larger and more distensible, and 3) the beta-blocker propanolol would reduce hypertrophy.\n        \n        \n          Methods\n          1) 30 CD rats were fed an ID or replete diet for 1 week or 1 month. Norepinephrine was infused via jugular vein; pressure was monitored at carotid artery. Saline infusions were used as a control. The pressur",
+      "full_text": "Background\n          Iron deficiency (ID) results in ventricular hypertrophy, believed to involve sympathetic stimulation. We hypothesized that with ID 1) intravenous norepinephrine would alter heart rate (HR) and contractility, 2) abdominal aorta would be larger and more distensible, and 3) the beta-blocker propanolol would reduce hypertrophy.\n        \n        \n          Methods\n          1) 30 CD rats were fed an ID or replete diet for 1 week or 1 month. Norepinephrine was infused via jugular vein; pressure was monitored at carotid artery. Saline infusions were used as a control. The pressure trace was analyzed for HR, contractility, systolic and diastolic pressures. 2) Abdominal aorta catheters inflated the aorta, while digital microscopic images were recorded at stepwise pressures to measure arterial diameter and distensibility. 3) An additional 10 rats (5 ID, 5 control) were given a daily injection of propanolol or saline. After 1 month, the hearts were excised and weighed.\n        \n        \n          Results\n          Enhanced contractility, but not HR, was associated with ID hypertrophic hearts. Systolic and diastolic blood pressures were consistent with an increase in arterial diameter associated with ID. Aortic diameter at 100 mmHg and distensibility were increased with ID. Propanolol was associated with an increase in heart to body mass ratio.\n        \n        \n          Conclusions\n          ID cardiac hypertrophy results in an increased inotropic, but not chronotropic response to the sympathetic neurotransmitter, norepinephrine. Increased aortic diameter is consistent with a flow-dependent vascular remodeling; increased distensibility may reflect decreased vascular collagen content. The failure of propanolol to prevent hypertrophy suggests that ID hypertrophy is not mediated via beta-adrenergic neurotransmission.",
+      "url": "https://data.cdc.gov/d/wpar-34j7",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "wpar-34j7",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Angiotensin II induced inflammation in the kidney and in the heart of double transgenic rats",
+      "snippet": "Background\n          We are investigating a double transgenic rat (dTGR) model, in which rats transgenic for the human angiotensinogen and renin genes are crossed. These rats develop moderately severe hypertension but die of end-organ cardiac and renal damage by week 7. The heart shows necrosis and fibrosis, whereas the kidneys resemble the hemolytic-uremic syndrome vasculopathy. Surface adhesion molecules (ICAM-1 and VCAM-1) are expressed early on the endothelium, while the corresponding ligands are found on circulating leukocytes. Leukocyte infiltration in the vascular wall accompanies PAI-1",
+      "full_text": "Background\n          We are investigating a double transgenic rat (dTGR) model, in which rats transgenic for the human angiotensinogen and renin genes are crossed. These rats develop moderately severe hypertension but die of end-organ cardiac and renal damage by week 7. The heart shows necrosis and fibrosis, whereas the kidneys resemble the hemolytic-uremic syndrome vasculopathy. Surface adhesion molecules (ICAM-1 and VCAM-1) are expressed early on the endothelium, while the corresponding ligands are found on circulating leukocytes. Leukocyte infiltration in the vascular wall accompanies PAI-1, MCP-1, iNOS and Tissue Factor expression. Furthermore we show evidence that Ang II causes the upregulation of NF-kB in our model.\n        \n        \n          Methods\n          We started PDTC-treatment on four weeks old dTGR (200 mg/kg sc) and age-matched SD rats.. Blood-pressure- and albuminuria- measurements were monitored during the treatement period (four weeks). The seven weeks old animals were killed, hearts and kidneys were isolated and used for immunohistochemical-and electromobility shift assay analsis.\n        \n        \n          Results\n          Chronic treatment with the antioxidant PDTC decreased blood pressure (162 ± 8 vs. 190 ± 7 mm Hg, p = 0.02). Cardiac hypertrophy index was significantly reduced (4.90 ± 0.1 vs. 5.77 ± 0.1 mg/g, p < 0.001) compared to dTGR. PDTC reduced 24 h albuminuria by 85 % (2.7 ± 0.5 vs. 18.0 ± 3.4 mg/d, p < 0.001) and prevented death significantly. Vascular injury was ameliorated in small renal and cardiac vessels. PDTC inhibited NF-κB binding activity in heart and kidney. Immunohistochemical analysis shows increased expression of the p65 NF-κB subunit in the endothelium, smooth muscles cells of damaged small vessels, infiltrated cells, glomeruli, tubuli and collecting ducts of dTGR. PDTC markedly reduced the immunoreactivity of p65.\n        \n        \n          Conclusion\n          Our data show that inhibition of NF-κB by PDTC markedly reduces inflammation, iNOS expression in the dTGR most likely leading to decreased cytotoxicity, and cell proliferation. Thus, NF-κB activation plays an important role in ANG II-induced end-organ damage.",
+      "url": "https://data.cdc.gov/d/td32-uefp",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "td32-uefp",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prevalence and risk factors for vaginal",
+      "snippet": "Background\n          Diabetes mellitus increases the rate of vaginal colonization and infection with Candida species\n        \n        \n          Methods\n          We surveyed women with diabetes receiving care at either an urban or suburban diabetes clinic to examine the relationship between vaginal Candida colonization, diabetes type and duration, and HbA1c level. 101 participants completed the self-administered questionnaire and self-collected a vaginal swab for Candida culture. Candida colonization was similar by age and race.\n        \n        \n          Results\n          Type 1 diabetics w",
+      "full_text": "Background\n          Diabetes mellitus increases the rate of vaginal colonization and infection with Candida species\n        \n        \n          Methods\n          We surveyed women with diabetes receiving care at either an urban or suburban diabetes clinic to examine the relationship between vaginal Candida colonization, diabetes type and duration, and HbA1c level. 101 participants completed the self-administered questionnaire and self-collected a vaginal swab for Candida culture. Candida colonization was similar by age and race.\n        \n        \n          Results\n          Type 1 diabetics were three times as likely as type 2 diabetics to be colonized with any Candida species (OR = 3.4; 95% CI: 1.03, 11.41; p = 0.04); even after adjusting for abnormal HbA1c, which had an independent effect (OR = 1.4; 95% CI: 1.04, 1.76; p = 0.02). Recent antibiotic use (OR = 4.5; 95% CI: 1.18, 16.79; p = 0.03), lifetime history of chlamydia (OR = 5.8; 95% CI: 1.09, 30.54; p = 0.04), and performing oral sex during the past 2 weeks (OR = 4.9; 95% CI:0.84, 28.27; p = 0.08) were also associated with Candida carriage after adjusting for diabetic type and abnormal HbA1c. C. albicans was isolated from the majority of colonized type 1 participants (56%), while C. glabrata was the most common isolate among colonized type 2 participants (54%).\n        \n        \n          Conclusions\n          Improving glucose control and possibly modifying sexual behavior may reduce risk of Candida colonization, and potentially symptomatic infection, among women with diabetes.",
+      "url": "https://data.cdc.gov/d/bg32-3727",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "bg32-3727",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Differences in Cumulative COVID-19 Vaccination Coverage by Selected Demographics and by Season, Among Adults 18 Years, Overall",
+      "snippet": "•  Weekly COVID-19 Vaccination Coverage and Comparison among adults 18 Years and Older by Selected Demographics and by Season  \n\n• Weekly estimates of COVID-19 vaccination coverage and intent for vaccination among adults are calculated using data from the National Immunization Surveys (NIS)-Fall Respiratory Virus Module (NIS-FRVM) (https://www.cdc.gov/nis/about/index.html).  \n\n• The NIS–FRVM is an ongoing random-digit-dial cellular telephone survey of households with adults 18 years and older. All estimates are based upon self-reported receipt of vaccination and month of that vaccination. \n\n• ",
+      "full_text": "•  Weekly COVID-19 Vaccination Coverage and Comparison among adults 18 Years and Older by Selected Demographics and by Season  \n\n• Weekly estimates of COVID-19 vaccination coverage and intent for vaccination among adults are calculated using data from the National Immunization Surveys (NIS)-Fall Respiratory Virus Module (NIS-FRVM) (https://www.cdc.gov/nis/about/index.html).  \n\n• The NIS–FRVM is an ongoing random-digit-dial cellular telephone survey of households with adults 18 years and older. All estimates are based upon self-reported receipt of vaccination and month of that vaccination. \n\n• Weekly comparisons to previous season should take into account differences between seasons in vaccine availability dates. 2023–24 COVID-19 vaccines were first available mid-September 2023, and 2024–25 and 2025–26 COVID-19 vaccines were first available at the end of August 2024 and 2025, respectively. \n\n• The NIS-FRVM data posted on the dashboard below are currently a few days behind the data that are posted on the Respiratory Illnesses Data Channel (https://www.cdc.gov/respiratory-viruses/data/index.html). This lag is due to the time it takes to review data by geographic and sociodemographic characteristics and summarize the findings.",
+      "url": "https://data.cdc.gov/d/8yup-c35n",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-20",
+      "document_type": "government_publication",
+      "dataset_id": "8yup-c35n",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists",
+      "snippet": "Glucose-dependent insulinotropic polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) are two incretins that bind to their respective receptors and activate the downstream signaling in various tissues and organs. Both GIP and GLP-1 play roles in regulating food intake by stimulating neurons in the brain's satiety center. They also stimulate insulin secretion in pancreatic β-cells, but their effects on glucagon production in pancreatic α-cells differ, with GIP having a glucagonotropic effect during hypoglycemia and GLP-1 exhibiting glucagonostatic effect during hyperglycemia. Additionally, GIP",
+      "full_text": "Glucose-dependent insulinotropic polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) are two incretins that bind to their respective receptors and activate the downstream signaling in various tissues and organs. Both GIP and GLP-1 play roles in regulating food intake by stimulating neurons in the brain's satiety center. They also stimulate insulin secretion in pancreatic β-cells, but their effects on glucagon production in pancreatic α-cells differ, with GIP having a glucagonotropic effect during hypoglycemia and GLP-1 exhibiting glucagonostatic effect during hyperglycemia. Additionally, GIP directly stimulates lipogenesis, while GLP-1 indirectly promotes lipolysis, collectively maintaining healthy adipocytes, reducing ectopic fat distribution, and increasing the production and secretion of adiponectin from adipocytes. Together, these two incretins contribute to metabolic homeostasis, preventing both hyperglycemia and hypoglycemia, mitigating dyslipidemia, and reducing the risk of cardiovascular diseases in individuals with type 2 diabetes and obesity. Several GLP-1 and dual GIP/GLP-1 receptor agonists have been developed to harness these pharmacological effects in the treatment of type 2 diabetes, with some demonstrating robust effectiveness in weight management and prevention of cardiovascular diseases. Elucidating the underlying cellular and molecular mechanisms could potentially usher in the development of new generations of incretin mimetics with enhanced efficacy and fewer adverse effects. The treatment guidelines are evolving based on clinical trial outcomes, shaping the management of metabolic and cardiovascular diseases.",
+      "url": "https://openalex.org/W4400956092",
+      "_adapter": "openalex",
+      "authors": [
+        "Qiyuan Keith Liu"
+      ],
+      "venue": "Frontiers in Endocrinology",
+      "publication_date": "2024",
+      "doi": "10.3389/fendo.2024.1431292",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glucagon-like peptide-1",
+        "glucose-dependent insulinotropic polypeptide",
+        "GIP/GLP-1 receptor agonist",
+        "incretin mimetics",
+        "type 2 diabetes",
+        "obesity",
+        "insulin secretion",
+        "satiety",
+        "lipogenesis",
+        "lipolysis",
+        "adiponectin",
+        "cardiovascular disease prevention",
+        "weight management",
+        "dyslipidemia",
+        "metabolic homeostasis",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "From the Incretin Concept and the Discovery of GLP-1 to Today's Diabetes Therapy",
+      "snippet": "Researchers have been looking for insulin-stimulating factors for more than 100 years, and in the 1960ties it was definitively proven that the gastrointestinal tract releases important insulinotropic factors upon oral glucose intake, so-called incretin hormones. The first significant factor identified was the duodenal glucose-dependent insulinotropic polypeptide, GIP, which however, turned out not to stimulate insulin secretion in patients with type 2 diabetes. But resection experiments clearly indicated the presence of an additional incretin, and in 1986, an unexpected processing fragment of ",
+      "full_text": "Researchers have been looking for insulin-stimulating factors for more than 100 years, and in the 1960ties it was definitively proven that the gastrointestinal tract releases important insulinotropic factors upon oral glucose intake, so-called incretin hormones. The first significant factor identified was the duodenal glucose-dependent insulinotropic polypeptide, GIP, which however, turned out not to stimulate insulin secretion in patients with type 2 diabetes. But resection experiments clearly indicated the presence of an additional incretin, and in 1986, an unexpected processing fragment of the recently identified glucagon precursor, proglucagon, namely truncated glucagon-like peptide 1 (GLP-1 7-36 amide), was isolated from the gut and found to both stimulate insulin secretion and inhibit glucagon secretion. The peptide also inhibited appetite and food intake. Unlike GIP, this peptide had preserved effects in patients with type 2 diabetes and it was soon documented to have powerful antidiabetic effects in clinical studies. Its utility was limited, however, because of an extremely short half-life in humans, but this problem had two solutions, both of which gave rise to important antidiabetic drugs: (1) orally active inhibitors of the enzyme dipeptidylpeptidase 4 (DPP-4 inhibitors), which was responsible for the rapid degradation; the inhibitors protect endogenous GLP-1 from degradation and thereby unfold its antidiabetic activity, and (2) long-acting injectable analogs of GLP-1 protected against DPP-4 degradation. Particularly, the latter, the GLP-1 receptor agonists, either alone or in various combinations, are so powerful that treatment allows more than 2/3 of type 2 diabetes patients to reach glycemic targets. In addition, these agents cause a weight loss which, with the most successful compounds, may exceed 10% of body weight. Most recently they have also been shown to be renoprotective and reduce cardiovascular risk and mortality.",
+      "url": "https://openalex.org/W2940761224",
+      "_adapter": "openalex",
+      "authors": [
+        "Jens Juul Holst"
+      ],
+      "venue": "Frontiers in Endocrinology",
+      "publication_date": "2019",
+      "doi": "10.3389/fendo.2019.00260",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "incretins",
+        "glucagon-like peptide-1",
+        "glucose-dependent insulinotropic polypeptide",
+        "type 2 diabetes",
+        "insulin secretion",
+        "GLP-1 receptor agonists",
+        "DPP-4 inhibitors",
+        "proglucagon",
+        "antidiabetic drugs",
+        "weight loss",
+        "renal protection",
+        "cardiovascular risk reduction",
+        "Diabetes Treatment and Management",
+        "Diabetes Management and Research",
+        "Pancreatic function and diabetes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential",
+      "snippet": "Type 2 diabetes mellitus (T2DM) is closely associated with cardiovascular diseases (CVD), including atherosclerosis, hypertension and heart failure. Some anti-diabetic medications are linked with an increased risk of weight gain or hypoglycemia which may reduce the efficacy of the intended anti-hyperglycemic effects of these therapies. The recently developed receptor agonists for glucagon-like peptide-1 (GLP-1RAs), stimulate insulin secretion and reduce glycated hemoglobin levels without having side effects such as weight gain and hypoglycemia. In addition, GLP1-RAs demonstrate numerous cardio",
+      "full_text": "Type 2 diabetes mellitus (T2DM) is closely associated with cardiovascular diseases (CVD), including atherosclerosis, hypertension and heart failure. Some anti-diabetic medications are linked with an increased risk of weight gain or hypoglycemia which may reduce the efficacy of the intended anti-hyperglycemic effects of these therapies. The recently developed receptor agonists for glucagon-like peptide-1 (GLP-1RAs), stimulate insulin secretion and reduce glycated hemoglobin levels without having side effects such as weight gain and hypoglycemia. In addition, GLP1-RAs demonstrate numerous cardiovascular protective effects in subjects with or without diabetes. There have been several cardiovascular outcomes trials (CVOTs) involving GLP-1RAs, which have supported the overall cardiovascular benefits of these drugs. GLP1-RAs lower plasma lipid levels and lower blood pressure (BP), both of which contribute to a reduction of atherosclerosis and reduced CVD. GLP-1R is expressed in multiple cardiovascular cell types such as monocyte/macrophages, smooth muscle cells, endothelial cells, and cardiomyocytes. Recent studies have indicated that the protective properties against endothelial dysfunction, anti-inflammatory effects on macrophages and the anti-proliferative action on smooth muscle cells may contribute to atheroprotection through GLP-1R signaling. In the present review, we describe the cardiovascular effects and underlying molecular mechanisms of action of GLP-1RAs in CVOTs, animal models and cultured cells, and address how these findings have transformed our understanding of the pharmacotherapy of T2DM and the prevention of CVD.",
+      "url": "https://openalex.org/W3172134520",
+      "_adapter": "openalex",
+      "authors": [
+        "Xiaoxuan Ma",
+        "Zhenghong Liu",
+        "Iqra Ilyas",
+        "Peter J. Little",
+        "Danielle Kamato",
+        "Amirhossein Sahebka",
+        "Zhengfang Chen",
+        "Sihui Luo",
+        "Xueying Zheng",
+        "Jianping Weng",
+        "Suowen Xu"
+      ],
+      "venue": "International Journal of Biological Sciences",
+      "publication_date": "2021",
+      "doi": "10.7150/ijbs.59965",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "cardiovascular effects",
+        "type 2 diabetes",
+        "cardiovascular disease prevention",
+        "atherosclerosis",
+        "endothelial dysfunction",
+        "macrophage inflammation",
+        "vascular smooth muscle cell proliferation",
+        "blood pressure reduction",
+        "lipid lowering",
+        "cardioprotection",
+        "Diabetes Treatment and Management",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins",
+        "Cardiovascular Disease and Adiposity"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of GLP-1 receptor agonists on neurological complications of diabetes",
+      "snippet": "Emerging evidence suggests that treatment with glucagon-like peptide-1 receptor agonists (GLP-1 RAs) could be an interesting treatment strategy to reduce neurological complications such as stroke, cognitive impairment, and peripheral neuropathy. We performed a systematic review to examine the evidence concerning the effects of GLP-1 RAs on neurological complications of diabetes. The databases used were Pubmed, Scopus and Cochrane. We selected clinical trials which analysed the effect of GLP-1 RAs on stroke, cognitive impairment, and peripheral neuropathy. We found a total of 19 studies: 8 stud",
+      "full_text": "Emerging evidence suggests that treatment with glucagon-like peptide-1 receptor agonists (GLP-1 RAs) could be an interesting treatment strategy to reduce neurological complications such as stroke, cognitive impairment, and peripheral neuropathy. We performed a systematic review to examine the evidence concerning the effects of GLP-1 RAs on neurological complications of diabetes. The databases used were Pubmed, Scopus and Cochrane. We selected clinical trials which analysed the effect of GLP-1 RAs on stroke, cognitive impairment, and peripheral neuropathy. We found a total of 19 studies: 8 studies include stroke or major cardiovascular events, 7 involve cognitive impairment and 4 include peripheral neuropathy. Semaglutide subcutaneous and dulaglutide reduced stroke cases. Liraglutide, albiglutide, oral semaglutide and efpeglenatide, were not shown to reduce the number of strokes but did reduce major cardiovascular events. Exenatide, dulaglutide and liraglutide improved general cognition but no significant effect on diabetic peripheral neuropathy has been reported with GLP-1 RAs. GLP-1 RAs are promising drugs that seem to be useful in the reduction of some neurological complications of diabetes. However, more studies are needed.",
+      "url": "https://openalex.org/W4378349085",
+      "_adapter": "openalex",
+      "authors": [
+        "Natalia García‐Casares",
+        "Guillermo González-González",
+        "Carlos de la Cruz Cosme",
+        "Francisco Javier Garzón-Maldonado",
+        "Carmen de Rojas Leal",
+        "María José Ariza",
+        "Manuel Alejandro Narváez",
+        "Miguel Ángel Barbancho",
+        "Juan Antonio García-Arnés",
+        "Francisco José Tinahones"
+      ],
+      "venue": "Reviews in Endocrine and Metabolic Disorders",
+      "publication_date": "2023",
+      "doi": "10.1007/s11154-023-09807-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "diabetes mellitus",
+        "neurological complications",
+        "stroke",
+        "cognitive impairment",
+        "diabetic peripheral neuropathy",
+        "semaglutide",
+        "dulaglutide",
+        "liraglutide",
+        "exenatide",
+        "albiglutide",
+        "efpeglenatide",
+        "cardiovascular events",
+        "Diabetes Treatment and Management",
+        "Diabetes Management and Research",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 Receptor Agonists: Beyond Their Pancreatic Effects",
+      "snippet": "Glucagon like peptide-1 (GLP-1) is an incretin secretory molecule. GLP-1 receptor agonists (GLP-1RAs) are widely used in the treatment of type 2 diabetes (T2DM) due to their attributes such as body weight loss, protection of islet β cells, promotion of islet β cell proliferation and minimal side effects. Studies have found that GLP-1R is widely distributed on pancreatic and other tissues and has multiple biological effects, such as reducing neuroinflammation, promoting nerve growth, improving heart function, suppressing appetite, delaying gastric emptying, regulating blood lipid metabolism and",
+      "full_text": "Glucagon like peptide-1 (GLP-1) is an incretin secretory molecule. GLP-1 receptor agonists (GLP-1RAs) are widely used in the treatment of type 2 diabetes (T2DM) due to their attributes such as body weight loss, protection of islet β cells, promotion of islet β cell proliferation and minimal side effects. Studies have found that GLP-1R is widely distributed on pancreatic and other tissues and has multiple biological effects, such as reducing neuroinflammation, promoting nerve growth, improving heart function, suppressing appetite, delaying gastric emptying, regulating blood lipid metabolism and reducing fat deposition. Moreover, GLP-1RAs have neuroprotective, anti-infectious, cardiovascular protective, and metabolic regulatory effects, exhibiting good application prospects. Growing attention has been paid to the relationship between GLP-1RAs and tumorigenesis, development and prognosis in patient with T2DM. Here, we reviewed the therapeutic effects and possible mechanisms of action of GLP-1RAs in the nervous, cardiovascular, and endocrine systems and their correlation with metabolism, tumours and other diseases.",
+      "url": "https://openalex.org/W3194466821",
+      "_adapter": "openalex",
+      "authors": [
+        "Xin Zhao",
+        "Minghe Wang",
+        "Zhitong Wen",
+        "Zhihong Lu",
+        "Lijuan Cui",
+        "Chao Fu",
+        "Huan Xue",
+        "Yunfeng Liu",
+        "Yi Zhang"
+      ],
+      "venue": "Frontiers in Endocrinology",
+      "publication_date": "2021",
+      "doi": "10.3389/fendo.2021.721135",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "glucagon-like peptide-1",
+        "type 2 diabetes",
+        "incretins",
+        "neuroinflammation",
+        "neuroprotection",
+        "cardioprotection",
+        "appetite suppression",
+        "gastric emptying",
+        "lipid metabolism",
+        "fat deposition",
+        "carcinogenesis",
+        "beta-cell protection",
+        "weight loss",
+        "Diabetes Treatment and Management",
+        "Regulation of Appetite and Obesity"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1-mediated gene therapy approaches for diabetes treatment",
+      "snippet": "Glucagon-like peptide (GLP)-1 is an incretin hormone with several antidiabetic functions including stimulation of glucose-dependent insulin secretion, increase in insulin gene expression and beta-cell survival. Despite the initial technical difficulties and profound inefficiency of direct gene transfer into the pancreas that seriously restricted in vivo gene transfer experiments with GLP-1, recent exploitation of various routes of gene delivery and alternative means of gene transfer has permitted the detailed assessment of the therapeutic efficacy of GLP-1 in animal models of type 2 diabetes (",
+      "full_text": "Glucagon-like peptide (GLP)-1 is an incretin hormone with several antidiabetic functions including stimulation of glucose-dependent insulin secretion, increase in insulin gene expression and beta-cell survival. Despite the initial technical difficulties and profound inefficiency of direct gene transfer into the pancreas that seriously restricted in vivo gene transfer experiments with GLP-1, recent exploitation of various routes of gene delivery and alternative means of gene transfer has permitted the detailed assessment of the therapeutic efficacy of GLP-1 in animal models of type 2 diabetes (T2DM). As a result, many clinical benefits of GLP-1 peptide/analogues observed in clinical trials involving induction of glucose tolerance, reduction of hyperglycaemia, suppression of appetite and food intake linked to weight loss have been replicated in animal models using gene therapy. Furthermore, GLP-1-centered gene therapy not only improved insulin sensitivity, but also reduced abdominal and/or hepatic fat associated with obesity-induced T2DM with drastic alterations in adipokine profiles in treated subjects. Thus, a comprehensive assessment of recent GLP-1-mediated gene therapy approaches with detailed analysis of current hurdles and resolutions, is discussed.",
+      "url": "https://openalex.org/W2114184887",
+      "_adapter": "openalex",
+      "authors": [
+        "Hale M. Tasyurek",
+        "Hasan Altunbaş",
+        "Halit Canatan",
+        "Thomas S. Griffith",
+        "Salih Şanlıoğlu"
+      ],
+      "venue": "Expert Reviews in Molecular Medicine",
+      "publication_date": "2014",
+      "doi": "10.1017/erm.2014.7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glucagon-like peptide-1",
+        "gene therapy",
+        "type 2 diabetes",
+        "incretins",
+        "insulin secretion",
+        "beta-cell survival",
+        "insulin sensitivity",
+        "obesity",
+        "adipokines",
+        "gene delivery",
+        "GLP-1 receptor agonists",
+        "weight loss",
+        "Diabetes Treatment and Management",
+        "Pancreatic function and diabetes",
+        "RNA Interference and Gene Delivery"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1-based therapies for type 2 diabetes: from single, dual and triple agonists to endogenous GLP-1 production and L-cell differentiation",
+      "snippet": "Glucagon-like peptide-1 (GLP-1) is an incretin peptide hormone mainly secreted by enteroendocrine intestinal L-cells. GLP-1 is also secreted by α-cells of the pancreas and the central nervous system (CNS). GLP-1 secretion is stimulated by nutrient intake and exerts its effects on glucose homeostasis by stimulating insulin secretion, gastric emptying confiding the food intake, and β-cell proliferation. The insulinotropic effects of GLP-1, and the reduction of its effects in type 2 diabetes mellitus (T2DM), have made GLP-1 an attractive option for the treatment of T2DM. Furthermore, GLP-1-based ",
+      "full_text": "Glucagon-like peptide-1 (GLP-1) is an incretin peptide hormone mainly secreted by enteroendocrine intestinal L-cells. GLP-1 is also secreted by α-cells of the pancreas and the central nervous system (CNS). GLP-1 secretion is stimulated by nutrient intake and exerts its effects on glucose homeostasis by stimulating insulin secretion, gastric emptying confiding the food intake, and β-cell proliferation. The insulinotropic effects of GLP-1, and the reduction of its effects in type 2 diabetes mellitus (T2DM), have made GLP-1 an attractive option for the treatment of T2DM. Furthermore, GLP-1-based medications such as GLP-1 receptor agonists and dipeptidyl peptidase-4 inhibitors, have been shown to improve diabetes control in preclinical and clinical trials with human subjects. Importantly, increasing the endogenous production of GLP-1 by different mechanisms or by increasing the number of intestinal L-cells that tend to produce this hormone may be another effective therapeutic approach to managing T2DM. Herein, we briefly describe therapeutic agents/compounds that enhance GLP-1 function. Then, we will discuss the approaches that can increase the endogenous production of GLP-1 through various stimuli. Finally, we introduce the potential of L-cell differentiation as an attractive future therapeutic approach to increase GLP-1 production as an attractive therapeutic alternative for T2DM.",
+      "url": "https://openalex.org/W4407671867",
+      "_adapter": "openalex",
+      "authors": [
+        "Maedeh Movahednasab",
+        "Hassan Dianat‐Moghadam",
+        "Sana Khodadad",
+        "Reza Nedaeinia",
+        "Saeid Safabakhsh",
+        "Gordon A. Ferns",
+        "Rasoul Salehi"
+      ],
+      "venue": "Diabetology & Metabolic Syndrome",
+      "publication_date": "2025",
+      "doi": "10.1186/s13098-025-01623-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glucagon-like peptide-1",
+        "type 2 diabetes",
+        "GLP-1 receptor agonists",
+        "DPP-4 inhibitors",
+        "intestinal L cells",
+        "incretins",
+        "glucose homeostasis",
+        "insulin secretion",
+        "beta-cell proliferation",
+        "gastric emptying",
+        "Diabetes Treatment and Management",
+        "Pancreatic function and diabetes",
+        "Diabetes Management and Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Semaglutide Once-Weekly Persistence and Adherence Versus Other GLP-1 RAs in Patients with Type 2 Diabetes in a US Real-World Setting",
+      "snippet": "INTRODUCTION: The superior efficacy and safety of semaglutide once-weekly (QW), compared with dulaglutide, liraglutide, or exenatide QW, have been demonstrated in the SUSTAIN trials. This study assessed treatment persistence and adherence to semaglutide QW versus dulaglutide, liraglutide, or exenatide QW in a real-world setting. METHODS: This retrospective, database study used Optum's de-identified Clinformatics® Data Mart Database to identify glucagon-like peptide 1 receptor agonist (GLP-1 RA) treatment-naïve adult patients with type 2 diabetes (T2D) initiating semaglutide QW, dulaglutide, li",
+      "full_text": "INTRODUCTION: The superior efficacy and safety of semaglutide once-weekly (QW), compared with dulaglutide, liraglutide, or exenatide QW, have been demonstrated in the SUSTAIN trials. This study assessed treatment persistence and adherence to semaglutide QW versus dulaglutide, liraglutide, or exenatide QW in a real-world setting. METHODS: This retrospective, database study used Optum's de-identified Clinformatics® Data Mart Database to identify glucagon-like peptide 1 receptor agonist (GLP-1 RA) treatment-naïve adult patients with type 2 diabetes (T2D) initiating semaglutide QW, dulaglutide, liraglutide, or exenatide QW between January 1, 2018 and April 30, 2019. Persistence (time remaining on treatment) was assessed with Kaplan-Meier survival estimates and Cox proportional hazard models. Adherence was assessed using proportion of days covered (PDC) and proportion of patients with PDC > 80%. RESULTS: Of 56,715 patients included, 3279 received semaglutide QW, 27,891 dulaglutide, 17,186 liraglutide, and 8359 exenatide QW. Patients initiating semaglutide QW were younger and with lower percentage of Medicare coverage than patients initiating the comparators. Persistence at 360 days was significantly higher for semaglutide QW (67.0%) versus dulaglutide (56.0%), liraglutide (40.4%), and exenatide QW (35.5%); p < 0.001 for all comparisons. Compared with semaglutide QW, the discontinuation rate was significantly higher for dulaglutide (hazard ratio [HR] 1.22; 95% confidence interval [CI] 1.13, 1.32; p < 0.001), liraglutide (HR 1.80; 95% CI 1.66, 1.95; p < 0.001), and exenatide QW (HR 2.12; 95% CI 1.96, 2.30; p < 0.001). Adherence to semaglutide QW versus liraglutide at 360 days and to exenatide QW was 39.1% versus 30.0% [p = 0.07] and 27.7% [p = 0.02], respectively. Adherence to dulaglutide at 360 days was numerically higher than semaglutide QW (43.2% versus 39.1%; p = 0.45) but did not reach statistical significance. CONCLUSION: Persistence with semaglutide QW was significantly greater than comparators, while adherence was comparable or greater. Together with earlier results from double-blind clinical studies, these data support semaglutide QW use for treatment of patients with T2D.",
+      "url": "https://openalex.org/W3143601195",
+      "_adapter": "openalex",
+      "authors": [
+        "Chioma Uzoigwe",
+        "Yuanjie Michael Liang",
+        "Sarah M. Whitmire",
+        "Yurek Paprocki"
+      ],
+      "venue": "Diabetes Therapy",
+      "publication_date": "2021",
+      "doi": "10.1007/s13300-021-01053-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "GLP-1 receptor agonists",
+        "type 2 diabetes",
+        "treatment persistence",
+        "medication adherence",
+        "treatment discontinuation",
+        "dulaglutide",
+        "liraglutide",
+        "exenatide once weekly",
+        "proportion of days covered",
+        "real-world evidence",
+        "Medicare beneficiaries",
+        "treatment-naive patients",
+        "SUSTAIN trials",
+        "comparative effectiveness",
+        "Diabetes Treatment and Management",
+        "Medication Adherence and Compliance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Semaglutide in Atrial Arrhythmias: State of the Art and Future Perspectives.",
+      "snippet": "Cardiac arrhythmias, particularly atrial fibrillation (AF), represent a major cause of morbidity and mortality worldwide, especially in individuals with type 2 diabetes mellitus (T2D), obesity, and cardiovascular disease. Traditional antiarrhythmic drugs (AADs) remain the cornerstone of rhythm control, but their efficacy is limited and often accompanied by adverse effects. A multidimensional approach that includes upstream therapy-targeting metabolic, structural and inflammatory substrates-has therefore emerged as a critical strategy in arrhythmia prevention and management. Among novel therape",
+      "full_text": "Cardiac arrhythmias, particularly atrial fibrillation (AF), represent a major cause of morbidity and mortality worldwide, especially in individuals with type 2 diabetes mellitus (T2D), obesity, and cardiovascular disease. Traditional antiarrhythmic drugs (AADs) remain the cornerstone of rhythm control, but their efficacy is limited and often accompanied by adverse effects. A multidimensional approach that includes upstream therapy-targeting metabolic, structural and inflammatory substrates-has therefore emerged as a critical strategy in arrhythmia prevention and management. Among novel therapeutic agents, glucagon-like peptide-1 receptor agonists (GLP-1 RAs), particularly semaglutide, are gaining attention for their potential antiarrhythmic properties beyond glycaemic control. This review discusses multidimensional arrhythmia management, current indications for semaglutide, and future perspectives on its role as a potential upstream antiarrhythmic therapy.",
+      "url": "https://doi.org/10.3390/jpm16100506",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Maggio E",
+        "Trivigno S",
+        "Mariani MV",
+        "Piro A",
+        "Pierucci N",
+        "Vernile A",
+        "Vinciullo S",
+        "Palombi M",
+        "Vizza CD",
+        "Lavalle C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-29",
+      "doi": "10.3390/jpm16100506",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42930780",
+      "subject_terms": [
+        "Obesity",
+        "Atrial fibrillation",
+        "Glp-1 Receptor Agonists",
+        "Atrial Arrhythmias",
+        "Narrative Review",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A scoping review on weight loss injections and eating disorders: therapeutic impact, risks of misuse, and emerging harms.",
+      "snippet": "<h4>Aim</h4>GLP-1 receptor and GIP agonists are widely used for weight loss in obesity, with strong evidence supporting their efficacy, and their potential positive impact on binge eating disorders. However, little is known about their use in individuals with eating disorders. Despite growing concerns, research exploring this intersection is limited, and clinical guidance is lacking.<h4>Objectives</h4>This scoping review explores existing literature on weight loss injections in the context of eating disorder development and treatment to identify gaps and inform future practice.<h4>Methods</h4>",
+      "full_text": "<h4>Aim</h4>GLP-1 receptor and GIP agonists are widely used for weight loss in obesity, with strong evidence supporting their efficacy, and their potential positive impact on binge eating disorders. However, little is known about their use in individuals with eating disorders. Despite growing concerns, research exploring this intersection is limited, and clinical guidance is lacking.<h4>Objectives</h4>This scoping review explores existing literature on weight loss injections in the context of eating disorder development and treatment to identify gaps and inform future practice.<h4>Methods</h4>The scoping review searched six electronic databases (Embase, MEDLINE, PsycINFO, AMED, HMIC, and Emcare) in April 2025. Studies were eligible if they focused on the use of weight loss injections (GLP-1 receptor agonists), in individuals with current or past eating disorders, including all diagnoses. Both clinical and non-clinical settings were included, with no age or geographical restrictions.<h4>Results</h4>A total of 80 records were identified through database searches. After title and abstract screening, 11 full-text articles were assessed for eligibility. Two papers were excluded due to the absence of empirical data, resulting in 9 studies being included in the final review.<h4>Conclusions</h4>Overall, there is very limited evidence exploring the psychological impact of GLP-1 receptor agonists on individuals with eating disorders. While some findings suggest potential benefits for managing binge eating symptoms in populations with comorbid type 2 diabetes, there is a significant gap in our understanding of how these medications may influence disordered eating behaviours and body image concerns, particularly when used outside of weight-based indicators. Further research is essential to inform clinical guidelines.",
+      "url": "https://doi.org/10.1186/s40337-026-01634-6",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Barrett P",
+        "Papastavrou Brooks C",
+        "McCluskey S",
+        "Brown A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-21",
+      "doi": "10.1186/s40337-026-01634-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42324477",
+      "subject_terms": [
+        "Eating Disorders",
+        "Glp-1 Receptor Agonists",
+        "Binge Eating Disorder",
+        "Gip Agonists",
+        "Weight Loss Injections"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "November Industry News",
+      "snippet": "November Industry News",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/11875462",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "McCartney F"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-02-24",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Regulatory",
+        "Fda",
+        "Ema",
+        "Pharma News"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The management of type 1 diabetes in adults. The updated 2026 consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "snippet": "This 2026 consensus report from the European Association for the Study of Diabetes (EASD) and the American Diabetes Association (ADA) builds on the 2021 consensus report to provide guidance for managing type 1 diabetes in adults. Reflecting the rapid advances in the field, this update places particular emphasis on the integration of new technologies, while all sections have been revised to incorporate new evidence, advances in clinical practice and novel therapies, including interventions to delay the onset of stage 3 type 1 diabetes. It also broadens its scope to screening for long-term diabe",
+      "full_text": "This 2026 consensus report from the European Association for the Study of Diabetes (EASD) and the American Diabetes Association (ADA) builds on the 2021 consensus report to provide guidance for managing type 1 diabetes in adults. Reflecting the rapid advances in the field, this update places particular emphasis on the integration of new technologies, while all sections have been revised to incorporate new evidence, advances in clinical practice and novel therapies, including interventions to delay the onset of stage 3 type 1 diabetes. It also broadens its scope to screening for long-term diabetes complications, and the management of obesity and cardiovascular risk factors. Psychosocial care and diabetes self-management education and support (DSMES) remain key elements. The report was developed using the Accurate Consensus Reporting Document (ACCORD) framework. The guidance aligns with the current ADA 'Standards of Care in Diabetes' (Standards of Care) and relevant EASD and ADA documents and aims to support clinicians globally in delivering high-quality, personalised care for adults with type 1 diabetes, with recommendations that can be adapted across diverse healthcare systems and resource settings.",
+      "url": "https://doi.org/10.1007/s00125-026-06833-z",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Holt RIG",
+        "DeVries JH",
+        "Hess-Fischl A",
+        "Hirsch IB",
+        "Kirkman MS",
+        "Klupa T",
+        "Ludwig B",
+        "Nørgaard K",
+        "Pettus J",
+        "Renard E",
+        "Skyler JS",
+        "Snoek FJ",
+        "Weinstock RS",
+        "Peters AL"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-16",
+      "doi": "10.1007/s00125-026-06833-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42747450",
+      "subject_terms": [
+        "Transplantation",
+        "Insulin",
+        "Nutrition",
+        "Diagnosis",
+        "Exercise",
+        "type 1 diabetes",
+        "Diabetic ketoacidosis",
+        "hypoglycaemia",
+        "Psychosocial Care",
+        "Glucose Monitoring",
+        "Adjunctive Therapy",
+        "Consensus Report",
+        "Schedule Of Care",
+        "Humans",
+        "Diabetes Mellitus, Type 1",
+        "Hypoglycemic Agents"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "September 2024 therapeutic delivery: industry update",
+      "snippet": "September 2024 therapeutic delivery: industry update",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/11703495",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Harris E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-12-22",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Nanotechnology",
+        "Devices",
+        "Nasal",
+        "Inhaled",
+        "Combination Products",
+        "Blood/brain Barrier"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Toxicological profile of anti-diabetic drugs and emerging measures to reduce the toxic burden.",
+      "snippet": "Diabetes mellitus (DM) is a major public health concern of the 21st century, with global figures of the diabetic population expected to reach approximately 700 million by 2045. In the face of this rapidly increasing trend in global prevalence of DM, various therapeutic strategies have been explored and developed to mitigate this alarming increase. A variety of pharmacological agents are currently in use, ranging from insulin analogs to sodium-glucose co-transporter 2 inhibitors. These therapeutic agents have had varying successes in their hypoglycemic effects. However, some agents have been wi",
+      "full_text": "Diabetes mellitus (DM) is a major public health concern of the 21st century, with global figures of the diabetic population expected to reach approximately 700 million by 2045. In the face of this rapidly increasing trend in global prevalence of DM, various therapeutic strategies have been explored and developed to mitigate this alarming increase. A variety of pharmacological agents are currently in use, ranging from insulin analogs to sodium-glucose co-transporter 2 inhibitors. These therapeutic agents have had varying successes in their hypoglycemic effects. However, some agents have been withdrawn due to life-threatening side effects. Although these agents possess their unique safety and toxicity profiles, their use and efficacy are guided by an individualized approach as determined by specific patient-related factors such as age, genetic susceptibility, and existing comorbidities. This review examines the various major classes of hypoglycemic agents, their associated tissue- and organ-related toxicities as well as emerging measures aimed at reducing their toxicity.",
+      "url": "https://doi.org/10.1016/j.toxrep.2026.102247",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dugbartey GJ",
+        "Alornyo KK",
+        "Dapaa-Addo CO",
+        "Kwashie EK",
+        "Harley Y",
+        "Asiedu BN"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-31",
+      "doi": "10.1016/j.toxrep.2026.102247",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42006047",
+      "subject_terms": [
+        "Diabetes Mellitus (DM)",
+        "Insulin Sensitizers",
+        "Peptide Analogs",
+        "Sodium-Glucose Co-Transporter 2 Inhibitors (Sglt2)",
+        "Alpha-Glucosidase Inhibitors (Agis)",
+        "Sulfonylureas (Sus)"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Obesity as a Multisystem Disease: Advancing Research, Redefining Diagnostic Criteria, and Establishing Modern Therapeutic Approaches.",
+      "snippet": "Obesity is a complex, chronic, relapsing disease that affects nearly all physiological functions and homeostatic mechanisms, extending far beyond mere excess adiposity. Traditional clinical practice often relies on uniform interventions that fail to account for diverse patient phenotypes. This review synthesizes current evidence on personalized obesity management, dietary interventions, and advanced pharmacotherapies aligned with the new 2025 Lancet Commission framework. A comprehensive narrative review was conducted across major biomedical databases to evaluate the efficacy, safety, and mecha",
+      "full_text": "Obesity is a complex, chronic, relapsing disease that affects nearly all physiological functions and homeostatic mechanisms, extending far beyond mere excess adiposity. Traditional clinical practice often relies on uniform interventions that fail to account for diverse patient phenotypes. This review synthesizes current evidence on personalized obesity management, dietary interventions, and advanced pharmacotherapies aligned with the new 2025 Lancet Commission framework. A comprehensive narrative review was conducted across major biomedical databases to evaluate the efficacy, safety, and mechanisms of metabolic interventions, focusing on phenotype-specific dietary matching, bioactive compounds, and modern multi-receptor glucagon-like peptide-1 (GLP-1)-based therapies across preclinical and clinical intervention tiers in adult and pediatric populations. While specific nutraceutical extracts display promising secondary metabolic benefits, their overall weight-loss efficacy remains modest due to variable clinical data and limited sample sizes. Conversely, high-potency anti-obesity medications demonstrate unprecedented weight-reduction efficacy, with semaglutide 2.4 mg and tirzepatide yielding mean body weight losses of ~14.9% and ~20.9%, respectively. Furthermore, landmark outcome data from the SELECT trial confirms that semaglutide 2.4 mg achieves a significant 20% relative risk reduction in major adverse cardiovascular events (MACE), independent of baseline glycemic status or heart failure. However, clinical extension data reveal rapid weight rebound upon drug cessation, highlighting that obesity requires continuous, long-term therapeutic strategies. Effective obesity care demands an operational shift from traditional, one-size-fits-all treatments to personalized, multi-tiered strategies. Combining phenotype-specific lifestyle modifications with potent, long-term multi-hormonal pharmacotherapies or metabolic surgery optimizes long-term therapeutic durability, systemic metabolic health, and sustained cardioprotection.",
+      "url": "https://doi.org/10.3390/nu18142317",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Abdallah H",
+        "Khalil M",
+        "Mahdi L",
+        "Pietragalla G",
+        "Faienza MF",
+        "Garruti G",
+        "Portincasa P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-15",
+      "doi": "10.3390/nu18142317",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42514386",
+      "subject_terms": [
+        "Obesity",
+        "Diet",
+        "Metabolic Surgery",
+        "Semaglutide",
+        "Anti-obesity Medication",
+        "Gip/glp-1/glucagon Receptor Agonists",
+        "Animals",
+        "Humans",
+        "Weight Loss",
+        "Anti-Obesity Agents",
+        "Dietary Supplements",
+        "Glucagon-Like Peptides",
+        "Tirzepatide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cardiovascular benefits of semaglutide: a systematic review and meta-analysis of randomized controlled trials.",
+      "snippet": "<h4>Background</h4>Semaglutide, a GLP-1 receptor agonist (GLP-1RA), has shown potential in controlling type 2 diabetes due to their ability to lower blood glucose and improve cardiovascular outcomes. Although semaglutide is the newest GLP-1RA available, its cardiovascular effects have not yet been systematically reviewed.<h4>Methods</h4>This meta-analysis adhered to a pre-registered protocol (PROSPERO ID: CRD42024538847). PubMed, Scopus, and Web of Science were searched comprehensively on February 26, 2024, to locate randomized controlled trials (RCTs) assessing semaglutide's impact on cardiov",
+      "full_text": "<h4>Background</h4>Semaglutide, a GLP-1 receptor agonist (GLP-1RA), has shown potential in controlling type 2 diabetes due to their ability to lower blood glucose and improve cardiovascular outcomes. Although semaglutide is the newest GLP-1RA available, its cardiovascular effects have not yet been systematically reviewed.<h4>Methods</h4>This meta-analysis adhered to a pre-registered protocol (PROSPERO ID: CRD42024538847). PubMed, Scopus, and Web of Science were searched comprehensively on February 26, 2024, to locate randomized controlled trials (RCTs) assessing semaglutide's impact on cardiovascular outcomes. A random effects model was used to analyze the data and the Cochrane risk of bias 2 tool was used to assess the quality of included studies.<h4>Results</h4>There were four RCTs involving 27,617 individuals (13,809 receiving semaglutide and 13,808 receiving placebo). There was a significant reduction in the risk of major adverse cardiovascular events (MACE) after administration of semaglutide (RR: 0.81, 95% CI: 0.74-0.88, p < 0.001, I<sup>2</sup>: 0.00%). Additionally, benefits were observed for particular findings such as cardiovascular death and nonfatal myocardial infarction. However, semaglutide showed no significant effect on nonfatal stroke, heart failure hospitalizations, or admissions for unstable angina. The treatment also led to fewer serious adverse events (RR: 0.91, 95% CI: 0.88-0.94, p < 0.001, I<sup>2</sup>: 0.01%), though it was linked to a higher rate of treatment discontinuation (RR: 1.67, 95% CI: 1.27-2.21, p < 0.001, I<sup>2</sup>: 91.09%), which was underemphasized in its clinical implications and should be interpreted more cautiously considering the trade-off with benefits.<h4>Conclusion</h4>Semaglutide effectively reduces the risk of MACE and modestly improves cardiovascular mortality rates and nonfatal myocardial infarction, without significantly affecting nonfatal stroke incidence and hospitalizations (for angina and heart failure). While it lowers the occurrence of serious adverse events, it also increases the likelihood of discontinuing treatment.",
+      "url": "https://doi.org/10.1186/s12872-025-05278-3",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Sadraei S",
+        "Aarabi A",
+        "Rajai Firouzabadi S",
+        "Alinejadfard M",
+        "Mohammadi I",
+        "Jolfayi AG"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-11-21",
+      "doi": "10.1186/s12872-025-05278-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41272444",
+      "subject_terms": [
+        "Myocardial infarction",
+        "Stroke",
+        "Cardiovascular Mortality",
+        "Glp-1 Receptor Agonist",
+        "Major Adverse Cardiac Events",
+        "Semaglutide",
+        "Humans",
+        "Cardiovascular Diseases",
+        "Diabetes Mellitus, Type 2",
+        "Blood Glucose",
+        "Hypoglycemic Agents",
+        "Treatment Outcome",
+        "Risk Assessment",
+        "Aged",
+        "Middle Aged",
+        "Female"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Changing the world of diabetes: GLP-1 in T2DM",
+      "snippet": "Changing the world of diabetes: GLP-1 in T2DM",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200716070-00018",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2007",
+      "doi": "10.2165/00128413-200716070-00018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-17-36 amide: potential in type 2 diabetes",
+      "snippet": "GLP-17-36 amide: potential in type 2 diabetes",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200012470-00016",
+      "_adapter": "crossref",
+      "authors": [
+        "&NA;"
+      ],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2000",
+      "doi": "10.2165/00128413-200012470-00016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "At least 30mg of lidocaine should be used to reduce pain during propofol injections,",
+      "snippet": "At least 30mg of lidocaine should be used to reduce pain during propofol injections,",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128415-199606290-00009",
+      "_adapter": "crossref",
+      "authors": [
+        "&NA;"
+      ],
+      "venue": "Reactions Weekly",
+      "publication_date": "1996",
+      "doi": "10.2165/00128415-199606290-00009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-17-36 amide: encouraging results in type 2 diabetes",
+      "snippet": "GLP-17-36 amide: encouraging results in type 2 diabetes",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200112970-00015",
+      "_adapter": "crossref",
+      "authors": [
+        "&NA;"
+      ],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2001",
+      "doi": "10.2165/00128413-200112970-00015",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Metformin does not increase in-hospital mortality, and appears to reduce morbidity for patients with type 2 diabetes mellitus undergoing heart surgery,",
+      "snippet": "Metformin does not increase in-hospital mortality, and appears to reduce morbidity for patients with type 2 diabetes mellitus undergoing heart surgery,",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200715790-00047",
+      "_adapter": "crossref",
+      "authors": [
+        "&NA;"
+      ],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2007",
+      "doi": "10.2165/00128413-200715790-00047",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Continuous GLP-1 (7-36) amide effective in type 2 diabetes",
+      "snippet": "Continuous GLP-1 (7-36) amide effective in type 2 diabetes",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200213290-00017",
+      "_adapter": "crossref",
+      "authors": [
+        "&NA;"
+      ],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2002",
+      "doi": "10.2165/00128413-200213290-00017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 agonists: a new approach for type 2 diabetes",
+      "snippet": "GLP-1 agonists: a new approach for type 2 diabetes",
+      "full_text": null,
+      "url": "https://doi.org/10.2165/00128413-200314070-00020",
+      "_adapter": "crossref",
+      "authors": [
+        "A Taylor"
+      ],
+      "venue": "Inpharma Weekly",
+      "publication_date": "2003",
+      "doi": "10.2165/00128413-200314070-00020",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "GLP-1 RAs increase risk of neovascular AMD in patients with diabetes",
+      "snippet": "GLP-1 RAs increase risk of neovascular AMD in patients with diabetes",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s40278-025-83956-3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Reactions Weekly",
+      "publication_date": "2025",
+      "doi": "10.1007/s40278-025-83956-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Commitment Against Front Running Attacks",
+      "snippet": "We provide a game-theoretic analysis of the problem of front-running attacks. We use it to distinguish attacks from legitimate competition among honest users for having their transactions included earlier in the block. We also use it to introduce an intuitive notion of the severity of front-running attacks. We then study a simple commit-reveal protocol and discuss its properties. This protocol has costs because it requires two messages and imposes a delay. However, we show that it prevents the most severe front-running attacks while preserving legitimate competition between users, guaranteeing",
+      "full_text": "We provide a game-theoretic analysis of the problem of front-running attacks. We use it to distinguish attacks from legitimate competition among honest users for having their transactions included earlier in the block. We also use it to introduce an intuitive notion of the severity of front-running attacks. We then study a simple commit-reveal protocol and discuss its properties. This protocol has costs because it requires two messages and imposes a delay. However, we show that it prevents the most severe front-running attacks while preserving legitimate competition between users, guaranteeing that the earliest transaction in a block belongs to the honest user who values it the most. When the protocol does not fully eliminate attacks, it nonetheless benefits honest users because it reduces competition among attackers (and overall expenditure by attackers).",
+      "url": "https://arxiv.org/abs/2301.13785v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrea Canidio",
+        "Vincent Danos"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-31",
+      "doi": "10.1287/mnsc.2023.01239",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.13785v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predicting Short-Term Mortality in Elderly ICU Patients with Diabetes and Heart Failure: A Distributional Inference Framework",
+      "snippet": "Elderly ICU patients with coexisting diabetes mellitus and heart failure experience markedly elevated short-term mortality, yet few predictive models are tailored to this high-risk group. Diabetes mellitus affects nearly 30% of U.S. adults over 65, and significantly increases the risk of heart failure. When combined, these conditions worsen frailty, renal dysfunction, and hospitalization risk, leading to one-year mortality rates of up to 40%. Despite their clinical burden and complexity, no established models address individualized mortality prediction in elderly ICU patients with both diabete",
+      "full_text": "Elderly ICU patients with coexisting diabetes mellitus and heart failure experience markedly elevated short-term mortality, yet few predictive models are tailored to this high-risk group. Diabetes mellitus affects nearly 30% of U.S. adults over 65, and significantly increases the risk of heart failure. When combined, these conditions worsen frailty, renal dysfunction, and hospitalization risk, leading to one-year mortality rates of up to 40%. Despite their clinical burden and complexity, no established models address individualized mortality prediction in elderly ICU patients with both diabetes mellitus and heart failure. We developed and validated a probabilistic mortality prediction framework using the MIMIC-IV database, targeting 65-90-year-old patients with both diabetes mellitus and heart failure. Using a two-stage feature selection pipeline and a cohort of 1,478 patients, we identified 19 clinically significant variables that reflect physiology, comorbidities, and intensity of treatment. Among six ML models benchmarked, CatBoost achieved the highest test AUROC (0.863), balancing performance and interpretability. To enhance clinical relevance, we employed the DREAM algorithm to generate posterior mortality risk distributions rather than point estimates, enabling assessment of both risk magnitude and uncertainty. This distribution-aware approach facilitates individualized triage in complex ICU settings. Interpretability was further supported via ablation and ALE analysis, highlighting key predictors such as APS III, oxygen flow, GCS eye, and Braden Mobility. Our model enables transparent, personalized, and uncertainty-informed decision support for high-risk ICU populations.",
+      "url": "https://arxiv.org/abs/2506.15058v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Junyi Fan",
+        "Shuheng Chen",
+        "Li Sun",
+        "Yong Si",
+        "Elham Pishgar",
+        "Kamiar Alaei",
+        "Greg Placencia",
+        "Maryam Pishgar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.15058v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WebInject: Prompt Injection Attack to Web Agents",
+      "snippet": "Multi-modal large language model (MLLM)-based web agents interact with webpage environments by generating actions based on screenshots of the webpages. In this work, we propose WebInject, a prompt injection attack that manipulates the webpage environment to induce a web agent to perform an attacker-specified action. Our attack adds a perturbation to the raw pixel values of the rendered webpage. After these perturbed pixels are mapped into a screenshot, the perturbation induces the web agent to perform the attacker-specified action. We formulate the task of finding the perturbation as an optimi",
+      "full_text": "Multi-modal large language model (MLLM)-based web agents interact with webpage environments by generating actions based on screenshots of the webpages. In this work, we propose WebInject, a prompt injection attack that manipulates the webpage environment to induce a web agent to perform an attacker-specified action. Our attack adds a perturbation to the raw pixel values of the rendered webpage. After these perturbed pixels are mapped into a screenshot, the perturbation induces the web agent to perform the attacker-specified action. We formulate the task of finding the perturbation as an optimization problem. A key challenge in solving this problem is that the mapping between raw pixel values and screenshot is non-differentiable, making it difficult to backpropagate gradients to the perturbation. To overcome this, we train a neural network to approximate the mapping and apply projected gradient descent to solve the reformulated optimization problem. Extensive evaluation on multiple datasets shows that WebInject is highly effective and significantly outperforms baselines.",
+      "url": "https://arxiv.org/abs/2505.11717v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xilong Wang",
+        "John Bloch",
+        "Zedian Shao",
+        "Yuepeng Hu",
+        "Shuyan Zhou",
+        "Neil Zhenqiang Gong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.11717v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:13:13+0100"
+  "routes_added_at": "2026-12-07T15:13:13+0100",
+  "topic": {
+    "query": "GLP-1 weekly injections reduce heart attacks diabetes",
+    "keyword_query": "GLP-1 weekly injections reduce heart attacks diabetes",
+    "subject": [
+      "GLP-1",
+      "weekly",
+      "injections",
+      "reduce",
+      "heart",
+      "attacks",
+      "diabetes"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:35:26Z"
+  }
 }

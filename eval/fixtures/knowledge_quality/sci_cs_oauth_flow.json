@@ -23,6 +23,11 @@
     "production": {
       "openalex": "How does the OAuth 2.0 authorization code flow work",
       "arxiv": "How does the OAuth 2.0 authorization code flow work"
+    },
+    "topic": {
+      "openalex": "OAuth 2.0 authorization code flow work",
+      "crossref": "OAuth 2.0 authorization code flow work",
+      "arxiv": "OAuth 2.0 authorization code flow work"
     }
   },
   "candidates": [
@@ -58,6 +63,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -92,6 +102,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -125,6 +140,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -152,6 +172,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -245,6 +270,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -283,6 +313,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -318,6 +353,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -345,6 +385,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -376,6 +421,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -405,6 +455,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -431,6 +486,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -461,6 +521,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -490,6 +555,360 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "OAuth 2.0 Redirect URI Validation Falls Short, Literally",
+      "snippet": "OAuth 2.0 requires a complex redirection trail between websites and Identity Providers (IdPs). In particular, the \"redirect URI\" parameter included in the popular Authorization Grant Code flow governs the callback endpoint that users are routed to, together with their security tokens. The protocol specification, therefore, includes guidelines on protecting the integrity of the redirect URI. In this work, we analyze the OAuth 2.0 specification in light of modern systems-centric attacks and reveal that the prescribed redirect URI validation guidance exposes IdPs to path confusion and parameter p",
+      "full_text": "OAuth 2.0 requires a complex redirection trail between websites and Identity Providers (IdPs). In particular, the \"redirect URI\" parameter included in the popular Authorization Grant Code flow governs the callback endpoint that users are routed to, together with their security tokens. The protocol specification, therefore, includes guidelines on protecting the integrity of the redirect URI. In this work, we analyze the OAuth 2.0 specification in light of modern systems-centric attacks and reveal that the prescribed redirect URI validation guidance exposes IdPs to path confusion and parameter pollution attacks. Based on this observation, we propose novel attack techniques and experiment with 16 popular IdPs, empirically verifying that the OAuth 2.0 security guidance is under-specified. We finally present end-to-end attack scenarios that combine our attack techniques with common web application vulnerabilities, ultimately resulting in a complete compromise of the secure delegated access that OAuth 2.0 promises.",
+      "url": "https://openalex.org/W4389279196",
+      "_adapter": "openalex",
+      "authors": [
+        "Tommaso Innocenti",
+        "Matteo Golinelli",
+        "Kaan Onarlıoğlu",
+        "Seyed Ali Mirheidari",
+        "Bruno Crispo",
+        "Engin Kirda"
+      ],
+      "venue": "Annual Computer Security Applications Conference",
+      "publication_date": "2023",
+      "doi": "10.1145/3627106.3627140",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "OAuth 2.0",
+        "identity provider",
+        "web application vulnerabilities",
+        "authentication security",
+        "Web Application Security Vulnerabilities",
+        "User Authentication and Security Systems",
+        "Information and Cyber Security"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Evaluation of Single Sign-On Frameworks, as a Flexible Authorization Solution : OAuth 2.0 Authorization Framework",
+      "snippet": "This work introduces the available authorization frameworks for the purpose of Single Sign-On functionality within an enterprise, along with the fundamental technicalities. The focus of the work is on SAML 2.0 and OAuth 2.0 frameworks. Following the details related to available protocol flows, supported client profiles and security considerations, the two frameworks are compared in accordance with a set of factors given in a criteria. The report discusses the possibilities provided by a Microsoft Windows based infrastructure, as well as different scenarios and their feasibility in an enterpris",
+      "full_text": "This work introduces the available authorization frameworks for the purpose of Single Sign-On functionality within an enterprise, along with the fundamental technicalities. The focus of the work is on SAML 2.0 and OAuth 2.0 frameworks. Following the details related to available protocol flows, supported client profiles and security considerations, the two frameworks are compared in accordance with a set of factors given in a criteria. The report discusses the possibilities provided by a Microsoft Windows based infrastructure, as well as different scenarios and their feasibility in an enterprise environment. The preferred framework, OAuth 2.0, is selected according to the given criteria and the comparative discussions.",
+      "url": "https://openalex.org/W648977726",
+      "_adapter": "openalex",
+      "authors": [
+        "Uraz Odyurt"
+      ],
+      "venue": "DiVA (Linnaeus University)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "single sign-on",
+        "OAuth 2.0",
+        "SAML 2.0",
+        "authorization framework",
+        "enterprise identity management",
+        "consumer profile",
+        "security considerations",
+        "Microsoft Windows",
+        "framework comparison",
+        "User Authentication and Security Systems",
+        "Access Control and Trust",
+        "Advanced Authentication Protocols Security"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Design and Implementation of CoAP Authorization Framework Based on OAuth 2.0",
+      "snippet": "최근 사물인터넷에 대한 관심과 투자가 크게 증가하고 있으며 보안 측면에서 문제가 지속적으로 제기되고 있다. 그 해결책으로서 IETF ACE 워킹 그룹이 기존의 OAuth 2.0 기반으로 여러 제약적인 사물인터넷 환경에 적합한 새로운 보안 프레임워크인 ACE 프레임워크 표준을 제정 중에 있다. 그러나 새로운 경량 보안 체계를 제안하는 ACE 프레임워크를 기존 인터넷 환경에 적용하기에는 추가적인 작업이 필요하며, 이러한 추가적 비용은 IoT 환경에 OAuth 2.0의 적용을 저해하는 요인이 된다. 따라서 본 논문에서는 기존 인터넷 환경에서 활용되고 있는 보안 프로토콜인 DTLS를 기반으로 하고, OAuth 2.0의 기존 개발 동기에 맞춘 사물인터넷 인증 프레임워크를 제안하며, python 기반 오픈 라이브러리인 CoAPthon을 기반으로 제안 프레임워크 구현하며 성능을 분석한다. Recently, interest and investment in the Internet of Things (IoT) have increased significantly, and security issues are constantly being raised. As a solution, ",
+      "full_text": "최근 사물인터넷에 대한 관심과 투자가 크게 증가하고 있으며 보안 측면에서 문제가 지속적으로 제기되고 있다. 그 해결책으로서 IETF ACE 워킹 그룹이 기존의 OAuth 2.0 기반으로 여러 제약적인 사물인터넷 환경에 적합한 새로운 보안 프레임워크인 ACE 프레임워크 표준을 제정 중에 있다. 그러나 새로운 경량 보안 체계를 제안하는 ACE 프레임워크를 기존 인터넷 환경에 적용하기에는 추가적인 작업이 필요하며, 이러한 추가적 비용은 IoT 환경에 OAuth 2.0의 적용을 저해하는 요인이 된다. 따라서 본 논문에서는 기존 인터넷 환경에서 활용되고 있는 보안 프로토콜인 DTLS를 기반으로 하고, OAuth 2.0의 기존 개발 동기에 맞춘 사물인터넷 인증 프레임워크를 제안하며, python 기반 오픈 라이브러리인 CoAPthon을 기반으로 제안 프레임워크 구현하며 성능을 분석한다. Recently, interest and investment in the Internet of Things (IoT) have increased significantly, and security issues are constantly being raised. As a solution, the IETF ACE Working Group is establishing the ACE framework standard, which is a new security framework for various constrained IoT environments based on the existing OAuth 2.0. However, additional work is required to apply the ACE framework, which proposes a new lightweight security system, to the existing Internet environment, and this additional cost is a factor that hinders the application of OAuth 2.0 to the IOT environment. Therefore, we propose an IoT authentication framework based on OAuth 2.0's existing development motivation, and implement a proposal framework based on CoAPthon and analyze its performance.",
+      "url": "https://openalex.org/W2781750704",
+      "_adapter": "openalex",
+      "authors": [
+        "Kyoung-Han Kim",
+        "Hyun-Kyo Lim",
+        "Joo-Seong Heo",
+        "Youn‐Hee Han"
+      ],
+      "venue": "KIPS Transactions on Computer and Communication Systems",
+      "publication_date": "2017",
+      "doi": "10.3745/ktccs.2017.6.8.329",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CoAP",
+        "OAuth 2.0",
+        "ACE framework",
+        "Internet of Things security",
+        "IoT device authentication",
+        "DTLS",
+        "lightweight security protocols",
+        "Advanced Authentication Protocols Security",
+        "IoT and Edge/Fog Computing",
+        "IoT Networks and Protocols"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Best Current Practice for OAuth 2.0 Security",
+      "snippet": "This document describes best current security practice for OAuth 2.0. It updates and extends the threat model and security advice given in RFCs 6749, 6750, and 6819 to incorporate practical experiences gathered since OAuth 2.0 was published and covers new threats relevant due to the broader application of OAuth 2.0. Further, it deprecates some modes of operation that are deemed less secure or even insecure.",
+      "full_text": "This document describes best current security practice for OAuth 2.0. It updates and extends the threat model and security advice given in RFCs 6749, 6750, and 6819 to incorporate practical experiences gathered since OAuth 2.0 was published and covers new threats relevant due to the broader application of OAuth 2.0. Further, it deprecates some modes of operation that are deemed less secure or even insecure.",
+      "url": "https://openalex.org/W4406973876",
+      "_adapter": "openalex",
+      "authors": [
+        "Torsten Lodderstedt",
+        "John Bradley",
+        "Andrey Labunets",
+        "Daniel Fett"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.17487/rfc9700",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "OAuth 2.0",
+        "threat model",
+        "security best practices",
+        "Web Application Security Vulnerabilities",
+        "Advanced Authentication Protocols Security",
+        "Access Control and Trust"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "azr: Credential Chain for OAuth 2.0 Authentication to 'Azure'",
+      "snippet": "azr: Credential Chain for OAuth 2.0 Authentication to 'Azure'",
+      "full_text": null,
+      "url": "https://doi.org/10.32614/cran.package.azr",
+      "_adapter": "crossref",
+      "authors": [
+        "Pedro Baltazar"
+      ],
+      "venue": "CRAN: Contributed Packages",
+      "publication_date": "2025",
+      "doi": "10.32614/cran.package.azr",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OAuth 2.0 Authorization Server Metadata",
+      "snippet": "OAuth 2.0 Authorization Server Metadata",
+      "full_text": null,
+      "url": "https://doi.org/10.17487/rfc8414",
+      "_adapter": "crossref",
+      "authors": [
+        "M. Jones",
+        "N. Sakimura",
+        "J. Bradley"
+      ],
+      "venue": null,
+      "publication_date": "2018",
+      "doi": "10.17487/rfc8414",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OAuth Is Not Enough Authorization Challenges for Autonomous AI Agents",
+      "snippet": "Recent publications on AI Agents are anchoring on OAuth, specifically OAuth 2.1, for delegated access. The paper identifies key limitations of OAuth in this context, including coarse permission scopes, lack of dynamic policy enforcement, and insufficient support for multi-hop delegation of authority. It then proposes complementary mechanisms such as policy-as-code enforcement, enhanced token delegation flows, and secure AI agent architecture patterns to address these gaps. This approach aligns with emerging industry standards and research, maintaining compatibility with existing OAuth infrastr",
+      "full_text": "Recent publications on AI Agents are anchoring on OAuth, specifically OAuth 2.1, for delegated access. The paper identifies key limitations of OAuth in this context, including coarse permission scopes, lack of dynamic policy enforcement, and insufficient support for multi-hop delegation of authority. It then proposes complementary mechanisms such as policy-as-code enforcement, enhanced token delegation flows, and secure AI agent architecture patterns to address these gaps. This approach aligns with emerging industry standards and research, maintaining compatibility with existing OAuth infrastructure, while extending it to ensure AI agents act within human-intended bounds. The analysis concludes that securing AI agents requires a layered authorization stack that extends beyond OAuth alone.",
+      "url": "https://doi.org/10.36227/techrxiv.174952577.74018032/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Vivek Chopra"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.36227/techrxiv.174952577.74018032/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "tinyoauth: Minimal OAuth 2.0 Client",
+      "snippet": "tinyoauth: Minimal OAuth 2.0 Client",
+      "full_text": null,
+      "url": "https://doi.org/10.32614/cran.package.tinyoauth",
+      "_adapter": "crossref",
+      "authors": [
+        "Troy Hernandez"
+      ],
+      "venue": "CRAN: Contributed Packages",
+      "publication_date": "2026",
+      "doi": "10.32614/cran.package.tinyoauth",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OAuth 2.0 Rich Authorization Requests",
+      "snippet": "OAuth 2.0 Rich Authorization Requests",
+      "full_text": null,
+      "url": "https://doi.org/10.17487/rfc9396",
+      "_adapter": "crossref",
+      "authors": [
+        "T. Lodderstedt",
+        "J. Richer",
+        "B. Campbell"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.17487/rfc9396",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unified Singular Protocol Flow for OAuth (USPFO) Ecosystem",
+      "snippet": "OAuth 2.0 is a popular authorization framework that allows third-party clients such as websites and mobile apps to request limited access to a user's account on another application. The specification classifies clients into different types based on their ability to keep client credentials confidential. It also describes different grant types for obtaining access to the protected resources, with the authorization code and implicit grants being the most commonly used. Each client type and associated grant type have their unique security and usability considerations. In this paper, we propose a n",
+      "full_text": "OAuth 2.0 is a popular authorization framework that allows third-party clients such as websites and mobile apps to request limited access to a user's account on another application. The specification classifies clients into different types based on their ability to keep client credentials confidential. It also describes different grant types for obtaining access to the protected resources, with the authorization code and implicit grants being the most commonly used. Each client type and associated grant type have their unique security and usability considerations. In this paper, we propose a new approach for OAuth ecosystem that combines different client and grant types into a unified singular protocol flow for OAuth (USPFO), which can be used by both confidential and public clients. This approach aims to reduce the vulnerabilities associated with implementing and configuring different client types and grant types. Additionally, it provides built-in protections against known OAuth 2.0 vulnerabilities such as client impersonation, token (or code) thefts and replay attacks through integrity, authenticity, and audience binding. The proposed USPFO is largely compatible with existing Internet Engineering Task Force (IETF) Proposed Standard Request for Comments (RFCs), OAuth 2.0 extensions and active internet drafts.",
+      "url": "https://arxiv.org/abs/2301.12496v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jaimandeep Singh",
+        "Naveen Kumar Chaudhary"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.12496v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Mitigating CSRF attacks on OAuth 2.0 and OpenID Connect",
+      "snippet": "Many millions of users routinely use their Google, Facebook and Microsoft accounts to log in to websites supporting OAuth 2.0 and/or OpenID Connect-based single sign on. The security of OAuth 2.0 and OpenID Connect is therefore of critical importance, and it has been widely examined both in theory and in practice. Unfortunately, as these studies have shown, real-world implementations of both schemes are often vulnerable to attack, and in particular to cross-site request forgery (CSRF) attacks. In this paper we propose a new technique which can be used to mitigate CSRF attacks against both OAut",
+      "full_text": "Many millions of users routinely use their Google, Facebook and Microsoft accounts to log in to websites supporting OAuth 2.0 and/or OpenID Connect-based single sign on. The security of OAuth 2.0 and OpenID Connect is therefore of critical importance, and it has been widely examined both in theory and in practice. Unfortunately, as these studies have shown, real-world implementations of both schemes are often vulnerable to attack, and in particular to cross-site request forgery (CSRF) attacks. In this paper we propose a new technique which can be used to mitigate CSRF attacks against both OAuth 2.0 and OpenID Connect.",
+      "url": "https://arxiv.org/abs/1801.07983v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wanpeng Li",
+        "Chris J Mitchell",
+        "Thomas Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-01-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1801.07983v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -613,5 +1032,40 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 658.6,
+      "crossref": 3249.8,
+      "arxiv": 657.1
+    }
+  },
+  "topic": {
+    "query": "OAuth 2.0 authorization code flow work",
+    "keyword_query": "OAuth 2.0 authorization code flow work",
+    "subject": [
+      "OAuth",
+      "2.0",
+      "authorization",
+      "code",
+      "flow",
+      "work"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:44:51Z"
   }
 }

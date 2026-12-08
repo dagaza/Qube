@@ -27,6 +27,11 @@
     "standalone": {
       "openalex": "What is the effect of minimum wage increases on employment",
       "arxiv": "What is the effect of minimum wage increases on employment"
+    },
+    "topic": {
+      "openalex": "Effect minimum wage increases employment",
+      "crossref": "Effect minimum wage increases employment",
+      "arxiv": "Effect minimum wage increases employment"
     }
   },
   "candidates": [
@@ -164,6 +169,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -191,6 +201,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -230,6 +245,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -271,6 +291,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -312,6 +337,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -347,6 +377,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -377,6 +412,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -411,6 +451,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -524,6 +569,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -607,6 +657,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -635,6 +690,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -663,6 +723,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -691,6 +756,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -721,6 +791,336 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of the increase in the Minimum Wage on the employment level",
+      "snippet": "Effect of the increase in the Minimum Wage on the employment level",
+      "full_text": null,
+      "url": "https://openalex.org/W3095940683",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Alberto Jiménez-Bandala",
+        "José Daniel Peralta",
+        "Césaire Chiatchoua",
+        "Luis Antonio Andrade",
+        "Alma Cossette Guadarrama Muñoz",
+        "Dulce María Meneses Ruiz",
+        "Ian Márquez",
+        "Enrique Castro‐Sánchez",
+        "Е.В. Матус",
+        "Diana Arellano"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "minimum wage",
+        "employment",
+        "labor market",
+        "wage policy",
+        "labor demand",
+        "Labor market dynamics and wage inequality",
+        "Employment, Labor, and Gender Studies",
+        "Unemployment and Economic Growth"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating the Effect of an Increase in the Minimum Wage on Hours Worked and Employment in Ireland",
+      "snippet": "Estimating the Effect of an Increase in the Minimum Wage on Hours Worked and Employment in Ireland",
+      "full_text": null,
+      "url": "https://openalex.org/W3122140359",
+      "_adapter": "openalex",
+      "authors": [
+        "Séamus McGuinness",
+        "Paul H. Redmond"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2018",
+      "doi": "10.2139/ssrn.3209729",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "minimum wage increase",
+        "working hours",
+        "employment effects",
+        "temporary employment contracts",
+        "part-time work",
+        "job loss",
+        "unemployment",
+        "economic inactivity",
+        "Ireland",
+        "Labor market dynamics and wage inequality",
+        "Employment, Labor, and Gender Studies",
+        "Gender, Labor, and Family Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Employment Effect of an Increase in the National Minimum Wage: Review of International Evidence",
+      "snippet": "Increasing the federal minimum wage gradually and steadily may help minimize negative employment effects. Recent U.S. proposals to increase the federal minimum wage from $7.25 per hour to $15 per hour have not yet come to fruition. One challenge in implementing minimum wage increases is estimating the potential effect on employment. Past increases in the federal minimum wage have been modest and are unlikely to provide much insight into employment effects. International experiences with large minimum wage increases may provide more insight by accounting for greater variation in firm exposure t",
+      "full_text": "Increasing the federal minimum wage gradually and steadily may help minimize negative employment effects. Recent U.S. proposals to increase the federal minimum wage from $7.25 per hour to $15 per hour have not yet come to fruition. One challenge in implementing minimum wage increases is estimating the potential effect on employment. Past increases in the federal minimum wage have been modest and are unlikely to provide much insight into employment effects. International experiences with large minimum wage increases may provide more insight by accounting for greater variation in firm exposure to the change. Hungary and South Korea both implemented large, rapid shifts in their national minimum wages in recent decades. Brazil implemented a similarly large but more gradually paced increase, while Germany implemented a large change by instituting its first minimum wage in 2015. Taeyoung Doh and Luca Van der Meer compare these countries' experiences with large minimum wage changes and summarize the effects on employment. Together, these international experiences suggest that both the pace and the size of the increase matter: large, rapid increases in the minimum wage have a more negative effect on employment than more gradual increases, especially in competitive sectors. The international evidence suggests that a gradual and steady increase of the federal minimum wage over the course of a few years is likely to generate a smaller employment effect than a one-time rapid increase.",
+      "url": "https://openalex.org/W4364381861",
+      "_adapter": "openalex",
+      "authors": [
+        "Taeyoung Doh",
+        "Luca Van der Meer"
+      ],
+      "venue": "The Federal Reserve Bank of Kansas City Economic Review",
+      "publication_date": "2023",
+      "doi": "10.18651/er/v108n2dohvandermeer",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "minimum wage",
+        "employment effects",
+        "cross-national comparison",
+        "Hungary",
+        "South Korea",
+        "Brazil",
+        "Germany",
+        "federal minimum wage",
+        "competitive industries",
+        "labour market policy",
+        "Labor market dynamics and wage inequality",
+        "Employment, Labor, and Gender Studies",
+        "Gender, Labor, and Family Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Statutory Minimum Wage Increases on Teen-Age Employment",
+      "snippet": "The Effect of Statutory Minimum Wage Increases on Teen-Age Employment",
+      "full_text": null,
+      "url": "https://openalex.org/W2022929503",
+      "_adapter": "openalex",
+      "authors": [
+        "Yale Brozen"
+      ],
+      "venue": "The Journal of Law and Economics",
+      "publication_date": "1969",
+      "doi": "10.1086/466661",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "minimum wage",
+        "adolescent employment",
+        "wage growth",
+        "labor market outcomes",
+        "Labor market dynamics and wage inequality",
+        "Gender, Labor, and Family Dynamics",
+        "Education and Labor Relations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Employment Effects of Recent Minimum Wage Increases:  Evidence from a Pre-specified Research Design",
+      "snippet": "The Employment Effects of Recent Minimum Wage Increases:  Evidence from a Pre-specified Research Design",
+      "full_text": null,
+      "url": "https://doi.org/10.3386/w7171",
+      "_adapter": "crossref",
+      "authors": [
+        "David Neumark"
+      ],
+      "venue": null,
+      "publication_date": "1999",
+      "doi": "10.3386/w7171",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effects of Minimum Wage Increases on Employment and Firm Dynamics in Puerto Rico",
+      "snippet": "Recent research has increasingly questioned the canonical prediction that minimum wages have negative effects on employment. This paper studies Puerto Rico's Act 47-2021, which raised the island's minimum wage by 44.8% in three steps between 2022 and 2024, the largest minimum wage shock in any U.S. jurisdiction in recent decades. Puerto Rico presents a uniquely powerful natural experiment: as a U.S. territory subject to the federal Fair Labor Standards Act but with a Kaitz ratio of approximately 0.60, the highest of any U.S. jurisdiction, it sits at the theoretical boundary where competing mod",
+      "full_text": "Recent research has increasingly questioned the canonical prediction that minimum wages have negative effects on employment. This paper studies Puerto Rico's Act 47-2021, which raised the island's minimum wage by 44.8% in three steps between 2022 and 2024, the largest minimum wage shock in any U.S. jurisdiction in recent decades. Puerto Rico presents a uniquely powerful natural experiment: as a U.S. territory subject to the federal Fair Labor Standards Act but with a Kaitz ratio of approximately 0.60, the highest of any U.S. jurisdiction, it sits at the theoretical boundary where competing models make opposing predictions. Using several econometric specifications, I estimate causal effects on total nonfarm employment, manufacturing productivity, and business establishments across a twelve-year inter-sectoral panel. I find no evidence that Act 47-2021 reduced total nonfarm employment, with results directionally pointing towards positive employment gains though statistically indistinguishable from zero.",
+      "url": "https://doi.org/10.2139/ssrn.6854082",
+      "_adapter": "crossref",
+      "authors": [
+        "Adrian Torres-Trigo"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6854082",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Do Wage Floors Increase Employment Risk for Workers with Disabilities? Evidence from Minimum Wage Increases and Subminimum Wage Repeal",
+      "snippet": "People with disabilities are disproportionately represented in low-wage work, raising concerns that higher wage floors may reduce their employment opportunities, particularly for workers with more severe disabilities. We examine the effects of state minimum wage increases and state subminimum wage terminations on employment outcomes for people with disabilities using American Community Survey data from 2010–2023. We find little evidence that minimum wage increases reduce employment or labor force participation among people with disabilities, including those with more severe disabilities. While",
+      "full_text": "People with disabilities are disproportionately represented in low-wage work, raising concerns that higher wage floors may reduce their employment opportunities, particularly for workers with more severe disabilities. We examine the effects of state minimum wage increases and state subminimum wage terminations on employment outcomes for people with disabilities using American Community Survey data from 2010–2023. We find little evidence that minimum wage increases reduce employment or labor force participation among people with disabilities, including those with more severe disabilities. While many estimates are statistically imprecise, confidence intervals generally rule out economically meaningful negative employment effects. We likewise find no evidence that terminating subminimum wages reduces employment opportunities for affected workers, and some estimates suggest positive employment effects for groups most likely to have been employed under subminimum wage arrangements. These gains may reflect complementary policies that often accompany repeal, such as Employment First initiatives. Overall, the results provide little support for the view that higher wage floors create disproportionate employment barriers for people with disabilities.&lt;br&gt;&lt;br&gt;Institutional subscribers to the NBER working paper series, and residents of developing countries may download this paper without additional charge at &lt;a href=\"http://www.nber.org/papers/&amp;#119;35368\" TARGET=\"_blank\"&gt;www.nber.org&lt;/a&gt;.&lt;br&gt;",
+      "url": "https://doi.org/10.2139/ssrn.6975663",
+      "_adapter": "crossref",
+      "authors": [
+        "Roisin O&apos;Neill",
+        "Shailee Manandhar",
+        "Douglas L. Kruse"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6975663",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phased Minimum Wage Increases and Fast-Food Employment: Evidence from New York in the 2010s–2020s",
+      "snippet": "<p>This study examines whether phased minimum wage increases in New York during the 2010s–2020s were associated with changes in employment within the limited-service restaurant sector. Extending prior quasi-experimental research, the analysis applies a within-state difference-in-differences framework exploiting temporal variation in policy implementation. Using publicly available administrative employment data, quarterly employment trends were evaluated at the county level to assess short-run and medium-run responses. Although modest regional and temporal fluctuations were observed, employment",
+      "full_text": "<p>This study examines whether phased minimum wage increases in New York during the 2010s–2020s were associated with changes in employment within the limited-service restaurant sector. Extending prior quasi-experimental research, the analysis applies a within-state difference-in-differences framework exploiting temporal variation in policy implementation. Using publicly available administrative employment data, quarterly employment trends were evaluated at the county level to assess short-run and medium-run responses. Although modest regional and temporal fluctuations were observed, employment levels remained broadly stable following phased wage increases, with no statistically significant or sustained declines detected. By extending the empirical framework of earlier fast-food studies into a contemporary policy environment, these findings contribute to ongoing debates regarding the labor market consequences of gradual state-level minimum wage policies in modern service-sector economies.</p>",
+      "url": "https://doi.org/10.31235/osf.io/chktv_v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Jayden Ahn"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.31235/osf.io/chktv_v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Minimum Wages in Concentrated Labor Markets",
+      "snippet": "Economists increasingly refer to monopsony power to reconcile the absence of negative employment effects of minimum wages with theory. However, systematic evidence for the monopsony argument is scarce. In this paper, I perform a comprehensive test of this argument by using labor market concentration as a proxy for monopsony power. Labor market concentration turns out substantial in Germany. Absent wage floors, higher concentration reduces wages and employment, reflecting monopsonistic conduct of firms. Sectoral minimum wages lead to negative employment effects in slightly concentrated or more ",
+      "full_text": "Economists increasingly refer to monopsony power to reconcile the absence of negative employment effects of minimum wages with theory. However, systematic evidence for the monopsony argument is scarce. In this paper, I perform a comprehensive test of this argument by using labor market concentration as a proxy for monopsony power. Labor market concentration turns out substantial in Germany. Absent wage floors, higher concentration reduces wages and employment, reflecting monopsonistic conduct of firms. Sectoral minimum wages lead to negative employment effects in slightly concentrated or more competitive labor markets. This effect weakens with increasing concentration and, ultimately, becomes positive in highly concentrated or monopsonistic markets. Overall, the results lend empirical support to the monopsony argument, implying that conventional minimum wage effects on employment conceal heterogeneity across market forms.",
+      "url": "https://arxiv.org/abs/2111.13692v7",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin Popp"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-11-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.13692v7",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Devil is in the Details: Heterogeneous Effects of the German Minimum Wage on Working Hours and Minijobs",
+      "snippet": "In 2015, Germany introduced a national minimum wage. While the literature agrees on at most limited negative effects on the overall employment level, we go into detail and analyze the impact on the working hours dimension and on the subset of minijobs. Using data from the German Structure of Earnings Survey in 2010, 2014, and 2018, we find empirical evidence that the minimum wage significantly reduces inequality in hourly and monthly wages. While various theoretical mechanisms suggest a reduction in working hours, these remain unchanged on average. However, minijobbers experience a notable red",
+      "full_text": "In 2015, Germany introduced a national minimum wage. While the literature agrees on at most limited negative effects on the overall employment level, we go into detail and analyze the impact on the working hours dimension and on the subset of minijobs. Using data from the German Structure of Earnings Survey in 2010, 2014, and 2018, we find empirical evidence that the minimum wage significantly reduces inequality in hourly and monthly wages. While various theoretical mechanisms suggest a reduction in working hours, these remain unchanged on average. However, minijobbers experience a notable reduction in working hours which can be linked to the specific institutional framework. Regarding employment, the results show no effects for regular jobs, but there is a noteworthy decline in minijobs, driven by transitions to regular employment and non-employment. The transitions in non-employment imply a wage elasticity of employment of -0.1 for minijobs. Our findings highlight that the institutional setting leads to heterogeneous effects of the minimum wage.",
+      "url": "https://arxiv.org/abs/2403.17206v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mario Bossler",
+        "Ying Liang",
+        "Thorsten Schank"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.17206v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -856,5 +1256,40 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 880.6,
+      "crossref": 2428.3,
+      "arxiv": 795.0
+    }
+  },
+  "topic": {
+    "query": "Effect minimum wage increases employment",
+    "keyword_query": "Effect minimum wage increases employment",
+    "subject": [
+      "minimum",
+      "wage",
+      "increases",
+      "employment"
+    ],
+    "facet": [
+      "Effect"
+    ],
+    "captured_at": "2026-12-08T06:45:21Z"
   }
 }

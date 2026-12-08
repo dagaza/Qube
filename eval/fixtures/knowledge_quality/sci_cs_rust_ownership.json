@@ -23,6 +23,11 @@
     "production": {
       "openalex": "How does Rust's ownership model prevent memory safety bugs",
       "arxiv": "How does Rust's ownership model prevent memory safety bugs"
+    },
+    "topic": {
+      "openalex": "Rust's ownership model prevent memory safety bugs",
+      "crossref": "Rust's ownership model prevent memory safety bugs",
+      "arxiv": "Rust's ownership model prevent memory safety bugs"
     }
   },
   "candidates": [
@@ -58,6 +63,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -95,6 +105,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "relevant",
@@ -131,6 +146,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -159,6 +179,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -256,6 +281,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -294,6 +324,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -334,6 +369,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -366,6 +406,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -392,6 +437,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -422,6 +472,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -456,6 +511,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -515,6 +575,429 @@
         }
       ],
       "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ownership is theft: experiences building an embedded OS in rust",
+      "snippet": "Rust, a new systems programming language, provides compile-time memory safety checks to help eliminate runtime bugs that manifest from improper memory management. This feature is advantageous for operating system development, and especially for embedded OS development, where recovery and debugging are particularly challenging. However, embedded platforms are highly event-based, and Rust's memory safety mechanisms largely presume threads. In our experience developing an operating system for embedded systems in Rust, we have found that Rust's ownership model prevents otherwise safe resource shar",
+      "full_text": "Rust, a new systems programming language, provides compile-time memory safety checks to help eliminate runtime bugs that manifest from improper memory management. This feature is advantageous for operating system development, and especially for embedded OS development, where recovery and debugging are particularly challenging. However, embedded platforms are highly event-based, and Rust's memory safety mechanisms largely presume threads. In our experience developing an operating system for embedded systems in Rust, we have found that Rust's ownership model prevents otherwise safe resource sharing common in the embedded domain, conflicts with the reality of hardware resources, and hinders using closures for programming asynchronously. We describe these experiences and how they relate to memory safety as well as illustrate our workarounds that preserve the safety guarantees to the largest extent possible. In addition, we draw from our experience to propose a new language extension to Rust that would enable it to provide better memory safety tools for event-driven platforms.",
+      "url": "https://openalex.org/W1998587679",
+      "_adapter": "openalex",
+      "authors": [
+        "Amit A. Levy",
+        "Michael Andersen",
+        "Bradford Campbell",
+        "David Culler",
+        "Prabal Dutta",
+        "Branden Ghena",
+        "Philip A. Levis",
+        "Pat Pannuto"
+      ],
+      "venue": "Workshop on Programming Languages and Operating Systems (PLOS)",
+      "publication_date": "2015",
+      "doi": "10.1145/2818302.2818306",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Rust",
+        "embedded operating systems",
+        "memory safety",
+        "ownership models",
+        "event-driven programming",
+        "asynchronous programming",
+        "closure",
+        "resource sharing",
+        "language extension",
+        "systems programming languages",
+        "Logic, programming, and type systems",
+        "Embedded Systems Design Techniques",
+        "Parallel Computing and Optimization Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A Pointer-Ownership Model for C Inspired by Rust",
+      "snippet": "Memory-safety bugs are a major source of vulnerabilities in C code. Much work has focused on spatial memory safety (e.g., buffer overflows), while temporal memory safety (e.g., use-after-free) has received less attention. One solution for achieving temporal memory safety is to apply an ownership model to an existing program and enforce it. In this paper, we describe the design and implementation of a new temporal memory safety model for C source code. Our design improves on CERT's Pointer Ownership Model with enhancements including use of a SAT solver to enforce constraint satisfaction, LLMs t",
+      "full_text": "Memory-safety bugs are a major source of vulnerabilities in C code. Much work has focused on spatial memory safety (e.g., buffer overflows), while temporal memory safety (e.g., use-after-free) has received less attention. One solution for achieving temporal memory safety is to apply an ownership model to an existing program and enforce it. In this paper, we describe the design and implementation of a new temporal memory safety model for C source code. Our design improves on CERT's Pointer Ownership Model with enhancements including use of a SAT solver to enforce constraint satisfaction, LLMs to complete a per-program model, and an improved mechanism to prevent use-after-free errors inspired by Rust's borrow checker and object lifetimes. Our implementation performed well on a large test suite of memory-safe and memory-unsafe code examples. We tested all 4,604 C code examples for the 5 CWEs associated with temporal memory safety (CWEs 401, 415, 416, 590, 761) from the Juliet C/C++ test suite. In our tests, all of the memory-unsafe examples were correctly recognized as unsafe, and 81% of the 2,302 memory-safe examples were correctly recognized as memory-safe.",
+      "url": "https://openalex.org/W7164339275",
+      "_adapter": "openalex",
+      "authors": [
+        "David Svoboda",
+        "William Klieber",
+        "Lori Flynn",
+        "Ruben Martins",
+        "Jeffrey Hoskinson"
+      ],
+      "venue": "ACM SIGPLAN/SIGBED Conference on Languages, Compilers, and Tools for Embedded Systems (LCTES)",
+      "publication_date": "2026",
+      "doi": "10.1145/3814943.3816182",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "use-after-free",
+        "C programming language",
+        "object lifetime",
+        "large language models",
+        "Logic, programming, and type systems",
+        "Security and Verification in Computing",
+        "Software Testing and Debugging Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Rusty: Effectively Detecting Multilingual Rust Memory Bugs with Interprocedural Static Analysis",
+      "snippet": "Rust has emerged as a highly promising systems programming language for security-critical applications, owing to its strong type system and ownership model, which effectively prevent memory safety issues. However, real-world Rust applications are often multilingual and must interact with external modules written in memory-unsafe languages (e.g., C/C++) through foreign function interface (FFI). These interactions require integrating disparate memory management mechanisms and typically bypass Rust’s compiler safety checks, making them highly error-prone. Consequently, this may introduce memory s",
+      "full_text": "Rust has emerged as a highly promising systems programming language for security-critical applications, owing to its strong type system and ownership model, which effectively prevent memory safety issues. However, real-world Rust applications are often multilingual and must interact with external modules written in memory-unsafe languages (e.g., C/C++) through foreign function interface (FFI). These interactions require integrating disparate memory management mechanisms and typically bypass Rust’s compiler safety checks, making them highly error-prone. Consequently, this may introduce memory safety issues, thereby compromising Rust’s memory safety guarantees. In this paper, we propose Rusty, a technique that enables cross-language static analysis to effectively detect memory safety bugs in multilingual Rust programs. Specifically, we first convert Rust and other languages into a unified intermediate representation to overcome language heterogeneity. Second, we employ value-flow analysis to perform program slicing, establishing a precise analysis scope. Building upon these foundations, we develop context-sensitive interprocedural abstract interpretation combined with points-to analysis to effectively identify memory safety bugs in multilingual interactions. We implemented a prototype of Rusty and conducted extensive experiments to evaluate its practical effectiveness and performance using both micro-benchmarks and real-world CWEs. The experimental results demonstrate that Rusty can effectively detect memory bugs in multilingual Rust programs while maintaining favorable detection efficiency and resource overhead.",
+      "url": "https://openalex.org/W7127172139",
+      "_adapter": "openalex",
+      "authors": [
+        "Ming Liu",
+        "Baojian Hua"
+      ],
+      "venue": "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+      "publication_date": "2025",
+      "doi": "10.1109/trustcom66490.2025.00091",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Rust",
+        "foreign function interface",
+        "abstract interpretation",
+        "points-to analysis",
+        "program slicing",
+        "value flow analysis",
+        "intermediate representation",
+        "CWE",
+        "Software Testing and Debugging Techniques",
+        "Logic, programming, and type systems",
+        "Security and Verification in Computing"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Kani: A Model Checker for Rust",
+      "snippet": "Rust's ownership type system prevents memory errors in safe code, but certain desirable properties remain orthogonal to compilation: the soundness of unsafe operations (e.g., raw pointer dereferences), functional correctness, and absence of runtime panics. We present Kani, an open-source model checker for Rust that pushes bounded model checking beyond bug-finding to provide correctness guarantees for these properties. Kani compiles proof harnesses from Rust's Mid-level Intermediate Representation (MIR) into CBMC's bit-precise verification engine, automatically checking a comprehensive set of s",
+      "full_text": "Rust's ownership type system prevents memory errors in safe code, but certain desirable properties remain orthogonal to compilation: the soundness of unsafe operations (e.g., raw pointer dereferences), functional correctness, and absence of runtime panics. We present Kani, an open-source model checker for Rust that pushes bounded model checking beyond bug-finding to provide correctness guarantees for these properties. Kani compiles proof harnesses from Rust's Mid-level Intermediate Representation (MIR) into CBMC's bit-precise verification engine, automatically checking a comprehensive set of safety properties with no user annotation. To extend verification from bounded to unbounded, Kani provides a specification language comprising function contracts, loop contracts, quantifiers, and function stubbing. We demonstrate feasibility through case studies on industrial Rust projects, where contracts upgraded verification from panic-freedom to functional correctness, uncovering six previously unknown bugs. Kani operates at scale in production CI, with over 16,000 harnesses verified per code change in the Rust standard library verification campaign.",
+      "url": "https://openalex.org/W7167214329",
+      "_adapter": "openalex",
+      "authors": [
+        "Rémi Delmas",
+        "Zyad Hassan",
+        "Qinheping Hu",
+        "Rahul Kumar",
+        "Felipe R. Monteiro",
+        "Thanh Nguyen",
+        "Adrián Palacios",
+        "Celina Val",
+        "Michael Tautschnig",
+        "Justus Adam",
+        "Daniel Schwartz‐Narbonne",
+        "Carolyn Zech"
+      ],
+      "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+      "publication_date": "2026",
+      "doi": "10.1145/3832783.3834499",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Kani",
+        "Rust",
+        "model checking",
+        "bounded model checking",
+        "CBMC",
+        "functional correctness",
+        "quantifiers",
+        "compiler verification",
+        "Formal Methods in Verification",
+        "Software Testing and Debugging Techniques",
+        "Logic, programming, and type systems"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Harnessing Memory Safety and Asynchronous Concurrency in Rust's Web Framework Ecosystem for High-Performance Web Applications",
+      "snippet": "Harnessing Memory Safety and Asynchronous Concurrency in Rust's Web Framework Ecosystem for High-Performance Web Applications",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/iccct63501.2025.11020107",
+      "_adapter": "crossref",
+      "authors": [
+        "Yuvaraaj G K",
+        "Dhakshayan Appar",
+        "Muthupandi G",
+        "S Pavithra"
+      ],
+      "venue": "2025 International Conference on Computing and Communication Technologies (ICCCT)",
+      "publication_date": "2025",
+      "doi": "10.1109/iccct63501.2025.11020107",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Video for Classifying Memory Bugs Using Bugs Framework Approach",
+      "snippet": "Video for Classifying Memory Bugs Using Bugs Framework Approach",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/compsac51774.2021.00159/video",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1109/compsac51774.2021.00159/video",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prevent, Detect, and Remove Bugs",
+      "snippet": "Prevent, Detect, and Remove Bugs",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/b18545-12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Intermediate C Programming",
+      "publication_date": "2015",
+      "doi": "10.1201/b18545-12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An approach for modularly verifying the core of Rust's atomic reference counting algorithm against the (Y)C20 memory consistency model.",
+      "snippet": "An approach for modularly verifying the core of Rust's atomic reference counting algorithm against the (Y)C20 memory consistency model.",
+      "full_text": null,
+      "url": "https://doi.org/10.5381/jot.2026.25.1.a3",
+      "_adapter": "crossref",
+      "authors": [
+        "Bart Jacobs",
+        "Justus Fasse"
+      ],
+      "venue": "The Journal of Object Technology",
+      "publication_date": "2026",
+      "doi": "10.5381/jot.2026.25.1.a3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reproducing shared-memory concurrency bugs for bug diagnostics",
+      "snippet": "Reproducing shared-memory concurrency bugs for bug diagnostics",
+      "full_text": null,
+      "url": "https://doi.org/10.14711/thesis-b1590236",
+      "_adapter": "crossref",
+      "authors": [
+        "Jinguo Zhou"
+      ],
+      "venue": null,
+      "publication_date": "2016",
+      "doi": "10.14711/thesis-b1590236",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Changes to bugs in the gut could prevent food allergies",
+      "snippet": "Changes to bugs in the gut could prevent food allergies",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.rnnt44546",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.rnnt44546",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bugaroo: Exposing Memory Model Bugs in Many-Core Systems",
+      "snippet": "Bugaroo: Exposing Memory Model Bugs in Many-Core Systems",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/issre.2018.00028",
+      "_adapter": "crossref",
+      "authors": [
+        "Mohammad Majharul Islam",
+        "Abdullah Muzahid"
+      ],
+      "venue": "2018 IEEE 29th International Symposium on Software Reliability Engineering (ISSRE)",
+      "publication_date": "2018",
+      "doi": "10.1109/issre.2018.00028",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Memory-Safety Challenge Considered Solved? An In-Depth Study with All Rust CVEs",
+      "snippet": "Rust is an emerging programing language that aims at preventing memory-safety bugs without sacrificing much efficiency. The claimed property is very attractive to developers, and many projects start using the language. However, can Rust achieve the memory-safety promise? This paper studies the question by surveying 186 real-world bug reports collected from several origins which contain all existing Rust CVEs (common vulnerability and exposures) of memory-safety issues by 2020-12-31. We manually analyze each bug and extract their culprit patterns. Our analysis result shows that Rust can keep it",
+      "full_text": "Rust is an emerging programing language that aims at preventing memory-safety bugs without sacrificing much efficiency. The claimed property is very attractive to developers, and many projects start using the language. However, can Rust achieve the memory-safety promise? This paper studies the question by surveying 186 real-world bug reports collected from several origins which contain all existing Rust CVEs (common vulnerability and exposures) of memory-safety issues by 2020-12-31. We manually analyze each bug and extract their culprit patterns. Our analysis result shows that Rust can keep its promise that all memory-safety bugs require unsafe code, and many memory-safety bugs in our dataset are mild soundness issues that only leave a possibility to write memory-safety bugs without unsafe code. Furthermore, we summarize three typical categories of memory-safety bugs, including automatic memory reclaim, unsound function, and unsound generic or trait. While automatic memory claim bugs are related to the side effect of Rust newly-adopted ownership-based resource management scheme, unsound function reveals the essential challenge of Rust development for avoiding unsound code, and unsound generic or trait intensifies the risk of introducing unsoundness. Based on these findings, we propose two promising directions towards improving the security of Rust development, including several best practices of using specific APIs and methods to detect particular bugs involving unsafe code. Our work intends to raise more discussions regarding the memory-safety issues of Rust and facilitate the maturity of the language.",
+      "url": "https://arxiv.org/abs/2003.03296v6",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hui Xu",
+        "Zhuangbin Chen",
+        "Mingshen Sun",
+        "Yangfan Zhou",
+        "Michael Lyu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.03296v6",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Empirical Study of Rust-Specific Bugs in the rustc Compiler",
+      "snippet": "Rust is gaining popularity for its well-known memory safety guarantees and high performance, distinguishing it from C/C++ and JVM-based languages. Its compiler, rustc, enforces these guarantees through specialized mechanisms such as trait solving, borrow checking, and specific optimizations. However, Rust's unique language mechanisms introduce complexity to its compiler, leading to Rust-specific compiler bugs that are less common in traditional compilers. With Rust's increasing adoption in safety-critical domains, understanding these language mechanisms and their impact on compiler bugs is ess",
+      "full_text": "Rust is gaining popularity for its well-known memory safety guarantees and high performance, distinguishing it from C/C++ and JVM-based languages. Its compiler, rustc, enforces these guarantees through specialized mechanisms such as trait solving, borrow checking, and specific optimizations. However, Rust's unique language mechanisms introduce complexity to its compiler, leading to Rust-specific compiler bugs that are less common in traditional compilers. With Rust's increasing adoption in safety-critical domains, understanding these language mechanisms and their impact on compiler bugs is essential for improving the reliability of both rustc and Rust programs. Yet, we still lack a large-scale, detailed, and in-depth study of Rust-specific bugs in rustc. To bridge this gap, this work conducts a comprehensive and systematic study of Rust-specific bugs in rustc, with a particular focus on the components that support its unique language features. Our analysis examines issues and fixes reported between 2022 and 2024, with a manual review of 301 valid issues. We categorize these bugs based on their causes, symptoms, affected compilation stages, and test case characteristics. Additionally, we evaluate existing rustc testing tools to assess their effectiveness and limitations. Our key findings include: (1) rustc bugs primarily arise from Rust's type system and lifetime model, with frequent errors in the High-Level Intermediate Representation (HIR) and Mid-Level Intermediate Representation (MIR) modules due to complex checkers and optimizations; (2) bug-revealing test cases often involve unstable features, advanced trait usages, lifetime annotations, standard APIs, and specific optimization levels; (3) while both valid and invalid programs can trigger bugs, existing testing tools struggle to detect non-crash errors, underscoring the need for further advancements in rustc testing.",
+      "url": "https://arxiv.org/abs/2503.23985v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zixi Liu",
+        "Yang Feng",
+        "Yunbo Ni",
+        "Shaohua Li",
+        "Xizhe Yin",
+        "Qingkai Shi",
+        "Baowen Xu",
+        "Zhendong Su"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-03-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2503.23985v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
       "label_source": "model"
     }
   ],
@@ -647,5 +1130,41 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 660.9,
+      "crossref": 2693.5,
+      "arxiv": 922.8
+    }
+  },
+  "topic": {
+    "query": "Rust's ownership model prevent memory safety bugs",
+    "keyword_query": "Rust's ownership model prevent memory safety bugs",
+    "subject": [
+      "Rust's",
+      "ownership",
+      "model",
+      "prevent",
+      "memory",
+      "safety",
+      "bugs"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:08Z"
   }
 }

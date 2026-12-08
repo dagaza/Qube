@@ -29,6 +29,11 @@
       "openalex": "Proof of the maximum number of moves needed to solve the Rubik's cube",
       "crossref": "Proof of the maximum number of moves needed to solve the Rubik's cube",
       "arxiv": "Proof of the maximum number of moves needed to solve the Rubik's cube"
+    },
+    "topic": {
+      "openalex": "smallest number moves solve scrambled Rubik's cube proof rely",
+      "crossref": "smallest number moves solve scrambled Rubik's cube proof rely",
+      "arxiv": "smallest number moves solve scrambled Rubik's cube proof rely"
     }
   },
   "routes": {
@@ -65,6 +70,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -77,6 +99,11 @@
       "openalex": 666.1,
       "crossref": 10431.3,
       "arxiv": 1080.4
+    },
+    "topic": {
+      "openalex": 706.9,
+      "crossref": 2868.0,
+      "arxiv": 629.3
     }
   },
   "gold_route_discipline": "general_science",
@@ -504,6 +531,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -588,6 +620,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -617,6 +654,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "crossref",
+          "rank": 1
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 1
         }
@@ -651,6 +693,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -681,6 +728,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 5
         }
@@ -743,6 +795,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -768,6 +825,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -806,6 +868,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -832,6 +899,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -870,6 +942,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -932,6 +1009,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -966,6 +1048,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -988,6 +1075,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 4
         }
@@ -1014,6 +1106,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -1036,6 +1133,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 7
         }
@@ -1280,7 +1382,366 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Solving Large Rubik's Cubes within a Factor of $2.37+o(1)$ of Optimal",
+      "snippet": "We design optimized algorithms to solve the $n \\times n \\times n$ Rubik's Cube within $30.5 n^2 / \\lg n + o(n^2 / \\lg n)$ moves. This upper bound is asymptotically within a factor of $2.37$ of the known lower bound, which applies to almost all instances. The constant $30.5$ is also the first explicit constant factor for the known upper bound of $O(n^2 / \\lg n)$, where the implicit constant of the previous algorithm was $1.01 \\cdot 10^{40}$ (ten duodecillion). Thus we improve the upper-bound constant by a factor of more than $3.30 \\cdot 10^{38}$ (330 undecillion). Our algorithm runs in time lin",
+      "full_text": "We design optimized algorithms to solve the $n \\times n \\times n$ Rubik's Cube within $30.5 n^2 / \\lg n + o(n^2 / \\lg n)$ moves. This upper bound is asymptotically within a factor of $2.37$ of the known lower bound, which applies to almost all instances. The constant $30.5$ is also the first explicit constant factor for the known upper bound of $O(n^2 / \\lg n)$, where the implicit constant of the previous algorithm was $1.01 \\cdot 10^{40}$ (ten duodecillion). Thus we improve the upper-bound constant by a factor of more than $3.30 \\cdot 10^{38}$ (330 undecillion). Our algorithm runs in time linear in the input size $N = Θ(n^2)$, and uses $O(\\sqrt{N} \\lg N)$ extra space (beyond the state of the cube). Our implementation is the first practical cube solver to generate solutions of length $O(n^2/\\lg n)$. Our latest solver outperforms existing solvers for $n$ as small as $840$.",
+      "url": "https://openalex.org/W7225743184",
+      "_adapter": "openalex",
+      "authors": [
+        "Jeremy Mrzyglocki",
+        "Tomas G. Rokicki",
+        "Maxine Perroni-Scharf",
+        "Erik D. Demaine"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026",
+      "doi": "10.48550/arxiv.2611.11018",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "asymptotic upper bounds",
+        "lower bounds",
+        "constant factors",
+        "linear-time algorithms",
+        "Complexity and Algorithms in Graphs",
+        "Algorithms and Data Compression",
+        "Advanced Combinatorial Mathematics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Move-count means with cancellation and word selection problems in Rubik's Cube solution approaches",
+      "snippet": "Move-count means with cancellation and word selection problems in Rubik's Cube solution approaches",
+      "full_text": null,
+      "url": "https://openalex.org/W2527161478",
+      "_adapter": "openalex",
+      "authors": [
+        "Joseph S. Miller"
+      ],
+      "venue": "OhioLink ETD Center (Ohio Library and Information Network)",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Rubik's Cube",
+        "word choice",
+        "move sequences",
+        "search heuristics",
+        "Artificial Intelligence in Games",
+        "AI-based Problem Solving and Planning",
+        "Constraint Satisfaction and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Information-Theoretic Lower Bounds and Constructive Upper Bounds for God's Number of the n x n x n Rubik's Cube under the Outer Block Turn Metric",
+      "snippet": "I establish a two-sided asymptotic framework of order n^2 / ln(n) for God's Number of the n × n × n Rubik's Cube under the Outer Block Turn Metric (OBTM). Key contributions: Lower Bound: We derive the exact canonical-word generating function from nested outer-block coordinates, compute its dominant positive pole, and verify a closed-form six-constant threshold formula to 100 decimal digits for every integer 2 ≤ n ≤ 100 (yielding leading constant c_lower ≈ 8.92910). Upper Bound: We prove the exact two-move OBTM cost of inner slice turns (including the central slice of odd cubes) and synthesize ",
+      "full_text": "I establish a two-sided asymptotic framework of order n^2 / ln(n) for God's Number of the n × n × n Rubik's Cube under the Outer Block Turn Metric (OBTM). Key contributions: Lower Bound: We derive the exact canonical-word generating function from nested outer-block coordinates, compute its dominant positive pole, and verify a closed-form six-constant threshold formula to 100 decimal digits for every integer 2 ≤ n ≤ 100 (yielding leading constant c_lower ≈ 8.92910). Upper Bound: We prove the exact two-move OBTM cost of inner slice turns (including the central slice of odd cubes) and synthesize all-parity finite polynomial bounds alongside recent 2026 permutation-network constructions (yielding leading constant c_upper = 61 ln(2) ≈ 42.28198).",
+      "url": "https://openalex.org/W7243858733",
+      "_adapter": "openalex",
+      "authors": [
+        "Trong Nhan Nguyen"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.24863906",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Advanced Combinatorial Mathematics",
+        "Finite Group Theory Research",
+        "Complexity and Algorithms in Graphs"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Enhanced PVD Steganography with Dynamic Programming and Scrambling for Robust Security",
+      "snippet": "Pixel Value Differencing (PVD) is one of the most widely used steganographic techniques, which relies on the differences in pixel intensities between adjacent pixels to conceal secret data. By altering these differences, PVD enables efficient data hiding, minimising significant image-quality degradation from slight, often unnoticeable alterations in pixel values to the human eye. However, classical PVD struggles to achieve an optimal balance between capacity and visual invisibility. This work introduces an enhanced PVD-based steganography system that incorporates a dynamic programming approach",
+      "full_text": "Pixel Value Differencing (PVD) is one of the most widely used steganographic techniques, which relies on the differences in pixel intensities between adjacent pixels to conceal secret data. By altering these differences, PVD enables efficient data hiding, minimising significant image-quality degradation from slight, often unnoticeable alterations in pixel values to the human eye. However, classical PVD struggles to achieve an optimal balance between capacity and visual invisibility. This work introduces an enhanced PVD-based steganography system that incorporates a dynamic programming approach to optimise the embedding process. By dynamically selecting pairs of pixels and allocating data optimally, it improves the trade-off between image distortion and embedding capacity. Additionally, an extra layer of security is implemented using a Rubik’s Cube scrambling algorithm that rearranges the pixels in the stego image. This hybridisation of PVD optimisation with scrambling ensures that even when a stego image is successfully obtained, extracting the hidden data becomes significantly more challenging. Our approach demonstrates superior image quality and robustness against steganalysis, providing a secure and efficient method for covert communication.",
+      "url": "https://openalex.org/W4416160644",
+      "_adapter": "openalex",
+      "authors": [
+        "Lekshmi Kalinathan",
+        "Devi K",
+        "Benila S",
+        "Vasudev Arun Ganesh",
+        "Santhosh Krishna R",
+        "Anudeep Lam"
+      ],
+      "venue": "FMDB transactions on sustainable computer letters.",
+      "publication_date": "2025",
+      "doi": "10.69888/ftscl.2025.000422",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "pixel value differencing",
+        "image steganography",
+        "dynamic programming",
+        "pixel scrambling",
+        "embedding capacity",
+        "image distortion",
+        "steganalysis robustness",
+        "covert communication",
+        "information hiding",
+        "Advanced Steganography and Watermarking Techniques",
+        "Chaos-based Image/Signal Encryption",
+        "Digital Media Forensic Detection"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flow of Reasoning: Training LLMs for Divergent Reasoning with Minimal Examples",
+      "snippet": "The ability to generate diverse solutions to a given problem is a hallmark of human creativity. This divergent reasoning is also crucial for machines, enhancing their robustness and enabling them to assist humans in many applications such as scientific discovery. However, existing approaches to multi-step reasoning with large language models (LLMs) have mostly focused only on reasoning accuracy, without further discovering more diverse valid solutions. For example, supervised fine-tuning improves reasoning quality but requires vast labeled data, while reward-maximizing reinforcement learning f",
+      "full_text": "The ability to generate diverse solutions to a given problem is a hallmark of human creativity. This divergent reasoning is also crucial for machines, enhancing their robustness and enabling them to assist humans in many applications such as scientific discovery. However, existing approaches to multi-step reasoning with large language models (LLMs) have mostly focused only on reasoning accuracy, without further discovering more diverse valid solutions. For example, supervised fine-tuning improves reasoning quality but requires vast labeled data, while reward-maximizing reinforcement learning finds top-reward solutions while neglecting the solution diversity. To fill this gap, we propose Flow of Reasoning (FoR), an efficient diversity-seeking LLM finetuning method aimed at improving reasoning quality and diversity with minimal data. FoR formulates multi-step LLM reasoning as a Markovian flow on a DAG-structured reasoning graph. This formulation allows us to incorporate and adapt principled GFlowNet approaches, for finetuning LLMs to sample divergent paths with probabilities proportional to the (unnormalized) reward of target problems. Extensive experiments show that, with limited training examples (e.g., 15 examples), FoR enables the discovery of diverse, creative, high-quality solutions, greatly outperforming a wide range of existing inference and training methods across six challenging reasoning tasks, including BlocksWorld (embodied reasoning), Game24 (math puzzle solving), Rubik's Cube (spatial reasoning), 1D-ARC (abstraction reasoning), GSM8k (math reasoning), and ProntoQA (logical reasoning). Code is available at https://github.com/Yu-Fangxu/FoR.",
+      "url": "https://openalex.org/W4399555037",
+      "_adapter": "openalex",
+      "authors": [
+        "Fangxu Yu",
+        "Lai Jiang",
+        "Haoqiang Kang",
+        "Shibo Hao",
+        "Lianhui Qin"
+      ],
+      "venue": "International Conference on Machine Learning",
+      "publication_date": "2025",
+      "doi": "10.48550/arxiv.2406.05673",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solution diversity",
+        "large language models",
+        "limited training data",
+        "generative flow networks",
+        "multi-step reasoning",
+        "creative problem solving",
+        "Blocksworld",
+        "Rubik's Cube",
+        "GSM8K",
+        "Topic Modeling",
+        "AI-based Problem Solving and Planning",
+        "Logic, Reasoning, and Knowledge"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fast and Precise: Adjusting Planning Horizon with Adaptive Subgoal Search",
+      "snippet": "Complex reasoning problems contain states that vary in the computational cost required to determine a good action plan. Taking advantage of this property, we propose Adaptive Subgoal Search (AdaSubS), a search method that adaptively adjusts the planning horizon. To this end, AdaSubS generates diverse sets of subgoals at different distances. A verification mechanism is employed to filter out unreachable subgoals swiftly, allowing to focus on feasible further subgoals. In this way, AdaSubS benefits from the efficiency of planning with longer subgoals and the fine control with the shorter ones, a",
+      "full_text": "Complex reasoning problems contain states that vary in the computational cost required to determine a good action plan. Taking advantage of this property, we propose Adaptive Subgoal Search (AdaSubS), a search method that adaptively adjusts the planning horizon. To this end, AdaSubS generates diverse sets of subgoals at different distances. A verification mechanism is employed to filter out unreachable subgoals swiftly, allowing to focus on feasible further subgoals. In this way, AdaSubS benefits from the efficiency of planning with longer subgoals and the fine control with the shorter ones, and thus scales well to difficult planning problems. We show that AdaSubS significantly surpasses hierarchical planning algorithms on three complex reasoning tasks: Sokoban, the Rubik's Cube, and inequality proving benchmark INT.",
+      "url": "https://openalex.org/W4281989960",
+      "_adapter": "openalex",
+      "authors": [
+        "Michał Zawalski",
+        "Michał Tyrolski",
+        "Konrad Czechowski",
+        "Tomasz Odrzygóźdź",
+        "Damian Stachura",
+        "Piotr Piękos",
+        "Yuhuai Wu",
+        "Łukasz Kuciński",
+        "Piotr Miłoś"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022",
+      "doi": "10.48550/arxiv.2206.00702",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "subgoal generation",
+        "hierarchical planning",
+        "state space search",
+        "Sokoban",
+        "Rubik's Cube",
+        "reasoning tasks",
+        "AI-based Problem Solving and Planning",
+        "Artificial Intelligence in Games",
+        "Constraint Satisfaction and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Policy-Guided Heuristic Search with Guarantees",
+      "snippet": "The use of a policy and a heuristic function for guiding search can be quite effective in adversarial problems, as demonstrated by AlphaGo and its successors, which are based on the PUCT search algorithm. While PUCT can also be used to solve single-agent deterministic problems, it lacks guarantees on its search effort and it can be computationally inefficient in practice. Combining the A* algorithm with a learned heuristic function tends to work better in these domains, but A* and its variants do not use a policy. Moreover, the purpose of using A* is to find solutions of minimum cost, while we",
+      "full_text": "The use of a policy and a heuristic function for guiding search can be quite effective in adversarial problems, as demonstrated by AlphaGo and its successors, which are based on the PUCT search algorithm. While PUCT can also be used to solve single-agent deterministic problems, it lacks guarantees on its search effort and it can be computationally inefficient in practice. Combining the A* algorithm with a learned heuristic function tends to work better in these domains, but A* and its variants do not use a policy. Moreover, the purpose of using A* is to find solutions of minimum cost, while we seek instead to minimize the search loss (e.g., the number of search steps). LevinTS is guided by a policy and provides guarantees on the number of search steps that relate to the quality of the policy, but it does not make use of a heuristic function. In this work we introduce Policy-guided Heuristic Search (PHS), a novel search algorithm that uses both a heuristic function and a policy and has theoretical guarantees on the search loss that relates to both the quality of the heuristic and of the policy. We show empirically on the sliding-tile puzzle, Sokoban, and a puzzle from the commercial game `The Witness' that PHS enables the rapid learning of both a policy and a heuristic function and compares favorably with A*, Weighted A*, Greedy Best-First Search, LevinTS, and PUCT in terms of number of problems solved and search time in all three domains tested.",
+      "url": "https://openalex.org/W3136757919",
+      "_adapter": "openalex",
+      "authors": [
+        "Laurent Orseau",
+        "Levi H. S. Lelis"
+      ],
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "publication_date": "2021",
+      "doi": "10.1609/aaai.v35i14.17469",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "A* algorithm",
+        "policy learning",
+        "sliding tile puzzle",
+        "Sokoban",
+        "weighted A*",
+        "greedy best-first search",
+        "Artificial Intelligence in Games",
+        "AI-based Problem Solving and Planning",
+        "Reinforcement Learning in Robotics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Front-To-End Bidirectional Heuristic Search",
+      "snippet": "Bidirectional heuristic search is a well-known technique for solving pathfinding problems. The goal in a pathfinding problem is to find paths---often of lowest cost---between nodes in a graph. Many real-world problems, such as finding the quickest route between two points in a map or measuring the similarity of DNA sequences, can be modeled as pathfinding problems. Bidirectional brute-force search does simultaneous brute-force searches forward from the initial state and backward from the goal states, finding solutions when both intersect. The idea of adding a heuristic to guide search is an ol",
+      "full_text": "Bidirectional heuristic search is a well-known technique for solving pathfinding problems. The goal in a pathfinding problem is to find paths---often of lowest cost---between nodes in a graph. Many real-world problems, such as finding the quickest route between two points in a map or measuring the similarity of DNA sequences, can be modeled as pathfinding problems. Bidirectional brute-force search does simultaneous brute-force searches forward from the initial state and backward from the goal states, finding solutions when both intersect. The idea of adding a heuristic to guide search is an old one, but has not seen widespread use and is generally believed to be ineffective.I present an intuitive explanation for the ineffectiveness of front-to-end bidirectional heuristic search. Previous work has examined this topic, but mine is the first comprehensive explanation for why most front-to-end bidirectional heuristic search algorithms will usually be outperformed by either unidirectional heuristic or bidirectional brute-force searches. However, I also provide a graph wherein bidirectional heuristic search does outperform both other approaches, as well as real-world problem instances from the road navigation domain. These demonstrate that there can be no general, formal proof of the technique's ineffectiveness.I tested my theory in a large number of popular search domains, confirming its predictions. One of my experiments demonstrates that a commonly-repeated explanation for the ineffectiveness of bidirectional heuristic search---that it spends most of its time proving solution optimality---is in fact wrong, and that with a strong heuristic a bidirectional heuristic search tends to find optimal solutions very late in a search. Finally, I introduce state-of-the-art solvers for the four-peg Towers of Hanoi with arbitrary initial and goal states, and peg solitaire, using disk-based, bidirectional algorithms. The Towers of Hanoi solver is a bidirectional brute-force solver which, as my theory predicts, outperforms a unidirectional heuristic solver. The peg solitaire solver is a bidirectional heuristic algorithm with novel heuristics. While my theory demonstrates that bidirectional heuristic search is generally ineffective, the peg solitaire domain demonstrates several caveats to my theory that this algorithm takes advantage of.",
+      "url": "https://openalex.org/W1038152302",
+      "_adapter": "openalex",
+      "authors": [
+        "Joseph Barker"
+      ],
+      "venue": "eScholarship (California Digital Library)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "path finding",
+        "search heuristics",
+        "road navigation",
+        "Tower of Hanoi",
+        "peg solitaire",
+        "solution optimality",
+        "AI-based Problem Solving and Planning",
+        "Artificial Intelligence in Games",
+        "Robotic Path Planning Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Solving infinitary Rubik's cubes",
+      "snippet": "We develop infinitary analogues of the $N\\times N\\times N$ Rubik's cube. We'll be pushed to consider the possibility of transfinitely many twists and the foremost question we shall study is whether or not all infinite scrambles are solvable, in principle, and in how many twists. As is typical of infinitary generalizations of everyday games and puzzles, several alternative definitions are reasonable, including in particular the edged and edgeless cubes, which bear surprising theoretical differences, not analogous to the finite case. We show that for the edged cube of cardinality $\\aleph_α$, all",
+      "full_text": "We develop infinitary analogues of the $N\\times N\\times N$ Rubik's cube. We'll be pushed to consider the possibility of transfinitely many twists and the foremost question we shall study is whether or not all infinite scrambles are solvable, in principle, and in how many twists. As is typical of infinitary generalizations of everyday games and puzzles, several alternative definitions are reasonable, including in particular the edged and edgeless cubes, which bear surprising theoretical differences, not analogous to the finite case. We show that for the edged cube of cardinality $\\aleph_α$, all convergent (in a suitable sense) scrambles are in fact solvable in principle in fewer than $ω_{α+1}$ many moves. For the countable edgeless variation, we prove by entirely different methods that all convergent scrambles are solvable in a mere $ω^2$ many moves and this solution does not require knowledge of how the scrambled configuration was obtained. Finally, we explore the space of all legal configurations of the countable edgeless cube connected to the solved configuration by accessibility. We invite several open questions, including the solvability in principle of edgeless cubes of uncountable cardinality.",
+      "url": "https://arxiv.org/abs/2502.01650v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jack Edward Tisdell"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.01650v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:17:29+0100"
+  "routes_added_at": "2026-12-07T15:17:29+0100",
+  "topic": {
+    "query": "smallest number moves solve scrambled Rubik's cube proof rely",
+    "keyword_query": "smallest number moves solve scrambled Rubik's cube proof rely",
+    "subject": [
+      "smallest",
+      "number",
+      "scrambled",
+      "Rubik's",
+      "cube"
+    ],
+    "facet": [
+      "moves",
+      "solve",
+      "proof",
+      "rely"
+    ],
+    "captured_at": "2026-12-08T06:41:32Z"
+  }
 }

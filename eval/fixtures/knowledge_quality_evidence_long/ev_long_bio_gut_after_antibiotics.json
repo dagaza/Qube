@@ -44,6 +44,16 @@
       "europe_pmc": "Gut microbiome recovery after antibiotics and the effect of probiotics",
       "crossref": "Gut microbiome recovery after antibiotics and the effect of probiotics",
       "arxiv": "Gut microbiome recovery after antibiotics and the effect of probiotics"
+    },
+    "topic": {
+      "openalex": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "crossref": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "arxiv": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "pubmed": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "biorxiv": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "uniprot": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "pdb": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+      "europe_pmc": "finishes long course antibiotics gut bacteria recover probiotics speed recovery"
     }
   },
   "routes": {
@@ -89,6 +99,26 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -111,6 +141,16 @@
       "europe_pmc": 29171.4,
       "crossref": 6995.0,
       "arxiv": 882.6
+    },
+    "topic": {
+      "openalex": 793.2,
+      "crossref": 2075.6,
+      "arxiv": 637.7,
+      "pubmed": 318.8,
+      "biorxiv": 39854.7,
+      "uniprot": 653.3,
+      "pdb": 543.6,
+      "europe_pmc": 24852.1
     }
   },
   "gold_route_discipline": "biology",
@@ -154,6 +194,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2059,6 +2104,11 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -2351,6 +2401,11 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -2473,7 +2528,763 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Functional Dynamics of the Gut Microbiome in Elderly People during Probiotic Consumption",
+      "snippet": "UNLABELLED: A mechanistic understanding of the purported health benefits conferred by consumption of probiotic bacteria has been limited by our knowledge of the resident gut microbiota and its interaction with the host. Here, we detail the impact of a single-organism probiotic, Lactobacillus rhamnosus GG ATCC 53103 (LGG), on the structure and functional dynamics (gene expression) of the gut microbiota in a study of 12 healthy individuals, 65 to 80 years old. The analysis revealed that while the overall community composition was stable as assessed by 16S rRNA profiling, the transcriptional resp",
+      "full_text": "UNLABELLED: A mechanistic understanding of the purported health benefits conferred by consumption of probiotic bacteria has been limited by our knowledge of the resident gut microbiota and its interaction with the host. Here, we detail the impact of a single-organism probiotic, Lactobacillus rhamnosus GG ATCC 53103 (LGG), on the structure and functional dynamics (gene expression) of the gut microbiota in a study of 12 healthy individuals, 65 to 80 years old. The analysis revealed that while the overall community composition was stable as assessed by 16S rRNA profiling, the transcriptional response of the gut microbiota was modulated by probiotic treatment. Comparison of transcriptional profiles based on taxonomic composition yielded three distinct transcriptome groups that displayed considerable differences in functional dynamics. The transcriptional profile of LGG in vivo was remarkably concordant across study subjects despite the considerable interindividual nature of the gut microbiota. However, we identified genes involved in flagellar motility, chemotaxis, and adhesion from Bifidobacterium and the dominant butyrate producers Roseburia and Eubacterium whose expression was increased during probiotic consumption, suggesting that LGG may promote interactions between key constituents of the microbiota and the host epithelium. These results provide evidence for the discrete functional effects imparted by a specific single-organism probiotic and challenge the prevailing notion that probiotics substantially modify the resident microbiota within nondiseased individuals in an appreciable fashion. IMPORTANCE: Probiotic bacteria have been used for over a century to promote digestive health. Many individuals report that probiotics alleviate a number of digestive issues, yet little evidence links how probiotic microbes influence human health. Here, we show how the resident microbes that inhabit the healthy human gut respond to a probiotic. The well-studied probiotic Lactobacillus rhamnosus GG ATCC 53103 (LGG) was administered in a clinical trial, and a suite of measurements of the resident microbes were taken to evaluate potential changes over the course of probiotic consumption. We found that LGG transiently enriches for functions to potentially promote anti-inflammatory pathways in the resident microbes.",
+      "url": "https://openalex.org/W2156573030",
+      "_adapter": "openalex",
+      "authors": [
+        "Emiley A. Eloe‐Fadrosh",
+        "Arthur Brady",
+        "Jonathan Crabtree",
+        "Elliott Franco Drábek",
+        "Bing Ma",
+        "Anup Mahurkar",
+        "Jacques Ravel",
+        "Miriam R. Haverkamp",
+        "Anne‐Maria Fiorino",
+        "Christine A. Botelho",
+        "Irina Andreyeva",
+        "Patricia L. Hibberd",
+        "Claire M. Fraser"
+      ],
+      "venue": "mBio",
+      "publication_date": "2015",
+      "doi": "10.1128/mbio.00231-15",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "probiotics",
+        "Lactobacillus rhamnosus GG",
+        "gut microbiota",
+        "older adults",
+        "Bifidobacterium",
+        "Roseburia",
+        "Eubacterium",
+        "flagellar motility",
+        "chemotaxis",
+        "adhesion",
+        "host-microbe interactions",
+        "anti-inflammatory pathways",
+        "interindividual variability",
+        "16S rRNA gene profiling",
+        "Probiotics and Fermented Foods",
+        "Gut microbiota and health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microbiota restoration reduces antibiotic-resistant bacteria gut colonization in patients with recurrent Clostridioides difficile infection from the open-label PUNCH CD study",
+      "snippet": "BACKGROUND: Once antibiotic-resistant bacteria become established within the gut microbiota, they can cause infections in the host and be transmitted to other people and the environment. Currently, there are no effective modalities for decreasing or preventing colonization by antibiotic-resistant bacteria. Intestinal microbiota restoration can prevent Clostridioides difficile infection (CDI) recurrences. Another potential application of microbiota restoration is suppression of non-C. difficile multidrug-resistant bacteria and overall decrease in the abundance of antibiotic resistance genes (th",
+      "full_text": "BACKGROUND: Once antibiotic-resistant bacteria become established within the gut microbiota, they can cause infections in the host and be transmitted to other people and the environment. Currently, there are no effective modalities for decreasing or preventing colonization by antibiotic-resistant bacteria. Intestinal microbiota restoration can prevent Clostridioides difficile infection (CDI) recurrences. Another potential application of microbiota restoration is suppression of non-C. difficile multidrug-resistant bacteria and overall decrease in the abundance of antibiotic resistance genes (the resistome) within the gut microbiota. This study characterizes the effects of RBX2660, a microbiota-based investigational therapeutic, on the composition and abundance of the gut microbiota and resistome, as well as multidrug-resistant organism carriage, after delivery to patients suffering from recurrent CDI. METHODS: An open-label, multi-center clinical trial in 11 centers in the USA for the safety and efficacy of RBX2660 on recurrent CDI was conducted. Fecal specimens from 29 of these subjects with recurrent CDI who received either one (N = 16) or two doses of RBX2660 (N = 13) were analyzed secondarily. Stool samples were collected prior to and at intervals up to 6 months post-therapy and analyzed in three ways: (1) 16S rRNA gene sequencing for microbiota taxonomic composition, (2) whole metagenome shotgun sequencing for functional pathways and antibiotic resistome content, and (3) selective and differential bacterial culturing followed by isolate genome sequencing to longitudinally track multidrug-resistant organisms. RESULTS: Successful prevention of CDI recurrence with RBX2660 correlated with taxonomic convergence of patient microbiota to the donor microbiota as measured by weighted UniFrac distance. RBX2660 dramatically reduced the abundance of antibiotic-resistant Enterobacteriaceae in the 2 months after administration. Fecal antibiotic resistance gene carriage decreased in direct relationship to the degree to which donor microbiota engrafted. CONCLUSIONS: Microbiota-based therapeutics reduce resistance gene abundance and resistant organisms in the recipient gut microbiome. This approach could potentially reduce the risk of infections caused by resistant organisms within the patient and the transfer of resistance genes or pathogens to others. TRIAL REGISTRATION: ClinicalTrials.gov, NCT01925417 ; registered on August 19, 2013.",
+      "url": "https://openalex.org/W3131153990",
+      "_adapter": "openalex",
+      "authors": [
+        "Amy Elizabeth Langdon",
+        "Drew J. Schwartz",
+        "Christopher Bulow",
+        "Xiaoqing Sun",
+        "Tiffany Hink",
+        "Kimberly A. Reske",
+        "Courtney R. Jones",
+        "Carey‐Ann D. Burnham",
+        "Erik R. Dubberke",
+        "Gautam Dantas"
+      ],
+      "venue": "Genome Medicine",
+      "publication_date": "2021",
+      "doi": "10.1186/s13073-021-00843-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "recurrent Clostridium difficile infection",
+        "microbiota restoration",
+        "RBX2660",
+        "fecal microbiota transplantation",
+        "antibiotic-resistant bacteria",
+        "antibiotic resistance genes",
+        "resistome",
+        "multidrug-resistant Enterobacteriaceae",
+        "gut microbiota composition",
+        "microbiota-based therapy",
+        "Clostridium difficile and Clostridium perfringens research",
+        "Gut microbiota and health",
+        "Antibiotic Resistance in Bacteria"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Probiotic potency of butyrate-producing bacteria for modulating the microbiome and epithelial barrier in inflammatory bowel disease",
+      "snippet": "Inflammatory bowel diseases (IBD) are characterized by a severe chronic, relapsing intestinal inflammation. An imbalance in structural and functional properties of the gut microbiota that can disrupt host-microbe homeostasis – defined as microbial dysbiosis – is associated with the etiology of IBD. Modulation of the dysbiosed gut microbiota in IBD is gaining more attention as a novel strategy to control the disease and to support current therapy. Butyrate-producing bacteria are considered as the future probiotics for IBD because butyrate has anti-inflammatory functions and has the capacity to ",
+      "full_text": "Inflammatory bowel diseases (IBD) are characterized by a severe chronic, relapsing intestinal inflammation. An imbalance in structural and functional properties of the gut microbiota that can disrupt host-microbe homeostasis – defined as microbial dysbiosis – is associated with the etiology of IBD. Modulation of the dysbiosed gut microbiota in IBD is gaining more attention as a novel strategy to control the disease and to support current therapy. Butyrate-producing bacteria are considered as the future probiotics for IBD because butyrate has anti-inflammatory functions and has the capacity to strengthen the intestinal barrier. Before setting up clinical trials in humans with these novel probiotic candidates, more knowledge of their behavior under gastrointestinal conditions is required. The aim of this PhD research was to characterize and evaluate the potency of butyrate-producing bacteria, and especially of Butyricicoccus pullicaecorum, to modulate the microbiome and epithelial barrier in IBD. By using an in vitro intestinal technology platform, simulating the conditions from the stomach to the colon, we provided more insights in the potential of applying B. pullicaecorum or a mix of butyrate-producing bacteria as future probiotic for IBD.",
+      "url": "https://openalex.org/W2294531969",
+      "_adapter": "openalex",
+      "authors": [
+        "Annelies Geirnaert"
+      ],
+      "venue": "Ghent University Academic Bibliography (Ghent University)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "inflammatory bowel disease",
+        "butyrate-producing bacteria",
+        "probiotics",
+        "gut microbiota",
+        "dysbiosis",
+        "intestinal epithelial barrier",
+        "butyrate",
+        "anti-inflammatory activity",
+        "simulated gastrointestinal conditions",
+        "in vitro intestinal model",
+        "Gut microbiota and health",
+        "Probiotics and Fermented Foods"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Listening to enteric bacteria from the perspective of antibiotic alternatives in animal husbandry",
+      "snippet": "Antibiotic alternatives are urgently needed to combat the gut dysbiosis and antibiotic resistance due to the long-term use of antibiotics in farm animals and the slow growth of discovery of novel antibiotics. Interfering with bacterial cell-to-cell communication, known as quorum sensing (QS) is a promising strategy. QS inhibitors, or quenchers, can suppress various social activities and physiological processes, including the production of virulence factors and biofilm formation without inducing antibiotic resistance. There are dense microbes in the gut of animals, which communicate with each o",
+      "full_text": "Antibiotic alternatives are urgently needed to combat the gut dysbiosis and antibiotic resistance due to the long-term use of antibiotics in farm animals and the slow growth of discovery of novel antibiotics. Interfering with bacterial cell-to-cell communication, known as quorum sensing (QS) is a promising strategy. QS inhibitors, or quenchers, can suppress various social activities and physiological processes, including the production of virulence factors and biofilm formation without inducing antibiotic resistance. There are dense microbes in the gut of animals, which communicate with each other as well as the hosts. The phenomena of QS in gut pathogens of farm animals is a novel area that deserves intense interest and further research. However, a few of studies have investigated QS changes in gut pathogens of farm animals, and validation of quenchers in animals is lacking. Combining antibiotic alternatives and antibiotics could achieve a synergistic effect, and improving our understanding of QS targets and developing databases for precision medicine could lead to more effective and safe use of quenchers. In this review, we summarized recent development of QS in farm animals and the mechanism of quencher used as antibiotic alternatives. Furthermore, the review concluded the advantage of using QS to fight against bacteria and put forward some perspectives for the future development of QS in antibiotics.",
+      "url": "https://openalex.org/W4385816488",
+      "_adapter": "openalex",
+      "authors": [
+        "Leli Wang",
+        "Yiru Zhang",
+        "Juan Xu",
+        "Qingqing Shi",
+        "Yao Peng",
+        "Cimin Long",
+        "Lan Li",
+        "Yulong Yin"
+      ],
+      "venue": "The Innovation Life",
+      "publication_date": "2023",
+      "doi": "10.59717/j.xinn-life.2023.100022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "quorum sensing",
+        "quorum sensing inhibitors",
+        "antibiotic alternatives",
+        "enteric bacteria",
+        "livestock",
+        "gut dysbiosis",
+        "antibiotic resistance",
+        "virulence factors",
+        "biofilm formation",
+        "gut pathogens",
+        "precision medicine",
+        "animal husbandry",
+        "Bacterial biofilms and quorum sensing",
+        "Escherichia coli research studies",
+        "Animal Nutrition and Physiology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prebiotics and Probiotics",
+      "snippet": "The purpose of this Special Issue, “Prebiotics and Probiotics”, is to focus on the importance of intestinal microbiota for human health and disease and the possibilities of influencing its composition and function with probiotics and prebiotics. The goal is to clarify that the microbiome in the maternal fetal and during pediatric age, as well as the immediate changes that occur as new microbes are acquired postnatally play major roles in subsequent health and disease. Rapidly developing technologies for multi-omic analyses and systems biology are shifting paradigms in both scientific knowledge",
+      "full_text": "The purpose of this Special Issue, “Prebiotics and Probiotics”, is to focus on the importance of intestinal microbiota for human health and disease and the possibilities of influencing its composition and function with probiotics and prebiotics. The goal is to clarify that the microbiome in the maternal fetal and during pediatric age, as well as the immediate changes that occur as new microbes are acquired postnatally play major roles in subsequent health and disease. Rapidly developing technologies for multi-omic analyses and systems biology are shifting paradigms in both scientific knowledge and clinical care. Finally, the idea will be to provide health professionals with comprehensive, understandable and highly readable updated information on the intestinal microbiota, probiotics and prebiotics.",
+      "url": "https://openalex.org/W3126085629",
+      "_adapter": "openalex",
+      "authors": [
+        "Flavia Indrio"
+      ],
+      "venue": "MDPI eBooks",
+      "publication_date": "2018",
+      "doi": "10.3390/books978-3-03897-169-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "prebiotics",
+        "probiotics",
+        "gut microbiota",
+        "human health",
+        "disease",
+        "maternal microbiome",
+        "multi-omics",
+        "systems biology",
+        "Gut microbiota and health",
+        "Probiotics and Fermented Foods",
+        "Infant Nutrition and Health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Antibiotic resistance threats in the United States, 2019",
+      "snippet": "This report is dedicated to the 48,700 families who lose a loved one each year to antibiotic resistance or Clostridioides difficile, and the countless healthcare providers, public health experts, innovators, and others who are fighting back with everything they have.",
+      "full_text": "This report is dedicated to the 48,700 families who lose a loved one each year to antibiotic resistance or Clostridioides difficile, and the countless healthcare providers, public health experts, innovators, and others who are fighting back with everything they have.",
+      "url": "https://openalex.org/W4242318543",
+      "_adapter": "openalex",
+      "authors": [
+        "Chevalier, Pauline",
+        "Juliette Nourry",
+        "Delphine Aldebert",
+        "Éric Peyrin",
+        "Farid Oukacine",
+        "Basile Pérès",
+        "Luc Choisnard"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.15620/cdc:82532",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "antibiotic resistance",
+        "Clostridium difficile",
+        "antimicrobial use",
+        "disease surveillance",
+        "United States",
+        "Antibiotic Use and Resistance",
+        "Antibiotic Resistance in Bacteria",
+        "Antimicrobial Resistance in Staphylococcus"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Isolation, screening and characterization of probiotic isolates from commercial dairy food and bovine rumen",
+      "snippet": "Probiotics are beneficial bacteria which either imparts overall general well being in the host or has intended specific applications such as treating selected health conditions for example; gut inflammation in humans, enhancing the feed conversion and body weight gain in livestock or suppressing transmissible dieases in poultry. There is increasing demand for probiotics; to meet this demand new sources for probiotic bacteria isolation and extensive routine screening studies carried out in laboratories are required. This leads to new candidates being selected and tested for efficacy in animal m",
+      "full_text": "Probiotics are beneficial bacteria which either imparts overall general well being in the host or has intended specific applications such as treating selected health conditions for example; gut inflammation in humans, enhancing the feed conversion and body weight gain in livestock or suppressing transmissible dieases in poultry. There is increasing demand for probiotics; to meet this demand new sources for probiotic bacteria isolation and extensive routine screening studies carried out in laboratories are required. This leads to new candidates being selected and tested for efficacy in animal models for applications in the health, foods, food production and neutraceutical industries. The key question investigated by this thesis was; can novel probiotic candidates be isolated from dairy food products and the bovine rumen? Initially twenty dairy food isolates and thirty bovine rumen isolates were collected. Phenotypic characterization (Gram staining and colony morphology) of these isolates identified twenty- six isolates for further evaluation. All dairy food isolates were found to be Gram- positive and colony morphologies indicating they were likely to be lactic acid bacteria. Only six of the thirty bovine rumen isolates met these criteria, this was not surpising considering the vast range of microbial species present in the bovine rumen. The twenty- six isolates (twenty from dairy food and six from the bovine rumen) were investigated for their survival at low pH and in the presence of bile salts. These conditions were selected as they are major challenges probiotic bacteria encounters during gastrointestinal tract transit following injestion by farmed livestock or humans. Ten isolates (five each from dairy food and the bovine rumen) were identified as having good adhesion and survival at low pH and in the presence of bile salts. The high proportion of bovine rumen isolates (five of six) found to have good potential probiotic characteristics reflects perhaps their being isolated from an environment where such characteristics would be condusive to survival. Species identification of these ten isolates confirmed all were Lactobacillus species. Extensive testing to further characterize the probiotic potential of the ten isolates included; inhibition of pathogens, resistance to antibiotics, biosafety (absence of haemolytic activity), adhesion (BATH test), carbohydrate fermentation, survival at low pH, and high bile salt concentrations. This testing identified two isolates (isolate MI 13 from dairy food and isolate RC 2 from the bovine rumen) for further evaluation. The two isolates were characterized in terms of their adhesion to and permeability across gut Caco- 2 cells. These isolates were also characterized under standard and stressed (low pH and high bile salts) conditions by proteomic assessment of protein expression changes, production of volatile fatty acids and composition of fatty acid methyl esters. A key conclusion from this research is that potential probiotic candidates can be isolated from commercial dairy food products and the bovine rumen. The data obtained from the screening tests indicates that overall the rumen isolates displayed better in vitro probiotic characteristics and isolates MI 13 and RC 2 shows promising potential for further development as a novel probiotic.",
+      "url": "https://openalex.org/W2520205779",
+      "_adapter": "openalex",
+      "authors": [
+        "Neethu Maria Jose"
+      ],
+      "venue": "Lincoln University Research Archive (Lincoln University)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "probiotics",
+        "bovine rumen",
+        "lactic acid bacteria",
+        "Lactobacillus",
+        "low pH survival",
+        "bile salt tolerance",
+        "bacterial adhesion",
+        "intestinal permeability",
+        "Caco-2 cells",
+        "antimicrobial activity",
+        "antibiotic resistance",
+        "biosafety",
+        "probiotic screening",
+        "gut microbiota",
+        "Probiotics and Fermented Foods",
+        "Animal Nutrition and Physiology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The role of antibiotics and probiotics supplements on the stability of gut flora bacteria interactions",
+      "snippet": "The role of antibiotics and probiotics supplements on the stability of gut flora bacteria interactions",
+      "full_text": null,
+      "url": "https://doi.org/10.28919/cmbn/7879",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Communications in Mathematical Biology and Neuroscience",
+      "publication_date": "2023",
+      "doi": "10.28919/cmbn/7879",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Symphony of Bacteria: The Role of Probiotics and Prebiotics",
+      "snippet": "A Symphony of Bacteria: The Role of Probiotics and Prebiotics",
+      "full_text": null,
+      "url": "https://doi.org/10.47278/book.hh/2025.62",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Gut Microbiota and Holistic Health: The Role of Prebiotics and Probiotics",
+      "publication_date": "2025",
+      "doi": "10.47278/book.hh/2025.62",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Discovery of antibiotics from anaerobic gut microbiome bacteria",
+      "snippet": "Antibiotic resistance is on the rise, and with the lack of antibiotic discovery, a major health crisis on foreseeable. Indeed, it is estimated that in 2050, 8.22 million deaths will be associated with antimicrobial resistance, with multidrug-resistant ESKAPE pathogens majorly contributing to these deaths. More than 75% of antibiotics are natural products isolated from plants, fungi, and bacteria. Most antibiotics have an original source in aerobic bacteria, whereas anaerobic bacteria as a source for new antibiotics have been largely overlooked. Recent genome mining of genomes of anaerobic bact",
+      "full_text": "Antibiotic resistance is on the rise, and with the lack of antibiotic discovery, a major health crisis on foreseeable. Indeed, it is estimated that in 2050, 8.22 million deaths will be associated with antimicrobial resistance, with multidrug-resistant ESKAPE pathogens majorly contributing to these deaths. More than 75% of antibiotics are natural products isolated from plants, fungi, and bacteria. Most antibiotics have an original source in aerobic bacteria, whereas anaerobic bacteria as a source for new antibiotics have been largely overlooked. Recent genome mining of genomes of anaerobic bacteria, the oldest terrestrial life forms, identified many biosynthetic gene clusters (BGCs) with potential for antibiotic production. The human gut microbiome is a large niche for anaerobic bacteria, and we propose that this is a rich untapped source of biosynthetic diversity. Antibiotics from the gut microbiome have already been found, such as colibactin from E. coli Nissle 1917 and Nisin from Lactococcus lactis. We set out to screen 13 anaerobic gut microbiome bacteria for their ability to produce antibiotic molecules. We found that an extract of anaerobe Yersinia enterocolitica WA-314 antagonizes Staphylococcus aureus USA300 and Pseudomonas aeruginosa PAO1G, as determined by inhibition assays. In parallel, anaerobe Parabacteroides distasonis HM-169 extract antagonizes Staphylococcus aureus USA300, as determined by inhibition assays. Purification of this molecule from a 6 L culture has helped characterize it, with a retention time of ~2 minutes and a mass-to-charge ratio of 321.1306 m/z. Liquid chromatography-mass spectrometry has shown it is not ciprofloxacin, nystatin, polymyxin B, or vancomycin. The identification of antibiotic molecules produced by Yersinia enterocolitica and Parabacteroides distasonis has shown that anaerobic gut microbiome bacteria remain a rich resource for new antibiotic discovery to combat the rising antimicrobial resistance crisis. Within the set of anaerobes screened here for antibiotic activity, we found a BGC for an aryl polyene cluster in A. finegoldii. Aryl polyenes are a unique class of molecules that hypothetically can be antibiotics. A 7th class of aryl polyene is characterized, and the function of the molecule has been tested. The 7th class of aryl polyene is proposed to be called APEAf and is produced by Alistipes finegoldii DSM 17242, an anaerobic gut microbiome commensal. The BGC encoding the aryl polyene shows similarities and differences with the BGCs of flexirubin, xanthomonadin, and E. coli APE. It is very likely that the molecule contains an aryl ring bearing a methyl group and a polyene tail with 7 repeats. It has a mass of 348.1580 Da. While E. coli APE is biosynthesized from a hydroxybenzoic acid, APEAf is proposed to be synthesized from tyrosine, as in flexirubin. Antifungal and antibiotic inhibition assays were performed with the APEAf extract, and no culture inhibition was observed. The identification of APEAf from Alistipes finegoldii shows that aryl polyenes are a large class of molecules that are continuing to be found across different environments.",
+      "url": "https://doi.org/10.17918/00011513",
+      "_adapter": "crossref",
+      "authors": [
+        "Allie Morgan Bradley",
+        "Joris Beld"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.17918/00011513",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predatory bacteria: Living Antibiotics, Biocontrol Agents, or Probiotics?",
+      "snippet": "Predatory bacteria: Living Antibiotics, Biocontrol Agents, or Probiotics?",
+      "full_text": null,
+      "url": "https://doi.org/10.14304/surya.jpr.v1n12.2",
+      "_adapter": "crossref",
+      "authors": [
+        "F. Heath Damron",
+        "Mariette Barbier"
+      ],
+      "venue": "Postdoc Journal",
+      "publication_date": "2013",
+      "doi": "10.14304/surya.jpr.v1n12.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Symbiotic Bacteria and Gut Epithelial Homeostasis",
+      "snippet": "Symbiotic Bacteria and Gut Epithelial Homeostasis",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-802189-7.00045-9",
+      "_adapter": "crossref",
+      "authors": [
+        "Rheinallt M. Jones"
+      ],
+      "venue": "Probiotics, Prebiotics, and Synbiotics",
+      "publication_date": "2016",
+      "doi": "10.1016/b978-0-12-802189-7.00045-9",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of food ingredients on susceptible gut indigenous bacteria",
+      "snippet": "Effect of food ingredients on susceptible gut indigenous bacteria",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-323-85170-1.00022-1",
+      "_adapter": "crossref",
+      "authors": [
+        "Takashi Kuda",
+        "Adriano Brandelli"
+      ],
+      "venue": "Probiotics",
+      "publication_date": "2022",
+      "doi": "10.1016/b978-0-323-85170-1.00022-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Antibody-mediated cross-linking of gut bacteria hinders the spread of antibiotic resistance",
+      "snippet": "The body is home to a diverse microbiota, mainly in the gut. Resistant bacteria are selected for by antibiotic treatments, and once resistance becomes widespread in a population of hosts, antibiotics become useless. Here, we develop a multiscale model of the interaction between antibiotic use and resistance spread in a host population, focusing on an important aspect of within-host immunity. Antibodies secreted in the gut enchain bacteria upon division, yielding clonal clusters of bacteria. We demonstrate that immunity-driven bacteria clustering can hinder the spread of a novel resistant bacte",
+      "full_text": "The body is home to a diverse microbiota, mainly in the gut. Resistant bacteria are selected for by antibiotic treatments, and once resistance becomes widespread in a population of hosts, antibiotics become useless. Here, we develop a multiscale model of the interaction between antibiotic use and resistance spread in a host population, focusing on an important aspect of within-host immunity. Antibodies secreted in the gut enchain bacteria upon division, yielding clonal clusters of bacteria. We demonstrate that immunity-driven bacteria clustering can hinder the spread of a novel resistant bacterial strain in a host population. We quantify this effect both in the case where resistance pre-exists and in the case where acquiring a new resistance mutation is necessary for the bacteria to spread. We further show that the reduction of spread by clustering can be countered when immune hosts are silent carriers, and are less likely to get treated, and/or have more contacts. We demonstrate the robustness of our findings to including stochastic within-host bacterial growth, a fitness cost of resistance, and its compensation. Our results highlight the importance of interactions between immunity and the spread of antibiotic resistance, and argue in the favor of vaccine-based strategies to combat antibiotic resistance.",
+      "url": "https://arxiv.org/abs/1903.05723v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Florence Bansept",
+        "Loïc Marrec",
+        "Anne-Florence Bitbol",
+        "Claude Loverdo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-03-13",
+      "doi": "10.1111/evo.13730",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1903.05723v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery",
+      "snippet": "Many recent medical VLM and agent studies are benchmarked on 2D images or comparatively short tool-calling exchanges, whereas real MRI analysis typically demands long, interdependent pipelines that operate on 3D/4D volumetric data. Under these conditions, reactive tool-calling agents are prone to cascading breakdowns triggered by faulty intermediate references, mismatched tool arguments, and limited control over cross-step dependencies. To address this, we introduce BCER (Brain-Cerebellum-Extremity-Reflector), a controller architecture aimed at dependable long-horizon MRI workflow execution. B",
+      "full_text": "Many recent medical VLM and agent studies are benchmarked on 2D images or comparatively short tool-calling exchanges, whereas real MRI analysis typically demands long, interdependent pipelines that operate on 3D/4D volumetric data. Under these conditions, reactive tool-calling agents are prone to cascading breakdowns triggered by faulty intermediate references, mismatched tool arguments, and limited control over cross-step dependencies. To address this, we introduce BCER (Brain-Cerebellum-Extremity-Reflector), a controller architecture aimed at dependable long-horizon MRI workflow execution. BCER decouples high-level planning from execution and provides bounded local recovery. We assess BCER on a multi-organ MRI benchmark covering brain, prostate, and cardiac tasks with both short- and long-chain workflows, using matched task contracts across controller variants and several backbone models. Relative to reactive baselines, BCER yields consistent improvements in end-to-end execution, with the most pronounced gains observed on long-chain workflows. BCER additionally enables auditability by maintaining explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are released at https://github.com/Albertlongzi/BCER.",
+      "url": "https://arxiv.org/abs/2605.29163v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ziyang Long",
+        "Xinqi Li",
+        "Junzhou Chen",
+        "Yifan Gao",
+        "Debiao Li",
+        "Hsin-Jung Yang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.29163v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A clinical update on Antibiotic Resistance Gram-negative bacteria in Malaysia- a review",
+      "snippet": "Antibiotics are the wonder discoveries to combat microbes. For decades, multiple varieties of antibiotics have been used for therapeutic purposes in hospital settings and communities throughout the world. Unfortunately, bacteria have become resistant to commonly prescribed antibiotics. This review aims to explore the development, challenges, and the current state of antibiotic resistance available literature in Malaysia. This review aims to explore the development, challenges, and the current state of antibiotic resistance available literature in Malaysia. This review reiterates the antibiotic",
+      "full_text": "Antibiotics are the wonder discoveries to combat microbes. For decades, multiple varieties of antibiotics have been used for therapeutic purposes in hospital settings and communities throughout the world. Unfortunately, bacteria have become resistant to commonly prescribed antibiotics. This review aims to explore the development, challenges, and the current state of antibiotic resistance available literature in Malaysia. This review aims to explore the development, challenges, and the current state of antibiotic resistance available literature in Malaysia. This review reiterates the antibiotic resistance among the gram-negative bacteria is increasing and they are becoming resistant to nearly all groups of antibiotics. The antibiotic treatments are minimal and hard to treat in multi-drug resistance bacterial infection, resulting in morbidity and mortality. The prevalence rate of antibiotic resistance from the literature suggests that educating patients and the public is essential to prevent and control the spread of antibiotic resistance. In particular, there is an urgent need for a surveillance system of regular monitoring on the microbiomes, the discovery of novel antibiotics and therapeutic application of antibiotics are mandatory.",
+      "url": "https://arxiv.org/abs/1903.03486v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Fazlul MKK",
+        "Shah Samiur Rashid",
+        "Nazmul MHM",
+        "Zaidul I. S. M",
+        "Roesnita Baharudin",
+        "Aizi Nor Mazila Ramli"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-02-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1903.03486v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Model of the Number of Antibiotic Resistant Bacteria in Rivers",
+      "snippet": "The large reservoir of antibiotic resistant bacteria in raw and treated water supplies is a matter of public health concern. Currently, the National Antimicrobial Resistance Monitoring Systems, a collaborative effort of the Centers for Disease Control, the US Department of Agriculture, and the US Food and Drug Administration, does not monitor antimicrobial resistance in surface waters. Given the serious nature of antibiotic resistance in clinical settings, and the likelihood that antibiotic resistant bacteria can be transmitted to humans from large environmental reservoirs via drinking water, ",
+      "full_text": "The large reservoir of antibiotic resistant bacteria in raw and treated water supplies is a matter of public health concern. Currently, the National Antimicrobial Resistance Monitoring Systems, a collaborative effort of the Centers for Disease Control, the US Department of Agriculture, and the US Food and Drug Administration, does not monitor antimicrobial resistance in surface waters. Given the serious nature of antibiotic resistance in clinical settings, and the likelihood that antibiotic resistant bacteria can be transmitted to humans from large environmental reservoirs via drinking water, explanations for the distribution of antibiotic resistant bacteria and tools for studying this distribution must be found. Here we focus on mathematical modeling of cultivable bacteria in a river, which will be used to study the distribution of antibiotic resistant bacteria in the environment. We consider both antibiotic resistant and non-antibiotic resistant bacteria in the model, and, taking into account the strong correlation between land use and antibiotic resistant bacteria in rivers, we include a function for the influx of bacteria into the river from the shore. We simulate the model for two different time scales and show that if there is too many bacteria from the land entering the river, the river entirely fills with antibiotic resistant bacteria, while less frequent influxes allows time for the bacteria to lose the antibiotic resistant gene. This mathematically verifies that reduction in antibiotic use near the banks of rivers, will reduce the counts of antibiotic resistant bacteria in rivers.",
+      "url": "https://arxiv.org/abs/1007.1383v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bonita Lawrence",
+        "Anna Mummert",
+        "Charles Somerville"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-07-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1007.1383v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A$^2$RD: Agentic Autoregressive Diffusion for Long Video Consistency",
+      "snippet": "Synthesizing consistent and coherent long video remains a fundamental challenge. Existing methods suffer from semantic drift and narrative collapse over long horizons. We present A$^2$RD, an Agentic Auto-Regressive Diffusion architecture that decouples creative synthesis from consistency enforcement. A$^2$RD formulates long video synthesis as a closed-loop process that synthesizes and self-improves video segment-by-segment through a Retrieve--Synthesize--Refine--Update cycle. It comprises three core components: (i) Multimodal Video Memory that tracks video progression across modalities; (ii) A",
+      "full_text": "Synthesizing consistent and coherent long video remains a fundamental challenge. Existing methods suffer from semantic drift and narrative collapse over long horizons. We present A$^2$RD, an Agentic Auto-Regressive Diffusion architecture that decouples creative synthesis from consistency enforcement. A$^2$RD formulates long video synthesis as a closed-loop process that synthesizes and self-improves video segment-by-segment through a Retrieve--Synthesize--Refine--Update cycle. It comprises three core components: (i) Multimodal Video Memory that tracks video progression across modalities; (ii) Adaptive Segment Generation that switches among generation modes for natural progression and visual consistency; and (iii) Hierarchical Test-Time Self-Improvement that self-improves each segment at frame and video levels to prevent error propagation. We further introduce LVBench-C, a challenging benchmark with non-linear entity and environment transitions to stress-test long-horizon consistency. Across public and LVBench-C benchmarks spanning one- to ten-minute videos, A$^2$RD outperforms state-of-the-art baselines by up to 30% in consistency and 20% in narrative coherence. Human evaluations corroborate these gains while also highlighting notable improvements in motion and transition smoothness.",
+      "url": "https://arxiv.org/abs/2605.06924v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Do Xuan Long",
+        "Yale Song",
+        "Min-Yen Kan",
+        "Tomas Pfister",
+        "Long T. Le"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.06924v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long paths and cycles in subgraphs of the cube",
+      "snippet": "Let $Q_n$ denote the graph of the $n$-dimensional cube with vertex set $\\{0,1\\}^n$ in which two vertices are adjacent if they differ in exactly one coordinate. Suppose $G$ is a subgraph of $Q_n$ with average degree at least $d$. How long a path can we guarantee to find in $G$? Our aim in this paper is to show that $G$ must contain an exponentially long path. In fact, we show that if $G$ has minimum degree at least $d$ then $G$ must contain a path of length $2^d-1$. Note that this bound is tight, as shown by a $d$-dimensional subcube of $Q_n$. We also obtain the slightly stronger result that $G",
+      "full_text": "Let $Q_n$ denote the graph of the $n$-dimensional cube with vertex set $\\{0,1\\}^n$ in which two vertices are adjacent if they differ in exactly one coordinate. Suppose $G$ is a subgraph of $Q_n$ with average degree at least $d$. How long a path can we guarantee to find in $G$? Our aim in this paper is to show that $G$ must contain an exponentially long path. In fact, we show that if $G$ has minimum degree at least $d$ then $G$ must contain a path of length $2^d-1$. Note that this bound is tight, as shown by a $d$-dimensional subcube of $Q_n$. We also obtain the slightly stronger result that $G$ must contain a cycle of length at least $2^d$ and prove analogous results for other `product-type' graphs.",
+      "url": "https://arxiv.org/abs/1006.3049v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Eoin Long"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-06-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1006.3049v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long geodesics in subgraphs of the cube",
+      "snippet": "A path in the hypercube $Q_n$ is said to be a geodesic if no two of its edges are in the same direction. Let $G$ be a subgraph of $Q_n$ with average degree $d$. How long a geodesic must $G$ contain? We show that $G$ must contain a geodesic of length $d$. This result, which is best possible, strengthens a theorem of Feder and Subi. It is also related to the `antipodal colourings' conjecture of Norine.",
+      "full_text": "A path in the hypercube $Q_n$ is said to be a geodesic if no two of its edges are in the same direction. Let $G$ be a subgraph of $Q_n$ with average degree $d$. How long a geodesic must $G$ contain? We show that $G$ must contain a geodesic of length $d$. This result, which is best possible, strengthens a theorem of Feder and Subi. It is also related to the `antipodal colourings' conjecture of Norine.",
+      "url": "https://arxiv.org/abs/1301.2195v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Imre Leader",
+        "Eoin Long"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-01-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1301.2195v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Abstracts of Scientific Presentations: 2025 AALAS National Meeting Long Beach, California",
+      "snippet": "Abstracts of Scientific Presentations: 2025 AALAS National Meeting Long Beach, California",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/12532101",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-09-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ESICM LIVES 2023.",
+      "snippet": "ESICM LIVES 2023.",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/s40635-023-00546-y",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2023-10-24",
+      "doi": "10.1186/s40635-023-00546-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "37874422",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:13:13+0100"
+  "routes_added_at": "2026-12-07T15:13:13+0100",
+  "topic": {
+    "query": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+    "keyword_query": "finishes long course antibiotics gut bacteria recover probiotics speed recovery",
+    "subject": [
+      "finishes",
+      "antibiotics",
+      "gut",
+      "bacteria",
+      "recover",
+      "probiotics",
+      "recovery"
+    ],
+    "facet": [
+      "long",
+      "course",
+      "speed"
+    ],
+    "captured_at": "2026-12-08T06:36:36Z"
+  }
 }

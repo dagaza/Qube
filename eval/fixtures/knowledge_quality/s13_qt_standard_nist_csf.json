@@ -30,10 +30,27 @@
       "crossref": "What does the NIST cybersecurity framework specify",
       "arxiv": "What does the NIST cybersecurity framework specify",
       "openalex": "What does the NIST cybersecurity framework specify"
+    },
+    "topic": {
+      "openalex": "NIST cybersecurity framework specify",
+      "crossref": "NIST cybersecurity framework specify",
+      "arxiv": "NIST cybersecurity framework specify"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "openalex",
         "crossref",
@@ -75,6 +92,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -108,6 +130,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -141,6 +168,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -175,6 +207,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -209,6 +246,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -245,6 +287,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -276,6 +323,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -307,6 +359,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -343,9 +400,450 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Integrating cost–benefit analysis into the NIST Cybersecurity Framework via the Gordon–Loeb Model",
+      "snippet": "The National Institute for Standards and Technology (NIST) Cybersecurity Framework has rapidly become a widely accepted approach to facilitating cybersecurity risk management within organizations. An insightful aspect of the NIST Cybersecurity Framework is its explicit recognition that the activities associated with managing cybersecurity risk are organization specific. The NIST Framework also recognizes that organizations should evaluate their cybersecurity risk management on a cost–benefit basis. The NIST Framework, however, does not provide guidance on how to carry out such a cost–benefit a",
+      "full_text": "The National Institute for Standards and Technology (NIST) Cybersecurity Framework has rapidly become a widely accepted approach to facilitating cybersecurity risk management within organizations. An insightful aspect of the NIST Cybersecurity Framework is its explicit recognition that the activities associated with managing cybersecurity risk are organization specific. The NIST Framework also recognizes that organizations should evaluate their cybersecurity risk management on a cost–benefit basis. The NIST Framework, however, does not provide guidance on how to carry out such a cost–benefit analysis. This article provides an approach for integrating cost–benefit analysis into the NIST Cybersecurity Framework. The Gordon–Loeb (GL) Model for cybersecurity investments is proposed as a basis for deriving a cost-effective level of spending on cybersecurity activities and for selecting the appropriate NIST Implementation Tier level. The analysis shows that the GL Model provides a logical approach to use when considering the cost–benefit aspects of cybersecurity investments during an organization’s process of selecting the most appropriate NIST Implementation Tier level. In addition, the cost–benefit approach provided in this article helps to identify conditions under which there is an incentive to move to a higher NIST Implementation Tier.",
+      "url": "https://openalex.org/W3014589148",
+      "_adapter": "openalex",
+      "authors": [
+        "Lawrence A. Gordon",
+        "Martin P. Loeb",
+        "Lei Zhou"
+      ],
+      "venue": "Journal of Cybersecurity",
+      "publication_date": "2020",
+      "doi": "10.1093/cybsec/tyaa005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "NIST Cybersecurity Framework",
+        "cost-benefit analysis",
+        "cyber risk management",
+        "cybersecurity investment",
+        "cybersecurity risk assessment",
+        "Information and Cyber Security",
+        "Information Technology Governance and Strategy",
+        "Privacy, Security, and Data Protection"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Developing A Strategic Cybersecurity Plan Utilizing The NIST Cybersecurity Framework",
+      "snippet": "Oil and gas businesses rely heavily on information technology solutions to support the country’s economic sustainability. However, vulnerabilities in the organization's IT systems pose significant risks, as they may be exploited by hackers or cybercriminals, potentially disrupting operations and compromising sensitive data. To address this, a strategic plan is necessary to enhance cybersecurity and ensure the reliability of IT systems. This research adopts the NIST Cybersecurity Framework, a structured approach developed by the National Institute of Standards and Technology (NIST), to design a",
+      "full_text": "Oil and gas businesses rely heavily on information technology solutions to support the country’s economic sustainability. However, vulnerabilities in the organization's IT systems pose significant risks, as they may be exploited by hackers or cybercriminals, potentially disrupting operations and compromising sensitive data. To address this, a strategic plan is necessary to enhance cybersecurity and ensure the reliability of IT systems. This research adopts the NIST Cybersecurity Framework, a structured approach developed by the National Institute of Standards and Technology (NIST), to design a strategic cybersecurity plan. Data were collected through interviews, field observations, and exploring public web-based applications identified as IT assets. Based on these results, the research provides targeted control recommendations using the NIST Cybersecurity Framework to strengthen the protection of applications essential for customer interactions and overall business operations.",
+      "url": "https://openalex.org/W4415448460",
+      "_adapter": "openalex",
+      "authors": [
+        "Hany Philemon",
+        "Andi Jamiati Paramita"
+      ],
+      "venue": "Journal of Embedded Systems Security and Intelligent Systems",
+      "publication_date": "2024",
+      "doi": "10.59562/jessi.v5i3.4834",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "NIST Cybersecurity Framework",
+        "oil and gas industry",
+        "IT asset management",
+        "critical infrastructure protection",
+        "software security",
+        "Information and Cyber Security",
+        "Information Technology Governance and Strategy",
+        "Cybersecurity and Information Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Securing Data Integrity Against Ransomware Attacks: Using the NIST Cybersecurity Framework and NIST Cybersecurity Practice Guides",
+      "snippet": "The National Cybersecurity Center of Excellence (NCCoE) at the National Institute of Standards and Technology (NIST) is actively engaged in helping organizations address the challenge of ransomware and other data integrity events through the Data Integrity projects. These projects help organizations implement technical capabilities that address data integrity issues. The objective of this document is to provide an overview of these Data Integrity projects; provide a high-level explanation of the architecture and capabilities; and explain how these projects can be brought together into one comp",
+      "full_text": "The National Cybersecurity Center of Excellence (NCCoE) at the National Institute of Standards and Technology (NIST) is actively engaged in helping organizations address the challenge of ransomware and other data integrity events through the Data Integrity projects. These projects help organizations implement technical capabilities that address data integrity issues. The objective of this document is to provide an overview of these Data Integrity projects; provide a high-level explanation of the architecture and capabilities; and explain how these projects can be brought together into one comprehensive data integrity solution.",
+      "url": "https://openalex.org/W4285063795",
+      "_adapter": "openalex",
+      "authors": [
+        "Jennifer Cawthra"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.6028/nist.cswp.17.ipd",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ransomware",
+        "data integrity",
+        "NIST Cybersecurity Framework",
+        "ransomware defense",
+        "Information and Cyber Security",
+        "Advanced Malware Detection Techniques",
+        "Cloud Data Security Solutions"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Securing Data Integrity Against Ransomware Attacks: Using the NIST Cybersecurity Framework and NIST Cybersecurity Practice Guides",
+      "snippet": "The National Cybersecurity Center of Excellence (NCCoE) at the National Institute of Standards and Technology (NIST) is actively engaged in helping organizations address the challenge of ransomware and other data integrity events through the Data Integrity projects. These projects help organizations implement technical capabilities that address data integrity issues. The objective of this document is to provide an overview of these Data Integrity projects; provide a high-level explanation of the architecture and capabilities; and explain how these projects can be brought together into one comp",
+      "full_text": "The National Cybersecurity Center of Excellence (NCCoE) at the National Institute of Standards and Technology (NIST) is actively engaged in helping organizations address the challenge of ransomware and other data integrity events through the Data Integrity projects. These projects help organizations implement technical capabilities that address data integrity issues. The objective of this document is to provide an overview of these Data Integrity projects; provide a high-level explanation of the architecture and capabilities; and explain how these projects can be brought together into one comprehensive data integrity solution.",
+      "url": "https://openalex.org/W3091447038",
+      "_adapter": "openalex",
+      "authors": [
+        "Jennifer Cawthra"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.6028/nist.cswp.10012020-draft",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ransomware",
+        "data integrity",
+        "NIST Cybersecurity Framework",
+        "ransomware defense",
+        "Information and Cyber Security",
+        "Advanced Malware Detection Techniques",
+        "Cloud Data Security Solutions"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Blockchain Applications in Higher Education Based on the NIST Cybersecurity Framework",
+      "snippet": "This paper investigates the integration of blockchain technology into core systems within institutions of higher education, utilizing the National Institute of Standards and Technology’s (NIST) Cybersecurity Framework as a guiding framework. It supplies definitions of key terminology including blockchain, consensus mechanisms, decentralized identity, and smart contracts, and examines the application of secure blockchain across various educational functions such as enrollment management, degree auditing, and award processing. Each facet of the NIST Framework is utilized to explore the integrati",
+      "full_text": "This paper investigates the integration of blockchain technology into core systems within institutions of higher education, utilizing the National Institute of Standards and Technology’s (NIST) Cybersecurity Framework as a guiding framework. It supplies definitions of key terminology including blockchain, consensus mechanisms, decentralized identity, and smart contracts, and examines the application of secure blockchain across various educational functions such as enrollment management, degree auditing, and award processing. Each facet of the NIST Framework is utilized to explore the integration of blockchain technology and address persistent security concerns. The paper contributes to the literature by defining blockchain technology applications and opportunities within the education sector.",
+      "url": "https://openalex.org/W4396554322",
+      "_adapter": "openalex",
+      "authors": [
+        "Brady Daniel Lund"
+      ],
+      "venue": "Journal of Cybersecurity Education Research and Practice",
+      "publication_date": "2024",
+      "doi": "10.62915/2472-2707.1178",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "blockchain",
+        "higher education",
+        "NIST Cybersecurity Framework",
+        "consensus algorithms",
+        "decentralized identity",
+        "smart contracts",
+        "enrollment management",
+        "Blockchain Technology in Education and Learning",
+        "Blockchain Technology Applications and Security",
+        "Information and Cyber Security"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Portuguese Translation of the NIST Cybersecurity Framework 2.0",
+      "snippet": "Portuguese Translation of the NIST Cybersecurity Framework 2.0",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.cswp.29.por",
+      "_adapter": "crossref",
+      "authors": [
+        "Gaithersburg MD NIST"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.6028/nist.cswp.29.por",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0 (Arabic translation)",
+      "snippet": "The NIST Cybersecurity Framework (CSF) 2.0 (Arabic translation)",
+      "full_text": null,
+      "url": "https://doi.org/10.6028/nist.cswp.29.ara",
+      "_adapter": "crossref",
+      "authors": [
+        "Gaithersburg MD NIST"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.6028/nist.cswp.29.ara",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Appendix C: NIST Preliminary Cybersecurity Framework",
+      "snippet": "Appendix C: NIST Preliminary Cybersecurity Framework",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/9781119369141.app3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Cybersecurity",
+      "publication_date": "2018",
+      "doi": "10.1002/9781119369141.app3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "THUEE system description for NIST 2019 SRE CTS Challenge",
+      "snippet": "This paper describes the systems submitted by the department of electronic engineering, institute of microelectronics of Tsinghua university and TsingMicro Co. Ltd. (THUEE) to the NIST 2019 speaker recognition evaluation CTS challenge. Six subsystems, including etdnn/ams, ftdnn/as, eftdnn/ams, resnet, multitask and c-vector are developed in this evaluation.",
+      "full_text": "This paper describes the systems submitted by the department of electronic engineering, institute of microelectronics of Tsinghua university and TsingMicro Co. Ltd. (THUEE) to the NIST 2019 speaker recognition evaluation CTS challenge. Six subsystems, including etdnn/ams, ftdnn/as, eftdnn/ams, resnet, multitask and c-vector are developed in this evaluation.",
+      "url": "https://arxiv.org/abs/1912.11585v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yi Liu",
+        "Tianyu Liang",
+        "Can Xu",
+        "Xianwei Zhang",
+        "Xianhong Chen",
+        "Wei-Qiang Zhang",
+        "Liang He",
+        "Dandan song",
+        "Ruyun Li",
+        "Yangcheng Wu",
+        "Peng Ouyang",
+        "Shouyi Yin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-12-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1912.11585v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Space Cybersecurity Norms",
+      "snippet": "This paper addresses: Evolution of the space systems environment, including space system proliferation and space systems as critical infrastructure Cyber threats to, and vulnerabilities of, space systems Alternative approaches to meeting these threats, and the significance of norms Approaches to the development and reinforcement of norms for the cybersecurity of space systems.",
+      "full_text": "This paper addresses: Evolution of the space systems environment, including space system proliferation and space systems as critical infrastructure Cyber threats to, and vulnerabilities of, space systems Alternative approaches to meeting these threats, and the significance of norms Approaches to the development and reinforcement of norms for the cybersecurity of space systems.",
+      "url": "https://arxiv.org/abs/2306.07441v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter Sharfman",
+        "Samuel Sanders Visner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-06-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2306.07441v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Coherence-driven inference for cybersecurity",
+      "snippet": "Large language models (LLMs) can compile weighted graphs on natural language data to enable automatic coherence-driven inference (CDI) relevant to red and blue team operations in cybersecurity. This represents an early application of automatic CDI that holds near- to medium-term promise for decision-making in cybersecurity and eventually also for autonomous blue team operations.",
+      "full_text": "Large language models (LLMs) can compile weighted graphs on natural language data to enable automatic coherence-driven inference (CDI) relevant to red and blue team operations in cybersecurity. This represents an early application of automatic CDI that holds near- to medium-term promise for decision-making in cybersecurity and eventually also for autonomous blue team operations.",
+      "url": "https://arxiv.org/abs/2509.18520v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Steve Huntsman"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.18520v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hephaestus: Toward a Cybersecurity AI Scientist",
+      "snippet": "Cyber offense is moving to machine speed; cyber research itself is not. Existing AI scientist systems make end-to-end research automation increasingly plausible, but they target relatively stable scientific domains. We argue that AI-native cybersecurity is a different kind of scientific object. Its recurring units of study are security events and interaction traces, not static assets; its model and tool substrate is non-stationary, not steady-state; and credible evaluation depends on digital twins, cyber ranges, and auditable evidence rather than on a single benchmark score. We call this objec",
+      "full_text": "Cyber offense is moving to machine speed; cyber research itself is not. Existing AI scientist systems make end-to-end research automation increasingly plausible, but they target relatively stable scientific domains. We argue that AI-native cybersecurity is a different kind of scientific object. Its recurring units of study are security events and interaction traces, not static assets; its model and tool substrate is non-stationary, not steady-state; and credible evaluation depends on digital twins, cyber ranges, and auditable evidence rather than on a single benchmark score. We call this object the Cybersecurity AI Scientist. A practical realization is a modular, role-specialized multi-agent research system that coordinates problem framing, threat modeling, tool generation, controlled experimentation, evaluation, governance, and scientific reporting, and that anchors its concrete objectives in a four-zeros frame spanning risk, trust, incident, and energy dimensions. As a representative agenda we focus on AI-native defense, where steady-state perimeters give way to resilient agent legions and the classical category of terminal security is itself being deconstructed into agent security. This paper defines the object, separates it from any single organizational realization, and offers an architecture and an agenda on which later systems, benchmarks, and empirical programs can be built.",
+      "url": "https://arxiv.org/abs/2606.29981v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jiaqi Li",
+        "Yang Zhao",
+        "Wen Lu",
+        "Lvyang Zhang",
+        "Lidong Zhai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.29981v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fantastic 4 system for NIST 2015 Language Recognition Evaluation",
+      "snippet": "This article describes the systems jointly submitted by Institute for Infocomm (I$^2$R), the Laboratoire d'Informatique de l'Université du Maine (LIUM), Nanyang Technology University (NTU) and the University of Eastern Finland (UEF) for 2015 NIST Language Recognition Evaluation (LRE). The submitted system is a fusion of nine sub-systems based on i-vectors extracted from different types of features. Given the i-vectors, several classifiers are adopted for the language detection task including support vector machines (SVM), multi-class logistic regression (MCLR), Probabilistic Linear Discriminan",
+      "full_text": "This article describes the systems jointly submitted by Institute for Infocomm (I$^2$R), the Laboratoire d'Informatique de l'Université du Maine (LIUM), Nanyang Technology University (NTU) and the University of Eastern Finland (UEF) for 2015 NIST Language Recognition Evaluation (LRE). The submitted system is a fusion of nine sub-systems based on i-vectors extracted from different types of features. Given the i-vectors, several classifiers are adopted for the language detection task including support vector machines (SVM), multi-class logistic regression (MCLR), Probabilistic Linear Discriminant Analysis (PLDA) and Deep Neural Networks (DNN).",
+      "url": "https://arxiv.org/abs/1602.01929v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kong Aik Lee",
+        "Ville Hautamäki",
+        "Anthony Larcher",
+        "Wei Rao",
+        "Hanwu Sun",
+        "Trung Hieu Nguyen",
+        "Guangsen Wang",
+        "Aleksandr Sizov",
+        "Ivan Kukanov",
+        "Amir Poorjam",
+        "Trung Ngo Trong",
+        "Xiong Xiao",
+        "Cheng-Lin Xu",
+        "Hai-Hua Xu",
+        "Bin Ma",
+        "Haizhou Li",
+        "Sylvain Meignier"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-02-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1602.01929v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -495,5 +993,24 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 776.3,
+      "crossref": 1923.8,
+      "arxiv": 1600.5
+    }
+  },
+  "topic": {
+    "query": "NIST cybersecurity framework specify",
+    "keyword_query": "NIST cybersecurity framework specify",
+    "subject": [
+      "NIST",
+      "cybersecurity",
+      "framework",
+      "specify"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:26Z"
   }
 }

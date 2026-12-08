@@ -32,6 +32,12 @@
       "crossref": "Recent observational tests of MOND against dark matter",
       "inspire_hep": "Recent observational tests of MOND against dark matter",
       "arxiv": "Recent observational tests of MOND against dark matter"
+    },
+    "topic": {
+      "openalex": "galaxy ruled MOND alternative dark matter hold",
+      "crossref": "galaxy ruled MOND alternative dark matter hold",
+      "arxiv": "galaxy ruled MOND alternative dark matter hold",
+      "inspire_hep": "galaxy ruled MOND alternative dark matter hold"
     }
   },
   "routes": {
@@ -70,6 +76,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -84,6 +108,12 @@
       "crossref": 9728.5,
       "arxiv": 3133.7,
       "inspire_hep": 335.9
+    },
+    "topic": {
+      "openalex": 663.8,
+      "crossref": 3106.8,
+      "arxiv": 1201.9,
+      "inspire_hep": 255.0
     }
   },
   "gold_route_discipline": "physics",
@@ -122,6 +152,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -169,6 +204,16 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -210,6 +255,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -259,6 +309,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -342,6 +397,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -389,6 +449,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -532,6 +597,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -559,6 +629,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -583,6 +658,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -609,6 +689,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -636,6 +721,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "relevant",
@@ -1158,6 +1248,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -1324,6 +1419,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -1384,6 +1484,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1411,6 +1516,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -1445,6 +1555,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -1477,6 +1592,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1597,7 +1717,218 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Dark matter in galaxies",
+      "snippet": "Dark matter in galaxies, its abundance, and its distribution remain a subject of long-standing discussion, especially in view of the fact that neither dark matter particles nor dark matter bodies have yet been found. Experts’ opinions range from ‘a very large number of completely dark galaxies exist’ to ‘nonbaryonic dark matter does not exist at all in any significant amounts’. We discuss astronomical evidence for the existence of dark matter and its connection with visible matter and examine attempts to estimate its mass and distribution in galaxies from photometry, dynamics, gravitational le",
+      "full_text": "Dark matter in galaxies, its abundance, and its distribution remain a subject of long-standing discussion, especially in view of the fact that neither dark matter particles nor dark matter bodies have yet been found. Experts’ opinions range from ‘a very large number of completely dark galaxies exist’ to ‘nonbaryonic dark matter does not exist at all in any significant amounts’. We discuss astronomical evidence for the existence of dark matter and its connection with visible matter and examine attempts to estimate its mass and distribution in galaxies from photometry, dynamics, gravitational lensing, and other observations (the cosmological aspects of the existence of dark matter are not considered in this review). In our view, the presence of dark matter in and around galaxies is a well-established fact. We conclude with an overview of mechanisms by which a dark halo can influence intragalactic processes.",
+      "url": "https://openalex.org/W2519321786",
+      "_adapter": "openalex",
+      "authors": [
+        "A V Zasov",
+        "A. S. Saburova",
+        "Alexander V. Khoperskov",
+        "Хоперсков Сергей Александрович"
+      ],
+      "venue": "Physics-Uspekhi",
+      "publication_date": "2016",
+      "doi": "10.3367/ufne.2016.03.037751",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "galaxies",
+        "dark matter distribution",
+        "dark matter mass",
+        "dark halo",
+        "galaxy dynamics",
+        "gravitational lensing",
+        "photometry",
+        "non-baryonic dark matter",
+        "dark galaxies",
+        "visible matter",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Modified Newtonian Dynamics as an Alternative to Dark Matter",
+      "snippet": "▪ Abstract Modified Newtonian dynamics (MOND) is an empirically motivated modification of Newtonian gravity or inertia suggested by Milgrom as an alternative to cosmic dark matter. The basic idea is that at accelerations below a o ≈ 10 −8 cm/s 2 ≈ cH o /6 the effective gravitational attraction approaches [Formula: see text], where g n is the usual Newtonian acceleration. This simple algorithm yields flat rotation curves for spiral galaxies and a mass-rotation velocity relation of the form M ∝ V 4 that forms the basis for the observed luminosity–rotation velocity relation—the Tully-Fisher law. ",
+      "full_text": "▪ Abstract Modified Newtonian dynamics (MOND) is an empirically motivated modification of Newtonian gravity or inertia suggested by Milgrom as an alternative to cosmic dark matter. The basic idea is that at accelerations below a o ≈ 10 −8 cm/s 2 ≈ cH o /6 the effective gravitational attraction approaches [Formula: see text], where g n is the usual Newtonian acceleration. This simple algorithm yields flat rotation curves for spiral galaxies and a mass-rotation velocity relation of the form M ∝ V 4 that forms the basis for the observed luminosity–rotation velocity relation—the Tully-Fisher law. We review the phenomenological success of MOND on scales ranging from dwarf spheroidal galaxies to superclusters and demonstrate that the evidence for dark matter can be equally well interpreted as evidence for MOND. We discuss the possible physical basis for an acceleration-based modification of Newtonian dynamics as well as the extention of MOND to cosmology and structure formation.",
+      "url": "https://openalex.org/W2115399036",
+      "_adapter": "openalex",
+      "authors": [
+        "R. H. Sanders",
+        "Stacy McGaugh"
+      ],
+      "venue": "Annual Review of Astronomy and Astrophysics",
+      "publication_date": "2002",
+      "doi": "10.1146/annurev.astro.40.060401.093923",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MOND",
+        "dark matter",
+        "galaxy rotation curves",
+        "Tully-Fisher relation",
+        "dwarf spheroidal galaxies",
+        "superclusters",
+        "cosmology",
+        "structure formation",
+        "modified gravity",
+        "Cosmology and Gravitation Theories",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Solution to galaxy rotation curve problem——Dark matter and MOND",
+      "snippet": "Abstract In 1932, Dutch astronomer Jan Hendrik Oort examed the Doppler shifts in the spectra of stars in the Milky Way Galaxy and first found that the stars moved faster than expected. Then people began to think and argue why that happen. Some people thought maybe the Newton’s law was only useful in the solar system. And someone thought there may be some matters that cannot be seen. Now there are two different hypotheses to explain this situation, Modified Newtonian dynamics (MOND) and Dark Matter. This paper will introduce the origin of these two hypotheses and the evidence supporting these h",
+      "full_text": "Abstract In 1932, Dutch astronomer Jan Hendrik Oort examed the Doppler shifts in the spectra of stars in the Milky Way Galaxy and first found that the stars moved faster than expected. Then people began to think and argue why that happen. Some people thought maybe the Newton’s law was only useful in the solar system. And someone thought there may be some matters that cannot be seen. Now there are two different hypotheses to explain this situation, Modified Newtonian dynamics (MOND) and Dark Matter. This paper will introduce the origin of these two hypotheses and the evidence supporting these hypotheses. The paper will also compare and contrast three different models to show the existence of dark matter.",
+      "url": "https://doi.org/10.1088/1742-6596/2220/1/012008",
+      "_adapter": "crossref",
+      "authors": [
+        "Zian Pan"
+      ],
+      "venue": "Journal of Physics: Conference Series",
+      "publication_date": "2022",
+      "doi": "10.1088/1742-6596/2220/1/012008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Two mysterious universal dark matter-baryon relations in galaxies and galaxy clusters",
+      "snippet": "Starting from the 1970s, some relations connecting dark matter and baryons were discovered, such as the Tully-Fisher relation. However, many of the relations found in galaxies are quite different from that found in galaxy clusters. Here, we report two new mysterious universal relations connecting dark matter and baryons in both galaxies and galaxy clusters. The first relation indicates that the total dynamical mass of a galaxy or a galaxy cluster $M_{500}$ has a power-law relation with its total baryonic mass $M_b$ within the `virial region': $M_{500} \\propto M_b^a$, with $a \\approx 3/4$. The ",
+      "full_text": "Starting from the 1970s, some relations connecting dark matter and baryons were discovered, such as the Tully-Fisher relation. However, many of the relations found in galaxies are quite different from that found in galaxy clusters. Here, we report two new mysterious universal relations connecting dark matter and baryons in both galaxies and galaxy clusters. The first relation indicates that the total dynamical mass of a galaxy or a galaxy cluster $M_{500}$ has a power-law relation with its total baryonic mass $M_b$ within the `virial region': $M_{500} \\propto M_b^a$, with $a \\approx 3/4$. The second relation indicates that the enclosed dynamical mass $M_d$ is almost directly proportional to the baryonic mass for galaxies and galaxy clusters within the central baryonic region: $M_d \\propto M_b$. The close relations between dark matter and baryons in both galaxies and galaxy clusters suggest that some unknown interaction or interplay except gravity might exist between dark matter and baryons.",
+      "url": "https://arxiv.org/abs/2212.01018v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Man Ho Chan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-12-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2212.01018v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Problems for MOND in Clusters and the Ly-alpha Forest",
+      "snippet": "The observed dynamics of gas and stars on galactic and larger scales cannot be accounted for by self-gravity, indicating that there are large quantities of unseen matter, or that gravity is non-Newtonian in these regimes. Milgrom's MOdified Newtonian Dynamics (MOND) postulates that Newton's laws are modified at very low acceleration, and can account for the rotation curves of galaxies and some other astrophysical observations, without dark matter. Here we apply MOND to two independent physical systems: Ly-alpha absorbers and galaxy clusters. While physically distinct, both are simple hydrodyna",
+      "full_text": "The observed dynamics of gas and stars on galactic and larger scales cannot be accounted for by self-gravity, indicating that there are large quantities of unseen matter, or that gravity is non-Newtonian in these regimes. Milgrom's MOdified Newtonian Dynamics (MOND) postulates that Newton's laws are modified at very low acceleration, and can account for the rotation curves of galaxies and some other astrophysical observations, without dark matter. Here we apply MOND to two independent physical systems: Ly-alpha absorbers and galaxy clusters. While physically distinct, both are simple hydrodynamical systems with characteristic accelerations in the MOND regime. We find that Ly-alpha absorbers are somewhat smaller than in Newtonian gravity with dark matter, but the result depends crucially on the (unknown) background acceleration field in which they are embedded. In clusters MOND appears to explain the observed (baryonic) mass-temperature relation. However, given observed gas density and enclosed mass profiles and the assumption of hydrostatic equilibrium, MOND predicts radial temperature profiles which disagree badly with observations. We show this explicitly for the Virgo, Abell 2199 and Coma clusters, but the results are general, and seem very difficult to avoid. If this discrepancy is to be resolved by positing additional (presumably baryonic) dark matter, then this dark matter must have ~1-3 times the cluster gas mass within 1 Mpc. This result strongly disfavors MOND as an alternative to dark matter (Abridged).",
+      "url": "https://arxiv.org/abs/astro-ph/0105184v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anthony Aguirre",
+        "Joop Schaye",
+        "Eliot Quataert"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2001-05-11",
+      "doi": "10.1086/323376",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0105184v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Velocity dispersions of dwarf spheroidal galaxies: dark matter versus MOND",
+      "snippet": "We present predictions for the line-of-sight velocity dispersion profiles of dwarf spheroidal galaxies and compare them to observations in the case of the Fornax dwarf. The predictions are made in the framework of standard dynamical theory of spherical systems with different velocity distributions. The stars are assumed to be distributed according to Sersic laws with parameters fitted to observations. We compare predictions obtained assuming the presence of dark matter haloes (with density profiles adopted from N-body simulations) versus those resulting from Modified Newtonian Dynamics (MOND).",
+      "full_text": "We present predictions for the line-of-sight velocity dispersion profiles of dwarf spheroidal galaxies and compare them to observations in the case of the Fornax dwarf. The predictions are made in the framework of standard dynamical theory of spherical systems with different velocity distributions. The stars are assumed to be distributed according to Sersic laws with parameters fitted to observations. We compare predictions obtained assuming the presence of dark matter haloes (with density profiles adopted from N-body simulations) versus those resulting from Modified Newtonian Dynamics (MOND). If the anisotropy of velocity distribution is treated as a free parameter observational data for Fornax are reproduced equally well by models with dark matter and with MOND. If stellar mass-to-light ratio of $1 M_{\\sun}/L_{\\sun}$ is assumed, the required mass of the dark halo is $1.5 \\times 10^9 M_{\\sun}$, two orders of magnitude bigger than the mass in stars. The derived MOND acceleration scale is $a_0 = 2.1 \\times 10^{-8}$ cm/s$^2$. In both cases a certain amount of tangential anisotropy in the velocity distribution is needed to reproduce the shape of the velocity dispersion profile in Fornax.",
+      "url": "https://arxiv.org/abs/astro-ph/0107479v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ewa L. Lokas"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2001-07-25",
+      "doi": "10.1046/j.1365-8711.2001.04953.x",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "astro-ph/0107479v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:15:17+0100"
+  "routes_added_at": "2026-12-07T15:15:17+0100",
+  "topic": {
+    "query": "galaxy ruled MOND alternative dark matter hold",
+    "keyword_query": "galaxy ruled MOND alternative dark matter hold",
+    "subject": [
+      "galaxy",
+      "ruled",
+      "MOND",
+      "alternative"
+    ],
+    "facet": [
+      "dark",
+      "matter",
+      "hold"
+    ],
+    "captured_at": "2026-12-08T06:40:24Z"
+  }
 }

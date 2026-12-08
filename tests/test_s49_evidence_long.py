@@ -9,7 +9,9 @@ and leaves out key-required adapters without a key, as production does (D35).
 OpenAlex and Europe PMC rows carry the field's own words as ``subject_terms``
 (V176), which nothing reads before S51. The captured fixtures are labelled blind
 by the model (S2's rubric, D94), and ``kq_s49_evidence_long_*`` hold the
-baselines. No test here makes a live call or needs a model.
+baselines. S50's ``topic`` arm (D128) later added rows that only its search
+found; the counts here are S49's own rows, and S50's tests count the rest. No
+test here makes a live call or needs a model.
 """
 
 from __future__ import annotations
@@ -491,6 +493,12 @@ class _Captured(unittest.TestCase):
         return json.loads((BASELINES / f"{name}.json").read_text(encoding="utf-8"))
 
     @staticmethod
+    def _s49_rows(fx: dict) -> list[dict]:
+        # S49's own rows: those its production or standalone searches found. Rows that
+        # only S50's topic search found are labelled and counted in S50 (D128).
+        return [c for c in fx["candidates"] if any(h["query"] != "topic" for h in c["retrieved"])]
+
+    @staticmethod
     def _key(row: dict) -> str:
         # validate_fixture's identity: DOI, else URL, else title.
         return str(row.get("doi") or row.get("url") or row.get("title")).strip().lower()
@@ -499,7 +507,7 @@ class _Captured(unittest.TestCase):
 class CapturedSetTests(_Captured):
     def test_every_fixture_is_complete_and_valid(self) -> None:
         self.assertEqual(set(self.fixtures), set(LABELS))
-        self.assertEqual(sum(len(fx["candidates"]) for fx in self.fixtures.values()), 1916)
+        self.assertEqual(sum(len(self._s49_rows(fx)) for fx in self.fixtures.values()), 1916)
         for fid, fx in self.fixtures.items():
             with self.subTest(fixture=fid):
                 self.assertEqual(qe.validate_fixture(fx), [])
@@ -513,11 +521,12 @@ class LabelTests(_Captured):
     def test_every_row_is_labelled_by_the_model(self) -> None:
         totals = Counter()
         for fid, fx in self.fixtures.items():
-            labels = Counter(c["label"] for c in fx["candidates"])
+            rows = self._s49_rows(fx)
+            labels = Counter(c["label"] for c in rows)
             with self.subTest(fixture=fid):
                 self.assertEqual({c.get("label_source") for c in fx["candidates"]}, {"model"})
                 self.assertEqual((labels["relevant"], labels["partial"], labels["irrelevant"]), LABELS[fid])
-                self.assertEqual(sum(labels.values()), len(fx["candidates"]))
+                self.assertEqual(sum(labels.values()), len(rows))
             totals.update(labels)
         self.assertEqual((totals["relevant"], totals["partial"], totals["irrelevant"]), (257, 381, 1278))
 

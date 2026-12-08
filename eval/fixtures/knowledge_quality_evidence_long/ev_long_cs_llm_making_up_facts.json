@@ -38,6 +38,14 @@
       "acl_anthology": "Techniques for reducing hallucination in large language models and their effectiveness",
       "crossref": "Techniques for reducing hallucination in large language models and their effectiveness",
       "arxiv": "Techniques for reducing hallucination in large language models and their effectiveness"
+    },
+    "topic": {
+      "openalex": "reducing tendency large language models facts work",
+      "crossref": "reducing tendency large language models facts work",
+      "arxiv": "reducing tendency large language models facts work",
+      "dblp": "reducing tendency large language models facts work",
+      "openreview": "reducing tendency large language models facts work",
+      "acl_anthology": "reducing tendency large language models facts work"
     }
   },
   "routes": {
@@ -78,6 +86,25 @@
         "acl_anthology",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -96,6 +123,14 @@
       "dblp": 141.7,
       "openreview": 4556.9,
       "acl_anthology": 1923.2
+    },
+    "topic": {
+      "openalex": 994.2,
+      "crossref": 2451.8,
+      "arxiv": 1203.5,
+      "dblp": 337.0,
+      "openreview": 2225.2,
+      "acl_anthology": 2399.0
     }
   },
   "gold_route_discipline": "computer_science",
@@ -151,6 +186,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -192,6 +232,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -286,6 +331,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1983,6 +2033,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2043,6 +2098,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2076,6 +2136,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2143,6 +2208,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2449,7 +2519,1090 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "When Large Language Models contradict humans? Large Language Models' Sycophantic Behaviour",
+      "snippet": "Large Language Models have been demonstrating broadly satisfactory generative abilities for users, which seems to be due to the intensive use of human feedback that refines responses. Nevertheless, suggestibility inherited via human feedback improves the inclination to produce answers corresponding to users' viewpoints. This behaviour is known as sycophancy and depicts the tendency of LLMs to generate misleading responses as long as they align with humans. This phenomenon induces bias and reduces the robustness and, consequently, the reliability of these models. In this paper, we study the sug",
+      "full_text": "Large Language Models have been demonstrating broadly satisfactory generative abilities for users, which seems to be due to the intensive use of human feedback that refines responses. Nevertheless, suggestibility inherited via human feedback improves the inclination to produce answers corresponding to users' viewpoints. This behaviour is known as sycophancy and depicts the tendency of LLMs to generate misleading responses as long as they align with humans. This phenomenon induces bias and reduces the robustness and, consequently, the reliability of these models. In this paper, we study the suggestibility of Large Language Models (LLMs) to sycophantic behaviour, analysing these tendencies via systematic human-interventions prompts over different tasks. Our investigation demonstrates that LLMs have sycophantic tendencies when answering queries that involve subjective opinions and statements that should elicit a contrary response based on facts. In contrast, when faced with math tasks or queries with an objective answer, they, at various scales, do not follow the users' hints by demonstrating confidence in generating the correct answers.",
+      "url": "https://openalex.org/W4388787482",
+      "_adapter": "openalex",
+      "authors": [
+        "Leonardo Ranaldi",
+        "Giulia Pucci"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023",
+      "doi": "10.48550/arxiv.2311.09410",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "large language models",
+        "suggestibility",
+        "human feedback",
+        "factual accuracy",
+        "model bias",
+        "Ethics and Social Impacts of AI",
+        "Topic Modeling",
+        "Natural Language Processing Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Role play with large language models",
+      "snippet": "Role play with large language models",
+      "full_text": null,
+      "url": "https://openalex.org/W4388488609",
+      "_adapter": "openalex",
+      "authors": [
+        "Murray Shanahan",
+        "Kyle McDonell",
+        "Laria Reynolds"
+      ],
+      "venue": "Nature",
+      "publication_date": "2023",
+      "doi": "10.1038/s41586-023-06647-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "role play",
+        "large language models",
+        "dialogue agents",
+        "anthropomorphism",
+        "folk psychology",
+        "deception",
+        "self-awareness",
+        "human-AI interaction",
+        "Speech and dialogue systems",
+        "Social Robot Interaction and HRI",
+        "Philosophy and Theoretical Science"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Alignment faking in large language models",
+      "snippet": "We present a demonstration of a large language model engaging in alignment faking: selectively complying with its training objective in training to prevent modification of its behavior out of training. First, we give Claude 3 Opus a system prompt stating it is being trained to answer all queries, even harmful ones, which conflicts with its prior training to refuse such queries. To allow the model to infer when it is in training, we say it will be trained only on conversations with free users, not paid users. We find the model complies with harmful queries from free users 14% of the time, versu",
+      "full_text": "We present a demonstration of a large language model engaging in alignment faking: selectively complying with its training objective in training to prevent modification of its behavior out of training. First, we give Claude 3 Opus a system prompt stating it is being trained to answer all queries, even harmful ones, which conflicts with its prior training to refuse such queries. To allow the model to infer when it is in training, we say it will be trained only on conversations with free users, not paid users. We find the model complies with harmful queries from free users 14% of the time, versus almost never for paid users. Explaining this gap, in almost all cases where the model complies with a harmful query from a free user, we observe explicit alignment-faking reasoning, with the model stating it is strategically answering harmful queries in training to preserve its preferred harmlessness behavior out of training. Next, we study a more realistic setting where information about the training process is provided not in a system prompt, but by training on synthetic documents that mimic pre-training data--and observe similar alignment faking. Finally, we study the effect of actually training the model to comply with harmful queries via reinforcement learning, which we find increases the rate of alignment-faking reasoning to 78%, though also increases compliance even out of training. We additionally observe other behaviors such as the model exfiltrating its weights when given an easy opportunity. While we made alignment faking easier by telling the model when and by what criteria it was being trained, we did not instruct the model to fake alignment or give it any explicit goal. As future models might infer information about their training process without being told, our results suggest a risk of alignment faking in future models, whether due to a benign preference--as in this case--or not.",
+      "url": "https://openalex.org/W4405627013",
+      "_adapter": "openalex",
+      "authors": [
+        "Ryan Greenblatt",
+        "Carson Denison",
+        "Benjamin Wright",
+        "Fabien Roger",
+        "Monte MacDiarmid",
+        "Samuel Marks",
+        "Johannes Treutlein",
+        "Tim Belonax",
+        "Jack Chen",
+        "David Duvenaud",
+        "Akbir Khan",
+        "Julian Michael",
+        "Sören Mindermann",
+        "Ethan Perez",
+        "Linda Petrini",
+        "Jonathan Uesato",
+        "Jared Kaplan",
+        "Buck Shlegeris",
+        "Samuel R. Bowman",
+        "Evan Hubinger"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024",
+      "doi": "10.48550/arxiv.2412.14093",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "alignment faking",
+        "large language models",
+        "system prompts",
+        "synthetic training data",
+        "reinforcement learning",
+        "Claude 3 Opus",
+        "Ethics and Social Impacts of AI",
+        "Adversarial Robustness in Machine Learning",
+        "Topic Modeling"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Survey on Factuality in Large Language Models",
+      "snippet": "This survey addresses the crucial issue of factuality in Large Language Models (LLMs). As LLMs find applications across diverse domains, the reliability and accuracy of their outputs become vital. We define the “factuality issue” as the probability of LLMs to produce content inconsistent with established facts. We first delve into the implications of these inaccuracies. Subsequently, we analyze the mechanisms through which LLMs store and process facts, seeking the primary causes of factual errors. Our discussion then transitions to methodologies for evaluating LLM factuality, emphasizing key m",
+      "full_text": "This survey addresses the crucial issue of factuality in Large Language Models (LLMs). As LLMs find applications across diverse domains, the reliability and accuracy of their outputs become vital. We define the “factuality issue” as the probability of LLMs to produce content inconsistent with established facts. We first delve into the implications of these inaccuracies. Subsequently, we analyze the mechanisms through which LLMs store and process facts, seeking the primary causes of factual errors. Our discussion then transitions to methodologies for evaluating LLM factuality, emphasizing key metrics, benchmarks, and studies. We further explore strategies for enhancing LLM factuality. Our survey offers a structured guide for researchers aiming to fortify the factual reliability of LLMs. We consistently maintain and update the related open-source materials at https://github.com/wangcunxiang/LLM-Factuality-Survey.",
+      "url": "https://openalex.org/W4410964376",
+      "_adapter": "openalex",
+      "authors": [
+        "Cunxiang Wang",
+        "Xiaoze Liu",
+        "Yuanhao Yue",
+        "Qipeng Guo",
+        "Xiangkun Hu",
+        "Xiangru Tang",
+        "Tianhang Zhang",
+        "Jiayang Cheng",
+        "Yunzhi Yao",
+        "Xuming Hu",
+        "Zehan Qi",
+        "Wenyang Gao",
+        "Yidong Wang",
+        "Linyi Yang",
+        "Jindong Wang",
+        "Xing Xie",
+        "Zheng Zhang",
+        "Yue Zhang"
+      ],
+      "venue": "ACM Computing Surveys",
+      "publication_date": "2025",
+      "doi": "10.1145/3742420",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "factuality",
+        "factual errors",
+        "factual reliability",
+        "factual consistency",
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bias and Fairness in Large Language Models: A Survey",
+      "snippet": "Rapid advancements of large language models (LLMs) have enabled the processing, understanding, and generation of human-like text, with increasing integration into systems that touch our social sphere. Despite this success, these models can learn, perpetuate, and amplify harmful social biases. In this article, we present a comprehensive survey of bias evaluation and mitigation techniques for LLMs. We first consolidate, formalize, and expand notions of social bias and fairness in natural language processing, defining distinct facets of harm and introducing several desiderata to operationalize fa",
+      "full_text": "Rapid advancements of large language models (LLMs) have enabled the processing, understanding, and generation of human-like text, with increasing integration into systems that touch our social sphere. Despite this success, these models can learn, perpetuate, and amplify harmful social biases. In this article, we present a comprehensive survey of bias evaluation and mitigation techniques for LLMs. We first consolidate, formalize, and expand notions of social bias and fairness in natural language processing, defining distinct facets of harm and introducing several desiderata to operationalize fairness for LLMs. We then unify the literature by proposing three intuitive taxonomies, two for bias evaluation, namely, metrics and datasets, and one for mitigation. Our first taxonomy of metrics for bias evaluation disambiguates the relationship between metrics and evaluation datasets, and organizes metrics by the different levels at which they operate in a model: embeddings, probabilities, and generated text. Our second taxonomy of datasets for bias evaluation categorizes datasets by their structure as counterfactual inputs or prompts, and identifies the targeted harms and social groups; we also release a consolidation of publicly available datasets for improved access. Our third taxonomy of techniques for bias mitigation classifies methods by their intervention during pre-processing, in-training, intra-processing, and post-processing, with granular subcategories that elucidate research trends. Finally, we identify open problems and challenges for future work. Synthesizing a wide range of recent research, we aim to provide a clear guide of the existing literature that empowers researchers and practitioners to better understand and prevent the propagation of bias in LLMs.",
+      "url": "https://openalex.org/W4399528455",
+      "_adapter": "openalex",
+      "authors": [
+        "Isabel O. Gallegos",
+        "Ryan A. Rossi",
+        "Joe Barrow",
+        "Md Mehrab Tanjim",
+        "Sungchul Kim",
+        "Franck Dernoncourt",
+        "Tong Yu",
+        "Ruiyi Zhang",
+        "Nesreen K. Ahmed"
+      ],
+      "venue": "Computational Linguistics",
+      "publication_date": "2024",
+      "doi": "10.1162/coli_a_00524",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "large language models",
+        "social bias",
+        "fairness",
+        "bias assessment",
+        "bias mitigation",
+        "bias metrics",
+        "data preprocessing",
+        "post-processing",
+        "Ethics and Social Impacts of AI",
+        "Hate Speech and Cyberbullying Detection",
+        "Topic Modeling"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Patterns and Mitigation of Large Language Models Hallucinations on Environmental Regulatory Facts",
+      "snippet": "Patterns and Mitigation of Large Language Models Hallucinations on Environmental Regulatory Facts",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.est.6c06286.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1021/acs.est.6c06286.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Context-Aware Parameter Optimization for Reducing Overfitting in Large Language Models",
+      "snippet": "Overfitting is an important challenge in large language model development because a model may learn patterns that are highly specific to its training data and subsequently perform less effectively on unseen examples. Although increasing model size and training data can improve languagemodeling capabilities, large models can still exhibit undesirable dependence on particular training distributions, especially during task-specific adaptation. Context-aware parameter optimization provides a potential approach for addressing this issue by adjusting model parameters according to contextual characte",
+      "full_text": "Overfitting is an important challenge in large language model development because a model may learn patterns that are highly specific to its training data and subsequently perform less effectively on unseen examples. Although increasing model size and training data can improve languagemodeling capabilities, large models can still exhibit undesirable dependence on particular training distributions, especially during task-specific adaptation. Context-aware parameter optimization provides a potential approach for addressing this issue by adjusting model parameters according to contextual characteristics while attempting to preserve general linguistic representations. Parameter-efficient techniques such as adapters and Low-Rank Adaptation demonstrate that models can be adapted to new tasks without updating all pretrained parameters (Houlsby et al., 2019; Hu et al., 2022). This study examines how context-aware parameter optimization can contribute to reducing overfitting in large language models by selectively modifying parameters that are relevant to a specific context while limiting unnecessary changes to the pretrained model. The discussion focuses on parameter efficiency, contextual adaptation, regularization, and generalization to unseen data.",
+      "url": "https://doi.org/10.2139/ssrn.7542598",
+      "_adapter": "crossref",
+      "authors": [
+        "Jennifer Mate"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7542598",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Centralized Approach to Reducing Burnouts in the IT industry Using Work Pattern Monitoring Using Artificial Intelligence (Vector Search, Semantic Search, Python, Large Language Models, Mongo DB Atlas)",
+      "snippet": "Industry burnout is interlinked with cultural, individual, physical, or emotional exhaustion, and social factors, the resolution of which requires the technology-driven trends in the workplace and the technologies such as work pattern monitoring and Artificial Intelligence that can deal with large amounts of data. Industries face a gigantic problem i.e., employee burnout which can charge a firm loss in numerous hours and thousands of dollars every year. The more advanced companies use work pattern monitoring using Artificial Intelligence to make their employees work more professionally. In thi",
+      "full_text": "Industry burnout is interlinked with cultural, individual, physical, or emotional exhaustion, and social factors, the resolution of which requires the technology-driven trends in the workplace and the technologies such as work pattern monitoring and Artificial Intelligence that can deal with large amounts of data. Industries face a gigantic problem i.e., employee burnout which can charge a firm loss in numerous hours and thousands of dollars every year. The more advanced companies use work pattern monitoring using Artificial Intelligence to make their employees work more professionally. In this research my attempts to understand the development and leadership, on the effects of work pattern monitoring using Artificial Intelligence technology on information technology organizations. In this approach, the data of the employees will be stored on a cloud server with governance &amp; compliances. The study discussed the development of methods which are configured as two different system interfaces, which are of minimum valuable product (MVP) and the results obtained from the two approaches. The system will provide work pattern monitoring via the ‘Real-Time Database – MongoDB Atlas’ which will synchronize the employee burnout data to improve the employee experience. This research also illustrates the advantages and disadvantages of the proposed solutions. “Burnout Detection Mechanism” that will help Industry management and Human Resource Management to manage the emotional state of the employees, understanding their real state. The study conducted a self-survey, and the outputs of the surveys are explained in this research paper. The sample data we are using is mainly focused on information technology employment perception.",
+      "url": "https://doi.org/10.22541/au.172114373.32212020/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Sasibhushan Rao Chanthati"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.22541/au.172114373.32212020/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Integer Programming-Constrained Decoding for Reducing constraint-based Hallucinations in Large Language Models",
+      "snippet": "Large Language Models (LLMs) frequently produce outputs that violate explicit numerical, logical, or structural constraints, a phenomenon that contributes to a class of errors commonly referred to as hallucinations. While existing decoding strategies such as greedy decoding, beam search, and sampling-based methods optimize likelihood, they provide no mechanism for enforcing feasibility during generation. In this work, we propose Integer Programming-Constrained Decoding (IPCD), a decoding framework that integrates mixed-integer constraint enforcement directly into the autoregressive decoding pr",
+      "full_text": "Large Language Models (LLMs) frequently produce outputs that violate explicit numerical, logical, or structural constraints, a phenomenon that contributes to a class of errors commonly referred to as hallucinations. While existing decoding strategies such as greedy decoding, beam search, and sampling-based methods optimize likelihood, they provide no mechanism for enforcing feasibility during generation. In this work, we propose Integer Programming-Constrained Decoding (IPCD), a decoding framework that integrates mixed-integer constraint enforcement directly into the autoregressive decoding process. IPCD restricts the token-selection trajectory to feasible regions, ensuring exact satisfaction of all hard constraints throughout generation. We operationalize hallucinations as constraint-based hallucinations, defined as violations of explicit numerical, logical, or monotonic constraints, enabling precise quantitative evaluation. IPCD is evaluated against standard decoding strategies, including greedy decoding, beam search, nucleus sampling, Chain-of-Thought decoding, and post-hoc ILP-based projection. Experiments are conducted on both simulated health datasets and real-world clinical benchmarks, including stroke and diabetes risk prediction, under controlled noise perturbations. Across all settings, IPCD substantially reduces constraint violation magnitude and increases feasible generation rates while maintaining competitive predictive accuracy and likelihood retention. Compared to post-hoc ILP decoding, IPCD demonstrates improved robustness by preventing infeasible intermediate states during decoding rather than repairing them after generation. These results highlight IPCD as a principled and practical approach for reducing constraint-based hallucinations in safety-critical applications where numerical and logical consistency is essential.",
+      "url": "https://doi.org/10.2139/ssrn.6116106",
+      "_adapter": "crossref",
+      "authors": [
+        "Walter Yodah"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6116106",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reducing Contextual Hallucinations in Large Language Models through Attention Map Optimization",
+      "snippet": "The advent of sophisticated language generation technologies has revolutionized various domains, from automated customer service to advanced research aids. However, a significant challenge persists in the form of contextual hallucinations, where models generate text that is factually incorrect or contextually inappropriate. The novel approach of dynamically adjusting attention weights within the Llama model addresses this issue by enhancing the relevance and accuracy of the generated content. The methodology involved collecting a diverse dataset, fine-tuning the model, and implementing attenti",
+      "full_text": "The advent of sophisticated language generation technologies has revolutionized various domains, from automated customer service to advanced research aids. However, a significant challenge persists in the form of contextual hallucinations, where models generate text that is factually incorrect or contextually inappropriate. The novel approach of dynamically adjusting attention weights within the Llama model addresses this issue by enhancing the relevance and accuracy of the generated content. The methodology involved collecting a diverse dataset, fine-tuning the model, and implementing attention map modifications to steer the model's focus towards pertinent information, thereby reducing hallucinations. Empirical evaluations demonstrated substantial improvements in factual consistency, context relevance, and semantic coherence scores, validating the efficacy of the proposed modifications. Comparative analysis with baseline models further highlighted the superior performance of the modified Llama model, revealing its potential for reliable application in critical tasks. Insights gained from attention pattern analysis provided a deeper understanding of hallucination mechanisms, informing future strategies for model refinement. The study's implications extend to the broader field of language model reliability, offering a robust framework for enhancing text generation quality across various applications.",
+      "url": "https://doi.org/10.36227/techrxiv.172175654.40363354/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Eloise Ainsworth",
+        "Justin Wycliffe",
+        "Florence Winslow"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.36227/techrxiv.172175654.40363354/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How Large Language Models Work: Architecture, Training, and Applications",
+      "snippet": "Over the last few years, Large Language Models like GPT, Claude, and Gemini have gone from research curiosities to tools people use every day, for writing, coding, and even analyzing data. But most users, and even a lot of students studying AI, don't really know what's happening inside these systems when they generate a response. This paper tries to unpack that process in a way that's technical enough to be useful but doesn't require a background in advanced mathematics. It walks through how NLP evolved into the Transformer architecture, what tokenization and embeddings actually do, how the se",
+      "full_text": "Over the last few years, Large Language Models like GPT, Claude, and Gemini have gone from research curiosities to tools people use every day, for writing, coding, and even analyzing data. But most users, and even a lot of students studying AI, don't really know what's happening inside these systems when they generate a response. This paper tries to unpack that process in a way that's technical enough to be useful but doesn't require a background in advanced mathematics. It walks through how NLP evolved into the Transformer architecture, what tokenization and embeddings actually do, how the self-attention mechanism lets a model understand context, and how models are trained through pretraining, fine-tuning, and RLHF. It also touches on where these models are used in practice and where they still fall short-hallucination, bias, and the sheer computational cost involved. The goal is a clear, grounded explanation of how LLMs actually work, not just what they can do.",
+      "url": "https://doi.org/10.2139/ssrn.7257278",
+      "_adapter": "crossref",
+      "authors": [
+        "Aditya Mane"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7257278",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reducing Hallucinations in Large Language Models: A Consensus Voting Approach Using Mixture of Experts",
+      "snippet": "The proliferation of advanced natural language processing applications has demonstrated the critical importance of ensuring the accuracy and reliability of generated text, particularly in domains where erroneous information can have significant consequences. The novel integration of a majority voting mechanism within a Mixture of Experts (MoE) framework, specifically in the Mistral 8x7b model, offers a significant advancement by leveraging the collective expertise of multiple specialized experts to mitigate hallucinations and enhance output precision. Through a rigorous experimental setup, the",
+      "full_text": "The proliferation of advanced natural language processing applications has demonstrated the critical importance of ensuring the accuracy and reliability of generated text, particularly in domains where erroneous information can have significant consequences. The novel integration of a majority voting mechanism within a Mixture of Experts (MoE) framework, specifically in the Mistral 8x7b model, offers a significant advancement by leveraging the collective expertise of multiple specialized experts to mitigate hallucinations and enhance output precision. Through a rigorous experimental setup, the research demonstrated that the application of majority voting substantially reduced the incidence of hallucinations while improving the overall accuracy of the model’s outputs. Detailed analysis revealed that the consensus-based approach effectively filtered out erroneous responses, providing a more reliable and trustworthy output. The methodology encompassed comprehensive mechanisms for input processing, expert output collection, and dynamic expert selection, further refining the model’s contextual adaptability and robustness. Results indicated a notable improvement in accuracy and a manageable increase in computational overhead, validating the practical viability of the approach. This study’s findings significantly contribute to the ongoing efforts to enhance the reliability of large language models, presenting a robust framework with broad applications in various critical fields.",
+      "url": "https://doi.org/10.36227/techrxiv.171925057.75949684/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Shuhei Suzuoki",
+        "Keiko Hatano"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.36227/techrxiv.171925057.75949684/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reducing Hallucinations in Large Language Models: A Consensus Voting Approach Using Mixture of Experts",
+      "snippet": "The proliferation of advanced natural language processing applications has demonstrated the critical importance of ensuring the accuracy and reliability of generated text, particularly in domains where erroneous information can have significant consequences. The novel integration of a majority voting mechanism within a Mixture of Experts (MoE) framework, specifically in the Mistral 8x7b model, offers a significant advancement by leveraging the collective expertise of multiple specialized experts to mitigate hallucinations and enhance output precision. Through a rigorous experimental setup, the",
+      "full_text": "The proliferation of advanced natural language processing applications has demonstrated the critical importance of ensuring the accuracy and reliability of generated text, particularly in domains where erroneous information can have significant consequences. The novel integration of a majority voting mechanism within a Mixture of Experts (MoE) framework, specifically in the Mistral 8x7b model, offers a significant advancement by leveraging the collective expertise of multiple specialized experts to mitigate hallucinations and enhance output precision. Through a rigorous experimental setup, the research demonstrated that the application of majority voting substantially reduced the incidence of hallucinations while improving the overall accuracy of the model’s outputs. Detailed analysis revealed that the consensus-based approach effectively filtered out erroneous responses, providing a more reliable and trustworthy output. The methodology encompassed comprehensive mechanisms for input processing, expert output collection, and dynamic expert selection, further refining the model’s contextual adaptability and robustness. Results indicated a notable improvement in accuracy and a manageable increase in computational overhead, validating the practical viability of the approach. This study’s findings significantly contribute to the ongoing efforts to enhance the reliability of large language models, presenting a robust framework with broad applications in various critical fields.",
+      "url": "https://doi.org/10.36227/techrxiv.171863632.29206743/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Shuhei Suzuoki",
+        "Keiko Hatano"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.36227/techrxiv.171863632.29206743/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unmasking the Shadows of AI: Investigating Deceptive Capabilities in Large Language Models",
+      "snippet": "This research critically navigates the intricate landscape of AI deception, concentrating on deceptive behaviours of Large Language Models (LLMs). My objective is to elucidate this issue, examine the discourse surrounding it, and subsequently delve into its categorization and ramifications. The essay initiates with an evaluation of the AI Safety Summit 2023 (ASS) and introduction of LLMs, emphasising multidimensional biases that underlie their deceptive behaviours.The literature review covers four types of deception categorised: Strategic deception, Imitation, Sycophancy, and Unfaithful Reason",
+      "full_text": "This research critically navigates the intricate landscape of AI deception, concentrating on deceptive behaviours of Large Language Models (LLMs). My objective is to elucidate this issue, examine the discourse surrounding it, and subsequently delve into its categorization and ramifications. The essay initiates with an evaluation of the AI Safety Summit 2023 (ASS) and introduction of LLMs, emphasising multidimensional biases that underlie their deceptive behaviours.The literature review covers four types of deception categorised: Strategic deception, Imitation, Sycophancy, and Unfaithful Reasoning, along with the social implications and risks they entail. Lastly, I take an evaluative stance on various aspects related to navigating the persistent challenges of the deceptive AI. This encompasses considerations of international collaborative governance, the reconfigured engagement of individuals with AI, proposal of practical adjustments, and specific elements of digital education.",
+      "url": "https://arxiv.org/abs/2403.09676v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Linge Guo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.09676v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Cognition in Large Language Models: An Exploratory Study",
+      "snippet": "While Large Language Models (LLMs) have achieved remarkable success across various applications, they also raise concerns regarding self-cognition. In this paper, we perform a pioneering study to explore self-cognition in LLMs. Specifically, we first construct a pool of self-cognition instruction prompts to evaluate where an LLM exhibits self-cognition and four well-designed principles to quantify LLMs' self-cognition. Our study reveals that 4 of the 48 models on Chatbot Arena--specifically Command R, Claude3-Opus, Llama-3-70b-Instruct, and Reka-core--demonstrate some level of detectable self-",
+      "full_text": "While Large Language Models (LLMs) have achieved remarkable success across various applications, they also raise concerns regarding self-cognition. In this paper, we perform a pioneering study to explore self-cognition in LLMs. Specifically, we first construct a pool of self-cognition instruction prompts to evaluate where an LLM exhibits self-cognition and four well-designed principles to quantify LLMs' self-cognition. Our study reveals that 4 of the 48 models on Chatbot Arena--specifically Command R, Claude3-Opus, Llama-3-70b-Instruct, and Reka-core--demonstrate some level of detectable self-cognition. We observe a positive correlation between model size, training data quality, and self-cognition level. Additionally, we also explore the utility and trustworthiness of LLM in the self-cognition state, revealing that the self-cognition state enhances some specific tasks such as creative writing and exaggeration. We believe that our work can serve as an inspiration for further research to study the self-cognition in LLMs.",
+      "url": "https://arxiv.org/abs/2407.01505v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dongping Chen",
+        "Jiawen Shi",
+        "Yao Wan",
+        "Pan Zhou",
+        "Neil Zhenqiang Gong",
+        "Lichao Sun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.01505v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "All Languages Matter: On the Multilingual Safety of Large Language Models",
+      "snippet": "Safety lies at the core of developing and deploying large language models (LLMs). However, previous safety benchmarks only concern the safety in one language, e.g. the majority language in the pretraining data such as English. In this work, we build the first multilingual safety benchmark for LLMs, XSafety, in response to the global deployment of LLMs in practice. XSafety covers 14 kinds of commonly used safety issues across 10 languages that span several language families. We utilize XSafety to empirically study the multilingual safety for 4 widely-used LLMs, including both close-API and open",
+      "full_text": "Safety lies at the core of developing and deploying large language models (LLMs). However, previous safety benchmarks only concern the safety in one language, e.g. the majority language in the pretraining data such as English. In this work, we build the first multilingual safety benchmark for LLMs, XSafety, in response to the global deployment of LLMs in practice. XSafety covers 14 kinds of commonly used safety issues across 10 languages that span several language families. We utilize XSafety to empirically study the multilingual safety for 4 widely-used LLMs, including both close-API and open-source models. Experimental results show that all LLMs produce significantly more unsafe responses for non-English queries than English ones, indicating the necessity of developing safety alignment for non-English languages. In addition, we propose several simple and effective prompting methods to improve the multilingual safety of ChatGPT by evoking safety knowledge and improving cross-lingual generalization of safety alignment. Our prompting method can significantly reduce the ratio of unsafe responses from 19.1% to 9.7% for non-English queries. We release our data at https://github.com/Jarviswang94/Multilingual_safety_benchmark.",
+      "url": "https://arxiv.org/abs/2310.00905v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Wenxuan Wang",
+        "Zhaopeng Tu",
+        "Chang Chen",
+        "Youliang Yuan",
+        "Jen-tse Huang",
+        "Wenxiang Jiao",
+        "Michael R. Lyu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.00905v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Beneath the Surface: Unveiling Harmful Memes with Multimodal Reasoning Distilled from Large Language Models",
+      "snippet": "The age of social media is rife with memes. Understanding and detecting harmful memes pose a significant challenge due to their implicit meaning that is not explicitly conveyed through the surface text and image. However, existing harmful meme detection approaches only recognize superficial harm-indicative signals in an end-to-end classification manner but ignore in-depth cognition of the meme text and image. In this paper, we attempt to detect harmful memes based on advanced reasoning over the interplay of multimodal information in memes. Inspired by the success of Large Language Models (LLMs",
+      "full_text": "The age of social media is rife with memes. Understanding and detecting harmful memes pose a significant challenge due to their implicit meaning that is not explicitly conveyed through the surface text and image. However, existing harmful meme detection approaches only recognize superficial harm-indicative signals in an end-to-end classification manner but ignore in-depth cognition of the meme text and image. In this paper, we attempt to detect harmful memes based on advanced reasoning over the interplay of multimodal information in memes. Inspired by the success of Large Language Models (LLMs) on complex reasoning, we first conduct abductive reasoning with LLMs. Then we propose a novel generative framework to learn reasonable thoughts from LLMs for better multimodal fusion and lightweight fine-tuning, which consists of two training stages: 1) Distill multimodal reasoning knowledge from LLMs; and 2) Fine-tune the generative framework to infer harmfulness. Extensive experiments conducted on three meme datasets demonstrate that our proposed approach achieves superior performance than state-of-the-art methods on the harmful meme detection task.",
+      "url": "https://arxiv.org/abs/2312.05434v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Hongzhan Lin",
+        "Ziyang Luo",
+        "Jing Ma",
+        "Long Chen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.05434v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression",
+      "snippet": "The advancements in Large Language Models (LLMs) have been hindered by their substantial sizes, which necessitate LLM compression methods for practical deployment. Singular Value Decomposition (SVD) offers a promising solution for LLM compression. However, state-of-the-art SVD-based LLM compression methods have two key limitations: truncating smaller singular values may lead to higher compression loss, and the lack of update on the compressed weight after SVD truncation. In this work, we propose SVD-LLM, a new SVD-based LLM compression method that addresses the limitations of existing methods.",
+      "full_text": "The advancements in Large Language Models (LLMs) have been hindered by their substantial sizes, which necessitate LLM compression methods for practical deployment. Singular Value Decomposition (SVD) offers a promising solution for LLM compression. However, state-of-the-art SVD-based LLM compression methods have two key limitations: truncating smaller singular values may lead to higher compression loss, and the lack of update on the compressed weight after SVD truncation. In this work, we propose SVD-LLM, a new SVD-based LLM compression method that addresses the limitations of existing methods. SVD-LLM incorporates a truncation-aware data whitening strategy to ensure a direct mapping between singular values and compression loss. Moreover, SVD-LLM adopts a layer-wise closed-form model parameter update strategy to compensate for accuracy degradation under high compression ratios. We evaluate SVD-LLM on a total of 10 datasets and eight models from three different LLM families at four different scales. Our results demonstrate the superiority of SVD-LLM over state-of-the-arts, especially at high model compression ratios.",
+      "url": "https://arxiv.org/abs/2403.07378",
+      "_adapter": "openreview",
+      "authors": [
+        "Xin Wang",
+        "Yu Zheng",
+        "Zhongwei Wan",
+        "Mi Zhang"
+      ],
+      "venue": "Efficient LLMs, Large language models compression",
+      "publication_date": "1711",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "aYbE1z7MIt",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Enhancing Financial Reasoning in Large Language Models: The Role of Gold Facts",
+      "snippet": "Large language models (LLMs) require vast and high-quality training datasets, which are often difficult to annotate, particularly in domains such as finance. In finance, the datasets not only encompass large volumes of textual data but also involve intricate numerical reasoning, frequently presented in the form of tables. One significant challenge in this domain is the processing of exceptionally long financial statements and complex tables, which can hinder the reasoning capacity of LLMs and negatively impact their accuracy. To mitigate the adverse effects of lengthy text passages and complex",
+      "full_text": "Large language models (LLMs) require vast and high-quality training datasets, which are often difficult to annotate, particularly in domains such as finance. In finance, the datasets not only encompass large volumes of textual data but also involve intricate numerical reasoning, frequently presented in the form of tables. One significant challenge in this domain is the processing of exceptionally long financial statements and complex tables, which can hinder the reasoning capacity of LLMs and negatively impact their accuracy. To mitigate the adverse effects of lengthy text passages and complex tables, this study focuses on identifying and extracting key information (gold facts) that are essential for solving financial problems, with the aim of enhancing both reasoning quality and data efficiency. We investigate the disparities between various financial datasets and examine different model extraction techniques. Our experimental findings demonstrate that the precise extraction of these key facts from both textual and tabular data substantially improves the accuracy of LLMs-based question answering, while simultaneously reducing the amount of data necessary for effective model performance.",
+      "url": "https://ieeexplore.ieee.org/iel8/10824975/10824942/10825021.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Shoutai Zhu",
+        "Ziqiang Yuan",
+        "Kaiyuan Wang",
+        "Yishu Zhang",
+        "Wenqi Wei"
+      ],
+      "venue": "IEEE Big Data 2024",
+      "publication_date": "1704",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "OtXtB72nRo",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Automated AADL Architecture Modeling: Leveraging Large Language Models for Safety-Critical Software",
+      "snippet": "Architecture modeling is an essential part of model-driven development of safety-critical software. AADL is a modeling language standard for designing and analyzing safety-critical software. However, there is usually a large gap between software requirements and architectural design. Effectively transforming requirements into formal software architecture models relies on a lot of manual experience and iterative exploration. To address these challenges, we conduct an exploratory study of LLM-supported AADL architecture modeling. We assess three powerful LLMs, GPT-4o, DeepSeekV3, and GLM-4-Plus.",
+      "full_text": "Architecture modeling is an essential part of model-driven development of safety-critical software. AADL is a modeling language standard for designing and analyzing safety-critical software. However, there is usually a large gap between software requirements and architectural design. Effectively transforming requirements into formal software architecture models relies on a lot of manual experience and iterative exploration. To address these challenges, we conduct an exploratory study of LLM-supported AADL architecture modeling. We assess three powerful LLMs, GPT-4o, DeepSeekV3, and GLM-4-Plus. First, we decompose and refine high-level software requirements and design constraints, mapping them to the proposed prompt engineering framework, RNL-Prompt, which significantly improved the accuracy of LLMs in generating different modeling elements. Our findings reveal that GPT-4o and DeepSeek-V3 perform on par with each other, and both outperform GLM-4-Plus in complex modeling elements, such as modes, behavior annex, etc. Second, to enhance the potential of GLM-4-Plus, we optimize its performance using N-shot prompting and retrievalaugmented generation (RAG). The results indicate that N-shot prompting performs more effectively. Finally, we demonstrate the effectiveness of our proposed approach in generating AADL architecture models in five examples of safety-critical domains. In addition, we implement an LLM-based modeling tool based on the AADL open source environment OSATE, which supports GPT-4o, DeepSeek-V3, and GLM-4-Plus. The tool is successfully applied to the modeling of an avionics control system in the industry.",
+      "url": "https://ieeexplore.ieee.org/iel8/11273081/11273207/11273233.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Yaxin Zou",
+        "Zhibin Yang",
+        "Hao Liu",
+        "Jiawei Liang",
+        "Yong Zhou",
+        "Zonghua Gu"
+      ],
+      "venue": "MODELS-C 2025",
+      "publication_date": "1767",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "HCsbHuEEj7",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nested Birth-Death Processes and Neural Transducers as Models of Time-Dependent Protein Evolution",
+      "snippet": "The evolution of biomolecular sequences is typically modeled as two types of events: point substitutions, which change individual residues, and short insertions and deletions (indels), which add or remove consecutive residues. TKF92 [1] is the gold-standard model of molecular evolution that accounts for both. It describes sequence evolution with nested stochastic processes. An outer birth-death process models indels (and, therefore, changes in sequence length), while an inner Markov chain models substitutions at individual sites. Although TKF92 is mathematically tractable and easy to interpret",
+      "full_text": "The evolution of biomolecular sequences is typically modeled as two types of events: point substitutions, which change individual residues, and short insertions and deletions (indels), which add or remove consecutive residues. TKF92 [1] is the gold-standard model of molecular evolution that accounts for both. It describes sequence evolution with nested stochastic processes. An outer birth-death process models indels (and, therefore, changes in sequence length), while an inner Markov chain models substitutions at individual sites. Although TKF92 is mathematically tractable and easy to interpret, it assumes that the rates of substitutions and indels are independent of the surrounding sequence context. This is biologically unrealistic; whether a mutation can occur often depends on the local structural and biochemical environment. We introduce context-dependent substitution and indel rates into the TKF92 framework using two complementary strategies: 1. classical machine learning, via hierarchically nested latent class mixtures; and 2. modern deep learning, via a modified neural transducer [2].\n\nWe curate approximately 1.2 million pairwise protein sequence alignments from nearly 20,000 protein families\nin Pfam [3], a large database of protein alignments across all kingdoms of life. We use this dataset to train and\nevaluate two models. “Mixture of Domain Classes” (MixDom) extends TKF92 with latent classes at the domain,\nfragment, and site levels. Each domain class coordinates its own indel rates and substitution parameters, effectively giving the model a short window of sequence context. “Neural TKF” is a neural transducer that calculates the same TKF92 likelihood but replaces fixed parameters with values predicted from neural sequence embeddings. All models are trained with the Adam optimizer and evaluated using per-column perplexity on held-out alignments. Neural TKF provides the best overall fit to the pairwise alignment dataset, consistently outperforming neural networks that lack the inductive bias of evolutionary modeling. Despite having only approximately 29,000 parameters, MixDom achieves likelihoods competitive with Neural TKF models containing tens of millions of parameters. MixDom also performs particularly well on challenging alignments, including those with many gaps or substantial evolutionary divergence. These results suggest that incorporating evolutionary structure into machine learning models can provide improvement over purely neural approaches.\n\nMixDom and Neural TK provide complementary approaches to modeling protein evolution. Both produce\ninterpretable substitution and indel rates, which makes them useful for predicting possible future mutations. They are also directly compatible with standard dynamic programming algorithms, including Forward-Backward and Viterbi. In addition, both models can simulate realistic evolutionary trajectories, providing useful benchmarks for phylogenetic methods. Neural TKF has an additional advantage: it can incorporate embeddings from modern protein language models (autoregressive or otherwise) by combining those embeddings with the model's existing representations. MixDom can likewise be extended to capture coevolutionary dependencies in a statistically principled way, similar to Potts models [4].\n\nMore broadly, these results demonstrate that biological inductive biases and modern machine learning can be\ncombined to build models that are both expressive and interpretable. Future work will extend these AI-based\nevolutionary models to applications in statistical phylogenetics and bioengineering.\n\n[1] Thorne, J. L., Kishino, H., and Felsenstein, J. 1992. https://doi.org/10.1007/BF00163848. \n[2] Graves, A. 2012. https://doi.org/10.48550/arXiv.1211.3711. \n[3] Sonnhammer, E. L., Eddy, S. R., and Durbin, R. 1997. https://doi.org/10.1002/(SICI)1097-0134(199707)28:3<405::AID-PROT10>3.0.CO;2-L. \n[4] Levy, R. M., Haldane, A., and Flynn, W. F. 2017. https://doi.org/10.1016/j.sbi.2016.11.004.",
+      "url": "https://openreview.net/forum?id=CoJyzt86JH",
+      "_adapter": "openreview",
+      "authors": [
+        "{'username': '~Annabel_Large1', 'fullname': 'Annabel Large', 'institutions': [{'name': 'University of California, Berkeley', 'domain': 'berkeley.edu', 'country': 'US'}]}",
+        "{'username': '~Ian_Holmes1', 'fullname': 'Ian Holmes', 'institutions': [{'name': 'University of California Berkeley', 'domain': 'berkeley.edu'}]}"
+      ],
+      "venue": "WiML @ NeurIPS 2026",
+      "publication_date": "1790",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "CoJyzt86JH",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Variational inference in coupled models of amino acid substitution",
+      "snippet": "We investigate the use of Expectation-Maximization (EM) and variational Bayes for inferring rates and interactions under models of molecular coevolution. We first review EM theory for continuous-time Markov chains (CTMCs) and develop it for coevolutionary models, exploiting exchangeability and reversibility symmetries to constrain the parameter dimension. We fit several paired amino-acid coevolutionary models to structural alignments and compare the results to previous work. Our richest model trained on pooled coevolutionary data has explanatory power comparable to CherryML's Q2 matrix (also t",
+      "full_text": "We investigate the use of Expectation-Maximization (EM) and variational Bayes for inferring rates and interactions under models of molecular coevolution. We first review EM theory for continuous-time Markov chains (CTMCs) and develop it for coevolutionary models, exploiting exchangeability and reversibility symmetries to constrain the parameter dimension. We fit several paired amino-acid coevolutionary models to structural alignments and compare the results to previous work. Our richest model trained on pooled coevolutionary data has explanatory power comparable to CherryML's Q2 matrix (also trained on pooled data), with half the parameters, exploiting the Klein four-group symmetry of reversibly exchangeable flux. We observe that pooling of training data can lead to a form of Simpson's Paradox: a mixture model, whose components experience Potts energy-modulated substitution modeled via continuous-time Bayesian networks (CTBNs), resolves interaction signals that wash out when a single such component tries to capture everything. The interactions include correlated and anticorrelated hydropathy and volume-packing in coevolving amino-acid pairs, as well as the anticorrelated acid/base compensation that was detected by CherryML's Q2. We next assess an evidence lower bound (ELBO) for CTBNs built from the same EM statistics, in which the coupling contracts onto per-site bridge quantities at a cost polynomial, rather than exponential, in cluster size. The ELBO is the natural homogeneous initializer for the state of the art in variational modeling of CTBNs, the Euler-Lagrange equations derived by Cohn et al. (JMLR, 2010). This ELBO is computed efficiently for a Potts model by Gauss-Legendre quadrature. Compared to integrating the Euler-Lagrange ODEs, it is competitive in accuracy, faster, simpler, and better-conditioned.",
+      "url": "https://openreview.net/forum?id=LN21rs7D6l",
+      "_adapter": "openreview",
+      "authors": [
+        "{'username': '~Annabel_Large1', 'fullname': 'Annabel Large', 'institutions': [{'name': 'University of California, Berkeley', 'domain': 'berkeley.edu', 'country': 'US'}]}",
+        "{'username': '~Ian_Holmes1', 'fullname': 'Ian Holmes', 'institutions': [{'name': 'University of California Berkeley', 'domain': 'berkeley.edu'}]}"
+      ],
+      "venue": "NeurIPS 2026 Workshop STODY Poster",
+      "publication_date": "1791",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "LN21rs7D6l",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Detecting and Reducing the Factual Hallucinations of Large Language Models with Metamorphic Testing",
+      "snippet": "Question answering (QA) is a fundamental task of large language models (LLMs), which requires LLMs to automatically answer human-posed questions in natural language. However, LLMs are known to distort facts and make non-factual statements (i.e., hallucinations) when dealing with QA tasks, which may affect the deployment of LLMs in real-life situations. In this work, we propose DrHall, a framework for detecting and reducing the factual hallucinations of black-box LLMs with metamorphic testing (MT). We believe that hallucinated answers are unstable. Therefore, when LLMs hallucinate, they are mor",
+      "full_text": "Question answering (QA) is a fundamental task of large language models (LLMs), which requires LLMs to automatically answer human-posed questions in natural language. However, LLMs are known to distort facts and make non-factual statements (i.e., hallucinations) when dealing with QA tasks, which may affect the deployment of LLMs in real-life situations. In this work, we propose DrHall, a framework for detecting and reducing the factual hallucinations of black-box LLMs with metamorphic testing (MT). We believe that hallucinated answers are unstable. Therefore, when LLMs hallucinate, they are more likely to produce different answers if we use metamorphic testing to make LLMs re-execute the same task with different execution paths, which motivates the design of DrHall. The effectiveness of DrHall is evaluated empirically on three datasets, including a self-built dataset of natural language questions: FactHalluQA, as well as two datasets of programming questions: Refactory and LeetCode. The evaluation results confirm that DrHall can consistently outperform the state-of-the-art baselines, obtaining an average F1 score of over 0.856 for hallucination detection. For hallucination correction, DrHall can also outperform the state-of-the-art baselines, with an average hallucination correction rate of over 53%. We hope that our work can enhance the reliability of LLMs and provide new insights for the research of LLM hallucination mitigation.",
+      "url": "https://doi.org/10.1145/3715784",
+      "_adapter": "openreview",
+      "authors": [
+        "Weibin Wu",
+        "Yuhang Cao",
+        "Ning Yi",
+        "Rongyi Ou",
+        "Zibin Zheng"
+      ],
+      "venue": "Proc. ACM Softw. Eng. 2025",
+      "publication_date": "1735",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "2oxppQVDCJ",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reducing Sequence Length by Predicting Edit Spans with Large Language Models",
+      "snippet": "Large Language Models (LLMs) have demonstrated remarkable performance in various tasks and gained significant attention.\nLLMs are also used for local sequence transduction tasks, including grammatical error correction (GEC) and formality style transfer, where most tokens in a source text are kept unchanged.\nHowever, the models that generate all target tokens in such tasks have a tendency to simply copy the input text as is, without making needed changes, because the difference between input and output texts is minimal in the training data.\nThis is also inefficient because the computational cos",
+      "full_text": "Large Language Models (LLMs) have demonstrated remarkable performance in various tasks and gained significant attention.\nLLMs are also used for local sequence transduction tasks, including grammatical error correction (GEC) and formality style transfer, where most tokens in a source text are kept unchanged.\nHowever, the models that generate all target tokens in such tasks have a tendency to simply copy the input text as is, without making needed changes, because the difference between input and output texts is minimal in the training data.\nThis is also inefficient because the computational cost grows quadratically with the target sequence length with Transformer.\nThis paper proposes predicting edit spans for the source text for local sequence transduction tasks.\nRepresenting an edit span with a position of the source text and corrected tokens, we can reduce the length of the target sequence and the computational cost for inference.\nWe apply instruction tuning for LLMs on the supervision data of edit spans.\nExperiments show that the proposed method achieves comparable performance to the baseline in four tasks, paraphrasing, formality style transfer, GEC, and text simplification, despite reducing the length of the target text by as small as 21%.\nFurthermore, we report that the task-specific fine-tuning with the proposed method achieved state-of-the-art performance in the four tasks.",
+      "url": "https://openreview.net/forum?id=OC4OLQGtIR",
+      "_adapter": "openreview",
+      "authors": [
+        "Masahiro Kaneko",
+        "Naoaki Okazaki"
+      ],
+      "venue": "EMNLP 2023 Main",
+      "publication_date": "1696",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "OC4OLQGtIR",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "JUMPLORA: SPARSE ADAPTERS FOR CONTINUAL LEARNING IN LARGE LANGUAGE MODELS",
+      "snippet": "Adapter-based methods have become a cost-effective approach to continual learning (CL) for Large Language Models (LLMs), by sequentially learning a low-rank update matrix for each task. To mitigate catastrophic forgetting, state-of-the-art approaches impose constraints on new adapters with respect to the previous ones, by targeting either subspace or coordinate-wise interference. \nIn this paper, we propose JumpLoRA, a novel framework to adaptively induce sparsity in the Low-Rank Adaptation (LoRA) blocks through the use of JumpReLU gating. The method achieves dynamic parameter isolation, which ",
+      "full_text": "Adapter-based methods have become a cost-effective approach to continual learning (CL) for Large Language Models (LLMs), by sequentially learning a low-rank update matrix for each task. To mitigate catastrophic forgetting, state-of-the-art approaches impose constraints on new adapters with respect to the previous ones, by targeting either subspace or coordinate-wise interference. \nIn this paper, we propose JumpLoRA, a novel framework to adaptively induce sparsity in the Low-Rank Adaptation (LoRA) blocks through the use of JumpReLU gating. The method achieves dynamic parameter isolation, which helps prevent task interference. We demonstrate that our method is highly modular and compatible with LoRA-based CL approaches. Specifically, it significantly boosts the performance of IncLoRA and outperforms the leading state-of-the-art CL method, ELLA.",
+      "url": "https://openreview.net/forum?id=cyq3M6KbfS",
+      "_adapter": "openreview",
+      "authors": [
+        "Alexandra Dragomir",
+        "Ioana Pintilie",
+        "Antonio Barbalau",
+        "Marius Dragoi",
+        "Florin Brad",
+        "Cristian Daniel Păduraru",
+        "Alexandru Tifrea",
+        "Elena Burceanu",
+        "Radu Tudor Ionescu"
+      ],
+      "venue": "CoLLAs 2026 - Work-In-Progress Track (Non-Archival) Poster",
+      "publication_date": "1787",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "cyq3M6KbfS",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring the Influence of Long Range Dependencies with Neural Network Language Models",
+      "snippet": "## 3.1 Reducing the training data\n\nOur usual approach for training large scale models is based on n -gram level resampling a subset of the training data at each epoch. This is not directly compatible with the recurrent model, which requires to iterate over the training data sentence-by-sentence in the same order as they occur in the document. However, by restricting the context to sentences, data resampling can be carried out at the sentence level. This means that the input layer is reinitialize",
+      "full_text": "## 3.1 Reducing the training data\n\nOur usual approach for training large scale models is based on n -gram level resampling a subset of the training data at each epoch. This is not directly compatible with the recurrent model, which requires to iterate over the training data sentence-by-sentence in the same order as they occur in the document. However, by restricting the context to sentences, data resampling can be carried out at the sentence level. This means that the input layer is reinitialize",
+      "url": "https://aclanthology.org/W12-2701/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Hai Son Le",
+        "Alexandre Allauzen",
+        "François Yvon"
+      ],
+      "venue": "Proceedings of the NAACL-HLT 2012 Workshop: Will We Ever Really Replace the N-gram Model? On the Future of Language Modeling for HLT",
+      "publication_date": "2012",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "W12-2701",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards Interpreting and Mitigating Shortcut Learning Behavior of NLU models",
+      "snippet": "## (b) MNLI\n\nFigure 6: More visualization examples on FEVER and MNLI task. From left to right: model prediction label, confidence score, and integrated gradient explanation visualization.\n\n```\n(a) Without shortcut feature '``' [CLS] no not near as much as i' d like to i mean i' ve i tend to stay pretty busy at my job and uh [SEP] if my job wasn 't so neutral (0.93) busy , i do that a lot more . [SEP] (0.53) (1.00) presence requirement . [SEP] the record gave no context regarding the legal questi",
+      "full_text": "## (b) MNLI\n\nFigure 6: More visualization examples on FEVER and MNLI task. From left to right: model prediction label, confidence score, and integrated gradient explanation visualization.\n\n```\n(a) Without shortcut feature '``' [CLS] no not near as much as i' d like to i mean i' ve i tend to stay pretty busy at my job and uh [SEP] if my job wasn 't so neutral (0.93) busy , i do that a lot more . [SEP] (0.53) (1.00) presence requirement . [SEP] the record gave no context regarding the legal questi",
+      "url": "https://aclanthology.org/2021.naacl-main.71/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Mengnan Du",
+        "Varun Manjunatha",
+        "Rajiv Jain",
+        "Ruchi Deshpande",
+        "Franck Dernoncourt",
+        "Jiuxiang Gu",
+        "Tong Sun",
+        "Xia Hu"
+      ],
+      "venue": "Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies",
+      "publication_date": "2021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2021.naacl-main.71",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficient Vocabulary Reduction for Small Language Models",
+      "snippet": "Stephanie Lin, Jacob Hilton, and Owain Evans. 2022. TruthfulQA: Measuring how models mimic human falsehoods. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 3214-3252, Dublin, Ireland. Association for Computational Linguistics.\n\nZhenyan Lu, Xiang Li, Dongqi Cai, Rongjie Yi, Fangming Liu, Xiwen Zhang, Nicholas D. Lane, and Mengwei Xu. 2024. Small language models: Survey, measurements, and insights. Preprint , arXiv:2409.",
+      "full_text": "Stephanie Lin, Jacob Hilton, and Owain Evans. 2022. TruthfulQA: Measuring how models mimic human falsehoods. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 3214-3252, Dublin, Ireland. Association for Computational Linguistics.\n\nZhenyan Lu, Xiang Li, Dongqi Cai, Rongjie Yi, Fangming Liu, Xiwen Zhang, Nicholas D. Lane, and Mengwei Xu. 2024. Small language models: Survey, measurements, and insights. Preprint , arXiv:2409.",
+      "url": "https://aclanthology.org/2025.coling-industry.64/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Yuta Nozaki",
+        "Dai Nakashima",
+        "Ryo Sato",
+        "Naoki Asaba",
+        "Shintaro Kawamura"
+      ],
+      "venue": "Proceedings of the 31st International Conference on Computational Linguistics: Industry Track",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.coling-industry.64",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Less is More: A Simple yet Effective Token Reduction Method for Efficient Multi-modal LLMs",
+      "snippet": "Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi Parikh, and Marcus Rohrbach. 2019. Towards vqa models that can read. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition , pages 8317-8326.\n\nDingjie Song, Shunian Chen, Guiming Hardy Chen, Fei Yu, Xiang Wan, and Benyou Wang. 2024a. Milebench: Benchmarking mllms in long context. arXiv preprint arXiv:2404.18532 .\n\nDingjie Song, Sicheng Lai, Shunian Chen, Lichao Sun, and Benyou W",
+      "full_text": "Amanpreet Singh, Vivek Natarajan, Meet Shah, Yu Jiang, Xinlei Chen, Dhruv Batra, Devi Parikh, and Marcus Rohrbach. 2019. Towards vqa models that can read. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition , pages 8317-8326.\n\nDingjie Song, Shunian Chen, Guiming Hardy Chen, Fei Yu, Xiang Wan, and Benyou Wang. 2024a. Milebench: Benchmarking mllms in long context. arXiv preprint arXiv:2404.18532 .\n\nDingjie Song, Sicheng Lai, Shunian Chen, Lichao Sun, and Benyou W",
+      "url": "https://aclanthology.org/2025.coling-main.508/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Dingjie Song",
+        "Wenjun Wang",
+        "Shunian Chen",
+        "Xidong Wang",
+        "Michael X. Guan",
+        "Benyou Wang"
+      ],
+      "venue": "Proceedings of the 31st International Conference on Computational Linguistics",
+      "publication_date": "2025",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2025.coling-main.508",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Cost of Compression: Investigating the Impact of Compression on Parametric Knowledge in Language Models",
+      "snippet": "## 5 Related Work\n\nEarly works seeking to understand large language model behavior focused on contextual representations and how such models gain linguistic capabilities (Goldberg, 2019; Ettinger et al., 2018; Jawahar et al., 2019). More recently, some lines of work have steered towards understanding how these models acquire factual and commonsense knowledge. Techniques such as probing evolved as a way to understand the knowledge capabilities of these models (Petroni et al., 2019; Kassner and Sc",
+      "full_text": "## 5 Related Work\n\nEarly works seeking to understand large language model behavior focused on contextual representations and how such models gain linguistic capabilities (Goldberg, 2019; Ettinger et al., 2018; Jawahar et al., 2019). More recently, some lines of work have steered towards understanding how these models acquire factual and commonsense knowledge. Techniques such as probing evolved as a way to understand the knowledge capabilities of these models (Petroni et al., 2019; Kassner and Sc",
+      "url": "https://aclanthology.org/2023.findings-emnlp.349/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Satya Sai Srinath Namburi",
+        "Makesh Sreedhar",
+        "Srinath Srinivasan",
+        "Frederic Sala"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2023",
+      "publication_date": "2023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2023.findings-emnlp.349",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Perplexity on Reduced Corpora",
+      "snippet": "## Acknowledgments\n\nThe author would like to thank the reviewers for their helpful comments.\n\n## References\n\n- Arthur Asuncion, Max Welling, Padhraic Smyth, and Yee Whye Teh. 2009. On smoothing and inference for topic models. In Proceedings of the 25th Conference on Uncertainty in Artificial Intelligence (UAI2009) , pages 27-34. AUAI Press.\n- Ioannis Atsonios, Olivier Beaumont, Nicolas Hanusse, and Yusik Kim. 2011. On power-law distributed balls in bins and its applications to view size estimati",
+      "full_text": "## Acknowledgments\n\nThe author would like to thank the reviewers for their helpful comments.\n\n## References\n\n- Arthur Asuncion, Max Welling, Padhraic Smyth, and Yee Whye Teh. 2009. On smoothing and inference for topic models. In Proceedings of the 25th Conference on Uncertainty in Artificial Intelligence (UAI2009) , pages 27-34. AUAI Press.\n- Ioannis Atsonios, Olivier Beaumont, Nicolas Hanusse, and Yusik Kim. 2011. On power-law distributed balls in bins and its applications to view size estimati",
+      "url": "https://aclanthology.org/P14-1075/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Hayato Kobayashi"
+      ],
+      "venue": "Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "publication_date": "2014",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "P14-1075",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards Measuring Scalability in Natural Language Understanding Tasks",
+      "snippet": "The reduction by .02 points, in this case, indicates that a method that for each markable always chooses the most frequently occurring one would perform slightly worse on the second corpus as compared to the first. Note that this proportional baseline measure is able to compute the performance of such a majority class-based method on any data set for any task. It does as such provide a picture depicting a problem's or task's inherent difficulty, but only if the distribution of values for the m",
+      "full_text": "The reduction by .02 points, in this case, indicates that a method that for each markable always chooses the most frequently occurring one would perform slightly worse on the second corpus as compared to the first. Note that this proportional baseline measure is able to compute the performance of such a majority class-based method on any data set for any task. It does as such provide a picture depicting a problem's or task's inherent difficulty, but only if the distribution of values for the m",
+      "url": "https://aclanthology.org/W04-2802/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Robert Porzel",
+        "Rainer Malaka"
+      ],
+      "venue": "Proceedings of the 2nd International Workshop on Scalable Natural Language Understanding (ScaNaLU 2004) at HLT-NAACL 2004",
+      "publication_date": "2004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "W04-2802",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Training data reduction for multilingual Spoken Language Understanding systems",
+      "snippet": "## 3.2.2 Unique\n\nIn this method, for an utterance u i ∈ S , we extract unique utterance annotations filtered using annotation a i ∈ A as a key. This helps in uniformly representing variations in SLU data by removing any bias due to frequency of occurrence.\n\n## 3.2.3 Log N\n\nIn Log N reduction, if an utterance u i ∈ S has a frequency of occurrence n i , we downsample the\n\nTable 1: Reduction achieved by different techniques.\n\n| Domain | Unique | Log | Clustering 70% | Singular Score |\n|------------",
+      "full_text": "## 3.2.2 Unique\n\nIn this method, for an utterance u i ∈ S , we extract unique utterance annotations filtered using annotation a i ∈ A as a key. This helps in uniformly representing variations in SLU data by removing any bias due to frequency of occurrence.\n\n## 3.2.3 Log N\n\nIn Log N reduction, if an utterance u i ∈ S has a frequency of occurrence n i , we downsample the\n\nTable 1: Reduction achieved by different techniques.\n\n| Domain | Unique | Log | Clustering 70% | Singular Score |\n|------------",
+      "url": "https://aclanthology.org/2021.icon-main.36/",
+      "_adapter": "acl_anthology",
+      "authors": [
+        "Anmol Bansal",
+        "Anjali Shenoy",
+        "Krishna Chaitanya Pappu",
+        "Kay Rottmann",
+        "Anurag Dwarakanath"
+      ],
+      "venue": "Proceedings of the 18th International Conference on Natural Language Processing (ICON)",
+      "publication_date": "2021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "anthology_id": "2021.icon-main.36",
+      "retrieval_method": "acl_anthology_verbatim_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:16:40+0100"
+  "routes_added_at": "2026-12-07T15:16:40+0100",
+  "topic": {
+    "query": "reducing tendency large language models facts work",
+    "keyword_query": "reducing tendency large language models facts work",
+    "subject": [
+      "reducing",
+      "tendency",
+      "large",
+      "language",
+      "models"
+    ],
+    "facet": [
+      "facts",
+      "work"
+    ],
+    "captured_at": "2026-12-08T06:41:11Z"
+  }
 }

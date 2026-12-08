@@ -50,6 +50,16 @@
       "europe_pmc": "What do randomized trials show about ACE inhibitor outcomes in heart failure",
       "crossref": "What do randomized trials show about ACE inhibitor outcomes in heart failure",
       "arxiv": "ACE inhibitors heart failure"
+    },
+    "topic": {
+      "pubmed": "ACE inhibitors heart failure",
+      "cdc": "ACE inhibitors heart failure outcomes randomized trials",
+      "clinicaltrials_gov": "ACE inhibitors heart failure outcomes randomized trials",
+      "openfda": "ACE inhibitors heart failure outcomes randomized trials",
+      "openalex": "ACE inhibitors heart failure outcomes randomized trials",
+      "europe_pmc": "ACE inhibitors heart failure outcomes randomized trials",
+      "crossref": "ACE inhibitors heart failure outcomes randomized trials",
+      "arxiv": "ACE inhibitors heart failure"
     }
   },
   "candidates": [
@@ -461,6 +471,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -497,6 +512,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -533,6 +553,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -557,6 +582,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -579,6 +609,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "cdc",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "cdc",
           "rank": 4
         }
@@ -610,6 +645,11 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -634,6 +674,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -656,6 +701,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "cdc",
+          "rank": 7
+        },
+        {
+          "query": "topic",
           "adapter": "cdc",
           "rank": 7
         }
@@ -955,6 +1005,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -988,6 +1043,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -1031,6 +1091,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -1061,6 +1126,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1087,6 +1157,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 4
         }
@@ -1118,6 +1193,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 5
         }
@@ -1185,6 +1265,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -1217,6 +1302,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "europe_pmc",
           "rank": 0
         }
@@ -1255,6 +1345,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1285,6 +1380,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1317,6 +1417,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1990,6 +2095,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -2015,6 +2126,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2039,6 +2156,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -2075,6 +2198,12 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -2121,6 +2250,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2155,6 +2290,12 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -2283,6 +2424,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2413,6 +2559,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -2441,6 +2592,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2472,6 +2628,1008 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Role of the angiotensin‑converting enzyme 2 in aging and aging‑related diseases (Review).",
+      "snippet": "Angiotensin‑converting enzyme 2 (ACE2), a key component of the renin‑angiotensin system (RAS), plays a multifaceted role in aging and aging‑related diseases. The present review systematically summarizes the involvement of ACE2 in physiological aging including its effects on vascular, cardiac, renal, hepatic, and skeletal muscle systems, and in pathological conditions such as pulmonary arterial hypertension, atherosclerosis, heart failure, myocardial infarction, acute respiratory distress syndrome, and sepsis‑induced cardiomyopathy. Mechanistically, the regulation of ACE2 in aging is multifacet",
+      "full_text": "Angiotensin‑converting enzyme 2 (ACE2), a key component of the renin‑angiotensin system (RAS), plays a multifaceted role in aging and aging‑related diseases. The present review systematically summarizes the involvement of ACE2 in physiological aging including its effects on vascular, cardiac, renal, hepatic, and skeletal muscle systems, and in pathological conditions such as pulmonary arterial hypertension, atherosclerosis, heart failure, myocardial infarction, acute respiratory distress syndrome, and sepsis‑induced cardiomyopathy. Mechanistically, the regulation of ACE2 in aging is multifaceted. At the transcriptional level, factors such as silent information regulator 2 homolog 1 (SIRT1), chitinase 3‑like protein 1 (CHI3L1), the Brahma‑related gene 1 (Brg1)‑Forkhead box protein M1 (FoxM1) complex, and Apelin regulate the transcription of ACE2. Post‑translational modifications, including adenosine monophosphate‑activated protein kinase (AMPK)‑mediated phosphorylation and ubiquitination by mouse double minute 2 homolog (MDM2) or S‑phase kinase‑associated protein 2 (Skp2), critically influence the stability and activity of ACE2. Catalytically, ACE2 is regulated by its substrate, angiotensin II (Ang II), as well as by specific inhibitors such as the competitive inhibitor MLN‑4760 and the allosteric inhibitor DX600. Furthermore, ACE2 undergoes ectodomain shedding mediated primarily by a disintegrin and metalloprotease 17 (ADAM17) and transmembrane serine protease 2 (TMPRSS2), releasing soluble ACE2. The soluble form may retain enzymatic activity but loses tissue‑anchored signaling functions. In summary, targeting ACE2 and its associated signaling networks may provide novel strategies for delaying aging and preventing or treating aging‑related diseases. Accordingly, future research should focus on developing specific interventions to precisely regulate the expression and function of ACE2.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43136037/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chen, Chunyan",
+        "Zhang, Yuying",
+        "Yue, Hui",
+        "Zheng, Hanyue",
+        "Gu, Yihan",
+        "An, Sijing",
+        "Sun, Na",
+        "Miao, Lin"
+      ],
+      "venue": "International journal of molecular medicine",
+      "publication_date": "2027-Jan",
+      "doi": "10.3892/ijmm.2026.6072",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43136037",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Aging",
+        "Animals",
+        "Angiotensin-Converting Enzyme 2"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Novel Angiotensin-Converting Enzyme 2 Fusion Protein Reduces Cardiotoxic Effects of Doxorubicin.",
+      "snippet": "Anthracyclines, such as doxorubicin, are a cornerstone of chemotherapy and are the first-line therapy for high-risk breast cancer. Doxorubicin, however, induces dose-dependent cardiotoxicity that can lead to acute and chronic heart failure. In clinical studies with serial measurement of left ventricular ejection fraction (LVEF), targeting the Renin-Angiotensin System (RAS) with angiotensin-converting enzyme (ACE) inhibitors was effective in ≈ 40% of patients (responders), but in 45% of patients, there was no response in LVEF. As such, there is a critical need to find new cardioprotective strat",
+      "full_text": "Anthracyclines, such as doxorubicin, are a cornerstone of chemotherapy and are the first-line therapy for high-risk breast cancer. Doxorubicin, however, induces dose-dependent cardiotoxicity that can lead to acute and chronic heart failure. In clinical studies with serial measurement of left ventricular ejection fraction (LVEF), targeting the Renin-Angiotensin System (RAS) with angiotensin-converting enzyme (ACE) inhibitors was effective in ≈ 40% of patients (responders), but in 45% of patients, there was no response in LVEF. As such, there is a critical need to find new cardioprotective strategies. We posited that efficacy is limited by sole inhibition of the Angiotensin-II Type 1 Receptor (AT1R) RAS arm without activation of the mas receptor (MasR) RAS arm. To address this issue, we used a novel engineered angiotensin-converting enzyme 2 (ACE2) fusion protein therapeutic, which possesses enhanced activity and substrate specificity compared to wild-type ACE2 and contains a human IgG Fc domain that increase s circulation lifetime; this approach simultaneously attenuates AT1R activation and activates MasR. Mice treated with this protein, known as ACE2dm-Fc, in conjunction with doxorubicin administration had increased longitudinal body weight gain and were protected from left ventricular dysfunction and cardiac remodeling compared to mice receiving doxorubicin alone. Additionally, bulk-tissue RNA sequencing identified gene expression correlates of heart function that distinguished mice receiving both ACE2dm-Fc and doxorubicin from those given only doxorubicin. Our results establish ACE2dm-Fc's potential as a novel treatment for doxorubicin-induced decline in LVEF.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43134307/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Di Florio, Damian N",
+        "Nagaiah, Naveen K H",
+        "Weems, Capella R",
+        "Prah, Isaac E",
+        "Sloan, Olivia A",
+        "Ray, Christopher J",
+        "Advani, Pooja P",
+        "Fleming, Matthew R",
+        "Romero, Philip A",
+        "Heinzelman, Pete",
+        "Norton, Nadine"
+      ],
+      "venue": "bioRxiv : the preprint server for biology",
+      "publication_date": "2026-Nov",
+      "doi": "10.64898/2026.11.26.769584",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43134307",
+      "publication_types": [
+        "Journal Article",
+        "Preprint"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Comparative Evaluation of Clinical Outcomes Following Cardiac Resynchronization Therapy in Patients With Left Bundle Branch Block, Right Ventricular Pacing, and Additional Conduction Disorders.",
+      "snippet": "Right ventricular (RV) pacing induces ventricular dyssynchrony similar to that seen in left bundle branch block (LBBB). However, whether upgrading to cardiac resynchronization therapy (CRT) in patients with RV pacing has effects comparable to de novo CRT in patients with LBBB remains unknown. One hundred and fifty-two consecutive patients who underwent CRT were evaluated for CRT response and mortality. Patients were classified into three groups according to their baseline QRS morphology: LBBB group ( n = 62), RV pacing group ( n = 35), and non-LBBB ( n = 55) group. A responder was defined as a",
+      "full_text": "Right ventricular (RV) pacing induces ventricular dyssynchrony similar to that seen in left bundle branch block (LBBB). However, whether upgrading to cardiac resynchronization therapy (CRT) in patients with RV pacing has effects comparable to de novo CRT in patients with LBBB remains unknown. One hundred and fifty-two consecutive patients who underwent CRT were evaluated for CRT response and mortality. Patients were classified into three groups according to their baseline QRS morphology: LBBB group ( n = 62), RV pacing group ( n = 35), and non-LBBB ( n = 55) group. A responder was defined as a patient with a ≥ 5% increase in left ventricular ejection fraction or a ≥ 15% decrease in left ventricular end-systolic volume after CRT. The survival rate in the LBBB group was significantly higher than in the other two groups (log-rank p = 0.002 vs. RV pacing group, p = 0.015 vs. non-LBBB group). Multivariable analysis identified a higher estimated glomerular filtration rate (hazard ratio [HR] 0.781 per 15-mL/min increase, 95% confidence interval [CI] 0.648-0.942; p = 0.010), the RV pacing group (vs. the LBBB group: HR 2.680, 95% CI 1.321-5.438; p = 0.006), and use of angiotensin-converting enzyme inhibitors or angiotensin II receptor blockers (HR 0.486, 95% CI 0.277-0.852; p = 0.012) as independent predictors of mortality. The response rate was significantly higher in the LBBB group than in the other groups (86.9% vs. 64.3% [RV pacing] and 60.4% [non-LBBB], p = 0.004). Compared with de novo CRT patients with LBBB, those undergoing CRT upgrade from RV pacing exhibited a lower likelihood of response to CRT and poorer long-term survival. © 2026 The Author(s). Journal of Arrhythmia published by John Wiley & Sons Australia, Ltd on behalf of Japanese Heart Rhythm Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43115632/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Tsukamoto, Shota",
+        "Shimane, Akira",
+        "Takemoto, Makoto",
+        "Kurose, Jun",
+        "Ito, Mitsuaki",
+        "Yokoi, Kiminobu",
+        "Takaya, Tomofumi",
+        "Taniguchi, Yasuyo",
+        "Kawai, Hiroya"
+      ],
+      "venue": "Journal of arrhythmia",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/joa3.70529",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43115632",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Renin-angiotensin system in health and cardiovascular disease.",
+      "snippet": "The renin-angiotensin system (RAS) functions as a checks-and-balances system, coordinating cardiovascular homeostasis through the interaction of classical and non-classical signaling axes. Under pathological activation, the classical angiotensin-converting enzyme (ACE)/angiotensin (Ang) II/Ang II type 1 receptor (AT₁R) axis promotes vasoconstriction, inflammation, oxidative stress, fibrosis, and maladaptive remodeling, thereby contributing to vascular injury, hypertension, cardiomyopathy, and heart failure (HF). In parallel, counter-regulatory branches-including the ACE2/Ang-(1-7)/Mas receptor",
+      "full_text": "The renin-angiotensin system (RAS) functions as a checks-and-balances system, coordinating cardiovascular homeostasis through the interaction of classical and non-classical signaling axes. Under pathological activation, the classical angiotensin-converting enzyme (ACE)/angiotensin (Ang) II/Ang II type 1 receptor (AT₁R) axis promotes vasoconstriction, inflammation, oxidative stress, fibrosis, and maladaptive remodeling, thereby contributing to vascular injury, hypertension, cardiomyopathy, and heart failure (HF). In parallel, counter-regulatory branches-including the ACE2/Ang-(1-7)/Mas receptor, Ang-(1-9)/AT₂R, alamandine/Mas-related G-protein-coupled receptor D, Ang IV/AT₄R, and apelin/Elabela-apelin receptor axes-can exert vasodilatory, anti-inflammatory, and anti-fibrotic effects that preserve endothelial integrity and maintain myocardial function, although these actions are context-dependent. Together, these axes form a regulatory network essential for cardiovascular balance but susceptible to disruption under pathological stress. This review synthesizes evidence from the cardiac, vascular, renal, and immune systems to demonstrate that physiological functions and disease phenotypes are determined not by the absolute activity of any single RAS axis, but by the balance between classical and non-classical signaling. Current RAS-targeted therapies (ACE inhibitors, AT₁R blockers, AT₁R-neprilysin inhibitors, and mineralocorticoid receptor antagonists) effectively lower blood pressure and reduce mortality in HF with reduced ejection fraction, although substantial therapeutic gaps remain in conditions such as HF with preserved ejection fraction and resistant hypertension. Emerging strategies range from upstream suppression of hepatic angiotensinogen with zilebesiran to pathway-directed approaches such as AT₂R agonism with C21 and ACE2 augmentation with GSK2586881. Therefore, future therapeutic success depends on defining when, where, and in whom each RAS axis should be modulated, and on translating this knowledge into precision, context-specific interventions. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43113627/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ma, Chang",
+        "Yang, Rui",
+        "Ma, Lianyue",
+        "Li, Yihui",
+        "Zhang, Wencheng",
+        "Hao, Panpan",
+        "Zhang, Yun"
+      ],
+      "venue": "Signal transduction and targeted therapy",
+      "publication_date": "2026-Nov",
+      "doi": "10.1038/s41392-026-03159-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43113627",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Renin-Angiotensin System",
+        "Animals",
+        "Peptidyl-Dipeptidase A",
+        "Receptor, Angiotensin, Type 1",
+        "Cardiovascular Diseases",
+        "Heart Failure",
+        "Angiotensin II",
+        "Signal Transduction",
+        "Hypertension",
+        "Receptors, G-Protein-Coupled",
+        "Angiotensin-Converting Enzyme 2"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sex-related differences in the clinical characteristics and treatment of patients with heart failure with a left ventricular ejection fraction > 40%: The HF-POL study.",
+      "snippet": "Current guidelines for heart failure (HF) management and treatment do not account for sex-specific differences. We evaluated sex-related differences in clinical characteristics and treatment among patients with HF with left ventricular ejection fraction (LVEF) > 40%. Patients with HF and LVEF > 40% enrolled in the HF-POL study between October 2021 and July 2022 were analyzed. A total of 1,497 Polish patients (711 women and 786 men) were included. Women were older than men [female (F): 76 vs. male (M): 73; p < 0.0001], more symptomatic (New York Heart Association [NYHA] class F: 3 vs. M: 2; p <",
+      "full_text": "Current guidelines for heart failure (HF) management and treatment do not account for sex-specific differences. We evaluated sex-related differences in clinical characteristics and treatment among patients with HF with left ventricular ejection fraction (LVEF) > 40%. Patients with HF and LVEF > 40% enrolled in the HF-POL study between October 2021 and July 2022 were analyzed. A total of 1,497 Polish patients (711 women and 786 men) were included. Women were older than men [female (F): 76 vs. male (M): 73; p < 0.0001], more symptomatic (New York Heart Association [NYHA] class F: 3 vs. M: 2; p < 0.0001) and had higher N-terminal pro-B-type natriuretic peptide (NT-proBNP) levels (F: 1,917 pg/mL vs. M: 1,295.5 pg/mL; p < 0.0001). Women had significantly higher LVEF (F: 52% vs. M: 49.5%; p < 0.0001). A significantly higher proportion of men had an ischemic etiology of HF (F: 31.36% vs. M: 48.85%; p < 0.0001), while more women had hypertensive heart disease (F: 58.23% vs. M: 51.02%; p = 0.0052). Despite more severe symptoms in women, there was no difference in diuretic treatment between groups (F: 86.73% vs. M: 83.37%; p = 0.14). Women were less likely to receive angiotensin-converting enzyme inhibitors (ACEi) (F: 51.16% vs. M: 59.9%; p = 0.008) and statins (F: 66.09% vs. M: 73.09%; p = 0.0036) than men. Women with HF and LVEF > 40% were older, more symptomatic, more often had a nonischemic etiology of HF and were less likely to receive sufficient pharmacotherapy than men.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43111280/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ochijewicz-Tylicka, Dorota",
+        "Kapłon-Cieślicka, Agnieszka",
+        "Budnik, Monika",
+        "Gąsior, Mariusz",
+        "Gierlotka, Marek",
+        "Kasprzak, Jarosław D",
+        "Krakowiak, Bartosz",
+        "Krzesiński, Paweł",
+        "Nessler, Jadwiga",
+        "Niedziela, Jacek",
+        "Pawlak, Agnieszka",
+        "Tomaszuk-Kazberuk, Anna",
+        "Wita, Krystian",
+        "Mikusek-Pham Van, Marcin",
+        "Król, Anita",
+        "Bułka, Maciej",
+        "Grabowski, Marcin",
+        "Lelonek, Małgorzata"
+      ],
+      "venue": "Cardiology journal",
+      "publication_date": "2026",
+      "doi": "10.5603/cj.108428",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43111280",
+      "publication_types": [
+        "Journal Article",
+        "Multicenter Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Male",
+        "Heart Failure",
+        "Stroke Volume",
+        "Aged",
+        "Ventricular Function, Left",
+        "Sex Factors",
+        "Poland",
+        "Middle Aged",
+        "Natriuretic Peptide, Brain",
+        "Peptide Fragments"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Apelin/APJ System as a Complementary Target to Renin-Angiotensin-Aldosterone System Blockade in Cardiorenal Disease.",
+      "snippet": "Cardiorenal disease emerges from reciprocal injury among the heart, vasculature, kidney, and metabolic organs, with maladaptive neurohormonal activation as a central pathobiological driver. Although renin-angiotensin-aldosterone system (RAAS) blockade has transformed cardiorenal care, substantial residual risk persists despite contemporary multidrug therapy, including mineralocorticoid receptor antagonists and sodium-glucose cotransporter 2 inhibitors. This review summarizes mechanistic and translational evidence linking apelin/APJ signaling to RAAS regulation in cardiorenal disease, with emph",
+      "full_text": "Cardiorenal disease emerges from reciprocal injury among the heart, vasculature, kidney, and metabolic organs, with maladaptive neurohormonal activation as a central pathobiological driver. Although renin-angiotensin-aldosterone system (RAAS) blockade has transformed cardiorenal care, substantial residual risk persists despite contemporary multidrug therapy, including mineralocorticoid receptor antagonists and sodium-glucose cotransporter 2 inhibitors. This review summarizes mechanistic and translational evidence linking apelin/APJ signaling to RAAS regulation in cardiorenal disease, with emphasis on APJ-AT1R interaction, ACE2/Ang-(1-7)/Mas signaling, endothelial and metabolic protection, autophagy, inflammatory-fibrotic remodeling, apelin resistance, and emerging APJ agonists. Current evidence supports the apelin/APJ system as a compensatory cardiorenal network that may complement, rather than replace, evidence-based RAAS-directed therapy. Future studies should move beyond descriptive associations toward standardized apelin/Elabela assays, phenotype-specific disease models, combination-treatment experiments, and early clinical trials with renal, cardiovascular, biomarker, congestion, and safety endpoints. © The Author(s) 2026. Published by S. Karger AG.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43109691/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lin, Liya",
+        "Yu, Hanxiao",
+        "Jia, Mingyue",
+        "Song, Xiaoxiao"
+      ],
+      "venue": "Cardiorenal medicine",
+      "publication_date": "2026-Oct",
+      "doi": "10.1159/crm/abtag017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43109691",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Renin-Angiotensin System",
+        "Apelin",
+        "Apelin Receptors",
+        "Signal Transduction",
+        "Animals",
+        "Cardio-Renal Syndrome",
+        "Mineralocorticoid Receptor Antagonists",
+        "Angiotensin-Converting Enzyme 2"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Renin-angiotensin system inhibitors and survival in older adults with HFrEF or HFmrEF and CKD: a weighted cohort study.",
+      "snippet": "Elderly patients with heart failure with reduced or mildly reduced ejection fraction (left ventricular ejection fraction [LVEF] <50%) and chronic kidney disease (CKD) are underrepresented in trials. We evaluated the association between renin-angiotensin system inhibitor (RASi) use and all-cause mortality in this population. In the Aging Heart Zurich Registry (2014-2023), we studied patients aged ≥65 years with LVEF <50% and estimated glomerular filtration rate (eGFR) <60 mL/min/1.73 m², excluding dialysis, potassium >5.5 mmol/L and systolic blood pressure <90 mmHg. Current RASi use at baseline",
+      "full_text": "Elderly patients with heart failure with reduced or mildly reduced ejection fraction (left ventricular ejection fraction [LVEF] <50%) and chronic kidney disease (CKD) are underrepresented in trials. We evaluated the association between renin-angiotensin system inhibitor (RASi) use and all-cause mortality in this population. In the Aging Heart Zurich Registry (2014-2023), we studied patients aged ≥65 years with LVEF <50% and estimated glomerular filtration rate (eGFR) <60 mL/min/1.73 m², excluding dialysis, potassium >5.5 mmol/L and systolic blood pressure <90 mmHg. Current RASi use at baseline (prevalent-user design) was analysed with overlap-weighted Cox regression. Of 716 eligible patients, 684 were included: median age 77 years (interquartile range [IQR] 71-83), 216 women (31.6%), median LVEF 36% (IQR 28-44), median eGFR 44 mL/min/1.73 m² (IQR 33-52); 416 (60.8%) had LVEF <40% (HFrEF) and 268 (39.2%) LVEF 40-49% (HFmrEF). RASi were used by 392 patients (57.3%). Over a median follow-up of 3.2 years, 121 of 392 RASi users (30.9%; 9.4 per 100 person-years) and 136 of 292 non-users (46.6%; 16.8 per 100 person-years) died. RASi use was associated with lower mortality (hazard ratio [HR] 0.66, 95% confidence interval [CI] 0.49-0.90; p=0.009); five-year survival was 60.5% vs 50.2%. Results were similar after excluding 52 sacubitril/valsartan users (HR 0.70, 95% CI 0.51-0.95; p=0.023) and strongest in HFrEF (HR 0.58, 95% CI 0.40-0.85). RASi use fell from 68.2% at eGFR 45-59 to 33.3% at eGFR <15 mL/min/1.73 m² (p<0.001 for trend), while five-year mortality rose from 28.5% to 63.0%. In elderly patients with HFrEF or HFmrEF and CKD, RASi therapy was associated with lower mortality, yet use declined markedly as eGFR fell. © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43109630/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Puiu, Paul Catalin",
+        "Flammer, Andreas J",
+        "Ruschitzka, Frank",
+        "Hermann, Matthias"
+      ],
+      "venue": "ESC heart failure",
+      "publication_date": "2026-Nov",
+      "doi": "10.1093/eschf/xvag294",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43109630",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT01762852 — Efficacy and Safety Study of Intravenous Belimumab Versus Placebo in Subjects With Idiopathic Membranous Nephropathy",
+      "snippet": "WITHDRAWN. Glomerulonephritis, Membranous. The main clinical study will be a randomized, double-blind, placebo-controlled, long term study involving a 100 week treatment period. The purpose of this study is to test for superiority of treatment with belimumab 10 mg/kg plus supportive therapy compared to placebo plus supportive therapy in idiopathic membranous nephropathy (IMN). The purpose of this study is also to investigate the effect of ",
+      "full_text": "The main clinical study will be a randomized, double-blind, placebo-controlled, long term study involving a 100 week treatment period. The purpose of this study is to test for superiority of treatment with belimumab 10 mg/kg plus supportive therapy compared to placebo plus supportive therapy in idiopathic membranous nephropathy (IMN). The purpose of this study is also to investigate the effect of initiating earlier treatment with belimumab compared to delayed treatment with current immunosuppressive treatment regimens. The study will also determine the pharmacokinetic (PK) profile of belimumab and further explore the mechanism of action of Belimumab as well as effects on quality of life. All subjects (on either active treatment or placebo) will receive background supportive therapy throughout the main clinical study, which includes angiotensin-converting enzyme inhibitors (ACEi) and/or angiotensin receptor blockers (ARBs) unless contraindicated and may include statins, diuretics, dietary salt restriction but excludes immunosuppressants (except low dose corticosteroids). Screening will be done within 5 to 2 weeks before the first scheduled dose of study treatment. A total of 94 evaluable subjects will be randomized in a 1:1 ratio such that 47 subjects receive intravenous belimumab 10 mg/kg and 47 receive intravenous placebo. Subjects will be dosed on Days 0, 14, 28 and then every 4 weeks through to, and including, Week 100, resulting in a total of 27 doses (giving 104 weeks of drug exposure). The dosing frequency will be adjusted to every 2 weeks if the subject's proteinuria as assessed by urinary protein creatinine ratio (PCR) is greater than 1000mg/mmol (greater than 10 g/24 h), to compensate for loss of belimumab in the urine. Subjects who are withdrawn from study treatment at any time during the study, eg for rescue therapy, will participate in follow-up visits every 12 weeks up to week 104. A subject will be regarded as having completed the main clinical study if they complete all phases of the main clinical study (screening, treatment period, 4 week and 16 week post last dose short term safety follow-up). Subjects who complete the main clinical study will therefore participate in the main clinical study for approximately 28 months. After the main clinical study, there will be a 5 year (long term) follow-up phase to assess long term outcomes.",
+      "url": "https://clinicaltrials.gov/study/NCT01762852",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT01762852",
+      "trial_status": "WITHDRAWN",
+      "conditions": [
+        "Glomerulonephritis, Membranous"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03417388 — Women's IschemiA TRial to Reduce Events In Non-ObstRuctive CAD",
+      "snippet": "ACTIVE_NOT_RECRUITING. Coronary Artery Disease. The Ischemia-IMT (Ischemia-Intensive Medical Treatment Reduces Events in Women with Non-Obstructive CAD), subtitle: Women's Ischemia Trial to Reduce Events in Non-Obstructive CAD (WARRIOR) trial is a multicenter, prospective, randomized, blinded outcome evaluation (PROBE design) evaluating intensive statin/ACE-I (or ARB)/aspirin treatment (IMT) vs. usual care (UC) in 4,422 symptomatic women patien",
+      "full_text": "The Ischemia-IMT (Ischemia-Intensive Medical Treatment Reduces Events in Women with Non-Obstructive CAD), subtitle: Women's Ischemia Trial to Reduce Events in Non-Obstructive CAD (WARRIOR) trial is a multicenter, prospective, randomized, blinded outcome evaluation (PROBE design) evaluating intensive statin/ACE-I (or ARB)/aspirin treatment (IMT) vs. usual care (UC) in 4,422 symptomatic women patients with symptoms and/or signs of ischemia but no obstructive CAD. The hypothesis is that IMT will reduce major adverse coronary events (MACE) 20% vs. UC. The primary outcome is first occurrence of MACE as death, nonfatal MI, nonfatal stroke/transient ischemic attack (TIA) or hospitalization for heart failure or angina. Secondary outcomes include quality of life, time to \"return to duty\"/work, health resource consumption, angina, cardiovascular (CV) death and primary outcome components. Events will be adjudicated by an experienced Clinical Events Committee (CEC). Follow-up was planned to be 3-years using 50 sites: primarily VA and Active Duty Military Hospitals/Clinics and a National Patient-Centered Clinical Research Network (PCORnet) clinical data research network (CDRN)(OneFlorida Consortium). The number of sites were increased and follow up was modified to continue until the last patient enrolled was followed until trial follow up was completed. Recruitment was complete January 6, 2024.\n\nThis study is being conducted to determine whether intensive medication treatment to modify risk factors and vascular function in women patients with coronary arteries showing no flow limit obstruction but with cardiac symptoms (i.e., chest pain, shortness of breath) will reduce the patient's likelihood of dying, having a heart attack, stroke/TIA or being hospitalized for cardiac reasons. The results will provide evidence data necessary to inform future guidelines regarding how best to treat this growing population of patients, and ultimately improve the patient's cardiac health and quality of life and reduce health-care costs.",
+      "url": "https://clinicaltrials.gov/study/NCT03417388",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03417388",
+      "trial_status": "ACTIVE_NOT_RECRUITING",
+      "conditions": [
+        "Coronary Artery Disease"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06750549 — Mobile Application for Patient Engagement and Physician-Directed Remote Management of Heart Failure",
+      "snippet": "COMPLETED. Heart Failure. The ENGAGE-HF mobile application tracks three key features over time: (1) heart failure health status, (2) vital signs (e.g., blood pressure, heart rate) and weight, and (3) the quality of heart failure medication therapy. Helping patients understand how these characteristics interact and change over time may improve their ability to understand and manage heart failure.\n\nIn this study, the investi",
+      "full_text": "The ENGAGE-HF mobile application tracks three key features over time: (1) heart failure health status, (2) vital signs (e.g., blood pressure, heart rate) and weight, and (3) the quality of heart failure medication therapy. Helping patients understand how these characteristics interact and change over time may improve their ability to understand and manage heart failure.\n\nIn this study, the investigators aim to evaluate whether the ENGAGE-HF mobile application, by facilitating the behavior change strategies of self-monitoring and feedback, and a clinician-facing dashboard, improves the optimization of heart failure guideline-directed medical therapies (GDMT) and quality of life.\n\nAn optional sub-study of cognitive function will invite all eligible participants enrolled in the main study to participate.",
+      "url": "https://clinicaltrials.gov/study/NCT06750549",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06750549",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06665919 — The Study of CYP2C19 Genotype-Guided Clopidogrel Treatment Models",
+      "snippet": "COMPLETED. Coronary Artery Disease, Clopidogrel Resistance, Coronary Thrombosis. The study purposed to learn how clopidogrel-based antiplatelet treatment for preventing adverse cardiovascular events after ePCI works in chronic coronary artery disease when guided by personal genetic characteristics for drug metabolism.\n\nThe study aimed to answer two research questions:\n\n* Does CYP2C19 genotype-guided clopidogrel treatment provide better clinical outcomes when compared with conv",
+      "full_text": "The study purposed to learn how clopidogrel-based antiplatelet treatment for preventing adverse cardiovascular events after ePCI works in chronic coronary artery disease when guided by personal genetic characteristics for drug metabolism.\n\nThe study aimed to answer two research questions:\n\n* Does CYP2C19 genotype-guided clopidogrel treatment provide better clinical outcomes when compared with conventional treatment selection led without CYP2C19 genotyping?\n* Can CYP2C19 genotype-guided antiplatelet treatment be beneficially applied in real-world clinical practice?\n\nAfter obtaining the informed consent eligible study participants screened by inclusion and exclusion criteria were randomized and allocated into two groups:\n\n* for whom the CYP2C19 genotype-guided clopidogrel treatment has been applied - the experimental group,\n* for whom conventional clopidogrel has been applied without CYP2C19 genotyping - the control group.\n\nThe experimental group participants underwent CYP2C19 genotyping. Study participants with CYP2C19 normal function alleles (NFA) \\*2, \\*3 genotypes constituted the separate experimental arm and received clopidogrel-based preventive antiplatelet treatment.\n\nParticipants with CYP2C19 \\*2 and \\*3 loss of function (LoF) alleles were allocated to the separate experimental group and received preventive antiplatelet treatment alternative to clopidogrel.\n\nStudy participants who had not undergone CYP2C19 genotyping and received conventional preventive antiplatelet treatment with clopidogrel were assigned as active comparators.\n\nAll participants in the experimental and comparator groups underwent standard clinical investigations by current guideline recommendations for:\n\n* the initial assessment,\n* follow-up and detection of major adverse cardiovascular events. All patients received the conventional drug treatment by current guideline recommendations for chronic coronary artery disease and comorbid condition management and adverse cardiovascular events prevention.\n\nThe main research outcome measures include:\n\n* evaluating clinical outcomes of CYP2C19 genotype-guided antiplatelet treatment application,\n* describing models for application of CYP2C19 genotype-guided antiplatelet treatment,\n* learning about potential access points to the real practice process pipeline for implementation of genotype-guided medication treatment.",
+      "url": "https://clinicaltrials.gov/study/NCT06665919",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06665919",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Coronary Artery Disease",
+        "Clopidogrel Resistance",
+        "Coronary Thrombosis",
+        "Adverse Cardiac Events",
+        "Bleeding"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07950137 — AI-ECG Screening for Early Heart Failure Diagnosis",
+      "snippet": "NOT_YET_RECRUITING. Heart Failure, Left Ventricular (LV) Systolic Dysfunction. The goal of this parallel-group cluster randomized clinical trial is to evaluate whether opportunistic screening for left ventricular systolic dysfunction (LVSD), using an artificial intelligence algorithm applied to electrocardiograms (AI-ECG), increases the detection of previously unrecognized LVSD among adults aged ≥40 years receiving routine care in primary healthcare centers within the Brazil",
+      "full_text": "The goal of this parallel-group cluster randomized clinical trial is to evaluate whether opportunistic screening for left ventricular systolic dysfunction (LVSD), using an artificial intelligence algorithm applied to electrocardiograms (AI-ECG), increases the detection of previously unrecognized LVSD among adults aged ≥40 years receiving routine care in primary healthcare centers within the Brazilian Public Health System. LVSD is a key finding in the diagnosis of heart failure with reduced ejection fraction (HFrEF), a condition for which effective guideline-directed medical therapies are available but which remains underdiagnosed and undertreated.\n\nThe study will also evaluate the effects of AI-ECG screening on clinical management, healthcare utilization, implementation outcomes, and healthcare costs.\n\nThe main questions this study aims to answer are:\n\n1. Does adding AI-ECG screening to usual clinical assessment increase the proportion of patients with newly identified LVSD (left ventricular ejection fraction \\<50%) within six months compared with clinical assessment alone?\n2. Does AI-ECG screening improve the use of echocardiography, the recognition by primary care teams, and the initiation or optimization of guideline-directed medical therapy for HFrEF?\n3. How do LVSD detection rates differ between patients identified through AI-ECG screening alone and those identified through clinical suspicion alone?\n4. Is this screening strategy feasible, acceptable, and cost-effective when implemented in primary healthcare?\n\nPrimary healthcare centers will be randomized to either an intervention group, in which AI-ECG screening results will be provided alongside the standard ECG report, or a control group receiving usual care without AI-ECG results.\n\nParticipants will:\n\n1. Undergo a routine 12-lead electrocardiogram (ECG), as clinically indicated by their primary care physician.\n2. Be referred for echocardiography based on clinical suspicion of LVSD in both groups or, additionally, a positive AI-ECG screening result in the intervention group.\n3. Receive educational materials about HFrEF if newly diagnosed, while participating healthcare professionals will receive educational interventions on heart failure diagnosis and management.\n4. Complete questionnaires evaluating educational interventions, when applicable.\n5. Be followed for six months to assess newly identified LVSD, treatment initiation and optimization, healthcare utilization (including emergency visits and hospitalizations), mortality, implementation outcomes, and healthcare costs.",
+      "url": "https://clinicaltrials.gov/study/NCT07950137",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07950137",
+      "trial_status": "NOT_YET_RECRUITING",
+      "conditions": [
+        "Heart Failure",
+        "Left Ventricular (LV) Systolic Dysfunction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ACE Inhibitors in Heart Failure: What More Do We Need to Know?",
+      "snippet": "ACE Inhibitors in Heart Failure: What More Do We Need to Know?",
+      "full_text": null,
+      "url": "https://openalex.org/W1997002994",
+      "_adapter": "openalex",
+      "authors": [
+        "Catherine Demers",
+        "Anita Mody",
+        "Koon Kang Teo",
+        "Robert Samuel McKelvie"
+      ],
+      "venue": "American Journal of Cardiovascular Drugs",
+      "publication_date": "2005",
+      "doi": "10.2165/00129784-200505060-00002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ACE inhibitors",
+        "heart failure",
+        "left ventricular systolic dysfunction",
+        "lisinopril",
+        "dose titration",
+        "renin-angiotensin-aldosterone system blockade",
+        "angiotensin receptor blockers",
+        "candesartan",
+        "valsartan",
+        "combination therapy",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "renal function monitoring",
+        "serum potassium monitoring",
+        "ATLAS trial",
+        "Heart Failure Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cardiovascular Effects of a Broad Range of Interventions for Adults with Prediabetes: A Systematic Review of Randomized Controlled Trials.",
+      "snippet": "<h4>Background</h4>Prediabetes affects a huge global population and markedly increases subsequent cardiovascular risk. Despite the growing burden, comprehensive evidence on the cardiovascular effects of various interventions remains limited. This systematic review aims to evaluate the cardiovascular benefits of a broad range of interventions conducted in randomized controlled trials in patients with prediabetes.<h4>Methods</h4>We systematically searched MEDLINE, Embase, and Cochrane Library from inception to 13 August 2026 for randomized controlled trials (≥12 weeks follow-up) conducted in pat",
+      "full_text": "<h4>Background</h4>Prediabetes affects a huge global population and markedly increases subsequent cardiovascular risk. Despite the growing burden, comprehensive evidence on the cardiovascular effects of various interventions remains limited. This systematic review aims to evaluate the cardiovascular benefits of a broad range of interventions conducted in randomized controlled trials in patients with prediabetes.<h4>Methods</h4>We systematically searched MEDLINE, Embase, and Cochrane Library from inception to 13 August 2026 for randomized controlled trials (≥12 weeks follow-up) conducted in patients with prediabetes. Studies involving pregnant women or individuals under 18 years of age were excluded. The primary outcomes were any cardiovascular events, including coronary heart disease, myocardial infarction, stroke, heart failure, peripheral vascular disease, acute coronary syndromes, revascularization, atrial fibrillation, and CVD hospitalization or death. Two investigators independently conducted study selection, data extraction, and risk of bias assessment. Given substantial heterogeneity across studies, narrative synthesis was performed instead of meta-analysis.<h4>Results</h4>We identified 22 studies (25 publications), with sample sizes ranging from 20 to 11,696 participants (median age 63 years) followed up for a median of 3.3 years. Interventions encompassed glucose-lowering, antihypertensive, lipid-lowering, lifestyle, and nutritional approaches. SGLT-2 inhibitors reduced hospitalization for heart failure compared with placebo, including dapagliflozin (RR 0.75, 95% CI 0.58-0.98, <i>p</i> = 0.036) and empagliflozin (RR 0.75, 95% CI 0.60-0.93, <i>p</i> = 0.010) in patients with prediabetes and heart failure. Semaglutide reduced major adverse cardiovascular events in patients with prediabetes, pre-existing cardiovascular disease, and overweight. Evidence on acarbose treatment remained inconclusive. Antihypertensive drugs showed no significant cardiovascular benefits in patients with prediabetes with comorbid hypertension, CVD, or other risk factors, whereas lipid-lowering therapy with pravastatin significantly reduced cardiovascular events in patients with prediabetes with a history of myocardial infarction or unstable angina (RR 0.81, 95% CI 0.70-0.95, <i>p</i> = 0.008). Lifestyle and nutritional interventions lacked sufficient evidence to reduce CVD risk.<h4>Conclusion</h4>Current evidence suggests that cardiovascular benefits of interventions in adults with prediabetes are modest and dependent on both comorbidity profiles and intervention types, with some benefits observed for SGLT2 inhibitors, semaglutide and pravastatin in reducing cardiovascular events for secondary prevention. These findings highlight substantial evidence gaps and the need for dedicated cardiovascular outcome trials in patients with prediabetes.",
+      "url": "https://doi.org/10.3390/medsci14070795",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liu S",
+        "Liu J",
+        "Chai S",
+        "Cai J",
+        "Long Y",
+        "Tian Q",
+        "Han Y",
+        "Husi H",
+        "Yang Z",
+        "Meng W"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-18",
+      "doi": "10.3390/medsci14070795",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43091434",
+      "subject_terms": [
+        "Cardiovascular events",
+        "Systematic review",
+        "Interventions",
+        "Prediabetes",
+        "Humans",
+        "Cardiovascular Diseases",
+        "Prediabetic State",
+        "Hypoglycemic Agents",
+        "Adult",
+        "Female",
+        "Randomized Controlled Trials as Topic",
+        "Glucagon-Like Peptide-1 Receptor Agonists",
+        "Semaglutide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Therapeutic sequencing in cardiovascular-kidney-metabolic syndrome: a stage- and phenotype-based approach.",
+      "snippet": "Cardiovascular-kidney-metabolic (CKM) syndrome refers to the intertwined effects of increased adiposity, metabolic risk factors, chronic kidney disease (CKD), and cardiovascular disease (CVD). Although many therapies have been developed for the management of cardiovascular, kidney, and metabolic diseases, recommendations for their use are distributed across separate disease-specific guidelines. The clinician needs to decide on the order of initiation of therapies, whether therapies can be taken together, and how the order of initiation changes based on the stage of CKM, predominant phenotype, ",
+      "full_text": "Cardiovascular-kidney-metabolic (CKM) syndrome refers to the intertwined effects of increased adiposity, metabolic risk factors, chronic kidney disease (CKD), and cardiovascular disease (CVD). Although many therapies have been developed for the management of cardiovascular, kidney, and metabolic diseases, recommendations for their use are distributed across separate disease-specific guidelines. The clinician needs to decide on the order of initiation of therapies, whether therapies can be taken together, and how the order of initiation changes based on the stage of CKM, predominant phenotype, level of renal function, presence of albuminuria, hypertension, hyperkalemia, congestion, obesity, drug tolerance, treatment access, and feasibility. This review suggests a stage- and phenotype-oriented therapeutic sequence across CKM conditions. It includes lifestyle and obesity therapy, renin-angiotensin system (RAS) inhibition, sodium-glucose cotransporter-2 inhibition, mineralocorticoid receptor antagonism, incretin therapies, heart failure drugs, hypertension management, and lipid-lowering therapies.",
+      "url": "https://doi.org/10.3389/fcvm.2026.1952781",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Senapati SG",
+        "Ramadurgum P",
+        "Mukherjee D"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-11",
+      "doi": "10.3389/fcvm.2026.1952781",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43095240",
+      "subject_terms": [
+        "Heart Failure",
+        "Chronic Kidney Disease",
+        "Therapeutic Sequencing",
+        "Glucagon-Likeg Peptidelp-1 Receptor Agonists",
+        "Sodium-Glucose Cotransporter-2sglt2 Inhibitors",
+        "Cardiovascular-kidney-metabolic Syndrome"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Target-dose vs below-target-dose ACE inhibitors and lower risk of kidney failure and mortality in US Veterans with HFrEF.",
+      "snippet": "<h4>Aims</h4>In randomized controlled trials, target-dose angiotensin-converting enzyme inhibitors (ACEIs) and angiotensin receptor blockers (ARBs) improved clinical outcomes in patients with heart failure with reduced ejection fraction (HFrEF), although the mortality reduction was not statistically significant. Target doses worsened kidney function, but kidney failure (KF) was not evaluated. We compared KF and mortality between below-target-dose and target-dose ACEIs and ARBs in patients with HFrEF, overall and stratified by advanced chronic kidney disease (CKD) status.<h4>Methods</h4>Of the ",
+      "full_text": "<h4>Aims</h4>In randomized controlled trials, target-dose angiotensin-converting enzyme inhibitors (ACEIs) and angiotensin receptor blockers (ARBs) improved clinical outcomes in patients with heart failure with reduced ejection fraction (HFrEF), although the mortality reduction was not statistically significant. Target doses worsened kidney function, but kidney failure (KF) was not evaluated. We compared KF and mortality between below-target-dose and target-dose ACEIs and ARBs in patients with HFrEF, overall and stratified by advanced chronic kidney disease (CKD) status.<h4>Methods</h4>Of the 154 945 Veterans with HFrEF (left ventricular ejection fraction ≤ 40%) and no baseline KF, 134 046 were initiated on ACEIs (target-dose, n = 37 667), and 20 899 were initiated on ARBs (target-dose, n = 4017) during 2000-18. While remaining blinded to study outcomes, we assembled two propensity score-matched cohorts: ACEI (N = 70 860; target-dose, n = 35 430) and ARB (N = 7900; target-dose, n = 3950), balanced on 76 baseline characteristics. Hazard ratios [95% confidence intervals (CIs)] associated with target doses were estimated for 5-year KF and 5-year all-cause mortality, through 31 December 2023.<h4>Results</h4>In the ACEI cohort, target-dose was associated with an 18% (95% CI, 11%-25%) lower risk of KF and a 6% (95% CI, 3%-8%) lower risk of death. Subgroup and spline analyses showed that the KF association was significant among those with baseline estimated glomerular filtration rate < 35 mL/min/1.73 m2, whereas the mortality association was significant among those with estimated glomerular filtration rate ≥ 35 mL/min/1.73 m2. Target-dose ACEIs were associated with a 3% (95% CI, 1%-6%) higher risk of heart failure hospitalization and a 7% (95% CI, 0%-14%) higher risk of hospitalization due to acute kidney injury. In the ARB cohort, target-dose had no association with outcomes.<h4>Conclusion</h4>Among patients with HFrEF, target-dose (vs below-target-dose) ACEIs, but not ARBs, were associated with a lower risk of KF (despite a higher risk of AKI), which was limited to those with advanced chronic kidney disease. The survival benefit was modest and limited to those without advanced chronic kidney disease.",
+      "url": "https://doi.org/10.1093/ejhf/xuag076",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Ahmed AA",
+        "Lu F",
+        "Zhang S",
+        "Raman VK",
+        "Patel SS",
+        "Morgan CJ",
+        "Faselis C",
+        "Lam PH",
+        "Fonarow GC",
+        "Heidenreich PA",
+        "Ahmad T",
+        "Anker SD",
+        "Metra M",
+        "Pitt B",
+        "Butler J",
+        "Zullo AR",
+        "Moore HJ",
+        "Vargas JD",
+        "Arundel C",
+        "Sánchez-Vallejo CA",
+        "Deedwania P",
+        "Sheriff HM",
+        "Zeng-Treitler Q",
+        "Wu WC",
+        "Ahmed A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1093/ejhf/xuag076",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "41797492",
+      "subject_terms": [
+        "Mortality",
+        "kidney failure",
+        "Ace Inhibitors",
+        "Target Dose",
+        "Hfref",
+        "Us Veterans",
+        "Humans",
+        "Angiotensin-Converting Enzyme Inhibitors",
+        "Stroke Volume",
+        "Glomerular Filtration Rate",
+        "Survival Rate",
+        "Risk Factors",
+        "Dose-Response Relationship, Drug",
+        "Aged",
+        "Middle Aged",
+        "Veterans"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Finerenone and SGLT2 Inhibitors in Cardiorenal Disease: A Phenotype-Based Approach to Nephroprotection.",
+      "snippet": "<b>Background/Objectives</b>: Patients with chronic kidney disease (CKD), although treated with optimal renin-angiotensin-aldosterone system (RAAS) blockade, remain at substantial residual risk of disease progression and cardiovascular events. The recent arrival of sodium-glucose cotransporter-2 (SGLT2) inhibitors, and non-steroidal mineralocorticoid receptor antagonist finerenone, has expanded the therapeutic options with complementary mechanisms of action. In order to optimize treatment, this work proposes moving beyond a \"one-size-fits-all\" approach, toward a framework tailored to individua",
+      "full_text": "<b>Background/Objectives</b>: Patients with chronic kidney disease (CKD), although treated with optimal renin-angiotensin-aldosterone system (RAAS) blockade, remain at substantial residual risk of disease progression and cardiovascular events. The recent arrival of sodium-glucose cotransporter-2 (SGLT2) inhibitors, and non-steroidal mineralocorticoid receptor antagonist finerenone, has expanded the therapeutic options with complementary mechanisms of action. In order to optimize treatment, this work proposes moving beyond a \"one-size-fits-all\" approach, toward a framework tailored to individual characteristics, disease drivers, and cardiovascular risk. <b>Methods</b>: A narrative review of pivotal clinical trials on SGLT2 inhibitors and finerenone, including mechanistic data and novel biomarkers, was conducted. Integrating evidence on combination therapy (CONFIDENCE trial) and kidney damage markers, a therapeutic algorithms and safety considerations were developed in accordance with the latest Kidney Disease: Improving Global Outcomes (KDIGO) 2024 and Italian SNLG/ISS guidelines. <b>Results</b>: SGLT2 inhibitors are established as a key component of chronic kidney disease treatment, regardless of diabetes status. Finerenone, added to RAAS blockade, provides significant renal and cardiovascular benefits in patients with diabetes, with recent trials suggesting similar benefits in non-diabetic populations. Given their complementary mechanisms and synergistic albuminuria reduction (CONFIDENCE trial), and considering the large compatibility of safety profiles, a phenotype-based procedure was proposed, integrating traditional and emerging biomarkers, in order to guide when to prioritize SGLT2, when to add finerenone, and when to initiate early combination therapy. Traditional criteria define the phenotype and treatment eligibility, while emerging biomarkers may help refine residual fibrotic risk within each phenotype and thereby orient the therapeutic decision. <b>Conclusions</b>: SGLT2 inhibitors and finerenone are complementary treatments for CKD, and a phenotype-based approach can be used to guides treatment selection and sequencing. This framework supports SGLT2 inhibitors as foundational therapy, with finerenone or early combination therapy for patients at higher residual risk, personalizing cardiorenal care.",
+      "url": "https://doi.org/10.3390/jpm16110557",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Serpico C",
+        "Luisi E",
+        "Morello M",
+        "Solimene A",
+        "Granata M",
+        "Acampora B",
+        "Titolo G",
+        "Bernazeaut J",
+        "d'Elia S",
+        "Loffredo FS",
+        "Golino P",
+        "Natale F",
+        "Cimmino G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-29",
+      "doi": "10.3390/jpm16110557",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43082807",
+      "subject_terms": [
+        "Chronic Kidney Disease",
+        "Sglt2 Inhibitors",
+        "Precision Medicine",
+        "Nephroprotection",
+        "Finerenone",
+        "Phenotype-based Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "snippet": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71411/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71411/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "snippet": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71411/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71411/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "snippet": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71411/v1/review3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71411/v1/review3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "snippet": "Review for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71411/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71411/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Decision letter for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "snippet": "Decision letter for \"SGLT2 Inhibitors Reduce Heart Failure Hospitalization, Cardiovascular Death, and Kidney Outcomes in Type 2 Diabetes: A Meta-Analysis of Randomized Controlled Trials\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/dom.71411/v2/decision1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/dom.71411/v2/decision1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine",
+      "snippet": "Embodied intelligence faces a fundamental data bottleneck. Models must capture how first-person perception, whole-body motion, dexterous manipulation, object state, sound, and touch evolve together as humans pursue goals over time. Existing datasets fragment this experience across viewpoints, modalities, or spatial scales, leaving the full perception-action loop only partially observed. We introduce the Ambient Capture Engine (ACE), a human-centric data engine that transforms real home environments into spatially calibrated, temporally synchronized recording studios. ACE operates at two comple",
+      "full_text": "Embodied intelligence faces a fundamental data bottleneck. Models must capture how first-person perception, whole-body motion, dexterous manipulation, object state, sound, and touch evolve together as humans pursue goals over time. Existing datasets fragment this experience across viewpoints, modalities, or spatial scales, leaving the full perception-action loop only partially observed. We introduce the Ambient Capture Engine (ACE), a human-centric data engine that transforms real home environments into spatially calibrated, temporally synchronized recording studios. ACE operates at two complementary scales: a table-scale configuration resolves hand-object manipulation, while a room-scale configuration captures whole-body motion, locomotion, and interactions across a furnished home. ACE records egocentric and multi-view exocentric video, full-body and articulated hand motion, object geometry and 6-DoF trajectories, audio, and tactile signals as a unified multisensory stream. Using ACE, we build ACE-Data-0, comprising 150 hours and 17M video frames across 200 task categories, performed by 50 participants in 2 environments, for a total of 75,000 interaction episodes. The dataset spans atomic manipulation, long-horizon chains of household activities, and human-scene interaction, while preserving natural behavioral variation through goal-level rather than step-by-step instructions. We further introduce a hierarchical benchmark that progresses from signals to scene components and then to interactions. Evaluations of state-of-the-art methods expose substantial gaps under contact, occlusion, egomotion, and long temporal horizons. ACE-Data-0 provides synchronized human demonstrations with aligned perceptual, kinematic, and contact supervision, offering a scalable foundation for imitation learning, world models, vision-language-action systems, and embodied AI.",
+      "url": "https://arxiv.org/abs/2607.28625v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yukang Cao",
+        "Haozhe Xie",
+        "Beichen Wen",
+        "Runmao Yao",
+        "Yinghao Liu",
+        "Yue Huang",
+        "Zhichao Liao",
+        "Yunxiang Wang",
+        "Haiheng Liu",
+        "Xingshun Tian",
+        "Dawei Su",
+        "Long Zhuo",
+        "Dacheng Tao",
+        "Xiaogang Wang",
+        "Liang Pan",
+        "Ziwei Liu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.28625v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Automated Identification of Drug-Drug Interactions in Pediatric Congestive Heart Failure Patients",
+      "snippet": "Congestive Heart Failure, or CHF, is a serious medical condition that can result in fluid buildup in the body as a result of a weak heart. When the heart can't pump enough blood to efficiently deliver nutrients and oxygen to the body, kidney function may be impaired, resulting in fluid retention. CHF patients require a broad drug regimen to maintain the delicate system balance, particularly between their heart and kidneys. These drugs include ACE inhibitors and Beta Blockers to control blood pressure, anticoagulants to prevent blood clots, and diuretics to reduce fluid overload. Many of these ",
+      "full_text": "Congestive Heart Failure, or CHF, is a serious medical condition that can result in fluid buildup in the body as a result of a weak heart. When the heart can't pump enough blood to efficiently deliver nutrients and oxygen to the body, kidney function may be impaired, resulting in fluid retention. CHF patients require a broad drug regimen to maintain the delicate system balance, particularly between their heart and kidneys. These drugs include ACE inhibitors and Beta Blockers to control blood pressure, anticoagulants to prevent blood clots, and diuretics to reduce fluid overload. Many of these drugs may interact, and potential effects of these interactions must be weighed against their benefits. For this project, we consider a set of 44 drugs identified as specifically relevant for treating CHF by pediatric cardiologists at Lucile Packard Children's Hospital. This list was generated as part of our current work at the LPCH Heart Center. The goal of this project is to identify and evaluate potentially harmful drug-drug interactions (DDIs) within pediatric patients with Congestive Heart Failure. This identification will be done autonomously, so that it may continuously update by evaluating newly published literature.",
+      "url": "https://arxiv.org/abs/1702.04615v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Miller"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-02-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1702.04615v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-modal Heart Failure Risk Estimation based on Short ECG and Sampled Long-Term HRV",
+      "snippet": "Cardiovascular diseases, including Heart Failure (HF), remain a leading global cause of mortality, often evading early detection. In this context, accessible and effective risk assessment is indispensable. Traditional approaches rely on resource-intensive diagnostic tests, typically administered after the onset of symptoms. The widespread availability of electrocardiogram (ECG) technology and the power of Machine Learning are emerging as viable alternatives within smart healthcare. In this paper, we propose several multi-modal approaches that combine 30-second ECG recordings and approximate lo",
+      "full_text": "Cardiovascular diseases, including Heart Failure (HF), remain a leading global cause of mortality, often evading early detection. In this context, accessible and effective risk assessment is indispensable. Traditional approaches rely on resource-intensive diagnostic tests, typically administered after the onset of symptoms. The widespread availability of electrocardiogram (ECG) technology and the power of Machine Learning are emerging as viable alternatives within smart healthcare. In this paper, we propose several multi-modal approaches that combine 30-second ECG recordings and approximate long-term Heart Rate Variability (HRV) data to estimate the risk of HF hospitalization. We introduce two survival models: an XGBoost model with Accelerated Failure Time (AFT) incorporating comprehensive ECG features and a ResNet model that learns from the raw ECG. We extend these with our novel long-term HRVs extracted from the combination of ultra-short-term beat-to-beat measurements taken over the day. To capture their temporal dynamics, we propose a survival model comprising ResNet and Transformer architectures (TFM-ResNet). Our experiments demonstrate high model performance for HF risk assessment with a concordance index of 0.8537 compared to 14 survival models and competitive discrimination power on various external ECG datasets. After transferability tests with Apple Watch data, our approach implemented in the myHeartScore App offers cost-effective and highly accessible HF risk assessment, contributing to its prevention and management.",
+      "url": "https://arxiv.org/abs/2403.15408v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sergio González",
+        "Abel Ko-Chun Yi",
+        "Wan-Ting Hsieh",
+        "Wei-Chao Chen",
+        "Chun-Li Wang",
+        "Victor Chien-Chia Wu",
+        "Shang-Hung Chang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-03-01",
+      "doi": "10.1016/j.inffus.2024.102337",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2403.15408v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acoustic Characterization of Environments (ACE) Challenge Results Technical Report",
+      "snippet": "This document provides the results of the tests of acoustic parameter estimation algorithms on the Acoustic Characterization of Environments (ACE) Challenge Evaluation dataset which were subsequently submitted and written up into papers for the Proceedings of the ACE Challenge. This document is supporting material for a forthcoming journal paper on the ACE Challenge which will provide further analysis of the results.",
+      "full_text": "This document provides the results of the tests of acoustic parameter estimation algorithms on the Acoustic Characterization of Environments (ACE) Challenge Evaluation dataset which were subsequently submitted and written up into papers for the Proceedings of the ACE Challenge. This document is supporting material for a forthcoming journal paper on the ACE Challenge which will provide further analysis of the results.",
+      "url": "https://arxiv.org/abs/1606.03365v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "James Eaton",
+        "Nikolay D. Gaubitch",
+        "Alastair H. Moore",
+        "Patrick A. Naylor"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-12-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1606.03365v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ACE: Anti-Editing Concept Erasure in Text-to-Image Models",
+      "snippet": "Recent advance in text-to-image diffusion models have significantly facilitated the generation of high-quality images, but also raising concerns about the illegal creation of harmful content, such as copyrighted images. Existing concept erasure methods achieve superior results in preventing the production of erased concept from prompts, but typically perform poorly in preventing undesired editing. To address this issue, we propose an Anti-Editing Concept Erasure (ACE) method, which not only erases the target concept during generation but also filters out it during editing. Specifically, we pro",
+      "full_text": "Recent advance in text-to-image diffusion models have significantly facilitated the generation of high-quality images, but also raising concerns about the illegal creation of harmful content, such as copyrighted images. Existing concept erasure methods achieve superior results in preventing the production of erased concept from prompts, but typically perform poorly in preventing undesired editing. To address this issue, we propose an Anti-Editing Concept Erasure (ACE) method, which not only erases the target concept during generation but also filters out it during editing. Specifically, we propose to inject the erasure guidance into both conditional and the unconditional noise prediction, enabling the model to effectively prevent the creation of erasure concepts during both editing and generation. Furthermore, a stochastic correction guidance is introduced during training to address the erosion of unrelated concepts. We conducted erasure editing experiments with representative editing methods (i.e., LEDITS++ and MasaCtrl) to erase IP characters, and the results indicate that our ACE effectively filters out target concepts in both types of edits. Additional experiments on erasing explicit concepts and artistic styles further demonstrate that our ACE performs favorably against state-of-the-art methods. Our code will be publicly available at https://github.com/120L020904/ACE.",
+      "url": "https://arxiv.org/abs/2501.01633v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zihao Wang",
+        "Yuxiang Wei",
+        "Fan Li",
+        "Renjing Pei",
+        "Hang Xu",
+        "Wangmeng Zuo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.01633v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2496,6 +3654,22 @@
       ]
     },
     "standalone": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -2696,5 +3870,37 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 1378.9,
+      "cdc": 1708.6,
+      "clinicaltrials_gov": 344.3,
+      "openfda": 1043.8,
+      "openalex": 928.0,
+      "europe_pmc": 3897.6,
+      "crossref": 3407.2,
+      "arxiv": 444.0
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "ACE inhibitors heart failure outcomes randomized trials",
+    "keyword_query": "ACE inhibitors heart failure",
+    "subject": [
+      "ACE",
+      "inhibitors",
+      "heart",
+      "failure",
+      "outcomes",
+      "randomized",
+      "trials"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:44:18Z"
   }
 }

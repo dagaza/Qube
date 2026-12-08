@@ -38,6 +38,14 @@
       "usgs": "Alpine glacier mass loss and projections to 2100",
       "crossref": "Alpine glacier mass loss and projections to 2100",
       "arxiv": "Alpine glacier mass loss and projections to 2100"
+    },
+    "topic": {
+      "openalex": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+      "crossref": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+      "arxiv": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+      "ipcc": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+      "copernicus_cds": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+      "usgs": "fast glaciers Alps shrinking compared twenty years ago models predict end century"
     }
   },
   "routes": {
@@ -78,6 +86,25 @@
         "usgs",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -96,6 +123,14 @@
       "ipcc": 1705.4,
       "copernicus_cds": 2025.2,
       "usgs": 606.8
+    },
+    "topic": {
+      "openalex": 1161.2,
+      "crossref": 4035.5,
+      "arxiv": 997.5,
+      "ipcc": 1060.1,
+      "copernicus_cds": 1908.9,
+      "usgs": 539.1
     }
   },
   "gold_route_discipline": "earth_environment",
@@ -804,6 +839,12 @@
           "query": "production",
           "adapter": "copernicus_cds",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 0,
           "route_added": true
         }
       ],
@@ -2699,7 +2740,1226 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Positive degree-day sums in the Alps: a direct link between glacier melt and international climate policy",
+      "snippet": "Annual balances of eight alpine glaciers were slightly negative for 1961–90 and highly negative for 1991–2018. We explain this by changes in positive degree-day sums and summer temperatures extrapolated to the median altitudes of the glaciers. We test a new way of calculating degree-day sums that performs better than the traditional method which used daily mean temperatures. Annual degree-day sums are highly correlated with May–September temperatures as suggested in 1866 by Karl von Sonklar. We find moderate correlations between annual balances and degree-day sums, and with May–September tempe",
+      "full_text": "Annual balances of eight alpine glaciers were slightly negative for 1961–90 and highly negative for 1991–2018. We explain this by changes in positive degree-day sums and summer temperatures extrapolated to the median altitudes of the glaciers. We test a new way of calculating degree-day sums that performs better than the traditional method which used daily mean temperatures. Annual degree-day sums are highly correlated with May–September temperatures as suggested in 1866 by Karl von Sonklar. We find moderate correlations between annual balances and degree-day sums, and with May–September temperatures. Calculated degree-day factors for the eight glaciers cover the reported range for snow and ice ablation, while the temperature sensitivity of annual balance is from −0.4 to −1.0 m w.e. for a +1°C temperature change. We accurately predict mean balances for 1991–2018 using May–September temperatures in regression models calibrated for 1961–90. May–September temperatures in the Alps have already increased ~+3°C since 1880 and, if temperatures continue to rise, these glaciers will shrink rapidly. As annual balances are already negative for present-day temperatures, these glaciers will not be ‘safe’ under the further temperature increase permitted by the Paris Agreement.",
+      "url": "https://openalex.org/W4210475341",
+      "_adapter": "openalex",
+      "authors": [
+        "Roger J. Braithwaite",
+        "Philip D. Hughes"
+      ],
+      "venue": "Journal of Glaciology",
+      "publication_date": "2022",
+      "doi": "10.1017/jog.2021.140",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "alpine glaciers",
+        "glacier mass balance",
+        "glacier melt",
+        "degree-day factor",
+        "climate policy",
+        "Paris Agreement",
+        "glacier shrinkage",
+        "Alps",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Climate variability and models"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advances in modelling of valley glaciers",
+      "snippet": "For glaciological conditions typical of valley glaciers, the central idea of this research lies in understanding the effects of high-order mechanics and parameterizing these for simpler dynamical and statistical methods in glaciology. As an effective tool for this, I formulate a new brand of dynamical models that describes distinct physical processes of deformational flow. Through numerical simulations of idealized glacier domains, I calculate empirical correction factors to capture the effects of longitudinal stress gradients and lateral drag for simplified dynamical models in the plane-strai",
+      "full_text": "For glaciological conditions typical of valley glaciers, the central idea of this research lies in understanding the effects of high-order mechanics and parameterizing these for simpler dynamical and statistical methods in glaciology. As an effective tool for this, I formulate a new brand of dynamical models that describes distinct physical processes of deformational flow. Through numerical simulations of idealized glacier domains, I calculate empirical correction factors to capture the effects of longitudinal stress gradients and lateral drag for simplified dynamical models in the plane-strain regime. To get some insights into real glacier dynamics, I simulate Haig Glacier in the Canadian Rocky Mountains. As geometric effects overshadow dynamical effects in glacier retreat scenarios, it appears that high-order physics are not very important for Haig Glacier, particularly for evaluating its fate. Indeed, high-order and reduced models all predict that Haig Glacier ceases to exist by about AD 2080 under ongoing climate warming. This finding regarding the minimal role of high-order physics may not be broadly valid, as it is not true in advance scenarios at Haig Glacier and it may not be representative of other glaciological settings. Through a `bulk' parameterization of high-order physics, geometric and climatic settings, sliding conditions, and transient effects, I also provide new insights into the volume-area relation, a widely used statistical method for estimating glacier volume. I find a steady-state power-law exponent of 1.46, which declines systematically to 1.38 after 100 years of sustained retreat, in good accord with the observations. I recommend more accurate scaling relations through characterization of individual glacier morphology and degree of climatic disequilibrium. This motivates a revision of global glacier volume estimates, of some urgency in sea level rise assessments.",
+      "url": "https://openalex.org/W11857679",
+      "_adapter": "openalex",
+      "authors": [
+        "Surendra Adhikari"
+      ],
+      "venue": "Libraries and Cultural Resources (University of Calgary)",
+      "publication_date": "2012",
+      "doi": "10.11575/prism/24726",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "valley glaciers",
+        "glacier dynamics",
+        "glacier retreat",
+        "global warming",
+        "glacier volume estimation",
+        "bulk parameterization",
+        "glacier geometry",
+        "sea level rise",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Landslides and related hazards"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Glacier projections sensitivity to temperature-index model choices and calibration strategies",
+      "snippet": "The uncertainty of glacier change projections is largely influenced by glacier models. In this study, we focus on temperature-index mass-balance (MB) models and their calibration. Using the Open Global Glacier Model (OGGM), we examine the influence of different surface-type dependent degree-day factors, temporal climate resolutions (daily, monthly) and downscaling options (temperature lapse rates, temperature and precipitation corrections) for 88 glaciers with in-situ observations. Our findings indicate that higher spatial and temporal resolution observations enhance MB gradient representation",
+      "full_text": "The uncertainty of glacier change projections is largely influenced by glacier models. In this study, we focus on temperature-index mass-balance (MB) models and their calibration. Using the Open Global Glacier Model (OGGM), we examine the influence of different surface-type dependent degree-day factors, temporal climate resolutions (daily, monthly) and downscaling options (temperature lapse rates, temperature and precipitation corrections) for 88 glaciers with in-situ observations. Our findings indicate that higher spatial and temporal resolution observations enhance MB gradient representation due to an improved calibration. The addition of surface-type distinction in the model also improves MB gradients, but the lack of independent observations limits our ability to demonstrate the added value of increased model complexity. Some model choices have systematic effects, for example weaker temperature lapse rates result in smaller projected glaciers. However, we often find counter balancing effects, such as the sensitivity to different degree-day factors for snow, firn and ice, which depends on how the glacier accumulation area ratio changes in the future. Similarly, using daily versus monthly climate data can affect glaciers differently depending on the shifting balance between melt and solid precipitation thresholds. Our study highlights the importance of considering minor model design differences to predict future glacier volumes and runoff accurately.",
+      "url": "https://openalex.org/W4386604181",
+      "_adapter": "openalex",
+      "authors": [
+        "Lilian Schuster",
+        "David R. Rounce",
+        "Fabien Maussion"
+      ],
+      "venue": "Annals of Glaciology",
+      "publication_date": "2023",
+      "doi": "10.1017/aog.2023.57",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier mass balance",
+        "temperature index model",
+        "model calibration",
+        "degree-day factor",
+        "surface type",
+        "lapse rate",
+        "climate downscaling",
+        "Open Global Glacier Model",
+        "accumulation area ratio",
+        "glacier runoff",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Geophysics and Gravity Measurements"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Glaciers and ice caps. Part I: Global overview and outlook. Part II: Glacier changes around the world",
+      "snippet": "Glaciers and ice caps are among the most fascinating elements of nature, an important freshwater resource but also a potential cause of serious natural hazards. Because they are close to the melting point and react strongly to climate change, glaciers are important indicators of global climate. Glaciers reached their Holocene (the past 10 000 years) maximum extent towards the end of the Little Ice Age (the Little Ice Age extended from the early 14th to mid-19th century.) Since then, glaciers around the globe have been shrinking dramatically, with increasing rates of ice loss since the mid-1980",
+      "full_text": "Glaciers and ice caps are among the most fascinating elements of nature, an important freshwater resource but also a potential cause of serious natural hazards. Because they are close to the melting point and react strongly to climate change, glaciers are important indicators of global climate. Glaciers reached their Holocene (the past 10 000 years) maximum extent towards the end of the Little Ice Age (the Little Ice Age extended from the early 14th to mid-19th century.) Since then, glaciers around the globe have been shrinking dramatically, with increasing rates of ice loss since the mid-1980s. On a time-scale of decades, glaciers in various mountain ranges have shown intermittent readvances. However, under the present climate scenarios, the ongoing trend of worldwide and fast, if not accelerating, glacier shrinkage on the century time-scale is not a periodic change and may lead to the deglaciation of many mountain regions by the end of the 21st century. Glacial retreat and melting of permafrost will shift cryospheric hazard zones. This, in combination with the increasing socio-economic development in mountain regions, will most probably lead to hazard conditions beyond historical precedence. Changes in glaciers may strongly affect the seasonal availability of freshwater, especially when the reduction of glacier runoff occurs in combination with reduced snow cover in winter and earlier snowmelt, less summer precipitation, and enhanced evaporation due to warmer temperatures. The most critical regions will be those where large populations depend mainly on water resources from glaciers during the dry season and glaciated mountain ranges that are densely populated and highly developed. This chapter on glaciers and ice caps is divided into two parts: 1) Global Overview and Outlook, and 2) Glacier Changes around the World.",
+      "url": "https://openalex.org/W3034926635",
+      "_adapter": "openalex",
+      "authors": [
+        "Michael Zemp",
+        "Wilfried Haeberli"
+      ],
+      "venue": "Zurich Open Repository and Archive (University of Zurich)",
+      "publication_date": "2007",
+      "doi": "10.5167/uzh-40427",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "glaciers",
+        "ice caps",
+        "glacier retreat",
+        "glacier mass loss",
+        "Little Ice Age",
+        "deglaciation",
+        "permafrost melting",
+        "cryospheric hazards",
+        "glacier runoff",
+        "snowmelt",
+        "climate change",
+        "mountainous terrain",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Polar Research and Ecology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A short history of scientific investigations on glaciers",
+      "snippet": "Scientific investigations on valley glaciers engaged some of the greatest natural philosophers of the nineteenth century. Among these, Louis Agassiz has unique importance for he personifies the transition from the protoscientific period of de Saussure and Scheuchzer to the scientific one of Forbes and his successors. In this brief history I have attempted to connect the achievements of the past 50 years with the aspirations of our predecessors. “The air immediately above me seemed filled with rainbow-dust, for the ice-needles glittered with a thousand hues under the decomposition of light upon",
+      "full_text": "Scientific investigations on valley glaciers engaged some of the greatest natural philosophers of the nineteenth century. Among these, Louis Agassiz has unique importance for he personifies the transition from the protoscientific period of de Saussure and Scheuchzer to the scientific one of Forbes and his successors. In this brief history I have attempted to connect the achievements of the past 50 years with the aspirations of our predecessors. “The air immediately above me seemed filled with rainbow-dust, for the ice-needles glittered with a thousand hues under the decomposition of light upon them, while the dark storm in the valley below offered a strange contrast to the brilliancy of the upper region in which I stood”. –Louis Agassiz “To myself, I confess that this now appears the strongest argument of all for considering the glacier as a united mass like a river, in which there is a nice equilibrium between the force of gravitation, acting by hydrostatic pressure, and the molecular resistance of the semi-solid; the degree of regularity of the law which connects the partial movements is wonderful, and I maintain that it is inexplicable except upon the viscous theory”. –James D. Forbes",
+      "url": "https://openalex.org/W2793470850",
+      "_adapter": "openalex",
+      "authors": [
+        "Garry K. C. Clarke"
+      ],
+      "venue": "Journal of Glaciology",
+      "publication_date": "1987",
+      "doi": "10.3189/s0022143000215785",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "history of glaciology",
+        "valley glaciers",
+        "Louis Agassiz",
+        "de Saussure",
+        "glacier mechanics",
+        "Cryospheric studies and observations",
+        "History of Science and Natural History",
+        "History of Science and Medicine"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impacts of climate change on glaciers, rock glaciers and water availability in the Tien Shan, Central Asia",
+      "snippet": "The Tien Shan ranges play a pivotal role in supplying freshwater for the Central Asian region. There, climate-driven streamflow changes have direct implications on freshwater supply, irrigation and hydropower potential. The objective of this thesis is to assess the impacts of climate change on glaciers, rock glaciers and water availability in the Tien Shan region. For this purpose, a comprehensive literature review has been carried out as a basis for a climate change impact case study. Modeling results showed that glaciers in the peripheral Tien Shan ranges might in a worst-case-scenario disap",
+      "full_text": "The Tien Shan ranges play a pivotal role in supplying freshwater for the Central Asian region. There, climate-driven streamflow changes have direct implications on freshwater supply, irrigation and hydropower potential. The objective of this thesis is to assess the impacts of climate change on glaciers, rock glaciers and water availability in the Tien Shan region. For this purpose, a comprehensive literature review has been carried out as a basis for a climate change impact case study. Modeling results showed that glaciers in the peripheral Tien Shan ranges might in a worst-case-scenario disappear completely by the end of the 21st century and that summer runoff will decrease in the future – even in the most optimistic scenarios. Seasonal water shortages might be attenuated by an increasing contribution of thawing permafrost, e.g. rock glaciers. We show that rock glaciers react directly – much like glaciers – and regionally synchronously to climatic fluctuations, particularly temperature.",
+      "url": "https://openalex.org/W374010434",
+      "_adapter": "openalex",
+      "authors": [
+        "Annina Sorg"
+      ],
+      "venue": "Archive ouverte UNIGE (University of Geneva)",
+      "publication_date": "2013",
+      "doi": "10.13097/archive-ouverte/unige:39554",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "climate change impacts",
+        "glaciers",
+        "rock glaciers",
+        "water availability",
+        "Tianshan Mountains",
+        "river discharge",
+        "summer runoff",
+        "permafrost thaw",
+        "freshwater supply",
+        "glacier disappearance",
+        "Central Asia",
+        "hydropower potential",
+        "irrigation",
+        "Cryospheric studies and observations",
+        "Geology and Paleoclimatology Research",
+        "Environmental and Agricultural Sciences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Consequences of Glacier Retreat Are Uneven Between Plant Species",
+      "snippet": "Glaciers are retreating worldwide, exposing new terrain to colonization by plants. Recently-deglaciated terrains have been a subject of ecological studies for a long time, as they represent a unique natural model system for examining the effects of global warming associated with glacier retreat on biodiversity and the spatio-temporal dynamic of communities. However, we still have a limited understanding of how physical and biotic factors interactively influence species persistence and community dynamics after glacier retreat and glacier extinction. Using hierarchical joint species distribution",
+      "full_text": "Glaciers are retreating worldwide, exposing new terrain to colonization by plants. Recently-deglaciated terrains have been a subject of ecological studies for a long time, as they represent a unique natural model system for examining the effects of global warming associated with glacier retreat on biodiversity and the spatio-temporal dynamic of communities. However, we still have a limited understanding of how physical and biotic factors interactively influence species persistence and community dynamics after glacier retreat and glacier extinction. Using hierarchical joint species distribution models, we integrated data on plant species occurrence at fine spatial scale, spatio-temporal context, environmental conditions, leaf traits, and species-to-species associations in plant communities spanning 0 to c 5,000 years on average after glacier retreat. Our results show that plant diversity initially increases with glacier retreat, but ultimately decreases after glacier extinction. The 22% of plant species non-linearly respond to glacier retreat and will locally disappear with glacier extinction. At the local scale, soil carbon enrichment and reduction of physical (topographic) disturbance positively contribute to distribution patterns in 66% of the species, indicating a strong impact of community-level environmental conditions. Furthermore, positive and negative associations among species play a relevant role (up to 34% of variance) in driving the spatio-temporal dynamic of plant communities. Global warming prompts a shift from facilitation to competition: positive associations prevail among pioneer species, whereas negative associations are relatively more common among late species. This pattern suggests a role of facilitation for enhancing plant diversity in recently ice-free terrains and of competition for decreasing species persistence in late stages. Associated to that, species persisting the most show more “conservative” traits than species of concern. In summary, although plant diversity initially increases with glacier retreat, more than a fifth of plant species are substantially declining and will disappear with glacier extinction. Even for the “winners,” the “victory” is not to be taken for granted due to the negative impact of rising competition. Integrating survey data with hierarchical and network models can help to forecast biodiversity change and anticipate cascading effects of glacier retreat on mountain ecosystems. These effects include the reduction of ecosystem services and benefits to humans, including food production from the pioneer species Artemisia genipi.",
+      "url": "https://openalex.org/W3125928796",
+      "_adapter": "openalex",
+      "authors": [
+        "Gianalberto Losapio",
+        "Bruno Enrico Leone Cerabolini",
+        "Chiara Maffioletti",
+        "Duccio Tampucci",
+        "Mauro Gobbi",
+        "Marco Stefano Caccianiga"
+      ],
+      "venue": "Frontiers in Ecology and Evolution",
+      "publication_date": "2021",
+      "doi": "10.3389/fevo.2020.616562",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier retreat",
+        "vegetation dynamics",
+        "facilitation",
+        "interspecific competition",
+        "species associations",
+        "leaf traits",
+        "soil carbon",
+        "plant diversity",
+        "mountain ecosystems",
+        "global warming",
+        "Artemisia genipi",
+        "biodiversity change",
+        "Ecology and Vegetation Dynamics Studies",
+        "Species Distribution and Climate Change",
+        "Polar Research and Ecology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring glacier mass changes from space—a review",
+      "snippet": "Glaciers distinct from the Greenland and Antarctic ice sheets are currently losing mass rapidly with direct and severe impacts on the habitability of some regions on Earth as glacier meltwater contributes to sea-level rise and alters regional water resources in arid regions. In this review, we present the different techniques developed during the last two decades to measure glacier mass change from space: digital elevation model (DEM) differencing from stereo-imagery and synthetic aperture radar interferometry, laser and radar altimetry and space gravimetry. We illustrate their respective stre",
+      "full_text": "Glaciers distinct from the Greenland and Antarctic ice sheets are currently losing mass rapidly with direct and severe impacts on the habitability of some regions on Earth as glacier meltwater contributes to sea-level rise and alters regional water resources in arid regions. In this review, we present the different techniques developed during the last two decades to measure glacier mass change from space: digital elevation model (DEM) differencing from stereo-imagery and synthetic aperture radar interferometry, laser and radar altimetry and space gravimetry. We illustrate their respective strengths and weaknesses to survey the mass change of a large Arctic ice body, the Vatnajökull Ice Cap (Iceland) and for the steep glaciers of the Everest area (Himalaya). For entire regions, mass change estimates sometimes disagree when a similar technique is applied by different research groups. At global scale, these discrepancies result in mass change estimates varying by 20%-30%. Our review confirms the need for more thorough inter-comparison studies to understand the origin of these differences and to better constrain regional to global glacier mass changes and, ultimately, past and future glacier contribution to sea-level rise.",
+      "url": "https://openalex.org/W4313488057",
+      "_adapter": "openalex",
+      "authors": [
+        "Étienne Berthier",
+        "Dana Floricioiu",
+        "Alex Gardner",
+        "Noël Gourmelen",
+        "Livia Jakob",
+        "Frank Paul",
+        "Désirée Treichler",
+        "Bert Wouters",
+        "Joaquín M. C. Belart",
+        "Amaury Dehecq",
+        "Inés Dussaillant",
+        "Romain Hugonnet",
+        "Andreas Max Kääb",
+        "Lukas Krieger",
+        "Finnur Pálsson",
+        "Michael Zemp"
+      ],
+      "venue": "Reports on Progress in Physics",
+      "publication_date": "2023",
+      "doi": "10.1088/1361-6633/acaf8e",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glacier mass change",
+        "satellite remote sensing",
+        "stereoscopic images",
+        "interferometric synthetic aperture radar",
+        "laser altimetry",
+        "radar altimetry",
+        "satellite gravimetry",
+        "Vatnajökull ice cap",
+        "Himalaya",
+        "Arctic glaciers",
+        "sea level rise",
+        "Cryospheric studies and observations",
+        "Geophysics and Gravity Measurements",
+        "Landslides and related hazards"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Iran Twenty Years Ago",
+      "snippet": "Iran Twenty Years Ago",
+      "full_text": null,
+      "url": "https://doi.org/10.1353/chapter.266135",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Belonging",
+      "publication_date": "2016",
+      "doi": "10.1353/chapter.266135",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Iran Twenty Years Ago",
+      "snippet": "Iran Twenty Years Ago",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1j7x9nh.7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Belonging",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctt1j7x9nh.7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twentieth century models for the twenty‐first century: models of fast growing firms and industries in the twentieth century for fast growing firms and industries in the twenty‐first century",
+      "snippet": "Purpose This paper aims to present a general review of the circumstances of America and Japan's rapid corporate, economic and industrial development in the twentieth century. Design/methodology/approach The approach considered and evaluated how the circumstances of America and Japan's growth might apply to China and India, two of the fastest growing economies of the twenty‐first century. Findings The findings suggest that both America and Japan might be considered exceptional cases and, as such, neither one might be regarded as a good model for emulation. However, the circumstances of Japan's ",
+      "full_text": "Purpose This paper aims to present a general review of the circumstances of America and Japan's rapid corporate, economic and industrial development in the twentieth century. Design/methodology/approach The approach considered and evaluated how the circumstances of America and Japan's growth might apply to China and India, two of the fastest growing economies of the twenty‐first century. Findings The findings suggest that both America and Japan might be considered exceptional cases and, as such, neither one might be regarded as a good model for emulation. However, the circumstances of Japan's rapid growth appear closer to those of contemporary China and India and on that basis the authors suggest that Japan might be a better model for emulation. Originality/value The American model is too novel and unlikely to be imitated, replicated or repeated whereas Japan's high population density, agrarian origins, state assisted and administered development, adaptation and hybridization of local and imported methods and technologies, kinship, pseudo‐kinship and locality based business groupings, and rapid, come‐from‐behind charge toward industrialization, urbanization and international emergence, all suggest that Japan offers a more relevant and useful development model.",
+      "url": "https://doi.org/10.1108/15587891211254380",
+      "_adapter": "crossref",
+      "authors": [
+        "W. Mark Fruin",
+        "Masao Nakamura"
+      ],
+      "venue": "Journal of Asia Business Studies",
+      "publication_date": "2012",
+      "doi": "10.1108/15587891211254380",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Basic Competencies—Twenty-Five Years Ago, Ten Years Ago, and Now",
+      "snippet": "Our students can perform as well in many areas as students in the late 1940s.",
+      "full_text": "Our students can perform as well in many areas as students in the late 1940s.",
+      "url": "https://doi.org/10.5951/mt.71.2.0102",
+      "_adapter": "crossref",
+      "authors": [
+        "Milton W. Beckmann"
+      ],
+      "venue": "The Mathematics Teacher",
+      "publication_date": "1978",
+      "doi": "10.5951/mt.71.2.0102",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On this day, twenty years ago, 10th September 2001",
+      "snippet": "On this day twenty years ago, September 10th 2001, the following things did &lt;strong&gt; not &lt;/strong&gt; exist: Euro coins and banknotes; real physical €uro currency was released the following year in January 2002 [1]The iPhone, iPad, iPod, iOS, smartphones and tablets. A new device called the \"iPod\" was released the following month in October 2001, swiftly followed by a tsunami of mobile devices and iThings.",
+      "full_text": "On this day twenty years ago, September 10th 2001, the following things did &lt;strong&gt; not &lt;/strong&gt; exist: Euro coins and banknotes; real physical €uro currency was released the following year in January 2002 [1]The iPhone, iPad, iPod, iOS, smartphones and tablets. A new device called the \"iPod\" was released the following month in October 2001, swiftly followed by a tsunami of mobile devices and iThings.",
+      "url": "https://doi.org/10.59350/ybsbm-5n436",
+      "_adapter": "crossref",
+      "authors": [
+        "Duncan Hull"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.59350/ybsbm-5n436",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On this day, twenty years ago, 10th September 2001",
+      "snippet": "On this day twenty years ago, September 10th 2001, the following things did &lt;strong&gt; not &lt;/strong&gt; exist: Euro coins and banknotes; real physical €uro currency was released the following year in January 2002 [1]The iPhone, iPad, iPod, iOS, smartphones and tablets. A new device called the \"iPod\" was released the following month in October 2001, swiftly followed by a tsunami of mobile devices and iThings.",
+      "full_text": "On this day twenty years ago, September 10th 2001, the following things did &lt;strong&gt; not &lt;/strong&gt; exist: Euro coins and banknotes; real physical €uro currency was released the following year in January 2002 [1]The iPhone, iPad, iPod, iOS, smartphones and tablets. A new device called the \"iPod\" was released the following month in October 2001, swiftly followed by a tsunami of mobile devices and iThings.",
+      "url": "https://doi.org/10.59350/8vytq-8aj19",
+      "_adapter": "crossref",
+      "authors": [
+        "Duncan Hull"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.59350/8vytq-8aj19",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ice-volume changes of selected glaciers in the Swiss Alps since the end of the 19th century",
+      "snippet": "Abstract The evolution of surface topography of glaciers in the Swiss Alps is well documented with high-resolution aerial photographs repeatedly recorded since the 1960s and further back in time with topographic maps including elevation contour lines first surveyed in the mid-19th century. In order to quantify and interpret glacier changes in the Swiss Alps, time series of volume changes over the last 100–150 years have been collected. The available datasets provide a detailed spatial resolution for the retreat period since the end of the Little Ice Age. The spatial distribution as well as tem",
+      "full_text": "Abstract The evolution of surface topography of glaciers in the Swiss Alps is well documented with high-resolution aerial photographs repeatedly recorded since the 1960s and further back in time with topographic maps including elevation contour lines first surveyed in the mid-19th century. In order to quantify and interpret glacier changes in the Swiss Alps, time series of volume changes over the last 100–150 years have been collected. The available datasets provide a detailed spatial resolution for the retreat period since the end of the Little Ice Age. The spatial distribution as well as temporal variations of the thickness change were analyzed. A significant ice loss since the end of the 19th century was observed in the ablation area, while the changes in the accumulation area were small. We found moderate negative secular rates until the 1960s, followed by steady to positive rates for about two decades and strong ice loss starting in the 1980s which has lasted until the present. An evaluation of 19 glaciers revealed a total ice volume loss of about 13km 3 since the 1870s, of which 8.7 km 3 occurred since the 1920s and 3.5 km 3 since 1980. Decadal mean net balance rates for the periods 1920–60, 1960–80 and 1980–present are –0.29, –0.03 and –0.53ma –1 w.e., respectively.",
+      "url": "https://doi.org/10.3189/172756407782871701",
+      "_adapter": "crossref",
+      "authors": [
+        "Andreas Bauder",
+        "Martin Funk",
+        "Matthias Huss"
+      ],
+      "venue": "Annals of Glaciology",
+      "publication_date": "2007",
+      "doi": "10.3189/172756407782871701",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "CAL /// IVYLAND, NEW JERSEY /// TWENTY YEARS AGO",
+      "snippet": "CAL /// IVYLAND, NEW JERSEY /// TWENTY YEARS AGO",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1bkm63m.3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ivyland",
+      "publication_date": "2018",
+      "doi": "10.2307/j.ctt1bkm63m.3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fast ungated five-dimensional cardiac MRI on a 1.5 T MR-linac for MRI-guided radiotherapy",
+      "snippet": "Background: Stereotactic arrhythmia radiotherapy (STAR) for patients with ventricular tachycardia is currently limited by complex cardiorespiratory motion. Current 5D-MRI motion models require long acquisition and reconstruction times, limiting clinical viability. Objective: To develop a fast, ungated 5D-MRI reconstruction method for personalized motion characterization to support MRI-guided STAR treatments. Methods: We propose a fast, ungated 5D-MRI reconstruction method based on the CMR-MOTUS framework. The method uses a 3D Cartesian acquisition with a joint optimization framework to reconst",
+      "full_text": "Background: Stereotactic arrhythmia radiotherapy (STAR) for patients with ventricular tachycardia is currently limited by complex cardiorespiratory motion. Current 5D-MRI motion models require long acquisition and reconstruction times, limiting clinical viability. Objective: To develop a fast, ungated 5D-MRI reconstruction method for personalized motion characterization to support MRI-guided STAR treatments. Methods: We propose a fast, ungated 5D-MRI reconstruction method based on the CMR-MOTUS framework. The method uses a 3D Cartesian acquisition with a joint optimization framework to reconstruct a motion-corrected reference image and low-rank deformation vector fields (DVFs). By exploiting the low rank structure, we explicitly disentangle respiratory and cardiac motion during optimization. Then, the DVFs are used for 5D-MRI reconstruction with a retrospectively adjustable number of motion states. Validation was performed using digital and physical cardiorespiratory phantoms. Furthermore, the approach was evaluated using 10 healthy volunteers, comparing motion consistency with 2D cine MRI. Results: Validation of 5D CMR-MOTUS using digital and physical phantoms demonstrated accurate 5D-MRI reconstruction. In the physical phantom, 5D CMR-MOTUS achieved a left-ventricle DICE of 0.96 +/- 0.01. In the volunteer cohort, the 5D-MRI scans showed strong motion to 2D cine MRI, with a cardiac motion error of 0.1 +/- 0.9 mm and a respiratory motion error of 0.2 +/- 2.9 mm. Crucially, 5D-MRI data were acquired in 1 minute and reconstructed in 6 minutes. Conclusions: The proposed 5D-MRI method enables rapid, high-quality, and personalized motion characterization, demonstrating potential for integration into MRI-guided STAR treatments. Data Availability: The 3D k-space data and 5D reconstructions for the ten volunteers are publicly available at https://doi.org/10.5281/zenodo.21278894",
+      "url": "https://arxiv.org/abs/2607.16033v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. L. Terpstra",
+        "T. E. Olausson",
+        "M. M. N. Aubert",
+        "C. Beijst",
+        "A. Sbrizzi",
+        "C. A. T. van den Berg",
+        "M. F. Fast"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.16033v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ALP pair production at the LHC",
+      "snippet": "We study axion-like particle (ALP) pair production at the LHC, investigating its sensitivity to the simultaneous presence of dimension-5 and dimension-6 ALP interactions. Focusing on the signature with four isolated photons, we analyze for the first time the non-resonant process $gg\\to aa$, finding that it can constrain significantly ALP interactions, already at an integrated luminosity of 300 fb$^{-1}$. Particular attention is paid to the multidimensional nature of the ALP parameter space. To this end, we present a re-interpretation of a search for the Higgs-resonant process $gg\\to h\\to aa$ b",
+      "full_text": "We study axion-like particle (ALP) pair production at the LHC, investigating its sensitivity to the simultaneous presence of dimension-5 and dimension-6 ALP interactions. Focusing on the signature with four isolated photons, we analyze for the first time the non-resonant process $gg\\to aa$, finding that it can constrain significantly ALP interactions, already at an integrated luminosity of 300 fb$^{-1}$. Particular attention is paid to the multidimensional nature of the ALP parameter space. To this end, we present a re-interpretation of a search for the Higgs-resonant process $gg\\to h\\to aa$ by the ATLAS Collaboration, recasting their results within a three-parameter space. We find that the multi-dimensional constraints resulting from both non-resonant and Higgs-resonant ALP pair production exhibit non-trivial features, that are expected to extend to other searches in which the ALPs decay into Standard Model particles.",
+      "url": "https://arxiv.org/abs/2607.21712v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ilaria Brivio",
+        "Simone Meoni",
+        "Davide Pagani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.21712v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ALPS: Visual State Encoders for World Models",
+      "snippet": "World models turn visual representations into predictions and actions. We argue that their visual foundation should combine physical-state information, native language alignment, and pixel reconstruction, so that a single representation can support prediction, instruction, and inspection. However, existing encoders typically specialize in only one or two of these capabilities; we therefore introduce ALPS, a pretrained visual state encoder that unifies all three in a single set of patch tokens. Using only still images and text, we pretrain a ViT-B/16 from scratch with language, reconstruction, ",
+      "full_text": "World models turn visual representations into predictions and actions. We argue that their visual foundation should combine physical-state information, native language alignment, and pixel reconstruction, so that a single representation can support prediction, instruction, and inspection. However, existing encoders typically specialize in only one or two of these capabilities; we therefore introduce ALPS, a pretrained visual state encoder that unifies all three in a single set of patch tokens. Using only still images and text, we pretrain a ViT-B/16 from scratch with language, reconstruction, and spatial correspondence objectives, and then refine it via cross-view self-distillation. In a unified evaluation across fifteen public encoders, ALPS achieves the lowest aggregate LIBERO state-probe error among ViT-B models (matching the 3.5x larger V-JEPA 2-L) while maintaining strong language alignment and accurate pixel reconstruction. Downstream, frozen ALPS tokens reach the highest mean policy success on LIBERO (85.5%) when paired with our native text tower, match or exceed leading encoders on world-model planning across PushT, Wall, and Granular, and allow predicted future tokens to be decoded directly into pixels for visual inspection. We hope this work helps establish visual pretraining as a shared foundation for understanding, prediction, and action in world models.",
+      "url": "https://arxiv.org/abs/2610.30120v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yanqing Liu",
+        "Letian Zhang",
+        "Chengzhi Liu",
+        "Zijun Wang",
+        "Jieru Mei",
+        "Hongliang Fei",
+        "Yuyin Zhou",
+        "Cihang Xie"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.30120v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Calving on tidewater glaciers amplified by submarine frontal melting",
+      "snippet": "While it has been shown repeatedly that ocean conditions exhibit an important control on the behaviour of grounded tidewater glaciers, modelling studies have focused largely on the effects of basal and surface melting. Here, a finite-element model of stresses near the front of a tidewater glacier is used to investigate the effects of frontal melting on calving, independently of the calving criterion used. Applications of the stress model to idealized scenarios reveal that undercutting of the ice front due to frontal melting can drive calving at up to ten times the mean melt rate. Factors which",
+      "full_text": "While it has been shown repeatedly that ocean conditions exhibit an important control on the behaviour of grounded tidewater glaciers, modelling studies have focused largely on the effects of basal and surface melting. Here, a finite-element model of stresses near the front of a tidewater glacier is used to investigate the effects of frontal melting on calving, independently of the calving criterion used. Applications of the stress model to idealized scenarios reveal that undercutting of the ice front due to frontal melting can drive calving at up to ten times the mean melt rate. Factors which cause increased frontal melt-driven calving include a strong thermal gradient in the ice, and a concentration of frontal melt at the base of the glacier. These properties are typical of both Arctic and Antarctic tidewater glaciers. The finding that frontal melt near the base is a strong driver of calving leads to the conclusion that water temperatures near the bed of the glacier are critically important to the glacier front, and thus the flow of the glacier. These conclusions are robust against changes in the basal boundary condition and the choice of calving criterion, as well as variations in the glacier size or level of crevassing.",
+      "url": "https://arxiv.org/abs/1208.1296v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Martin O'Leary",
+        "Poul Christoffersen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-08-06",
+      "doi": "10.5194/tcd-6-3287-2012",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1208.1296v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Polyakov's String: Twenty Five Years After",
+      "snippet": "An International Workshop dedicated to the anniversary of the Polyakov's String (of course today there is no need to remind the meaning and the role of this theory) was held in Chernogolovka in June 2005. Apart from the 25-th anniversary of the first appearance of the Polyakov's String theory, this conference, to our mind, might be also thought of as a 35 years from the discovery of the Conformal Invariance, 30 years of the Monopole and the Instantons and, finally, as the 20-th anniversary of the CFT. A case of mysterious coincidence, this year is also a jubilee of Sasha himself, whose contrib",
+      "full_text": "An International Workshop dedicated to the anniversary of the Polyakov's String (of course today there is no need to remind the meaning and the role of this theory) was held in Chernogolovka in June 2005. Apart from the 25-th anniversary of the first appearance of the Polyakov's String theory, this conference, to our mind, might be also thought of as a 35 years from the discovery of the Conformal Invariance, 30 years of the Monopole and the Instantons and, finally, as the 20-th anniversary of the CFT. A case of mysterious coincidence, this year is also a jubilee of Sasha himself, whose contribution to the Theoretical Physics of 20-th century is far from being exhausted by the achievements listed above.",
+      "url": "https://arxiv.org/abs/hep-th/0510214v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Valery Pokrovsky",
+        "Alexander Belavin",
+        "Alexei Zamolodchikov",
+        "Yukitaka Ishimoto"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-10-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-th/0510214v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twenty Years of Searching for (and Finding) Globular Cluster Pulsars",
+      "snippet": "Globular clusters produce orders of magnitude more millisecond pulsars per unit mass than the Galactic disk. Since the first cluster pulsar was uncovered twenty years ago, at least 138 have been identified - most of which are binary millisecond pulsars. Because of their origins involving stellar encounters, many of these systems are exotic objects that would never be observed in the Galactic disk. Examples include pulsar-main sequence binaries, extremely rapid rotators (including the current record holder), and millisecond pulsars in highly eccentric orbits. These systems are allowing new prob",
+      "full_text": "Globular clusters produce orders of magnitude more millisecond pulsars per unit mass than the Galactic disk. Since the first cluster pulsar was uncovered twenty years ago, at least 138 have been identified - most of which are binary millisecond pulsars. Because of their origins involving stellar encounters, many of these systems are exotic objects that would never be observed in the Galactic disk. Examples include pulsar-main sequence binaries, extremely rapid rotators (including the current record holder), and millisecond pulsars in highly eccentric orbits. These systems are allowing new probes of the interstellar medium, the equation of state of material at supra-nuclear density, the mass distribution of neutron stars, and the dynamics of globular clusters.",
+      "url": "https://arxiv.org/abs/0710.3626v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Scott M. Ransom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2007-10-19",
+      "doi": "10.1063/1.2900267",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0710.3626v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predictions for the FAST telescope's CRAFTS Extra-Galactic HI Survey",
+      "snippet": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) has started the Commensal Radio Astronomy FasT Survey (CRAFTS). In this paper, we use the technical parameters of FAST derived from commissioning observations to simulate the completeness function for extragalactic HI survey of CRAFTS, HI galaxies from two kinds of mock catalogues are selected. One is generated by Monte-Carlo simulation based on the interpolated mass-velocity width function of the ALFALFA $100\\%$ (a.k.a. $α$ .100) catalogue. The other is constructed by semi-analytical N-body simulation based on the $Λ$CDM model. ",
+      "full_text": "The Five-hundred-meter Aperture Spherical radio Telescope (FAST) has started the Commensal Radio Astronomy FasT Survey (CRAFTS). In this paper, we use the technical parameters of FAST derived from commissioning observations to simulate the completeness function for extragalactic HI survey of CRAFTS, HI galaxies from two kinds of mock catalogues are selected. One is generated by Monte-Carlo simulation based on the interpolated mass-velocity width function of the ALFALFA $100\\%$ (a.k.a. $α$ .100) catalogue. The other is constructed by semi-analytical N-body simulation based on the $Λ$CDM model. Our results suggest that a two-pass extragalactic HI survey will be able to detect nearly $4.8\\times10^{5}$ galaxies, from which the 'faint end' slope of the HI Mass Function (HIMF) can be recovered to $\\mathrm{10^{7}\\, M_{\\odot}}$ and the 'knee mass' of the HIMF can be measured to a redshift of 0.1. Considering the radio frequency interference status and sensitivity limitation, CRAFTS will be efficient in detecting HI galaxies at redshifts below 0.1, which implies a tremendous potential in exploring the galaxy interactions in different environments and the spatial distribution of HI galaxies in the local universe.",
+      "url": "https://arxiv.org/abs/2012.01683v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kai Zhang",
+        "Jingwen Wu",
+        "Di Li",
+        "Chao-Wei Tsai",
+        "Lister Staveley-Smith",
+        "Jing Wang",
+        "Jian Fu",
+        "Travis McIntyre",
+        "Mao Yuan",
+        "FAST collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-12-03",
+      "doi": "10.1093/mnras/staa3275",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2012.01683v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twenty years of $Θ^+$",
+      "snippet": "Twenty years ago, in 2003, two experimental groups, LEPS and DIANA, announced the discovery of a light, narrow, exotic baryon with mass within the range of 1540 MeV, which was later dubbed as $Θ^+$. In this talk we recall the history of this discovery and its theoretical foundations. We also discuss possible future experiments that could determine the existence of $Θ^+$.",
+      "full_text": "Twenty years ago, in 2003, two experimental groups, LEPS and DIANA, announced the discovery of a light, narrow, exotic baryon with mass within the range of 1540 MeV, which was later dubbed as $Θ^+$. In this talk we recall the history of this discovery and its theoretical foundations. We also discuss possible future experiments that could determine the existence of $Θ^+$.",
+      "url": "https://arxiv.org/abs/2405.09926v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michal Praszalowicz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.09926v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Analysis of Greenhouse Gases",
+      "snippet": "<p>Climate change is a result of a complex system of interactions of greenhouse gases (GHG), the ocean, land, ice, and clouds. Large climate change models use several computers and solve several equations to predict the future climate. The equations may include simple polynomials to partial differential equations. Because of the uptake mechanism of the land and ocean, greenhouse gas emissions can take a while to affect the climate. The IPCC has published reports on how greenhouse gas emissions may affect the average temperature of the troposphere and the predictions show that by the end of the",
+      "full_text": "<p>Climate change is a result of a complex system of interactions of greenhouse gases (GHG), the ocean, land, ice, and clouds. Large climate change models use several computers and solve several equations to predict the future climate. The equations may include simple polynomials to partial differential equations. Because of the uptake mechanism of the land and ocean, greenhouse gas emissions can take a while to affect the climate. The IPCC has published reports on how greenhouse gas emissions may affect the average temperature of the troposphere and the predictions show that by the end of the century, we can expect a temperature increase from 0.8 C to 5 C. In this article, I use Linear Regression (LM), Quadratic Regression and Gaussian Process Regression (GPR) on monthly GHG data going back several years and try to predict the temperature anomalies based on extrapolation. The results are quite similar to the IPCC reports.</p>",
+      "url": "https://zenodo.org/api/records/3776871",
+      "_adapter": "ipcc",
+      "authors": [
+        "Shalin Shah"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2020-03-18",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.3776871",
+      "zenodo_id": "3776871",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The commitment to global sea level rise over the next 500 years: exploring the threat of the Antarctic Ice Sheet to coastal infrastructure",
+      "snippet": "<p>Within Australia alone, more than A$226 billion of coastal infrastructure is vulnerable to the anticipated rise in sea level by the end of the century. The IPCC Fifth Assessment Report concludes that the likely increase in global mean sea level during the 21st century ranges from 26-55 centimetres (under the low-end RCP2.6 climate scenario) to 45-82 centimetres (under the high-end RCP8.5 climate scenario). However, these projections do not take into account the potential for collapse of the marine-based sectors of the Antarctic Ice Sheet.</p>\n\n<p>Recent evidence has indicated that the IPCC ",
+      "full_text": "<p>Within Australia alone, more than A$226 billion of coastal infrastructure is vulnerable to the anticipated rise in sea level by the end of the century. The IPCC Fifth Assessment Report concludes that the likely increase in global mean sea level during the 21st century ranges from 26-55 centimetres (under the low-end RCP2.6 climate scenario) to 45-82 centimetres (under the high-end RCP8.5 climate scenario). However, these projections do not take into account the potential for collapse of the marine-based sectors of the Antarctic Ice Sheet.</p>\n\n<p>Recent evidence has indicated that the IPCC projections may be under-estimates, with sea level increases of up to 2.5 metres possible by the end of the 21st century. Modelling studies have also demonstrated the potential for the Antarctic Ice Sheet to undergo irreversible collapse during the coming centuries, leading to dramatic increases in global sea level on time scales relevant to critical coastal infrastructure such as refineries and airports. The most extreme prediction is that Antarctica could contribute 15.65&plusmn;2.00 metres to global sea level by the year 2500.</p>\n\n<p>Here, we combine climate modelling and ice sheet modelling to explore the evolution of the Antarctic Ice Sheet over the next 500 years under a range of climate scenarios. We run the models many times to take into account gaps in our understanding of ice sheet dynamics. This allows us to generate robust projections of the Antarctic contribution to global sea level from the present to the year 2500, complete with quantified confidence intervals. We conclude that the sea level contribution during the 21st century will be modest, consistent with the IPCC Fifth Assessment Report, but that melting of the Antarctic Ice Sheet will accelerate thereafter. By the year 2500, we predict that the Antarctic contribution to global sea level will be at least 5 metres.</p>",
+      "url": "https://zenodo.org/api/records/4030708",
+      "_adapter": "ipcc",
+      "authors": [
+        "Phipps, Steven J.",
+        "King, Matt A.",
+        "Roberts, Jason L.",
+        "Zhang, Xuebin"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2020-06-11",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.4030708",
+      "zenodo_id": "4030708",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Review on: Impacts of Climate Change on Himalayan Glaciers and its Ecosystems",
+      "snippet": "<p><em>The Himalayan Range is one of the world&#39;s most important and highest mountain ranges. It is found over various countries. The Himalayas were formed approximately 50 million years ago when the Eurasian plate collided with the Indian plate. This area is home to about 50 million people. The Himalayan areas are abundant in biodiversity and water resources. This research examines the changing climatic scenario of glaciers and their ecosystems as a result of atmospheric and anthropogenic activity. Species are becoming more vulnerable to extinction as a result of climate change. Climate ch",
+      "full_text": "<p><em>The Himalayan Range is one of the world&#39;s most important and highest mountain ranges. It is found over various countries. The Himalayas were formed approximately 50 million years ago when the Eurasian plate collided with the Indian plate. This area is home to about 50 million people. The Himalayan areas are abundant in biodiversity and water resources. This research examines the changing climatic scenario of glaciers and their ecosystems as a result of atmospheric and anthropogenic activity. Species are becoming more vulnerable to extinction as a result of climate change. Climate change has previously had a devastating influence on Himalayan biodiversity ranges. Climate change will also have an impact on the lives and food security of the region&#39;s residents, who rely on the mountains&#39; natural resources. According to the Intergovernmental Panel on Climate Change&#39;s fourth assessment report (IPCC, 2007), &quot;the majority of the observed increase in globally averaged temperatures since the mid-20th century is very likely due to the observed increase in anthropogenic greenhouse gas concentrations.&quot;</em></p>",
+      "url": "https://zenodo.org/api/records/7835349",
+      "_adapter": "ipcc",
+      "authors": [
+        "Tinkal Patel",
+        "Ruchita Mainani",
+        "Pragati Nayak",
+        "Hitesh Solanki"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2023-04-17",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.7835349",
+      "zenodo_id": "7835349",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data from: Historical retreat of alpine glaciers in the Ahklun Mountains, western Alaska",
+      "snippet": "The Ahklun Mountains support the only extant glaciers in western Alaska. The glaciers were originally mapped by the U.S. Geological Survey using photogrammetry methods based on 1972 - 1973 aerial photos. We surveyed for presence or absence of the glaciers by fixed-wing aircraft in 2006. Of 109 glaciers originally mapped, 10 (9%) had disappeared. Using aerial imagery of a subset of 76 glaciers at three time steps between 1957 - 2009, we determined the average rate of areal loss was 45% over 52 years. At this rate, it is likely that all Ahklun Mountain glaciers will be extinguished by the end of",
+      "full_text": "The Ahklun Mountains support the only extant glaciers in western Alaska. The glaciers were originally mapped by the U.S. Geological Survey using photogrammetry methods based on 1972 - 1973 aerial photos. We surveyed for presence or absence of the glaciers by fixed-wing aircraft in 2006. Of 109 glaciers originally mapped, 10 (9%) had disappeared. Using aerial imagery of a subset of 76 glaciers at three time steps between 1957 - 2009, we determined the average rate of areal loss was 45% over 52 years. At this rate, it is likely that all Ahklun Mountain glaciers will be extinguished by the end of the current century.",
+      "url": "https://zenodo.org/api/records/5001848",
+      "_adapter": "ipcc",
+      "authors": [
+        "Walsh, Patrick",
+        "Kaufman, Darrell",
+        "McDaniel, Tess",
+        "Chowdhry Beeman, Jai"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2015-01-09",
+      "document_type": "assessment_report",
+      "doi": "10.5061/dryad.gm2sm",
+      "zenodo_id": "5001848",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Elevation-Dependent Warming Identified During the Abrupt Shift at the Last Ice Age Termination",
+      "snippet": "<p>The current Earth&rsquo;s surface warming rate may increase with elevation, known as Elevation-Dependent Warming, which has profound environmental impacts on the fragile environments in high-elevation mountainous regions. However, Elevation-Dependent Warming has not been well constrained due to the short duration and sparse distribution of available instrumental data. Here we report quantitative paleotemperature reconstructions for three lakes within the elevational range of 1800&ndash;3800 m above sea level in the Hengduan Mountains, southeastern Tibetan Plateau, to show that abrupt warmin",
+      "full_text": "<p>The current Earth&rsquo;s surface warming rate may increase with elevation, known as Elevation-Dependent Warming, which has profound environmental impacts on the fragile environments in high-elevation mountainous regions. However, Elevation-Dependent Warming has not been well constrained due to the short duration and sparse distribution of available instrumental data. Here we report quantitative paleotemperature reconstructions for three lakes within the elevational range of 1800&ndash;3800 m above sea level in the Hengduan Mountains, southeastern Tibetan Plateau, to show that abrupt warming occurred during ~14500&ndash;14000 years ago, and the warming rate was higher at higher elevations. We also find a prolonged cold interval from ~24000 to ~14000 years ago at high elevations, which coincides with the timing of the regional mountain glacier advances. We conclude that the observed Elevation-Dependent Warming was probably driven by the surface snow-albedo feedback caused by the rapidly shrinking mountain glaciers, which had a stronger influence at higher elevations.</p>",
+      "url": "https://zenodo.org/api/records/6817210",
+      "_adapter": "ipcc",
+      "authors": [
+        "Zhao Cheng"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2022-07-11",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.6817210",
+      "zenodo_id": "6817210",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nebria germari Heer, 1837 – insight about the distribution and ecology of a climate-sensitive species of the Eastern Alps",
+      "snippet": "<p><em>Nebria germari</em> (Coleoptera: Carabidae) is a cold-adapted species currently restricted to high altitude habitats of the Eastern Alps and exhibits fragmented distribution patterns suggesting refugial occurrence. It is a brachypterous species (thus with low dispersal ability) and it has nocturnal forage behaviour (mainly predating springtails and midges).</p>\n  <p>Since <em>N. germari</em> is an endemic and a climate-sensitive species, we performed a study aimed at describing the past distribution on the Dolomites (Italy), the ecology and the current population dynamic on debris-cover",
+      "full_text": "<p><em>Nebria germari</em> (Coleoptera: Carabidae) is a cold-adapted species currently restricted to high altitude habitats of the Eastern Alps and exhibits fragmented distribution patterns suggesting refugial occurrence. It is a brachypterous species (thus with low dispersal ability) and it has nocturnal forage behaviour (mainly predating springtails and midges).</p>\n  <p>Since <em>N. germari</em> is an endemic and a climate-sensitive species, we performed a study aimed at describing the past distribution on the Dolomites (Italy), the ecology and the current population dynamic on debris-covered glaciers of this area where it is still abundant.</p>\n  <p>The past distribution was investigated by reviewing literature and analysing the labels of the specimens preserved in some Museum collections. We found that, until the second half of the last century, the lower altitudinal limit of this species was around 2000 m asl. Specifically, it was abundant in alpine grasslands on carbonate substrata (<em>Carex firma</em>-dominated). Field data collected in the last ten years demonstrated the current extinction in this grassland type of the Southern Alps, with a consequent contraction of the distribution.</p>\n  <p>Currently, <em>N. germari</em> is still abundant in high altitude, north-faced, scree slopes with macroporal soil structure, in deep underground and on debris-covered glaciers due to its preference for cold temperatures (i.e. terrains with average annual temperature of ca. 0°C).</p>\n  <p>Preliminary results obtained analysing, through the snow-free period, the larval, sub-adult and adult abundance patterns on debris-covered glaciers suggest that, in this kind of harsh habitat, <em>N. germari</em> is a spring rather than an autumn breeder as was documented in the last century for the populations found in high alpine prairies. In addition, the population size seems to decrease from the snowmelt to the beginning of the snow period and to increase with the percentage of coarse fraction of the terrain. Conversely, no significant relation was found between the population size and the abundance of preys (Collembola) and competitors (Araneae).</p>",
+      "url": "https://zenodo.org/api/records/3250448",
+      "_adapter": "ipcc",
+      "authors": [
+        "Valle, Barbara",
+        "Ambrosini, Roberto",
+        "Caccianiga, Marco",
+        "Gobbi, Mauro"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2019-06-12",
+      "document_type": "assessment_report",
+      "doi": "10.3897/aca.2.e37074",
+      "zenodo_id": "3250448",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Scaling and Performance Improvements in Elmer/Ice",
+      "snippet": "<p>By gaining and losing mass, glaciers and ice-sheets play a key role in sea level evolution. This is obvious when<br>\nconsidering the past 20000 years, during which the collapse of the large northern hemisphere ice-sheets after the<br>\nLast Glacial Maximum contributed to a 120m rise in sea level. This is particularly worrying when the future is<br>\nconsidered. Indeed, recent observations clearly indicate that important changes in the velocity structure of both<br>\nthe Antarctic and Greenland ice-sheets are occurring, suggesting that large and irreversible changes may already<br>\nhave been in",
+      "full_text": "<p>By gaining and losing mass, glaciers and ice-sheets play a key role in sea level evolution. This is obvious when<br>\nconsidering the past 20000 years, during which the collapse of the large northern hemisphere ice-sheets after the<br>\nLast Glacial Maximum contributed to a 120m rise in sea level. This is particularly worrying when the future is<br>\nconsidered. Indeed, recent observations clearly indicate that important changes in the velocity structure of both<br>\nthe Antarctic and Greenland ice-sheets are occurring, suggesting that large and irreversible changes may already<br>\nhave been initiated. This was clearly emphasised in the last report published by the Intergovernmental Panel on<br>\nClimate Change (IPCC) [7]. The IPCC also asserted that current knowledge of key processes causing the<br>\nobserved accelerations was poor, and concluded that reliable projections obtained with process-based models for<br>\nsea-level rise (SLR) are currently unavailable. Most of these uncertain key processes have in common that their<br>\nphysical/numerical characteristics, such as shallow ice approximation (SIA), are not accordingly reflected or<br>\neven completely missing in the established simplified models that have been in use since decades. Whereas those<br>\nsimplified models run on common PC systems, the new approaches require higher resolution and larger<br>\ncomputational models, which demand High Performance Computing (HPC) methods to be applied. In other<br>\nwords, numerical glaciology, like climatology and oceanography decades ago, needs to be updated for HPC with<br>\nscalable codes, in order to deliver the prognostic simulations demanded by the IPCC. The DECI project<br>\nElmerIce, and enabling work associated with it, improved simulations of key processes that lead to continental<br>\nice loss. The project also developed new data assimilation methods. This was intended to decrease the degree of<br>\nuncertainty affecting future SLR scenarios and consequently contribute to on-going international debates<br>\nsurrounding coastal adaptation and sea-defence planning. These results directly feed into existing projects, such<br>\nas the European FP7 project ice2sea [9], which has the objective of improving projections of the contribution of<br>\ncontinental ice to future sea-level rise and the French ANR ADAGe project [10], coordinated by O. Gagliardini,<br>\nwhich has the objective to develop data assimilation methods dedicated to ice flow studies. Results from these<br>\nprojects will directly impact the upcoming IPCC assessment report (AR5).</p>",
+      "url": "https://zenodo.org/api/records/822189",
+      "_adapter": "ipcc",
+      "authors": [
+        "Thomas Zwinger"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2013-07-31",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.822189",
+      "zenodo_id": "822189",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Refining estimates of the commitment to global sea level rise over the next 500 years",
+      "snippet": "<p>Within Australia alone, more than A$226 billion of coastal infrastructure is vulnerable to the anticipated rise in sea level by the end of the century. The IPCC Fifth Assessment Report concludes that the likely increase in global mean sea level during the 21st century ranges from 26-55 centimetres (under the low-end RCP2.6 climate scenario) to 45-82 centimetres (under the high-end RCP8.5 climate scenario). However, these projections do not take into account the potential for collapse of the marine-based sectors of the Antarctic Ice Sheet.</p>\n\n<p>Recent evidence has indicated that the IPCC ",
+      "full_text": "<p>Within Australia alone, more than A$226 billion of coastal infrastructure is vulnerable to the anticipated rise in sea level by the end of the century. The IPCC Fifth Assessment Report concludes that the likely increase in global mean sea level during the 21st century ranges from 26-55 centimetres (under the low-end RCP2.6 climate scenario) to 45-82 centimetres (under the high-end RCP8.5 climate scenario). However, these projections do not take into account the potential for collapse of the marine-based sectors of the Antarctic Ice Sheet.</p>\n\n<p>Recent evidence has indicated that the IPCC projections may be under-estimates, with sea level increases of up to 2.5 metres possible by the end of the 21st century. Modelling studies have also demonstrated the potential for the Antarctic Ice Sheet to undergo irreversible collapse during the coming centuries. The most extreme prediction is that, under the RCP8.5 scenario, Antarctica alone could contribute 15.65&plusmn;2.00 metres to global sea level by the year 2500.</p>\n\n<p>Here, we combine climate modelling and ice sheet modelling to explore the evolution of the Antarctic Ice Sheet over the next 500 years under a range of climate scenarios. We run the models many times to account for gaps in our understanding of ice sheet dynamics, using our knowledge of past changes in the Antarctic Ice Sheet to identify the configurations that are plausible. This allows us to generate robust projections of the Antarctic contribution to global sea level from the present to the year 2500, complete with quantified confidence intervals.</p>\n\n<p>We conclude that the sea level contribution during the 21st century will be modest, consistent with the IPCC Fifth Assessment Report, but that melting of the Antarctic Ice Sheet will accelerate thereafter. We also conclude that previous studies have underestimated the range of uncertainty in projections of future global sea level rise.</p>",
+      "url": "https://zenodo.org/api/records/3925289",
+      "_adapter": "ipcc",
+      "authors": [
+        "Phipps, Steven J.",
+        "King, Matt A.",
+        "Roberts, Jason L.",
+        "Zhang, Xuebin"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2020-06-11",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.3925289",
+      "zenodo_id": "3925289",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "reanalysis-era5-single-levels — ERA5 hourly data on single levels from 1940 to present",
+      "snippet": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimat",
+      "full_text": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimate of the state of the atmosphere, called analysis, from which an updated, improved forecast is issued. Reanalysis works in the same way, but at reduced resolution to allow for the provision of a dataset spanning back several decades. Reanalysis does not have the constraint of issuing timely forecasts, so there is more time to collect observations, and when going further back in time, to allow for the ingestion of improved versions of the original observations, which all benefit the quality of the reanalysis product.\nERA5 provides hourly estimates for a large number of atmospheric, ocean-wave and land-surface quantities.\nAn uncertainty estimate is sampled by an underlying 10-member ensemble\nat three-hourly intervals. Ensemble mean and spread have been pre-computed for convenience.\nSuch uncertainty estimates are closely related to the information content of the available observing system which\nhas evolved considerably over time. They also indicate flow-dependent sensitive areas.\nTo facilitate many climate applications, monthly-mean averages have been pre-calculated too,\nthough monthly means are not available for the ensemble mean and spread.\nERA5 is updated daily with a latency of about 5 days. In case that serious flaws are detected in this early release (called ERA5T), this data could be different from the final release 2 to 3 months later. In case that this occurs users are notified.\nThe data set presented here is a regridded subset of the full ERA5 data set on native resolution.\nIt is online on spinning disk, which should ensure fast and easy access.\nIt should satisfy the requirements for most common applications.\nAn overview of all ERA5 datasets can be found in this article.\nInformation on access to ERA5 data on native resolution is provided in these guidelines.\nData has been regridded to a regular lat-lon grid of 0.25 degrees for the reanalysis and 0.5 degrees for\nthe uncertainty estimate (0.5 and 1 degree respectively for ocean waves).\nThere are four main sub sets: hourly and monthly products, both on pressure levels (upper air fields) and single levels (atmospheric, ocean-wave and land surface quantities).\nThe present entry is \"ERA5 hourly data on single levels from 1940 to present\".",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "reanalysis-era5-single-levels",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "reanalysis-era5-pressure-levels — ERA5 hourly data on pressure levels from 1940 to present",
+      "snippet": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimat",
+      "full_text": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimate of the state of the atmosphere, called analysis, from which an updated, improved forecast is issued. Reanalysis works in the same way, but at reduced resolution to allow for the provision of a dataset spanning back several decades. Reanalysis does not have the constraint of issuing timely forecasts, so there is more time to collect observations, and when going further back in time, to allow for the ingestion of improved versions of the original observations, which all benefit the quality of the reanalysis product.\nERA5 provides hourly estimates for a large number of atmospheric, ocean-wave and land-surface quantities.\nAn uncertainty estimate is sampled by an underlying 10-member ensemble\nat three-hourly intervals. Ensemble mean and spread have been pre-computed for convenience.\nSuch uncertainty estimates are closely related to the information content of the available observing system which\nhas evolved considerably over time. They also indicate flow-dependent sensitive areas.\nTo facilitate many climate applications, monthly-mean averages have been pre-calculated too,\nthough monthly means are not available for the ensemble mean and spread.\nERA5 is updated daily with a latency of about 5 days. In case that serious flaws are detected in this early release (called ERA5T), this data could be different from the final release 2 to 3 months later. In case that this occurs users are notified.\nThe data set presented here is a regridded subset of the full ERA5 data set on native resolution.\nIt is online on spinning disk, which should ensure fast and easy access.\nIt should satisfy the requirements for most common applications.\nAn overview of all ERA5 datasets can be found in this article.\nInformation on access to ERA5 data on native resolution is provided in these guidelines.\nData has been regridded to a regular lat-lon grid of 0.25 degrees for the reanalysis and 0.5 degrees for\nthe uncertainty estimate (0.5 and 1 degree respectively for ocean waves).\nThere are four main sub sets: hourly and monthly products, both on pressure levels (upper air fields) and single levels (atmospheric, ocean-wave and land surface quantities).\nThe present entry is \"ERA5 hourly data on pressure levels from 1940 to present\".",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "reanalysis-era5-pressure-levels",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "reanalysis-era5-single-levels-monthly-means — ERA5 monthly averaged data on single levels from 1940 to present",
+      "snippet": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimat",
+      "full_text": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimate of the state of the atmosphere, called analysis, from which an updated, improved forecast is issued. Reanalysis works in the same way, but at reduced resolution to allow for the provision of a dataset spanning back several decades. Reanalysis does not have the constraint of issuing timely forecasts, so there is more time to collect observations, and when going further back in time, to allow for the ingestion of improved versions of the original observations, which all benefit the quality of the reanalysis product.\nERA5 provides hourly estimates for a large number of atmospheric, ocean-wave and land-surface quantities.\nAn uncertainty estimate is sampled by an underlying 10-member ensemble\nat three-hourly intervals. Ensemble mean and spread have been pre-computed for convenience.\nSuch uncertainty estimates are closely related to the information content of the available observing system which\nhas evolved considerably over time. They also indicate flow-dependent sensitive areas.\nTo facilitate many climate applications, monthly-mean averages have been pre-calculated too,\nthough monthly means are not available for the ensemble mean and spread.\nERA5 is updated daily with a latency of about 5 days (monthly means are available around the 6th of each month). In case that serious flaws are detected in this early release (called ERA5T), this data could be different from the final release 2 to 3 months later. In case that this occurs users are notified.\nThe data set presented here is a regridded subset of the full ERA5 data set on native resolution.\nIt is online on spinning disk, which should ensure fast and easy access.\nIt should satisfy the requirements for most common applications.\nAn overview of all ERA5 datasets can be found in this article.\nInformation on access to ERA5 data on native resolution is provided in these guidelines.\nData has been regridded to a regular lat-lon grid of 0.25 degrees for the reanalysis and 0.5 degrees for\nthe uncertainty estimate (0.5 and 1 degree respectively for ocean waves).\nThere are four main sub sets: hourly and monthly products, both on pressure levels (upper air fields) and single levels (atmospheric, ocean-wave and land surface quantities).\nThe present entry is \"ERA5 monthly mean data on single levels from 1940 to present\".",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "reanalysis-era5-single-levels-monthly-means",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "reanalysis-era5-pressure-levels-monthly-means — ERA5 monthly averaged data on pressure levels from 1940 to present",
+      "snippet": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimat",
+      "full_text": "ERA5 is the fifth generation ECMWF reanalysis for the global climate and weather for the past 8 decades.\nData is available from 1940 onwards.\nERA5 replaces the ERA-Interim reanalysis.\nReanalysis combines model data with observations from across the world into a globally complete and consistent dataset using the laws of physics. This principle, called data assimilation, is based on the method used by numerical weather prediction centres, where every so many hours (12 hours at ECMWF) a previous forecast is combined with newly available observations in an optimal way to produce a new best estimate of the state of the atmosphere, called analysis, from which an updated, improved forecast is issued. Reanalysis works in the same way, but at reduced resolution to allow for the provision of a dataset spanning back several decades. Reanalysis does not have the constraint of issuing timely forecasts, so there is more time to collect observations, and when going further back in time, to allow for the ingestion of improved versions of the original observations, which all benefit the quality of the reanalysis product.\nERA5 provides hourly estimates for a large number of atmospheric, ocean-wave and land-surface quantities.\nAn uncertainty estimate is sampled by an underlying 10-member ensemble\nat three-hourly intervals. Ensemble mean and spread have been pre-computed for convenience.\nSuch uncertainty estimates are closely related to the information content of the available observing system which\nhas evolved considerably over time. They also indicate flow-dependent sensitive areas.\nTo facilitate many climate applications, monthly-mean averages have been pre-calculated too,\nthough monthly means are not available for the ensemble mean and spread.\nERA5 is updated daily with a latency of about 5 days (monthly means are available around the 6th of each month). In case that serious flaws are detected in this early release (called ERA5T), this data could be different from the final release 2 to 3 months later. So far this has only been the case for the month September 2021, while it will also be the case for October, November and December 2021. For months prior to September 2021 the final release has always been equal to ERA5T, and the goal is to align the two again after December 2021.\nERA5 is updated daily with a latency of about 5 days (monthly means are available around the 6th of each month). In case that serious flaws are detected in this early release (called ERA5T), this data could be different from the final release 2 to 3 months later. In case that this occurs users are notified.\nThe data set presented here is a regridded subset of the full ERA5 data set on native resolution.\nIt is online on spinning disk, which should ensure fast and easy access.\nIt should satisfy the requirements for most common applications.\nAn overview of all ERA5 datasets can be found in this article.\nInformation on access to ERA5 data on native resolution is provided in these guidelines.\nData has been regridded to a regular lat-lon grid of 0.25 degrees for the reanalysis and 0.5 degrees for\nthe uncertainty estimate (0.5 and 1 degree respectively for ocean waves).\nThere are four main sub sets: hourly and monthly products, both on pressure levels (upper air fields) and single levels (atmospheric, ocean-wave and land surface quantities).\nThe present entry is \"ERA5 monthly mean data on pressure levels from 1940 to present\".",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-monthly-means",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "reanalysis-era5-pressure-levels-monthly-means",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "seasonal-postprocessed-pressure-levels — Seasonal forecast anomalies on pressure levels",
+      "snippet": "This entry covers pressure-level data post-processed for bias adjustment on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual'",
+      "full_text": "This entry covers pressure-level data post-processed for bias adjustment on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual' atmospheric conditions are the essence of all long-range (e.g. seasonal) forecasts. This is different from a weather forecast, which gives a lot more precise detail - both in time and space - of the evolution of the state of the atmosphere over a few days into the future. Beyond a few days, the chaotic nature of the atmosphere limits the possibility to predict precise changes at local scales. This is one of the reasons long-range forecasts of atmospheric conditions have large uncertainties. To quantify such uncertainties, long-range forecasts use ensembles, and meaningful forecast products reflect a distributions of outcomes.\nGiven the complex, non-linear interactions between the individual components of the Earth system, the best tools for long-range forecasting are climate models which include as many of the key components of the system and possible; typically, such models include representations of the atmosphere, ocean and land surface. These models are initialised with data describing the state of the system at the starting point of the forecast, and used to predict the evolution of this state in time.\nWhile uncertainties coming from imperfect knowledge of the initial conditions of the components of the Earth system can be described with the use of ensembles, uncertainty arising from approximations made in the models are very much dependent on the choice of model. A convenient way to quantify the effect of these approximations is to combine outputs from several models, independently developed, initialised and operated.\nTo this effect, the C3S provides a multi-system seasonal forecast service, where data produced by state-of-the-art seasonal forecast systems developed, implemented and operated at forecast centres in several European countries is collected, processed and combined to enable user-relevant applications. The composition of the C3S seasonal multi-system and the full content of the database underpinning the service are described in the documentation. The data is grouped in several catalogue entries (CDS datasets), currently defined by the type of variable (single-level or multi-level, on pressure surfaces) and the level of post-processing applied (data at original time resolution, processing on temporal aggregation and post-processing related to bias adjustment).\nThe variables available in this data set are listed in the table below. The data includes forecasts created in real-time each month starting from the publication of this entry.",
+      "url": "https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-pressure-levels",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "seasonal-postprocessed-pressure-levels",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "seasonal-postprocessed-single-levels — Seasonal forecast anomalies on single levels",
+      "snippet": "This entry covers single-level data post-processed for bias adjustment on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual' a",
+      "full_text": "This entry covers single-level data post-processed for bias adjustment on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual' atmospheric conditions are the essence of all long-range (e.g. seasonal) forecasts. This is different from a weather forecast, which gives a lot more precise detail - both in time and space - of the evolution of the state of the atmosphere over a few days into the future. Beyond a few days, the chaotic nature of the atmosphere limits the possibility to predict precise changes at local scales. This is one of the reasons long-range forecasts of atmospheric conditions have large uncertainties. To quantify such uncertainties, long-range forecasts use ensembles, and meaningful forecast products reflect a distributions of outcomes.\nGiven the complex, non-linear interactions between the individual components of the Earth system, the best tools for long-range forecasting are climate models which include as many of the key components of the system and possible; typically, such models include representations of the atmosphere, ocean and land surface. These models are initialised with data describing the state of the system at the starting point of the forecast, and used to predict the evolution of this state in time.\nWhile uncertainties coming from imperfect knowledge of the initial conditions of the components of the Earth system can be described with the use of ensembles, uncertainty arising from approximations made in the models are very much dependent on the choice of model. A convenient way to quantify the effect of these approximations is to combine outputs from several models, independently developed, initialised and operated.\nTo this effect, the C3S provides a multi-system seasonal forecast service, where data produced by state-of-the-art seasonal forecast systems developed, implemented and operated at forecast centres in several European countries is collected, processed and combined to enable user-relevant applications. The composition of the C3S seasonal multi-system and the full content of the database underpinning the service are described in the documentation. The data is grouped in several catalogue entries (CDS datasets), currently defined by the type of variable (single-level or multi-level, on pressure surfaces) and the level of post-processing applied (data at original time resolution, processing on temporal aggregation and post-processing related to bias adjustment).\nThe variables available in this data set are listed in the table below. The data includes forecasts created in real-time each month starting from the publication of this entry.",
+      "url": "https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-single-levels",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "seasonal-postprocessed-single-levels",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "seasonal-monthly-single-levels — Seasonal forecast monthly statistics on single levels",
+      "snippet": "This entry covers single-level data aggregated on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual' atmospheric conditions ar",
+      "full_text": "This entry covers single-level data aggregated on a monthly time resolution. \nSeasonal forecasts provide a long-range outlook of changes in the Earth system over periods of a few weeks or months, as a result of predictable changes in some of the slow-varying components of the system. For example, ocean temperatures typically vary slowly, on timescales of weeks or months; as the ocean has an impact on the overlaying atmosphere, the variability of its properties (e.g. temperature) can modify both local and remote atmospheric conditions. Such modifications of the 'usual' atmospheric conditions are the essence of all long-range (e.g. seasonal) forecasts. This is different from a weather forecast, which gives a lot more precise detail - both in time and space - of the evolution of the state of the atmosphere over a few days into the future. Beyond a few days, the chaotic nature of the atmosphere limits the possibility to predict precise changes at local scales. This is one of the reasons long-range forecasts of atmospheric conditions have large uncertainties. To quantify such uncertainties, long-range forecasts use ensembles, and meaningful forecast products reflect a distributions of outcomes.\nGiven the complex, non-linear interactions between the individual components of the Earth system, the best tools for long-range forecasting are climate models which include as many of the key components of the system and possible; typically, such models include representations of the atmosphere, ocean and land surface. These models are initialised with data describing the state of the system at the starting point of the forecast, and used to predict the evolution of this state in time.\nWhile uncertainties coming from imperfect knowledge of the initial conditions of the components of the Earth system can be described with the use of ensembles, uncertainty arising from approximations made in the models are very much dependent on the choice of model. A convenient way to quantify the effect of these approximations is to combine outputs from several models, independently developed, initialised and operated.\nTo this effect, the C3S provides a multi-system seasonal forecast service, where data produced by state-of-the-art seasonal forecast systems developed, implemented and operated at forecast centres in several European countries is collected, processed and combined to enable user-relevant applications. The composition of the C3S seasonal multi-system and the full content of the database underpinning the service are described in the documentation. The data is grouped in several catalogue entries (CDS datasets), currently defined by the type of variable (single-level or multi-level, on pressure surfaces) and the level of post-processing applied (data at original time resolution, processing on temporal aggregation and post-processing related to bias adjustment).\nThe data includes forecasts created in real-time each month starting from the publication of this entry and retrospective forecasts (hindcasts) initialised over periods in the past specified in the documentation for each origin and system.",
+      "url": "https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "seasonal-monthly-single-levels",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:20:59+0100"
+  "routes_added_at": "2026-12-07T15:20:59+0100",
+  "topic": {
+    "query": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+    "keyword_query": "fast glaciers Alps shrinking compared twenty years ago models predict end century",
+    "subject": [
+      "glaciers",
+      "Alps",
+      "shrinking",
+      "compared",
+      "models",
+      "predict"
+    ],
+    "facet": [
+      "fast",
+      "twenty",
+      "years",
+      "ago",
+      "end",
+      "century"
+    ],
+    "captured_at": "2026-12-08T06:42:44Z"
+  }
 }

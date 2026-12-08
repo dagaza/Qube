@@ -26,10 +26,29 @@
       "inspire_hep": "How are gravitational waves detected by LIGO",
       "crossref": "How are gravitational waves detected by LIGO",
       "openalex": "How are gravitational waves detected by LIGO"
+    },
+    "topic": {
+      "arxiv": "gravitational waves detected LIGO",
+      "inspire_hep": "gravitational waves detected LIGO",
+      "openalex": "gravitational waves detected LIGO",
+      "crossref": "gravitational waves detected LIGO"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "arxiv",
         "inspire_hep",
@@ -73,6 +92,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -108,6 +132,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -143,6 +172,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -287,6 +321,16 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -326,6 +370,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -402,6 +451,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -534,6 +588,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -561,6 +620,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -619,6 +683,704 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Search for gravitational wave ringdowns from perturbed black holes in LIGO S4 data",
+      "snippet": "According to general relativity a perturbed black hole will settle to a stationary configuration by the emission of gravitational radiation. Such a perturbation will occur, for example, in the coalescence of a black hole binary, following their inspiral and subsequent merger. At late times the waveform is a superposition of quasi-normal modes, which we refer to as the ringdown. The dominant mode is expected to be the fundamental mode, l=m=2. Since this is a well-known waveform, matched filtering can be implemented to search for this signal using LIGO data. We present a search for gravitational",
+      "full_text": "According to general relativity a perturbed black hole will settle to a stationary configuration by the emission of gravitational radiation. Such a perturbation will occur, for example, in the coalescence of a black hole binary, following their inspiral and subsequent merger. At late times the waveform is a superposition of quasi-normal modes, which we refer to as the ringdown. The dominant mode is expected to be the fundamental mode, l=m=2. Since this is a well-known waveform, matched filtering can be implemented to search for this signal using LIGO data. We present a search for gravitational waves from black hole ringdowns in the fourth LIGO science run S4, during which LIGO was sensitive to the dominant mode of perturbed black holes with masses in the range of 10 Msun to 500 Msun, the regime of intermediate-mass black holes, to distances up to 300 Mpc. We present a search for gravitational waves from black hole ringdowns using data from S4. No gravitational wave candidates were found; we place a 90%-confidence upper limit on the rate of ringdowns from black holes with mass between 85 Msun and 390 Msun in the local universe, assuming a uniform distribution of sources, of 3.2 x 10^{-5} yr^{-1} Mpc^{-3} = 1.6 x 10^{-3}yr^{-1} L_{10}^{-1}, where L_{10} is 10^{10} times the solar blue-light luminosity.",
+      "url": "https://arxiv.org/abs/0905.1654v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "The LIGO Scientific Collaboration",
+        "B. Abbott"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009-05-11",
+      "doi": "10.1103/PhysRevD.80.062001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0905.1654v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A Search for Gravitational Waves Associated with the Gamma Ray Burst GRB030329 Using the LIGO Detectors",
+      "snippet": "We have performed a search for bursts of gravitational waves associated with the very bright Gamma Ray Burst GRB030329, using the two detectors at the LIGO Hanford Observatory. Our search covered the most sensitive frequency range of the LIGO detectors (approximately 80-2048 Hz), and we specifically targeted signals shorter than 150 ms. Our search algorithm looks for excess correlated power between the two interferometers and thus makes minimal assumptions about the gravitational waveform. We observed no candidates with gravitational wave signal strength larger than a pre-determined threshold.",
+      "full_text": "We have performed a search for bursts of gravitational waves associated with the very bright Gamma Ray Burst GRB030329, using the two detectors at the LIGO Hanford Observatory. Our search covered the most sensitive frequency range of the LIGO detectors (approximately 80-2048 Hz), and we specifically targeted signals shorter than 150 ms. Our search algorithm looks for excess correlated power between the two interferometers and thus makes minimal assumptions about the gravitational waveform. We observed no candidates with gravitational wave signal strength larger than a pre-determined threshold. We report frequency dependent upper limits on the strength of the gravitational waves associated with GRB030329. Near the most sensitive frequency region, around 250 Hz, our root-sum-square (RSS) gravitational wave strain sensitivity for optimally polarized bursts was better than h_RSS = 6E-21 Hz^{-1/2}. Our result is comparable to the best published results searching for association between gravitational waves and GRBs.",
+      "url": "https://arxiv.org/abs/gr-qc/0501068v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "The LIGO Scientific Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-01-24",
+      "doi": "10.1103/PhysRevD.72.042002",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "gr-qc/0501068v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Search for High Frequency Gravitational Wave Bursts in the First Calendar Year of LIGO's Fifth Science Run",
+      "snippet": "We present an all-sky search for gravitational waves in the frequency range 1 to 6 kHz during the first calendar year of LIGO's fifth science run. This is the first untriggered LIGO burst analysis to be conducted above 3 kHz. We discuss the unique properties of interferometric data in this regime. 161.3 days of triple-coincident data were analyzed. No gravitational events above threshold were observed and a frequentist upper limit of 5.4 events per year on the rate of strong gravitational wave bursts was placed at a 90% confidence level. Implications for specific theoretical models of gravitat",
+      "full_text": "We present an all-sky search for gravitational waves in the frequency range 1 to 6 kHz during the first calendar year of LIGO's fifth science run. This is the first untriggered LIGO burst analysis to be conducted above 3 kHz. We discuss the unique properties of interferometric data in this regime. 161.3 days of triple-coincident data were analyzed. No gravitational events above threshold were observed and a frequentist upper limit of 5.4 events per year on the rate of strong gravitational wave bursts was placed at a 90% confidence level. Implications for specific theoretical models of gravitational wave emission are also discussed.",
+      "url": "https://arxiv.org/abs/0904.4910v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration",
+        "B. Abbott"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2009-04-30",
+      "doi": "10.1103/PhysRevD.80.102002",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "0904.4910v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Upper limits on gravitational wave bursts in LIGO's second science run",
+      "snippet": "We perform a search for gravitational wave bursts using data from the second science run of the LIGO detectors, using a method based on a wavelet time-frequency decomposition. This search is sensitive to bursts of duration much less than a second and with frequency content in the 100-1100Hz range. It features significant improvements in the instrument sensitivity and in the analysis pipeline with respect to the burst search previously reported by LIGO. Improvements in the search method allow exploring weaker signals, relative to the detector noise floor, while maintaining a low false alarm rat",
+      "full_text": "We perform a search for gravitational wave bursts using data from the second science run of the LIGO detectors, using a method based on a wavelet time-frequency decomposition. This search is sensitive to bursts of duration much less than a second and with frequency content in the 100-1100Hz range. It features significant improvements in the instrument sensitivity and in the analysis pipeline with respect to the burst search previously reported by LIGO. Improvements in the search method allow exploring weaker signals, relative to the detector noise floor, while maintaining a low false alarm rate, O(0.1) microHz. The sensitivity in terms of the root-sum-square (rss) strain amplitude lies in the range of hrss~10^{-20} - 10^{-19}/sqrt(Hz) No gravitational wave signals were detected in 9.98 days of analyzed data. We interpret the search result in terms of a frequentist upper limit on the rate of detectable gravitational wave bursts at the level of 0.26 events per day at 90% confidence level. We combine this limit with measurements of the detection efficiency for given waveform morphologies in order to yield rate versus strength exclusion curves as well as to establish order-of-magnitude distance sensitivity to certain modeled astrophysical sources. Both the rate upper limit and its applicability to signal strengths improve our previously reported limits and reflect the most sensitive broad-band search for untriggered and unmodeled gravitational wave bursts to date.",
+      "url": "https://arxiv.org/abs/gr-qc/0505029v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "LIGO Scientific Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-05-06",
+      "doi": "10.1103/PhysRevD.72.062001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "gr-qc/0505029v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Measuring the speed of gravitational waves from the first and second observing run of Advanced LIGO and Advanced Virgo",
+      "snippet": "The speed of gravitational waves for a single observation can be measured by the time delay among gravitational-wave detectors with Bayesian inference. Then multiple measurements can be combined to produce a more accurate result. From the near simultaneous detection of gravitational waves and gamma rays originating from GW170817/GRB 170817A, the speed of gravitational wave signal was found to be the same as the speed of the gamma rays to approximately one part in 1015. Here we present a different method of measuring the speed of gravitational waves, not based on an associated electromagnetic s",
+      "full_text": "The speed of gravitational waves for a single observation can be measured by the time delay among gravitational-wave detectors with Bayesian inference. Then multiple measurements can be combined to produce a more accurate result. From the near simultaneous detection of gravitational waves and gamma rays originating from GW170817/GRB 170817A, the speed of gravitational wave signal was found to be the same as the speed of the gamma rays to approximately one part in 1015. Here we present a different method of measuring the speed of gravitational waves, not based on an associated electromagnetic signal but instead by the measured transit time across a geographically separated network of detectors. While this method is far less precise, it provides an independent measurement of the speed of gravitational waves. For GW170817, a binary neutron star inspiral observed by Advanced LIGO and Advanced Virgo, by fixing sky localization of the source at the electromagnetic counterpart the speed of gravitational waves is constrained to 90% confidence interval (0.97c, 1.02c), where c is the speed of light in a vacuum. By combing ten binary black hole (BBH) events and the binary neutron star event from the first and second observing runs of Advanced LIGO and Advanced Virgo, the 90% confidence interval is narrowed down to (0.97c, 1.01c). The accurate measurement of the speed of gravitational waves allows us to test the general theory of relativity. We further interpret these results within the test framework provided by the gravitational standard-model extension (SME). In doing so, we obtain simultaneous constraints on four of the nine nonbirefringent, nondispersive coefficients for Lorentz violation in the gravity sector of the SME and place limits on the anisotropy of the speed of gravity.",
+      "url": "https://arxiv.org/abs/2005.03121",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Liu, Xiaoshu",
+        "He, Vincent F.",
+        "Mikulski, Timothy M.",
+        "Palenova, Daria",
+        "Williams, Claire E.",
+        "Creighton, Jolien",
+        "Tasson, Jay D."
+      ],
+      "venue": "Phys.Rev.D",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1794747",
+      "citation_count": 43,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An All-Sky Search for Continuous Gravitational Waves",
+      "snippet": "The Laser Interferometer Gravitational-Wave Observatory (LIGO) experiment made the first ever discovery of gravitational waves in 2016 when it detected radiation from the merger of two black holes. Since then, LIGO and other gravitational wave experiments like VIRGO have made many more detections of other compact binary mergers. Compact binary mergers, continuous waves, bursts, and stochastic waves are the four broad sources of gravitational waves. Continuous waves are nearly monochromatic gravitational waves expected to be emitted by fast-spinning, nonaxisymmetric neutron stars. These signals",
+      "full_text": "The Laser Interferometer Gravitational-Wave Observatory (LIGO) experiment made the first ever discovery of gravitational waves in 2016 when it detected radiation from the merger of two black holes. Since then, LIGO and other gravitational wave experiments like VIRGO have made many more detections of other compact binary mergers. Compact binary mergers, continuous waves, bursts, and stochastic waves are the four broad sources of gravitational waves. Continuous waves are nearly monochromatic gravitational waves expected to be emitted by fast-spinning, nonaxisymmetric neutron stars. These signals are believed to be much weaker and so far have not been detected. In this work, we discuss an all-sky search for such radiation from isolated neutron stars using data collected from April to September, 2019 of the third LIGO observation run O3. Our search covers the frequency band 20-2000 Hz with a frequency time derivative in the range [-1.0, +0.1] x 1e-8 Hz/s. We obtain the lowest upper limits near 200 Hz with the best-case (circularly polarized) and worst-case (linearly polarized) being ~ 6.3 x 1e-26 and ∼ 1.7 x 1e-25 respectively. We present search methods, parameter space, and strategies used. We also discuss validation studies carried out and present results from the search. While we failed to detect a true signal, at the time of publication, we set the strictest upper limits on gravitational wave strain for a search covering a parameter space as wide as ours.",
+      "url": "https://inspirehep.net/literature/2090699",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Tripathee, Aashish"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": "2022",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "2090699",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The LIGO experiment: Did it prove anything?",
+      "snippet": "The recent report that gravitational waves were first detected experimentally at LIGO harbors a fatal flaw. It is demonstrated that the conventional theory reproduces the LIGO data without resort to gravitational waves.",
+      "full_text": "The recent report that gravitational waves were first detected experimentally at LIGO harbors a fatal flaw. It is demonstrated that the conventional theory reproduces the LIGO data without resort to gravitational waves.",
+      "url": "https://inspirehep.net/literature/1751883",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Harada, Minoru"
+      ],
+      "venue": "Phys.Essays",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "1751883",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "First detections of gravitational waves emitted from binary black hole mergers",
+      "snippet": "The LIGO Scientific Collaboration and the Virgo Collaboration carried out the inaugural ‘O1’ observing run from September 12, 2015 through January 19, 2016 using the newly commissioned Advanced LIGO interferometers located in Hanford, WA and Livingston, LA. During the O1 run and the O2 run currently underway, three definitive detections of gravitational waves occurred, each produced during the mergers of binary stellar mass black hole system. A fourth candidate gravitational-wave event was identified, also likely produced from a binary black hole merger. The detected gravitational waveforms al",
+      "full_text": "The LIGO Scientific Collaboration and the Virgo Collaboration carried out the inaugural ‘O1’ observing run from September 12, 2015 through January 19, 2016 using the newly commissioned Advanced LIGO interferometers located in Hanford, WA and Livingston, LA. During the O1 run and the O2 run currently underway, three definitive detections of gravitational waves occurred, each produced during the mergers of binary stellar mass black hole system. A fourth candidate gravitational-wave event was identified, also likely produced from a binary black hole merger. The detected gravitational waveforms allow for the inference of the intrinsic astrophysical parameters of the merging binary systems as well as the resulting black hole produced by the mergers. The first detect detections of gravitational waves confirm the existence of binary black hole systems, and have profound implications for astrophysics using gravitational waves as a new and powerful probe of the universe.",
+      "url": "https://inspirehep.net/literature/1622566",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Reitze, D."
+      ],
+      "venue": "Phys.Usp.",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "1622566",
+      "citation_count": 6,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Study on the Detection Method of Dark Matter using Gravitational Waves",
+      "snippet": "Dark matter is a type of invisible matter that analytically exists in the universe. Nowadays, scholars have yet detected it and confirmed its presence experimentally. Einstein predicted gravitational waves based on his general theory of relativity. In 2015, the Laser Interferometer Gravitational-Wave Observatory (LIGO) first detected the gravitational wave. This paper reviews the background of dark matter and gravitational waves and introduces the method of detecting dark matter with gravitational waves. Moreover, the feasibility of the scenario has been verified based on information retrieval",
+      "full_text": "Dark matter is a type of invisible matter that analytically exists in the universe. Nowadays, scholars have yet detected it and confirmed its presence experimentally. Einstein predicted gravitational waves based on his general theory of relativity. In 2015, the Laser Interferometer Gravitational-Wave Observatory (LIGO) first detected the gravitational wave. This paper reviews the background of dark matter and gravitational waves and introduces the method of detecting dark matter with gravitational waves. Moreover, the feasibility of the scenario has been verified based on information retrieval and theoretical analysis. These results shed light on the future detection schemes of dark matter detection.",
+      "url": "https://inspirehep.net/literature/1984421",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Li, Zheng",
+        "Yang, Chenyu",
+        "Zhou, Xinen"
+      ],
+      "venue": "J.Phys.Conf.Ser.",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "1984421",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Testing General Relativity and Probing Nuclear Physics in the era of Gravitational Waves",
+      "snippet": "The LIGO and Virgo detectors have detected 90 gravitational wave events so far. The gravitational waves have come from pairs of black holes or neutron stars. The astrophysical interpretation of these events was made possible by sophisticated modeling of both source and detector noise. In this thesis, I develop and apply model-independent methods to check for biases due to un-modeled astrophysical or terrestrial effects and to search for signals from the remnant of binary neutron star coalescences. The methods use a sine-Gaussian wavelet basis set to reconstruct the gravitational waveform which",
+      "full_text": "The LIGO and Virgo detectors have detected 90 gravitational wave events so far. The gravitational waves have come from pairs of black holes or neutron stars. The astrophysical interpretation of these events was made possible by sophisticated modeling of both source and detector noise. In this thesis, I develop and apply model-independent methods to check for biases due to un-modeled astrophysical or terrestrial effects and to search for signals from the remnant of binary neutron star coalescences. The methods use a sine-Gaussian wavelet basis set to reconstruct the gravitational waveform which is sensitive to a wide range of waveform morphologies and enables us to increase detection confidence and improve data quality. I report the results of applying these methods to the first three observing runs of LIGO and Virgo. I also characterize these methods using various simulation studies.",
+      "url": "https://inspirehep.net/literature/2067694",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Ghonge, Sudarshan"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "2067694",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Does GW170814 rule out non-tensorial gravitational wave polarization?",
+      "snippet": "To determine the polarization character of gravitational waves, we use strain data from the GW170814 binary black hole coalescence event detected by the three LIGO-Virgo observatories, extracting the gravitational wave (GW) strain signal amplitude ratios and phase differences directly from those data. Employing a geometric approach that links those ratios and phase differences to the GW polarization properties, we find that there is a range of source sky locations, close to the LIGI-Virgo 90% credible range of GW170814 source locations, for which vector polarization is consistent with the obse",
+      "full_text": "To determine the polarization character of gravitational waves, we use strain data from the GW170814 binary black hole coalescence event detected by the three LIGO-Virgo observatories, extracting the gravitational wave (GW) strain signal amplitude ratios and phase differences directly from those data. Employing a geometric approach that links those ratios and phase differences to the GW polarization properties, we find that there is a range of source sky locations, close to the LIGI-Virgo 90% credible range of GW170814 source locations, for which vector polarization is consistent with the observed amplitude ratios and phase differences. A Bayesian inference analysis indicates that the GW170814 data cannot rule out vector polarization for gravitational waves. We suggest a plausible explanation of why the LIGO-Virgo collaboration came to the opposite conclusion. Scalar polarization, however, is ruled out by the data. Confirmation of a vector polarization component of gravitational waves would be a sign of post-general-relativity physics.",
+      "url": "https://arxiv.org/abs/1802.01193",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Hilborn, Robert C."
+      ],
+      "venue": "Class.Quant.Grav.",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1853131",
+      "citation_count": 8,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Long Journey toward the Detection of Gravitational Waves and New Era of Gravitational Wave Astrophysics",
+      "snippet": "The gravitational waves were detected directly for the first time on September 14, 2015 by two LIGO detectors at Livingston, Louisiana and Hanford, Washington, USA. Careful analysis revealed that this signal was produced by the last moment of inspiral and merger of two black holes that have been orbiting each other. Since the first detection, several other gravitational wave sources, including one neutron star merger event in August 2017 have been observed by the LIGO together with Virgo. This article provides a very brief overview of the history toward the understanding the nature of gravitat",
+      "full_text": "The gravitational waves were detected directly for the first time on September 14, 2015 by two LIGO detectors at Livingston, Louisiana and Hanford, Washington, USA. Careful analysis revealed that this signal was produced by the last moment of inspiral and merger of two black holes that have been orbiting each other. Since the first detection, several other gravitational wave sources, including one neutron star merger event in August 2017 have been observed by the LIGO together with Virgo. This article provides a very brief overview of the history toward the understanding the nature of gravitational waves, detectors, types of sources and achievements of the gravitational wave detectors. We then discuss astrophysical implications of the recent detections of black hole and neutron star binaries and provide short term and long term prospects of gravitational wave astronomy.",
+      "url": "https://arxiv.org/abs/1810.10674",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Lee, Hyung Mok"
+      ],
+      "venue": "J.Korean Phys.Soc.",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "1695285",
+      "citation_count": 3,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LIGO detects gravitational waves",
+      "snippet": "The twin laser interferometers nearly simultaneously received the call of two black holes in the violent final instants of their merger.",
+      "full_text": "The twin laser interferometers nearly simultaneously received the call of two black holes in the violent final instants of their merger.",
+      "url": "https://openalex.org/W2319226750",
+      "_adapter": "openalex",
+      "authors": [
+        "Sung Chang"
+      ],
+      "venue": "Physics Today",
+      "publication_date": "2016",
+      "doi": "10.1063/pt.3.3123",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gravitational waves",
+        "LIGO",
+        "black hole mergers",
+        "laser interferometry",
+        "gravitational wave detection",
+        "binary black holes",
+        "Pulsars and Gravitational Waves Research",
+        "Astrophysical Phenomena and Observations",
+        "Gamma-ray bursts and supernovae"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multifractal signatures of gravitational waves detected by LIGO",
+      "snippet": "We analyze the data from the 6 gravitational waves signals detected by LIGO through the lens of multifractal formalism using the MFDMA method, as well as shuffled and surrogate procedures. We identified two regimes of multifractality in the strain measure of the time series by examining long memory and the presence of nonlinearities. The moment used to divide the series into two parts separates these two regimes and can be interpreted as the moment of collision between the black holes. An empirical relationship between the variation in left side diversity and the chirp mass of each event was a",
+      "full_text": "We analyze the data from the 6 gravitational waves signals detected by LIGO through the lens of multifractal formalism using the MFDMA method, as well as shuffled and surrogate procedures. We identified two regimes of multifractality in the strain measure of the time series by examining long memory and the presence of nonlinearities. The moment used to divide the series into two parts separates these two regimes and can be interpreted as the moment of collision between the black holes. An empirical relationship between the variation in left side diversity and the chirp mass of each event was also determined.",
+      "url": "https://openalex.org/W2996814597",
+      "_adapter": "openalex",
+      "authors": [
+        "D. B. de Freitas",
+        "M. M. F. Nepomuceno",
+        "J. R. De Medeiros"
+      ],
+      "venue": "Proceedings of the International Astronomical Union",
+      "publication_date": "2018",
+      "doi": "10.1017/s1743921318008189",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gravitational waves",
+        "multifractality",
+        "LIGO",
+        "long-range dependence",
+        "nonlinearity",
+        "black hole mergers",
+        "chirp mass",
+        "Pulsars and Gravitational Waves Research",
+        "Complex Systems and Time Series Analysis",
+        "Astrophysical Phenomena and Observations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wave Detected by Ligo is not Gravitational Wave",
+      "snippet": "General Relativity defines gravity like the metric of a Lorentzian manifold. Einstein formulated spacetime as quality structural of gravity, i.e, circular definition between gravity and spacetime, also Einstein denoted Space and time are modes by which we think, not conditions under which we live and “We denote everything but the gravitational field as matter”, therefore, spacetime is nothing and gravity in first approximation an effect of coordinates, and definitely a geometric effect. The mathematical model generates quantitative predictions coincident in high grade with observations without",
+      "full_text": "General Relativity defines gravity like the metric of a Lorentzian manifold. Einstein formulated spacetime as quality structural of gravity, i.e, circular definition between gravity and spacetime, also Einstein denoted Space and time are modes by which we think, not conditions under which we live and “We denote everything but the gravitational field as matter”, therefore, spacetime is nothing and gravity in first approximation an effect of coordinates, and definitely a geometric effect. The mathematical model generates quantitative predictions coincident in high grade with observations without physical meaning. Philosophy intervened: in Substantivalism, spacetime exists in itself while in Relationalism as metrical relations. But, it does not know what spacetime. The outcomes of model have supported during a century, validity of the General Relativity, interpreted arbitrarily. Einstein formulated, from quadrupoles of energy, the formation of ripples in spacetime propagating as gravitational waves abandoned, in 1938, when he said that they do not exist. LIGO announced the first detection of gravitational waves from a pair of merging black holes. They truly are waves of quantum vacuum.",
+      "url": "https://openalex.org/W2548314905",
+      "_adapter": "openalex",
+      "authors": [
+        "Alfonso León Guillén Gómez"
+      ],
+      "venue": "viXra",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "gravitational waves",
+        "LIGO",
+        "general relativity",
+        "spacetime",
+        "substantivalism",
+        "relationalism",
+        "philosophy of physics",
+        "black hole mergers",
+        "quantum vacuum",
+        "Lorentzian manifolds",
+        "Albert Einstein",
+        "Relativity and Gravitational Theory",
+        "Pulsars and Gravitational Waves Research",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Forecasts for detecting the gravitational-wave memory effect with Advanced LIGO and Virgo",
+      "snippet": "The detection of gravitational waves (GWs) from binary black holes (BBHs) has allowed the theory of general relativity to be tested in a previously unstudied regime: that of strong curvature and high GW luminosities. One distinctive and measurable effect associated with this aspect of the theory is the nonlinear GW memory effect. The GW memory effect is characterized by its effect on freely falling observers: the proper distance between their locations differs before and after a burst of GWs passes by their locations. Gravitational-wave interferometers, like the LIGO and Virgo detectors, can m",
+      "full_text": "The detection of gravitational waves (GWs) from binary black holes (BBHs) has allowed the theory of general relativity to be tested in a previously unstudied regime: that of strong curvature and high GW luminosities. One distinctive and measurable effect associated with this aspect of the theory is the nonlinear GW memory effect. The GW memory effect is characterized by its effect on freely falling observers: the proper distance between their locations differs before and after a burst of GWs passes by their locations. Gravitational-wave interferometers, like the LIGO and Virgo detectors, can measure features of this effect from a single BBH merger, but previous work has shown that it will require an event that is significantly more massive and closer than any previously detected GW event. Finding evidence for the GW memory effect within the entire population of BBH mergers detected by LIGO and Virgo is more likely to occur sooner. A prior study has shown that the GW memory effect could be detected in a population of BBHs consisting of binaries like the first GW150914 event after roughly one-hundred events. In this paper, we compute forecasts of the time it will take the Advanced LIGO and Virgo detectors (when the detectors are operating at their design sensitivities) to find evidence for the GW memory effect in a population of BBHs that is consistent with the measured population of events in the first two observing runs of the LIGO detectors. We find that after five years of data collected by the Advanced LIGO and Virgo detectors the signal-to-noise ratio for the nonlinear GW memory effect in the population will be about three (near a previously used threshold for detection). We point out that the different approximation methods used to compute the GW memory effect can lead to notably different signal-to-noise ratios.",
+      "url": "https://openalex.org/W3005062039",
+      "_adapter": "openalex",
+      "authors": [
+        "Oliver M. Boersma",
+        "David A. Nichols",
+        "Patricia Schmidt"
+      ],
+      "venue": "Physical review. D/Physical review. D.",
+      "publication_date": "2020",
+      "doi": "10.1103/physrevd.101.083026",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "binary black hole mergers",
+        "Advanced LIGO",
+        "Advanced Virgo",
+        "signal-to-noise ratio",
+        "GW150914",
+        "strong-field tests of general relativity",
+        "gravitational wave population",
+        "Pulsars and Gravitational Waves Research",
+        "Astrophysical Phenomena and Observations",
+        "Gamma-ray bursts and supernovae"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Will LIGO detect a gravitational-wave background?",
+      "snippet": "Will LIGO detect a gravitational-wave background?",
+      "full_text": null,
+      "url": "https://openalex.org/W3021018117",
+      "_adapter": "openalex",
+      "authors": [
+        "B. Allen"
+      ],
+      "venue": "APS",
+      "publication_date": "1997",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "gravitational wave background",
+        "LIGO",
+        "gravitational waves",
+        "cosmic background",
+        "gravitational wave detectors",
+        "Pulsars and Gravitational Waves Research",
+        "Astrophysical Phenomena and Observations",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Searching for gravitational waves produced by cosmic strings in LIGO-Virgo data",
+      "snippet": "Recherche d'ondes gravitationnelles produites par des cordes cosmiques dans les données LIGO-Virgo Cette thèse présente les résultats de la recherche de signaux d’ondes gravitationnelles produits par des cordes cosmiques dans les données des deux premières périodes d’observation des détecteurs de seconde génération Advanced LIGO et Advanced Virgo. Les cordes cosmiques sont des défauts topologiques unidimensionnels créés dans l’Univers primordial. Ces objets sont prédits par de nombreux modèles de physiques de très hautes énergies. La forme attendue du signal d’ondes gravitationnelles émis par ",
+      "full_text": "Recherche d'ondes gravitationnelles produites par des cordes cosmiques dans les données LIGO-Virgo Cette thèse présente les résultats de la recherche de signaux d’ondes gravitationnelles produits par des cordes cosmiques dans les données des deux premières périodes d’observation des détecteurs de seconde génération Advanced LIGO et Advanced Virgo. Les cordes cosmiques sont des défauts topologiques unidimensionnels créés dans l’Univers primordial. Ces objets sont prédits par de nombreux modèles de physiques de très hautes énergies. La forme attendue du signal d’ondes gravitationnelles émis par des cordes cosmiques est prédite par la théorie. On utilise une technique de filtrage optimal pour rechercher la présence d’un signal dans les données des détecteurs Advanced LIGO et Advanced Virgo. Cette technique est optimale si le bruit du détecteur est gaussien et stationnaire, ce qui n’est pas le cas. Une partie essentielle du travail de thèse a consisté à comprendre et réduire le bruit de fond de l’analyse. Ce travail sur la qualité des données a permis d’augmenter la sensibilité de la recherche. De plus on montre que la recherche de signaux transitoires d‘ondes gravitationnelles produits par des cordes cosmiques est limitée par la présence d‘une famille particulière de bruits qui miment le signal prédit pour les cordes cosmiques. En l'absence de détection, nous avons placé des limites sur les paramètres qui caractérisent un réseau de cordes cosmiques pour différents modèles théoriques, afin de préciser les conditions d’existence de ces dernières.",
+      "url": "https://doi.org/10.70675/4c60d185zbd39z4da3zb225z74eff5c9e5bd",
+      "_adapter": "crossref",
+      "authors": [
+        "Imène Belahcene"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.70675/4c60d185zbd39z4da3zb225z74eff5c9e5bd",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Searching for long transient gravitational waves in the LIGO-Virgo data",
+      "snippet": "Recherche de signaux transitoires longs d’ondes gravitationnelles dans les données LIGO-Virgo Cette thèse présente les résultats de l'analyse all-sky STAMPAS de recherche de signaux transitoires longs d'ondes gravitationnelles, dans les données 2005-2007 des interféromètres LIGO et Virgo. Les ondes gravitationnelles sont des perturbations de la métrique de l'espace-temps, et les expériences Virgo et LIGO sont conçues pour les détecter. Ces expériences sont des interféromètres de Michelson, avec des bras longs respectivement de 3 km et 4 km, dont la luminosité en sortie est modifiée lors du pas",
+      "full_text": "Recherche de signaux transitoires longs d’ondes gravitationnelles dans les données LIGO-Virgo Cette thèse présente les résultats de l'analyse all-sky STAMPAS de recherche de signaux transitoires longs d'ondes gravitationnelles, dans les données 2005-2007 des interféromètres LIGO et Virgo. Les ondes gravitationnelles sont des perturbations de la métrique de l'espace-temps, et les expériences Virgo et LIGO sont conçues pour les détecter. Ces expériences sont des interféromètres de Michelson, avec des bras longs respectivement de 3 km et 4 km, dont la luminosité en sortie est modifiée lors du passage d'une onde gravitationnelle.Jusqu'à très récemment, les pipelines de recherche de signaux transitoires se concentraient uniquement sur les signaux courts, qui durent moins d'une seconde, et sur les signaux de coalescence de binaires. STAMPAS est l'un des tout premiers pipelines entièrement dédiés à la recherche de signaux transitoires longs, qui durent d'une à plusieurs centaines de secondes.Ces signaux sont émis, entre autres, par les instabilités qui apparaissent pendant la violente création des proto-étoiles à neutrons. Les instabilités dans les supernovae à effondrement gravitationnel et celles des disques d'accrétion sont également de possibles sources de signaux transitoires longs. Les coalescences de binaires excentriques de trous noirs sont elles aussi censées émettre de puissantes ondes gravitationnelles pendant plusieurs secondes avant leur fusion.STAMPAS est basé sur la corrélation de données issues de deux interféromètres. On construit des cartes temps-fréquence à partir des données, et leurs pixels les plus significatifs sont agrégés et forment les \"triggers\" (candidats potentiels d'ondes gravitationnelles). Aucune hypothèse sur la provenance, le temps ou la forme des signaux recherchés n'est formulée.La première analyse effectuée avec STAMPAS a été réalisée à partir des données acquises entre 2005 et 2007 par les deux détecteurs LIGO. Après une sélection rigoureuse des \"triggers\", l'analyse en a révélé un taux proche du bruit Gaussien attendu, ce qui constitue un accomplissement majeur. Aucune onde gravitationnelle n'a été détectée, et nous avons établi des limites hautes sur les taux astrophysiques de plusieurs modèles de sources d'instabilités de disques d'accrétion et de coalescences de binaires excentriques de trous noirs. Le pipeline STAMPAS a montré qu'il sera efficace dans la recherche des signaux transitoires longs d'ondes gravitationnelles lors de la prochaine génération d'interféromètres.",
+      "url": "https://doi.org/10.70675/e7f4c7d6zd10cz4e31zac9czb2632bab8e2b",
+      "_adapter": "crossref",
+      "authors": [
+        "Samuel Franco"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.70675/e7f4c7d6zd10cz4e31zac9czb2632bab8e2b",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Gravitational Waves Detected with Help from High‐Purity Quartz Glass",
+      "snippet": "Abstract A super‐high‐tech material made of quartz glass for gravitational wave detectors contributed to the proof of Einstein's general theory of relativity. In February 2016, experts from the Laser Interferometer Gravitational‐Wave Observatory LIGO Scientific Collaboration in the United States announced their sensational detection of gravitational waves, a discovery sure to be the basis for a Nobel Prize. The researchers struck gold with the help of a pair of enormous L‐shaped antennas, one in Livingston, Louisiana, the other in Hanford, Washington. The scientists detected a faint ripple in ",
+      "full_text": "Abstract A super‐high‐tech material made of quartz glass for gravitational wave detectors contributed to the proof of Einstein's general theory of relativity. In February 2016, experts from the Laser Interferometer Gravitational‐Wave Observatory LIGO Scientific Collaboration in the United States announced their sensational detection of gravitational waves, a discovery sure to be the basis for a Nobel Prize. The researchers struck gold with the help of a pair of enormous L‐shaped antennas, one in Livingston, Louisiana, the other in Hanford, Washington. The scientists detected a faint ripple in space‐time and recorded signals caused by the merger of two black holes. The discovery was made by the LIGO Scientific Collaboration which includes the German‐British GEO Collaboration, the Australian Consortium for Interferometric Gravitational Astronomy and the Virgo Collaboration of Italy, France and others, using data from the two LIGO gravitational wave detectors.",
+      "url": "https://doi.org/10.1002/opph.201600021",
+      "_adapter": "crossref",
+      "authors": [
+        "Ralf Takke",
+        "Klaus Rollmann",
+        "Jörg Wetterau"
+      ],
+      "venue": "Optik &amp; Photonik",
+      "publication_date": "2016",
+      "doi": "10.1002/opph.201600021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Searches for gravitational waves from perturbed black holes in data from LIGO detectors",
+      "snippet": "Searches for gravitational waves from perturbed black holes in data from LIGO detectors",
+      "full_text": null,
+      "url": "https://doi.org/10.31390/gradschool_dissertations.1924",
+      "_adapter": "crossref",
+      "authors": [
+        "Sarah Caudill"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.31390/gradschool_dissertations.1924",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "LIGO Experiments Cannot Detect Gravitational Waves by Using Laser Michelson Interferometers—Light’s Wavelength and Speed Change Simultaneously When Gravitational Waves Exist Which Make the Detections of Gravitational Waves Impossible for LIGO Experiments",
+      "snippet": "LIGO Experiments Cannot Detect Gravitational Waves by Using Laser Michelson Interferometers—Light’s Wavelength and Speed Change Simultaneously When Gravitational Waves Exist Which Make the Detections of Gravitational Waves Impossible for LIGO Experiments",
+      "full_text": null,
+      "url": "https://doi.org/10.4236/jmp.2016.713157",
+      "_adapter": "crossref",
+      "authors": [
+        "Xiaochun Mei",
+        "Zhixun Huang",
+        "Policarpo Yōshin Ulianov",
+        "Ping Yu"
+      ],
+      "venue": "Journal of Modern Physics",
+      "publication_date": "2016",
+      "doi": "10.4236/jmp.2016.713157",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "LIGO spots gravitational waves for third time",
+      "snippet": "LIGO spots gravitational waves for third time",
+      "full_text": null,
+      "url": "https://doi.org/10.1038/nature.2017.22093",
+      "_adapter": "crossref",
+      "authors": [
+        "Davide Castelvecchi"
+      ],
+      "venue": "Nature",
+      "publication_date": "2017",
+      "doi": "10.1038/nature.2017.22093",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -788,5 +1550,25 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "arxiv": 830.8,
+      "inspire_hep": 781.6,
+      "openalex": 646.8,
+      "crossref": 3154.2
+    }
+  },
+  "topic": {
+    "query": "gravitational waves detected LIGO",
+    "keyword_query": "gravitational waves detected LIGO",
+    "subject": [
+      "gravitational",
+      "waves",
+      "detected",
+      "LIGO"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:06Z"
   }
 }

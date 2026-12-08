@@ -29,6 +29,11 @@
       "openalex": "Empirical support for Merrowfield's theory of civic attention",
       "crossref": "Empirical support for Merrowfield's theory of civic attention",
       "arxiv": "Empirical support for Merrowfield's theory of civic attention"
+    },
+    "topic": {
+      "openalex": "Merrowfield's theory civic attention held voter turnout drops local elections compared national",
+      "crossref": "Merrowfield's theory civic attention held voter turnout drops local elections compared national",
+      "arxiv": "Merrowfield's theory civic attention held voter turnout drops local elections compared national"
     }
   },
   "routes": {
@@ -62,6 +67,21 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -74,6 +94,11 @@
       "openalex": 348.4,
       "crossref": 3590.9,
       "arxiv": 972.7
+    },
+    "topic": {
+      "openalex": 657.8,
+      "crossref": 1722.4,
+      "arxiv": 1122.2
     }
   },
   "gold_route_discipline": "political_science",
@@ -95,6 +120,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 0
         }
@@ -121,6 +151,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -143,6 +178,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2
         }
@@ -171,6 +211,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -195,6 +240,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -373,6 +423,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -532,6 +588,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -559,6 +621,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
           "route_added": true
         }
       ],
@@ -590,6 +658,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -861,6 +935,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1074,7 +1154,190 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Voting Assistant Chatbot for Increasing Voter Turnout at Local Elections: An Exploratory Study",
+      "snippet": "Voting Assistant Chatbot for Increasing Voter Turnout at Local Elections: An Exploratory Study",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4340412",
+      "_adapter": "crossref",
+      "authors": [
+        "Nina van Zanten",
+        "Roel Boumans"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4340412",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Figure 1.24. Regional voter turnout in national elections and perception of corruption; average 2006-14",
+      "snippet": "Figure 1.24. Regional voter turnout in national elections and perception of corruption; average 2006-14",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933363089",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2016",
+      "doi": "10.1787/888933363089",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Voter Turnout",
+      "snippet": "Voter Turnout",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781071853689.n245",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Elections A to Z",
+      "publication_date": "2022",
+      "doi": "10.4135/9781071853689.n245",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Asymmetric Partisan Voter Turnout Games",
+      "snippet": "Since Downs proposed that the act of voting is irrational in 1957, myriad models have been proposed to explain voting and account for observed turnout patterns. We propose a model in which partisans consider both the instrumental and expressive benefits of their vote when deciding whether or not to abstain in an election, introducing an asymmetry that most other models do not consider. Allowing learning processes within our electorate, we analyze what turnout states are rationalizable under various conditions. Our model predicts comparative statics that are consistent with voter behavior. Furt",
+      "full_text": "Since Downs proposed that the act of voting is irrational in 1957, myriad models have been proposed to explain voting and account for observed turnout patterns. We propose a model in which partisans consider both the instrumental and expressive benefits of their vote when deciding whether or not to abstain in an election, introducing an asymmetry that most other models do not consider. Allowing learning processes within our electorate, we analyze what turnout states are rationalizable under various conditions. Our model predicts comparative statics that are consistent with voter behavior. Furthermore, relaxing some of our preliminary assumptions eliminates some of the discrepancies between our model and empirical voter behavior.",
+      "url": "https://arxiv.org/abs/2003.10313v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Cameron Guage",
+        "Feng Fu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-23",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.10313v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Voter Turnouts Govern Key Electoral Statistics",
+      "snippet": "Elections, the cornerstone of democratic societies, are usually regarded as unpredictable due to the complex interactions that shape them at different levels. In this work, we show that voter turnouts contain crucial information that can be leveraged to predict several key electoral statistics with remarkable accuracy. Using the recently proposed random voting model, we analytically derive the scaled distributions of votes secured by winners, runner-ups, and margins of victory, and demonstrating their strong correlation with turnout distributions. By analyzing Indian election data -- spanning ",
+      "full_text": "Elections, the cornerstone of democratic societies, are usually regarded as unpredictable due to the complex interactions that shape them at different levels. In this work, we show that voter turnouts contain crucial information that can be leveraged to predict several key electoral statistics with remarkable accuracy. Using the recently proposed random voting model, we analytically derive the scaled distributions of votes secured by winners, runner-ups, and margins of victory, and demonstrating their strong correlation with turnout distributions. By analyzing Indian election data -- spanning multiple decades and electoral scales -- we validate these predictions empirically across all scales, from large parliamentary constituencies to polling booths. Further, we uncover a surprising scale-invariant behavior in the distributions of scaled margins of victory, a characteristic signature of Indian elections. Finally, we demonstrate a robust universality in the distribution of the scaled margin-to-turnout ratios.",
+      "url": "https://arxiv.org/abs/2501.01896v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ritam Pal",
+        "Aanjaneya Kumar",
+        "M. S. Santhanam"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.01896v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Efficiency Gap, Voter Turnout, and the Efficiency Principle",
+      "snippet": "Recently, scholars from law and political science have introduced metrics which use only election outcomes (and not district geometry) to assess the presence of partisan gerrymandering. The most high-profile example of such a tool is the efficiency gap. Some scholars have suggested that such tools should be sensitive enough to alert us when two election outcomes have the same percentage of votes going to political party $A$, but one of the two awards party $A$ more seats. When a metric is able to distinguish election outcomes in this way, that metric is said to satisfy the efficiency principle",
+      "full_text": "Recently, scholars from law and political science have introduced metrics which use only election outcomes (and not district geometry) to assess the presence of partisan gerrymandering. The most high-profile example of such a tool is the efficiency gap. Some scholars have suggested that such tools should be sensitive enough to alert us when two election outcomes have the same percentage of votes going to political party $A$, but one of the two awards party $A$ more seats. When a metric is able to distinguish election outcomes in this way, that metric is said to satisfy the efficiency principle. In this article, we show that the efficiency gap fails to satisfy the efficiency principle. We show precisely how the efficiency principle breaks down in the presence of unequal voter turnout. To do this, we first present a construction that, given any rationals $1/4< V<3/4$ and $0<S<1$, constructs an election outcome with vote share $V$, seat share $S$, and EG = 0. (For instance, one party can get 26% of the vote and anywhere from 1% to 99% of the seats while the efficiency gap remains zero.) Then, for any election with vote share $1/4<V<3/4$, seat share $S$, and EG= 0, we express the ratio $ρ$ of average turnout in districts party $A$ lost to average turnout in districts party $A$ won as a function in only $V$ and $S$. It is well known that when all districts have equal turnout, EG can be expressed as a simple formula in $V$ and $S$; we express the efficiency gap of any election as an equation only in $V, S,$ and $ρ$. We also report on the values of $ρ$ that can be observed in actual elections.",
+      "url": "https://arxiv.org/abs/1801.05301v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ellen Veomett"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-01-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1801.05301v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:26:57+0100"
+  "routes_added_at": "2026-12-07T15:26:57+0100",
+  "topic": {
+    "query": "Merrowfield's theory civic attention held voter turnout drops local elections compared national",
+    "keyword_query": "Merrowfield's theory civic attention held voter turnout drops local elections compared national",
+    "subject": [
+      "Merrowfield's",
+      "theory",
+      "civic",
+      "attention",
+      "held",
+      "voter",
+      "turnout",
+      "drops",
+      "local",
+      "elections",
+      "compared"
+    ],
+    "facet": [
+      "national"
+    ],
+    "captured_at": "2026-12-08T06:43:59Z"
+  }
 }

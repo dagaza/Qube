@@ -29,6 +29,11 @@
       "openalex": "Current best bound on bounded gaps between primes",
       "crossref": "Current best bound on bounded gaps between primes",
       "arxiv": "Current best bound on bounded gaps between primes"
+    },
+    "topic": {
+      "openalex": "small gaps consecutive prime numbers infinitely twin conjecture",
+      "crossref": "small gaps consecutive prime numbers infinitely twin conjecture",
+      "arxiv": "small gaps consecutive prime numbers infinitely twin conjecture"
     }
   },
   "routes": {
@@ -65,6 +70,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -77,6 +99,11 @@
       "openalex": 819.2,
       "crossref": 8515.6,
       "arxiv": 925.7
+    },
+    "topic": {
+      "openalex": 834.0,
+      "crossref": 4786.9,
+      "arxiv": 750.9
     }
   },
   "gold_route_discipline": "general_science",
@@ -688,6 +715,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -714,6 +746,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -741,6 +778,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -847,6 +889,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -872,6 +919,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0
         }
@@ -903,6 +955,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -930,6 +987,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -962,6 +1024,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -987,6 +1054,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 4
         }
@@ -1017,6 +1089,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -1547,7 +1624,465 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "On smooth gaps between consecutive prime numbers",
+      "snippet": "Investigations concerning the gaps between consecutive prime numbers have long occupied an important position on the interface between additive and multiplicative number theory. Perhaps the most famous problem concerning these gaps, the Twin Prime Conjecture, asserts that the aforementioned gaps are infinitely often as small as 2. Although a proof of this conjecture seems presently far beyond our reach (but see [5] and [10] for related results), weak evidence in its favour comes from studying unusually short gaps between prime numbers. Thus, while it follows from the Prime Number Theorem that ",
+      "full_text": "Investigations concerning the gaps between consecutive prime numbers have long occupied an important position on the interface between additive and multiplicative number theory. Perhaps the most famous problem concerning these gaps, the Twin Prime Conjecture, asserts that the aforementioned gaps are infinitely often as small as 2. Although a proof of this conjecture seems presently far beyond our reach (but see [5] and [10] for related results), weak evidence in its favour comes from studying unusually short gaps between prime numbers. Thus, while it follows from the Prime Number Theorem that the average gap between consecutive primes of size about x is around log x, it is now known that such gaps can be infinitely often smaller than 0–249 log x (this is a celebrated result of Maier [12], building on earlier work of a number of authors; see in particular [7], [13], [3] and [11]). A conjecture weaker than the Twin Prime Conjecture asserts that there are infinitely many gaps between prime numbers which are powers of 2, but unfortunately this conjecture also seems well beyond our grasp. Extending this line of thought, Kent D. Boklan has posed the problem of establishing that the gaps between prime numbers infinitely often have only small prime divisors, and here the latter divisors should be small relative to the size of the small gaps established by Maier [12]. In this paper we show that the gaps between consecutive prime numbers infinitely often have only small prime divisors, thereby solving Boklan's problem. It transpires that the methods which we develop to treat Boklan's problem are capable also of detecting multiplicative properties of more general type in the differences between consecutive primes, and this theme we also explore herein.",
+      "url": "https://openalex.org/W2104966042",
+      "_adapter": "openalex",
+      "authors": [
+        "Antal Balog",
+        "Jörg Brüdern",
+        "Trevor D. Wooley"
+      ],
+      "venue": "Mathematika",
+      "publication_date": "1999",
+      "doi": "10.1112/s0025579300007567",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "twin prime conjecture",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Additive Walks on Natural Numbers and Proof of Twin and D-Primes Conjectures",
+      "snippet": "An additive model of random walks on set of natural numbers is applied to analyze the probability distribution of gaps, that is differences d = p’- p, between consecutive prime numbers p and p'. The well-known fact is that gaps between consecutive primes can be as small as 2 (for twin primes) and arbitrary large. This work is concerns with sets DP(d) of primes with gaps d (called d-primes), where d is an even number. For DP(2) we have a set of twin primes, with the unproven conjecture that DP(2) is an infinite set. We provide some statistical analysis for the frequency distribution of d-primes",
+      "full_text": "An additive model of random walks on set of natural numbers is applied to analyze the probability distribution of gaps, that is differences d = p’- p, between consecutive prime numbers p and p'. The well-known fact is that gaps between consecutive primes can be as small as 2 (for twin primes) and arbitrary large. This work is concerns with sets DP(d) of primes with gaps d (called d-primes), where d is an even number. For DP(2) we have a set of twin primes, with the unproven conjecture that DP(2) is an infinite set. We provide some statistical analysis for the frequency distribution of d-primes. The main result of this work is the proof that DP(d) is infinite set for every even d. The proof is based on modified Cramer’s probabilistic model for the distribution of prime numbers. This method has been discussed in detail in the author’s previous preprint [1].",
+      "url": "https://openalex.org/W3206718927",
+      "_adapter": "openalex",
+      "authors": [
+        "Gregory M. Sobko"
+      ],
+      "venue": "viXra",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin primes",
+        "d-prime",
+        "prime gaps",
+        "natural numbers",
+        "infinitude of twin primes",
+        "prime number distribution",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Probability and Statistical Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin Prime Conjecture - Proof that there are infinite twin primes.",
+      "snippet": "We determine that twin primes are not random within specific range of number series. Within the range, they are part of an infinite repeating cycle within the series. The repeating cycles of this series is symmetrical and that range is part of one such cycle. We can also determine where in the repeating cycle this range is located. Once we establish the repeating cycles, we find the probability of twin primes for the cycle/series. Next we determine the lower bound for the probability and the range. Finally, we prove that the twin prime conjecture is true.",
+      "full_text": "We determine that twin primes are not random within specific range of number series. Within the range, they are part of an infinite repeating cycle within the series. The repeating cycles of this series is symmetrical and that range is part of one such cycle. We can also determine where in the repeating cycle this range is located. Once we establish the repeating cycles, we find the probability of twin primes for the cycle/series. Next we determine the lower bound for the probability and the range. Finally, we prove that the twin prime conjecture is true.",
+      "url": "https://openalex.org/W3201845585",
+      "_adapter": "openalex",
+      "authors": [
+        "Vijay Nandanwar"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.14293/s2199-1006.1.sor-.ppkave2.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "twin primes",
+        "numerical series",
+        "lower bounds",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Smarandache Functions and Recreational Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The twin prime conjecture",
+      "snippet": "The Twin Prime Conjecture asserts that there should be infinitely many pairs of primes which differ by 2. Unfortunately this long-standing conjecture remains open, but recently there has been several dramatic developments making partial progress. We survey the key ideas behind proofs of bounded gaps between primes (due to Zhang, Tao and the author) and developments on Chowla's conjecture (due to Matomäki, Radziwiłł and Tao).",
+      "full_text": "The Twin Prime Conjecture asserts that there should be infinitely many pairs of primes which differ by 2. Unfortunately this long-standing conjecture remains open, but recently there has been several dramatic developments making partial progress. We survey the key ideas behind proofs of bounded gaps between primes (due to Zhang, Tao and the author) and developments on Chowla's conjecture (due to Matomäki, Radziwiłł and Tao).",
+      "url": "https://openalex.org/W2949065168",
+      "_adapter": "openalex",
+      "authors": [
+        "James Maynard"
+      ],
+      "venue": "Japanese journal of mathematics",
+      "publication_date": "2019",
+      "doi": "10.1007/s11537-019-1837-z",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "twin prime conjecture",
+        "bounded gaps between primes",
+        "prime k-tuples",
+        "Chowla's conjecture",
+        "prime gaps",
+        "sieve methods",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Polignac Numbers, Conjectures of Erdös on Gaps between Primes, Arithmetic Progressions in Primes, and the Bounded Gap Conjecture",
+      "snippet": "In the present work we prove a number of surprising results about gaps between consecutive primes and arithmetic progressions in the sequence of generalized twin primes which could not have been proven without the recent fantastic achievement of Yitang Zhang about the existence of bounded gaps between consecutive primes. Most of these results would have belonged to the category of science fiction a decade ago. However, the presented results are far from being immediate consequences of Zhang's famous theorem: they require various new ideas, other important properties of the applied sieve functi",
+      "full_text": "In the present work we prove a number of surprising results about gaps between consecutive primes and arithmetic progressions in the sequence of generalized twin primes which could not have been proven without the recent fantastic achievement of Yitang Zhang about the existence of bounded gaps between consecutive primes. Most of these results would have belonged to the category of science fiction a decade ago. However, the presented results are far from being immediate consequences of Zhang's famous theorem: they require various new ideas, other important properties of the applied sieve function and a closer analysis of the methods of Goldston-Pintz-Yildirim, Green-Tao, and Zhang, respectively.",
+      "url": "https://openalex.org/W4292508274",
+      "_adapter": "openalex",
+      "authors": [
+        "J. Pintz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013",
+      "doi": "10.48550/arxiv.1305.6289",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bounded gaps between primes",
+        "Green-Tao theorem",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Twin Prime Conjecture",
+      "snippet": "Consecutive primes which differ only by two are known as twin primes; the function $\\pi_2(x)$ describes the distribution of the twin primes in the set of natural numbers. The twin prime conjecture states that there are infinitely many primes $p$ such that $p + 2$ is also prime. At the present time, the knowledge about twin primes comes mostly from sieve methods. Using a formulation of the sieve of Eratosthenes supported on a sequence of $k$-tuples of remainders we obtain a lower bound for the number of twin primes in $[1, x]$. Thus, we prove that $\\pi_2(x) \\to \\infty$ as $x \\to \\infty$.",
+      "full_text": "Consecutive primes which differ only by two are known as twin primes; the function $\\pi_2(x)$ describes the distribution of the twin primes in the set of natural numbers. The twin prime conjecture states that there are infinitely many primes $p$ such that $p + 2$ is also prime. At the present time, the knowledge about twin primes comes mostly from sieve methods. Using a formulation of the sieve of Eratosthenes supported on a sequence of $k$-tuples of remainders we obtain a lower bound for the number of twin primes in $[1, x]$. Thus, we prove that $\\pi_2(x) \\to \\infty$ as $x \\to \\infty$.",
+      "url": "https://openalex.org/W2982996740",
+      "_adapter": "openalex",
+      "authors": [
+        "Ricardo Guillermo Barca"
+      ],
+      "venue": "HAL Portal Artxiker",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "twin primes",
+        "prime number distribution",
+        "sieve methods",
+        "sieve of Eratosthenes",
+        "infinitude of twin primes",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin Primes Conjecture",
+      "snippet": "Here are two related conjectures, each called the twin prime conjecture. The first version states that there are an infinite number of pairs of twin primes (Guy 1994, p. 19). It is not known if there are an infinite number of such primes (Wells 1986, p. 41; Shanks 1993, p. 30), but it seems almost certain to be true. Arenstorf (2004) published a purported proof of the conjecture (Weisstein 2004). Unfortunately, a serious error was found in the proof. As a result, the paper was retracted and the twin prime conjecture remains fully open. According to theorem 5, which is based on the previous one",
+      "full_text": "Here are two related conjectures, each called the twin prime conjecture. The first version states that there are an infinite number of pairs of twin primes (Guy 1994, p. 19). It is not known if there are an infinite number of such primes (Wells 1986, p. 41; Shanks 1993, p. 30), but it seems almost certain to be true. Arenstorf (2004) published a purported proof of the conjecture (Weisstein 2004). Unfortunately, a serious error was found in the proof. As a result, the paper was retracted and the twin prime conjecture remains fully open. According to theorem 5, which is based on the previous ones, when we go up to the order of magnitude of numbers, the number of twin primes becomes infinite.",
+      "url": "https://openalex.org/W3001566944",
+      "_adapter": "openalex",
+      "authors": [
+        "Nikos Mantzakouras"
+      ],
+      "venue": "HAL",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "twin primes",
+        "prime number distribution",
+        "open problems in number theory",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "On the Twin Prime Conjecture",
+      "snippet": "We discuss various recent advances on weak forms of the Twin Prime Conjecture.",
+      "full_text": "We discuss various recent advances on weak forms of the Twin Prime Conjecture.",
+      "url": "https://openalex.org/W2982526505",
+      "_adapter": "openalex",
+      "authors": [
+        "James Maynard"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019",
+      "doi": "10.48550/arxiv.1910.14674",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "twin prime conjecture",
+        "prime gaps",
+        "prime numbers",
+        "Analytic Number Theory Research",
+        "Limits and Structures in Graph Theory",
+        "Algebraic Geometry and Number Theory"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On a Conditional Approach to the Twin Prime Conjecture via Sifted Composite Gaps",
+      "snippet": "We develop a conditional framework that links the statistical behavior of gaps among sifted odd composites to the infinitude of twin primes. Central to our approach is Conjecture 1 (Uniform Gap Sparsity), which asserts that short adjacent gaps \\( \\leq 8 \\) in the sifted composite sequence occur only with asymptotic zero density as the sieve level grows. Assuming Conjecture 1 and classical distributional results such as the Bombieri–Vinogradov theorem, a Selberg–GPY type sieve produces \\( \\gg X/(\\log X)^2 \\) twin prime pairs up to \\( X \\). The logical structure of the argument is complete, but ",
+      "full_text": "We develop a conditional framework that links the statistical behavior of gaps among sifted odd composites to the infinitude of twin primes. Central to our approach is Conjecture 1 (Uniform Gap Sparsity), which asserts that short adjacent gaps \\( \\leq 8 \\) in the sifted composite sequence occur only with asymptotic zero density as the sieve level grows. Assuming Conjecture 1 and classical distributional results such as the Bombieri–Vinogradov theorem, a Selberg–GPY type sieve produces \\( \\gg X/(\\log X)^2 \\) twin prime pairs up to \\( X \\). The logical structure of the argument is complete, but several components are presented in sketch form—notably the short-interval Selberg bound and the bilinear-form estimates—so as to highlight the conditional reduction rather than obscure it with technical detail. A forthcoming companion work is envisioned to provide fully rigorous expansions of these arguments. In addition, we emphasize that the reduction is modular: weakened or averaged forms of Conjecture 1 could already yield nontrivial results on bounded prime gaps, while stronger bilinear estimates would sharpen quantitative bounds. Thus, even if Conjecture \\ref{con:A} in its full uniformity is too strong, natural weakened variants may still suffice to establish conditional progress toward the twin prime conjecture.",
+      "url": "https://doi.org/10.20944/preprints202509.0444.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Ahmet Furkan Gocgen"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.20944/preprints202509.0444.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prime Numbers and Gaps: A Unified Approach to Goldbach's Conjecture Using the Difference of Squares",
+      "snippet": "<p>This study explores the Goldbach Conjecture and the Twin Prime Conjecture using novel approaches rooted in the difference of squares. By analyzing the equations x_1= 4uv-2u-2v+1 and x_1=(2g-1)^2-(2t)^2, we demonstrate the existence of gaps in the generation of odd composite numbers. These gaps inherently imply the presence of odd primes, leading to evidence supporting the infinitude of twin primes and the generalization of De Polignac's Conjecture. We introduce the \"C002476 Goldbach's and Landau's Range Visualization Table,\" a structural tool to visualize the relationships between odd and e",
+      "full_text": "<p>This study explores the Goldbach Conjecture and the Twin Prime Conjecture using novel approaches rooted in the difference of squares. By analyzing the equations x_1= 4uv-2u-2v+1 and x_1=(2g-1)^2-(2t)^2, we demonstrate the existence of gaps in the generation of odd composite numbers. These gaps inherently imply the presence of odd primes, leading to evidence supporting the infinitude of twin primes and the generalization of De Polignac's Conjecture. We introduce the \"C002476 Goldbach's and Landau's Range Visualization Table,\" a structural tool to visualize the relationships between odd and even numbers, their sums, and their differences. This visualization provides a geometric perspective on the distribution of prime pairs and a pathway toward proving Goldbach's Conjecture through symmetry and bijection. Furthermore, the study discusses the Goldbach Zones in the MID framework, offering a unique lens for understanding prime pair generation in specific numeric intervals.This study, presented as a preprint, offers preliminary insights that are yet to undergo peer review. Future revisions may further refine the findings and conclusions drawn here.Keywords: Goldbach Conjecture, Twin Prime Conjecture, De Polignac's Conjecture, Difference of Squares, Prime Number Gaps, Quadratic Forms, Number Theory, Visualization Table, Goldbach Zones, Symmetry in Primes.2020 Mathematics Subject Classification: 11P32: Goldbach-type theorems; other additive questions involving primes; 11N05: Distribution of primes; 11A41: Primes; 11Y55: Calculation of integer sequences; 11D09: Quadratic and bilinear equations.</p>",
+      "url": "https://doi.org/10.31219/osf.io/b9xtm",
+      "_adapter": "crossref",
+      "authors": [
+        "Charles Kusniec"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.31219/osf.io/b9xtm",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin Prime Conjecture",
+      "snippet": "Twin Prime Conjecture",
+      "full_text": null,
+      "url": "https://doi.org/10.32388/4mdm3g",
+      "_adapter": "crossref",
+      "authors": [
+        "Frank Vega"
+      ],
+      "venue": "Definitions",
+      "publication_date": "2023",
+      "doi": "10.32388/4mdm3g",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin Prime Conjecture",
+      "snippet": "The Twin Prime Conjecture is one of the oldest unsolved problems in number theory. It states that there are infinitely many pairs of prime numbers whose difference is equal to 2, such as (3, 5), (5, 7), and (11, 13). This paper examines the distribution of twin primes and presents arguments supporting the existence of infinitely many twin prime pairs. Through analysis of prime number patterns and their properties, the study contributes to the ongoing investigation of the conjecture and highlights its significance in modern mathematics. The results suggest that twin primes continue to appear th",
+      "full_text": "The Twin Prime Conjecture is one of the oldest unsolved problems in number theory. It states that there are infinitely many pairs of prime numbers whose difference is equal to 2, such as (3, 5), (5, 7), and (11, 13). This paper examines the distribution of twin primes and presents arguments supporting the existence of infinitely many twin prime pairs. Through analysis of prime number patterns and their properties, the study contributes to the ongoing investigation of the conjecture and highlights its significance in modern mathematics. The results suggest that twin primes continue to appear throughout the set of natural numbers, providing evidence consistent with the conjecture that infinitely many twin prime pairs exist.",
+      "url": "https://doi.org/10.33774/coe-2026-lb0qk",
+      "_adapter": "crossref",
+      "authors": [
+        "Taha Muhammad"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.33774/coe-2026-lb0qk",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Twin Primes In Quadratic Arithmetic Progressions",
+      "snippet": "A recent heuristic argument based on basic concepts in spectral analysis showed that the twin prime conjecture and a few other related primes counting problems are valid. A rigorous version of the spectral method, and a proof for the existence of infinitely many quadratic twin primes $n^{2}+1$ and $n^{2}+3$, $n \\geq 1$, are proposed in this note.",
+      "full_text": "A recent heuristic argument based on basic concepts in spectral analysis showed that the twin prime conjecture and a few other related primes counting problems are valid. A rigorous version of the spectral method, and a proof for the existence of infinitely many quadratic twin primes $n^{2}+1$ and $n^{2}+3$, $n \\geq 1$, are proposed in this note.",
+      "url": "https://arxiv.org/abs/1710.07827v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "N. A. Carella"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-10-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1710.07827v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Two statements that are equivalent to a conjecture related to the distribution of prime numbers",
+      "snippet": "Let $n\\in\\mathbb{Z}^+$. In [8] we ask the question whether any sequence of $n$ consecutive integers greater than $n^2$ and smaller than $(n+1)^2$ contains at least one prime number, and we show that this is actually the case for every $n\\leq 1,193,806,023$. In addition, we prove that a positive answer to the previous question for all $n$ would imply Legendre's, Brocard's, Andrica's, and Oppermann's conjectures, as well as the assumption that for every $n$ there is always a prime number in the interval $[n,n+2\\lfloor\\sqrt{n}\\rfloor-1]$. Let $π[n+g(n),n+f(n)+g(n)]$ denote the amount of prime num",
+      "full_text": "Let $n\\in\\mathbb{Z}^+$. In [8] we ask the question whether any sequence of $n$ consecutive integers greater than $n^2$ and smaller than $(n+1)^2$ contains at least one prime number, and we show that this is actually the case for every $n\\leq 1,193,806,023$. In addition, we prove that a positive answer to the previous question for all $n$ would imply Legendre's, Brocard's, Andrica's, and Oppermann's conjectures, as well as the assumption that for every $n$ there is always a prime number in the interval $[n,n+2\\lfloor\\sqrt{n}\\rfloor-1]$. Let $π[n+g(n),n+f(n)+g(n)]$ denote the amount of prime numbers in the interval $[n+g(n),n+f(n)+g(n)]$. Here we show that the conjecture described in [8] is equivalent to the statement that $$π[n+g(n),n+f(n)+g(n)]\\ge 1\\text{, }\\forall n\\in\\mathbb{Z}^+\\text{,}$$ where $$f(n)=\\left(\\frac{n-\\lfloor\\sqrt{n}\\rfloor^2-\\lfloor\\sqrt{n}\\rfloor-β}{|n-\\lfloor\\sqrt{n}\\rfloor^2-\\lfloor\\sqrt{n}\\rfloor-β|}\\right)(1-\\lfloor\\sqrt{n}\\rfloor)\\text{, }g(n)=\\left\\lfloor1-\\sqrt{n}+\\lfloor\\sqrt{n}\\rfloor\\right\\rfloor\\text{,}$$ and $β$ is any real number such that $1<β<2$. We also prove that the conjecture in question is equivalent to the statement that $$π[S_n,S_n+\\lfloor\\sqrt{S_n}\\rfloor-1]\\ge 1\\text{, }\\forall n\\in\\mathbb{Z}^+\\text{,}$$ where $$S_n=n+\\frac{1}{2}\\left\\lfloor\\frac{\\sqrt{8n+1}-1}{2}\\right\\rfloor^2-\\frac{1}{2}\\left\\lfloor\\frac{\\sqrt{8n+1}-1}{2}\\right\\rfloor+1\\text{.}$$ We use this last result in order to create plots of $h(n)=π[S_n,S_n+\\lfloor\\sqrt{S_n}\\rfloor-1]$ for many values of $n$.",
+      "url": "https://arxiv.org/abs/1406.4801v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Germán Paz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-06-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1406.4801v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:17:09+0100"
+  "routes_added_at": "2026-12-07T15:17:09+0100",
+  "topic": {
+    "query": "small gaps consecutive prime numbers infinitely twin conjecture",
+    "keyword_query": "small gaps consecutive prime numbers infinitely twin conjecture",
+    "subject": [
+      "gaps",
+      "consecutive",
+      "prime",
+      "numbers",
+      "infinitely",
+      "twin",
+      "conjecture"
+    ],
+    "facet": [
+      "small"
+    ],
+    "captured_at": "2026-12-08T06:41:27Z"
+  }
 }

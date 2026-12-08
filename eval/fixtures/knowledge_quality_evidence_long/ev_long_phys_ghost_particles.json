@@ -32,6 +32,12 @@
       "inspire_hep": "Neutrino detection methods and recent discoveries of large detectors",
       "crossref": "Neutrino detection methods and recent discoveries of large detectors",
       "arxiv": "Neutrino detection methods and recent discoveries of large detectors"
+    },
+    "topic": {
+      "openalex": "catch ghost particles pass Earth detectors",
+      "crossref": "catch ghost particles pass Earth detectors",
+      "arxiv": "catch ghost particles pass Earth detectors",
+      "inspire_hep": "catch ghost particles pass Earth detectors"
     }
   },
   "routes": {
@@ -70,6 +76,24 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -84,6 +108,12 @@
       "crossref": 11883.4,
       "arxiv": 1102.9,
       "inspire_hep": 659.9
+    },
+    "topic": {
+      "openalex": 1115.6,
+      "crossref": 3171.8,
+      "arxiv": 803.7,
+      "inspire_hep": 185.0
     }
   },
   "gold_route_discipline": "physics",
@@ -1292,6 +1322,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1322,6 +1357,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1348,6 +1388,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1405,6 +1450,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1432,6 +1482,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1865,7 +1920,610 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Coprocessor integration for real-time event processing in particle physics detectors",
+      "snippet": "Els experiments de física d’altes energies actuals disposen d’acceleradors amb més energía, sensors més precisos i formes més flexibles de recopilar les dades. Aquesta ràpida evolució requereix de més capacitat de càlcul; els processadors massivament paral·lels, com ara les targes acceleradores gràfiques, ens posen a l’abast aquesta major capacitat de càlcul a un cost sensiblement inferior a les CPUs tradicionals. L’ús d’aquest tipus de processadors requereix, però, de nous algoritmes i nous enfocaments de l’organització de les dades que són difícils d’integrar en els programaris actuals. En a",
+      "full_text": "Els experiments de física d’altes energies actuals disposen d’acceleradors amb més energía, sensors més precisos i formes més flexibles de recopilar les dades. Aquesta ràpida evolució requereix de més capacitat de càlcul; els processadors massivament paral·lels, com ara les targes acceleradores gràfiques, ens posen a l’abast aquesta major capacitat de càlcul a un cost sensiblement inferior a les CPUs tradicionals. L’ús d’aquest tipus de processadors requereix, però, de nous algoritmes i nous enfocaments de l’organització de les dades que són difícils d’integrar en els programaris actuals. En aquest treball s’exploren els problemes derivats de l’ús d’algoritmes paral·lels en els entorns de programari existents, orientats a CPUs, i es proposa una solució, en forma de servei, que comunica amb els diversos pipelines que processen els esdeveniments procedents de les col·lisions de partícules, recull les dades en lots i els envia als algoritmes corrent sobre els processadors massivament paral·lels. Aquest servei s’integra en Gaudí - l’entorn de software de dos dels quatre experiments principals del Gran Col·lisionador d’Hadrons. S’examina el sobrecost que el servei afegeix als algoritmes paral·lels. S’estudia un cas d´ùs del servei per fer una reconstrucció paral·lela de les traces detectades en el VELO Pixel, el subdetector encarregat de la detecció de vèrtex en l’upgrade de LHCb. Per aquest cas, s’observen les característiques del rendiment en funció de la mida dels lots de dades. Finalment, les conclusions en posen en el context dels requeriments del sistema de trigger de LHCb.",
+      "url": "https://openalex.org/W2538633248",
+      "_adapter": "openalex",
+      "authors": [
+        "A. Badalov"
+      ],
+      "venue": "Tesis Doctorals en Xarxa (Consorci de Serveis Universitaris de Catalunya)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "real-time event processing",
+        "particle detectors",
+        "massively parallel computers",
+        "GPU computing",
+        "parallel algorithms",
+        "LHCb",
+        "track reconstruction",
+        "trigger system",
+        "Parallel Computing and Optimization Techniques",
+        "Distributed and Parallel Computing Systems",
+        "Particle Detector Development and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter: A Cosmic Ghost Story [Around the Globe]",
+      "snippet": "There is a ghost in the universe. Many things are “invisible” because they do not emit light at wavelengths we can see: newborn stars glowing in the infrared, microwaves from the start of the universe, and rapidly spinning neutron stars all shine, they just do it in parts of the spectrum that human eyes are blind to. But all of these things still emit light, of a kind. We could call this “type one” invisibility: invisible from the point of view of human beings but perfectly visible if you can “see” with infrared, or microwave, or radio wave eyes. But over the last few decades, astronomers have",
+      "full_text": "There is a ghost in the universe. Many things are “invisible” because they do not emit light at wavelengths we can see: newborn stars glowing in the infrared, microwaves from the start of the universe, and rapidly spinning neutron stars all shine, they just do it in parts of the spectrum that human eyes are blind to. But all of these things still emit light, of a kind. We could call this “type one” invisibility: invisible from the point of view of human beings but perfectly visible if you can “see” with infrared, or microwave, or radio wave eyes. But over the last few decades, astronomers have become aware that there is something truly invisible haunting the spaces of our cosmos. Dark matter is so invisible, we still have not got a glimpse of it—at all—and can only guess at its existence because we see the effects it has on the normal matter that surrounds it. As far as we can tell, dark matter is a kind of “type two” invisible, completely dark across the entire electromagnetic spectrum.",
+      "url": "https://openalex.org/W4379795649",
+      "_adapter": "openalex",
+      "authors": [
+        "Matt S. Bothwell"
+      ],
+      "venue": "IEEE Microwave Magazine",
+      "publication_date": "2023",
+      "doi": "10.1109/mmm.2023.3265520",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "invisible matter",
+        "electromagnetic spectrum",
+        "infrared emission",
+        "microwave emission",
+        "radio emission",
+        "neutron stars",
+        "cosmic structure",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Cosmology and Gravitation Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On Angels, Demons, and Ghosts: Is Justified Belief in Spiritual Entities Possible?",
+      "snippet": "Belief in the existence of spiritual entities is an integral part of many people’s religious worldview. Angels appear, demons possess, ghosts haunt. But is belief that such entities exist justified? If not, are there conditions in which it would be? I will begin by showing why, once one clearly understands how to infer the best explanation, it is obvious that neither stories nor personal encounters can provide sufficient evidence to justify belief in spiritual entities. After responding to objections to similar arguments I have published in the past, I will go on to show that there is at least",
+      "full_text": "Belief in the existence of spiritual entities is an integral part of many people’s religious worldview. Angels appear, demons possess, ghosts haunt. But is belief that such entities exist justified? If not, are there conditions in which it would be? I will begin by showing why, once one clearly understands how to infer the best explanation, it is obvious that neither stories nor personal encounters can provide sufficient evidence to justify belief in spiritual entities. After responding to objections to similar arguments I have published in the past, I will go on to show that there is at least an imaginable circumstance in which belief in spiritual entities would be justified but then point out that it is not reasonable to think that such conditions will ever be met. In short, if such entities were real, it would be theoretically possible to demonstrate their existence scientifically, and in doing so, one could make belief in their existence justified. But doing so would require and entail a scientific revolution equivalent to proving that the Earth is flat.",
+      "url": "https://openalex.org/W4293251689",
+      "_adapter": "openalex",
+      "authors": [
+        "David Kyle Johnson"
+      ],
+      "venue": "Religions",
+      "publication_date": "2022",
+      "doi": "10.3390/rel13070603",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "angels",
+        "demons",
+        "ghosts",
+        "spiritual beings",
+        "justified belief",
+        "religious beliefs",
+        "best explanation",
+        "scientific revolution",
+        "religious skepticism",
+        "Epistemology, Ethics, and Metaphysics",
+        "Study and Philosophy of Religion",
+        "Paranormal Experiences and Beliefs"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A spatio-temporal record of microplastic particles and natural textile fibres in the River Trent and its tributaries, and in atmospheric deposition across the Trent catchment",
+      "snippet": "Extended Abstract Context The study of microplastic (<5 mm) pollution has, over the past 15 years, emerged as an emotive topic of environmental concern. The environmental impacts of microplastic particles are known to be varied and potentially severe. Freshwater systems are known to be pathways for the transport of microplastic particles from their sources, ultimately to the marine environment. Despite this, efforts to study freshwater microplastic pollution have been limited by the methodological approaches taken to collect and process samples, and identify particles within them. Many freshwa",
+      "full_text": "Extended Abstract Context The study of microplastic (<5 mm) pollution has, over the past 15 years, emerged as an emotive topic of environmental concern. The environmental impacts of microplastic particles are known to be varied and potentially severe. Freshwater systems are known to be pathways for the transport of microplastic particles from their sources, ultimately to the marine environment. Despite this, efforts to study freshwater microplastic pollution have been limited by the methodological approaches taken to collect and process samples, and identify particles within them. Many freshwater microplastic studies are therefore unable to provide a comprehensive assessment of their concentrations. This thesis presents a systematic and objective assessment of freshwater and airborne microplastic pollution in and around the River Trent across Staffordshire, Nottinghamshire and Leicestershire. Methods Microplastic pollution was quantified in three rivers and in atmospheric deposition across the Trent Catchment, UK. Over a 12 month period, freshwater samples were collected every four weeks on the Rivers Trent, Leen, and Soar, and in atmospheric deposition at four sites across the University of Nottingham’s UK campuses every two weeks. This sampling campaign was supported by robust techniques to categorise microplastic particles isolated from environmental samples. This included the development of a comprehensive methodology for the categorisation of textile fibres, and a thorough assessment of the use of Nile red in microplastic quantification. Results This work has identified microplastic particles at all freshwater and atmospheric sites sampled. However, the concentrations of microplastic particles quantified in this research have been some of the lowest recorded in literature; not once exceeding 0.4 particles / L across the freshwater sampling network. The systematic nature of this sampling campaign has generated the one of the most temporally comprehensive dataset of any freshwater microplastic sampling campaign. By assessing temporal variation this work has identified the extent to which previous freshwater microplastic extrapolations reported in peer reviewed literature could have been misleading. Furthermore, the methodological developments in the identification of microplastic particles made during the course of this work cast doubt on the findings of previous studies that have relied on the visual identification of microplastic textile fibres, and those that have used Nile red in microplastic quantification. Main conclusions Microplastic particles are one of many anthropogenic pressures on environmental systems, and there is a need for pragmatic assessment of their prevalence. Without temporal sampling, freshwater microplastic studies are unlikely to be representative of the bodies of water sampled. Moreover, the methodologies employed to identify microplastic particles in environmental samples are subject to unquantified levels of error. The categorisation of textile fibres in particular has also provided further evidence to support emerging concerns for the potential ecological harm of natural textile fibres such as cotton and wool, alongside their plastic analogues. Environmental concern for the ubiquity of microplastic pollution is well founded, and efforts to minimise microplastic emission should be encouraged. However, the research presented in this thesis highlights the importance of robust methodologies in microplastic sampling and identification, and recognises the need for objectivity in the interpretation and dissemination of microplastic research.",
+      "url": "https://openalex.org/W3111999418",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas H. Stanton"
+      ],
+      "venue": "Nottingham ePrints (University of Nottingham)",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "microplastics",
+        "freshwater microplastic pollution",
+        "atmospheric deposition",
+        "textile fibers",
+        "River Trent",
+        "Nile Red",
+        "microplastic quantification",
+        "microplastic detection",
+        "temporal variation",
+        "microplastic concentration",
+        "spatiotemporal monitoring",
+        "anthropogenic pollution",
+        "Microplastics and Plastic Pollution",
+        "Pharmaceutical and Antibiotic Environmental Impacts",
+        "Waste Management and Recycling"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "X-RAY SCATTERING ECHOES AND GHOST HALOS FROM THE INTERGALACTIC MEDIUM: RELATION TO THE NATURE OF AGN VARIABILITY",
+      "snippet": "X-ray bright quasars might be used to trace dust in the circumgalactic and intergalactic medium through the phenomenon of X-ray scattering, which is observed around Galactic objects whose light passes through a sufficient column of interstellar gas and dust. Of particular interest is the abundance of gray dust larger than , which is difficult to detect at other wavelengths. To calculate X-ray scattering from large grains, one must abandon the traditional Rayleigh-Gans approximation. The Mie solution for the X-ray scattering optical depth of the universe is . This presents a great difficulty fo",
+      "full_text": "X-ray bright quasars might be used to trace dust in the circumgalactic and intergalactic medium through the phenomenon of X-ray scattering, which is observed around Galactic objects whose light passes through a sufficient column of interstellar gas and dust. Of particular interest is the abundance of gray dust larger than , which is difficult to detect at other wavelengths. To calculate X-ray scattering from large grains, one must abandon the traditional Rayleigh-Gans approximation. The Mie solution for the X-ray scattering optical depth of the universe is . This presents a great difficulty for distinguishing dust scattered photons from the point source image of Chandra , which is currently unsurpassed in imaging resolution. The variable nature of AGNs offers a solution to this problem, as scattered light takes a longer path and thus experiences a time delay with respect to non-scattered light. If an AGN dims significantly ( dex) due to a major feedback event, the Chandra point source image will be suppressed relative to the scattering halo, and an X-ray echo or ghost halo may become visible. I estimate the total number of scattering echoes visible by Chandra over the entire sky: , where is the characteristic frequency of feedback events capable of dimming an AGN quickly.",
+      "url": "https://openalex.org/W1767217989",
+      "_adapter": "openalex",
+      "authors": [
+        "Lía Corrales"
+      ],
+      "venue": "The Astrophysical Journal",
+      "publication_date": "2015",
+      "doi": "10.1088/0004-637x/805/1/23",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "intergalactic medium",
+        "intergalactic dust",
+        "quasars",
+        "AGN variability",
+        "AGN feedback",
+        "circumgalactic medium",
+        "Mie scattering",
+        "Rayleigh-Gans approximation",
+        "dust grains",
+        "optical depth",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Astrophysical Phenomena and Observations",
+        "Astrophysics and Star Formation Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Feasibility Study for an Aquatic Ecosystem Earth Observing System",
+      "snippet": "Many Earth observing sensors have been designed, built and launched with primary objectives of either terrestrial or ocean remote sensing applications. Often the data from these sensors are also used for freshwater, estuarine and coastal water quality observations, bathymetry and benthic mapping. However, such land and ocean specific sensors are not designed for these complex aquatic environments and consequently are not likely to perform as well as a dedicated sensor would. As a CEOS action, CSIRO and DLR have taken the lead on a feasibility assessment to determine the benefits and technologi",
+      "full_text": "Many Earth observing sensors have been designed, built and launched with primary objectives of either terrestrial or ocean remote sensing applications. Often the data from these sensors are also used for freshwater, estuarine and coastal water quality observations, bathymetry and benthic mapping. However, such land and ocean specific sensors are not designed for these complex aquatic environments and consequently are not likely to perform as well as a dedicated sensor would. As a CEOS action, CSIRO and DLR have taken the lead on a feasibility assessment to determine the benefits and technological difficulties of designing an Earth observing satellite mission focused on the biogeochemistry of inland, estuarine, deltaic and near coastal waters as well as mapping macrophytes, macro-algae, sea grasses and coral reefs. These environments need higher spatial resolution than current and planned ocean colour sensors offer and need higher spectral resolution than current and planned land Earth observing sensors offer (with the exception of several R&D type imaging spectrometry satellite missions). The results indicate that a dedicated sensor of (non-oceanic) aquatic ecosystems could be a multispectral sensor with ~26 bands in the 380-780 nm wavelength range for retrieving the aquatic ecosystem variables as well as another 15 spectral bands between 360-380 nm and 780-1400 nm for removing atmospheric and air-water interface effects. These requirements are very close to defining an imaging spectrometer with spectral bands between 360 and 1000 nm (suitable for Si based detectors), possibly augmented by a SWIR imaging spectrometer. In that case the spectral bands would ideally have 5 nm spacing and Full Width Half Maximum (FWHM), although it may be necessary to go to 8 nm wide spectral bands (between 380 to 780nm where the fine spectral features occur -mainly due to photosynthetic or accessory pigments) to obtain enough signal to noise. The spatial resolution of such a global mapping mission would be between ~17 and ~33 m enabling imaging of the vast majority of water bodies (lakes, reservoirs, lagoons, estuaries etc.) larger than 0.2 ha and ~25% of river reaches globally (at ~17 m resolution) whilst maintaining sufficient radiometric resolution.",
+      "url": "https://openalex.org/W2777058265",
+      "_adapter": "openalex",
+      "authors": [
+        "Arnold G. Dekker",
+        "Nicole Pinnel"
+      ],
+      "venue": "elib (German Aerospace Center)",
+      "publication_date": "2018",
+      "doi": "10.25919/ec0h-ry56",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "satellite sensor design",
+        "inland waters",
+        "estuaries",
+        "coastal waters",
+        "water quality",
+        "aquatic biogeochemistry",
+        "seagrass mapping",
+        "coral reef mapping",
+        "spatial resolution",
+        "atmospheric correction",
+        "chief executive officers",
+        "Marine Plankton and Biogeochemistry",
+        "Satellite Image Processing and Photogrammetry",
+        "Remote-Sensing Image Classification"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Phase and Intensity Monitoring of the Particle Beams at the ATLAS Experiment",
+      "snippet": "At the ATLAS experiment at CERN's Large Hadron Collider, bunches of protons will cross paths at a rate of 40 MHz, resulting in 14 TeV head-on collisions. During these interactions, calorimeters, spectrometers and tracking detectors will look for evidence that can confirm or disprove theories about the smallest constituents of matter and the forces that hold them together. In order for these sub-detectors to sample the signals from exotic particles correctly, they rely on a constant phase between a clock signal and the bunch crossings in the experiment. On each side of the detector, 175 m away ",
+      "full_text": "At the ATLAS experiment at CERN's Large Hadron Collider, bunches of protons will cross paths at a rate of 40 MHz, resulting in 14 TeV head-on collisions. During these interactions, calorimeters, spectrometers and tracking detectors will look for evidence that can confirm or disprove theories about the smallest constituents of matter and the forces that hold them together. In order for these sub-detectors to sample the signals from exotic particles correctly, they rely on a constant phase between a clock signal and the bunch crossings in the experiment. On each side of the detector, 175 m away from the interaction point, electrostatic button pick-up detectors are installed along the accelerator ring to monitor the beams. A model describing how these detectors function as beam information transducers is constructed and analyzed in order to understand the signal. The focus of this thesis is the design, implementation and testing of a system that uses this signal to monitor the phase between the clock signal and the arrival time of the bunches in the center of the detector. In addition, the system extracts information about the proton beam structure as well as the individual bunches. Given the interaction rate and the complexity of the processes the experiment wants to study, vast amounts of data will be generated by ATLAS. To filter out well-understood phenomena, a trigger system selects only the most interesting events to be saved for further offline analysis. A proposal for how the signals from the button pick-ups can be used as input to the trigger system is therefore also presented.",
+      "url": "https://openalex.org/W1524004449",
+      "_adapter": "openalex",
+      "authors": [
+        "C. C. Ohm"
+      ],
+      "venue": "DiVA (Linkoping University)",
+      "publication_date": "2007",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "ATLAS experiment",
+        "Large Hadron Collider",
+        "bunch structure",
+        "beam intensity measurement",
+        "trigger system",
+        "proton-proton collisions",
+        "Particle Detector Development and Performance",
+        "Particle accelerators and beam dynamics",
+        "Particle physics theoretical and experimental studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hidden worlds of fundamental particles",
+      "snippet": "Spectacular bursts of particles that seem to appear out of nowhere may shed light on some of nature’s most profound mysteries.",
+      "full_text": "Spectacular bursts of particles that seem to appear out of nowhere may shed light on some of nature’s most profound mysteries.",
+      "url": "https://openalex.org/W2620651425",
+      "_adapter": "openalex",
+      "authors": [
+        "David Y. Curtin",
+        "Raman Sundrum"
+      ],
+      "venue": "Physics Today",
+      "publication_date": "2017",
+      "doi": "10.1063/pt.3.3594",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "particle physics",
+        "elementary particles",
+        "particle collisions",
+        "particle accelerators",
+        "Astrophysics and Cosmic Phenomena",
+        "Particle physics theoretical and experimental studies",
+        "Neutrino Physics Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Back to Wall Pass and Catch",
+      "snippet": "Back to Wall Pass and Catch",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781350872394",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Back to Wall Pass and Catch",
+      "publication_date": "2012",
+      "doi": "10.5040/9781350872394",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Three-Lane-Rush Pass-Catch (Peer-Pressure Drill)",
+      "snippet": "Three-Lane-Rush Pass-Catch (Peer-Pressure Drill)",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781350891098",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Three-Lane-Rush Pass-Catch (Peer-Pressure Drill)",
+      "publication_date": "2018",
+      "doi": "10.5040/9781350891098",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gonzaga Scramble Pass-and-Catch Layup (Peer-Pressure Drill)",
+      "snippet": "Gonzaga Scramble Pass-and-Catch Layup (Peer-Pressure Drill)",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781350891036",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Gonzaga Scramble Pass-and-Catch Layup (Peer-Pressure Drill)",
+      "publication_date": "2018",
+      "doi": "10.5040/9781350891036",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FIRST CATCH",
+      "snippet": "FIRST CATCH",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/j.ctt1ffjm72.26",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ghost Gear",
+      "publication_date": "2017",
+      "doi": "10.2307/j.ctt1ffjm72.26",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Neutrinos—Ghost Particles",
+      "snippet": "Neutrinos—Ghost Particles",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-662-71372-3_6",
+      "_adapter": "crossref",
+      "authors": [
+        "Arnold Hanslmeier"
+      ],
+      "venue": "New Windows into the Universe",
+      "publication_date": "2025",
+      "doi": "10.1007/978-3-662-71372-3_6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Landslides on \"Brazos Pass\"",
+      "snippet": "Landslides on \"Brazos Pass\"",
+      "full_text": null,
+      "url": "https://doi.org/10.56577/ffc-25.359",
+      "_adapter": "crossref",
+      "authors": [
+        "Warren Bennett"
+      ],
+      "venue": "Ghost Ranch",
+      "publication_date": "1974",
+      "doi": "10.56577/ffc-25.359",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Yearly Ghost Fishing Catch from Reported Fishing Gear Losses in Norwegian Waters",
+      "snippet": "Yearly Ghost Fishing Catch from Reported Fishing Gear Losses in Norwegian Waters",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5046762",
+      "_adapter": "crossref",
+      "authors": [
+        "Dorian Vodopia",
+        "Francesca Verones",
+        "Cecilia Askham",
+        "Roger Larsen"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.5046762",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Earth Radioactivity Measurements with a Deep Ocean Anti-neutrino Observatory",
+      "snippet": "We consider the detector size, location, depth, background, and radio-purity required of a mid-Pacific deep-ocean instrument to accomplish the twin goals of making a definitive measurement of the electron anti-neutrino flux due to uranium and thorium decays from Earth's mantle and core, and of testing the hypothesis for a natural nuclear reactor at the core of Earth. We take the experience with the KamLAND detector in Japan as our baseline for sensitivity and background estimates. We conclude that an instrument adequate to accomplish these tasks should have an exposure of at least 10 kilotonne",
+      "full_text": "We consider the detector size, location, depth, background, and radio-purity required of a mid-Pacific deep-ocean instrument to accomplish the twin goals of making a definitive measurement of the electron anti-neutrino flux due to uranium and thorium decays from Earth's mantle and core, and of testing the hypothesis for a natural nuclear reactor at the core of Earth. We take the experience with the KamLAND detector in Japan as our baseline for sensitivity and background estimates. We conclude that an instrument adequate to accomplish these tasks should have an exposure of at least 10 kilotonne-years (kT-y), should be placed at least at 4 km depth, may be located close to the Hawaiian Islands (no significant background from them), and should aim for KamLAND radio-purity levels, except for radon where it should be improved by a factor of at least 100. With an exposure of 10 kT-y we should achieve a 24% measurement of the U/Th content of the mantle plus core. Exposure at multiple ocean locations for testing lateral heterogeneity is possible.",
+      "url": "https://arxiv.org/abs/hep-ex/0609041v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "S. T. Dye",
+        "E. Guillian",
+        "J. G. Learned",
+        "J. Maricic",
+        "S. Matsuno",
+        "S. Pakvasa",
+        "G. Varner",
+        "M. Wilcox"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-09-22",
+      "doi": "10.1007/s11038-006-9129-z",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ex/0609041v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Geo-neutrinos: a new probe of Earth's interior",
+      "snippet": "In preparation to the experimental results which will be available in the future, we study geo-neutrino production for different models of mantle convection and composition. By using global mass balance for the Bulk Silicate Earth, the predicted flux contribution from distant sources in the crust and in the mantle is fixed within a total uncertainty of +-15%. We also discuss regional effects, provided by subducting slabs or plumes near the detector. In four years a five-kton detector operating at a site relatively far from nuclear power plants can achieve measurements of the geo-neutrino signa",
+      "full_text": "In preparation to the experimental results which will be available in the future, we study geo-neutrino production for different models of mantle convection and composition. By using global mass balance for the Bulk Silicate Earth, the predicted flux contribution from distant sources in the crust and in the mantle is fixed within a total uncertainty of +-15%. We also discuss regional effects, provided by subducting slabs or plumes near the detector. In four years a five-kton detector operating at a site relatively far from nuclear power plants can achieve measurements of the geo-neutrino signal accurate to within +-5%. It will provide a crucial test of the Bulk Silicate Earth and a direct estimate of the radiogenic contribution to terrestrial heat.",
+      "url": "https://arxiv.org/abs/physics/0508019v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gianni Fiorentini",
+        "Marcello Lissia",
+        "Fabio Mantovani",
+        "Riccardo Vannucci"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2005-08-02",
+      "doi": "10.1016/j.epsl.2005.06.061",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "physics/0508019v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An experimental and theoretical investigation of HCN production in the Hadean Earth atmosphere",
+      "snippet": "A critical early stage for the origin of life on Earth may have involved the production of hydrogen cyanide (HCN) in a reducing, predominantly H$_2$ atmosphere. HCN is crucial for the origin of life as it is a possible precursor to several biomolecules that make up RNA and proteins including nucleobases, nucleotides, amino acids, and ribose. In this work, we perform an in depth experimental and theoretical investigation of HCN production in reducing atmospheric conditions (89-95% H$_2$) possibly representing the earliest stages of the Hadean eon, ~4.5-4.3 billion years ago. We make use of cold",
+      "full_text": "A critical early stage for the origin of life on Earth may have involved the production of hydrogen cyanide (HCN) in a reducing, predominantly H$_2$ atmosphere. HCN is crucial for the origin of life as it is a possible precursor to several biomolecules that make up RNA and proteins including nucleobases, nucleotides, amino acids, and ribose. In this work, we perform an in depth experimental and theoretical investigation of HCN production in reducing atmospheric conditions (89-95% H$_2$) possibly representing the earliest stages of the Hadean eon, ~4.5-4.3 billion years ago. We make use of cold plasma discharges - a laboratory analog to shortwave UV radiation - to simulate HCN production in the upper layers of the atmosphere for CH$_4$ abundances ranging from 0.1-6.5%. We then combine experimental mass spectrum measurements with our theoretical plasma models to estimate the HCN concentrations produced in our experiments. We find that upper atmospheric HCN production scales linearly with CH$_4$ abundance with the relation [HCN] = 0.13 $\\pm$ 0.01[CH$_4$]. Concentrations of HCN near the surface of the Hadean Earth are expected to be about 2-3 orders of magnitude lower. The addition of 1% water to our experiments results in a ~50% reduction in HCN production. We find that four reactions are primarily responsible for HCN production in our experiments: (i) $^4$N + CH$_3$ -> H$_2$CN + H -> HCN + H$_2$, (ii) $^4$N + CH -> CN + H followed by CN + CH$_4$ -> HCN + CH$_3$, (iii) C$_2$H$_4$ + $^4$N -> HCN + CH$_3$, and (iv) $^4$N + $^3$CH$_2$ -> HCN + H. The most prebiotically favorable Hadean atmosphere would have been very rich in CH$_4$ (> 5%), and as a result of greenhouse effects the surface would be likely very hot. In such a prebiotic scenario, it may have been important to incorporate HCN into organic hazes that could later release biomolecules and precursors into the first ponds.",
+      "url": "https://arxiv.org/abs/2209.09257v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ben K. D. Pearce",
+        "Chao He",
+        "Sarah M. Hörst"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-19",
+      "doi": "10.1021/acsearthspacechem.2c00138",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.09257v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:15:43+0100"
+  "routes_added_at": "2026-12-07T15:15:43+0100",
+  "topic": {
+    "query": "catch ghost particles pass Earth detectors",
+    "keyword_query": "catch ghost particles pass Earth detectors",
+    "subject": [
+      "ghost",
+      "particles",
+      "detectors"
+    ],
+    "facet": [
+      "catch",
+      "pass",
+      "Earth"
+    ],
+    "captured_at": "2026-12-08T06:40:30Z"
+  }
 }

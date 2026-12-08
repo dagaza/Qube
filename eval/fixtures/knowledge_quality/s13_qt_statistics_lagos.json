@@ -34,10 +34,27 @@
       "crossref": "Population estimate for Lagos from census data",
       "arxiv": "Population estimate for Lagos from census data",
       "openalex": "Population estimate for Lagos from census data"
+    },
+    "topic": {
+      "openalex": "Population estimate Lagos census",
+      "crossref": "Population estimate Lagos census",
+      "arxiv": "Population estimate Lagos census"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "openalex",
         "crossref",
@@ -379,6 +396,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -406,6 +428,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -437,7 +464,720 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Direct estimates of emissions from the megacity of Lagos",
+      "snippet": "We report here top-down emissions estimates for an African megacity. A boundary layer circumnavigation of Lagos, Nigeria was completed using the FAAM BAe146 aircraft as part of the AMMA project. These observations together with an inferred boundary layer height allow the flux of pollutants to be calculated. Extrapolation gives annual emissions for CO, NOx, and VOCs of 1.44 Tg yr−1, 0.03 Tg yr−1 and 0.37 Tg yr−1 respectively with uncertainties of +250/−60%. These inferred emissions are consistent with bottom-up estimates for other developing megacities and are attributed to the evaporation of f",
+      "full_text": "We report here top-down emissions estimates for an African megacity. A boundary layer circumnavigation of Lagos, Nigeria was completed using the FAAM BAe146 aircraft as part of the AMMA project. These observations together with an inferred boundary layer height allow the flux of pollutants to be calculated. Extrapolation gives annual emissions for CO, NOx, and VOCs of 1.44 Tg yr−1, 0.03 Tg yr−1 and 0.37 Tg yr−1 respectively with uncertainties of +250/−60%. These inferred emissions are consistent with bottom-up estimates for other developing megacities and are attributed to the evaporation of fuels, mobile combustion and natural gas emissions.",
+      "url": "https://openalex.org/W2113973322",
+      "_adapter": "openalex",
+      "authors": [
+        "James Roland Hopkins",
+        "M. J. Evans",
+        "James D. Lee",
+        "Alastair Charles Lewis",
+        "John H. Marsham",
+        "James B. McQuaid",
+        "Douglas J. Parker",
+        "David J. Stewart",
+        "Claire E. Reeves",
+        "Ruth M. Purvis"
+      ],
+      "venue": "Atmospheric chemistry and physics",
+      "publication_date": "2009",
+      "doi": "10.5194/acp-9-8471-2009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Lagos",
+        "megacity air pollution",
+        "boundary layer height",
+        "carbon monoxide",
+        "nitrogen oxides",
+        "volatile organic compounds",
+        "AMMA",
+        "fuel evaporation",
+        "natural gas emissions",
+        "Atmospheric chemistry and aerosols",
+        "Atmospheric and Environmental Gas Dynamics",
+        "Vehicle emissions and performance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Estimate of the 2016 Census Figures Of the Population of Nigeria Using a Modified Discrete Malthusian Model",
+      "snippet": "Census is the procedure of systematically acquiring and recording information about the members of a given population. It is a regularly occurring and official count of a particular population. In this paper, we considered only the modified time discrete Malthusian model as the discrete time Malthusian model could not be amenable to the given data. We modified the growth model by Thomas Robert Malthus by fitting a straight line through a given growth rate data. The later is applied at any point in time unlike the former where emphasis is made on equal time intervals (per decade) of conducting ",
+      "full_text": "Census is the procedure of systematically acquiring and recording information about the members of a given population. It is a regularly occurring and official count of a particular population. In this paper, we considered only the modified time discrete Malthusian model as the discrete time Malthusian model could not be amenable to the given data. We modified the growth model by Thomas Robert Malthus by fitting a straight line through a given growth rate data. The later is applied at any point in time unlike the former where emphasis is made on equal time intervals (per decade) of conducting census. The numerical simulation carried out shows that the estimated population are higher than the actual census figure apart from the data recorded in 1963 and 1973. Our findings indicates a non constant population growth rate as result of human and environmental factors .Using our model all Nigerians are hopefully of achieving an estimated population of 220.55865 million in 2016.",
+      "url": "https://openalex.org/W2328970247",
+      "_adapter": "openalex",
+      "authors": [
+        "Anande Richard Kimbir",
+        "James M.Chin"
+      ],
+      "venue": "IOSR Journal of Mathematics",
+      "publication_date": "2014",
+      "doi": "10.9790/5728-10421317",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "population estimates",
+        "population growth rate",
+        "Insurance, Mortality, Demography, Risk Management",
+        "Mathematical and Theoretical Epidemiology and Ecology Models",
+        "Census and Population Estimation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Vulnerability of poor urban coastal communities to flooding in Lagos, Nigeria",
+      "snippet": "This paper considers the risks from and vulnerabilities to flooding in four urban poor communities close to the coast in Lagos, Nigeria. Drawing on interviews with inhabitants and key informants and also on group discussions, it documents the scale and frequency of flooding in these settlements and the impacts, as well as the individual, household and community responses. It also considers the factors that have contributed to increasing flood risks in Lagos, including the uncontrolled expansion of the built-up area, the lack of infrastructure and the failure not only to expand stormwater drain",
+      "full_text": "This paper considers the risks from and vulnerabilities to flooding in four urban poor communities close to the coast in Lagos, Nigeria. Drawing on interviews with inhabitants and key informants and also on group discussions, it documents the scale and frequency of flooding in these settlements and the impacts, as well as the individual, household and community responses. It also considers the factors that have contributed to increasing flood risks in Lagos, including the uncontrolled expansion of the built-up area, the lack of infrastructure and the failure not only to expand stormwater drainage but also to maintain existing drainage systems. The paper also considers changes in the frequency and intensity of rainstorms on Lagos Island between 1971 and 2005, which suggest that on average these have become less frequent but more intense.",
+      "url": "https://openalex.org/W2152326301",
+      "_adapter": "openalex",
+      "authors": [
+        "Ibidun Adelekan"
+      ],
+      "venue": "Environment and Urbanization",
+      "publication_date": "2010",
+      "doi": "10.1177/0956247810380141",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban flooding",
+        "flood vulnerability",
+        "coastal settlement",
+        "Lagos",
+        "informal settlements",
+        "built-up area expansion",
+        "stormwater drainage",
+        "drainage maintenance",
+        "infrastructure deficits",
+        "rainstorm intensity",
+        "climate change impacts",
+        "Flood Risk Assessment and Management",
+        "Disaster Management and Resilience",
+        "Urban and Rural Development Challenges"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring the Predictive Power of Subjective Norms on Population Census Participation Among Urban Residents in Lagos, Nigeria",
+      "snippet": "This study investigates the behavioural intentions of residents in Lagos, Nigeria, towards participation in the national population census through the lens of the Theory of Planned Behaviour (TPB). Specifically, it examines the influence of attitude, perceived behavioural control, and subjective norms on future census participation. The study employed a quantitative research design using survey data from 500 respondents across selected local government areas in Lagos State. Partial Least Squares Structural Equation Modelling (PLS-SEM) was used to test the hypothesised relationships. Three hypo",
+      "full_text": "This study investigates the behavioural intentions of residents in Lagos, Nigeria, towards participation in the national population census through the lens of the Theory of Planned Behaviour (TPB). Specifically, it examines the influence of attitude, perceived behavioural control, and subjective norms on future census participation. The study employed a quantitative research design using survey data from 500 respondents across selected local government areas in Lagos State. Partial Least Squares Structural Equation Modelling (PLS-SEM) was used to test the hypothesised relationships. Three hypotheses were formulated. Hypothesis one (H01) tested whether attitude significantly influences behavioural intention; hypothesis two (H02) evaluated the effect of perceived behavioural control. The results revealed that all three constructs had statistically significant positive effects on residents’ intentions to participate in the census. Notably, hypothesis three demonstrated that subjective norms significantly influence behavioural intentions (β = 0.596, t = 5.782, p < 0.000), with an R² value of 0.356 and an effect size (F²) of 0.552, indicating a strong effect. These findings suggest that perceived social pressure from significant others—such as family, peers, and community leaders—plays a vital role in shaping intentions toward census participation. The model showed acceptable reliability and validity, with satisfactory model fit indices (SRMR = 0.069, NFI = 0.924). The study concludes that strengthening community advocacy and leveraging social influencers can enhance census participation in Lagos. These insights provide actionable guidance for policymakers and census officials seeking to boost public engagement and accurate data collection in future census exercises. Keywords: Census, Information sources, Population, Subjective Norm",
+      "url": "https://openalex.org/W4413988142",
+      "_adapter": "openalex",
+      "authors": [
+        "Kehinde Oyesomi",
+        "Olanrewaju Fasakin",
+        "Evaristus Adesina"
+      ],
+      "venue": "E-Journal of Humanities Arts and Social Sciences",
+      "publication_date": "2025",
+      "doi": "10.38159/ehass.20256934",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "subjective norms",
+        "theory of planned behavior",
+        "behavioral intention",
+        "attitudes",
+        "perceived behavioral control",
+        "social pressure",
+        "urban residents",
+        "Lagos State",
+        "census data collection",
+        "Survey Methodology and Nonresponse",
+        "Behavioral Health and Interventions",
+        "Census and Population Estimation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dog Ecology and Population Studies in Lagos State, Nigeria",
+      "snippet": "Dog population dynamics have a major impact upon the effectiveness of rabies control strategies. As such, understanding domestic dog ecology has been recognized as central to the design of effective rabies control programmes. This study was conducted to determine the dog ecology in Lagos State using compound dog count and street dog count in the three senatorial districts (Lagos West, East and Central) of Lagos State from February, 2011 to January, 2012. A total of 546 questionnaires were distributed for the compound dog count and all were completed and returned. Various aspects of dog ecology",
+      "full_text": "Dog population dynamics have a major impact upon the effectiveness of rabies control strategies. As such, understanding domestic dog ecology has been recognized as central to the design of effective rabies control programmes. This study was conducted to determine the dog ecology in Lagos State using compound dog count and street dog count in the three senatorial districts (Lagos West, East and Central) of Lagos State from February, 2011 to January, 2012. A total of 546 questionnaires were distributed for the compound dog count and all were completed and returned. Various aspects of dog ecology were determined, including size, sex, breed of the dog population, management of dogs and rabies awareness among the respondents. Out of the 546 compounds surveyed, 518 (94.87%) owned at least one dog. A total of 1,427 dogs were counted from the street counts while a total of 1,447 dogs (2.8 dogs/compound) were counted from the compound count. The dogs comprised of 583 males and 864 females, out of which 64.10% are confined. The dog vaccination coverage in the dog population surveyed was 64.10% and administered majorly (91.30%) by veterinarians. Security (60%) and pets (26%) were the major reasons for keeping dogs. Majority (88.80%) of the respondents were aware of rabies and its mode of transmission, but still believed in the use of concoctions (40.40%), herbs (19.90%) and consumption of the organ of the offending dog (11.50%) for the treatment of rabies. The findings of this study showed a male: female ratio of dog to be 1:1.5 and a dog: human ratio of 1:5.6. There was also a responsible dog ownership as majority of the respondents do confine, vaccinate and provide food for their dogs. Vaccination coverage of the total dog population was however below the 70-80% target recommended by the World Health Organization to achieve herd immunity.",
+      "url": "https://openalex.org/W2117109523",
+      "_adapter": "openalex",
+      "authors": [
+        "Sunday Emmanuel Hambolu",
+        "A. A. Dzikwi",
+        "Jacob K. P. Kwaga",
+        "Haruna Makanjuola Kazeem",
+        "Jarlath Udoudo Umoh",
+        "Dupe Arinola Hambolu"
+      ],
+      "venue": "Global Journal of Health Science",
+      "publication_date": "2014",
+      "doi": "10.5539/gjhs.v6n2p209",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dog population dynamics",
+        "dog ecology",
+        "rabies control",
+        "rabies awareness",
+        "dog vaccination coverage",
+        "dog ownership",
+        "stray dogs",
+        "Lagos State",
+        "Rabies epidemiology and control",
+        "Animal Disease Management and Epidemiology",
+        "Wildlife Ecology and Conservation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact of Urbanization on Housing Development: The Lagos Experience, Nigeria.",
+      "snippet": "The impact of rapid population growth on housing development in a developing economy is usually a consequence of the push of the rural areas and the pull of the town. There is always an upsurge and conglomeration of people in city centres with the resultant effects on housing growth arising from acute unemployment. This growth and physical expansion of cities have been accompanied by unplanned urban sprawl, environmental pollution, deterioration, deficiencies in modern basic facilities, and general urban decay. As increased poverty and urbanization exert more pressures on urban facilities, mos",
+      "full_text": "The impact of rapid population growth on housing development in a developing economy is usually a consequence of the push of the rural areas and the pull of the town. There is always an upsurge and conglomeration of people in city centres with the resultant effects on housing growth arising from acute unemployment. This growth and physical expansion of cities have been accompanied by unplanned urban sprawl, environmental pollution, deterioration, deficiencies in modern basic facilities, and general urban decay. As increased poverty and urbanization exert more pressures on urban facilities, most Nigerian cities tend to have lost their original dignity, social cohesion and administrative efficiency. This paper revealed the consequences of the problems of urbanization in Nigeria using empirical data from the metropolitan Lagos. The study is based on data collected from sixteen Local Government Areas consisting of 53 residential zones in metropolitan Lagos. Out of the total number of 135,820 properties, a size of about 1% (1,500) was randomly selected. Descriptive and inferential statistics were employed to resolve the objectives and the formulated hypotheses. Some of the findings include the upsurge in population growth rate of the city that took a sharp turn in the 20th century caused by rural-urban migration thereby resulting in an unprecedented high rent cost due to the insufficient housing delivery system. Also the spatial expansion of the city was massive to the extent that the boundaries could no longer be differentiated from the adjoining Ogun State.",
+      "url": "https://openalex.org/W1976586387",
+      "_adapter": "openalex",
+      "authors": [
+        "Ola E. Aluko"
+      ],
+      "venue": "Ethiopian Journal of Environmental Studies and Management",
+      "publication_date": "2011",
+      "doi": "10.4314/ejesm.v3i3.63967",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urbanization",
+        "housing development",
+        "Lagos",
+        "rural-urban migration",
+        "population growth",
+        "urban sprawl",
+        "housing affordability",
+        "rent",
+        "urban poverty",
+        "urban infrastructure",
+        "urban decline",
+        "residential areas",
+        "Urban and Rural Development Challenges",
+        "Latin American Urban Studies",
+        "Urban Development and Societal Issues"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Close-kin methods to estimate census size and effective population size",
+      "snippet": "Abstract The last two decades have witnessed rapid developments and increasing interest in use of (1) genetic methods to estimate effective population size ( N e ) and (2) close-kin mark-recapture (CKMR) methods to estimate abundance based on the incidence of close relatives. Whereas N e estimation methods have been applied to a wide range of taxa, all CKMR applications to date have been for aquatic species. These two fields of inquiry have developed largely independently, and this is unfortunate because deeper insights can be gained by joint evaluation of eco-evolutionary processes. In this s",
+      "full_text": "Abstract The last two decades have witnessed rapid developments and increasing interest in use of (1) genetic methods to estimate effective population size ( N e ) and (2) close-kin mark-recapture (CKMR) methods to estimate abundance based on the incidence of close relatives. Whereas N e estimation methods have been applied to a wide range of taxa, all CKMR applications to date have been for aquatic species. These two fields of inquiry have developed largely independently, and this is unfortunate because deeper insights can be gained by joint evaluation of eco-evolutionary processes. In this synthesis, we use simple analytical models and simulated pedigree data to illustrate how various factors (life-history traits; patterns of variation in individual reproductive success; experimental design; stochasticity; marker type) can affect performance of the estimators. We show that the N e / N ratio and the probability of a close-kin match both depend on a vector of parental weights that specify relative probabilities that different individuals will produce offspring. Although age-specific vital rates are central to both methodologies, for CKMR they can potentially bias abundance estimates unless properly accounted for, whereas they represent the signals of genetic drift that N e estimation methods depend upon. Coordinating N e and CKMR estimation methods using the same or overlapping datasets would facilitate joint evaluation of both the ecological and evolutionary consequences of abundance.",
+      "url": "https://doi.org/10.1101/2021.01.19.427337",
+      "_adapter": "crossref",
+      "authors": [
+        "Robin S. Waples",
+        "Pierre Feutry"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.1101/2021.01.19.427337",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A method to estimate a minimum population density with a single recapture census",
+      "snippet": "A method to estimate a minimum population density with a single recapture census",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/bf02518841",
+      "_adapter": "crossref",
+      "authors": [
+        "Yosiaki Itô"
+      ],
+      "venue": "Population Ecology",
+      "publication_date": "1973",
+      "doi": "10.1007/bf02518841",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fixing the Population: From Census to Population Estimate",
+      "snippet": "Significant nonresponse to the UK census presented major challenges to the estimation of the full population in both 1991 and 2001. In this paper I follow the implementation of agreed quality assurance strategies and their further development in response to the lack of confidence in the initial population estimates, but argue that the published census data are more accurate than in 1991. The strategy to complete the census database with records informed by the quality assurance procedures largely worked and should be maintained. Published census output and population estimates for England and ",
+      "full_text": "Significant nonresponse to the UK census presented major challenges to the estimation of the full population in both 1991 and 2001. In this paper I follow the implementation of agreed quality assurance strategies and their further development in response to the lack of confidence in the initial population estimates, but argue that the published census data are more accurate than in 1991. The strategy to complete the census database with records informed by the quality assurance procedures largely worked and should be maintained. Published census output and population estimates for England and Wales and for subnational areas contain significant uncertainty which is likely to remain for this and future decades. Both the estimates and the remaining uncertainty should be measured more precisely.",
+      "url": "https://doi.org/10.1068/a38141",
+      "_adapter": "crossref",
+      "authors": [
+        "Ludi Simpson"
+      ],
+      "venue": "Environment and Planning A: Economy and Space",
+      "publication_date": "2007",
+      "doi": "10.1068/a38141",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Ghana, Census Office. 1960 Population Census of Ghana. I. The Gazetteer",
+      "snippet": "Ghana, Census Office. 1960 Population Census of Ghana. I. The Gazetteer",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/2172849",
+      "_adapter": "crossref",
+      "authors": [
+        "Frank Lorimer"
+      ],
+      "venue": "Population Studies",
+      "publication_date": "1963",
+      "doi": "10.2307/2172849",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using an Alternative Method to Estimate Overcount for Census 2021.",
+      "snippet": "ObjectivesThe project aimed to test an alternative method to estimate the number of duplicate responses in the 2021 England and Wales Census. The method utilises information from all census records instead of relying on samples. It requires less clerical review than the original inverse sampling method used for overcount estimation. ApproachWe used the Splink implementation of Fellegi-Sunter to match the 2021 Census to itself. The resulting linked dataset was filtered to retain only the top scoring record pair for each unique census record, giving a final dataset of around 71.5 million record ",
+      "full_text": "ObjectivesThe project aimed to test an alternative method to estimate the number of duplicate responses in the 2021 England and Wales Census. The method utilises information from all census records instead of relying on samples. It requires less clerical review than the original inverse sampling method used for overcount estimation. ApproachWe used the Splink implementation of Fellegi-Sunter to match the 2021 Census to itself. The resulting linked dataset was filtered to retain only the top scoring record pair for each unique census record, giving a final dataset of around 71.5 million record pairs. These pairs were divided by score into 13 homogeneous buckets. Random samples of 1000 pairs per bucket were clerically reviewed to determine whether each pair was a true duplicate or not. The clerical results were used to assign an estimated probability of being a duplicate to each bucket and hence to every census record within the bucket. ResultsA dashboard was created which contained percentages of duplicates by region and ‘overcount group’ for the original and alternative methods. This enabled us to view the data side by side and create visualisations to aid analysis. The alternative method had higher average duplicate percentages in overcount groups for communal establishments and was also higher for 9 out of 10 regions in the armed forces overcount group. We found that both the original and alternative methods of overcount estimation followed the same pattern in terms of minimum and maximum duplicate percentages except for those in communal establishments where minimum and maximums were both higher than the original method. Additionally, the minimum was marginally higher for the student and armed forces overcount groups for the alternative method. ConclusionOn initial comparison, estimated rates of duplication resulting from the different methods are comparable. We plan to conduct further analysis on the similarities and differences of the two methods, and research whether the new method could be applied to estimate the duplication rate in other large datasets including administrative data.",
+      "url": "https://doi.org/10.23889/ijpds.v7i3.1903",
+      "_adapter": "crossref",
+      "authors": [
+        "Zoe White",
+        "Johanna Hall",
+        "Kristina Xhaferaj"
+      ],
+      "venue": "International Journal of Population Data Science",
+      "publication_date": "2022",
+      "doi": "10.23889/ijpds.v7i3.1903",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An equation to estimate absolute population density from visual census of mobile animals",
+      "snippet": "An equation to estimate absolute population density from visual census of mobile animals",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.ecolmodel.2015.02.017",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrea Pierucci",
+        "Andrés Cózar"
+      ],
+      "venue": "Ecological Modelling",
+      "publication_date": "2015",
+      "doi": "10.1016/j.ecolmodel.2015.02.017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A simple method to estimate insect mortality from field census data: A modification of the Kiritani‐Nakasuji‐Manly method",
+      "snippet": "Abstract Various methods have been proposed to estimate demographic parameters such as mortality from field census data. Simple methods proposed earlier are applicable only for limited situations. For example, the Kiritani‐Nakasuji‐Manly method is applicable only if individuals are observable until their death. Improved methods proposed later are not subject to such limitations, but are not so widely used in the field of applied entomology, probably because of the complexity of the calculations involved. In this paper, I propose an intermediate method that requires only a pocket calculator, co",
+      "full_text": "Abstract Various methods have been proposed to estimate demographic parameters such as mortality from field census data. Simple methods proposed earlier are applicable only for limited situations. For example, the Kiritani‐Nakasuji‐Manly method is applicable only if individuals are observable until their death. Improved methods proposed later are not subject to such limitations, but are not so widely used in the field of applied entomology, probably because of the complexity of the calculations involved. In this paper, I propose an intermediate method that requires only a pocket calculator, considering the practical convenience for field scientists. This method, which is a modification of the Kiritani‐Nakasuji‐Manly method, gives an estimate of the number of individuals entering a stage from the frequency of two stages when the stage duration is known.",
+      "url": "https://doi.org/10.1007/bf02763465",
+      "_adapter": "crossref",
+      "authors": [
+        "Kohji Yamamura"
+      ],
+      "venue": "Population Ecology",
+      "publication_date": "1998",
+      "doi": "10.1007/bf02763465",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Historical County Estimate Files: Population Estimates of the United States, States and Counties, 1980-1989",
+      "snippet": "Historical County Estimate Files: Population Estimates of the United States, States and Counties, 1980-1989",
+      "full_text": null,
+      "url": "https://doi.org/10.3886/icpsr25362",
+      "_adapter": "crossref",
+      "authors": [
+        "United States Department of Commerce. Bureau of the Census"
+      ],
+      "venue": "ICPSR Data Holdings",
+      "publication_date": "2011",
+      "doi": "10.3886/icpsr25362",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Register-based Census in Thailand: a Case Study in Chachoengsao Province",
+      "snippet": "The use of registers has been increasingly popular in the field of population census because of its advantages over the traditional census. While the traditional census requires a large amount of fieldwork and data collection, the registered-based census can rely on pre-existing administrative data. As a result, the register-based census can save both time and budget. Thailand explored a use of the register-based census in 2020. In this paper, the authors layout the methodology in an aspect of data preparation and integration as well as analyze data quality of the register-based census compare",
+      "full_text": "The use of registers has been increasingly popular in the field of population census because of its advantages over the traditional census. While the traditional census requires a large amount of fieldwork and data collection, the registered-based census can rely on pre-existing administrative data. As a result, the register-based census can save both time and budget. Thailand explored a use of the register-based census in 2020. In this paper, the authors layout the methodology in an aspect of data preparation and integration as well as analyze data quality of the register-based census compared with the traditional census in Chachoengsao province, Thailand. In addition, we compared conceptual frameworks that are commonly used for a register-based census in several countries and the number of databases (a recent single database VS multiple databases) used to construct the register-based census. We found that using a conceptual framework that counts the number of populations based on the main census variables on a single recent database is better than using a framework that counts population who appears on many registers in term of overcoverage and data distribution regarding to sex. This provides the evidence of using one recent and complete database is sufficient for conducting the register-based census. The authors end up with recommendations for conducing the register-based census.",
+      "url": "https://arxiv.org/abs/2304.12543v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nuttirudee Charoenruk",
+        "Narongrid Asavaroungpipop",
+        "Pannee Pattanapradit",
+        "Kittiya Ku-kiattikun",
+        "Chainarong Amornbunchornvej"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-25",
+      "doi": "10.3233/SJI-230045",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.12543v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The propagation of a cultural or biological trait by neutral genetic drift in a subdivided population",
+      "snippet": "We study fixation probabilities and times as a consequence of neutral genetic drift in subdivided populations, motivated by a model of the cultural evolutionary process of language change that is described by the same mathematics as the biological process. We focus on the growth of fixation times with the number of subpopulations, and variation of fixation probabilities and times with initial distributions of mutants. A general formula for the fixation probability for arbitrary initial condition is derived by extending a duality relation between forwards- and backwards-time properties of the m",
+      "full_text": "We study fixation probabilities and times as a consequence of neutral genetic drift in subdivided populations, motivated by a model of the cultural evolutionary process of language change that is described by the same mathematics as the biological process. We focus on the growth of fixation times with the number of subpopulations, and variation of fixation probabilities and times with initial distributions of mutants. A general formula for the fixation probability for arbitrary initial condition is derived by extending a duality relation between forwards- and backwards-time properties of the model from a panmictic to a subdivided population. From this we obtain new formulae, formally exact in the limit of extremely weak migration, for the mean fixation time from an arbitrary initial condition for Wright's island model, presenting two cases as examples. For more general models of population subdivision, formulae are introduced for an arbitrary number of mutants that are randomly located, and a single mutant whose position is known. These formulae contain parameters that typically have to be obtained numerically, a procedure we follow for two contrasting clustered models. These data suggest that variation of fixation time with the initial condition is slight, but depends strongly on the nature of subdivision. In particular, we demonstrate conditions under which the fixation time remains finite even in the limit of an infinite number of demes. In many cases - except this last where fixation in a finite time is seen - the time to fixation is shown to be in precise agreement with predictions from formulae for the asymptotic effective population size.",
+      "url": "https://arxiv.org/abs/q-bio/0606037v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "R A Blythe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2006-06-26",
+      "doi": "10.1016/j.tpb.2007.01.006",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "q-bio/0606037v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating Local Daytime Population Density from Census and Payroll Data",
+      "snippet": "Daytime population density reflects where people commute and spend their waking hours. It carries significant weight as urban planners and engineers site transportation infrastructure and utilities, plan for disaster recovery, and assess urban vitality. Various methods with various drawbacks exist to estimate daytime population density across a metropolitan area, such as using census data, travel diaries, GPS traces, or publicly available payroll data. This study estimates the San Francisco Bay Area's tract-level daytime population density from US Census and LEHD LODES data. Estimated daytime ",
+      "full_text": "Daytime population density reflects where people commute and spend their waking hours. It carries significant weight as urban planners and engineers site transportation infrastructure and utilities, plan for disaster recovery, and assess urban vitality. Various methods with various drawbacks exist to estimate daytime population density across a metropolitan area, such as using census data, travel diaries, GPS traces, or publicly available payroll data. This study estimates the San Francisco Bay Area's tract-level daytime population density from US Census and LEHD LODES data. Estimated daytime densities are substantially more concentrated than corresponding nighttime population densities, reflecting regional land use patterns. We conclude with a discussion of biases, limitations, and implications of this methodology.",
+      "url": "https://arxiv.org/abs/1806.00665v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Geoff Boeing"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-06-02",
+      "doi": "10.1080/21681376.2018.1455535",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1806.00665v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Hybrid State-Space Approach for Census-Tract Population Estimation",
+      "snippet": "Sequence models---the architecture family behind large language models and, increasingly, state-of-the-art image recognition---have redefined how machines learn from high-dimensional data. Yet population estimation from satellite imagery, a task that underpins infrastructure planning, public health, and disaster response, has scarcely benefited: leading systems still bind population to a uniform raster, disaggregating census counts onto grid cells through weighting surfaces built from ancillary data (e.g., in WorldPop and LandScan), which can introduce systematic spatial bias, and predicting p",
+      "full_text": "Sequence models---the architecture family behind large language models and, increasingly, state-of-the-art image recognition---have redefined how machines learn from high-dimensional data. Yet population estimation from satellite imagery, a task that underpins infrastructure planning, public health, and disaster response, has scarcely benefited: leading systems still bind population to a uniform raster, disaggregating census counts onto grid cells through weighting surfaces built from ancillary data (e.g., in WorldPop and LandScan), which can introduce systematic spatial bias, and predicting population per grid cell with convolutional neural networks. In this approach, the administrative-unit structure in which the census was actually collected is discarded. We close this gap with MambaPop, which renders each administrative unit as a single polygon-masked satellite image and treats tract-level population estimation as a sequence-modeling problem over its image patches, pairing each tract image directly with its population label and eliminating the disaggregation step entirely. Built on the hybrid state-space--attention MambaVision backbone, MambaPop is, to our knowledge, the first method to learn population directly from an administrative unit's own image as well as the first to apply a state-space based (Mamba) hybrid architecture to the population estimation task. Across all $\\sim$84{,}000 contiguous-US census tracts of the 2020 census, MambaPop attains a mean absolute error (MAE) of $1{,}141$ persons per tract, matching the strongest convolutional baseline (YOLOv11, MAE $1{,}122$).",
+      "url": "https://arxiv.org/abs/2608.30094v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jackson R. Ye",
+        "Alexandre V. Morozov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.30094v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards Sustainable Census Independent Population Estimation in Mozambique",
+      "snippet": "Reliable and frequent population estimation is key for making policies around vaccination and planning infrastructure delivery. Since censuses lack the spatio-temporal resolution required for these tasks, census-independent approaches, using remote sensing and microcensus data, have become popular. We estimate intercensal population count in two pilot districts in Mozambique. To encourage sustainability, we assess the feasibility of using publicly available datasets to estimate population. We also explore transfer learning with existing annotated datasets for predicting building footprints, an",
+      "full_text": "Reliable and frequent population estimation is key for making policies around vaccination and planning infrastructure delivery. Since censuses lack the spatio-temporal resolution required for these tasks, census-independent approaches, using remote sensing and microcensus data, have become popular. We estimate intercensal population count in two pilot districts in Mozambique. To encourage sustainability, we assess the feasibility of using publicly available datasets to estimate population. We also explore transfer learning with existing annotated datasets for predicting building footprints, and training with additional `dot' annotations from regions of interest to enhance these estimations. We observe that population predictions improve when using footprint area estimated with this approach versus only publicly available features.",
+      "url": "https://arxiv.org/abs/2104.12696v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Isaac Neal",
+        "Sohan Seth",
+        "Gary Watmough",
+        "Mamadou Saliou Diallo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-04-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2104.12696v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating Sectoral Pollution Load in Lagos, Nigeria Using Data Mining Techniques",
+      "snippet": "Industrial pollution is often considered to be one of the prime factors contributing to air, water and soil pollution. Sectoral pollution loads (ton/yr) into different media (i.e. air, water and land) in Lagos were estimated using Industrial Pollution Projected System (IPPS). These were further studied using Artificial neural Networks (ANNs), a data mining technique that has the ability of detecting and describing patterns in large data sets with variables that are non- linearly related. Time Lagged Recurrent Network (TLRN) appeared as the best Neural Network model among all the neural network",
+      "full_text": "Industrial pollution is often considered to be one of the prime factors contributing to air, water and soil pollution. Sectoral pollution loads (ton/yr) into different media (i.e. air, water and land) in Lagos were estimated using Industrial Pollution Projected System (IPPS). These were further studied using Artificial neural Networks (ANNs), a data mining technique that has the ability of detecting and describing patterns in large data sets with variables that are non- linearly related. Time Lagged Recurrent Network (TLRN) appeared as the best Neural Network model among all the neural networks considered which includes Multilayer Perceptron (MLP) Network, Generalized Feed Forward Neural Network (GFNN), Radial Basis Function (RBF) Network and Recurrent Network (RN). TLRN modelled the data-sets better than the others in terms of the mean average error (MAE) (0.14), time (39 s) and linear correlation coefficient (0.84). The results showed that Artificial Neural Networks (ANNs) technique (i.e., Time Lagged Recurrent Network) is also applicable and effective in environmental assessment study. Keywords: Artificial Neural Networks (ANNs), Data Mining Techniques, Industrial Pollution Projection System (IPPS), Pollution load, Pollution Intensity.",
+      "url": "https://arxiv.org/abs/1302.6310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Adesesan . B Adeyemo",
+        "Adebola A. Oketola",
+        "Emmanuel O. Adetula",
+        "O. Osibanjo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-02-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1302.6310v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A restart rule for genetic algorithms based on Schnabel census",
+      "snippet": "A new adaptive restart rule for Genetic Algorithms (GAs) is considered. The rule is based on the Schnabel Census method, originally developed for statistical estimation of a size of animal population. In this paper, the Schnabel Census method is applied as a heuristic to estimate the number of different solutions that may be visited with positive probability, given the current distribution of offspring. The rule consists in restarting a GA as soon as the maximum likelihood estimate reaches the number of different solutions observed at the recent iterations. We demonstrate how the new restart r",
+      "full_text": "A new adaptive restart rule for Genetic Algorithms (GAs) is considered. The rule is based on the Schnabel Census method, originally developed for statistical estimation of a size of animal population. In this paper, the Schnabel Census method is applied as a heuristic to estimate the number of different solutions that may be visited with positive probability, given the current distribution of offspring. The rule consists in restarting a GA as soon as the maximum likelihood estimate reaches the number of different solutions observed at the recent iterations. We demonstrate how the new restart rule can be applied in a GA with steady-state replacement scheme, using three different combinatorial optimization problems as examples. Computational experiments on well-known benchmarks show a statistically significant advantage of the GAs with the new restarting rule over the original versions of GAs. The new restart rule also tends to be superior to the well-known rule, which restarts an algorithm when the current iteration number is twice the number of iterations till the current best incumbent was found.",
+      "url": "https://arxiv.org/abs/2610.22211v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anton Eremeev",
+        "Yulia Zakharova"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-15",
+      "doi": "10.33048/semi.2026.23.034",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.22211v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Linux IOCTL Census: A Source-Derived Database of the Linux Kernel Control-Code Surface",
+      "snippet": "The ioctl system call is Linux's catch-all device-control interface. A userspace program opens a device node and hands the driver a numeric command code and an argument buffer, and the driver does whatever that code means, whether configuring hardware, reading back state, or moving data into and out of the kernel. Drivers define these commands themselves, by the thousand, and parse their arguments in kernel context, which makes ioctl handlers one of the broadest and least uniform local attack surfaces in the kernel. A handler that trusts an argument length it never validates can read or write ",
+      "full_text": "The ioctl system call is Linux's catch-all device-control interface. A userspace program opens a device node and hands the driver a numeric command code and an argument buffer, and the driver does whatever that code means, whether configuring hardware, reading back state, or moving data into and out of the kernel. Drivers define these commands themselves, by the thousand, and parse their arguments in kernel context, which makes ioctl handlers one of the broadest and least uniform local attack surfaces in the kernel. A handler that trusts an argument length it never validates can read or write kernel memory out of bounds, and the command space is catalogued in no central place. We present the Linux IOCTL Census, a source-derived and queryable inventory of that surface. An allmodconfig build compiles 878 modules across 169 subtrees, and over them a single deterministic libclang pass over the kernel source recovers 586 ioctl dispatch entry points, 1,289 decoded _IOC command codes, 3,583 controlled-input sinks, and 1,298 permission gates. A second pass encodes the kernel's own documented threat model as a queryable column, separating the capability-ungated ioctl surface, an upper bound on unprivileged reach rather than proven reach, from the part a hard capability gate puts out of scope. We backtest the census against 22 recent in-tree ioctl CVEs and release the structural tier as open data, on a schema shared with the companion Windows IOCTL Census so a single query spans both operating systems.",
+      "url": "https://arxiv.org/abs/2606.10290v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Michael J. Bommarito"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.10290v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:38+0100"
+  "routes_added_at": "2026-11-25T01:02:38+0100",
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 925.2,
+      "crossref": 2295.0,
+      "arxiv": 520.4
+    }
+  },
+  "topic": {
+    "query": "Population estimate Lagos census",
+    "keyword_query": "Population estimate Lagos census",
+    "subject": [
+      "Population",
+      "estimate",
+      "Lagos",
+      "census"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:18Z"
+  }
 }

@@ -44,6 +44,16 @@
       "crossref": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
       "arxiv": "Safety problems of in vivo CRISPR gene editing and how newer editors address them",
       "biorxiv": "Safety problems of in vivo CRISPR gene editing and how newer editors address them"
+    },
+    "topic": {
+      "pubmed": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "biorxiv": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "uniprot": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "pdb": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "openalex": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "europe_pmc": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "crossref": "remaining safety problems editing genes inside body using CRISPR addressed",
+      "arxiv": "remaining safety problems editing genes inside body using CRISPR addressed"
     }
   },
   "routes": {
@@ -92,6 +102,29 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +147,16 @@
       "europe_pmc": 41398.0,
       "crossref": 4223.4,
       "arxiv": 1555.0
+    },
+    "topic": {
+      "pubmed": 319.2,
+      "biorxiv": 31587.0,
+      "uniprot": 413.7,
+      "pdb": 360.4,
+      "openalex": 1008.6,
+      "europe_pmc": 389.7,
+      "crossref": 6167.1,
+      "arxiv": 2907.3
     }
   },
   "gold_route_discipline": "biology",
@@ -161,6 +204,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -784,6 +832,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -836,6 +890,12 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -862,6 +922,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -890,6 +956,12 @@
           "adapter": "crossref",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -916,6 +988,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -945,6 +1023,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -1122,6 +1206,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1159,6 +1249,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1193,6 +1289,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -1233,6 +1335,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1259,6 +1367,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
@@ -1292,6 +1406,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1317,6 +1437,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
@@ -1366,6 +1492,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1707,6 +1838,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -2419,7 +2555,667 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "A review of emerging physical transfection methods for CRISPR/Cas9-mediated gene editing",
+      "snippet": "Gene editing is a versatile technique in biomedicine that promotes fundamental research as well as clinical therapy. The development of Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) as a genome editing machinery has accelerated the application of gene editing. However, the delivery of CRISPR components often suffers when using conventional transfection methods, such as viral transduction and chemical vectors, due to limited packaging size and inefficiency toward certain cell types. In this review, we discuss physical transfection methods for CRISPR gene editing which can o",
+      "full_text": "Gene editing is a versatile technique in biomedicine that promotes fundamental research as well as clinical therapy. The development of Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) as a genome editing machinery has accelerated the application of gene editing. However, the delivery of CRISPR components often suffers when using conventional transfection methods, such as viral transduction and chemical vectors, due to limited packaging size and inefficiency toward certain cell types. In this review, we discuss physical transfection methods for CRISPR gene editing which can overcome these limitations. We outline different types of physical transfection methods, highlight novel techniques to deliver CRISPR components, and emphasize the role of micro and nanotechnology to improve transfection performance. We present our perspectives on the limitations of current technology and provide insights on the future developments of physical transfection methods.",
+      "url": "https://openalex.org/W3016481622",
+      "_adapter": "openalex",
+      "authors": [
+        "Apresio Kefin Fajrial",
+        "Qing He",
+        "Nurul I. Wirusanti",
+        "Jill E. Slansky",
+        "Xiaoyun Ding"
+      ],
+      "venue": "Theranostics",
+      "publication_date": "2020",
+      "doi": "10.7150/thno.43465",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "gene delivery",
+        "genome editing",
+        "microtechnology",
+        "nanotechnology",
+        "transfection efficiency",
+        "CRISPR and Genetic Engineering",
+        "RNA Interference and Gene Delivery",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Recent advances in the CRISPR genome editing tool set",
+      "snippet": "Genome editing took a dramatic turn with the development of the clustered regularly interspaced short palindromic repeats (CRISPR)-CRISPR-associated proteins (Cas) system. The CRISPR-Cas system is functionally divided into classes 1 and 2 according to the composition of the effector genes. Class 2 consists of a single effector nuclease, and routine practice of genome editing has been achieved by the development of the Class 2 CRISPR-Cas system, which includes the type II, V, and VI CRISPR-Cas systems. Types II and V can be used for DNA editing, while type VI is employed for RNA editing. CRISPR",
+      "full_text": "Genome editing took a dramatic turn with the development of the clustered regularly interspaced short palindromic repeats (CRISPR)-CRISPR-associated proteins (Cas) system. The CRISPR-Cas system is functionally divided into classes 1 and 2 according to the composition of the effector genes. Class 2 consists of a single effector nuclease, and routine practice of genome editing has been achieved by the development of the Class 2 CRISPR-Cas system, which includes the type II, V, and VI CRISPR-Cas systems. Types II and V can be used for DNA editing, while type VI is employed for RNA editing. CRISPR techniques induce both qualitative and quantitative alterations in gene expression via the double-stranded breakage (DSB) repair pathway, base editing, transposase-dependent DNA integration, and gene regulation using the CRISPR-dCas or type VI CRISPR system. Despite significant technical improvements, technical challenges should be further addressed, including insufficient indel and HDR efficiency, off-target activity, the large size of Cas, PAM restrictions, and immune responses. If sophisticatedly refined, CRISPR technology will harness the process of DNA rewriting, which has potential applications in therapeutics, diagnostics, and biotechnology.",
+      "url": "https://openalex.org/W2982840852",
+      "_adapter": "openalex",
+      "authors": [
+        "Su Bin Moon",
+        "Do Yon Kim",
+        "Jeong‐Heon Ko",
+        "Yong-Sam Kim"
+      ],
+      "venue": "Experimental & Molecular Medicine",
+      "publication_date": "2019",
+      "doi": "10.1038/s12276-019-0339-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR-Cas",
+        "genome editing",
+        "RNA editing",
+        "DNA double-strand break repair",
+        "homology-directed repair",
+        "base editing",
+        "off-target effects",
+        "gene expression regulation",
+        "CRISPR and Genetic Engineering",
+        "RNA regulation and disease",
+        "CAR-T cell therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical Insight into Gene Editing Using CRISPR-Cas9",
+      "snippet": "The application of CRISPR-Cas9 gene editing technology is a new therapeutic modality for genetics and, more broadly, for the treatment of complex diseases. That is why it has gained a fast pace of adoption in the field: it offers a universal method for treating the underlying causes of numerous illnesses. Data show that it has been proven to have favorable outcomes in many preclinical studies and trials. However, a big challenge that faces in vivo genome editing therapy is that there are issues regarding the delivery of the genome editing components. This approach is focused on establishing sa",
+      "full_text": "The application of CRISPR-Cas9 gene editing technology is a new therapeutic modality for genetics and, more broadly, for the treatment of complex diseases. That is why it has gained a fast pace of adoption in the field: it offers a universal method for treating the underlying causes of numerous illnesses. Data show that it has been proven to have favorable outcomes in many preclinical studies and trials. However, a big challenge that faces in vivo genome editing therapy is that there are issues regarding the delivery of the genome editing components. This approach is focused on establishing safe and efficient delivery systems that would allow for specific targeting of the respective cells and minimize both side effects from off-target functioning of the components of the genome-editing machinery and immune responses toward them. This review compiles current in vivo delivery systems and progress in deploying the CRISPR clustered regularly interspaced short palindromic repeats and the Cas9 enzyme in various therapeutic applications using in vivo delivery or ex vivo methods. It also reviews recently emerged prospects of genome editing tools and techniques and therapeutic application of gene editing in the context of cardiac anomalies, cystic fibrosis, oncologic malignancy, and neurologic disorders.",
+      "url": "https://openalex.org/W7117305237",
+      "_adapter": "openalex",
+      "authors": [
+        "Avnika Kandala"
+      ],
+      "venue": "International journal of high school research",
+      "publication_date": "2025",
+      "doi": "10.36838/v7i12.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR/Cas9",
+        "genome editing",
+        "ex vivo gene therapy",
+        "off-target effects",
+        "cardiac anomalies",
+        "cystic fibrosis",
+        "neurological disorders",
+        "CRISPR and Genetic Engineering",
+        "RNA Interference and Gene Delivery",
+        "Virus-based gene therapy research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Should we use CRISPR gene editing in human embryos?",
+      "snippet": "Should we use CRISPR gene editing in human embryos?",
+      "full_text": null,
+      "url": "https://openalex.org/W4386333563",
+      "_adapter": "openalex",
+      "authors": [
+        "Nada Kubikova",
+        "David Lawrence Keefe",
+        "Dagan Wells",
+        "Kutluk Oktay",
+        "Eve C. Feinberg"
+      ],
+      "venue": "Fertility and Sterility",
+      "publication_date": "2023",
+      "doi": "10.1016/j.fertnstert.2023.08.009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "CRISPR gene editing",
+        "human embryo",
+        "germline editing",
+        "reproductive science",
+        "scientific debate",
+        "clinical practice",
+        "scientific theories",
+        "CRISPR and Genetic Engineering",
+        "Biomedical Ethics and Regulation",
+        "Animal Genetics and Reproduction"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mechanism and Applications of CRISPR/Cas-9-Mediated Genome Editing",
+      "snippet": "Clustered regularly interspaced short palindromic repeat (CRISPR) and their associated protein (Cas-9) is the most effective, efficient, and accurate method of genome editing tool in all living cells and utilized in many applied disciplines. Guide RNA (gRNA) and CRISPR-associated (Cas-9) proteins are the two essential components in CRISPR/Cas-9 system. The mechanism of CRISPR/Cas-9 genome editing contains three steps, recognition, cleavage, and repair. The designed sgRNA recognizes the target sequence in the gene of interest through a complementary base pair. While the Cas-9 nuclease makes dou",
+      "full_text": "Clustered regularly interspaced short palindromic repeat (CRISPR) and their associated protein (Cas-9) is the most effective, efficient, and accurate method of genome editing tool in all living cells and utilized in many applied disciplines. Guide RNA (gRNA) and CRISPR-associated (Cas-9) proteins are the two essential components in CRISPR/Cas-9 system. The mechanism of CRISPR/Cas-9 genome editing contains three steps, recognition, cleavage, and repair. The designed sgRNA recognizes the target sequence in the gene of interest through a complementary base pair. While the Cas-9 nuclease makes double-stranded breaks at a site 3 base pair upstream to protospacer adjacent motif, then the double-stranded break is repaired by either non-homologous end joining or homology-directed repair cellular mechanisms. The CRISPR/Cas-9 genome-editing tool has a wide number of applications in many areas including medicine, agriculture, and biotechnology. In agriculture, it could help in the design of new grains to improve their nutritional value. In medicine, it is being investigated for cancers, HIV, and gene therapy such as sickle cell disease, cystic fibrosis, and Duchenne muscular dystrophy. The technology is also being utilized in the regulation of specific genes through the advanced modification of Cas-9 protein. However, immunogenicity, effective delivery systems, off-target effect, and ethical issues have been the major barriers to extend the technology in clinical applications. Although CRISPR/Cas-9 becomes a new era in molecular biology and has countless roles ranging from basic molecular researches to clinical applications, there are still challenges to rub in the practical applications and various improvements are needed to overcome obstacles.",
+      "url": "https://openalex.org/W3194214711",
+      "_adapter": "openalex",
+      "authors": [
+        "Misganaw Asmamaw Mengstie",
+        "Belay Zawdie Wondimu"
+      ],
+      "venue": "Biologics",
+      "publication_date": "2021",
+      "doi": "10.2147/btt.s326422",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "genome editing",
+        "guide RNA",
+        "protospacer adjacent motif",
+        "DNA double-strand break repair",
+        "non-homologous end joining",
+        "homology-directed repair",
+        "gene therapy",
+        "sickle cell disease",
+        "cystic fibrosis",
+        "Duchenne muscular dystrophy",
+        "HIV",
+        "off-target effects",
+        "immunogenicity",
+        "gene delivery",
+        "CRISPR and Genetic Engineering",
+        "RNA regulation and disease"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Nanoparticle therapeutics for infectious diseases integrating AI-guided design, crispr delivery, phage synergy, and immune modulation.",
+      "snippet": "Infectious diseases continue to pose a global health challenge, intensified by antimicrobial resistance and limitations of pharmaceutical countermeasures. Nanotechnology offers a promising front against these barriers using intelligent, multifunctional systems. This review explores the convergence of Artificial Intelligence (AI), CRISPR gene editing, bacteriophage therapy, and immune modulation within the framework of second-generation nanoparticle therapeutics. AI-guided modelling enables predictive optimization of nanoparticle design on the basis of size, charge, and surface proteins, target",
+      "full_text": "Infectious diseases continue to pose a global health challenge, intensified by antimicrobial resistance and limitations of pharmaceutical countermeasures. Nanotechnology offers a promising front against these barriers using intelligent, multifunctional systems. This review explores the convergence of Artificial Intelligence (AI), CRISPR gene editing, bacteriophage therapy, and immune modulation within the framework of second-generation nanoparticle therapeutics. AI-guided modelling enables predictive optimization of nanoparticle design on the basis of size, charge, and surface proteins, targeting specific pathogens and providing enhanced stability. Consequently, nanoparticles serve as precision nanocarriers and protective delivery vehicles for the CRISPR-Cas system, shielding nucleic acid cargo from enzymatic degradation and enabling targeted intracellular delivery via pH-responsive endosomal escape mechanisms. The nanoparticles not only provide protection but also enable tissue-targeting and infection-site-specific delivery of the CRISPR-Cas system, facilitating precise genome editing to reverse resistance in specific pathogens such as HIV and Mycobacterium tuberculosis. Phage nanoparticle hybrids further expand antimicrobial potency by enhancing phage stability, delivery, and host range. Moreover, engineered nanoparticles modulate the immune system via immunosuppressive and immunostimulant strategies for reducing hyperinflammation and enhancing pathogen clearance, respectively. Despite such encouraging laboratory outcomes, the clinical translation of AI-integrated nanoparticle platforms still faces a number of obstacles. Large-scale manufacturing, scalability, and reproducibility pose a significant challenge. Regulatory approvals for such multi-modal nano-drugs seem to get bogged down due to vague and scarce exemplary proofs. Furthermore, safety and efficacy apprehensions, unpredictable and complex host-phage interactions, cost-effectiveness, and equitable access remain a subject matter of concern. Conclusively, the convergence of advanced nanotechnology, artificial intelligence, and synthetic biology marks the dawn of a transformative era in infectious disease therapeutics where treatment is not only intelligent and adaptive but also ethically and globally inclusive.Clinical trial registrationNot applicable.",
+      "url": "https://doi.org/10.1186/s11671-026-05108-1",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mehmood MS",
+        "Javaid F",
+        "Afroz E",
+        "Saleem M",
+        "Ullah H",
+        "Moh'd AM",
+        "Shahid I",
+        "Nazari MJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-16",
+      "doi": "10.1186/s11671-026-05108-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43037917",
+      "subject_terms": [
+        "Infectious diseases",
+        "Antimicrobial resistance",
+        "Immune modulation",
+        "Bacteriophage Therapy",
+        "Nanoparticle Therapeutics",
+        "Ai-guided Nanomedicine",
+        "Crispr Delivery Systems"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Progress and applications of microneedle-based gene therapy",
+      "snippet": "Progress and applications of microneedle-based gene therapy",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13744901",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Shen Y",
+        "Ye X",
+        "Chen Q",
+        "Yu D",
+        "He L",
+        "Lei L",
+        "Zhang Q",
+        "Zeng D"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-29",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Gene therapy",
+        "Local delivery",
+        "Nucleic Acid Delivery",
+        "Microneedles",
+        "Gene Vectors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Induced pluripotent stem cell reprogramming: methodological evolution and challenges in clinical translation.",
+      "snippet": "Cell reprogramming can transform somatic cells into induced pluripotent stem cells providing a platform for patient-specific disease modeling, drug screening and regenerative medicine research. Since the advent of OKSM-mediated reprogramming, the system of technical approaches has evolved continuously - from integrated viral vectors to non-integrated episomal systems and, more recently, chemical reprogramming and CRISPR approaches. The simultaneous advances in single-cell multi-omics, biomaterials engineering, and artificial intelligence have further refined the controllability and precision o",
+      "full_text": "Cell reprogramming can transform somatic cells into induced pluripotent stem cells providing a platform for patient-specific disease modeling, drug screening and regenerative medicine research. Since the advent of OKSM-mediated reprogramming, the system of technical approaches has evolved continuously - from integrated viral vectors to non-integrated episomal systems and, more recently, chemical reprogramming and CRISPR approaches. The simultaneous advances in single-cell multi-omics, biomaterials engineering, and artificial intelligence have further refined the controllability and precision of the reprogramming process. Despite these innovations, problems persist that hinder clinical translation: incomplete epigenetic resetting, ongoing clonal heterogeneity, genomic instability in long-term culture, and the lack of standardized Good Manufacturing Practice protocols for large-scale manufacturing. This review summarizes the trajectory of iPSC reprogramming technologies, with special emphasis on the translational applicability of each modality. We evaluated viral and nonviral delivery systems, chemical reprogramming, strategies that aid gene editing, and emerging engineering platforms, including microfluidics, smart biomaterials, and artificial-intelligence-driven process optimization. We further identify the core \"translational triltrilas\", namely, the inherent tradeoffs between security, homogeneity, and scalability, and propose a comprehensive strategy to overcome these bottlenecks. By linking basic mechanistic understandings with industrial and regulatory considerations, this review aims to provide a route for transitioning iPSC technology from a laboratory tool to a clinically viable manufacturing platform.",
+      "url": "https://doi.org/10.3389/fcell.2026.1931336",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Chen M",
+        "Zuo N",
+        "Wang Q",
+        "Zhao H",
+        "Dai P",
+        "Liang S",
+        "Zhu W",
+        "Zhang H",
+        "Iqbal MO",
+        "Dong D",
+        "Zhang B"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-21",
+      "doi": "10.3389/fcell.2026.1931336",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42698869",
+      "subject_terms": [
+        "Reprogramming",
+        "Epigenetics",
+        "Induced Pluripotent Stem Cells",
+        "Regenerative Medicine",
+        "Clinical Translation",
+        "Non-integrative Vectors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Targeted Epigenetic Activation of &lt;i&gt;CTLA4&lt;/i&gt; in Haploinsufficiency Cellular Models by CRISPRa.",
+      "snippet": "<b>Background/Objectives</b>: <i>CTLA4</i> (Cytotoxic T-Lymphocyte Antigen 4) is a key immune checkpoint that plays a principal part in controlling T-cell activation and maintaining immune homeostasis. <i>CTLA4</i> haploinsufficiency (<i>CTLA4</i><sup>+/-</sup>) results in severe autoimmune disorders and increased susceptibility to infections, often associated with dysregulated T cell activity. <i>CTLA4</i><sup>+/-</sup> patients experience life-threatening complications and exhibit moderate survival rates that can vary significantly, depending on the treatment of associated autoimmune phenoty",
+      "full_text": "<b>Background/Objectives</b>: <i>CTLA4</i> (Cytotoxic T-Lymphocyte Antigen 4) is a key immune checkpoint that plays a principal part in controlling T-cell activation and maintaining immune homeostasis. <i>CTLA4</i> haploinsufficiency (<i>CTLA4</i><sup>+/-</sup>) results in severe autoimmune disorders and increased susceptibility to infections, often associated with dysregulated T cell activity. <i>CTLA4</i><sup>+/-</sup> patients experience life-threatening complications and exhibit moderate survival rates that can vary significantly, depending on the treatment of associated autoimmune phenotypes. Current therapeutic approaches primarily use immunosuppressives and monoclonal antibodies to modulate the immune response; however, their effectiveness and specificity are often limited. In this study, we aimed to develop a novel therapy approach for <i>CTLA4</i> haploinsufficiency utilizing the CRISPR activation system (CRISPRa) to enhance wild-type <i>CTLA4</i> allele expression. <b>Methods</b>: The CRISPR/Cas9 system has become a widely used method for precise genome editing, allowing for targeted gene regulation. We applied a CRISPRa-based strategy to induce endogenous <i>CTLA4</i> expression using appropriate cellular models and evaluated transcriptomic changes. <b>Results</b>: CRISPRa-mediated activation enabled increased <i>CTLA4</i> expression, suggesting the feasibility of restoring physiological expression levels. <b>Conclusions</b>: This approach may provide a basis for developing CRISPRa-based strategies to restore immune regulation and improve clinical outcomes in <i>CTLA4</i><sup>+/-</sup> patients.",
+      "url": "https://doi.org/10.3390/biomedicines14040793",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Griazeva E",
+        "Radion EI",
+        "Kobyzeva P",
+        "Ulasova N",
+        "Zelenova E",
+        "Bolashova E",
+        "Vladimirov I",
+        "Makarov VV",
+        "Keskinov A",
+        "Yudin V"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-31",
+      "doi": "10.3390/biomedicines14040793",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42072337",
+      "subject_terms": [
+        "CTLA4",
+        "Haploinsufficiency",
+        "Off-target Effects",
+        "Crispra"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nanomaterials in gene therapy and genome editing: challenges and emerging directions.",
+      "snippet": "Nanomaterials are redefining the landscape of gene and genome editing, yet their translation to clinical reality remains constrained by multiple unresolved challenges. While they provide structural and functional advantages for delivering nucleic acids and CRISPR/Cas systems across biological barriers, their behavior within living systems is often unpredictable, leading to issues such as off-target editing, immune activation, and inconsistent biodistribution. The design of nanocarriers, whether lipid-based, polymeric, inorganic, must therefore balance efficiency with safety, integrating physic",
+      "full_text": "Nanomaterials are redefining the landscape of gene and genome editing, yet their translation to clinical reality remains constrained by multiple unresolved challenges. While they provide structural and functional advantages for delivering nucleic acids and CRISPR/Cas systems across biological barriers, their behavior within living systems is often unpredictable, leading to issues such as off-target editing, immune activation, and inconsistent biodistribution. The design of nanocarriers, whether lipid-based, polymeric, inorganic, must therefore balance efficiency with safety, integrating physicochemical precision with biological adaptability. Recent advances in ionizable lipid nanoparticles demonstrate how fine-tuning charge, surface chemistry, and degradation kinetics can enhance endosomal escape and target specificity, but reproducibility and large-scale manufacturing continue to limit broader application. Moreover, polymeric and exosome-inspired systems promise modularity and targeted reuse, yet they demand clearer understanding of long-term biocompatibility and regulatory acceptance. The future of nanomaterial-enabled genome engineering depends not only on optimizing delivery vehicles but also on establishing predictive models of nano-bio interactions, harmonizing ethical oversight, and developing standardized evaluation pipelines that link nanoscale design to therapeutic outcomes.",
+      "url": "https://doi.org/10.1186/s12951-025-03895-w",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Jiang M",
+        "Zhang K",
+        "Wang Z",
+        "Gao M",
+        "Su S",
+        "He J",
+        "Xu H",
+        "Bo Z",
+        "Jiang Z",
+        "Zhang C",
+        "Hui JH",
+        "Wei R"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-12-16",
+      "doi": "10.1186/s12951-025-03895-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41402770",
+      "subject_terms": [
+        "Polymeric Nanoparticles",
+        "Lipid Nanoparticles",
+        "Targeted Gene Delivery",
+        "Endosomal Escape",
+        "Regulatory Considerations",
+        "Crispr–cas Delivery",
+        "Genome Editing In Vivo",
+        "Off-target Mitigation",
+        "Animals",
+        "Humans",
+        "Lipids",
+        "Nanostructures",
+        "Nanoparticles",
+        "Genetic Therapy",
+        "CRISPR-Cas Systems",
+        "Gene Editing"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The advances and challenges of mRNA-LNP application in fields of hematology and oncology therapeutics.",
+      "snippet": "The rapidly global deployment of COVID-19 mRNA-LNP vaccines established the clinical feasibility of combining RNA medicine with LNP delivery systems, transforming a long-standing experimental concept into a scalable therapeutic modality, previously considered impossible. Currently, the value of mRNA-LNPs has been expanding from infectious disease vaccines to cancer immunotherapy, personalized neoantigen vaccination, in vivo immune-cell engineering, protein replacement therapy, mRNA-encoded biologics and genome editing, with particular relevance to hematology and oncology. However, in hematolog",
+      "full_text": "The rapidly global deployment of COVID-19 mRNA-LNP vaccines established the clinical feasibility of combining RNA medicine with LNP delivery systems, transforming a long-standing experimental concept into a scalable therapeutic modality, previously considered impossible. Currently, the value of mRNA-LNPs has been expanding from infectious disease vaccines to cancer immunotherapy, personalized neoantigen vaccination, in vivo immune-cell engineering, protein replacement therapy, mRNA-encoded biologics and genome editing, with particular relevance to hematology and oncology. However, in hematologic and oncologic settings, therapeutic success is constrained by biological barriers that less prominent in prophylactic vaccination. Systemically administered LNPs are strongly influenced by hepatic sequestration, protein corona formation and mononuclear-phagocyte clearance; solid tumors additionally present heterogeneous vasculature, variable enhanced permeability and retention, dense extracellular matrix, elevated interstitial pressure and limited intratumoral diffusion. Hematologic applications face a different set of constraints, including access to spleen and bone marrow, selective delivery to T cells, NK cells and hematopoietic stem and progenitor cells (HSPCs), and preservation of the normal marrow niche. In this Review, we therefore discuss the molecular and principles of formulation that underpin mRNA-LNP performance in hematology and oncology, including mRNA engineering, lipid nanoparticle architecture, intracellular trafficking and selective organ targeting(SORT) delivery strategies, oncology applications spanning neoantigen vaccines, tumor-microenvironment reprogramming, mRNA-encoded biologics, gene editing and combination therapy; and hematology applications including in vivo CAR-T, CAR-NK and HSPC engineering. We further consider how inefficient extrahepatic delivery, limited endosomal escape, context-dependent reactogenicity, repeat-dosing constraints and the manufacturing complexity of individualized products continue to limit broader clinical translation. Emerging strategies, including artificial-intelligence-guided RNA and lipid design, self-amplifying RNA, circular RNA and next-generation thermostable formulations, may help address these application limitations in the fields of hematology and oncology.",
+      "url": "https://doi.org/10.1186/s13045-026-01857-9",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wang Y",
+        "Ge Y",
+        "Chen Y",
+        "Yang Y",
+        "Li J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-16",
+      "doi": "10.1186/s13045-026-01857-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42888436",
+      "subject_terms": [
+        "Hematology",
+        "Oncology",
+        "Cancer Immunotherapy",
+        "Targeted Delivery",
+        "Lipid Nanoparticles",
+        "Hspc",
+        "Mrna Therapeutics",
+        "Car-nk",
+        "In Vivo Car-t",
+        "Animals",
+        "Humans",
+        "Neoplasms",
+        "Lipids",
+        "RNA, Messenger",
+        "Cancer Vaccines",
+        "Immunotherapy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Patent Landscape of Lactic Acid Bacteria for Animal Feed and Silage, 2016-2025: Named Taxa, Disclosed Traits and a Thin Silage-Specific Core.",
+      "snippet": "Lactic acid bacteria (LAB) drive silage fermentation, yet the technology space recorded in the patent literature remains unmapped. This review analyses 1585 patent documents on LAB for animal feed and silage, retrieved from INCOPAT for 2016-2025 through IPC classes A23K and C12N and the keywords \"lactic acid bacteria\" and \"silage OR feed OR ensiling\", to characterise which taxa are named and which traits are disclosed. Output averaged 141.8, rising from 97 (2016) to 194 (2022); the 2024-2025 fall reflects publication lag. China accounted for 55.7%, but only 16.0% listed two or more co-applican",
+      "full_text": "Lactic acid bacteria (LAB) drive silage fermentation, yet the technology space recorded in the patent literature remains unmapped. This review analyses 1585 patent documents on LAB for animal feed and silage, retrieved from INCOPAT for 2016-2025 through IPC classes A23K and C12N and the keywords \"lactic acid bacteria\" and \"silage OR feed OR ensiling\", to characterise which taxa are named and which traits are disclosed. Output averaged 141.8, rising from 97 (2016) to 194 (2022); the 2024-2025 fall reflects publication lag. China accounted for 55.7%, but only 16.0% listed two or more co-applicants. Only 139 documents (8.8% of the corpus), even among the 1105 that name silage or feed terms, name silage or ensiling; that record is thin and analysed separately. A total of 1116 documents (70.4%) fell into eight genera, with <i>Lactobacillus</i> sensu lato dominating (<i>n</i> = 689) and <i>Streptococcus</i> (103) and <i>Bifidobacterium</i> (85) following, while only 23 (1.5%) used a genus name introduced by the 2020 reclassification. Technology classes concentrated in A23K (56.8%) and C12N (42.3%). The most cited documents concern strain preservation, phage resistance, and probiotic function rather than silage-specific traits; innovation is broad but skewed towards preservation and delivery, with no filing detected for raw-material adaptation, inter-strain interaction, or biofilm-based colonisation.",
+      "url": "https://doi.org/10.3390/microorganisms14112557",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "He Z",
+        "Wang Z",
+        "Wang J",
+        "Zheng R",
+        "Zeng Y"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-06",
+      "doi": "10.3390/microorganisms14112557",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43092420",
+      "subject_terms": [
+        "Lactic acid bacteria",
+        "Microbial Biotechnology",
+        "Silage Inoculant",
+        "Technology Landscape",
+        "Lactobacillus Sensu Lato",
+        "Patentometric Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advancements in delivery systems for in vivo chimeric antigen receptor T-cell therapy in urological diseases.",
+      "snippet": "Chimeric antigen receptor (CAR) T-cell therapy is a new type of highly precise and targeted immunotherapy for urological diseases. It has demonstrated significant therapeutic potential in chronic and autoimmune kidney diseases such as renal fibrosis and membranous nephropathy. However, owing to its high cost, low efficiency, and serious side effects, such as cytokine storm syndrome, a new generation of drugs has emerged to solve these problems. In vivo CAR T-cell therapy is a treatment method that directly modifies specific cells within the patient's body through various delivery systems. Nonv",
+      "full_text": "Chimeric antigen receptor (CAR) T-cell therapy is a new type of highly precise and targeted immunotherapy for urological diseases. It has demonstrated significant therapeutic potential in chronic and autoimmune kidney diseases such as renal fibrosis and membranous nephropathy. However, owing to its high cost, low efficiency, and serious side effects, such as cytokine storm syndrome, a new generation of drugs has emerged to solve these problems. In vivo CAR T-cell therapy is a treatment method that directly modifies specific cells within the patient's body through various delivery systems. Nonviral vectors (nanoparticles and exosomes) and viral vectors (adeno-associated viruses and lentiviruses) can be engineered to achieve better therapeutic effects. By taking advantage of different delivery systems and minimizing their drawbacks, in vivo CAR T-cell therapy can improve the stability and targeting ability, reduce immunogenicity, and minimize side effects. This review summarizes the mechanisms of action and clinical applications of various delivery systems used in in vivo CAR T-cell therapy, highlighting their potential in the treatment of urological diseases. Through a deeper understanding of the construction and optimization of well-designed platforms, the development of optimal delivery systems has valuable implications for the establishment of new pharmaceuticals for in vivo CAR T-cell therapy in urological diseases.",
+      "url": "https://doi.org/10.1097/cu9.0000000000000349",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Li Y",
+        "Zhang W",
+        "Tang D"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-23",
+      "doi": "10.1097/cu9.0000000000000349",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42368666",
+      "subject_terms": [
+        "Gene therapy",
+        "Immunotherapy",
+        "Delivery systems",
+        "Urological Diseases",
+        "In Vivo Chimeric Antigen Receptor T-cell Therapy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lateral Root Initiation and the Analysis of Gene Function Using Genome Editing with CRISPR in Arabidopsis",
+      "snippet": "Lateral root initiation is a post-embryonic process that requires the specification of a subset of pericycle cells adjacent to the xylem pole in the primary root into lateral root founder cells. The first visible event of lateral root initiation in Arabidopsis is the simultaneous migration of nuclei in neighbouring founder cells. Coinciding cell cycle activation is essential for founder cells in the pericycle to undergo formative divisions, resulting in the development of a lateral root primordium (LRP). The plant signalling molecule, auxin, is a major regulator of lateral root development; th",
+      "full_text": "Lateral root initiation is a post-embryonic process that requires the specification of a subset of pericycle cells adjacent to the xylem pole in the primary root into lateral root founder cells. The first visible event of lateral root initiation in Arabidopsis is the simultaneous migration of nuclei in neighbouring founder cells. Coinciding cell cycle activation is essential for founder cells in the pericycle to undergo formative divisions, resulting in the development of a lateral root primordium (LRP). The plant signalling molecule, auxin, is a major regulator of lateral root development; the understanding of the molecular mechanisms controlling lateral root initiation has progressed tremendously by the use of the Arabidopsis model and a continual improvement of molecular methodologies. Here, we provide an overview of the visible events, cell cycle regulators, and auxin signalling cascades related to the initiation of a new LRP. Furthermore, we highlight the potential of genome editing technology to analyse gene function in lateral root initiation, which provides an excellent model to answer fundamental developmental questions such as coordinated cell division, growth axis establishment as well as the specification of cell fate and cell polarity.",
+      "url": "https://doi.org/10.3390/genes12060884",
+      "_adapter": "crossref",
+      "authors": [
+        "Nick Vangheluwe",
+        "Tom Beeckman"
+      ],
+      "venue": "Genes",
+      "publication_date": "2021",
+      "doi": "10.3390/genes12060884",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CRISPR-Cas9 Genome Editing of Cotton JAZ genes for Helicoverpa zea and H. armigera herbivory resistance",
+      "snippet": "CRISPR-Cas9 Genome Editing of Cotton JAZ genes for Helicoverpa zea and H. armigera herbivory resistance",
+      "full_text": null,
+      "url": "https://doi.org/10.1094/grow-cot-12-25-522",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Grow: Plant Health Exchange",
+      "publication_date": "2025",
+      "doi": "10.1094/grow-cot-12-25-522",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Effective Field Theory for the Three-Body System",
+      "snippet": "We study the scattering of a particle from a bound pair in an effective field theory using a distorted-wave renormalisation group method to find the power-counting for the three-body force terms. We find that three-body terms appear at lower orders than naively expected. They start with a marginal term that varies as a logarithm rather than a power of the energy scales in the problem. The marginal term has important implications for the three-body problem in nuclear physics.",
+      "full_text": "We study the scattering of a particle from a bound pair in an effective field theory using a distorted-wave renormalisation group method to find the power-counting for the three-body force terms. We find that three-body terms appear at lower orders than naively expected. They start with a marginal term that varies as a logarithm rather than a power of the energy scales in the problem. The marginal term has important implications for the three-body problem in nuclear physics.",
+      "url": "https://arxiv.org/abs/nucl-th/0210084v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "T. Barford",
+        "M. C. Birse"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2002-10-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "nucl-th/0210084v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:27:28+0100"
+  "routes_added_at": "2026-12-07T15:27:28+0100",
+  "topic": {
+    "query": "remaining safety problems editing genes inside body using CRISPR addressed",
+    "keyword_query": "remaining safety problems editing genes inside body using CRISPR addressed",
+    "subject": [
+      "editing",
+      "genes",
+      "inside",
+      "body",
+      "using",
+      "CRISPR",
+      "addressed"
+    ],
+    "facet": [
+      "remaining",
+      "safety",
+      "problems"
+    ],
+    "captured_at": "2026-12-08T06:38:16Z"
+  }
 }

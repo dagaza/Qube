@@ -44,6 +44,16 @@
       "europe_pmc": "Efficacy of Velnorastat for migraine prevention",
       "crossref": "Efficacy of Velnorastat for migraine prevention",
       "arxiv": "Efficacy of Velnorastat for migraine prevention"
+    },
+    "topic": {
+      "pubmed": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "cdc": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "clinicaltrials_gov": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "openfda": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "openalex": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "europe_pmc": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "crossref": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+      "arxiv": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications"
     }
   },
   "routes": {
@@ -96,6 +106,31 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -118,6 +153,16 @@
       "europe_pmc": 10382.7,
       "crossref": 9906.0,
       "arxiv": 982.0
+    },
+    "topic": {
+      "pubmed": 931.7,
+      "cdc": 1799.4,
+      "clinicaltrials_gov": 261.2,
+      "openfda": 1062.7,
+      "openalex": 317.3,
+      "europe_pmc": 22757.6,
+      "crossref": 3923.6,
+      "arxiv": 893.3
     }
   },
   "adapters_skipped_no_key": {
@@ -125,6 +170,9 @@
       "nice"
     ],
     "standalone": [
+      "nice"
+    ],
+    "topic": [
       "nice"
     ]
   },
@@ -149,6 +197,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -819,6 +872,12 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -983,6 +1042,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1014,6 +1079,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1042,6 +1113,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -1175,6 +1252,12 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1209,6 +1292,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1234,6 +1323,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
@@ -1732,7 +1827,556 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Atogepant for the preventive treatment of high-frequency episodic migraine: Subgroup analysis from the ADVANCE and ELEVATE trials.",
+      "snippet": "High-frequency episodic migraine (HFEM) represents a clinically important subset of episodic migraine characterized by increased disease burden, greater functional impairment, and elevated risk of migraine chronification. Atogepant is an oral calcitonin gene-related peptide receptor antagonist approved for the preventive treatment of migraine. The objective of this analysis was to evaluate the efficacy and safety of atogepant 60 mg once daily for the preventive treatment of migraine in adults with HFEM, including in those with inadequate responses to ≥2 clasess of conventional oral non-migrain",
+      "full_text": "High-frequency episodic migraine (HFEM) represents a clinically important subset of episodic migraine characterized by increased disease burden, greater functional impairment, and elevated risk of migraine chronification. Atogepant is an oral calcitonin gene-related peptide receptor antagonist approved for the preventive treatment of migraine. The objective of this analysis was to evaluate the efficacy and safety of atogepant 60 mg once daily for the preventive treatment of migraine in adults with HFEM, including in those with inadequate responses to ≥2 clasess of conventional oral non-migraine-specific preventive treatements. This post hoc, exploratory subgroup analysis examined participants from two 12-week, phase 3, randomized, double-blind, placebo-controlled trials (ADVANCE and ELEVATE). Two subgroups were examined: the ADVANCE HFEM subgroup, which included participants from ADVANCE with 8-14 monthly migraine days (MMDs) at baseline, and the HFEM TF2+ subgroup, which comprised of pooled HFEM participants from ADVANCE and ELEVATE who had an inadequate response to ≥2 classes of conventional oral non-migraine-specific preventive migraine treatments. Efficacy outcomes included the change from baseline in mean MMDs, mean monthly acute medication use days, and proportion of participants achieving a ≥50%, ≥75%, or 100% reduction in mean MMDs across the 12-week double-blind treatment period. Functional outcomes included change from baseline in Migraine-Specific Quality of Life Questionnaire version 2.1 Role Function-Restrictive domain score, and Headache Impact Test-6 total score at week 12. Safety was assessed separately for each subgroup. The ADVANCE HFEM subgroup included 203 participants from the modified intent-to-treat population and the pooled HFEM TF2+ subgroup included 269 participants. Atogepant 60 mg once daily was associated with a greater reduction from baseline in mean MMDs compared with placebo in both the ADVANCE HFEM (least squares mean difference [LSMD] = -1.93 [95% confidence interval [CI] = -2.93 to -0.94]; nominal p < 0.001) and the pooled HFEM TF2+ subgroup (LSMD = -2.65 [95% CI = -3.60 to -1.71]; nominal p < 0.001). Reductions in mean monthly acute medication use days were similarly greater with atogepant (ADVANCE HFEM LSMD = -1.76 [95% CI = -2.58 to -0.94]; HFEM TF2+ LSMD = -2.80 [95% CI = -3.61 to -2.00]; both nominal p < 0.001). Improvements in the Migraine-Specific Quality of Life Questionnaire version 2.1 Role Function-Restrictive domain (ADVANCE HFEM LSMD = 9.89 [95% CI = 3.42-16.35]; HFEM TF2+ LSMD = 16.94 [95% CI = 11.93-21.96]) and Headache Impact Test-6 total score (ADVANCE HFEM LSMD = -3.35 [95% CI = -5.46 to -1.23]; HFEM TF2+ LSMD = -5.61 [95% CI = -7.47 to -3.75]) exceeded between-group minimally important differences (all nominal p ≤ 0.003). Safety outcomes were consistent with the full trial populations and the known safety profile of atogepant. In this post hoc subgroup analysis, atogepant 60 mg once daily showed greater improvements in efficacy and functional outcomes compared with placebo for the preventive treatment of HFEM, including in those with an inadequate response to ≥2 classes of conventional oral non-migraine-specific preventive treatments. These findings suggest atogepant represents an effective and well-tolerated option for the preventive treatment of migraine in adults with HFEM, a population at elevated risk for chronification (NCT03777059; NCT04740827). © 2026 AbbVie Inc and The Author(s). Headache: The Journal of Head and Face Pain published by Wiley Periodicals LLC on behalf of American Headache Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43036972/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ashina, Håkan",
+        "Carr, Karen",
+        "Lee, Mi Ji",
+        "Nagy, Krisztian",
+        "Wang, Yen-Feng",
+        "Liu, Yingyi",
+        "Gandhi, Pranav",
+        "Maassen van den Brink, Antoinette"
+      ],
+      "venue": "Headache",
+      "publication_date": "2026-Nov",
+      "doi": "10.1111/head.70251",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43036972",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A global real-world assessment of the impact on health-related quality of life and work productivity of migraine in patients with insufficient versus good response to triptan medication.",
+      "snippet": "Migraine is a chronic, disabling neurological disease characterized by moderate-to-severe headache pain with other symptoms, including nausea, vomiting, and photophobia. Triptans, while generally effective, are insufficiently efficacious in 30-40% of patients and poorly tolerated by or contraindicated in others. We assessed the impact of insufficient response to triptans on health-related quality of life (HRQoL) and work productivity in patients currently receiving any prescribed triptan formulation as their only acute migraine medication. Data were from the 2017 Adelphi Migraine Disease Speci",
+      "full_text": "Migraine is a chronic, disabling neurological disease characterized by moderate-to-severe headache pain with other symptoms, including nausea, vomiting, and photophobia. Triptans, while generally effective, are insufficiently efficacious in 30-40% of patients and poorly tolerated by or contraindicated in others. We assessed the impact of insufficient response to triptans on health-related quality of life (HRQoL) and work productivity in patients currently receiving any prescribed triptan formulation as their only acute migraine medication. Data were from the 2017 Adelphi Migraine Disease Specific Programme, a cross-sectional survey of primary care physicians, neurologists, and headache specialists and their consulting patients with migraine in the USA, France, Germany, Italy, Spain, and UK. Triptan insufficient responders (TIRs) achieved freedom from headache pain within 2 h of acute treatment in ≤3/5 migraine attacks; triptan responders (TRs) achieved pain freedom within 2 h in ≥4/5 attacks. Multivariable general linear model examined differences between TIRs and TRs in HRQoL and work productivity. Logistic regression identified factors associated with insufficient response to triptans. The study included 1413 triptan-treated patients (TIRs: n = 483, 34.2%; TRs: n = 930, 65.8%). TIRs were more likely to be female (76% vs. 70% for TIRs vs TRs, respectively; p = 0.011), older (mean age 42.6 vs. 40.5 years; p = 0.003), and had more headache days/month (7.0 vs. 4.4; p < 0.001). TIRs had significantly more disability, with higher Migraine Disability Scores (MIDAS; 13.2 vs. 7.7; p < 0.001), lower Migraine-specific Quality of Life scores, indicating greater impact (Role Function Restrictive: 62.4 vs. 74.5; Role Function Preventive: 70.0 vs. 82.2; Emotional Function: 67.7 vs. 82.1; all p < 0.001), and lower EQ5D utility scores (0.84 vs. 0.91; p = 0.001). Work productivity and activity were impaired (absenteeism, 8.6% vs. 5.1% for TIRs vs. TRs; presenteeism, 34.3% vs. 21.0%; work impairment, 37.1% vs. 23.3%; overall activity impairment, 39.8% vs. 25.3%; all p < 0.05). HRQoL and work productivity were significantly impacted in TIRs versus TRs in this real-world analysis of patients with migraine acutely treated with triptans, highlighting the need for more effective treatments for patients with an insufficient triptan response. Further research is needed to establish causal relationships between insufficient response and these outcomes.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32349662/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Lombard, Louise",
+        "Farrar, Mallory",
+        "Ye, Wenyu",
+        "Kim, Yongin",
+        "Cotton, Sarah",
+        "Buchanan, Andrew S",
+        "Jackson, James",
+        "Joshi, Shivang"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2020-Apr",
+      "doi": "10.1186/s10194-020-01110-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "32349662",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article",
+        "Pragmatic Clinical Trial"
+      ],
+      "mesh_terms": [
+        "Adult",
+        "Cohort Studies",
+        "Cross-Sectional Studies",
+        "Female",
+        "Global Health",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Migraine Disorders",
+        "Physicians",
+        "Quality of Life",
+        "Serotonin 5-HT1 Receptor Agonists",
+        "Treatment Outcome",
+        "Tryptamines",
+        "Work Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States",
+      "snippet": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States\n\n- Archived data are here:  https://data.cdc.gov/resource/uxgd-cqqc\n\n- CDC is exploring use of data obtained from IQVIA§ (https://www.iqvia.com/) as a source of information on vaccinations administered in retail pharmacies (include chain, mass merchandise, food stores, and independent pharmacies) and physician medical offices.  \n \n- These projected pharmacy estimates include flu vaccinations that were billed for (i.e. claims) or paid by",
+      "full_text": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States\n\n- Archived data are here:  https://data.cdc.gov/resource/uxgd-cqqc\n\n- CDC is exploring use of data obtained from IQVIA§ (https://www.iqvia.com/) as a source of information on vaccinations administered in retail pharmacies (include chain, mass merchandise, food stores, and independent pharmacies) and physician medical offices.  \n \n- These projected pharmacy estimates include flu vaccinations that were billed for (i.e. claims) or paid by cash. Medical office projected estimates are claims-based only. \n \n- The sampled pharmacies and physician medical offices and the captured volume of transactions represent approximately 92% and 82% of influenza vaccines administered nationally, respectively. \n \n- Vaccinations administered in other settings such as workplaces and community settings are not included in these data. \n \n\n*National estimates for pharmacies and medical offices include vaccinations administered in 50 states and DC. National estimates for medical office vaccinations do not include doses where geographic information (i.e. which state the dose was administered in) was missing. Pharmacy data are through Friday of each week and medical office data are through Saturday of each week. Week ending dates for prior seasons are aligned with the current season’s week ending dates. \n\n§ 1) King, L. M., Bartoces, M., Fleming-Dutra, K. E., et. al, L. A. (2020). Changes in US outpatient antibiotic prescriptions from 2011–2016external icon. Clinical Infectious Diseases, 70(3), 370-377. 2) McLaughlin, J. M., Swerdlow, D. L., Khan, F., et. Al (2019). Disparities in uptake of 13-valent pneumococcal conjugate vaccine among older adults in the United Statesexternal icon. Human vaccines & immunotherapeutics, 15(4), 841-849.",
+      "url": "https://data.cdc.gov/d/83ng-twza",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-09",
+      "document_type": "government_publication",
+      "dataset_id": "83ng-twza",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Benefits and side effects of blood pressure lowering treatment: what was wrong with doxazosin in the ALLHAT?",
+      "snippet": "The lowering of high blood pressure is supposed to protect target organs from hypertensive damage. The Antihypertensive and Lipid Lowering Treatment to Prevent Heart Attack Trial was designed to compare the cardioprotective properties of three antihypertensives from different classes (lisinopril, amlodipine and doxazosin) with chlorthalidone. Despite effective blood pressure lowering and a favorable metabolic profile, the doxazosin arm of the trial had a significantly higher relative risk of cardiovascular disease and heart failure compared with the chlorthalidone arm. This article speculates ",
+      "full_text": "The lowering of high blood pressure is supposed to protect target organs from hypertensive damage. The Antihypertensive and Lipid Lowering Treatment to Prevent Heart Attack Trial was designed to compare the cardioprotective properties of three antihypertensives from different classes (lisinopril, amlodipine and doxazosin) with chlorthalidone. Despite effective blood pressure lowering and a favorable metabolic profile, the doxazosin arm of the trial had a significantly higher relative risk of cardiovascular disease and heart failure compared with the chlorthalidone arm. This article speculates on possible causes for this unexpected result and suggests that the culprit may be accentuation of the vascular effects of vasopressin, which are maximized under α-adrenergic blockade. These findings may have implications for the large number of older men who receive monotherapy with α-blockers for treatment of prostatic symptoms.",
+      "url": "https://data.cdc.gov/d/882z-r976",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "882z-r976",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States",
+      "snippet": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States\n\n- Archived data are here:  https://data.cdc.gov/resource/uxgd-cqqc\n\n- CDC is exploring use of data obtained from IQVIA§ (https://www.iqvia.com/) as a source of information on vaccinations administered in retail pharmacies (include chain, mass merchandise, food stores, and independent pharmacies) and physician medical offices.  \n \n- These projected pharmacy estimates include flu vaccinations that were billed for (i.e. claims) or paid by",
+      "full_text": "Weekly Cumulative Estimated Number of Influenza Vaccinations Administered in Pharmacies and Physician Medical Offices, Adults 18 years and older, United States\n\n- Archived data are here:  https://data.cdc.gov/resource/uxgd-cqqc\n\n- CDC is exploring use of data obtained from IQVIA§ (https://www.iqvia.com/) as a source of information on vaccinations administered in retail pharmacies (include chain, mass merchandise, food stores, and independent pharmacies) and physician medical offices.  \n \n- These projected pharmacy estimates include flu vaccinations that were billed for (i.e. claims) or paid by cash. Medical office projected estimates are claims-based only. \n \n- The sampled pharmacies and physician medical offices and the captured volume of transactions represent approximately 92% and 82% of influenza vaccines administered nationally, respectively. \n \n- Vaccinations administered in other settings such as workplaces and community settings are not included in these data. \n \n\n*National estimates for pharmacies and medical offices include vaccinations administered in 50 states and DC. National estimates for medical office vaccinations do not include doses where geographic information (i.e. which state the dose was administered in) was missing. Pharmacy data are through Friday of each week and medical office data are through Saturday of each week. Week ending dates for prior seasons are aligned with the current season’s week ending dates. \n\n§ 1) King, L. M., Bartoces, M., Fleming-Dutra, K. E., et. al, L. A. (2020). Changes in US outpatient antibiotic prescriptions from 2011–2016external icon. Clinical Infectious Diseases, 70(3), 370-377. 2) McLaughlin, J. M., Swerdlow, D. L., Khan, F., et. Al (2019). Disparities in uptake of 13-valent pneumococcal conjugate vaccine among older adults in the United Statesexternal icon. Human vaccines & immunotherapeutics, 15(4), 841-849.",
+      "url": "https://data.cdc.gov/d/mfrt-788y",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "mfrt-788y",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is there a clinically significant gender bias in post-myocardial infarction pharmacological management in the older (>60) population of a primary care practice?",
+      "snippet": "Background\n          Differences in the management of coronary artery disease between men and women have been reported in the literature. There are few studies of potential inequalities of treatment that arise from a primary care context. This study investigated the existence of such inequalities in the medical management of post myocardial infarction in older patients.\n        \n        \n          Methods\n          A comprehensive chart audit was conducted of 142 men and 81 women in an academic primary care practice. Variables were extracted on demographic variables, cardiovascular risk factor",
+      "full_text": "Background\n          Differences in the management of coronary artery disease between men and women have been reported in the literature. There are few studies of potential inequalities of treatment that arise from a primary care context. This study investigated the existence of such inequalities in the medical management of post myocardial infarction in older patients.\n        \n        \n          Methods\n          A comprehensive chart audit was conducted of 142 men and 81 women in an academic primary care practice. Variables were extracted on demographic variables, cardiovascular risk factors, medical and non-medical management of myocardial infarction.\n        \n        \n          Results\n          Women were older than men. The groups were comparable in terms of cardiac risk factors. A statistically significant difference (14.6%: 95% CI 0.048–28.7 p = 0.047) was found between men and women for the prescription of lipid lowering medications. 25.3% (p = 0.0005, CI 11.45, 39.65) more men than women had undergone angiography, and 14.4 % (p = 0.029, CI 2.2, 26.6) more men than women had undergone coronary artery bypass graft surgery.\n        \n        \n          Conclusion\n          Women are less likely than men to receive lipid-lowering medication which may indicate less aggressive secondary prevention in the primary care setting.",
+      "url": "https://data.cdc.gov/d/gkjz-jj4z",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "gkjz-jj4z",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Cumulative Estimated Number of COVID-19 Vaccinations Administered in Retail Pharmacies and Physician Medical Offices, Adults 18 years and older, by Season and Age Group, United States",
+      "snippet": "•Weekly Cumulative Estimated Number of COVID-19 Vaccinations Administered in Retail Pharmacies and Physician Medical Offices, Adults 18 Years and Older, United States  \n\n•The projected pharmacy estimates are based on  IQVIA†,‡ Longitudinal Prescription Claims (LRx) (https://www.iqvia.com/insights/the-iqvia-institute/available-iqvia-data) and vaccinations administered in retail pharmacies (including chain, mass merchandise, food stores, and independent pharmacies). § The projected physicians’ medical offices estimates are based on IQVIA’s Medical Claims (Dx) (https://www.iqvia.com/insights/the-",
+      "full_text": "•Weekly Cumulative Estimated Number of COVID-19 Vaccinations Administered in Retail Pharmacies and Physician Medical Offices, Adults 18 Years and Older, United States  \n\n•The projected pharmacy estimates are based on  IQVIA†,‡ Longitudinal Prescription Claims (LRx) (https://www.iqvia.com/insights/the-iqvia-institute/available-iqvia-data) and vaccinations administered in retail pharmacies (including chain, mass merchandise, food stores, and independent pharmacies). § The projected physicians’ medical offices estimates are based on IQVIA’s Medical Claims (Dx) (https://www.iqvia.com/insights/the-iqvia-institute/available-iqvia-data). ±   \n\n•Vaccinations administered in workplaces, community locations, long-term care settings, and other medical settings such as public health clinics are not represented in these data. \n\n• Weekly comparisons to previous seasons should take into account differences between seasons in vaccine availability dates. 2023–24 COVID-19 vaccines were first available mid-September 2023, and 2024–25 and 2025–26 COVID-19 vaccines were first available at the end of August 2024 and 2025, respectively. ^",
+      "url": "https://data.cdc.gov/d/7hjk-da4j",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "7hjk-da4j",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Initial injury-related visits to hospital emergency departments, by sex, age, and intent and mechanism of injury: United States",
+      "snippet": "<strong>On December 20 2021, all estimates and standard errors for 2017–2018 were revised in this table to correct programming errors.</strong>\n\nData on initial injury-related visits to hospital emergency departments, by sex, age, and intent and mechanism of injury. Please refer to the PDF or Excel version of this table in the HUS 2019 Data Finder (https://www.cdc.gov/nchs/hus/contents2019.htm) for critical information about measures, definitions, and changes over time. Due to a change in national medical data coding standards in 2015, from the International Classification of Diseases, 9th Rev",
+      "full_text": "<strong>On December 20 2021, all estimates and standard errors for 2017–2018 were revised in this table to correct programming errors.</strong>\n\nData on initial injury-related visits to hospital emergency departments, by sex, age, and intent and mechanism of injury. Please refer to the PDF or Excel version of this table in the HUS 2019 Data Finder (https://www.cdc.gov/nchs/hus/contents2019.htm) for critical information about measures, definitions, and changes over time. Due to a change in national medical data coding standards in 2015, from the International Classification of Diseases, 9th Revision, Clinical Modification (ICD-9-CM) to the ICD-10-CM, the definition for injuries and injury subcategories changed for the 2017 reporting period and beyond. Results from 2017 and subsequent years should not be compared with previous reporting periods. Any observed changes in trends across this transition period should not be considered. Data for 2016 are not included. Additional information regarding injury definitions and categorization of injuries by mechanism and intent of injury is available at: https://www.cdc.gov/nchs/injury/injury_tools.htm. Note that the data file available here has more recent years of data than what is shown in the PDF or Excel version.\n\nSOURCE: NCHS, National Hospital Ambulatory Medical Care Survey. For more information on the National Hospital Ambulatory Medical Care Survey, see the corresponding Appendix entry at https://www.cdc.gov/nchs/data/hus/hus17_appendix.pdf.",
+      "url": "https://data.cdc.gov/d/b8hp-pcmk",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-23",
+      "document_type": "government_publication",
+      "dataset_id": "b8hp-pcmk",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weekly Cumulative Estimated Number of RSV Vaccinations Administered in Retail Pharmacies and Physicians' Medical Offices, Adults 50 to 74 Years and 75 years and older, United States",
+      "snippet": "• Weekly Cumulative Estimated Number of RSV Vaccinations Administered in Retail Pharmacies and Physicians’ Medical Offices, Adults 50–74 Years and 75 Years and Older, United States \n\n• In June 2023, the Advisory Committee on Immunization Practices (ACIP) voted to recommend that adults aged ≥60 years may receive a single dose of an RSV vaccine, using shared clinical decision-making. In June 2024, the ACIP voted to recommend a single dose of RSV vaccine for all adults 75 years and older and adults 60–74 years who are at increased risk for severe RSV disease.† On June 26, 2024, CDC adopted these ",
+      "full_text": "• Weekly Cumulative Estimated Number of RSV Vaccinations Administered in Retail Pharmacies and Physicians’ Medical Offices, Adults 50–74 Years and 75 Years and Older, United States \n\n• In June 2023, the Advisory Committee on Immunization Practices (ACIP) voted to recommend that adults aged ≥60 years may receive a single dose of an RSV vaccine, using shared clinical decision-making. In June 2024, the ACIP voted to recommend a single dose of RSV vaccine for all adults 75 years and older and adults 60–74 years who are at increased risk for severe RSV disease.† On June 26, 2024, CDC adopted these recommendations. In April 2025, ACIP recommended that adults 50–59 years who are at increased risk for severe RSV disease were added to the previous recommendation. This recommendation was adopted by the HHS Secretary on June 25, 2025.  The data below capture the number of RSV doses administered to adults 50 years and older.† \n\n• The projected pharmacy estimates are based on IQVIA‡,§ Longitudinal Prescription Claims (LRx) (https://www.iqvia.com/insights/the-iqvia-institute/available-iqvia-data) and vaccinations administered in retail pharmacies (including chain, mass merchandise, food stores, and independent pharmacies). ± The projected physicians’ medical offices estimates are based on IQVIA’s Medical Claims (Dx) (https://www.iqvia.com/insights/the-iqvia-institute/available-iqvia-data).^  \n\n• Vaccinations administered in workplaces, community locations, long-term care settings, and other medical settings such as public health clinics are not represented in these data.",
+      "url": "https://data.cdc.gov/d/xd24-wd8y",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-11",
+      "document_type": "government_publication",
+      "dataset_id": "xd24-wd8y",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Weight change associated with the use of migraine-preventive medications",
+      "snippet": "Weight change associated with the use of migraine-preventive medications",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.clinthera.2008.06.005",
+      "_adapter": "crossref",
+      "authors": [
+        "Frederick R. Taylor"
+      ],
+      "venue": "Clinical Therapeutics",
+      "publication_date": "2008",
+      "doi": "10.1016/j.clinthera.2008.06.005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Headache: Experience with Large Multicenter Trials in the Treatment of Migraine Attacks",
+      "snippet": "Headache: Experience with Large Multicenter Trials in the Treatment of Migraine Attacks",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4471-3787-0_24",
+      "_adapter": "crossref",
+      "authors": [
+        "P. Tfelt-Hansen",
+        "K. Seidelin"
+      ],
+      "venue": "Clinical Trials in Neurology",
+      "publication_date": "2001",
+      "doi": "10.1007/978-1-4471-3787-0_24",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Preventive Medication",
+      "snippet": "Migraine Preventive Medication",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4684-0195-0_3",
+      "_adapter": "crossref",
+      "authors": [
+        "Lawrence D. Robbins"
+      ],
+      "venue": "Management of Headache and Headache Medications",
+      "publication_date": "1994",
+      "doi": "10.1007/978-1-4684-0195-0_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraine Preventive Medication",
+      "snippet": "Migraine Preventive Medication",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4612-2124-1_3",
+      "_adapter": "crossref",
+      "authors": [
+        "Lawrence D. Robbins"
+      ],
+      "venue": "Management of Headache and Headache Medications",
+      "publication_date": "2000",
+      "doi": "10.1007/978-1-4612-2124-1_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New Generation Gepants: Migraine Acute and Preventive Medications",
+      "snippet": "Migraine is a debilitating disease whose clinical and social impact is out of debate. Tolerability issues, interactions, contraindications, and inefficacy of the available medications make new options necessary. The calcitonin-gene-related peptide (CGRP) pathway has shown its importance in migraine pathophysiology and specific medications targeting this have become available. The first-generation CGRP receptor antagonists or gepants, have undergone clinical trials but their development was stopped because of hepatotoxicity. The new generation of gepants, however, are efficacious, safe, and wel",
+      "full_text": "Migraine is a debilitating disease whose clinical and social impact is out of debate. Tolerability issues, interactions, contraindications, and inefficacy of the available medications make new options necessary. The calcitonin-gene-related peptide (CGRP) pathway has shown its importance in migraine pathophysiology and specific medications targeting this have become available. The first-generation CGRP receptor antagonists or gepants, have undergone clinical trials but their development was stopped because of hepatotoxicity. The new generation of gepants, however, are efficacious, safe, and well tolerated as per recent clinical trials. This led to the FDA-approval of rimegepant, ubrogepant, and atogepant. The clinical trials of the available gepants and some of the newer CGRP-antagonists are reviewed in this article.",
+      "url": "https://doi.org/10.3390/jcm11061656",
+      "_adapter": "crossref",
+      "authors": [
+        "David Moreno-Ajona",
+        "María Dolores Villar-Martínez",
+        "Peter J. Goadsby"
+      ],
+      "venue": "Journal of Clinical Medicine",
+      "publication_date": "2022",
+      "doi": "10.3390/jcm11061656",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and Safety of Fremanezumab in the Preventive Treatment of Migraine: A Systematic Review of Randomized Clinical Trials",
+      "snippet": "Context: Migraine is a highly prevalent and disabling neurological condition, affecting approximately one billion people worldwide. It is the second most common type of primary headache. Among the existing therapeutic options, many demonstrate limited efficacy and significant side effects. Fremanezumab, a monoclonal antibody that selectively blocks CGRP, has been studied as a promising alternative for migraine prevention, as it acts directly on the pathophysiological mechanisms of the disease. Objective: This systematic review aims to gather and analyze the results of randomized clinical trial",
+      "full_text": "Context: Migraine is a highly prevalent and disabling neurological condition, affecting approximately one billion people worldwide. It is the second most common type of primary headache. Among the existing therapeutic options, many demonstrate limited efficacy and significant side effects. Fremanezumab, a monoclonal antibody that selectively blocks CGRP, has been studied as a promising alternative for migraine prevention, as it acts directly on the pathophysiological mechanisms of the disease. Objective: This systematic review aims to gather and analyze the results of randomized clinical trials evaluating the efficacy and safety of fremanezumab as a prophylactic strategy for migraine in adults. Methods: Searches were conducted in the PubMed, Cochrane CENTRAL, and LILACS databases, covering publications from 2015 to 2025 in English, Portuguese, or Spanish. After independent and double-blinded screening of 511 records, 3 randomized clinical trials were included. Results: In all analyzed studies, fremanezumab demonstrated superiority over placebo, with reductions ranging from 3.7 to 4.6 headache days per month and higher response rates (≥ 50% reduction), observed in up to 41% of treated patients. The most common adverse events were injection site reactions and nasopharyngitis, which were generally mild. The included studies showed good methodological quality and demonstrated benefits of fremanezumab in both treatment-responsive and treatment-refractory patients. Conclusion: Fremanezumab appears to be an effective and safe option for the prophylaxis of episodic and chronic migraine. Nonetheless, longer-duration studies with more diverse populations and economic evaluations are needed to support its widespread, evidence-based adoption in clinical practice.",
+      "url": "https://doi.org/10.46979/rbn.v61i4.69673",
+      "_adapter": "crossref",
+      "authors": [
+        "Leticia Gomes Fonseca",
+        "Nathália Carvalho Figuerêdo",
+        "Norma Rafaella Uchôa Espíndola",
+        "Larissa Cahú Da Silva Falcão",
+        "Wagner Gonçalves Horta"
+      ],
+      "venue": "Revista Brasileira de Neurologia",
+      "publication_date": "2026",
+      "doi": "10.46979/rbn.v61i4.69673",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sizing of the Migraine Population Treated with Preventive Medications for Migraine",
+      "snippet": "Sizing of the Migraine Population Treated with Preventive Medications for Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jval.2018.04.1387",
+      "_adapter": "crossref",
+      "authors": [
+        "ER Burrell",
+        "KE Mues",
+        "F Xue",
+        "DC Buse",
+        "RB Lipton",
+        "VM Chia"
+      ],
+      "venue": "Value in Health",
+      "publication_date": "2018",
+      "doi": "10.1016/j.jval.2018.04.1387",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lightweight Transformers for Clinical Natural Language Processing",
+      "snippet": "Specialised pre-trained language models are becoming more frequent in NLP since they can potentially outperform models trained on generic texts. BioBERT and BioClinicalBERT are two examples of such models that have shown promise in medical NLP tasks. Many of these models are overparametrised and resource-intensive, but thanks to techniques like Knowledge Distillation (KD), it is possible to create smaller versions that perform almost as well as their larger counterparts. In this work, we specifically focus on development of compact language models for processing clinical texts (i.e. progress n",
+      "full_text": "Specialised pre-trained language models are becoming more frequent in NLP since they can potentially outperform models trained on generic texts. BioBERT and BioClinicalBERT are two examples of such models that have shown promise in medical NLP tasks. Many of these models are overparametrised and resource-intensive, but thanks to techniques like Knowledge Distillation (KD), it is possible to create smaller versions that perform almost as well as their larger counterparts. In this work, we specifically focus on development of compact language models for processing clinical texts (i.e. progress notes, discharge summaries etc). We developed a number of efficient lightweight clinical transformers using knowledge distillation and continual learning, with the number of parameters ranging from 15 million to 65 million. These models performed comparably to larger models such as BioBERT and ClinicalBioBERT and significantly outperformed other compact models trained on general or biomedical data. Our extensive evaluation was done across several standard datasets and covered a wide range of clinical text-mining tasks, including Natural Language Inference, Relation Extraction, Named Entity Recognition, and Sequence Classification. To our knowledge, this is the first comprehensive study specifically focused on creating efficient and compact transformers for clinical NLP tasks. The models and code used in this study can be found on our Huggingface profile at https://huggingface.co/nlpie and Github page at https://github.com/nlpie-research/Lightweight-Clinical-Transformers, respectively, promoting reproducibility of our results.",
+      "url": "https://arxiv.org/abs/2302.04725v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Omid Rohanian",
+        "Mohammadmahdi Nouriborji",
+        "Hannah Jauncey",
+        "Samaneh Kouchaki",
+        "ISARIC Clinical Characterisation Group",
+        "Lei Clifton",
+        "Laura Merson",
+        "David A. Clifton"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-02-09",
+      "doi": "10.1017/S1351324923000542",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2302.04725v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring Text Specific and Blackbox Fairness Algorithms in Multimodal Clinical NLP",
+      "snippet": "Clinical machine learning is increasingly multimodal, collected in both structured tabular formats and unstructured forms such as freetext. We propose a novel task of exploring fairness on a multimodal clinical dataset, adopting equalized odds for the downstream medical prediction tasks. To this end, we investigate a modality-agnostic fairness algorithm - equalized odds post processing - and compare it to a text-specific fairness algorithm: debiased clinical word embeddings. Despite the fact that debiased word embeddings do not explicitly address equalized odds of protected groups, we show tha",
+      "full_text": "Clinical machine learning is increasingly multimodal, collected in both structured tabular formats and unstructured forms such as freetext. We propose a novel task of exploring fairness on a multimodal clinical dataset, adopting equalized odds for the downstream medical prediction tasks. To this end, we investigate a modality-agnostic fairness algorithm - equalized odds post processing - and compare it to a text-specific fairness algorithm: debiased clinical word embeddings. Despite the fact that debiased word embeddings do not explicitly address equalized odds of protected groups, we show that a text-specific approach to fairness may simultaneously achieve a good balance of performance and classical notions of fairness. We hope that our paper inspires future contributions at the critical intersection of clinical NLP and fairness. The full source code is available here: https://github.com/johntiger1/multimodal_fairness",
+      "url": "https://arxiv.org/abs/2011.09625v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "John Chen",
+        "Ian Berlot-Attwell",
+        "Safwan Hossain",
+        "Xindi Wang",
+        "Frank Rudzicz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.09625v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:26:52+0100"
+  "routes_added_at": "2026-12-07T15:26:52+0100",
+  "topic": {
+    "query": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+    "keyword_query": "clinical trials Velnorastat works preventing migraine attacks compared older preventive medications",
+    "subject": [
+      "clinical",
+      "trials",
+      "Velnorastat",
+      "works",
+      "preventing",
+      "migraine",
+      "attacks",
+      "compared",
+      "older",
+      "preventive",
+      "medications"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:43:29Z"
+  }
 }

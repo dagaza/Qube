@@ -44,6 +44,16 @@
       "uniprot": "How Ophiocordyceps fungi manipulate ant behaviour",
       "europe_pmc": "How Ophiocordyceps fungi manipulate ant behaviour",
       "biorxiv": "How Ophiocordyceps fungi manipulate ant behaviour"
+    },
+    "topic": {
+      "openalex": "fungus ants climb plants kills control behaviour",
+      "crossref": "fungus ants climb plants kills control behaviour",
+      "arxiv": "fungus ants climb plants kills control behaviour",
+      "pubmed": "fungus ants climb plants kills control behaviour",
+      "biorxiv": "fungus ants climb plants kills control behaviour",
+      "uniprot": "fungus ants climb plants kills control behaviour",
+      "pdb": "fungus ants climb plants kills control behaviour",
+      "europe_pmc": "fungus ants climb plants kills control behaviour"
     }
   },
   "routes": {
@@ -86,6 +96,26 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "biorxiv",
+        "uniprot",
+        "pdb",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -108,6 +138,16 @@
       "uniprot": 216.1,
       "pdb": 364.6,
       "europe_pmc": 8440.8
+    },
+    "topic": {
+      "openalex": 970.6,
+      "crossref": 2787.0,
+      "arxiv": 1059.9,
+      "pubmed": 339.8,
+      "biorxiv": 16351.5,
+      "uniprot": 317.5,
+      "pdb": 362.4,
+      "europe_pmc": 34858.1
     }
   },
   "gold_route_discipline": "biology",
@@ -146,6 +186,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -471,6 +516,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -501,6 +551,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -566,6 +621,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -602,6 +662,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -629,6 +694,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -656,6 +726,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -716,6 +791,12 @@
           "adapter": "europe_pmc",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -742,6 +823,12 @@
           "adapter": "europe_pmc",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -767,6 +854,12 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -1899,6 +1992,11 @@
           "adapter": "europe_pmc",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -2077,7 +2175,633 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Forage collection, substrate preparation, and diet composition in fungus‐growing ants",
+      "snippet": "1. Variation and control of nutritional input is an important selective force in the evolution of mutualistic interactions and may significantly affect coevolutionary modifications in partner species. 2. The attine fungus‐growing ants are a tribe of more than 230 described species (12 genera) that use a variety of different substrates to manure the symbiotic fungus they cultivate inside the nest. Common ‘wisdom’ is that the conspicuous leaf‐cutting ants primarily use freshly cut plant material, whereas most of the other attine species use dry and partly degraded plant material such as leaf lit",
+      "full_text": "1. Variation and control of nutritional input is an important selective force in the evolution of mutualistic interactions and may significantly affect coevolutionary modifications in partner species. 2. The attine fungus‐growing ants are a tribe of more than 230 described species (12 genera) that use a variety of different substrates to manure the symbiotic fungus they cultivate inside the nest. Common ‘wisdom’ is that the conspicuous leaf‐cutting ants primarily use freshly cut plant material, whereas most of the other attine species use dry and partly degraded plant material such as leaf litter and caterpillar frass, but systematic comparative studies of actual resource acquisition across the attine ants have not been done. 3. Here we review 179 literature records of diet composition across the extant genera of fungus‐growing ants. The records confirm the dependence of leaf‐cutting ants on fresh vegetation but find that flowers, dry plant debris, seeds (husks), and insect frass are used by all genera, whereas other substrates such as nectar and insect carcasses are only used by some. 4. Diet composition was significantly correlated with ant substrate preparation behaviours before adding forage to the fungus garden, indicating that diet composition and farming practices have co‐evolved. Neither diet nor preparation behaviours changed when a clade within the paleoattine genus Apterostigma shifted from rearing leucocoprinous fungi to cultivating pterulaceous fungi, but the evolutionary derived transition to yeast growing in the Cyphomyrmex rimosus group, which relies almost exclusively on nectar and insect frass, was associated with specific changes in diet composition. 5. The co‐evolutionary transitions in diet composition across the genera of attine ants indicate that fungus‐farming insect societies have the possibility to obtain more optimal fungal crops via artificial selection, analogous to documented practice in human subsistence farming.",
+      "url": "https://openalex.org/W1968967469",
+      "_adapter": "openalex",
+      "authors": [
+        "Henrik H. De Fine Licht",
+        "Jacobus J. Boomsma"
+      ],
+      "venue": "Ecological Entomology",
+      "publication_date": "2010",
+      "doi": "10.1111/j.1365-2311.2010.01193.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "attine ants",
+        "fungus-growing ants",
+        "leaf-cutting ants",
+        "diet composition",
+        "forage harvesting",
+        "substrate preparation",
+        "ant-fungus mutualism",
+        "coevolution",
+        "Apterostigma",
+        "nectar",
+        "insect frass",
+        "selective breeding",
+        "ant farming",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Animal Behavior and Reproduction"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Diversity and evolution of reproductive systems in Mycocepurus fungus-growing ants",
+      "snippet": "The general prevalence of sexual reproduction over asexual reproduction among metazoans testifies to the evolutionary, long-term benefits of genetic recombination. Despite the benefits of genetic recombination under sexual reproduction, asexual organisms sporadically occur throughout the tree of life, and a few asexual lineages persisted over significant evolutionary time without apparent recombination. The study of asexual organisms therefore may provide clues to answer why almost all eukaryotes reproduce via meiosis and syngamy and why asexual eukaryotes are almost always evolutionarily shor",
+      "full_text": "The general prevalence of sexual reproduction over asexual reproduction among metazoans testifies to the evolutionary, long-term benefits of genetic recombination. Despite the benefits of genetic recombination under sexual reproduction, asexual organisms sporadically occur throughout the tree of life, and a few asexual lineages persisted over significant evolutionary time without apparent recombination. The study of asexual organisms therefore may provide clues to answer why almost all eukaryotes reproduce via meiosis and syngamy and why asexual eukaryotes are almost always evolutionarily short-lived. Towards understanding the evolution of asexual lineages in the Hymenoptera, I first review the diversity of reproductive systems in the Hymenoptera, introduce the study organism, the fungus-gardening ant Mycocepurus smithii, and discuss my research objectives. Second, I integrate information from reproductive physiology, reproductive morphology, natural history and behavior, to document that that queens of M. smithii are capable of thelytokous parthenogenesis, workers are sterile, and males are absent from the surveyed population. These results suggest that M. smithii might be obligately asexual. To place the origin and maintenance of asexual reproduction in M. smithii in an evolutionary context, I use molecular phylogenetic and population-genetic methods to (i) test if M. smithii reproduces asexually throughout its distribution range; (ii) infer if asexuality evolved once or multiple times; (iii) date the origin of asexual reproduction in M. smithii; and (iv) elucidate the cytogenetic mechanism of thelytokous parthenogenesis. During field collecting for these studies throughout the Neotropics, I discovered a new species of obligate social parasite in the genus Mycocepurus. Social parasites are of great interest to evolutionary biology in order to elucidate mechanisms demonstrating how parasites gained reproductive isolation from their host species in sympatry. I describe this new parasite species, characterize its morphological and behavioral adaptations to the parasitic lifestyle, and discuss the parasite’s life history evolution in the context of social parasitism in fungus-growing ants. The dissertation research integrates population-genetic, phylogenetic, physiological and morphological approaches to advance our understanding of the evolution of reproductive systems and diversity of life-history traits in animals.",
+      "url": "https://openalex.org/W1897972674",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Rabeling"
+      ],
+      "venue": "Texas ScholarWorks (Texas Digital Library)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "fungus-growing ants",
+        "asexual reproduction",
+        "thelytokous parthenogenesis",
+        "social parasitism",
+        "Hymenoptera",
+        "cytogenetics",
+        "life history evolution",
+        "reproductive isolation",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Animal Behavior and Reproduction"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Plant ecology of ant-hills in grassland",
+      "snippet": "Mounds built in pastures by the subterranean ant Lasius flavus often have a vegetation which differs markedly from their surroundings. I set out to compare the relative abundances of plant species on and off ant-hills in some grasslands in southern Britain, and to define those characteristics of species which mainly determine their success or failure on the mounds. Large ant-hills and the surrounding grassland ware sampled in detail at five acid grassland sites in the Gower peninsula, Glamorgan, and thirteen chalk grassland and chalk heath sites in southern Britain. Mounds were often dominated",
+      "full_text": "Mounds built in pastures by the subterranean ant Lasius flavus often have a vegetation which differs markedly from their surroundings. I set out to compare the relative abundances of plant species on and off ant-hills in some grasslands in southern Britain, and to define those characteristics of species which mainly determine their success or failure on the mounds. Large ant-hills and the surrounding grassland ware sampled in detail at five acid grassland sites in the Gower peninsula, Glamorgan, and thirteen chalk grassland and chalk heath sites in southern Britain. Mounds were often dominated by perennials which could grow up through heaped soil, like Polytrichum piliferum, P. juniperinum on the Gower and Thymus drucei and Helianthemum chamaeciatus on the chalk. Annuals such as Aira praecox and Arenaria serpyllifolia were frequently confined to ant-hills. However, many species, especially rosette or semi-rosette hemicryptophytes, were consistently uncommon on ant-hills, including Luzula campestris, Cirsium acaule, Poterium sanguisorba and Felipendula vulgaris. The pleurocarpous mosses Pleurozium schreberi and Pseudo-scleropodium purum were more abundant on north-facing than south-facing aspects of the mounds. Two main factors influenced plant patterns. Firstly, the heaping of soil over the plants by the ants often caused considerable seedling mortality. Secondly, species differed in their ability to disperse 'seed' onto the mounds. When I compared the viable 'seed' 'banks' present in equal weights and surface areas of ant-hill and pasture soils, by keeping the samples moist and counting the emergent seedlings, the 'seeds' of those species uncommon on ant-hills were much less frequent in ant-hill than pasture soil. Most seedlings on the mounds probably result from 'seed' dispersal onto the mound surfaces. Soil analyses show no large and consistent differences in nutrient concentrations between ant-hill and pasture soils and thus it seems unlikely that nutrient levels greatly influence the striking distributions of many species. The vegetation on and off two hundred and six wounds of a wide range of size and activity was recorded in detail on a 1.2ha plot at Aston Rowant N.N.R., Oxon. Mapping showed that species rarely occurred on ant-hills when they were absent from the sward nearby. From scatter diagrams of the abundance of each species in relation to ant-hill volume and ant activity on a mound, it was possible to deduce how succession of some species on ant-hills might occur, if ant-hill volume were proportional to ant-hill age. The following hypothesis is consistent with the evidence. 'Young' mounds are heaps of soil which smother existing vegetation. They are invaded in particular by Festuca rubra, Lotus corniculatus, Carex flacca, Leontodon hispidus and Helianthemum chamaecistus (if in the sward nearby). Thymus drucei invades the mounds vegetatively as they expand in basal area, and gradually becomes a more important component of the vegetation. Carex flacca and Hieracium pilosella rosettes become restricted to the edges of ant-hills because the continual heaping of soil onto the tops of the mounds causes their burial and death there. However, Leontodon hispidus and Plantago lanceolata, often present inside the margins of medium and large mounds, set abundant seed there and their seedlings sometimes become established on the bare soil on top. By this time, the summits of ant-hills tend to be occupied by Helianthemum chamaecistus and Thymus drucei, which can grow up through the heaped soil. Small mounds are often deserted by the ant colony. Their vegetation becomes closed and the relative abundances of species approach those of the surrounding sward more closely than on active ant-hills of the same volume. In the absence of burial, Carex flacca, Leontodon hispidus, Plantago lanceolata, Hieracium pilosella become established over the whole surface; H. pilosella rosettes are far more dense on abandoned mounds than active one",
+      "url": "https://openalex.org/W818673019",
+      "_adapter": "openalex",
+      "authors": [
+        "Timothy J. King"
+      ],
+      "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+      "publication_date": "1972",
+      "doi": "10.5287/ora-b7qdvzg6k",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "anthills",
+        "Lasius flavus",
+        "subterranean ants",
+        "plant distribution",
+        "seed dispersal",
+        "seedling mortality",
+        "seed bank",
+        "hemicryptophytes",
+        "pleurocarpous mosses",
+        "soil nutrients",
+        "acid grassland",
+        "chalk grassland",
+        "plant ecology",
+        "ant activity",
+        "Ecology and Vegetation Dynamics Studies",
+        "Insect and Arachnid Ecology and Behavior"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Essays on organismal aspects of the fungus-growing ant symbiosis : ecology, experimental symbiont switches and fitness of Atta, and a new theory on the origin of ant fungiculture",
+      "snippet": "This dissertation includes several experimental approaches aimed at elucidating coadaptations between leaf-cutting ants and their symbiotic fungi. The second chapter provides ecological information on the fungus-growing, leafcutting ant used as study organism, Atta mexicana from Northeastern Mexico. A new commensalistic myrmecophile was discovered: a highly specialized moth, Amydria anceps (Lepidoptera: Acrolophidae), whose larvae live gregariously on the spent fungal substrate of the A. mexicana colony. Although there is an intuitive conception that there is a \"high\" level of ant-fungus coada",
+      "full_text": "This dissertation includes several experimental approaches aimed at elucidating coadaptations between leaf-cutting ants and their symbiotic fungi. The second chapter provides ecological information on the fungus-growing, leafcutting ant used as study organism, Atta mexicana from Northeastern Mexico. A new commensalistic myrmecophile was discovered: a highly specialized moth, Amydria anceps (Lepidoptera: Acrolophidae), whose larvae live gregariously on the spent fungal substrate of the A. mexicana colony. Although there is an intuitive conception that there is a \"high\" level of ant-fungus coadaptation in the higher attines (particularly in the leaf-cutters), there are no empirical data on these alleged mutual adaptations. In Chapters 3 and 4, experimental fungal symbiont switches between Atta (derived) and Trachymyrmex (basal) provide the first evidence of tangible coadaptatations and negative effects restricting switches to novel cultivars. Striking effects were observed when Atta ants cultivated the Trachymyrmex symbiotic fungus. These include severely restricted fungus and ant colony growth, with reduced worker sizes and numbers. In Chapter 5 the effect of fungal change on the physiology of leafcutter ants is addressed; specifically, on the mortality of workers upon challenge with the insectpathogenic fungus Beauveria bassiana. I developed and compared two tetratrophic systems (chains) each using a different fungal symbiont; the energy flows in these systems were as follows: plant leaves→fungal symbionts→leafcutter ants→pathogen (B. bassiana). The last chapter proposes a novel theory on the origin of the ant-fungus symbiosis. This mutualism is suggested to originate from the opportunistic consumption, by the attines’ ancestor, of the fungi derived from a preexisting insect-fungus mutualistic symbiosis, such as ambrosia beetles (Coleoptera: Curculionidae) or wood wasps (Hymenoptera: Siricoidea). This subsequently led to conservation of these fungi and to their cultivation. Therefore, theories on the origin of the attine symbiosis can be separated into three groups as follows: 1) “consumption first” hypotheses that propose de novo domestication and cultivation of free-living fungi from different sources; 2) the “phoresyconsumption” hypotheses, which propose a system whereby fungi first utilized the ants as means of transport (phoresy) with subsequent development of consumption and cultivation; and 3) the “exploitation of preexisting symbiosis” hypothesis herein proposed for the first time.",
+      "url": "https://openalex.org/W1618147010",
+      "_adapter": "openalex",
+      "authors": [
+        "Sergio R. Sánchez-Peña"
+      ],
+      "venue": "Texas ScholarWorks (Texas Digital Library)",
+      "publication_date": "2005",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "fungus-growing ants",
+        "leaf-cutting ants",
+        "Atta mexicana",
+        "Trachymyrmex",
+        "symbiont switching",
+        "ant-fungus mutualism",
+        "Beauveria bassiana",
+        "worker mortality",
+        "Insect and Arachnid Ecology and Behavior",
+        "Hymenoptera taxonomy and phylogeny",
+        "Insect symbiosis and bacterial influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Species-specific ant brain manipulation by a specialized fungal parasite",
+      "snippet": "BACKGROUND: A compelling demonstration of adaptation by natural selection is the ability of parasites to manipulate host behavior. One dramatic example involves fungal species from the genus Ophiocordyceps that control their ant hosts by inducing a biting behavior. Intensive sampling across the globe of ants that died after being manipulated by Ophiocordyceps suggests that this phenomenon is highly species-specific. We advance our understanding of this system by reconstructing host manipulation by Ophiocordyceps parasites under controlled laboratory conditions and combining this with field obs",
+      "full_text": "BACKGROUND: A compelling demonstration of adaptation by natural selection is the ability of parasites to manipulate host behavior. One dramatic example involves fungal species from the genus Ophiocordyceps that control their ant hosts by inducing a biting behavior. Intensive sampling across the globe of ants that died after being manipulated by Ophiocordyceps suggests that this phenomenon is highly species-specific. We advance our understanding of this system by reconstructing host manipulation by Ophiocordyceps parasites under controlled laboratory conditions and combining this with field observations of infection rates and a metabolomics survey. RESULTS: We report on a newly discovered species of Ophiocordyceps unilateralis sensu lato from North America that we use to address the species-specificity of Ophiocordyceps-induced manipulation of ant behavior. We show that the fungus can kill all ant species tested, but only manipulates the behavior of those it infects in nature. To investigate if this could be explained at the molecular level, we used ex vivo culturing assays to measure the metabolites that are secreted by the fungus to mediate fungus-ant tissue interactions. We show the fungus reacts heterogeneously to brains of different ant species by secreting a different array of metabolites. By determining which ion peaks are significantly enriched when the fungus is grown alongside brains of its naturally occurring host, we discovered candidate compounds that could be involved in behavioral manipulation by O. unilateralis s.l.. Two of these candidates are known to be involved in neurological diseases and cancer. CONCLUSIONS: The integrative work presented here shows that ant brain manipulation by O. unilateralis s.l. is species-specific seemingly because the fungus produces a specific array of compounds as a reaction to the presence of the host brain it has evolved to manipulate. These studies have resulted in the discovery of candidate compounds involved in establishing behavioral manipulation by this specialized fungus and therefore represent a major advancement towards an understanding of the molecular mechanisms underlying this phenomenon.",
+      "url": "https://openalex.org/W1987468315",
+      "_adapter": "openalex",
+      "authors": [
+        "Charissa de Bekker",
+        "Lauren E. Quevillon",
+        "Philip B. W. Smith",
+        "Kimberly R. Fleming",
+        "Debashis Ghosh",
+        "ANDREW DAVID Patterson",
+        "David Peter Hughes"
+      ],
+      "venue": "BMC Evolutionary Biology",
+      "publication_date": "2014",
+      "doi": "10.1186/s12862-014-0166-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps unilateralis",
+        "fungal parasitism",
+        "fungal metabolites",
+        "fungal secretome",
+        "ant brain",
+        "host-parasite interactions",
+        "infection rate",
+        "metabolomics",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Arachnid Ecology and Behavior",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Life of a Dead Ant: The Expression of an Adaptive Extended Phenotype",
+      "snippet": "Specialized parasites are expected to express complex adaptations to their hosts. Manipulation of host behavior is such an adaptation. We studied the fungus Ophiocordyceps unilateralis, a locally specialized parasite of arboreal Camponotus leonardi ants. Ant-infecting Ophiocordyceps are known to make hosts bite onto vegetation before killing them. We show that this represents a fine-tuned fungal adaptation: an extended phenotype. Dead ants were found under leaves, attached by their mandibles, on the northern side of saplings approximately 25 cm above the soil, where temperature and humidity co",
+      "full_text": "Specialized parasites are expected to express complex adaptations to their hosts. Manipulation of host behavior is such an adaptation. We studied the fungus Ophiocordyceps unilateralis, a locally specialized parasite of arboreal Camponotus leonardi ants. Ant-infecting Ophiocordyceps are known to make hosts bite onto vegetation before killing them. We show that this represents a fine-tuned fungal adaptation: an extended phenotype. Dead ants were found under leaves, attached by their mandibles, on the northern side of saplings approximately 25 cm above the soil, where temperature and humidity conditions were optimal for fungal growth. Experimental relocation confirmed that parasite fitness was lower outside this manipulative zone. Host resources were rapidly colonized and further secured by extensive internal structuring. Nutritional composition analysis indicated that such structuring allows the parasite to produce a large fruiting body for spore production. Our findings suggest that the osmotrophic lifestyle of fungi may have facilitated novel exploitation strategies.",
+      "url": "https://openalex.org/W1995368855",
+      "_adapter": "openalex",
+      "authors": [
+        "Sandra B. Andersen",
+        "Sylvia Gerritsma",
+        "Kalsum Mohd Yusah",
+        "David Mayntz",
+        "Nigel L. Hywel‐Jones",
+        "Johan P. J. Billen",
+        "Jacobus J. Boomsma",
+        "David Peter Hughes"
+      ],
+      "venue": "The American Naturalist",
+      "publication_date": "2009",
+      "doi": "10.1086/603640",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ophiocordyceps unilateralis",
+        "extended phenotype",
+        "host manipulation",
+        "fungal adaptation",
+        "fruiting body formation",
+        "Entomopathogenic Microorganisms in Pest Control",
+        "Insect and Arachnid Ecology and Behavior",
+        "Plant and Fungal Interactions Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Foraging leafcutter ants: olfactory memory underlies delayed avoidance of plants unsuitable for the symbiotic fungus",
+      "snippet": "Foraging leafcutter ants: olfactory memory underlies delayed avoidance of plants unsuitable for the symbiotic fungus",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.anbehav.2011.05.015",
+      "_adapter": "crossref",
+      "authors": [
+        "N. Saverschek",
+        "F. Roces"
+      ],
+      "venue": "Animal Behaviour",
+      "publication_date": "2011",
+      "doi": "10.1016/j.anbehav.2011.05.015",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Gardeners and midden workers in leaf-cutting ants learn to avoid plants unsuitable for the fungus at their worksites",
+      "snippet": "Gardeners and midden workers in leaf-cutting ants learn to avoid plants unsuitable for the fungus at their worksites",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.anbehav.2016.03.016",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrés Arenas",
+        "Flavio Roces"
+      ],
+      "venue": "Animal Behaviour",
+      "publication_date": "2016",
+      "doi": "10.1016/j.anbehav.2016.03.016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Leafcutter ants are in a chemical arms race against a behaviour-changing fungus",
+      "snippet": "Leafcutter ants are in a chemical arms race against a behaviour-changing fungus",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.j6tjxewqs",
+      "_adapter": "crossref",
+      "authors": [
+        "Sarah Worsley"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/ab.j6tjxewqs",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Avoiding plants unsuitable for the symbiotic fungus: learning and long-term memory in leaf-cutting ants",
+      "snippet": "Avoiding plants unsuitable for the symbiotic fungus: learning and long-term memory in leaf-cutting ants",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.anbehav.2009.12.021",
+      "_adapter": "crossref",
+      "authors": [
+        "N. Saverschek",
+        "H. Herz",
+        "M. Wagner",
+        "F. Roces"
+      ],
+      "venue": "Animal Behaviour",
+      "publication_date": "2010",
+      "doi": "10.1016/j.anbehav.2009.12.021",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Control of the behaviour of leaf-cutting ants by their ‘symbiotic’ fungus",
+      "snippet": "Control of the behaviour of leaf-cutting ants by their ‘symbiotic’ fungus",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/bf01969745",
+      "_adapter": "crossref",
+      "authors": [
+        "P. Ridley",
+        "P. E. Howse",
+        "C. W. Jackson"
+      ],
+      "venue": "Experientia",
+      "publication_date": "1996",
+      "doi": "10.1007/bf01969745",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fungus-gardening ants prefer native fungal species: do ants control their crops?",
+      "snippet": "Fungus-gardening ants prefer native fungal species: do ants control their crops?",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/beheco/ars109",
+      "_adapter": "crossref",
+      "authors": [
+        "Jon N Seal",
+        "Jeffrey Gus",
+        "Ulrich G. Mueller"
+      ],
+      "venue": "Behavioral Ecology",
+      "publication_date": "2012",
+      "doi": "10.1093/beheco/ars109",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Horse-hair fungus used in bird nests alters the behaviour of acacia ants",
+      "snippet": "Horse-hair fungus used in bird nests alters the behaviour of acacia ants",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.anbehav.2024.07.019",
+      "_adapter": "crossref",
+      "authors": [
+        "Rhayza Cortés-Romay",
+        "Sabrina Amador Vargas"
+      ],
+      "venue": "Animal Behaviour",
+      "publication_date": "2024",
+      "doi": "10.1016/j.anbehav.2024.07.019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fungus kills resistant mosquitoes",
+      "snippet": "Fungus kills resistant mosquitoes",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0262-4079(09)62537-9",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "New Scientist",
+      "publication_date": "2009",
+      "doi": "10.1016/s0262-4079(09)62537-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Analysis and design of model predictive control frameworks for dynamic operation -- An overview",
+      "snippet": "This article provides an overview of model predictive control (MPC) frameworks for dynamic operation of nonlinear constrained systems. Dynamic operation is often an integral part of the control objective, ranging from tracking of reference signals to the general economic operation of a plant under online changing time-varying operating conditions. We focus on the particular challenges that arise when dealing with such more general control goals and present methods that have emerged in the literature to address these issues. The goal of this article is to present an overview of the state-of-the",
+      "full_text": "This article provides an overview of model predictive control (MPC) frameworks for dynamic operation of nonlinear constrained systems. Dynamic operation is often an integral part of the control objective, ranging from tracking of reference signals to the general economic operation of a plant under online changing time-varying operating conditions. We focus on the particular challenges that arise when dealing with such more general control goals and present methods that have emerged in the literature to address these issues. The goal of this article is to present an overview of the state-of-the-art techniques, providing a diverse toolkit to apply and further develop MPC formulations that can handle the challenges intrinsic to dynamic operation. We also critically assess the applicability of the different research directions, discussing limitations and opportunities for further research.",
+      "url": "https://arxiv.org/abs/2307.03004v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Johannes Köhler",
+        "Matthas A. Müller",
+        "Frank Allgöwer"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-07-06",
+      "doi": "10.1016/j.arcontrol.2023.100929",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2307.03004v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The LLLR generalised Langton's ant",
+      "snippet": "We present a short note on the dynamics of the LLLR generalised Langton's ant. We describe two different asymptotic behaviours for the LLLR ant.",
+      "full_text": "We present a short note on the dynamics of the LLLR generalised Langton's ant. We describe two different asymptotic behaviours for the LLLR ant.",
+      "url": "https://arxiv.org/abs/2506.10482v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Victor Lutfalla"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.10482v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The evolution of the host microbiome as an ecosystem on a leash.",
+      "snippet": "The human body carries vast communities of microbes that provide many benefits. Our microbiome is complex and challenging to understand, but evolutionary theory provides a universal framework with which to analyse its biology and health impacts. Here we argue that to understand a given microbiome feature, such as colonization resistance, host nutrition or immune development, we must consider how hosts and symbionts evolve. Symbionts commonly evolve to compete within the host ecosystem, while hosts evolve to keep the ecosystem on a leash. We suggest that the health benefits of the microbiome sh",
+      "full_text": "The human body carries vast communities of microbes that provide many benefits. Our microbiome is complex and challenging to understand, but evolutionary theory provides a universal framework with which to analyse its biology and health impacts. Here we argue that to understand a given microbiome feature, such as colonization resistance, host nutrition or immune development, we must consider how hosts and symbionts evolve. Symbionts commonly evolve to compete within the host ecosystem, while hosts evolve to keep the ecosystem on a leash. We suggest that the health benefits of the microbiome should be understood, and studied, as an interplay between microbial competition and host control.",
+      "url": "https://doi.org/10.1038/nature23292",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Foster KR",
+        "Schluter J",
+        "Coyte KZ",
+        "Rakoff-Nahoum S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2017-08-01",
+      "doi": "10.1038/nature23292",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "28770836",
+      "subject_terms": [
+        "Animals",
+        "Humans",
+        "Ecosystem",
+        "Biodiversity",
+        "Symbiosis",
+        "Species Specificity",
+        "Models, Biological",
+        "Health",
+        "Microbial Interactions",
+        "Biological Evolution",
+        "Microbiota"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-term disease dynamics for a specialized parasite of ant societies: a field study.",
+      "snippet": "Many studies have investigated how social insects behave when a parasite is introduced into their colonies. These studies have been conducted in the laboratory, and we still have a limited understanding of the dynamics of ant-parasite interactions under natural conditions. Here we consider a specialized parasite of ant societies (Ophiocordyceps camponoti-rufipedis infecting Camponotus rufipes) within a rainforest. We first established that the parasite is unable to develop to transmission stage when introduced within the host nest. Secondly, we surveyed all colonies in the studied area and rec",
+      "full_text": "Many studies have investigated how social insects behave when a parasite is introduced into their colonies. These studies have been conducted in the laboratory, and we still have a limited understanding of the dynamics of ant-parasite interactions under natural conditions. Here we consider a specialized parasite of ant societies (Ophiocordyceps camponoti-rufipedis infecting Camponotus rufipes) within a rainforest. We first established that the parasite is unable to develop to transmission stage when introduced within the host nest. Secondly, we surveyed all colonies in the studied area and recorded 100% prevalence at the colony level (all colonies were infected). Finally, we conducted a long-term detailed census of parasite pressure, by mapping the position of infected dead ants and foraging trails (future hosts) in the immediate vicinity of the colonies over 20 months. We report new dead infected ants for all the months we conducted the census--at an average of 14.5 cadavers/month/colony. Based on the low infection rate, the absence of colony collapse or complete recovery of the colonies, we suggest that this parasite represents a chronic infection in the ant societies. We also proposed a \"terminal host model of transmission\" that links the age-related polyethism to the persistence of a parasitic infection.",
+      "url": "https://doi.org/10.1371/journal.pone.0103516",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Loreto RG",
+        "Elliot SL",
+        "Freitas ML",
+        "Pereira TM",
+        "Hughes DP"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2014-08-18",
+      "doi": "10.1371/journal.pone.0103516",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "25133749",
+      "subject_terms": [
+        "Animals",
+        "Ants",
+        "Ascomycota",
+        "Nesting Behavior",
+        "Host-Parasite Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:27:07+0100"
+  "routes_added_at": "2026-12-07T15:27:07+0100",
+  "topic": {
+    "query": "fungus ants climb plants kills control behaviour",
+    "keyword_query": "fungus ants climb plants kills control behaviour",
+    "subject": [
+      "fungus",
+      "ants",
+      "plants",
+      "behaviour"
+    ],
+    "facet": [
+      "climb",
+      "kills",
+      "control"
+    ],
+    "captured_at": "2026-12-08T06:37:33Z"
+  }
 }

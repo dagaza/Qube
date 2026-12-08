@@ -41,6 +41,15 @@
       "arxiv": "Thoravexine doping and the humidity stability of perovskite solar cells",
       "chemrxiv": "Thoravexine doping and the humidity stability of perovskite solar cells",
       "chembl": "Thoravexine doping and the humidity stability of perovskite solar cells"
+    },
+    "topic": {
+      "openalex": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "crossref": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "arxiv": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "pubchem": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "chembl": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "chemrxiv": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+      "pubmed": "Thoravexine-doped perovskite films stops solar cells degrading humid air"
     }
   },
   "routes": {
@@ -83,6 +92,26 @@
         "openalex",
         "pubmed"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -103,6 +132,15 @@
       "chembl": 27020.7,
       "chemrxiv": 24522.3,
       "pubmed": 864.7
+    },
+    "topic": {
+      "openalex": 318.0,
+      "crossref": 3590.3,
+      "arxiv": 985.0,
+      "pubchem": 9685.5,
+      "chembl": 9965.4,
+      "chemrxiv": 2039.3,
+      "pubmed": 319.4
     }
   },
   "adapters_skipped_no_key": {
@@ -110,6 +148,9 @@
       "epo_espacenet"
     ],
     "standalone": [
+      "epo_espacenet"
+    ],
+    "topic": [
       "epo_espacenet"
     ]
   },
@@ -144,6 +185,12 @@
         },
         {
           "query": "standalone",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "pubchem",
           "rank": 0,
           "route_added": true
@@ -500,6 +547,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -524,6 +576,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -546,6 +603,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2
         }
@@ -574,6 +636,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -598,6 +665,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -620,6 +692,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 5
         }
@@ -674,6 +751,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -715,6 +797,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -753,6 +840,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -790,6 +882,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -856,6 +953,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -892,6 +994,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -928,6 +1035,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1269,6 +1381,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1299,6 +1416,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -1715,7 +1837,307 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Understanding parameters affecting operational stability of perovskite solar cells in hot-humid climate",
+      "snippet": "Understanding parameters affecting operational stability of perovskite solar cells in hot-humid climate",
+      "full_text": null,
+      "url": "https://doi.org/10.58837/chula.res.2020.31",
+      "_adapter": "crossref",
+      "authors": [
+        "Rongrong Cheacharoen"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.58837/chula.res.2020.31",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AIR, MEDICAL",
+      "snippet": "AIR, MEDICAL. Unknown; phase -1.0",
+      "full_text": "AIR, MEDICAL. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108889",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108889",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHEMBL1230914",
+      "snippet": "CHEMBL1230914. Small molecule; C8H14N3O7P; MW 295.19 SMILES: Nc1cncn1[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]1O",
+      "full_text": "CHEMBL1230914. Small molecule; C8H14N3O7P; MW 295.19 SMILES: Nc1cncn1[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]1O",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1230914",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1230914",
+      "molecular_formula": "C8H14N3O7P",
+      "molecular_weight": "295.19",
+      "canonical_smiles": "Nc1cncn1[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]1O",
+      "max_clinical_phase": null,
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AIR POLYMER-TYPE A",
+      "snippet": "AIR POLYMER-TYPE A. Small molecule; phase 4.0",
+      "full_text": "AIR POLYMER-TYPE A. Small molecule; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL4594264",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL4594264",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EX VIVO EXPANDED AUTOLOGOUS HUMAN CORNEAL EPITHELIAL CELLS CONTAINING STEM CELLS",
+      "snippet": "EX VIVO EXPANDED AUTOLOGOUS HUMAN CORNEAL EPITHELIAL CELLS CONTAINING STEM CELLS. Unknown; phase 4.0",
+      "full_text": "EX VIVO EXPANDED AUTOLOGOUS HUMAN CORNEAL EPITHELIAL CELLS CONTAINING STEM CELLS. Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315099",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315099",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "BLOOD CELLS, RED",
+      "snippet": "BLOOD CELLS, RED. Unknown; phase 3.0",
+      "full_text": "BLOOD CELLS, RED. Unknown; phase 3.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108195",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108195",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "3.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "TECHNETIUM TC 99M RED BLOOD CELLS",
+      "snippet": "TECHNETIUM TC 99M RED BLOOD CELLS. Unknown; phase 4.0",
+      "full_text": "TECHNETIUM TC 99M RED BLOOD CELLS. Unknown; phase 4.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL1201527",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL1201527",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "4.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EQUINE UMBILICAL CORD MESENCHYMAL STEM CELLS",
+      "snippet": "EQUINE UMBILICAL CORD MESENCHYMAL STEM CELLS. Unknown; phase -1.0",
+      "full_text": "EQUINE UMBILICAL CORD MESENCHYMAL STEM CELLS. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315110",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315110",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CHONDROGENIC INDUCED EQUINE ALLOGENEIC PERIPHERAL BLOOD-DERIVED MESENCHYMAL STEM CELLS",
+      "snippet": "CHONDROGENIC INDUCED EQUINE ALLOGENEIC PERIPHERAL BLOOD-DERIVED MESENCHYMAL STEM CELLS. Unknown; phase -1.0",
+      "full_text": "CHONDROGENIC INDUCED EQUINE ALLOGENEIC PERIPHERAL BLOOD-DERIVED MESENCHYMAL STEM CELLS. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL5315108",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL5315108",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T16:16:44+0100"
+  "routes_added_at": "2026-12-07T16:16:44+0100",
+  "topic": {
+    "query": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+    "keyword_query": "Thoravexine-doped perovskite films stops solar cells degrading humid air",
+    "subject": [
+      "Thoravexine-doped",
+      "perovskite",
+      "films",
+      "degrading",
+      "humid",
+      "air"
+    ],
+    "facet": [
+      "stops",
+      "solar",
+      "cells"
+    ],
+    "captured_at": "2026-12-08T06:43:56Z"
+  }
 }

@@ -23,6 +23,11 @@
     "production": {
       "openalex": "Does intermittent fasting improve insulin sensitivity",
       "arxiv": "Does intermittent fasting improve insulin sensitivity"
+    },
+    "topic": {
+      "openalex": "intermittent fasting improve insulin sensitivity",
+      "crossref": "intermittent fasting improve insulin sensitivity",
+      "arxiv": "intermittent fasting improve insulin sensitivity"
     }
   },
   "candidates": [
@@ -54,6 +59,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -87,6 +97,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -118,6 +133,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -184,6 +204,16 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -211,6 +241,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -249,6 +284,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -344,6 +384,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -380,6 +425,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -407,6 +457,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -436,6 +491,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -464,6 +524,410 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Intermittent Fasting During Ramadan Improves Insulin Sensitivity and Anthropometric Parameters in Healthy Young Muslim Men",
+      "snippet": "The current study aimed to determine the effect of fasting during Ramadan on the metabolic profile, anthropometry, and serum leptin and adiponectin concentrations. Anthropometry and blood samples were examined at 2 phases: baseline (within 3 days of the start of the Ramadan fast) and end-line (in the last 3 days before the end of the Ramadan fast) in 27 healthy Muslim male participants who completed Ramadan fasting. Results demonstrate reductions in body weight (P < .001), body mass index (P < .001), fat mass (P = .003), muscle mass (P = .004), and waist circumference (P < .001) following redu",
+      "full_text": "The current study aimed to determine the effect of fasting during Ramadan on the metabolic profile, anthropometry, and serum leptin and adiponectin concentrations. Anthropometry and blood samples were examined at 2 phases: baseline (within 3 days of the start of the Ramadan fast) and end-line (in the last 3 days before the end of the Ramadan fast) in 27 healthy Muslim male participants who completed Ramadan fasting. Results demonstrate reductions in body weight (P < .001), body mass index (P < .001), fat mass (P = .003), muscle mass (P = .004), and waist circumference (P < .001) following reductions in energy intake (P = .003). Insulin sensitivity was improved. Serum insulin concentration and homeostatic model assessment of insulin resistance decreased significantly (P = .005 and P = .009). No significant change in fasting plasma glucose was observed. Correlation coefficients showed a significant correlation between the percentage changes in body weight and percentage changes in serum leptin concentration (r = 0.412; P = .037). These results demonstrate that intermittent fasting during Ramadan leads to beneficial effects by improving insulin sensitivity. It also resulted in a beneficial effect on weight and fat loss.",
+      "url": "https://openalex.org/W2903432686",
+      "_adapter": "openalex",
+      "authors": [
+        "Guntari Prasetya",
+        "Suwimol Sapwarobol"
+      ],
+      "venue": "American Journal of Lifestyle Medicine",
+      "publication_date": "2018",
+      "doi": "10.1177/1559827618815430",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Ramadan fasting",
+        "intermittent fasting",
+        "insulin sensitivity",
+        "insulin resistance",
+        "leptin",
+        "adiponectin",
+        "anthropometry",
+        "weight loss",
+        "fat mass",
+        "waist circumference",
+        "caloric restriction",
+        "fasting blood glucose",
+        "Muslim men",
+        "Dietary Effects on Health",
+        "Regulation of Appetite and Obesity",
+        "Adipokines, Inflammation, and Metabolic Diseases"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Intermittent fasting Ramadan mimic improves insulin sensitivity in diet-induced diabetic sand rats",
+      "snippet": "Intermittent fasting Ramadan mimic improves insulin sensitivity in diet-induced diabetic sand rats",
+      "full_text": null,
+      "url": "https://openalex.org/W788259419",
+      "_adapter": "openalex",
+      "authors": [
+        "Louiza Belkacemi",
+        "Ghalem Selselet-Attou",
+        "Nurdan Bulur",
+        "Karim Louchami",
+        "Abdullah Sener",
+        "Willy Jean Malaisse"
+      ],
+      "venue": "Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "intermittent fasting",
+        "insulin sensitivity",
+        "diet-induced diabetes",
+        "sand rat",
+        "type 2 diabetes",
+        "fasting-mimicking diet",
+        "Dietary Effects on Health",
+        "Diet, Metabolism, and Disease",
+        "Natural Antidiabetic Agents Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "INTERMITTENT FASTING AND ITS IMPACT ON INSULIN RESISTANCE: A COMPREHENSIVE REVIEW",
+      "snippet": "Insulin resistance is a central metabolic dysfunction underlying type 2 diabetes mellitus, metabolic syndrome, obesity, and cardiovascular disease. Lifestyle interventions, particularly dietary modifications, play a critical role in its prevention and management. Intermittent fasting (IF), characterized by alternating periods of eating and fasting, has gained increasing scientific and clinical attention for its metabolic benefits. This review aims to synthesize current evidence on the effects of intermittent fasting on insulin resistance, elucidate its physiological mechanisms, and evaluate it",
+      "full_text": "Insulin resistance is a central metabolic dysfunction underlying type 2 diabetes mellitus, metabolic syndrome, obesity, and cardiovascular disease. Lifestyle interventions, particularly dietary modifications, play a critical role in its prevention and management. Intermittent fasting (IF), characterized by alternating periods of eating and fasting, has gained increasing scientific and clinical attention for its metabolic benefits. This review aims to synthesize current evidence on the effects of intermittent fasting on insulin resistance, elucidate its physiological mechanisms, and evaluate its clinical applicability in insulin-resistant individuals. Findings suggest that intermittent fasting improves insulin sensitivity through enhanced metabolic switching, reduced inflammation, improved mitochondrial function, and modulation of adipokines. However, individual variability, adherence challenges, and safety considerations warrant cautious implementation. Future research should focus on long-term outcomes, population-specific responses, and standardized fasting protocols.",
+      "url": "https://openalex.org/W7167670138",
+      "_adapter": "openalex",
+      "authors": [
+        "Bhavana S"
+      ],
+      "venue": "Iterative International Publishers eBooks",
+      "publication_date": "2026",
+      "doi": "10.58532/nbennurfpibb1p1c3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "intermittent fasting",
+        "insulin resistance",
+        "insulin sensitivity",
+        "type 2 diabetes",
+        "metabolic syndrome",
+        "obesity",
+        "cardiovascular disease",
+        "metabolic switch",
+        "inflammation",
+        "mitochondrial function",
+        "adipokines",
+        "dietary intervention",
+        "fasting safety",
+        "Dietary Effects on Health",
+        "Enhanced Recovery After Surgery",
+        "Nutritional Studies and Diet"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Intermittent Versus Continuous Energy Intakes on Insulin Sensitivity and Metabolic Risk in Women with Overweight",
+      "snippet": "OBJECTIVE: This study aimed to compare intermittent fasting (IF) versus continuous energy intakes at 100% or 70% of calculated energy requirements on insulin sensitivity, cardiometabolic risk, body weight, and composition. METHODS: Women with overweight (n = 88; 50 ± 1 years, BMI 32.3 ± 0.5 kg/m2 ) were randomized to one of four diets (IF70, IF100, dietary restriction [DR70], or control) in a 2:2:2:1 ratio for 8 weeks. IF groups fasted for 24 hours after breakfast on three nonconsecutive days per week. All foods were provided and diets matched for macronutrient composition (35% fat, 15% protei",
+      "full_text": "OBJECTIVE: This study aimed to compare intermittent fasting (IF) versus continuous energy intakes at 100% or 70% of calculated energy requirements on insulin sensitivity, cardiometabolic risk, body weight, and composition. METHODS: Women with overweight (n = 88; 50 ± 1 years, BMI 32.3 ± 0.5 kg/m2 ) were randomized to one of four diets (IF70, IF100, dietary restriction [DR70], or control) in a 2:2:2:1 ratio for 8 weeks. IF groups fasted for 24 hours after breakfast on three nonconsecutive days per week. All foods were provided and diets matched for macronutrient composition (35% fat, 15% protein, 50% carbohydrate). Insulin sensitivity by hyperinsulinemic-euglycemic clamp, weight, body composition, and plasma markers were assessed following a \"fed\" day (12-hour fast) and a 24-hour fast (IF only). RESULTS: IF70 displayed greater reductions in weight, fat mass, total- and low-density lipoprotein cholesterol, and nonesterified fatty acids compared with DR70 and IF100 (all P ≤ 0.05). IF100 lost more weight and fat than control. However, fasting insulin was increased. There were no group differences in insulin sensitivity by clamp; however, a 24-hour fast transiently reduced insulin sensitivity. CONCLUSIONS: When prescribed at matched energy restriction, IF reduced weight and fat mass and improved total and low-density lipoprotein cholesterol more than DR. IF prescribed in energy balance did not improve health compared with other groups, despite modest weight loss.",
+      "url": "https://openalex.org/W2905912521",
+      "_adapter": "openalex",
+      "authors": [
+        "Amy T. Hutchison",
+        "Bo Liu",
+        "Rachel Elise Wood",
+        "Andrew D. Vincent",
+        "Campbell Henry Thompson",
+        "Nathan J. O’Callaghan",
+        "Gary Wittert",
+        "Leonie Kaye Heilbronn"
+      ],
+      "venue": "Obesity",
+      "publication_date": "2018",
+      "doi": "10.1002/oby.22345",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "intermittent fasting",
+        "caloric restriction",
+        "insulin sensitivity",
+        "cardiometabolic risk",
+        "overweight women",
+        "weight loss",
+        "body composition",
+        "fat mass",
+        "LDL cholesterol",
+        "free fatty acids",
+        "fasting insulin",
+        "energy balance",
+        "dietary restriction",
+        "Dietary Effects on Health",
+        "Diet and metabolism studies",
+        "Diabetes, Cardiovascular Risks, and Lipoproteins"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Huberman Lab Podcast “Intermittent Fasting to Improve Health, Cognition &amp; Longevity” Annotated Summary",
+      "snippet": "Huberman Lab Podcast “Intermittent Fasting to Improve Health, Cognition &amp; Longevity” Annotated Summary",
+      "full_text": null,
+      "url": "https://doi.org/10.55277/researchhub.ioa5eoz5",
+      "_adapter": "crossref",
+      "authors": [
+        "Patrick Joyce"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.55277/researchhub.ioa5eoz5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fig. 1. Insulin Sensitivity Levels in Continuous vs. Intermittent Exercise Groups.",
+      "snippet": "Fig. 1. Insulin Sensitivity Levels in Continuous vs. Intermittent Exercise Groups.",
+      "full_text": null,
+      "url": "https://doi.org/10.17816/vto636605-4403926",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.17816/vto636605-4403926",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Intermittent fasting-induced amelioration of thyroid hormone sensitivity was associated with improvements in insulin sensitivity independent of weight loss in steatotic liver disease",
+      "snippet": "Aim: This study aimed to evaluate the effect of the intermittent fasting (IF) intervention on metabolism and thyroid hormone sensitivity (THS) in patients with steatotic liver disease (SLD) and to further investigate the association between changes in THS and alterations in metabolic parameters during the intervention. Methods: A total of 78 patients with SLD underwent a 5:2 IF intervention for 8 weeks. Metabolic outcomes and THS, measured by the thyroid feedback quantile-based index (TFQI), thyrotroph thyroxine resistance index, thyroid-stimulating hormone index (TSHI), and free triiodothyron",
+      "full_text": "Aim: This study aimed to evaluate the effect of the intermittent fasting (IF) intervention on metabolism and thyroid hormone sensitivity (THS) in patients with steatotic liver disease (SLD) and to further investigate the association between changes in THS and alterations in metabolic parameters during the intervention. Methods: A total of 78 patients with SLD underwent a 5:2 IF intervention for 8 weeks. Metabolic outcomes and THS, measured by the thyroid feedback quantile-based index (TFQI), thyrotroph thyroxine resistance index, thyroid-stimulating hormone index (TSHI), and free triiodothyronine to free thyroxine ratio (FT3/FT4), were assessed at baseline and after the intervention. Multiple regression analysis was performed to examine relationships between changes in THS and metabolic parameters during the intervention. Results: Average hepatic fat content was 15.02% at baseline and decreased by 3.79% after the 8-week IF intervention, accompanied by significant reductions in body weight, blood glucose, serum lipids, fasting insulin, homeostatic model assessment of insulin resistance (HOMA-IR), and adipose tissue insulin resistance index (Adipo-IR). After the intervention, THS improved: TFQI, thyrotroph thyroxine resistance index, and TSHI all decreased, while FT3/FT4 increased. Significant positive correlations were observed between ΔTFQI and ΔTSHI and changes in fasting insulin, HOMA-IR, and Adipo-IR. In multivariate models adjusted for age, sex, and weight loss, ΔTFQI and ΔTSHI remained significantly correlated with Δinsulin, ΔHOMA-IR, and ΔAdipo-IR. Conclusion: IF-induced improvement in THS was associated with enhanced insulin sensitivity independent of weight loss in patients with SLD. These findings suggest that THS may play a role in metabolic improvements and could inform therapeutic strategies for SLD.",
+      "url": "https://doi.org/10.20517/mtod.2025.99",
+      "_adapter": "crossref",
+      "authors": [
+        "Liyuan Zhou",
+        "Yun Yu",
+        "Lanxuan Jiang",
+        "Jia Liu",
+        "Guang Wang"
+      ],
+      "venue": "Metabolism and Target Organ Damage",
+      "publication_date": "2025",
+      "doi": "10.20517/mtod.2025.99",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safety and Efficacy of Intermittent Fasting in Type II Diabetes Mellitus Patients on Insulin Therapy",
+      "snippet": "Safety and Efficacy of Intermittent Fasting in Type II Diabetes Mellitus Patients on Insulin Therapy",
+      "full_text": null,
+      "url": "https://doi.org/10.21275/sr23212154545",
+      "_adapter": "crossref",
+      "authors": [
+        "S Sankar Emil P"
+      ],
+      "venue": "International Journal of Science and Research (IJSR)",
+      "publication_date": "2023",
+      "doi": "10.21275/sr23212154545",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring Analytical Methods for Glucose-Sensitive Membranes in Closed-Loop Insulin Delivery Using Akbar Ganji's Approach",
+      "snippet": "The research explores a novel mathematical model for closed loop insulin delivery systems, featuring a glucose sensitive membrane. It employs a sophisticated framework of nonlinear reaction diffusion equations and enzyme kinetics. Central to the study is the development of analytical solutions for the glucose, gluconic acid, and oxygen concentrations, which are meticulously validated against simulation outcomes. This validation underscores the model's accuracy in capturing the complex dynamics inherent in such systems. Additionally, the study leverages Akbar and Ganji's methodology to provide ",
+      "full_text": "The research explores a novel mathematical model for closed loop insulin delivery systems, featuring a glucose sensitive membrane. It employs a sophisticated framework of nonlinear reaction diffusion equations and enzyme kinetics. Central to the study is the development of analytical solutions for the glucose, gluconic acid, and oxygen concentrations, which are meticulously validated against simulation outcomes. This validation underscores the model's accuracy in capturing the complex dynamics inherent in such systems. Additionally, the study leverages Akbar and Ganji's methodology to provide approximate solutions, enabling a comprehensive comparison with analytical results and offering deeper insights into the system's behavior under varying parameters. By integrating both analytical and approximate approaches, the research not only enhances our understanding of biochemical processes but also lays the groundwork for refining closed-loop insulin delivery technology. The findings promise to significantly improve the precision and efficacy of insulin administration, crucial for managing glucose levels in diabetic patients more effectively. Furthermore, the study's implications extend beyond insulin delivery, potentially informing the development of advanced biomedical systems where precise control and understanding of biochemical interactions are paramount. Ultimately, this work represents a significant contribution to both theoretical biochemistry and practical medical applications, setting a foundation for the next generation of closed-loop insulin delivery systems designed to better meet the complex metabolic needs of patients with diabetes.",
+      "url": "https://arxiv.org/abs/2411.09805v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "K. Saranya",
+        "M. Suguna",
+        "Salahuddin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.09805v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Bat Algorithm is Better Than Intermittent Search Strategy",
+      "snippet": "The efficiency of any metaheuristic algorithm largely depends on the way of balancing local intensive exploitation and global diverse exploration. Studies show that bat algorithm can provide a good balance between these two key components with superior efficiency. In this paper, we first review some commonly used metaheuristic algorithms, and then compare the performance of bat algorithm with the so-called intermittent search strategy. From simulations, we found that bat algorithm is better than the optimal intermittent search strategy. We also analyse the comparison results and their implicat",
+      "full_text": "The efficiency of any metaheuristic algorithm largely depends on the way of balancing local intensive exploitation and global diverse exploration. Studies show that bat algorithm can provide a good balance between these two key components with superior efficiency. In this paper, we first review some commonly used metaheuristic algorithms, and then compare the performance of bat algorithm with the so-called intermittent search strategy. From simulations, we found that bat algorithm is better than the optimal intermittent search strategy. We also analyse the comparison results and their implications for higher dimensional optimization problems. In addition, we also apply bat algorithm in solving business optimization and engineering design problems.",
+      "url": "https://arxiv.org/abs/1408.5348v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xin-She Yang",
+        "Suash Deb",
+        "Simon Fong"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-08-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1408.5348v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Data-Driven Personalization of Automated Insulin Delivery",
+      "snippet": "Automated insulin delivery (AID) systems are often tuned for the population and offer limited online adaptation to the inter- and intrapatient variability in insulin needs caused by meal patterns, physical activity, and fluctuations in insulin sensitivity. We present a real-time, data-driven personalization approach that adapts controller parameters using the subject's daily glycemic data. The adaptation is formulated as projected gradient descent on a daily risk metric, where the gradient estimation is designed to attenuate noise and metabolic variability. We use contraction theory to validat",
+      "full_text": "Automated insulin delivery (AID) systems are often tuned for the population and offer limited online adaptation to the inter- and intrapatient variability in insulin needs caused by meal patterns, physical activity, and fluctuations in insulin sensitivity. We present a real-time, data-driven personalization approach that adapts controller parameters using the subject's daily glycemic data. The adaptation is formulated as projected gradient descent on a daily risk metric, where the gradient estimation is designed to attenuate noise and metabolic variability. We use contraction theory to validate the optimization framework and convergence of the closed-loop system under adaptation. In silico experiments on the 100-adult cohort of the FDA-accepted UVA/Padova T1D simulator show that our method improves glycemic risk and increases time-in-range (TIR, 70-180\\,mg/dL) by 2%, 3%, and 4% after 4, 8, and 17 weeks, respectively, under variability in meal timing, meal size, and insulin sensitivity.",
+      "url": "https://arxiv.org/abs/2606.17004v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ali Kashani",
+        "Ali Tavasoli",
+        "Heman Shakeri"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-06-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.17004v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparison of reaction networks of insulin signaling",
+      "snippet": "Understanding the insulin signaling cascade provides insights on the underlying mechanisms of biological phenomena such as insulin resistance, diabetes, Alzheimer's disease, and cancer. For this reason, previous studies utilized chemical reaction network theory to perform comparative analyses of reaction networks of insulin signaling in healthy (INSMS: INSulin Metabolic Signaling) and diabetic cells (INRES: INsulin RESistance). This study extends these analyses using various methods which give further insights regarding insulin signaling. Using embedded networks, we discuss evidence of the pre",
+      "full_text": "Understanding the insulin signaling cascade provides insights on the underlying mechanisms of biological phenomena such as insulin resistance, diabetes, Alzheimer's disease, and cancer. For this reason, previous studies utilized chemical reaction network theory to perform comparative analyses of reaction networks of insulin signaling in healthy (INSMS: INSulin Metabolic Signaling) and diabetic cells (INRES: INsulin RESistance). This study extends these analyses using various methods which give further insights regarding insulin signaling. Using embedded networks, we discuss evidence of the presence of a structural \"bifurcation\" in the signaling process between INSMS and INRES. Concordance profiles of INSMS and INRES show that both have a high propensity to remain monostationary. Moreover, the concordance properties allow us to present heuristic evidence that INRES has a higher level of stability beyond its monostationarity. Finally, we discuss a new way of analyzing reaction networks through network translation. This method gives rise to three new insights: (i) each stoichiometric class of INSMS and INRES contains a unique positive equilibrium; (ii) any positive equilibrium of INSMS is exponentially stable and is a global attractor in its stoichiometric class; and (iii) any positive equilibrium of INRES is locally asymptotically stable. These results open up opportunities for collaboration with experimental biologists to understand insulin signaling better.",
+      "url": "https://arxiv.org/abs/2405.10486v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Patrick Vincent N. Lubenia",
+        "Eduardo R. Mendoza",
+        "Angelyn R. Lao"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.10486v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -583,5 +1047,39 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 707.2,
+      "crossref": 2763.6,
+      "arxiv": 509.8
+    }
+  },
+  "topic": {
+    "query": "intermittent fasting improve insulin sensitivity",
+    "keyword_query": "intermittent fasting improve insulin sensitivity",
+    "subject": [
+      "intermittent",
+      "fasting",
+      "improve",
+      "insulin",
+      "sensitivity"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:44:27Z"
   }
 }

@@ -34,10 +34,27 @@
       "crossref": "What is the standard of care for plantar fasciitis",
       "arxiv": "What is the standard of care for plantar fasciitis",
       "openalex": "What is the standard of care for plantar fasciitis"
+    },
+    "topic": {
+      "openalex": "standard care plantar fasciitis",
+      "crossref": "standard care plantar fasciitis",
+      "arxiv": "standard care plantar fasciitis"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "openalex",
         "crossref",
@@ -199,6 +216,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -223,6 +245,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -339,6 +366,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -366,6 +398,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -421,6 +458,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -455,7 +497,660 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Plantar fasciitis.",
+      "snippet": "Heel pain, mostly caused by plantar fasciitis (PF), is a common complaint of many patients who requiring professional orthopedic care and are mostly suffering from chronic pain beneath their heels. The present article reviews studies done by preeminent practitioners related to the anatomy of plantar fasciitis and their histo-pathological features, factors associated with PF, clinical features, imaging studies, differential diagnoses, and diverse treatment modalities for treatment of PF, with special emphasis on non-surgical treatment. Anti-inflammatory agents, plantar stretching, and orthosis ",
+      "full_text": "Heel pain, mostly caused by plantar fasciitis (PF), is a common complaint of many patients who requiring professional orthopedic care and are mostly suffering from chronic pain beneath their heels. The present article reviews studies done by preeminent practitioners related to the anatomy of plantar fasciitis and their histo-pathological features, factors associated with PF, clinical features, imaging studies, differential diagnoses, and diverse treatment modalities for treatment of PF, with special emphasis on non-surgical treatment. Anti-inflammatory agents, plantar stretching, and orthosis proved to have highest priority; corticosteroid injection, night splints and extracorporeal shock wave therapy were of next priority, in patients with PF. In patients resistant to the mentioned treatments surgical intervention should be considered.",
+      "url": "https://openalex.org/W4300721611",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohammad Ali Tahririan",
+        "Mehdi Motififard",
+        "Mohammad Naghi Tahmasebi",
+        "Babak Siavashi"
+      ],
+      "venue": "PubMed Central",
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "plantar fasciitis",
+        "heel pain",
+        "histopathology",
+        "risk factors",
+        "clinical features",
+        "imaging",
+        "differential diagnosis",
+        "conservative treatment",
+        "anti-inflammatory agents",
+        "orthoses",
+        "corticosteroid injection",
+        "night splint",
+        "extracorporeal shock wave therapy",
+        "surgical treatment",
+        "Lower Extremity Biomechanics and Pathologies",
+        "Foot and Ankle Surgery"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Diagnosis and Management of Plantar Fasciitis",
+      "snippet": "Plantar fasciitis, a chronic degenerative process that causes medial plantar heel pain, is responsible for approximately 1 million physician visits each year. Individuals with plantar fasciitis experience pain that is most intense during their first few steps of the day or after prolonged standing. The authors provide an overview of the diagnosis and management of a common problem encountered in the primary care setting. Routine imaging is not initially recommended for the evaluation of plantar fasciitis but may be required to rule out other pathologic conditions. Overall, plantar fasciitis ca",
+      "full_text": "Plantar fasciitis, a chronic degenerative process that causes medial plantar heel pain, is responsible for approximately 1 million physician visits each year. Individuals with plantar fasciitis experience pain that is most intense during their first few steps of the day or after prolonged standing. The authors provide an overview of the diagnosis and management of a common problem encountered in the primary care setting. Routine imaging is not initially recommended for the evaluation of plantar fasciitis but may be required to rule out other pathologic conditions. Overall, plantar fasciitis carries a good prognosis when patients use a combination of several conservative treatment modalities. Occasionally, referral to a specialist may be necessary.",
+      "url": "https://openalex.org/W1992158000",
+      "_adapter": "openalex",
+      "authors": [
+        "John V. Thompson",
+        "Sundeep S. Saini",
+        "Christopher W. Reb",
+        "Joseph N. Daniel"
+      ],
+      "venue": "Journal of Osteopathic Medicine",
+      "publication_date": "2014",
+      "doi": "10.7556/jaoa.2014.177",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "plantar fasciitis",
+        "heel pain",
+        "diagnosis",
+        "conservative treatment",
+        "primary care",
+        "imaging",
+        "prognosis",
+        "specialist referral",
+        "Lower Extremity Biomechanics and Pathologies",
+        "Foot and Ankle Surgery",
+        "Tendon Structure and Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar Fasciitis: A Prospective Randomized Clinical Trial of the Tension Night Splint",
+      "snippet": "OBJECTIVE: The objective of this study was to evaluate the efficacy of a tension night splint (TNS) as part of a treatment regimen for the management of plantar fasciitis. DESIGN: The design was a randomized clinical trial. SETTING: The setting was a university-based primary care sports medicine clinic in California. PATIENTS: Forty patients with plantar fasciitis entered the study (age range, 20-74 years; average age, 45.7 years). Excluded from the study were patients with other concomitant ankle or foot pathology. Thirty-two patients (21 women, 11 men) completed the study with 33 treated fee",
+      "full_text": "OBJECTIVE: The objective of this study was to evaluate the efficacy of a tension night splint (TNS) as part of a treatment regimen for the management of plantar fasciitis. DESIGN: The design was a randomized clinical trial. SETTING: The setting was a university-based primary care sports medicine clinic in California. PATIENTS: Forty patients with plantar fasciitis entered the study (age range, 20-74 years; average age, 45.7 years). Excluded from the study were patients with other concomitant ankle or foot pathology. Thirty-two patients (21 women, 11 men) completed the study with 33 treated feet. INTERVENTION: The patients were randomized to one of two treatment groups. The control group (n = 17) received standard treatment of antiinflammatory medication (Ibuprofen), a Viscoheel sofspot heel cushion (Bauerfeind USA, Kennesaw, GA, U.S.A.) and a stretching program for the gastrocnemius and soleus muscles. The tension night split group (n = 16) received the same standard treatment protocol and additionally an office manufactured custom fitted posterior splint to be used at night. Those patients in the control group not responding to treatment after 8-12 weeks were crossed over to the tension night splint group. Patients were reviewed every 4 weeks for symptom assessment and compliance. MAIN OUTCOME MEASURES: The main outcome measures were subjective assessment of pain (Visual analogue scale), plantar fascial tenderness, and ankle range of motion. Patients were discharged from either arm of the trial when they had resumed normal activities with minimal or no discomfort. This end point was recorded as weeks to cure. MAIN RESULTS: There was no significant difference in the demographics of the two groups (p > 0.05). In the control group, 6 of 17 were cured after an average interval of 8.8 weeks. The remaining 11 of 17 control group patients were crossed over to receive a TNS in addition to control modalities. Following cross over 8 of 11 of this group were cured after an average of 13 weeks. Three of the 11 failed to significantly respond. Of the 15 patients (16 feet) originally randomly assigned to the TNS group 16 of 16 were cured with an average treatment time of 12.5 weeks. The TNS treatment protocol was a significantly more efficacious treatment regime (p < 0.05). Thus, of 33 cases of plantar fasciitis treated in this study three failed treatment. CONCLUSION: When used in combination with a visco-elastic heel pad, stretching program and nonsteroidal anti-inflammatory drugs, the TNS is an effective treatment of plantar fasciitis.",
+      "url": "https://openalex.org/W2013798549",
+      "_adapter": "openalex",
+      "authors": [
+        "Mark Edward Batt",
+        "Jeffrey L. Tanji",
+        "Nina Skattum"
+      ],
+      "venue": "Clinical Journal of Sport Medicine",
+      "publication_date": "1996",
+      "doi": "10.1097/00042752-199607000-00004",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "plantar fasciitis",
+        "heel pain",
+        "ibuprofen",
+        "ankle range of motion",
+        "treatment efficacy",
+        "return to normal activity",
+        "medication adherence",
+        "cost-effectiveness",
+        "Lower Extremity Biomechanics and Pathologies",
+        "Foot and Ankle Surgery",
+        "Tendon Structure and Treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar Fasciitis: An Updated Review",
+      "snippet": "Plantar fasciitis (PF) is a common musculoskeletal disease. Histologic findings of patients with PF showed mainly chronic degenerative processes rather than inflammation. In addition to mechanical factors, such as repetitive stress and reduced ankle dorsiflexion, PF is also linked to rheumatologic diseases and genetic factors. Ultrasound is becoming a standard imaging technique for assessing PF. Major sonographic findings included increased plantar fascia thickness and hypoechoic plantar fascia. In addition to traditional B-mode ultrasound, sonoelastography can also be utilized to diagnose PF.",
+      "full_text": "Plantar fasciitis (PF) is a common musculoskeletal disease. Histologic findings of patients with PF showed mainly chronic degenerative processes rather than inflammation. In addition to mechanical factors, such as repetitive stress and reduced ankle dorsiflexion, PF is also linked to rheumatologic diseases and genetic factors. Ultrasound is becoming a standard imaging technique for assessing PF. Major sonographic findings included increased plantar fascia thickness and hypoechoic plantar fascia. In addition to traditional B-mode ultrasound, sonoelastography can also be utilized to diagnose PF. Ultrasound can also be used to guide therapeutic interventions. Over 80% of patients with PF improved under nonsurgical treatment. Treatment options for PF include physical therapy, modalities (laser, therapeutic ultrasound), extracorporeal shock wave therapy (ESWT), injections, transcatheter arterial embolization, and surgery. For injections, corticosteroid was mostly used in the past but has been replaced gradually by other techniques such as platelet-rich plasma or dextrose prolotherapy. There is also more and more evidence about ESWT in treating PF. Surgery serves as an option for recalcitrant PF cases, and endoscopic fasciotomy seemed to have good outcomes. Ultrasound plays an important role in diagnosing of PF and evaluating the treatment effect, and the use of sonoelastography in addition to traditional B-mode ultrasound may help in the early detection of PF and assessment of the treatment effect.",
+      "url": "https://openalex.org/W4389085170",
+      "_adapter": "openalex",
+      "authors": [
+        "Wen‐Che Tseng",
+        "Yun-Chang Chen",
+        "Tsung-Min Lee",
+        "Wen‐Shiang Chen"
+      ],
+      "venue": "Journal of Medical Ultrasound",
+      "publication_date": "2023",
+      "doi": "10.4103/jmu.jmu_2_23",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "plantar fasciitis",
+        "ultrasound elastography",
+        "musculoskeletal ultrasound",
+        "extracorporeal shock wave therapy",
+        "platelet-rich plasma",
+        "dextrose prolotherapy",
+        "corticosteroid injection",
+        "ankle dorsiflexion",
+        "rheumatic diseases",
+        "conservative treatment",
+        "Tendon Structure and Treatment",
+        "Lower Extremity Biomechanics and Pathologies",
+        "Foot and Ankle Surgery"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar fasciitis",
+      "snippet": "Heel pain, mostly caused by plantar fasciitis (PF), is a common complaint of many patients who requiring professional orthopedic care and are mostly suffering from chronic pain beneath their heels. Plantar fasciitis (PF) is also referred to as plantar heel pain, heel spur syndrome, or painful heel syndrome. It is an enthesopathy (an abnormality or injury at the site of attachment of a ligament or tendon to bone) of the origin of the plantar fascia at the medial tubercle of the calcaneus. It leads to inflammation of the thick tissue that creates the arch of the foot. Plantar fasciitis can be a ",
+      "full_text": "Heel pain, mostly caused by plantar fasciitis (PF), is a common complaint of many patients who requiring professional orthopedic care and are mostly suffering from chronic pain beneath their heels. Plantar fasciitis (PF) is also referred to as plantar heel pain, heel spur syndrome, or painful heel syndrome. It is an enthesopathy (an abnormality or injury at the site of attachment of a ligament or tendon to bone) of the origin of the plantar fascia at the medial tubercle of the calcaneus. It leads to inflammation of the thick tissue that creates the arch of the foot. Plantar fasciitis can be a nuisance to treat and, to date, we’ve had little high quality evidence to guide us. For some time we’ve noted the similarities between plantar fascial problems and tendinopathy. Back in 2006 Scott Wearing wrote an excellent paper on how the two structures shared similar pathology and similar response to load. The present article reviews studies done on the anatomy of plantar fasciitis and their histo-pathological features, factors associated with planter fasciitis, clinical features, imaging studies, differential diagnoses, and diverse treatment modalities for treatment of planter fasciitis, with special emphasis on non-surgical treatment. Anti-inflammatory agents, plantar stretching, and orthosis proved to have highest priority; corticosteroid injection, night splints and extracorporeal shock wave therapy were of next priority, in patients with planter fasciitis.",
+      "url": "https://openalex.org/W4248375447",
+      "_adapter": "openalex",
+      "authors": [
+        "Amit Dwivedi",
+        "Ashok Kumar"
+      ],
+      "venue": "Santosh University Journal of Health Sciences",
+      "publication_date": "2020",
+      "doi": "10.18231/2455-1732.2018.0003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "plantar fasciitis",
+        "heel pain",
+        "enthesopathy",
+        "plantar aponeurosis",
+        "calcaneus",
+        "tendinopathy",
+        "conservative treatment",
+        "corticosteroid injection",
+        "night splint",
+        "extracorporeal shock wave therapy",
+        "orthosis",
+        "anti-inflammatory agents",
+        "differential diagnosis",
+        "imaging",
+        "Tendon Structure and Treatment",
+        "Lower Extremity Biomechanics and Pathologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Treatment of proximal plantar fasciitis with ultrasound-guided steroid injection",
+      "snippet": "Treatment of proximal plantar fasciitis with ultrasound-guided steroid injection",
+      "full_text": null,
+      "url": "https://openalex.org/W2090045116",
+      "_adapter": "openalex",
+      "authors": [
+        "Wen‐Chung Tsai",
+        "Chung‐Li Wang",
+        "Fuk‐Tan Tang",
+        "Tsz-Ching Hsu",
+        "Kuang‐Hung Hsu",
+        "May‐Kuen Wong"
+      ],
+      "venue": "Archives of Physical Medicine and Rehabilitation",
+      "publication_date": "2000",
+      "doi": "10.1053/apmr.2000.9175",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "betamethasone",
+        "plantar fascia thickness",
+        "heel pain",
+        "compressibility index",
+        "energy dissipation ratio",
+        "heel pad thickness",
+        "corticosteroid injection complications",
+        "Tendon Structure and Treatment",
+        "Foot and Ankle Surgery",
+        "Lower Extremity Biomechanics and Pathologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The effectiveness of corticosteroid injection in the treatment of plantar fasciitis",
+      "snippet": "Plantar fasciitis is a common cause of heel pain in adults. Although it is usually a self-limiting condition, the pain may become prolonged and severe enough to cause significant distress and disruption to the patient's daily activities and work. PubMed and Cochrane Central Register of Controlled Trials databases were searched for randomised controlled trials (RCTs) and a total of ten RCTs were selected for evaluation. These RCTs involved the use of either palpation- or ultrasonography-guided corticosteroid injections in patients diagnosed with plantar fasciitis. All placebo-controlled RCTs sh",
+      "full_text": "Plantar fasciitis is a common cause of heel pain in adults. Although it is usually a self-limiting condition, the pain may become prolonged and severe enough to cause significant distress and disruption to the patient's daily activities and work. PubMed and Cochrane Central Register of Controlled Trials databases were searched for randomised controlled trials (RCTs) and a total of ten RCTs were selected for evaluation. These RCTs involved the use of either palpation- or ultrasonography-guided corticosteroid injections in patients diagnosed with plantar fasciitis. All placebo-controlled RCTs showed a significant reduction in pain with the use of corticosteroid injections. Some studies also showed that corticosteroid injections yielded better results than other treatment modalities. However, it is evident from these studies that the effects of corticosteroid injections are usually short-term, lasting 4-12 weeks in duration. Complications such as plantar fascia rupture are uncommon, but physicians need to weigh the treatment benefits against such risks.",
+      "url": "https://openalex.org/W1475774947",
+      "_adapter": "openalex",
+      "authors": [
+        "T ongqi Y ang"
+      ],
+      "venue": "Singapore Medical Journal",
+      "publication_date": "2015",
+      "doi": "10.11622/smedj.2015118",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "plantar fasciitis",
+        "corticosteroid injection",
+        "heel pain",
+        "ultrasound-guided injection",
+        "palpation-guided injection",
+        "analgesia",
+        "treatment efficacy",
+        "complications",
+        "plantar fascia rupture",
+        "Lower Extremity Biomechanics and Pathologies",
+        "Tendon Structure and Treatment",
+        "Foot and Ankle Surgery"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Shock waves ineffective in plantar fasciitis therapy",
+      "snippet": "Shock waves ineffective in plantar fasciitis therapy",
+      "full_text": null,
+      "url": "https://doi.org/10.7748/ns.17.49.10.s24",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Nursing Standard",
+      "publication_date": "2003",
+      "doi": "10.7748/ns.17.49.10.s24",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar fasciitis",
+      "snippet": "Plantar fasciitis",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/springerreference_39445",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SpringerReference",
+      "publication_date": "2011",
+      "doi": "10.1007/springerreference_39445",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "plantar fasciitis\n\nplantar fascia\nrupture\nPlantar Fasciitis, Rupture of the Plantar Fascia",
+      "snippet": "plantar fasciitis\n\nplantar fascia\nrupture\nPlantar Fasciitis, Rupture of the Plantar Fascia",
+      "full_text": null,
+      "url": "https://doi.org/10.1055/b-0034-102468",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Diagnostic Imaging of the Foot and Ankle",
+      "publication_date": "2015",
+      "doi": "10.1055/b-0034-102468",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar Fasciitis",
+      "snippet": "Plantar Fasciitis",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826171481.0046",
+      "_adapter": "crossref",
+      "authors": [
+        "Rose M. Moran-Kelly",
+        "Deirdre R. Heym"
+      ],
+      "venue": "Primary Care",
+      "publication_date": "2015",
+      "doi": "10.1891/9780826171481.0046",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Fasciitis, plantar and palmar",
+      "snippet": "Fasciitis, plantar and palmar",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/springerreference_38306",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SpringerReference",
+      "publication_date": "2011",
+      "doi": "10.1007/springerreference_38306",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Plantar Fasciitis",
+      "snippet": "Plantar Fasciitis",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-030-74625-4_32",
+      "_adapter": "crossref",
+      "authors": [
+        "James P. Ioli"
+      ],
+      "venue": "Principles of Orthopedic Practice for Primary Care Providers",
+      "publication_date": "2021",
+      "doi": "10.1007/978-3-030-74625-4_32",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Structure of the Standard Model",
+      "snippet": "The structure of the standard model is concisely summarized, including the standard model Lagrangian, spontaneous symmetry breaking, the reexpression of the Lagrangian in terms of mass eigenstates after symmetry breaking, and the gauge interactions. The problems of the standard model are described.",
+      "full_text": "The structure of the standard model is concisely summarized, including the standard model Lagrangian, spontaneous symmetry breaking, the reexpression of the Lagrangian in terms of mass eigenstates after symmetry breaking, and the gauge interactions. The problems of the standard model are described.",
+      "url": "https://arxiv.org/abs/hep-ph/0304186v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Paul Langacker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-04-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-ph/0304186v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical Applications of Plantar Pressure Measurement",
+      "snippet": "Plantar pressure measurements can provide valuable insight into various health characteristics in patients. In this study, we describe different plantar pressure devices available on the market and their clinical relevance. Current devices are either platform-based or wearable and consist of a variety of sensor technologies: resistive, capacitive, piezoelectric, and optical. The measurements collected from any of these sensors can be utilized for a range of clinical applications including patients with diabetes, trauma, deformity and cerebral palsy, stroke, cervical myelopathy, ankle instabili",
+      "full_text": "Plantar pressure measurements can provide valuable insight into various health characteristics in patients. In this study, we describe different plantar pressure devices available on the market and their clinical relevance. Current devices are either platform-based or wearable and consist of a variety of sensor technologies: resistive, capacitive, piezoelectric, and optical. The measurements collected from any of these sensors can be utilized for a range of clinical applications including patients with diabetes, trauma, deformity and cerebral palsy, stroke, cervical myelopathy, ankle instability, sports injuries, and Parkinsons disease. However, the proper technology should be selected based on the clinical need and the type of tests being performed on the device. In this review we provide the reader with a simple overview of the existing technologies their advantages and disadvantages and provide application examples for each. Moreover, we suggest new areas in orthopaedic that plantar pressure mapping technology can be utilized for increased quality of care.",
+      "url": "https://arxiv.org/abs/2401.04830v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kelsey Detels",
+        "David Shin",
+        "Harrison Wilson",
+        "Shanni Zhou",
+        "Andrew Chen",
+        "Jessica Rosendorf",
+        "Atta Taseh",
+        "Bardiya Akhbari",
+        "Joseph H. Schwab",
+        "Hamid Ghaednia"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.04830v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "N2RPP: An Adversarial Network to Rebuild Plantar Pressure for ACLD Patients",
+      "snippet": "Foot is a vital part of human, and lots of valuable information is embedded. Plantar pressure is one of which contains this information and it describes human walking features. It is proved that once one has trouble with lower limb, the distribution of plantar pressure will change to some degree. Plantar pressure can be converted into images according to some simple standards. In this paper, we take full advantage of these plantar pressure images for medical usage. We present N2RPP, a generative adversarial network (GAN) based method to rebuild plantar pressure images of anterior cruciate liga",
+      "full_text": "Foot is a vital part of human, and lots of valuable information is embedded. Plantar pressure is one of which contains this information and it describes human walking features. It is proved that once one has trouble with lower limb, the distribution of plantar pressure will change to some degree. Plantar pressure can be converted into images according to some simple standards. In this paper, we take full advantage of these plantar pressure images for medical usage. We present N2RPP, a generative adversarial network (GAN) based method to rebuild plantar pressure images of anterior cruciate ligament deficiency (ACLD) patients from low dimension features, which are extracted from an autoencoder. Through the result of experiments, the extracted features are a useful representation to describe and rebuild plantar pressure images. According to N2RPP's results, we find out that there are several noteworthy differences between normal people and patients. This can provide doctors a rough direction of adjusting plantar pressure to a better distribution to reduce patients' sore and pain during the rehabilitation treatment for ACLD.",
+      "url": "https://arxiv.org/abs/1805.02825v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yi Zhang",
+        "Zhengfei Wang",
+        "Guoxiong Xu",
+        "Hongshi Huang",
+        "Wenxin Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.02825v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Postpartum Sense-Making and AI in a Fragmented Care System",
+      "snippet": "Postpartum women must navigate health information across a fragmented landscape of clinicians, peers, online communities, influencers, and, increasingly, large language models (LLMs). Existing evaluations of LLMs in health contexts primarily ask whether systems provide accurate, safe, and readable information. We argue that these criteria, while essential, are insufficient for understanding how LLMs may affect postpartum care. LLMs enter an information ecology in which women are already required to reconcile competing forms of expertise, determine whether their experiences are normal or concer",
+      "full_text": "Postpartum women must navigate health information across a fragmented landscape of clinicians, peers, online communities, influencers, and, increasingly, large language models (LLMs). Existing evaluations of LLMs in health contexts primarily ask whether systems provide accurate, safe, and readable information. We argue that these criteria, while essential, are insufficient for understanding how LLMs may affect postpartum care. LLMs enter an information ecology in which women are already required to reconcile competing forms of expertise, determine whether their experiences are normal or concerning, and decide when and where to seek care. At the same time, online representations of motherhood and femininity shape which postpartum experiences are made visible and what forms of self-management are expected of women. Drawing together research on postpartum care gaps, online help-seeking, influencer cultures, gendered responsibility, and AI-supported health information, we position LLMs as emerging intermediaries within this broader care infrastructure. We argue that evaluating postpartum AI requires examining not only information quality, but also how these systems shape epistemic coordination, transitions to formal care, and the distribution of responsibility for making fragmented systems of care work.",
+      "url": "https://arxiv.org/abs/2611.28870v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Diana Freed",
+        "Maja Mishevska"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-11-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.28870v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Model for Medical Diagnosis Based on Plantar Pressure",
+      "snippet": "The process of determining which disease or condition explains a person's symptoms and signs can be very complicated and may be inaccurate in some cases. The general belief is that diagnosing diseases relies on doctors' keen intuition, rich experience and professional equipment. In this work, we employ ideas from recent advances in plantar pressure research and from the powerful capacity of the convolutional neural network for learning representations. Here, we propose a model using convolutional neural network based on plantar pressure for medical diagnosis. Our model learns a network that ma",
+      "full_text": "The process of determining which disease or condition explains a person's symptoms and signs can be very complicated and may be inaccurate in some cases. The general belief is that diagnosing diseases relies on doctors' keen intuition, rich experience and professional equipment. In this work, we employ ideas from recent advances in plantar pressure research and from the powerful capacity of the convolutional neural network for learning representations. Here, we propose a model using convolutional neural network based on plantar pressure for medical diagnosis. Our model learns a network that maps plantar pressure data to its corresponding medical diagnostic label. We then apply our model to make the medical diagnosis on datasets we collected from cooperative hospital and achieve an accuracy of 98.36%. We demonstrate that the model base on the convolutional neural network is competitive in medical diagnosis.",
+      "url": "https://arxiv.org/abs/1802.10316v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guoxiong Xu",
+        "Zhengfei Wang",
+        "Hongshi Huang",
+        "Wenxin Li",
+        "Can Liu",
+        "Shilei Liu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-02-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1802.10316v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Redistributing Voice and Responsibility: AI in Relationship-Centred Care",
+      "snippet": "Relationship-centred care (RCC) recognises that healthcare quality depends not only on outcomes, but on how voice, responsibility, and emotional labour are negotiated among patients, caregivers, and providers. As AI systems enter sensitive care contexts, they introduce a new participant into these negotiations. Drawing on empirical work in Advance Care Planning (ACP) and peer support, we argue that AI's primary impact in high-subjectivity domains is not optimisation but redistribution: it reorganises who speaks, who decides, and who bears moral responsibility. Across both settings, participant",
+      "full_text": "Relationship-centred care (RCC) recognises that healthcare quality depends not only on outcomes, but on how voice, responsibility, and emotional labour are negotiated among patients, caregivers, and providers. As AI systems enter sensitive care contexts, they introduce a new participant into these negotiations. Drawing on empirical work in Advance Care Planning (ACP) and peer support, we argue that AI's primary impact in high-subjectivity domains is not optimisation but redistribution: it reorganises who speaks, who decides, and who bears moral responsibility. Across both settings, participants were less concerned with technical accuracy than with relational consequences: whether AI would appropriately represent their decision, reduce burden, or blur accountability, scaffold connection, or subtly displace it. We identify three relational dimensions: authority, temporality, and visibility, through which AI reshapes care relationships, and propose design provocations centred on relational legibility, bounded agency, responsibility traceability, and non-substitutive scaffolding.",
+      "url": "https://arxiv.org/abs/2606.00028v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kellie Yu Hui Sim",
+        "Kenny Tsu Wei Choo"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-04-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2606.00028v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-11-25T01:02:37+0100"
+  "routes_added_at": "2026-11-25T01:02:37+0100",
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 658.7,
+      "crossref": 2332.6,
+      "arxiv": 593.1
+    }
+  },
+  "topic": {
+    "query": "standard care plantar fasciitis",
+    "keyword_query": "standard care plantar fasciitis",
+    "subject": [
+      "plantar",
+      "fasciitis"
+    ],
+    "facet": [
+      "standard",
+      "care"
+    ],
+    "captured_at": "2026-12-08T06:49:14Z"
+  }
 }

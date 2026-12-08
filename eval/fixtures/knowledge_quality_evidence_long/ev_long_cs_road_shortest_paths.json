@@ -38,6 +38,14 @@
       "acl_anthology": "Speed-up techniques for shortest paths on road networks",
       "crossref": "Speed-up techniques for shortest paths on road networks",
       "arxiv": "Speed-up techniques for shortest paths on road networks"
+    },
+    "topic": {
+      "openalex": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+      "crossref": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+      "arxiv": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+      "dblp": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+      "openreview": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+      "acl_anthology": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use"
     }
   },
   "routes": {
@@ -78,6 +86,25 @@
         "acl_anthology",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "arxiv",
+        "dblp",
+        "openreview",
+        "acl_anthology",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -96,6 +123,14 @@
       "dblp": 133.6,
       "openreview": 3170.8,
       "acl_anthology": 1198.2
+    },
+    "topic": {
+      "openalex": 673.4,
+      "crossref": 4075.7,
+      "arxiv": 1400.5,
+      "dblp": 141.2,
+      "openreview": 2262.2,
+      "acl_anthology": 1125.6
     }
   },
   "gold_route_discipline": "computer_science",
@@ -167,6 +202,18 @@
           "adapter": "openreview",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -201,6 +248,12 @@
           "adapter": "openreview",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -231,6 +284,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openreview",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "openreview",
           "rank": 4,
           "route_added": true
@@ -267,6 +326,12 @@
           "adapter": "openreview",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -296,6 +361,12 @@
           "query": "production",
           "adapter": "openreview",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -356,6 +427,12 @@
           "adapter": "acl_anthology",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -386,6 +463,12 @@
           "query": "production",
           "adapter": "acl_anthology",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -446,6 +529,12 @@
           "adapter": "acl_anthology",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -479,6 +568,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "acl_anthology",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "acl_anthology",
           "rank": 4,
           "route_added": true
@@ -1121,6 +1216,12 @@
           "adapter": "acl_anthology",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1158,6 +1259,12 @@
           "query": "standalone",
           "adapter": "acl_anthology",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 0,
           "route_added": true
         }
       ],
@@ -1221,6 +1328,12 @@
           "query": "standalone",
           "adapter": "acl_anthology",
           "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 7,
           "route_added": true
         }
       ],
@@ -1338,6 +1451,12 @@
           "adapter": "acl_anthology",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "acl_anthology",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1362,6 +1481,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 0
         }
@@ -1391,6 +1515,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -1418,6 +1547,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1442,6 +1576,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 3
         }
@@ -1471,6 +1610,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1497,6 +1641,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 5
         }
@@ -1577,6 +1726,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1612,6 +1766,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1644,6 +1803,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1669,6 +1833,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1700,6 +1869,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1725,6 +1899,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -1761,6 +1940,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -1791,6 +1975,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -2167,7 +2356,456 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Shortest Feasible Paths with Charging Stops for Battery Electric Vehicles",
+      "snippet": "We study the problem of minimizing overall trip time for battery electric vehicles in road networks. As battery capacity is limited, stops at charging stations may be inevitable. Careful route planning is crucial because charging stations are scarce and recharging is time-consuming. We extend the constrained shortest-path problem for electric vehicles with realistic models of charging stops, including varying charging power and battery-swapping stations. Although the resulting problem is theoretically hard, we propose a combination of algorithmic techniques to achieve good performance in pract",
+      "full_text": "We study the problem of minimizing overall trip time for battery electric vehicles in road networks. As battery capacity is limited, stops at charging stations may be inevitable. Careful route planning is crucial because charging stations are scarce and recharging is time-consuming. We extend the constrained shortest-path problem for electric vehicles with realistic models of charging stops, including varying charging power and battery-swapping stations. Although the resulting problem is theoretically hard, we propose a combination of algorithmic techniques to achieve good performance in practice. Extensive experimental evaluation shows that our approach (CHArge) enables computation of optimal solutions on realistic inputs even of continental scale. Finally, we investigate heuristic variants of CHArge that derive high-quality routes in well below a second on sensible instances.",
+      "url": "https://openalex.org/W2962104008",
+      "_adapter": "openalex",
+      "authors": [
+        "Moritz Baum",
+        "Julian Dibbelt",
+        "Andreas Gemsa",
+        "Dorothea Wagner",
+        "Tobias Zündorf"
+      ],
+      "venue": "Transportation Science",
+      "publication_date": "2019",
+      "doi": "10.1287/trsc.2018.0889",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "battery electric vehicles",
+        "battery replacement",
+        "shortest path",
+        "constrained shortest path",
+        "road network",
+        "charging power",
+        "vehicle routing",
+        "heuristics",
+        "Electric Vehicles and Infrastructure",
+        "Vehicle Routing Optimization Methods",
+        "Transportation Planning and Optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Building Blocks for Mapping Services",
+      "snippet": "Mapping services are ubiquitous on the Internet. These services enjoy a considerable user base. But it is often overlooked that providing a service on a global scale with virtually millions of users has been the playground of an oligopoly of a select few service providers are able to do so. Unfortunately, the literature on these solutions is more than scarce. This thesis adds a number of building blocks to the literature that explain how to design and implement a number of features.",
+      "full_text": "Mapping services are ubiquitous on the Internet. These services enjoy a considerable user base. But it is often overlooked that providing a service on a global scale with virtually millions of users has been the playground of an oligopoly of a select few service providers are able to do so. Unfortunately, the literature on these solutions is more than scarce. This thesis adds a number of building blocks to the literature that explain how to design and implement a number of features.",
+      "url": "https://openalex.org/W2729718555",
+      "_adapter": "openalex",
+      "authors": [
+        "Dennis Luxen"
+      ],
+      "venue": "Repository KITopen (Karlsruhe Institute of Technology)",
+      "publication_date": "2013",
+      "doi": "10.5445/ir/1000035705",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "map services",
+        "web services",
+        "service design",
+        "service implementation",
+        "market concentration",
+        "oligopoly",
+        "service providers",
+        "online services",
+        "Geographic Information Systems Studies",
+        "Cloud Computing and Resource Management",
+        "Mobile and Web Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Customizable and Jointly Optimized Route Planning: A Deep Architecture Enabling Differentiable Shortest-Path Search",
+      "snippet": "With the widespread use of online navigation and ride-hailing services, achieving optimal route planning for diverse user preferences has recently attracted increasing attention. Classic graph algorithms for pathfinding use heuristic cost functions to define edge weight, thus providing no optimality guarantee of route quality. Prior data-driven approaches equating ground truth of the optimal route with user trajectory, which is however moderately influenced by the navigation service, suffers from the feedback loop problem. To address these issues, we propose a deep architecture that is able to",
+      "full_text": "With the widespread use of online navigation and ride-hailing services, achieving optimal route planning for diverse user preferences has recently attracted increasing attention. Classic graph algorithms for pathfinding use heuristic cost functions to define edge weight, thus providing no optimality guarantee of route quality. Prior data-driven approaches equating ground truth of the optimal route with user trajectory, which is however moderately influenced by the navigation service, suffers from the feedback loop problem. To address these issues, we propose a deep architecture that is able to jointly optimize cost functions and route-ranking model towards any route preference. First, we run a multi-objective Dijkstra algorithm offline to collect the set of Pareto optimal routes, deeming it as the complete candidate set. Exploiting the property of such a set, we design a neural network structure that emulates shortest-path search and route ranking in an end-to-end differentiable manner. Second, we define route preference as a task of constrained optimization of route attributes, and propose a novel loss function that optimizes a single-objective variable, with other variables strictly under constraints. We conduct extensive experiments on real-world datasets. The results show that our architecture significantly outperforms state-of-the-art methods in route quality and customizability.",
+      "url": "https://openalex.org/W7213583218",
+      "_adapter": "openalex",
+      "authors": [
+        "Rui Zhao",
+        "Chao Chen",
+        "Longfei Xu",
+        "Chenguang Ji",
+        "Hengbin Cui",
+        "Kaikui Liu",
+        "Xiaolong Li"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026",
+      "doi": "10.48550/arxiv.2609.19996",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "route planning",
+        "shortest path search",
+        "route ranking",
+        "user preferences",
+        "constrained optimization",
+        "loss function design",
+        "navigation",
+        "ride-hailing",
+        "Transportation Planning and Optimization",
+        "Data Management and Algorithms",
+        "Traffic Prediction and Management Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Algorithm Engineering for Realistic Journey Planning in Transportation Networks",
+      "snippet": "Diese Dissertation beschäftigt sich mit der Routenplanung in Transportnetzen. Es werden neue, effiziente algorithmische Ansätze zur Berechnung optimaler Verbindungen in öffentlichen Verkehrsnetzen, Straßennetzen und multimodalen Netzen, die verschiedene Transportmodi miteinander verknüpfen, eingeführt. Im Fokus der Arbeit steht dabei die Praktikabilität der Ansätze, was durch eine ausführliche experimentelle Evaluation belegt wird.",
+      "full_text": "Diese Dissertation beschäftigt sich mit der Routenplanung in Transportnetzen. Es werden neue, effiziente algorithmische Ansätze zur Berechnung optimaler Verbindungen in öffentlichen Verkehrsnetzen, Straßennetzen und multimodalen Netzen, die verschiedene Transportmodi miteinander verknüpfen, eingeführt. Im Fokus der Arbeit steht dabei die Praktikabilität der Ansätze, was durch eine ausführliche experimentelle Evaluation belegt wird.",
+      "url": "https://openalex.org/W2630572680",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas Pajor"
+      ],
+      "venue": "Repository KITopen (Karlsruhe Institute of Technology)",
+      "publication_date": "2013",
+      "doi": "10.5445/ir/1000042955",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "journey planning",
+        "route planning",
+        "public transport",
+        "road network",
+        "multimodal transport",
+        "algorithm engineering",
+        "Transportation Planning and Optimization",
+        "Complexity and Algorithms in Graphs",
+        "Vehicle Routing Optimization Methods"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Contraction of Timetable Networks with Realistic Transfers",
+      "snippet": "Contraction of Timetable Networks with Realistic Transfers",
+      "full_text": null,
+      "url": "https://openalex.org/W1908662580",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert Geisberger"
+      ],
+      "venue": "Lecture notes in computer science",
+      "publication_date": "2010",
+      "doi": "10.1007/978-3-642-13193-6_7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "precomputation",
+        "shortest path",
+        "query time reduction",
+        "Transportation Planning and Optimization",
+        "Railway Systems and Energy Efficiency",
+        "Complexity and Algorithms in Graphs"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "DOS: a spatial system offering extremely high-throughput road distance computations",
+      "snippet": "Large analytic applications on road networks including simulations, logistics, location-based advertisement, and transportation planning require shortest distance/time methods that provide high throughput (i.e., distance/time computations per second). Our previous work discussed how to process graph distance computations in a PostgreSQL database on a large road network, e.g., 60K distance computations per second per machine, how to \"scale out\" by using a Spark cluster to achieve 73.8K distance computations per second per machine, and how to obtain a extremely high-throughput solution in memory",
+      "full_text": "Large analytic applications on road networks including simulations, logistics, location-based advertisement, and transportation planning require shortest distance/time methods that provide high throughput (i.e., distance/time computations per second). Our previous work discussed how to process graph distance computations in a PostgreSQL database on a large road network, e.g., 60K distance computations per second per machine, how to \"scale out\" by using a Spark cluster to achieve 73.8K distance computations per second per machine, and how to obtain a extremely high-throughput solution in memory for city-sized road networks, e.g., 6.7M distance computations per second. However, there is no solution that could achieve more than 1M throughput for large road networks. In an industrial setting, most state-of-the-art solutions yield 5K - 10K shortest distance computations per second per machine even with multi-threads. In this paper, we propose a new distance oracle system (DOS) for large road networks. It can solve most spatial analytic queries, and its throughput achieves 5M distance computations per second even on the whole USA road network. For example, a 10K × 10K origin-distance (OD) matrix can be computed in 20 seconds.",
+      "url": "https://openalex.org/W2900882452",
+      "_adapter": "openalex",
+      "authors": [
+        "Shangfu Peng",
+        "Jagan Sankaranarayanan",
+        "Hanan Samet"
+      ],
+      "venue": "ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems (SIGSPATIAL GIS)",
+      "publication_date": "2018",
+      "doi": "10.1145/3274895.3274898",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "road network",
+        "shortest path queries",
+        "distance oracles",
+        "origin-destination matrix",
+        "spatial analytics",
+        "road network analysis",
+        "Data Management and Algorithms",
+        "Graph Theory and Algorithms",
+        "Geographic Information Systems Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "High-Throughput Network Distance Computations for Spatial Analytics Inside Any Store",
+      "snippet": "In the past decades, shortest distance computation methods for road networks have been developed that focus on how to speed up the latency of a single source-target pair distance query. Large analytic applications on road networks including simulations (e.g., evacuation planning), logistics, location-based advertisement, and transportation planning require methods that provide high throughput (i.e., distance computations per second) and the ability to \"scale out\" by using large distributed computing clusters. Although decreasing the latency time for one source-target query results in reducing ",
+      "full_text": "In the past decades, shortest distance computation methods for road networks have been developed that focus on how to speed up the latency of a single source-target pair distance query. Large analytic applications on road networks including simulations (e.g., evacuation planning), logistics, location-based advertisement, and transportation planning require methods that provide high throughput (i.e., distance computations per second) and the ability to \"scale out\" by using large distributed computing clusters. Although decreasing the latency time for one source-target query results in reducing the total response time for a spatial analytic query, it is far from enough since these methods don’t take into account considerations such as cache results, query optimization, multi-threads, distributed systems, etc. This thesis broadly expands on the use of the distance oracle on road networks to achieve above goals. In the first part, we present a new framework termed the All-Store Distance Oracle (ASDO) for large road networks and shows how to efficiently compute it for any large road network in a distributed cluster. The ASDO representation is a well-separated pair decomposition (WSPD) of a road network using network distance instead of Euclidean distance. The ASDO representation benefits from the small size of the WSPD which enables the ASDO representation to answer ε-approximate network distance queries in a high-throughput rate and can be easily embedded within any database system including RDBMS, Column-oriented DBMS, and key-value stores. Experimental results show that the ASDO representation of the USA road network can be computed in a few hours using a modest size cluster. In comparison, previous database-centric approaches either do not scale to large road networks or are several orders of magnitude slower than the proposed ASDO for spatial queries. In the second part , we show how useful the ASDO representation is in real applications evaluating two proposed architectures on a variety of spatial analytic queries in common use such as KNN, distance matrix, and trajectory queries. One architecture is our ASDO representation embedded in PostgreSQL, and the other one is a widely used hybrid architecture in industry. Embedding the ASDO representation inside PostgreSQL supports the performance of complex analytic queries on road networks using standard SQL. This makes the results of ASDO simple to use, yet considerably expressive, compared to traditional methods that require extensive development effort. Experimental results indicate that our ASDO architecture within PostgreSQL can compute more than 60K road distance operations per second on a large road network (e.g., USA), which achieves 20× more throughput compared to the state-of-the-art shortest distance computation methods. In the third part, as some applications require the ability to scale out on large distributed computing clusters, a framework called SPDO is presented which implements an extremely fast distributed algorithm for computing spatial analytic queries on Apache Spark. The approach extends the ASDO representation which has now been adapted to use Spark’s resilient distributed dataset (RDD). SPDO improves the throughput by at least two orders of magnitude, which makes the approach suitable for applications that need to compute millions of network distances per second. Interviews with tens of related companies whom we deemed to be needy of performing some analytic queries on road networks led us to observe that they are usually concentrated in a local area spanning several cities, and need a high-throughput solution such as performing millions of shortest distance computations per second. In the forth part, we first demonstrate a solution, termed City Distance Oracles (CDO) to achieve as many as 7 million shortest distance computations per second per commodity machine on a city road network. Next, we extend CDO to yield a new distance oracle system (DOS) for gen",
+      "url": "https://openalex.org/W2963954813",
+      "_adapter": "openalex",
+      "authors": [
+        "Shangfu Peng"
+      ],
+      "venue": "University Libraries (University of Maryland)",
+      "publication_date": "2018",
+      "doi": "10.13016/pasn-bedc",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "network distance",
+        "road network",
+        "distance oracles",
+        "spatial analytics",
+        "distributed computing",
+        "spatial databases",
+        "PostgreSQL",
+        "spatial join",
+        "k-nearest neighbor queries",
+        "trajectory queries",
+        "spatial indexing",
+        "spatial partitioning",
+        "Data Management and Algorithms",
+        "Geographic Information Systems Studies",
+        "Computational Geometry and Mesh Generation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Engineering Route Planning Algorithms for Battery Electric Vehicles",
+      "snippet": "In this thesis, we study route planning algorithms designed to fulfill the specific requirements of battery electric vehicles. We propose algorithms for quickly finding routes that help the user in reliably reaching a destination before the battery fully depletes. Moreover, we introduce algorithmic tools for fast and accurate visualization of the remaining cruising range of a vehicle. Following the paradigm of Algorithm Engineering, our studies include algorithm design based on realistic models, thorough analysis of their complexity, and comprehensive experimental evaluation of all proposed te",
+      "full_text": "In this thesis, we study route planning algorithms designed to fulfill the specific requirements of battery electric vehicles. We propose algorithms for quickly finding routes that help the user in reliably reaching a destination before the battery fully depletes. Moreover, we introduce algorithmic tools for fast and accurate visualization of the remaining cruising range of a vehicle. Following the paradigm of Algorithm Engineering, our studies include algorithm design based on realistic models, thorough analysis of their complexity, and comprehensive experimental evaluation of all proposed techniques.",
+      "url": "https://openalex.org/W2966456106",
+      "_adapter": "openalex",
+      "authors": [
+        "Moritz Baum"
+      ],
+      "venue": "Repository KITopen (Karlsruhe Institute of Technology)",
+      "publication_date": "2018",
+      "doi": "10.5445/ir/1000082225",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "route planning",
+        "battery electric vehicles",
+        "algorithm engineering",
+        "range estimation",
+        "complexity analysis",
+        "Vehicle Routing Optimization Methods",
+        "Electric Vehicles and Infrastructure",
+        "Robotic Path Planning Algorithms"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficient shortest path query processing in dynamic road networks",
+      "snippet": "Efficient shortest path query processing in dynamic road networks",
+      "full_text": null,
+      "url": "https://doi.org/10.14264/e230b2e",
+      "_adapter": "crossref",
+      "authors": [
+        "Mengxuan Zhang"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.14264/e230b2e",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The shortest path problem on large‐scale real‐road networks",
+      "snippet": "Abstract The computation of shortest paths between different locations on a road network appears to be a key problem in many applications. Often, a shortest path is required in a very short time. In this article, we try to find an answer to the question of which shortest path algorithm for the one‐to‐one shortest path problem runs fastest on a large real‐road network. An extensive computational study is presented, in which six existing algorithms and a new label correcting algorithm are implemented in several variants and compared on the real‐road network of The Netherlands. In total, 168 vers",
+      "full_text": "Abstract The computation of shortest paths between different locations on a road network appears to be a key problem in many applications. Often, a shortest path is required in a very short time. In this article, we try to find an answer to the question of which shortest path algorithm for the one‐to‐one shortest path problem runs fastest on a large real‐road network. An extensive computational study is presented, in which six existing algorithms and a new label correcting algorithm are implemented in several variants and compared on the real‐road network of The Netherlands. In total, 168 versions are implemented, of which 18 versions are variants of the new algorithm and 60 versions are new by the application of bidirectional search. In the first part of the article we present a mathematical framework and a review of existing algorithms. We then describe combinations of existing algorithms with bidirectional search and heuristic‐estimate techniques based on Euclidean distance and landmarks. We also present some useful static reduction techniques. In the final part of the article we present results from computational tests on The Netherlands road network. The new algorithm, which combines concepts from previous work on buckets and label‐correcting techniques, has generally the shortest running times of any of the tested algorithms. © 2006 Wiley Periodicals, Inc. NETWORKS, Vol. 48(4), 182–194 2006",
+      "url": "https://doi.org/10.1002/net.20131",
+      "_adapter": "crossref",
+      "authors": [
+        "G.A. Klunder",
+        "H.N. Post"
+      ],
+      "venue": "Networks",
+      "publication_date": "2006",
+      "doi": "10.1002/net.20131",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Personalized route planning in road networks",
+      "snippet": "Computing shortest paths in road networks with millions of nodes and edges is challenging on its own. In the last few years, several preprocessing-based acceleration techniques have been developed to enable query answering orders of magnitudes faster than a plain Dijkstra computation. But most of these techniques work only if the metric which determines the optimal path is static or rarely changes. In contrast to that, we aim at answering personalized route planning queries. Here, every single query comes with a specification of its very own metric. This increases the combinatorial complexity ",
+      "full_text": "Computing shortest paths in road networks with millions of nodes and edges is challenging on its own. In the last few years, several preprocessing-based acceleration techniques have been developed to enable query answering orders of magnitudes faster than a plain Dijkstra computation. But most of these techniques work only if the metric which determines the optimal path is static or rarely changes. In contrast to that, we aim at answering personalized route planning queries. Here, every single query comes with a specification of its very own metric. This increases the combinatorial complexity of the problem significantly. We develop new preprocessing schemes that allow for real-time personalized route planning in huge road networks while keeping the memory footprint of the preprocessed data and subsequent queries small.",
+      "url": "https://openreview.net/forum?id=8VrWVA2kFr",
+      "_adapter": "openreview",
+      "authors": [
+        "Stefan Funke",
+        "Sabine Storandt"
+      ],
+      "venue": "ACM SIGSPATIAL GIS",
+      "publication_date": "1447",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "8VrWVA2kFr",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Group Processing of Simultaneous Shortest Path Queries in Road Networks",
+      "snippet": "The recent advancement of GPS-enabled mobile technologies and the proliferation of map-based applications are attracting an increasing number of people to use location based services (LBSs). Processing a larger number of simultaneous queries efficiently have become an important research topic in recent years. In this paper, we focus on an important class of LBSs, shortest path queries (SP-queries) in road networks. Given a source and a destination in a road network, an SP-query returns the path from the source to the destination that minimizes the travel time. We particularly focus on batch pr",
+      "full_text": "The recent advancement of GPS-enabled mobile technologies and the proliferation of map-based applications are attracting an increasing number of people to use location based services (LBSs). Processing a larger number of simultaneous queries efficiently have become an important research topic in recent years. In this paper, we focus on an important class of LBSs, shortest path queries (SP-queries) in road networks. Given a source and a destination in a road network, an SP-query returns the path from the source to the destination that minimizes the travel time. We particularly focus on batch processing of simultaneous SP-queries in road networks. Traditional systems that process one query at a time usually provide slow responses, causing the machine to flood with incoming queries. Existing fast solutions for SP-queries require expensive pre-processing steps and are incapable of adapting with the continuous change in traffic on the roads. We propose an efficient group based approach that provides an approximate solution with reduced cost and high accuracy. An important benefit of our approach is that it does not require expensive pre-processing. The key concept is to exploit the path-coherence property of road networks by grouping queries that share substantial common paths in their shortest paths and processing the group in a single pass. Our approach incurs an average relative error of 0.5% and is on average 6 times faster than the straightforward approach that evaluates each SP-query individually.",
+      "url": "https://ieeexplore.ieee.org/iel7/7263115/7264280/07264313.pdf",
+      "_adapter": "openreview",
+      "authors": [
+        "Radi Muhammad Reza",
+        "Mohammed Eunus Ali",
+        "Tanzima Hashem"
+      ],
+      "venue": "MDM (1) 2015",
+      "publication_date": "1420",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "conference_paper",
+      "openreview_forum_id": "vM2TPRsS2y",
+      "retrieval_method": "openreview_note_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openreview",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:16:53+0100"
+  "routes_added_at": "2026-12-07T15:16:53+0100",
+  "topic": {
+    "query": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+    "keyword_query": "faster shortest-path algorithms continental road networks plain Dijkstra real mapping services use",
+    "subject": [
+      "shortest-path",
+      "algorithms",
+      "continental",
+      "road",
+      "networks",
+      "plain",
+      "Dijkstra",
+      "real",
+      "mapping",
+      "services"
+    ],
+    "facet": [
+      "faster",
+      "use"
+    ],
+    "captured_at": "2026-12-08T06:41:21Z"
+  }
 }

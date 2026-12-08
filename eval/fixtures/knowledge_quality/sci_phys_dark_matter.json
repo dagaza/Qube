@@ -23,6 +23,11 @@
     "production": {
       "openalex": "What is the observational evidence for dark matter",
       "arxiv": "What is the observational evidence for dark matter"
+    },
+    "topic": {
+      "openalex": "observational dark matter",
+      "crossref": "observational dark matter",
+      "arxiv": "observational dark matter"
     }
   },
   "candidates": [
@@ -59,6 +64,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -145,6 +155,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -240,6 +255,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -274,6 +294,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -308,6 +333,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -335,6 +365,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -444,6 +479,598 @@
         }
       ],
       "label": null
+    },
+    {
+      "title": "Supersymmetry vis-à-vis Observation: Dark Matter Constraints, Global Fits and Statistical Issues",
+      "snippet": "Weak-scale supersymmetry is one of the most favoured theories beyond the Standard Model of particle physics that elegantly solves various theoretical and observational problems in both particle physics and cosmology. In this thesis, I describe the theoretical foundations of supersymmetry, issues that it can address and concrete supersymmetric models that are widely used in phenomenological studies. I discuss how the predictions of supersymmetric models may be compared with observational data from both colliders and cosmology. I show why constraints on supersymmetric parameters by direct and in",
+      "full_text": "Weak-scale supersymmetry is one of the most favoured theories beyond the Standard Model of particle physics that elegantly solves various theoretical and observational problems in both particle physics and cosmology. In this thesis, I describe the theoretical foundations of supersymmetry, issues that it can address and concrete supersymmetric models that are widely used in phenomenological studies. I discuss how the predictions of supersymmetric models may be compared with observational data from both colliders and cosmology. I show why constraints on supersymmetric parameters by direct and indirect searches of particle dark matter are of particular interest in this respect. Gamma-ray observations of astrophysical sources, in particular dwarf spheroidal galaxies, by the Fermi satellite, and recording nuclear recoil events and energies by future ton-scale direct detection experiments are shown to provide powerful tools in searches for supersymmetric dark matter and estimating supersymmetric parameters. I discuss some major statistical issues in supersymmetric global fits to experimental data. In particular, I further demonstrate that existing advanced scanning techniques may fail in correctly mapping the statistical properties of the parameter spaces even for the simplest supersymmetric models. Complementary scanning methods based on Genetic Algorithms are proposed.",
+      "url": "https://openalex.org/W1886588079",
+      "_adapter": "openalex",
+      "authors": [
+        "Y. Akrami"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011",
+      "doi": "10.48550/arxiv.1111.0710",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "weak scale supersymmetry",
+        "supersymmetric dark matter",
+        "dark matter constraints",
+        "global fit",
+        "genetic algorithm",
+        "gamma-ray observations",
+        "dwarf spheroidal galaxies",
+        "Fermi satellite",
+        "dark matter direct detection",
+        "indirect dark matter detection",
+        "supersymmetric models",
+        "Particle physics theoretical and experimental studies",
+        "Dark Matter and Cosmic Phenomena",
+        "Neutrino Physics Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observational constraints on the dark energy and dark matter mutual coupling",
+      "snippet": "We examine different phenomenological interaction models for Dark Energy and Dark Matter by performing statistical joint analysis with observational data arising from the 182 Gold type Ia supernova samples, the shift parameter of the Cosmic Microwave Background given by the three-year Wilkinson Microwave Anisotropy Probe observations, the baryon acoustic oscillation measurement from the Sloan Digital Sky Survey and age estimates of 35 galaxies. Including the time-dependent observable, we add sensitivity of measurement and give complementary results for the fitting. The compatibility among thre",
+      "full_text": "We examine different phenomenological interaction models for Dark Energy and Dark Matter by performing statistical joint analysis with observational data arising from the 182 Gold type Ia supernova samples, the shift parameter of the Cosmic Microwave Background given by the three-year Wilkinson Microwave Anisotropy Probe observations, the baryon acoustic oscillation measurement from the Sloan Digital Sky Survey and age estimates of 35 galaxies. Including the time-dependent observable, we add sensitivity of measurement and give complementary results for the fitting. The compatibility among three different data sets seem to imply that the coupling between dark energy and dark matter is a small positive value, which satisfies the requirement to solve the coincidence problem and the second law of thermodynamics, being compatible with previous estimates.",
+      "url": "https://openalex.org/W2138774202",
+      "_adapter": "openalex",
+      "authors": [
+        "Chang Qing Feng",
+        "Bin Wang",
+        "Elcio Abdalla",
+        "Ru-Keng Su"
+      ],
+      "venue": "Physics Letters B",
+      "publication_date": "2008",
+      "doi": "10.1016/j.physletb.2008.05.066",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "interacting dark energy",
+        "dark energy",
+        "dark matter",
+        "Type Ia supernovae",
+        "cosmic microwave background shift parameter",
+        "baryon acoustic oscillations",
+        "galaxy age",
+        "coincidence problem",
+        "second law of thermodynamics",
+        "cosmological constraints",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observationally determining the properties of dark matter",
+      "snippet": "Determining the properties of the dark components of the universe remains one of the outstanding challenges in cosmology. We explore how upcoming CMB anisotropy measurements, galaxy power spectrum data, and supernova (SN) distance measurements can observationally constrain their gravitational properties with minimal assumptions on the theoretical side. SN observations currently suggest the existence of dark matter with an exotic equation of state $p/\\ensuremath{\\rho}\\ensuremath{\\lesssim}\\ensuremath{-}1/3$ that accelerates the expansion of the universe. When combined with CMB anisotropy measure",
+      "full_text": "Determining the properties of the dark components of the universe remains one of the outstanding challenges in cosmology. We explore how upcoming CMB anisotropy measurements, galaxy power spectrum data, and supernova (SN) distance measurements can observationally constrain their gravitational properties with minimal assumptions on the theoretical side. SN observations currently suggest the existence of dark matter with an exotic equation of state $p/\\ensuremath{\\rho}\\ensuremath{\\lesssim}\\ensuremath{-}1/3$ that accelerates the expansion of the universe. When combined with CMB anisotropy measurements, SN or galaxy survey data can in principle determine the equation of state and density of this component separately, regardless of their value, as long as the universe is spatially flat. Combining these pairs creates a sharp consistency check. If $p/\\ensuremath{\\rho}\\ensuremath{\\gtrsim}\\ensuremath{-}1/2,$ then the clustering behavior (sound speed) of the dark component can be determined so as to test the scalar-field ``quintessence'' hypothesis. If the exotic matter turns out instead to be simply a cosmological constant $(p/\\ensuremath{\\rho}=\\ensuremath{-}1),$ the combination of CMB and galaxy survey data should provide a significant detection of the remaining dark matter, the neutrino background radiation (NBR). The gross effect of its density or temperature on the expansion rate is ill constrained as it can be mimicked by a change in the matter density. However, anisotropies of the NBR break this degeneracy and should be detectable by upcoming experiments.",
+      "url": "https://openalex.org/W2111725499",
+      "_adapter": "openalex",
+      "authors": [
+        "Wayne Hu",
+        "Daniel J. Eisenstein",
+        "Max Tegmark",
+        "Martin J. White"
+      ],
+      "venue": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "publication_date": "1998",
+      "doi": "10.1103/physrevd.59.023512",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "dark matter equation of state",
+        "cosmic microwave background anisotropies",
+        "galaxy power spectrum",
+        "supernova distance measurement",
+        "cosmological constant",
+        "quintessence",
+        "dark matter clustering",
+        "sound velocity",
+        "spatial flatness",
+        "consistency checking",
+        "degeneracy breaking",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Observational constraints on dark matter–dark energy scattering cross section",
+      "snippet": "In this letter, we report precise and robust observational constraints on the dark matter–dark energy scattering cross section, using the latest data from cosmic microwave background (CMB) Planck temperature and polarization, baryon acoustic oscillations (BAO) measurements and weak gravitational lensing data from Canada–France–Hawaii Telescope Lensing Survey (CFHTLenS). The scattering scenario consists of a pure momentum exchange between the dark components, and we find $$\\sigma _d < 10^{-29} \\, \\mathrm{cm^2} \\, (m_\\mathrm{dm} \\, c^2/\\mathrm{Gev})$$ at 95% CL from the joint analysis (CMB + BAO",
+      "full_text": "In this letter, we report precise and robust observational constraints on the dark matter–dark energy scattering cross section, using the latest data from cosmic microwave background (CMB) Planck temperature and polarization, baryon acoustic oscillations (BAO) measurements and weak gravitational lensing data from Canada–France–Hawaii Telescope Lensing Survey (CFHTLenS). The scattering scenario consists of a pure momentum exchange between the dark components, and we find $$\\sigma _d < 10^{-29} \\, \\mathrm{cm^2} \\, (m_\\mathrm{dm} \\, c^2/\\mathrm{Gev})$$ at 95% CL from the joint analysis (CMB + BAO + CFHTLenS), where $$m_\\mathrm{dm}$$ is a typical dark matter particle mass. We notice that the scattering among the dark components may influence the growth of large scale structure in the Universe, leaving the background cosmology unaltered.",
+      "url": "https://openalex.org/W2750900636",
+      "_adapter": "openalex",
+      "authors": [
+        "Suresh Kumar",
+        "Rafael C. Nunes"
+      ],
+      "venue": "The European Physical Journal C",
+      "publication_date": "2017",
+      "doi": "10.1140/epjc/s10052-017-5334-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "scattering cross section",
+        "momentum transfer",
+        "dark matter",
+        "dark energy",
+        "large-scale structure growth",
+        "baryon acoustic oscillations",
+        "weak gravitational lensing",
+        "CFHTLenS",
+        "Planck CMB data",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter in Galaxies: Observational overview",
+      "snippet": "I review the observational side of the present state of the debate about the dark matter in galaxies, with emphasis on the core/cusp problem in low surface brightness galaxies, and the question of maximum/sub-maximum disks in spiral galaxies. Some remarks are made about the dwarf spheroidals around the Milky Way, and about elliptical galaxies.",
+      "full_text": "I review the observational side of the present state of the debate about the dark matter in galaxies, with emphasis on the core/cusp problem in low surface brightness galaxies, and the question of maximum/sub-maximum disks in spiral galaxies. Some remarks are made about the dwarf spheroidals around the Milky Way, and about elliptical galaxies.",
+      "url": "https://openalex.org/W1600806516",
+      "_adapter": "openalex",
+      "authors": [
+        "Albert Bosma"
+      ],
+      "venue": "Symposium - International Astronomical Union",
+      "publication_date": "2004",
+      "doi": "10.1017/s0074180900182865",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dark matter",
+        "galaxies",
+        "core-cusp problem",
+        "low surface brightness galaxies",
+        "spiral galaxy disks",
+        "dwarf spheroidal galaxies",
+        "Milky Way",
+        "elliptical galaxies",
+        "galaxy rotation curves",
+        "Galaxies: Formation, Evolution, Phenomena",
+        "Dark Matter and Cosmic Phenomena",
+        "Stellar, planetary, and galactic studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Generalized Chaplygin gas as a unified scenario of dark matter/energy: Observational constraints",
+      "snippet": "Although various cosmological observations congruously suggest that our universe is dominated by two dark components, the cold dark matter without pressure and the dark energy with negative pressure, the nature and origin of these components is yet unknow. The generalized Chaplygin gas (gCg), parametrized by an equation of state, , was recently proposed to be a candidate of the unified dark matter/energy (UDME) scenarios. In this work, we investigate some observational constraints on it. We mainly focus our attention on the constraints from recent measurements of the X-ray gas mass fractions i",
+      "full_text": "Although various cosmological observations congruously suggest that our universe is dominated by two dark components, the cold dark matter without pressure and the dark energy with negative pressure, the nature and origin of these components is yet unknow. The generalized Chaplygin gas (gCg), parametrized by an equation of state, , was recently proposed to be a candidate of the unified dark matter/energy (UDME) scenarios. In this work, we investigate some observational constraints on it. We mainly focus our attention on the constraints from recent measurements of the X-ray gas mass fractions in clusters of galaxies published by Allen et al. ([CITE], MNRAS, 334, L11; [CITE], 342, 257) and the dimensionless coordinate distances to type Ia supernovae and Fanaroff-Riley type IIb radio galaxies compiled by Daly & Djorgovski ([CITE], ApJ, 597, 9). We obtain the confidence region on the two parameters fully characterizing gCg, and α, from a combined analysis of these databases, where is the energy density of gCg at present. It is found that and , at a 95% confidence level, which is consistent within the errors with the standard dark matter + dark energy model, i.e., the case of . Particularly, the standard Chaplygin gas () is ruled out as a feasible UDME by the data at a 99% confidence level.",
+      "url": "https://openalex.org/W2123834446",
+      "_adapter": "openalex",
+      "authors": [
+        "Zong‐Hong Zhu"
+      ],
+      "venue": "Astronomy and Astrophysics",
+      "publication_date": "2004",
+      "doi": "10.1051/0004-6361:20040236",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "generalized Chaplygin gas",
+        "dark matter",
+        "dark energy",
+        "equation of state",
+        "X-ray gas mass fraction",
+        "galaxy clusters",
+        "Type Ia supernovae",
+        "cosmological constraints",
+        "Cosmology and Gravitation Theories",
+        "Dark Matter and Cosmic Phenomena",
+        "Galaxies: Formation, Evolution, Phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark matter: Observational manifestation and experimental searches (volume 3, in three volumes «Dark energy and dark matter in the Universe»)",
+      "snippet": "Dark matter: Observational manifestation and experimental searches (volume 3, in three volumes «Dark energy and dark matter in the Universe»)",
+      "full_text": null,
+      "url": "https://doi.org/10.15407/akademperiodyka.287.356",
+      "_adapter": "crossref",
+      "authors": [
+        "V. Shulga"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.15407/akademperiodyka.287.356",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter: Observational Aspects",
+      "snippet": "Dark Matter: Observational Aspects",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-94-009-4772-6_49",
+      "_adapter": "crossref",
+      "authors": [
+        "Jaan Einasto",
+        "Mihkel Joeveer",
+        "Enn Saar"
+      ],
+      "venue": "Dark Matter in the Universe",
+      "publication_date": "1987",
+      "doi": "10.1007/978-94-009-4772-6_49",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observational Constraints on Models with an Interaction between Dark Energy and Dark Matter",
+      "snippet": "Observational Constraints on Models with an Interaction between Dark Energy and Dark Matter",
+      "full_text": null,
+      "url": "https://doi.org/10.11606/t.43.2014.tde-20012015-123002",
+      "_adapter": "crossref",
+      "authors": [
+        "André Alencar da Costa"
+      ],
+      "venue": null,
+      "publication_date": "2016",
+      "doi": "10.11606/t.43.2014.tde-20012015-123002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hints of Noncold Dark Matter? Observational Constraints on Barotropic Dark Matter with a Constant Equation of State Parameter",
+      "snippet": "Hints of Noncold Dark Matter? Observational Constraints on Barotropic Dark Matter with a Constant Equation of State Parameter",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.5235471",
+      "_adapter": "crossref",
+      "authors": [
+        "yanhong yao",
+        "Jianqi Liu"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5235471",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observational and theoretical motivation for particle dark matter",
+      "snippet": "Observational and theoretical motivation for particle dark matter",
+      "full_text": null,
+      "url": "https://doi.org/10.1088/978-1-6817-4269-4ch2",
+      "_adapter": "crossref",
+      "authors": [
+        "Andrea Albert"
+      ],
+      "venue": "Searching for Dark Matter with Cosmic Gamma Rays",
+      "publication_date": "2016",
+      "doi": "10.1088/978-1-6817-4269-4ch2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark energy: observational evidence and theoretical models ( volume 1, in three volumes «Dark energy and dark matter in the Universe»)",
+      "snippet": "Dark energy: observational evidence and theoretical models ( volume 1, in three volumes «Dark energy and dark matter in the Universe»)",
+      "full_text": null,
+      "url": "https://doi.org/10.15407/akademperiodyka.240.380",
+      "_adapter": "crossref",
+      "authors": [
+        "V. Shulga"
+      ],
+      "venue": null,
+      "publication_date": "2013",
+      "doi": "10.15407/akademperiodyka.240.380",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Observational tests and theoretical developments of hybrid MOND dark matter models",
+      "snippet": "The putative effects of dark matter are most easily explained by a collisionless fluid on cosmological scales and by Modified Newtonian Dynamics (MOND) on galactic scales. Hybrid MOND dark matter models combine the successes of dark matter on cosmological scales and those of MOND on galactic scales. An example of such a model is superfluid dark matter (SFDM) which postulates that this differing behavior with scale is caused by a single underlying substance with two phases. In this thesis, I highlight successful observational tests of SFDM regarding strong lensing and the Milky Way rotation cur",
+      "full_text": "The putative effects of dark matter are most easily explained by a collisionless fluid on cosmological scales and by Modified Newtonian Dynamics (MOND) on galactic scales. Hybrid MOND dark matter models combine the successes of dark matter on cosmological scales and those of MOND on galactic scales. An example of such a model is superfluid dark matter (SFDM) which postulates that this differing behavior with scale is caused by a single underlying substance with two phases. In this thesis, I highlight successful observational tests of SFDM regarding strong lensing and the Milky Way rotation curve. I also discuss three problems due to the double role of the aforementioned single underlying substance and show how these may be avoided. Finally, I introduce a novel Cherenkov radiation constraint for hybrid MOND dark matter models. This constraint is different from standard modified gravity Cherenkov radiation constraints because such hybrid models allow even non-relativistic objects like stars to emit Cherenkov radiation.",
+      "url": "https://doi.org/10.21248/gups.68018",
+      "_adapter": "crossref",
+      "authors": [
+        "Tobias Mistele"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.21248/gups.68018",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "DARK ENERGY WITHOUT DARK ENERGY: AVERAGE OBSERVATIONAL QUANTITIES",
+      "snippet": "DARK ENERGY WITHOUT DARK ENERGY: AVERAGE OBSERVATIONAL QUANTITIES",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789814293792_0032",
+      "_adapter": "crossref",
+      "authors": [
+        "DAVID L. WILTSHIRE"
+      ],
+      "venue": "Dark Matter in Astrophysics and Particle Physics",
+      "publication_date": "2009",
+      "doi": "10.1142/9789814293792_0032",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Large Synoptic Survey Telescope: Dark Energy Science Collaboration",
+      "snippet": "This white paper describes the LSST Dark Energy Science Collaboration (DESC), whose goal is the study of dark energy and related topics in fundamental physics with data from the Large Synoptic Survey Telescope (LSST). It provides an overview of dark energy science and describes the current and anticipated state of the field. It makes the case for the DESC by laying out a robust analytical framework for dark energy science that has been defined by its members and the comprehensive three-year work plan they have developed for implementing that framework. The analysis working groups cover five ke",
+      "full_text": "This white paper describes the LSST Dark Energy Science Collaboration (DESC), whose goal is the study of dark energy and related topics in fundamental physics with data from the Large Synoptic Survey Telescope (LSST). It provides an overview of dark energy science and describes the current and anticipated state of the field. It makes the case for the DESC by laying out a robust analytical framework for dark energy science that has been defined by its members and the comprehensive three-year work plan they have developed for implementing that framework. The analysis working groups cover five key probes of dark energy: weak lensing, large scale structure, galaxy clusters, Type Ia supernovae, and strong lensing. The computing working groups span cosmological simulations, galaxy catalogs, photon simulations and a systematic software and computational framework for LSST dark energy data analysis. The technical working groups make the connection between dark energy science and the LSST system. The working groups have close linkages, especially through the use of the photon simulations to study the impact of instrument design and survey strategy on analysis methodology and cosmological parameter estimation. The white paper describes several high priority tasks identified by each of the 16 working groups. Over the next three years these tasks will help prepare for LSST analysis, make synergistic connections with ongoing cosmological surveys and provide the dark energy community with state of the art analysis tools. Members of the community are invited to join the LSST DESC, according to the membership policies described in the white paper. Applications to sign up for associate membership may be made by submitting the Web form at http://www.slac.stanford.edu/exp/lsst/desc/signup.html with a short statement of the work they wish to pursue that is relevant to the LSST DESC.",
+      "url": "https://arxiv.org/abs/1211.0310v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "LSST Dark Energy Science Collaboration"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-11-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1211.0310v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dark Matter in the Coming Decade: Complementary Paths to Discovery and Beyond",
+      "snippet": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from al",
+      "full_text": "In this report we summarize the many dark matter searches currently being pursued through four complementary approaches: direct detection, indirect detection, collider experiments, and astrophysical probes. The essential features of broad classes of experiments are described, each with their own strengths and weaknesses. The complementarity of the different dark matter searches is discussed qualitatively and illustrated quantitatively in two simple theoretical frameworks. Our primary conclusion is that the diversity of possible dark matter candidates requires a balanced program drawing from all four approaches.",
+      "url": "https://arxiv.org/abs/1305.1605v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Bauer",
+        "James Buckley",
+        "Matthew Cahill-Rowley",
+        "Randel Cotta",
+        "Alex Drlica-Wagner",
+        "Jonathan L. Feng",
+        "Stefan Funk",
+        "JoAnne Hewett",
+        "Dan Hooper",
+        "Ahmed Ismail",
+        "Manoj Kaplinghat",
+        "Alexander Kusenko",
+        "Konstantin Matchev",
+        "Daniel McKinsey",
+        "Tom Rizzo",
+        "William Shepherd",
+        "Tim M. P. Tait",
+        "Alexander M. Wijangco",
+        "Matthew Wood"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-05-07",
+      "doi": "10.1016/j.dark.2015.04.001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1305.1605v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Multi-wavelength Searches for Particle Dark Matter",
+      "snippet": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and po",
+      "full_text": "If dark matter particles pair annihilate into stable Standard Model particles, a population of energetic, non-thermal electrons and positrons is necessarily produced. The secondary radiation resulting from the energy losses of this non-standard population (including synchrotron and inverse Compton up-scattering of background radiation photons) in turn produces a peculiar multi-wavelength spectrum, extending from radio to gamma-ray frequencies. We give here an overview of multi-wavelength searches for dark matter, including the expected injection spectrum and production rate of electrons and positrons from dark matter annihilation, the computation of the effects of propagation and energy losses and the actual multi-wavelength emission. We then outline the application of this general framework to the case of galaxy clusters (specifically Coma, 1E 0657-56 - the so-called Bullet cluster - and Ophiuchus) and of dwarf spheroidal galaxies (including Draco, Fornax, Ursa Minor and Carina). We also review the application of multi-wavelength search strategies to our own Milky Way, and more specifically to the Galactic center environment, to dark galactic mini-halos and to the so-called WMAP haze and other radio data. We argue that multi-wavelength observations will complement gamma-ray observations as probes of particle dark matter, since the expected luminosities at different frequencies are generically comparable. The indirect search for dark matter with astronomical observations at various frequencies is therefore a crucial and indispensable element in the quest for the fundamental nature of dark matter.",
+      "url": "https://arxiv.org/abs/1001.4086v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Stefano Profumo",
+        "Piero Ullio"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-01-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1001.4086v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Rotation curves in Bose-Einstein Condensate Dark Matter Halos",
+      "snippet": "The study of the rotation curves of spiral galaxies reveals a nearly constant cored density distribution of Cold Dark Matter. N-body simulations however lead to a cuspy distribution on the galactic scale, with a central peak. A Bose-Einstein condensate (BEC) of light particles naturally solves this problem by predicting a repulsive force, obstructing the formation of the peak. After succinctly presenting the BEC model, we test it against rotation curve data for a set of 3 High Surface Brightness (HSB), 3 Low Surface Brightness (LSB) and 3 dwarf galaxies. The BEC model gives a similar fit to th",
+      "full_text": "The study of the rotation curves of spiral galaxies reveals a nearly constant cored density distribution of Cold Dark Matter. N-body simulations however lead to a cuspy distribution on the galactic scale, with a central peak. A Bose-Einstein condensate (BEC) of light particles naturally solves this problem by predicting a repulsive force, obstructing the formation of the peak. After succinctly presenting the BEC model, we test it against rotation curve data for a set of 3 High Surface Brightness (HSB), 3 Low Surface Brightness (LSB) and 3 dwarf galaxies. The BEC model gives a similar fit to the Navarro-Frenk-White (NFW) dark matter model for all HSB and LSB galaxies in the sample. For dark matter dominated dwarf galaxies the addition of the BEC component improved more upon the purely baryonic fit than the NFW component. Thus despite the sharp cut-off of the halo density, the BEC dark matter candidate is consistent with the rotation curve data of all types of galaxies.",
+      "url": "https://arxiv.org/abs/1312.3715v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. Dwornik",
+        "Z. Keresztes",
+        "L. Á. Gergely"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-12-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1312.3715v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
   "recaptures": {
@@ -575,5 +1202,38 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 1099.3,
+      "crossref": 2188.0,
+      "arxiv": 634.4
+    }
+  },
+  "topic": {
+    "query": "observational dark matter",
+    "keyword_query": "observational dark matter",
+    "subject": [
+      "observational"
+    ],
+    "facet": [
+      "dark",
+      "matter"
+    ],
+    "captured_at": "2026-12-08T06:45:12Z"
   }
 }

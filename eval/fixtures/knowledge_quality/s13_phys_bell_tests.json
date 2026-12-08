@@ -26,10 +26,29 @@
       "inspire_hep": "What do loophole-free Bell test experiments show about quantum entanglement",
       "crossref": "What do loophole-free Bell test experiments show about quantum entanglement",
       "openalex": "What do loophole-free Bell test experiments show about quantum entanglement"
+    },
+    "topic": {
+      "arxiv": "loophole-free Bell test experiments quantum entanglement",
+      "inspire_hep": "loophole-free Bell test experiments quantum entanglement",
+      "openalex": "loophole-free Bell test experiments quantum entanglement",
+      "crossref": "loophole-free Bell test experiments quantum entanglement"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "arxiv",
+        "inspire_hep",
+        "openalex",
+        "crossref"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "arxiv",
         "inspire_hep",
@@ -73,6 +92,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -112,6 +136,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -186,6 +215,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -228,6 +262,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -267,6 +306,16 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -313,6 +362,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -346,6 +400,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -386,6 +445,741 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Detection efficiency for loophole-free Bell tests with entangled states affected by colored noise",
+      "snippet": "Loophole-free Bell tests for quantum nonlocality and long-distance secure communication require photodetection efficiencies beyond a threshold eta_{crit} that depends on the Bell inequality and the noise affecting the entangled state received by the distant parties. Most calculations of eta_{crit} assume that the noise is random and can be modeled as white noise. However, most sources suffer from colored noise. Indeed, since entangled states are usually created as a superposition of two possible deexcitation paths, a partial distinguishability between the two processes leads to the appearance ",
+      "full_text": "Loophole-free Bell tests for quantum nonlocality and long-distance secure communication require photodetection efficiencies beyond a threshold eta_{crit} that depends on the Bell inequality and the noise affecting the entangled state received by the distant parties. Most calculations of eta_{crit} assume that the noise is random and can be modeled as white noise. However, most sources suffer from colored noise. Indeed, since entangled states are usually created as a superposition of two possible deexcitation paths, a partial distinguishability between the two processes leads to the appearance of colored noise in the generated state. Recently, there was a proposal for a loophole-free Bell test [A. Cabello and F. Sciarrino, Phys. Rev. X 2, 021010 (2012)], where a specific colored noise appears as a consequence of the precertification of the photon's presence through single-photon spontaneous parametric down-conversion. Here we obtain eta_{crit}, the optimal quantum states, and the local settings for a loophole-free Bell test as a function of the amount of colored noise. We consider three bipartite Bell inequalities with n dichotomic settings: Clauser-Horne-Shimony-Holt (n=2), I_{3322} (n=3), and A_5 (n=4), both for the case of symmetric efficiencies, corresponding to photon-photon Bell tests, and for the totally asymmetric case, corresponding to atom-photon Bell tests. Remarkably, in all these cases, eta_{crit} is robust against the colored noise. The present analysis can find application in any test of Bell inequalities in which the dominant noise is of the colored type.",
+      "url": "https://arxiv.org/abs/1206.2290v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gustavo Cañas",
+        "Johanna F. Barra",
+        "Esteban S. Gómez",
+        "Gustavo Lima",
+        "Fabio Sciarrino",
+        "Adan Cabello"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-06-11",
+      "doi": "10.1103/PhysRevA.87.012113",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1206.2290v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Entanglement dynamics in hybrid quantum circuits",
+      "snippet": "The central philosophy of statistical mechanics (stat-mech) and random-matrix theory of complex systems is that while individual instances are essentially intractable to simulate, the statistical properties of random ensembles obey simple universal \"laws\". This same philosophy promises powerful methods for studying the dynamics of quantum information in ideal and noisy quantum circuits -- for which classical description of individual circuits is expected to be generically intractable. Here, we review recent progress in understanding the dynamics of quantum information in ensembles of random qu",
+      "full_text": "The central philosophy of statistical mechanics (stat-mech) and random-matrix theory of complex systems is that while individual instances are essentially intractable to simulate, the statistical properties of random ensembles obey simple universal \"laws\". This same philosophy promises powerful methods for studying the dynamics of quantum information in ideal and noisy quantum circuits -- for which classical description of individual circuits is expected to be generically intractable. Here, we review recent progress in understanding the dynamics of quantum information in ensembles of random quantum circuits, through a stat-mech lens. We begin by reviewing discoveries of universal features of entanglement growth, operator spreading, thermalization, and chaos in unitary random quantum circuits, and their relation to stat-mech problems of random surface growth and noisy hydrodynamics. We then explore the dynamics of monitored random circuits, which can loosely be thought of as noisy dynamics arising from an environment monitoring the system, and exhibit new types of measurement-induced phases and criticality. Throughout, we attempt to give a pedagogical introduction to various technical methods, and to highlight emerging connections between concepts in stat-mech, quantum information and quantum communication theory.",
+      "url": "https://arxiv.org/abs/2111.08018v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew C. Potter",
+        "Romain Vasseur"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-11-15",
+      "doi": "10.1007/978-3-031-03998-0_9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2111.08018v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Optimal statistical analyses of Bell experiments",
+      "snippet": "We show how both smaller and more reliable p-values can be computed in Bell-type experiments by using statistical deviations from no-signalling equalities to reduce statistical noise in the estimation of Bell's S or Eberhard's J. Further improvement is obtained by using Wilks' likelihood ratio test based on the four tetranomially distributed vectors of counts of the four different outcome combinations, one 4-vector for each of the four setting combinations. The methodology is illustrated by application to the loophole-free Bell experiments of 2015 and 2016 performed in Delft and Munich, at NIS",
+      "full_text": "We show how both smaller and more reliable p-values can be computed in Bell-type experiments by using statistical deviations from no-signalling equalities to reduce statistical noise in the estimation of Bell's S or Eberhard's J. Further improvement is obtained by using Wilks' likelihood ratio test based on the four tetranomially distributed vectors of counts of the four different outcome combinations, one 4-vector for each of the four setting combinations. The methodology is illustrated by application to the loophole-free Bell experiments of 2015 and 2016 performed in Delft and Munich, at NIST, and in Vienna respectively; and also to the earlier Innsbruck experiment of Weihs et al. (1998) and the recent Munich experiment of Zhang et al. (2022), which investigates use of a loophole-free Bell experiment as part of a protocol for Device Independent Quantum Key Distribution, DIQKD.",
+      "url": "https://arxiv.org/abs/2209.00702v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Richard D. Gill"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-09-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2209.00702v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Magic Moments: A Collaboration with John Bell",
+      "snippet": "I want to give an impression of the time I spent together with John S. Bell, of the atmosphere of our collaboration and friendship. I briefly review our work, the methods of nonrelativistic approximations to quantum field theory for calculating the properties of heavy quark-antiquark bound states.",
+      "full_text": "I want to give an impression of the time I spent together with John S. Bell, of the atmosphere of our collaboration and friendship. I briefly review our work, the methods of nonrelativistic approximations to quantum field theory for calculating the properties of heavy quark-antiquark bound states.",
+      "url": "https://arxiv.org/abs/2302.05777v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "R. A. Bertlmann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-02-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2302.05777v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Robust long-distance entanglement and a loophole-free Bell test with ions and photons",
+      "snippet": "Two trapped ions that are kilometers apart can be entangled by the joint detection of two photons, each coming from one of the ions, in a basis of entangled states. Such a detection is possible with linear optical elements. The use of two-photon interference allows entanglement distribution without interferometric sensitivity to the path length of the photons. The present method of creating entangled ions also opens up the possibility of a loophole-free test of Bell's inequalities.",
+      "full_text": "Two trapped ions that are kilometers apart can be entangled by the joint detection of two photons, each coming from one of the ions, in a basis of entangled states. Such a detection is possible with linear optical elements. The use of two-photon interference allows entanglement distribution without interferometric sensitivity to the path length of the photons. The present method of creating entangled ions also opens up the possibility of a loophole-free test of Bell's inequalities.",
+      "url": "https://arxiv.org/abs/quant-ph/0303023v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Christoph Simon",
+        "William T. M. Irvine"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2003-03-05",
+      "doi": "10.1103/PhysRevLett.91.110405",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "quant-ph/0303023v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Heralded Mapping of Photonic Entanglement into Single Atoms in Free Space: Proposal for a Loophole-Free Bell Test",
+      "snippet": "An obvious way to entangle two atoms located at remote locations is to produce a pair of entangled photons half-way between the two atoms, to sent one photon to each location and to subsequently map the photonic entanglement into the atoms. The efficiency of this process is, however, fundamentally limited due to overall transmission losses. We propose a method to herald the success of the mapping operation in free space without destroying nor revealing the stored quantum state. Interestingly for a Bell test, the heralding signal does not open the detection loophole provided the measurement cho",
+      "full_text": "An obvious way to entangle two atoms located at remote locations is to produce a pair of entangled photons half-way between the two atoms, to sent one photon to each location and to subsequently map the photonic entanglement into the atoms. The efficiency of this process is, however, fundamentally limited due to overall transmission losses. We propose a method to herald the success of the mapping operation in free space without destroying nor revealing the stored quantum state. Interestingly for a Bell test, the heralding signal does not open the detection loophole provided the measurement choice is performed once the heralding is obtained only. We show through a detailed feasibility study that this approach could provide an attractive alternative to Bell tests where the atom--atom entanglement is created from atom--photon entanglement using an entanglement swapping operation.",
+      "url": "https://arxiv.org/abs/1303.6261v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nicolas Sangouard",
+        "Jean-Daniel Bancal",
+        "Philipp Muller",
+        "Joyee Ghosh",
+        "Jurgen Eschner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-03-25",
+      "doi": "10.1088/1367-2630/15/8/085004",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1303.6261v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Non-local Physics with Superconducting Circuits",
+      "snippet": "Entanglement and non-locality constitute two of the defining features of quantum physics. The non-local nature of certain entangled systems can be demonstrated in a Bell test, which experimentally rules out local descriptions of the effect. Moreover, non-local entanglement, proven via Bell tests, serves as a novel resource in quantum information processing, enabling tasks impossible with only classical means. Specifically, such applications include testing the correct working of quantum devices with minimal assumptions about them, distributing a provably private key between parties in a quantu",
+      "full_text": "Entanglement and non-locality constitute two of the defining features of quantum physics. The non-local nature of certain entangled systems can be demonstrated in a Bell test, which experimentally rules out local descriptions of the effect. Moreover, non-local entanglement, proven via Bell tests, serves as a novel resource in quantum information processing, enabling tasks impossible with only classical means. Specifically, such applications include testing the correct working of quantum devices with minimal assumptions about them, distributing a provably private key between parties in a quantum network, or generating certified random bits. Bell test experiments considered fully robust for testing fundamental physics and for the aforementioned applications must be free of loopholes, i.e. additional assumptions on the experimental implementation. These experiments are technically hard to achieve, as they impose strict quality requirements and tight technical constraints on the experimental setup. Such loophole-free Bell tests have so far been demonstrated with polarization-encoded photons, NV-centers in diamond, and neutral atoms. In this thesis, we realize a loophole-free Bell test with superconducting circuits, a prime contender for building large-scale quantum computing systems. We place a specific focus on closing the locality loophole, which is the necessity to prevent classical communication between the two parties involved in each repetition of a Bell test. This requires to entangle two superconducting circuits at a space-like separated distance of tens of meters given the Bell test protocol time of about 100 ns, a particularly challenging feat given the confines of dilution refrigerators in experiments involving microwave-frequency based superconducting circuits. Addressing this challenge, we present a unique 30-meter-long cryogenic microwave quantum link system, and we discuss its operation in detail. We further summarize the other critical building blocks of the experiment, such as fast, high-fidelity readout, random measurement basis choice, and precise synchronization and time control of two remote electronic setups. Combining these tools in a single experimental system, we present the first loophole-free Bell test with superconducting quantum bits, a landmark experiment in the field of circuit quantum electrodynamics. Furthermore, we demonstrate the use of a loophole-free Bell inequality violation for a task in quantum information processing with superconducting circuits. Specifically, we implement device-independent self-testing of a superconducting circuit system, showcasing the first successful use of the resource of non-local entanglement on a platform at the forefront of quantum computing. The results presented in this thesis pave the way for using non-local quantum effects with superconducting circuits to power further, novel quantum communication and distributed quantum computing algorithms, and for fundamental physics research.",
+      "url": "https://inspirehep.net/literature/2766516",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Storz, Simon"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "2766516",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A fundamental test and an application of quantum entanglement",
+      "snippet": "This work describes two experiments that are based on correlation measurements between entangled photons, spatially separated by 144 km between the Canary Islands, La Palma and Tenerife.The first of which contributes to the debate of whether or not quantum mechanical predictions can be described within a local realistic frame, a question that plays a fundamental role in the foundation of quantum mechanics ever since the famous Einstein-Podolsky-Rosen (EPR) “paradox” [1]. The experiment presented is a test of the CHSH form [2] of Bell’s inequality [3], simultaneously closing two out of three po",
+      "full_text": "This work describes two experiments that are based on correlation measurements between entangled photons, spatially separated by 144 km between the Canary Islands, La Palma and Tenerife.The first of which contributes to the debate of whether or not quantum mechanical predictions can be described within a local realistic frame, a question that plays a fundamental role in the foundation of quantum mechanics ever since the famous Einstein-Podolsky-Rosen (EPR) “paradox” [1]. The experiment presented is a test of the CHSH form [2] of Bell’s inequality [3], simultaneously closing two out of three possible “loopholes”for local realism that can arise in an experimental Bell test. These two loopholes are the locality loophole and the freedom-of-choice loophole. The latter has not been addressed experimentally so far and was closed for the first time in our experiment by space-like separating the setting choice from the photon pair emission. Unfortunately, the third crucial loophole, i.e., the fair-sampling loophole [4], could not be closed dueto inefficient photon detection. However, our experiment is the first to close more than one loophole at a time. By violating the CHSH inequality by more than 16 standard deviations with Sexp = 2.37 ± 0.023, this is the most conclusive violation of local realism to date and represents an important step towards a completely loophole-free Bell test, which is one of the most significant still-unresolved challenges in fundamental physics.Within the second experiment described, the intriguing properties of photonic entanglement are exploited for demonstrating entanglement based quantum key distribution(QKD), probably one of the most mature applications in the field of quantum information and quantum communication. In high loss situations, such as in the case of future satellite based or optical fiber based quantum communication networks, it is important to implement the most efficient experimental QKD scheme. It has recently been emphasized [5] that entanglement based quantum key distribution systems can tolerate higher channel losses compared to systems based on weak coherent laser pulses. This is in particular the case when the entangled photon source is located symmetrically between the two receiver stations, called Alice and Bob. We experimentally studied this important advantage by implementing different entanglement based QKD setups on a 144 km free-space link between the two Canary Islands, La Palma and Tenerife. We studied three different configurations that operated at two-photon attenuations of 35 dB, 58 dB and71 dB, respectively. In these experiments, the entangled photon source was placed either at Alice’s location, asymmetrically between Alice and Bob or symmetrically in the middle between Alice and Bob. In addition, we show that our experimental results agree well with the theoretical model devised in [5], which we applied to our experimental parameters.Compared to the expected link attenuations in a low-earth-orbit (LEO) satellite to ground scenario [6], as it might be implemented in a future network, we expect from our results that entanglement based QKD systems are suitable to be used within either a single-downlink configuration or a configuration with two simultaneous downlinks [7].",
+      "url": "https://inspirehep.net/literature/3186001",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Scheidl, Thomas"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": "2009",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "3186001",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Bell's Nonlocality Can be Tested through Einstein-Podolsky-Rosen Steering",
+      "snippet": "Quantum nonlocality has recently been classified into three distinct types: quantum entanglement, Einstein-Podolsky-Rosen (EPR) steering, and Bell's nonlocality. Experimentally Bell's nonlocality is usually tested by quantum violation of the Clause-Horne-Shimony-Holt (CHSH) inequality in the two-qubit system. Bell's nonlocality is the strongest type of nonlocality, also due this reason Bell-test experiments have encountered both the locality loophole and the detection loophole for a very long time. As a weaker nonlocality, EPR steering naturally escapes from the locality loophole and is corres",
+      "full_text": "Quantum nonlocality has recently been classified into three distinct types: quantum entanglement, Einstein-Podolsky-Rosen (EPR) steering, and Bell's nonlocality. Experimentally Bell's nonlocality is usually tested by quantum violation of the Clause-Horne-Shimony-Holt (CHSH) inequality in the two-qubit system. Bell's nonlocality is the strongest type of nonlocality, also due this reason Bell-test experiments have encountered both the locality loophole and the detection loophole for a very long time. As a weaker nonlocality, EPR steering naturally escapes from the locality loophole and is correspondingly easier to be demonstrated without the detection loophole. In this work, we trigger an extraordinary approach to investigate Bell's nonlocality, which is strongly based on the EPR steering. We present a theorem, showing that for any two-qubit state $τ$, if its mapped state $ρ$ is EPR steerable, then the state $τ$ must be Bell nonlocal. The result not only pinpoints a deep connection between EPR steering and Bell's nonlocality, but also sheds a new light to realize a loophole-free Bell-test experiment (without the CHSH inequality) through the violation of steering inequality.",
+      "url": "https://arxiv.org/abs/1510.06640",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Chen, Jing-Ling",
+        "Ye, Xiang-Jun"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "3026309",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Detection-Loophole-Free Test of Quantum Nonlocality, and Applications",
+      "snippet": "We present a source of entangled photons that violates a Bell inequality free of the ``fair-sampling'' assumption, by over 7 standard deviations. This violation is the first reported experiment with photons to close the detection loophole, and we demonstrate enough ``efficiency'' overhead to eventually perform a fully loophole-free test of local realism. The entanglement quality is verified by maximally violating additional Bell tests, testing the upper limit of quantum correlations. Finally, we use the source to generate ``device-independent'' private quantum random numbers at rates over 4 or",
+      "full_text": "We present a source of entangled photons that violates a Bell inequality free of the ``fair-sampling'' assumption, by over 7 standard deviations. This violation is the first reported experiment with photons to close the detection loophole, and we demonstrate enough ``efficiency'' overhead to eventually perform a fully loophole-free test of local realism. The entanglement quality is verified by maximally violating additional Bell tests, testing the upper limit of quantum correlations. Finally, we use the source to generate ``device-independent'' private quantum random numbers at rates over 4 orders of magnitude beyond previous experiments.",
+      "url": "https://arxiv.org/abs/1306.5772",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Christensen, B.G.",
+        "McCusker, K.T.",
+        "Altepeter, J.B.",
+        "Calkins, B.",
+        "Gerrits, T.",
+        "Lita, A.E.",
+        "Miller, A.",
+        "Shalm, L.K.",
+        "Zhang, Y.",
+        "Nam, S.W.",
+        "Brunner, N.",
+        "Lim, C.C. W.",
+        "Gisin, N.",
+        "Kwiat, P.G."
+      ],
+      "venue": "Phys.Rev.Lett.",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2707887",
+      "citation_count": 364,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantum Nonlocality with Spins in Diamond",
+      "snippet": "In this thesis we experimentally investigate quantum nonlocality: entangled states of spatially separated objects. Entanglement is one of the most striking consequences of the quantum formalism developed in the 1920's; the predicted outcomes of independent measurements on entangled objects reveal strong correlations that cannot be explained by classical physics. Early on, such predictions led physicists to doubt the validity and completeness of quantum theory. At the same time, entanglement is a key resource for applications in quantum information processing and a pre-requisite for many tasks ",
+      "full_text": "In this thesis we experimentally investigate quantum nonlocality: entangled states of spatially separated objects. Entanglement is one of the most striking consequences of the quantum formalism developed in the 1920's; the predicted outcomes of independent measurements on entangled objects reveal strong correlations that cannot be explained by classical physics. Early on, such predictions led physicists to doubt the validity and completeness of quantum theory. At the same time, entanglement is a key resource for applications in quantum information processing and a pre-requisite for many tasks in quantum communication and computation.<br/><br/>This thesis attempts to answer two application driven questions: Firstly, can we generate useful entangled states of solid state spins for applications in quantum information processing? Secondly, can we use such entangled states as a resource to teleport an unknown quantum state?<br/><br/>Finally, we ask a foundational question: Are our entangled states indeed inconsistent with the classical notions of free choice, locality and realism? Can we prove this experimentally, under the minimal assumptions of a loophole-free Bell test? <br/><br/>To answer these questions we use single spins in ultra-pure diamonds. In particular, we use the electronic and nuclear spins associated with single nitrogen-vacancy (NV) defects. The NV centre is a point defect in diamond, consisting of a substitutional nitrogen (N) atom and a neighbouring missing carbon atom (vacancy, V). The NV centre possesses bound electronic states, whose energy levels lie well within the bandgap of the diamond host and whose spin degree of freedom can be used as a quantum bit (qubit). Because of the large diamond bandgap and the 99% spin free carbon-12 environment, the electronic spin qubit has exceptional coherence properties even at room temperature. Optical and microwave fields allow control of the electronic spin, which in turn allows control of nearby nuclear spins (the host nitrogen nuclear spin, and nearby carbon-13 spins). At liquid helium temperatures, spin-preserving optical transitions provide a powerful optical interface to the electronic spin, allowing, for example, projective readout of the spin state.<br/><br/>By employing a protocol where entanglement is heralded by the detection of a single photon from each of two NV centres in diamonds separated by three metres, we find we can answer the first question in the affirmative. We show for the first time heralded entanglement between solid state quantum systems separated by a human-scale distance.<br/><br/>Then, by combining the heralded entanglement with a deterministic local Bell state measurement and fast feed-forward, we show for the first time unconditional quantum teleportation over human-scale distances. We teleport an unknown quantum state from a nuclear spin in one diamond to an electronic spin in a diamond three meters away.<br/><br/>Finally, by employing techniques from the previous experiments, we implement the first loophole-free Bell test. We separate two diamonds by 1.3 kilometres and optimize all operational fidelities, collection efficiencies and rates. This allows us to generate heralded entanglement between them approximately once an hour. The distance provides us with time to read out the electronic spin state in each diamond, faster than any lightlike signal could travel between them. The high-fidelity entangled state preparation and spin readout are sufficient to violate the Clauser-Horne-Shimony-Holt Bell-inequality. Combined with fast random number generators and a robust statistical analysis, we find a significant rejection of the local-realist hypothesis, without requiring additional experimental assumptions.<br/><br/>The results in this thesis open the door to various applications in quantum information processing. In particular, a remote photonic entangling operation may enable future quantum networks. In such a network the nodes would be fo",
+      "url": "https://inspirehep.net/literature/2113797",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Hensen, Bas Jorrit"
+      ],
+      "venue": "INSPIRE-HEP",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "inspire_recid": "2113797",
+      "citation_count": 0,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tractable protocol for detection-loophole-free Bell tests over long distances",
+      "snippet": "Certifying genuine nonclassical correlations over long distances is essential for device-independent quantum information. In photonic platforms, however, this remains challenging due to photon loss, which opens the detection loophole, rendering violations increasingly difficult for less-efficient detectors. Eberhard showed that using nonmaximally entangled states lowers the detection-efficiency threshold to 66.7%, but existing photonic approaches are restricted to short distances with linear transmittance scaling. Conversely, single-photon event-ready schemes extend the distance with favorable",
+      "full_text": "Certifying genuine nonclassical correlations over long distances is essential for device-independent quantum information. In photonic platforms, however, this remains challenging due to photon loss, which opens the detection loophole, rendering violations increasingly difficult for less-efficient detectors. Eberhard showed that using nonmaximally entangled states lowers the detection-efficiency threshold to 66.7%, but existing photonic approaches are restricted to short distances with linear transmittance scaling. Conversely, single-photon event-ready schemes extend the distance with favorable square-root scaling with channel transmittance, yet still demand detection efficiencies above 82.6%. Here, we propose the first all-photonic, heralded entanglement distribution protocol that unifies these two advances: It achieves a postselection-free violation at the Eberhard limit while preserving twin-field-like scaling. We identify the loss independent of the vacuum component amplitude of the prepared state as the source of this enhancement. Our approach addresses both resilience to loss and scalability, providing a practical route toward long-distance, loophole-free Bell tests and device-independent applications with current technology.",
+      "url": "https://arxiv.org/abs/2506.05048",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Alwehaibi, Yazeed K.",
+        "Mer, Ewan",
+        "Machado, Gerard J.",
+        "Yu, Shang",
+        "Walmsley, Ian A.",
+        "Patel, Raj B."
+      ],
+      "venue": "Phys.Rev.Res.",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2930083",
+      "citation_count": 8,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Experimental post-selection loophole-free time-bin and energy-time nonlocality with integrated photonics",
+      "snippet": "Time-bin (TB) and energy-time (ET) entanglements are crucial resources for long-distance quantum information processing. However, their standard implementations suffer from the so-called post-selection loophole that allows for classical simulation and thus prevents quantum advantage. The post-selection loophole has been addressed in proof-of-principle experiments. An open problem though is to close it in real-life applications based on integrated technologies. This is especially important since, so far, all integrated sources of TB and ET entanglements suffer from the post-selection loophole. ",
+      "full_text": "Time-bin (TB) and energy-time (ET) entanglements are crucial resources for long-distance quantum information processing. However, their standard implementations suffer from the so-called post-selection loophole that allows for classical simulation and thus prevents quantum advantage. The post-selection loophole has been addressed in proof-of-principle experiments. An open problem though is to close it in real-life applications based on integrated technologies. This is especially important since, so far, all integrated sources of TB and ET entanglements suffer from the post-selection loophole. Here, we report post-selection loophole-free certification of TB or ET entanglement in integrated technologies, by implementing in a silicon nitride chip the “hug” scheme [Phys. Rev. Lett.102, 040401 (2009)PRLTAO0031-900710.1103/PhysRevLett.102.040401] and certifying genuine TB entanglement through the violation of a Bell inequality.",
+      "url": "https://arxiv.org/abs/2302.06522",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Santagiustina, Francesco B.L.",
+        "Agnesi, Costantino",
+        "Alarcón, Alvaro",
+        "Cabello, Adán",
+        "Xavier, Guilherme B.",
+        "Villoresi, Paolo",
+        "Vallone, Giuseppe"
+      ],
+      "venue": "Optica",
+      "publication_date": "2024",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2631760",
+      "citation_count": 18,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Experimental high-dimensional two-photon entanglement and violations of generalized Bell inequalities",
+      "snippet": "Bell’s theorem experiments, which test the completeness of quantum mechanics, have a number of loopholes. However, one type—detection loopholes—becomes smaller when the measurement has more possible outcomes. Bell’s inequality is now violated in tests with as many as 11 different results. Quantum entanglement1,2 plays a vital role in many quantum-information and communication tasks3. Entangled states of higher-dimensional systems are of great interest owing to the extended possibilities they provide. For example, they enable the realization of new types of quantum information scheme that can o",
+      "full_text": "Bell’s theorem experiments, which test the completeness of quantum mechanics, have a number of loopholes. However, one type—detection loopholes—becomes smaller when the measurement has more possible outcomes. Bell’s inequality is now violated in tests with as many as 11 different results. Quantum entanglement1,2 plays a vital role in many quantum-information and communication tasks3. Entangled states of higher-dimensional systems are of great interest owing to the extended possibilities they provide. For example, they enable the realization of new types of quantum information scheme that can offer higher-information-density coding and greater resilience to errors than can be achieved with entangled two-dimensional systems (see ref.&nbsp;4 and references therein). Closing the detection loophole in Bell test experiments is also more experimentally feasible when higher-dimensional entangled systems are used5. We have measured previously untested correlations between two photons to experimentally demonstrate high-dimensional entangled states. We obtain violations of Bell-type inequalities generalized to d-dimensional systems6 up to d=12. Furthermore, the violations are strong enough to indicate genuine 11-dimensional entanglement. Our experiments use photons entangled in orbital angular momentum7, generated through spontaneous parametric down-conversion8,9, and manipulated using computer-controlled holograms.",
+      "url": "https://arxiv.org/abs/1104.5087",
+      "_adapter": "inspire_hep",
+      "authors": [
+        "Dada, Adetunmise C.",
+        "Leach, Jonathan",
+        "Buller, Gerald S.",
+        "Padgett, Miles J.",
+        "Andersson, Erika"
+      ],
+      "venue": "Nature Phys.",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "inspire_recid": "2733709",
+      "citation_count": 456,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "inspire_hep",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Loophole-free Bell inequality violation with superconducting circuits",
+      "snippet": "Superposition, entanglement and non-locality constitute fundamental features of quantum physics. The fact that quantum physics does not follow the principle of local causality1-3 can be experimentally demonstrated in Bell tests4 performed on pairs of spatially separated, entangled quantum systems. Although Bell tests, which are widely regarded as a litmus test of quantum physics, have been explored using a broad range of quantum systems over the past 50 years, only relatively recently have experiments free of so-called loopholes5 succeeded. Such experiments have been performed with spins in ni",
+      "full_text": "Superposition, entanglement and non-locality constitute fundamental features of quantum physics. The fact that quantum physics does not follow the principle of local causality1-3 can be experimentally demonstrated in Bell tests4 performed on pairs of spatially separated, entangled quantum systems. Although Bell tests, which are widely regarded as a litmus test of quantum physics, have been explored using a broad range of quantum systems over the past 50 years, only relatively recently have experiments free of so-called loopholes5 succeeded. Such experiments have been performed with spins in nitrogen-vacancy centres6, optical photons7-9 and neutral atoms10. Here we demonstrate a loophole-free violation of Bell's inequality with superconducting circuits, which are a prime contender for realizing quantum computing technology11. To evaluate a Clauser-Horne-Shimony-Holt-type Bell inequality4, we deterministically entangle a pair of qubits12 and perform fast and high-fidelity measurements13 along randomly chosen bases on the qubits connected through a cryogenic link14 spanning a distance of 30 metres. Evaluating more than 1 million experimental trials, we find an average S value of 2.0747 ± 0.0033, violating Bell's inequality with a P value smaller than 10-108. Our work demonstrates that non-locality is a viable new resource in quantum information technology realized with superconducting circuits with potential applications in quantum communication, quantum computing and fundamental physics15.",
+      "url": "https://openalex.org/W4376130945",
+      "_adapter": "openalex",
+      "authors": [
+        "Simon Storz",
+        "Josua Schär",
+        "Anatoly Kulikov",
+        "Paul Magnard",
+        "Philipp Kurpiers",
+        "Janis Lütolf",
+        "T. Walter",
+        "Adrian Copetudo",
+        "Kevin Reuer",
+        "Abdulkadir Akın",
+        "Jean-Claude Besse",
+        "Mihai S. Gabureac",
+        "Graham J. Norris",
+        "Andrés Rosario Hamann",
+        "Ferran Martin Ciurana",
+        "José Martinez",
+        "Waldimar Amaya",
+        "Morgan W. Mitchell",
+        "Carlos Abellán",
+        "Jean-Daniel Bancal",
+        "Nicolas Sangouard",
+        "Baptiste Royer",
+        "Alexandre Blais",
+        "Andreas J. Wallraff"
+      ],
+      "venue": "Nature",
+      "publication_date": "2023",
+      "doi": "10.1038/s41586-023-05885-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bell inequality violation",
+        "loophole-free Bell tests",
+        "superconducting circuits",
+        "nonlocality",
+        "local causality",
+        "CHSH inequality",
+        "qubit entanglement",
+        "quantum communication",
+        "quantum computing",
+        "Quantum Information and Cryptography",
+        "Quantum Mechanics and Applications",
+        "Mechanical and Optical Resonators"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres",
+      "snippet": "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres",
+      "full_text": null,
+      "url": "https://openalex.org/W1709784975",
+      "_adapter": "openalex",
+      "authors": [
+        "Bas Hensen",
+        "Hannes Bernien",
+        "A. Dréau",
+        "Andreas Reiserer",
+        "Norbert Kalb",
+        "Machiel Blok",
+        "Justus W. Ruitenberg",
+        "R. F. L. Vermeulen",
+        "Raymond N. Schouten",
+        "Carlos Abellán",
+        "Waldimar Amaya",
+        "Valerio Pruneri",
+        "Morgan W. Mitchell",
+        "Matthew Markham",
+        "Daniel J. Twitchen",
+        "David Elkouss",
+        "Stephanie Wehner",
+        "T. H. Taminiau",
+        "Ronald Hanson"
+      ],
+      "venue": "Nature",
+      "publication_date": "2015",
+      "doi": "10.1038/nature15759",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loophole-free Bell tests",
+        "Bell inequality violation",
+        "local realism",
+        "CHSH inequality",
+        "locality loophole",
+        "detection loophole",
+        "fair sampling assumption",
+        "quantum nonlocality",
+        "quantum information processing",
+        "Quantum Mechanics and Applications",
+        "Quantum Information and Cryptography",
+        "Quantum and electron transport phenomena"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Significant-Loophole-Free Test of Bell’s Theorem with Entangled Photons",
+      "snippet": "Local realism is the worldview in which physical properties of objects exist independently of measurement and where physical influences cannot travel faster than the speed of light. Bell's theorem states that this worldview is incompatible with the predictions of quantum mechanics, as is expressed in Bell's inequalities. Previous experiments convincingly supported the quantum predictions. Yet, every experiment requires assumptions that provide loopholes for a local realist explanation. Here, we report a Bell test that closes the most significant of these loopholes simultaneously. Using a well-",
+      "full_text": "Local realism is the worldview in which physical properties of objects exist independently of measurement and where physical influences cannot travel faster than the speed of light. Bell's theorem states that this worldview is incompatible with the predictions of quantum mechanics, as is expressed in Bell's inequalities. Previous experiments convincingly supported the quantum predictions. Yet, every experiment requires assumptions that provide loopholes for a local realist explanation. Here, we report a Bell test that closes the most significant of these loopholes simultaneously. Using a well-optimized source of entangled photons, rapid setting generation, and highly efficient superconducting detectors, we observe a violation of a Bell inequality with high statistical significance. The purely statistical probability of our results to occur under local realism does not exceed 3.74×10^{-31}, corresponding to an 11.5 standard deviation effect.",
+      "url": "https://openalex.org/W2174298480",
+      "_adapter": "openalex",
+      "authors": [
+        "Marissa Giustina",
+        "Marijn A. M. Versteegh",
+        "Sören Wengerowsky",
+        "Johannes Handsteiner",
+        "Armin Hochrainer",
+        "Kevin Phelan",
+        "Fabian Steinlechner",
+        "Johannes Kofler",
+        "Jan-Åke Larsson",
+        "Carlos Abellán",
+        "Waldimar Amaya",
+        "Valerio Pruneri",
+        "Morgan W. Mitchell",
+        "J. Beyer",
+        "Thomas Gerrits",
+        "Adriana E. Lita",
+        "Lynden K. Shalm",
+        "Sae Woo Nam",
+        "Thomas Scheidl",
+        "Rupert Ursin",
+        "Bernhard Wittmann",
+        "Anton Zeilinger"
+      ],
+      "venue": "Physical Review Letters",
+      "publication_date": "2015",
+      "doi": "10.1103/physrevlett.115.250401",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bell's theorem",
+        "Bell inequalities",
+        "local realism",
+        "entangled photons",
+        "loophole-free Bell tests",
+        "superconducting detectors",
+        "quantum nonlocality",
+        "quantum foundations",
+        "Quantum Mechanics and Applications",
+        "Quantum Information and Cryptography",
+        "Noncommutative and Quantum Gravity Theories"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Postselection-Loophole-Free Time-Bin Entanglement Bell Test",
+      "snippet": "Postselection-Loophole-Free Time-Bin Entanglement Bell Test",
+      "full_text": null,
+      "url": "https://doi.org/10.1364/fio.2019.jtu4a.130",
+      "_adapter": "crossref",
+      "authors": [
+        "Francesco Vedovato",
+        "Costantino Agnesi",
+        "Marco Tomasin",
+        "Marco Avesani",
+        "Jan-Åke Larsson",
+        "Giuseppe Vallone",
+        "Paolo Villoresi"
+      ],
+      "venue": "Frontiers in Optics + Laser Science APS/DLS",
+      "publication_date": "2019",
+      "doi": "10.1364/fio.2019.jtu4a.130",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Method of Everything vs. Experimenter Bias of Loophole-Free Bell Experiments",
+      "snippet": "<p>Experimenter bias compromises the integrity and advancement of science especially when awarded as such. For example, the 2022 Nobel Prize in Physics awarded the loophole-free experiments that tested physicist John S. Bell’s inequality theorem. These experiments employed the logic of conducting local experiments to obtain local evidence to contradict local realistic theories of nature in order to validate quantum mechanics as a fundamental nonlocal theory. Be that as it may, there was one loophole that was wittingly not tested by the Nobel laureates. The notable exception was Bell’s “super-d",
+      "full_text": "<p>Experimenter bias compromises the integrity and advancement of science especially when awarded as such. For example, the 2022 Nobel Prize in Physics awarded the loophole-free experiments that tested physicist John S. Bell’s inequality theorem. These experiments employed the logic of conducting local experiments to obtain local evidence to contradict local realistic theories of nature in order to validate quantum mechanics as a fundamental nonlocal theory. Be that as it may, there was one loophole that was wittingly not tested by the Nobel laureates. The notable exception was Bell’s “super-deterministic” loophole which was validated (2000) (2001) (2002) (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010) (2011) (2012) nonlocally thus compromising the subsequent Nobel Prize. More importantly, the discovery of two mutually exclusive and jointly exhaustive nonlocal hidden variables revealed why local scientific methods obtain false-positive and false-negative results. With knowledge of this fundamental omission, the inclusion of the nonlocal hidden variables in the local methods used in science can then advance it to be a complete study of nature.</p>",
+      "url": "https://doi.org/10.31219/osf.io/he8ry",
+      "_adapter": "crossref",
+      "authors": [
+        "Manuel Morales"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.31219/osf.io/he8ry",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "On Bell Experiments and Quantum Entanglement",
+      "snippet": "Bell inequalities are intended to formulate mathematically the argument of the thought-experiment proposed by Einstein, Podolsky and Rosen (EPR) in the Einstein-Bohr Debate. Devised to test Bell inequalities against quantum mechanics for resolving the Einstein-Bohr debate, Bell experiments are purportedly modern versions of the EPR experiment. However, there exists a fatal logical flaw in Bell experiments. Because of the logical flaw, Bell experiments differ essentially from the EPR experiment, and quantum correlation in the EPR experiment is not \"quantum entanglement\" in Bell experiments; the",
+      "full_text": "Bell inequalities are intended to formulate mathematically the argument of the thought-experiment proposed by Einstein, Podolsky and Rosen (EPR) in the Einstein-Bohr Debate. Devised to test Bell inequalities against quantum mechanics for resolving the Einstein-Bohr debate, Bell experiments are purportedly modern versions of the EPR experiment. However, there exists a fatal logical flaw in Bell experiments. Because of the logical flaw, Bell experiments differ essentially from the EPR experiment, and quantum correlation in the EPR experiment is not \"quantum entanglement\" in Bell experiments; the latter is not physically meaningful. In addition to the logical flaw in Bell experiments, a physical constraint imposed on measuring individual quantum objects is violated by all Bell inequalities, which makes Bell inequalities physically meaningless. Unlike Bell experiments, the EPR experiment will not violate any physical constraint, and the EPR argument has no logical flaw. Consequently, the experimental invalidation of Bell inequalities is not evidence for falsifying the two fundamental hypotheses for scientific research, i.e., locality and realism, underlying the EPR experiment, and by no means can Bell experiments resolve the Einstein-Bohr debate. Stemming from abandoning either locality or realism or both, the so-called new applications of quantum mechanics, including various quantum information technologies, are all ineligible and doomed to failure, for they attempt to exploit physically meaningless \"quantum superposition\" or \"quantum entanglement\", treating them as physical resources \"out there\" in the real world.",
+      "url": "https://doi.org/10.32388/qthwyk",
+      "_adapter": "crossref",
+      "authors": [
+        "Guang-Liang Li"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.32388/qthwyk",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Analysis of a proposal for a realistic loophole-free Bell test with atom-light entanglement",
+      "snippet": "Analysis of a proposal for a realistic loophole-free Bell test with atom-light entanglement",
+      "full_text": null,
+      "url": "https://doi.org/10.1103/physreva.88.053848",
+      "_adapter": "crossref",
+      "authors": [
+        "C. Teo",
+        "J. Minář",
+        "D. Cavalcanti",
+        "V. Scarani"
+      ],
+      "venue": "Physical Review A",
+      "publication_date": "2013",
+      "doi": "10.1103/physreva.88.053848",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -555,5 +1349,27 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "arxiv": 797.8,
+      "inspire_hep": 593.8,
+      "openalex": 753.4,
+      "crossref": 2582.3
+    }
+  },
+  "topic": {
+    "query": "loophole-free Bell test experiments quantum entanglement",
+    "keyword_query": "loophole-free Bell test experiments quantum entanglement",
+    "subject": [
+      "loophole-free",
+      "Bell",
+      "test",
+      "experiments",
+      "quantum",
+      "entanglement"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:10Z"
   }
 }

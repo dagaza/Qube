@@ -38,6 +38,14 @@
       "usgs": "Measured cooling effect of urban heat island mitigation strategies",
       "crossref": "Measured cooling effect of urban heat island mitigation strategies",
       "arxiv": "Measured cooling effect of urban heat island mitigation strategies"
+    },
+    "topic": {
+      "openalex": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+      "crossref": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+      "arxiv": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+      "ipcc": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+      "copernicus_cds": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+      "usgs": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves"
     }
   },
   "routes": {
@@ -78,6 +86,25 @@
         "usgs",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "ipcc",
+        "copernicus_cds",
+        "usgs",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -96,6 +123,14 @@
       "ipcc": 1943.3,
       "copernicus_cds": 1808.3,
       "usgs": 669.0
+    },
+    "topic": {
+      "openalex": 791.9,
+      "crossref": 3098.3,
+      "arxiv": 1475.9,
+      "ipcc": 727.2,
+      "copernicus_cds": 1963.8,
+      "usgs": 703.9
     }
   },
   "gold_route_discipline": "earth_environment",
@@ -152,6 +187,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -194,6 +234,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -232,6 +277,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -276,6 +326,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -516,6 +571,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "ipcc",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "ipcc",
           "rank": 0,
           "route_added": true
@@ -1496,6 +1557,12 @@
           "adapter": "copernicus_cds",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1570,6 +1637,12 @@
           "query": "standalone",
           "adapter": "copernicus_cds",
           "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -1696,6 +1769,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 0
         }
@@ -1856,6 +1934,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -1885,6 +1968,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -19258,7 +19346,947 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Climate and More Sustainable Cities: Climate Information for Improved Planning and Management of Cities (Producers/Capabilities Perspective)",
+      "snippet": "In the last two decades substantial advances have been made in the understanding of the scientific basis of urban climates. These are reviewed here with attention to sustainability of cities, applications that use climate information, and scientific understanding in relation to measurements and modelling. Consideration is given from street (micro) scale to neighbourhood (local) to city and region (meso) scale. Those areas where improvements are needed in the next decade to ensure more sustainable cities are identified. High-priority recommendations are made in the following six strategic areas",
+      "full_text": "In the last two decades substantial advances have been made in the understanding of the scientific basis of urban climates. These are reviewed here with attention to sustainability of cities, applications that use climate information, and scientific understanding in relation to measurements and modelling. Consideration is given from street (micro) scale to neighbourhood (local) to city and region (meso) scale. Those areas where improvements are needed in the next decade to ensure more sustainable cities are identified. High-priority recommendations are made in the following six strategic areas: observations, data, understanding, modelling, tools and education. These include the need for more operational urban measurement stations and networks; for an international data archive to aid translation of research findings into design tools, along with guidelines for different climate zones and land uses; to develop methods to analyse atmospheric data measured above complex urban surfaces; to improve short-range, high-resolution numerical prediction of weather, air quality and chemical dispersion through improved modelling of the biogeophysical features of the urban land surface; to improve education about urban meteorology; and to encourage communication across scientific disciplines at a range of spatial and temporal scales.",
+      "url": "https://openalex.org/W2149689705",
+      "_adapter": "openalex",
+      "authors": [
+        "Sue Grimmond",
+        "Matthias Roth",
+        "T. R. Oke",
+        "Y.C. Au",
+        "Martin Best",
+        "Richard Betts",
+        "Gregory R. Carmichael",
+        "Helen Cleugh",
+        "Walter F. Dabberdt",
+        "Rohinton Emmanuel",
+        "Edmílson Dias de Freitas",
+        "Krzysztof Fortuniak",
+        "Steven R. Hanna",
+        "Petra M. Klein",
+        "Laurence S. Kalkstein",
+        "Chunju Liu",
+        "A. Nickson",
+        "David Pearlmutter",
+        "David J. Sailor",
+        "James Voogt"
+      ],
+      "venue": "Procedia Environmental Sciences",
+      "publication_date": "2010",
+      "doi": "10.1016/j.proenv.2010.09.016",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban climate",
+        "climate information",
+        "sustainable cities",
+        "urban meteorology",
+        "urban microclimate",
+        "urban climate modeling",
+        "air quality forecasting",
+        "urban climate zones",
+        "urban land use",
+        "Urban Heat Island Mitigation",
+        "Wind and Air Flow Studies",
+        "Climate Change and Sustainable Development"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Synergistic control of urban heat island and urban pollution island effects using green infrastructure",
+      "snippet": "Urban heat island (UHI) and urban pollution island (UPI) effects are two major challenges that affect the liveability and sustainability of cities under the circumstance of climate change. However, existing studies mostly addressed them separately. Urban green infrastructure offers nature-based solutions to alleviate urban heat, enhance air quality and promote sustainability. This review paper provides a comprehensive synthesis of the roles of urban green spaces, street trees, street hedges, green roofs and vertical greenery in mitigating UHI and UPI effects. These types of green infrastructur",
+      "full_text": "Urban heat island (UHI) and urban pollution island (UPI) effects are two major challenges that affect the liveability and sustainability of cities under the circumstance of climate change. However, existing studies mostly addressed them separately. Urban green infrastructure offers nature-based solutions to alleviate urban heat, enhance air quality and promote sustainability. This review paper provides a comprehensive synthesis of the roles of urban green spaces, street trees, street hedges, green roofs and vertical greenery in mitigating UHI and UPI effects. These types of green infrastructure can promote the thermal environment and air quality, but also potentially lead to conflicting impacts. Medium-sized urban green spaces are recommended for heat mitigation because they can provide a balance between cooling efficiency and magnitude. Conversely, street trees pose a complex challenge since they can provide cooling through shading and evapotranspiration while hindering pollutant dispersion due to reduced air ventilation. Integrated research that considers simultaneous UHI and UPI mitigation using green infrastructure, their interaction with building features, and the urban geographical environment is crucial to inform urban planning and maximize the benefits of green infrastructure installations.",
+      "url": "https://openalex.org/W4403712981",
+      "_adapter": "openalex",
+      "authors": [
+        "Qingyun Wu",
+        "Yuhan Huang",
+        "Peter J. Irga",
+        "Prashant Kumar",
+        "Wengui Li",
+        "Wei Wei",
+        "Ho Kyong Shon",
+        "Chengwang Lei",
+        "John L. Zhou"
+      ],
+      "venue": "Journal of Environmental Management",
+      "publication_date": "2024",
+      "doi": "10.1016/j.jenvman.2024.122985",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban heat island",
+        "urban green infrastructure",
+        "nature-based solutions",
+        "urban green space",
+        "street trees",
+        "green roofs",
+        "vertical greenery",
+        "air quality",
+        "thermal environment",
+        "heat mitigation",
+        "pollutant dispersion",
+        "urban planning",
+        "Urban Heat Island Mitigation",
+        "Urban Arborization and Environmental Studies",
+        "Wind and Air Flow Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Building For Heat: Vernacular Cooling Techniques and Climate-Adaptive Design in Arid Regions",
+      "snippet": "Building For Heat examines how vernacular buildings and settlements moderate heat, and how their environmental principles can inform contemporary design in arid regions. It connects climatic exposure, building physics, patterns of occupation, and access to cooling, with attention to the conditions under which inherited approaches remain useful. Across five chapters, the book explores shade, courtyards, windcatchers, ventilation, thermal mass, and evaporative cooling; considers ways to evaluate indoor comfort and neighbourhood microclimates; and examines the consequences of standardized constru",
+      "full_text": "Building For Heat examines how vernacular buildings and settlements moderate heat, and how their environmental principles can inform contemporary design in arid regions. It connects climatic exposure, building physics, patterns of occupation, and access to cooling, with attention to the conditions under which inherited approaches remain useful. Across five chapters, the book explores shade, courtyards, windcatchers, ventilation, thermal mass, and evaporative cooling; considers ways to evaluate indoor comfort and neighbourhood microclimates; and examines the consequences of standardized construction and dependence on mechanical cooling. It then brings these themes into design, retrofit, and policy discussions for arid environments. Written for architects, architectural engineers, researchers, students, and practitioners, the book presents the Vernacular Cooling Performance Framework and Passive Cooling Gap Index as proposed tools for organizing evidence and assessment. It emphasizes local validation, climate limits, maintenance, water availability, air quality, and occupant needs when translating vernacular knowledge into climate-adaptive practice.",
+      "url": "https://openalex.org/W7211873946",
+      "_adapter": "openalex",
+      "authors": [
+        "Ayesha Malik",
+        "Nijah Akram",
+        "Fatima Tuz Zahra"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.65758/isbn.9786277813628",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "vernacular architecture",
+        "passive cooling",
+        "climate-responsive design",
+        "arid regions",
+        "wind catchers",
+        "courtyards",
+        "thermal mass",
+        "evaporative cooling",
+        "indoor thermal comfort",
+        "building retrofit",
+        "vernacular knowledge",
+        "building physics",
+        "Building Energy and Comfort Optimization",
+        "Architecture and Cultural Influences",
+        "Wind and Air Flow Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Modelling Urban Heat Islands for Resilient Cities: From Building Energy Models to Standards and Policy Frameworks",
+      "snippet": "Urban Heat Island (UHI) effects are increasingly recognised as a major challenge for climate resilience, urban sustainability, and public health. Buildings play a dual role: they are highly vulnerable to overheating while simultaneously contributing to urban heat through energy use and anthropogenic emissions. This review explores the modelling of UHI phenomena across scales, from single-building dynamic energy simulations to Urban Building Energy Models capable of capturing interactions between the built environment and the urban microclimate. Particular attention is given to the drivers of U",
+      "full_text": "Urban Heat Island (UHI) effects are increasingly recognised as a major challenge for climate resilience, urban sustainability, and public health. Buildings play a dual role: they are highly vulnerable to overheating while simultaneously contributing to urban heat through energy use and anthropogenic emissions. This review explores the modelling of UHI phenomena across scales, from single-building dynamic energy simulations to Urban Building Energy Models capable of capturing interactions between the built environment and the urban microclimate. Particular attention is given to the drivers of UHI formation, the development of modelling tools such as Urban Weather Generator (UWG), and the growing need for harmonised methodologies and standards, including recent World Meteorological Organization (WMO) guidance. The article highlights the link between scientific evidence and regulatory frameworks, from European climate adaptation strategies to national and regional policies promoting passive cooling, reflective materials, and climate resilience planning. By bridging fundamentals, modelling advances, and policy implications, the paper aims to provide an integrated perspective on how UHI research can inform effective mitigation strategies and support the transition toward sustainable, resilient, and carbon-neutral cities.",
+      "url": "https://openalex.org/W7128089662",
+      "_adapter": "openalex",
+      "authors": [
+        "Vincenzo Corrado",
+        "Ilaria Ballarini",
+        "Mamak P. Tootkaboni"
+      ],
+      "venue": "Power Engineering and Engineering Thermophysics",
+      "publication_date": "2025",
+      "doi": "10.56578/peet040301",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "urban heat island",
+        "building energy simulation",
+        "dynamic energy simulation",
+        "urban building energy models",
+        "urban microclimate",
+        "UWG",
+        "climate resilience",
+        "climate adaptation policy",
+        "passive cooling",
+        "building overheating",
+        "Urban Heat Island Mitigation",
+        "Building Energy and Comfort Optimization",
+        "Wind and Air Flow Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "City of Forests",
+      "snippet": "<p>Chapter three describes the heart of the MillionTreesNYC campaign: planting one million trees. It focuses on the organizational, governance, and material arrangements involved in transforming the city’s urban forest. A formal public-private partnership was created to run the campaign, an example of truly hybrid governance at work. The prominence and scale of the initiative led to major organizational changes in the two core partners. They both garnered and expended massive amounts of financial and human resources in the planting of a million trees. Counting the number of trees planted was c",
+      "full_text": "<p>Chapter three describes the heart of the MillionTreesNYC campaign: planting one million trees. It focuses on the organizational, governance, and material arrangements involved in transforming the city’s urban forest. A formal public-private partnership was created to run the campaign, an example of truly hybrid governance at work. The prominence and scale of the initiative led to major organizational changes in the two core partners. They both garnered and expended massive amounts of financial and human resources in the planting of a million trees. Counting the number of trees planted was central to the public identity and internal functioning of the campaign. The conduct of urban forestry in New York City was radically altered by the MillionTreesNYC campaign. New guidelines, routines, and procedures were developed to alter the practice of urban forestry on streets, in parks, in “natural areas,” on public housing grounds, and on private land.</p>",
+      "url": "https://doi.org/10.7591/cornell/9781501707506.003.0004",
+      "_adapter": "crossref",
+      "authors": [
+        "Lindsay K. Campbell"
+      ],
+      "venue": "City of Forests, City of Farms",
+      "publication_date": "2017",
+      "doi": "10.7591/cornell/9781501707506.003.0004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lighter-coloured cars could mean cooler city streets",
+      "snippet": "Lighter-coloured cars could mean cooler city streets",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0262-4079(25)01395-8",
+      "_adapter": "crossref",
+      "authors": [
+        "Jeremy Hsu"
+      ],
+      "venue": "New Scientist",
+      "publication_date": "2025",
+      "doi": "10.1016/s0262-4079(25)01395-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Urban trees vs. cool roofs: What’s the best way for cities to beat the heat?",
+      "snippet": "Urban trees vs. cool roofs: What’s the best way for cities to beat the heat?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.hxhhkcvng",
+      "_adapter": "crossref",
+      "authors": [
+        "Ian Smith",
+        "Lucy Hutyra"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.hxhhkcvng",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potential benefits of cool roofs in reducing heat-related mortality during heatwaves in a European city",
+      "snippet": "Potential benefits of cool roofs in reducing heat-related mortality during heatwaves in a European city",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.envint.2019.02.065",
+      "_adapter": "crossref",
+      "authors": [
+        "H.L. Macintyre",
+        "C. Heaviside"
+      ],
+      "venue": "Environment International",
+      "publication_date": "2019",
+      "doi": "10.1016/j.envint.2019.02.065",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "More trees are needed to cool down European cities in heatwaves – but they must be planted nearer to homes",
+      "snippet": "More trees are needed to cool down European cities in heatwaves – but they must be planted nearer to homes",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.jsk55hrsv",
+      "_adapter": "crossref",
+      "authors": [
+        "Thami Croeser",
+        "Simon Hodder"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.64628/ab.jsk55hrsv",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A City Is a Complex Network",
+      "snippet": "A city is not a tree but a semi-lattice. To use a perhaps more familiar term, a city is a complex network. The complex network constitutes a unique topological perspective on cities and enables us to better understand the kind of problem a city is. The topological perspective differentiates it from the perspectives of Euclidean geometry and Gaussian statistics that deal with essentially regular shapes and more or less similar things. Many urban theories, such as the Central Place Theory, Zipf's Law, the Image of the City, and the Theory of Centers can be interpreted from the point of view of c",
+      "full_text": "A city is not a tree but a semi-lattice. To use a perhaps more familiar term, a city is a complex network. The complex network constitutes a unique topological perspective on cities and enables us to better understand the kind of problem a city is. The topological perspective differentiates it from the perspectives of Euclidean geometry and Gaussian statistics that deal with essentially regular shapes and more or less similar things. Many urban theories, such as the Central Place Theory, Zipf's Law, the Image of the City, and the Theory of Centers can be interpreted from the point of view of complex networks. A livable city consists of far more small things than large ones, and their shapes tend to be irregular and rough. This chapter illustrates the complex network view and argues that we must abandon the kind of thinking (mis-)guided by Euclidean geometry and Gaussian statistics, and instead adopt fractal geometry, power-law statistics, and Alexander's living geometry to develop sustainable cities. Keywords: Scaling, living structure, theory of centers, objective beauty, head/tail breaks",
+      "url": "https://arxiv.org/abs/1509.08452v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bin Jiang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-09-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1509.08452v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Population size and centrality effects on NO2 air pollution across and within European cities",
+      "snippet": "Understanding how nitrogen dioxide (NO2) varies both within and across cities is essential for assessing urban health inequalities, yet the joint influence of city size and internal structure remains poorly quantified. While it is expected that agglomeration size increases NO2 concentrations and that distance from major urban activities reduces them, the magnitude and form of their combined effect have not been established. Our objective is to move beyond city-specific local context effects and to characterize the general structural form of NO2 distributions, understood as their systematic var",
+      "full_text": "Understanding how nitrogen dioxide (NO2) varies both within and across cities is essential for assessing urban health inequalities, yet the joint influence of city size and internal structure remains poorly quantified. While it is expected that agglomeration size increases NO2 concentrations and that distance from major urban activities reduces them, the magnitude and form of their combined effect have not been established. Our objective is to move beyond city-specific local context effects and to characterize the general structural form of NO2 distributions, understood as their systematic variation with distance from the center across cities of different sizes. Using both ground monitoring stations and satellite data for 378 European Functional Urban Areas, we estimate parallel models for each measurement type and show that the same structural relationships hold in both cases. We find that NO2 concentrations increase with population size as a power law (with an exponent between 0.14 and 0.22) and decrease with distance from the city center (with an exponent between -0.12 and -0.18), with consistent results across measurement types and robust to local and regional controls. These effects combine into a scalable radial profile, where the total air pollution over a city is proportional to (N/r)^0.16, which generalizes the spatial distribution of NO2 in European cities. This formulation clarifies how total and per-capita pollution depend on the extent to which pollution is integrated and provides a simple framework for evaluating the health implications of urban growth.",
+      "url": "https://arxiv.org/abs/2605.28672v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yufei Wei",
+        "Rémi Lemoy",
+        "Geoffrey Caruso"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-05-27",
+      "doi": "10.1177/239980832614464",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2605.28672v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An Interpretable Latent Space reveals changing dynamics of European heatwaves",
+      "snippet": "Due to climate change, heatwaves are becoming more frequent and intense, with western Europe experiencing the strongest trends in the Northern Hemisphere mid-latitudes. Part of the temperature trends are caused by circulation changes, which are not accurately captured in climate models. Here we deploy Deep Learning techniques to classify European heatwaves based on their atmospheric circulation and to study their associated changes over time. We use a Variational Autoencoder (VAE) to reduce the dimensionality of the heatwave samples, after which we cluster them on their extraced features. The ",
+      "full_text": "Due to climate change, heatwaves are becoming more frequent and intense, with western Europe experiencing the strongest trends in the Northern Hemisphere mid-latitudes. Part of the temperature trends are caused by circulation changes, which are not accurately captured in climate models. Here we deploy Deep Learning techniques to classify European heatwaves based on their atmospheric circulation and to study their associated changes over time. We use a Variational Autoencoder (VAE) to reduce the dimensionality of the heatwave samples, after which we cluster them on their extraced features. The VAE is trained on large ensemble climate model simulations and we show that the VAE generalizes well to observed heatwave circulations in ERA5 reanalysis, without the need for transfer learning. The circulation features relevant for heatwaves in ERA5 are consistent with the climate model heatwaves. Regression analysis reveals that the Atlantic Plume type of heatwaves are becoming more frequent over time, while the Atlantic High heatwaves are becoming less frequent. We introduce new and straightforward interpretability methods to study the latent space, including feature importance identification and changes over time. We investigate which circulation features are associated with the most important nodes in the latent space and how the latent space changes over time. For example, we find that the Atlantic Low heatwave shows a deepening of the low pressure system off the Atlantic coast over time. Each heatwave type is undergoing unique changes in their circulation, highlighting the necessity to study each heatwave type separately. Our method can furthermore be used to boost specific aspects of extreme events, and we illustrate how heatwave circulation could change in the future if the current trends persist, with in some cases an intensification of features.",
+      "url": "https://arxiv.org/abs/2512.17097v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tamara Happé",
+        "Jasper Wijnands",
+        "Paolo Scussolini",
+        "Peter Pfleiderer",
+        "Dim Coumou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.17097v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using Clustering to Understand Intra-city Warming in Heatwaves: Insights into Paris, Montreal, and Zurich",
+      "snippet": "We introduce a novel methodological advancement by clustering paired near-surface air temperature with the planetary boundary layer height (PBLH) to characterize intra-city clusters for analytics. To illustrate this approach, we analyze three heatwaves (HW): the 2019 HW in Paris, the 2018 HW in Montreal, and the 2017 HW in Zurich. We assess cluster-based characteristics before, during, and after heatwave events. Using the objective hysteresis model, we determine the overall strength coefficient of the hysteresis loop between ground storage flux and all-wave downward radiative flux, ranging fro",
+      "full_text": "We introduce a novel methodological advancement by clustering paired near-surface air temperature with the planetary boundary layer height (PBLH) to characterize intra-city clusters for analytics. To illustrate this approach, we analyze three heatwaves (HW): the 2019 HW in Paris, the 2018 HW in Montreal, and the 2017 HW in Zurich. We assess cluster-based characteristics before, during, and after heatwave events. Using the objective hysteresis model, we determine the overall strength coefficient of the hysteresis loop between ground storage flux and all-wave downward radiative flux, ranging from 0.414 to 0.457 for urban clusters and from 0.126 to 0.157 for rural clusters during the heatwave periods. Across all cities, we observe a consistent refueling-restoration mode in the cumulative ground heat flux as the heatwaves progress. Future developments of this proposed two-component clustering approach, with the integration of more influential physics, will offer a more comprehensive characterization of cities for urban climate analytics.",
+      "url": "https://arxiv.org/abs/2310.03894v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yongling Zhao",
+        "Dominik Strebel",
+        "Dominique Derome",
+        "Igor Esau",
+        "Qi Li",
+        "Jan Carmeliet"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.03894v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heatwave increases nighttime light intensity in hyperdense cities of the Global South: A double machine learning study",
+      "snippet": "Heatwaves, intensified by climate change and rapid urbanisation, pose significant threats to urban systems, particularly in the Global South, where adaptive capacity is constrained. This study investigates the relationship between heatwaves and nighttime light (NTL) radiance, a proxy of nighttime economic activity, in four hyperdense cities: Delhi, Guangzhou, Cairo, and Sao Paulo. We hypothesised that heatwaves increase nighttime activity. Using a double machine learning (DML) framework, we analysed data from 2013 to 2019 to quantify the impact of heatwaves on NTL while controlling for local c",
+      "full_text": "Heatwaves, intensified by climate change and rapid urbanisation, pose significant threats to urban systems, particularly in the Global South, where adaptive capacity is constrained. This study investigates the relationship between heatwaves and nighttime light (NTL) radiance, a proxy of nighttime economic activity, in four hyperdense cities: Delhi, Guangzhou, Cairo, and Sao Paulo. We hypothesised that heatwaves increase nighttime activity. Using a double machine learning (DML) framework, we analysed data from 2013 to 2019 to quantify the impact of heatwaves on NTL while controlling for local climatic confounders. Results revealed a statistically significant increase in NTL intensity during heatwaves, with Cairo, Delhi, and Guangzhou showing elevated NTL on the third day, while São Paulo exhibits a delayed response on the fourth day. Sensitivity analyses confirmed the robustness of these findings, indicating that prolonged heat stress prompts urban populations to shift activities to night. Heterogeneous responses across cities highlight the possible influence of urban morphology and adaptive capacity to heatwave impacts. Our findings provide a foundation for policymakers to develop data-driven heat adaptation strategies, ensuring that cities remain liveable and economically resilient in an increasingly warming world.",
+      "url": "https://arxiv.org/abs/2503.00557v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ramit Debnath",
+        "Taran Chandel",
+        "Fengyuan Han",
+        "Ronita Bardhan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-03-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2503.00557v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "City NPC: Plan for Building a Million Person Martian City-State",
+      "snippet": "The task of designing a city-state of one million residents on the planet Mars seemingly approaches the limit of perceived human ingenuity. A city-state on Mars of this capacity requires us to conform to and master the simplest aspects of survival yet also allows the opportunity to handle depths that humans on Earth have yet to imagine. Because the city-state will not be the initial structure for inhabitants of Mars, a simpler colony will be instead, it is important to note the progression from the finalized colony to the city. This paper will briefly detail aspects of the successful colony, C",
+      "full_text": "The task of designing a city-state of one million residents on the planet Mars seemingly approaches the limit of perceived human ingenuity. A city-state on Mars of this capacity requires us to conform to and master the simplest aspects of survival yet also allows the opportunity to handle depths that humans on Earth have yet to imagine. Because the city-state will not be the initial structure for inhabitants of Mars, a simpler colony will be instead, it is important to note the progression from the finalized colony to the city. This paper will briefly detail aspects of the successful colony, Colony NPC, to give credence to the ignition of the city-state, City NPC. Consideration of technical, economical, and societal elements of the city are also discussed.",
+      "url": "https://arxiv.org/abs/2112.06155v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vincenzo Donofrio",
+        "Meghan Kirk"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-12-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2112.06155v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "City-Wide Perceptions of Neighbourhood Quality using Street View Images",
+      "snippet": "The interactions of individuals with city neighbourhoods is determined, in part, by the perceived quality of urban environments. Perceived neighbourhood quality is a core component of urban vitality, influencing social cohesion, sense of community, safety, activity and mental health of residents. Large-scale assessment of perceptions of neighbourhood quality was pioneered by the Place Pulse projects. Researchers demonstrated the efficacy of crowd-sourcing perception ratings of image pairs across 56 cities and training a model to predict perceptions from street-view images. Variation across cit",
+      "full_text": "The interactions of individuals with city neighbourhoods is determined, in part, by the perceived quality of urban environments. Perceived neighbourhood quality is a core component of urban vitality, influencing social cohesion, sense of community, safety, activity and mental health of residents. Large-scale assessment of perceptions of neighbourhood quality was pioneered by the Place Pulse projects. Researchers demonstrated the efficacy of crowd-sourcing perception ratings of image pairs across 56 cities and training a model to predict perceptions from street-view images. Variation across cities may limit Place Pulse's usefulness for assessing within-city perceptions. In this paper, we set forth a protocol for city-specific dataset collection for the perception: 'On which street would you prefer to walk?'. This paper describes our methodology, based in London, including collection of images and ratings, web development, model training and mapping. Assessment of within-city perceptions of neighbourhoods can identify inequities, inform planning priorities, and identify temporal dynamics. Code available: https://emilymuller1991.github.io/urban-perceptions/.",
+      "url": "https://arxiv.org/abs/2211.12139v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Emily Muller",
+        "Emily Gemmell",
+        "Ishmam Choudhury",
+        "Ricky Nathvani",
+        "Antje Barbara Metzler",
+        "James Bennett",
+        "Emily Denton",
+        "Seth Flaxman",
+        "Majid Ezzati"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-22",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.12139v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the neighbourhoods of trees",
+      "snippet": "Tree rearrangement operations typically induce a metric on the space of phylogenetic trees. One important property of these metrics is the size of the neighbourhood, that is, the number of trees exactly one operation from a given tree. We present an expression for the size of the TBR (tree bisection and reconnection) neighbourhood, thus answering a question first posed in [Annals of Combinatorics, 5, 2001 1-15].",
+      "full_text": "Tree rearrangement operations typically induce a metric on the space of phylogenetic trees. One important property of these metrics is the size of the neighbourhood, that is, the number of trees exactly one operation from a given tree. We present an expression for the size of the TBR (tree bisection and reconnection) neighbourhood, thus answering a question first posed in [Annals of Combinatorics, 5, 2001 1-15].",
+      "url": "https://arxiv.org/abs/1202.2203v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter J. Humphries",
+        "Taoyang Wu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-02-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1202.2203v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CommuniTree - Tea under trees: promoting urban green spaces through community engagement",
+      "snippet": "<p><span lang=\"EN-GB\">Urban areas are often dominated by concrete and asphalt, creating heat islands, while municipal budgets for green spaces remain limited. The CommuniTree project encourages collaboration between the municipality and local communities to increase urban green space. Neighbourhoods can plant and maintain trees in unused areas such as old orchards with public support, but often lack the link - a contact person at the city. </span></p>\n<p><span lang=\"EN-GB\">In the small town of Freising, Germany, the project, which started in January 2025, is a joint effort between the Universi",
+      "full_text": "<p><span lang=\"EN-GB\">Urban areas are often dominated by concrete and asphalt, creating heat islands, while municipal budgets for green spaces remain limited. The CommuniTree project encourages collaboration between the municipality and local communities to increase urban green space. Neighbourhoods can plant and maintain trees in unused areas such as old orchards with public support, but often lack the link - a contact person at the city. </span></p>\n<p><span lang=\"EN-GB\">In the small town of Freising, Germany, the project, which started in January 2025, is a joint effort between the University of Weihenstephan-Triesdorf, the non-profit organisation Rekultivistas and committed citizens. One of the main objectives is the participatory expansion of urban green spaces, combining scientific research with community action. With the help of a new citizen science app, students and citizens will help to map the city's tree population. </span></p>\n<p><span lang=\"EN-GB\">City officials, citizens and students will come together in workshops to identify potential planting areas according to the 3:30:300 principle and plan planting campaigns where the requirements of this rule are not fulfilled. Where there are no suitable areas, trees will be planted in pots in the city centre to temporarily simulate a greener environment before being planted on the green campus of Freising University.</span></p>\n<p><span lang=\"EN-GB\">To involve the population, the project will also organise &lsquo;tea under trees&rsquo; events - low-threshold gatherings where the city trees are celebrated with artistic activities and communal tea drinking, e.g. lime blossom tea. Students will evaluate the effectiveness of the participation formats and also assess newly planted trees to compare species, planting methods and growth with trees planted by experts.</span></p>",
+      "url": "https://zenodo.org/api/records/16383434",
+      "_adapter": "ipcc",
+      "authors": [
+        "Darr, Barbara",
+        "Motte, Florian",
+        "Schmack, Julia"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2025-06-06",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.16383434",
+      "zenodo_id": "16383434",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ECONOMIC LOSSES FROM THE URBAN HEAT ISLAND IN TASHKENT: AN ASSESSMENT OF ADDITIONAL ELECTRICITY COSTS AND PEAK-LOAD PRESSURE",
+      "snippet": "<p>This paper estimates the economic losses caused by the urban heat island (UHI) in Tashkent. The summer UHI intensity in the city is 1.5–1.6 °C, and land surface temperature in poorly vegetated districts is 5 °C higher than in green neighbourhoods. A scenario-based model shows that the UHI adds 19.5–147.9 million kWh of electricity use per summer, costing 21.4– 162.7 billion UZS (83.8 billion UZS in the central scenario), and raises peak load by 52–154 MW. Recommendations on urban greening and cool roofs and pavements are made.</p><p><strong>Keywords:</strong> urban heat island, Tashkent, el",
+      "full_text": "<p>This paper estimates the economic losses caused by the urban heat island (UHI) in Tashkent. The summer UHI intensity in the city is 1.5–1.6 °C, and land surface temperature in poorly vegetated districts is 5 °C higher than in green neighbourhoods. A scenario-based model shows that the UHI adds 19.5–147.9 million kWh of electricity use per summer, costing 21.4– 162.7 billion UZS (83.8 billion UZS in the central scenario), and raises peak load by 52–154 MW. Recommendations on urban greening and cool roofs and pavements are made.</p><p><strong>Keywords:</strong> urban heat island, Tashkent, electricity demand, peak load, climate adaptation, green infrastructure, sustainable development</p><p>Published in: Proceedings of the international scientific-practical conference \"Economic Transformation for the Sustainable Development Goals: Strategies for Inclusive, Green and Digital Growth\" (\"Barqaror rivojlanish maqsadlari yo'lida iqtisodiy transformatsiya: inklyuziv, yashil va raqamli o'sish strategiyalari\"), Tashkent, 17 November 2026, pp. 770–777. 3-sho'ba. Barqaror rivojlanishda sanoat, energetika va yashil iqtisodiyotga o'tishning innovatsion yondashuvlari.</p>",
+      "url": "https://zenodo.org/api/records/24643994",
+      "_adapter": "ipcc",
+      "authors": [
+        "Karimov, Sardorbek Masharapjon o'g'li"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-11-17",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.24643994",
+      "zenodo_id": "24643994",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UHI Mitigation Assessment with ENVI-met",
+      "snippet": "<p>This dataset contains gridded outputs and derived visualizations from high-resolution ENVI-met microclimate simulations for four European cities, Barcelona (ES), Ljubljana (SI), Athens (GR), and Senigallia (IT). For each city we simulated a &ldquo;typical&rdquo; day per season (January, April, July, October) under both normal and extreme (heat-stress) conditions, and evaluated multiple mitigation strategies (green roofs, green fa&ccedil;ades, cool pavements, cool roads). The dataset includes: (i) CSV files with hourly, pedestrian-level spatial fields, surface, urban canopy and Above roofs, ",
+      "full_text": "<p>This dataset contains gridded outputs and derived visualizations from high-resolution ENVI-met microclimate simulations for four European cities, Barcelona (ES), Ljubljana (SI), Athens (GR), and Senigallia (IT). For each city we simulated a &ldquo;typical&rdquo; day per season (January, April, July, October) under both normal and extreme (heat-stress) conditions, and evaluated multiple mitigation strategies (green roofs, green fa&ccedil;ades, cool pavements, cool roads). The dataset includes: (i) CSV files with hourly, pedestrian-level spatial fields, surface, urban canopy and Above roofs, per scenario; (ii) PNG temperature maps (mitigation&ndash;baseline); and (iii) necessary input simulation files.</p>",
+      "url": "https://zenodo.org/api/records/18919396",
+      "_adapter": "ipcc",
+      "authors": [
+        "Petrou, Anastasios",
+        "Fokaides, Paris"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-03",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.18919396",
+      "zenodo_id": "18919396",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring urban climate change adaptation measures with CLARITY's climate service",
+      "snippet": "<p>With more than 50% of the global population living in cities, urban climate change resilience is key to protect humans from the adverse effects of a changing climate. In order to translate climate change knowledge to information that can be used by policy makers or in areas such as urban planning, climate services are essential tools, bridging the gap between climate science and adaptation practitioners. The modelling methodology developed within the CLARITY project (funded as part of Horizon 2020, www.clarity-h2020.eu) is aimed at implementing a new generation of climate services specifica",
+      "full_text": "<p>With more than 50% of the global population living in cities, urban climate change resilience is key to protect humans from the adverse effects of a changing climate. In order to translate climate change knowledge to information that can be used by policy makers or in areas such as urban planning, climate services are essential tools, bridging the gap between climate science and adaptation practitioners. The modelling methodology developed within the CLARITY project (funded as part of Horizon 2020, www.clarity-h2020.eu) is aimed at implementing a new generation of climate services specifically designed to assess adaptation measures at the city level under the effects of extreme weather events influenced by climate change. Climate indices derived from observations combined with IPCC climate projections are used to assess these effects. Using the urban climate model MUKLIMO_3 developed by the Deutscher Wetterdienst (DWD), regional climate model results are used to obtain this information on fine spatial scales (100 m), hence providing urban microclimate projections and enabling climate sensitivity simulations of adaptation measures on the urban scale. The climate adaptation strategies addressed in CLARITY are, among others, the effect of green roofs, increasing roof albedo, as well as blue (water) and green (parks, trees) infrastructure changes. Here, the climate assessment methodology developed within CLARITY will be presented in detail, and results will be shown for the Austrian city of Linz. In addition, the usage of these methods and results within the CLARITY climate service as well as the derivation of actionable information for e.g. urban planners and policy makers will be highlighted.</p>",
+      "url": "https://zenodo.org/api/records/2557605",
+      "_adapter": "ipcc",
+      "authors": [
+        "de Wit, Rosmarie",
+        "Zuvela-Aloise, Maja",
+        "Kainz, Astrid",
+        "Goler, Robert"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2019-02-05",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.2557605",
+      "zenodo_id": "2557605",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Data from: Modelling short-rotation coppice and tree planting for urban carbon management – a city-wide analysis",
+      "snippet": "1. The capacity of urban areas to deliver provisioning ecosystem services is commonly overlooked and underutilized. Urban populations have globally increased fivefold since 1950, and they disproportionately consume ecosystem services and contribute to carbon emissions, highlighting the need to increase urban sustainability and reduce environmental impacts of urban dwellers. Here, we investigated the potential for increasing carbon sequestration, and biomass fuel production, by planting trees and short-rotation coppice (SRC), respectively, in a mid-sized UK city as a contribution to meeting nat",
+      "full_text": "1. The capacity of urban areas to deliver provisioning ecosystem services is commonly overlooked and underutilized. Urban populations have globally increased fivefold since 1950, and they disproportionately consume ecosystem services and contribute to carbon emissions, highlighting the need to increase urban sustainability and reduce environmental impacts of urban dwellers. Here, we investigated the potential for increasing carbon sequestration, and biomass fuel production, by planting trees and short-rotation coppice (SRC), respectively, in a mid-sized UK city as a contribution to meeting national commitments to reduce CO2 emissions. 2. Iterative GIS models were developed using high-resolution spatial data. The models were applied to patches of public and privately owned urban greenspace suitable for planting trees and SRC, across the 73 km2 area of the city of Leicester. We modelled tree planting with a species mix based on the existing tree populations, and SRC with willow and poplar to calculate biomass production in new trees, and carbon sequestration into harvested biomass over 25 years. 3. An area of 11 km2 comprising 15% of the city met criteria for tree planting and had the potential over 25 years to sequester 4200 tonnes of carbon above-ground. Of this area, 5·8 km2 also met criteria for SRC planting and over the same period this could yield 71 800 tonnes of carbon in harvested biomass. 4. The harvested biomass could supply energy to over 1566 domestic homes or 30 municipal buildings, resulting in avoided carbon emissions of 29 236 tonnes of carbon over 25 years when compared to heating by natural gas. Together with the net carbon sequestration into trees, a total reduction of 33 419 tonnes of carbon in the atmosphere could be achieved in 25 years by combined SRC and tree planting across the city. 5. Synthesis and applications. We demonstrate that urban greenspaces in a typical UK city are underutilized for provisioning ecosystem services by trees and especially SRC, which has high biomass production potential. For urban greenspace management, we recommend that planting SRC in urban areas can contribute to reducing food–fuel conflicts on agricultural land and produce renewable energy sources close to centres of population and demand.",
+      "url": "https://zenodo.org/api/records/4967259",
+      "_adapter": "ipcc",
+      "authors": [
+        "McHugh, Nicola",
+        "Edmondson, Jill L.",
+        "Gaston, Kevin J.",
+        "Leake, Jonathan R.",
+        "O'Sullivan, Odhran S."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2016-06-22",
+      "document_type": "assessment_report",
+      "doi": "10.5061/dryad.j25t0",
+      "zenodo_id": "4967259",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Heatwave responses of Arctic phytoplankton communities are driven by combined impacts of warming and cooling",
+      "snippet": "<p>Marine heatwaves are increasing in frequency and intensity as climate change progresses, especially in the highly productive Arctic regions. Although their effects on primary producers will largely determine the impacts on ecosystem services, mechanistic understanding on phytoplankton responses to such extreme events is still very limited. We experimentally exposed Arctic phytoplankton assemblages to stable warming, as well as to repeated heatwaves, and measured temporally resolved productivity, physiology and composition. Our results show that even extreme stable warming increases producti",
+      "full_text": "<p>Marine heatwaves are increasing in frequency and intensity as climate change progresses, especially in the highly productive Arctic regions. Although their effects on primary producers will largely determine the impacts on ecosystem services, mechanistic understanding on phytoplankton responses to such extreme events is still very limited. We experimentally exposed Arctic phytoplankton assemblages to stable warming, as well as to repeated heatwaves, and measured temporally resolved productivity, physiology and composition. Our results show that even extreme stable warming increases productivity, while the response to heatwaves depends on the specific scenario applied, and are not predictable from stable warming responses. This appears to be largely due to the underestimated impact of the cool phase following a heatwave, which can be at least as important as the warm phase for the overall response. We show that physiological and compositional adjustments to both, warm and cool phases drive overall phytoplankton productivity, and need to be considered mechanistically to predict overall ecosystem impacts.</p>",
+      "url": "https://zenodo.org/api/records/11100585",
+      "_adapter": "ipcc",
+      "authors": [
+        "Wolf, Klara",
+        "Hoppe, Clara",
+        "Rehder, Linda",
+        "Schaum, Elisa",
+        "John, Uwe"
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2024-05-02",
+      "document_type": "assessment_report",
+      "doi": "10.5061/dryad.pk0p2ngwp",
+      "zenodo_id": "11100585",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mitigating foliar methane and nitrous oxide emissions in urban street trees through biochar amendments",
+      "snippet": "<p>Urban street trees are increasingly promoted as climate solutions, yet their exchange of non-CO₂ greenhouse gases (GHGs) remains poorly understood. Many street trees are maintained in low-volume planting pits with compacted soils, possibly leading to foliar emissions of methane (CH₄) and nitrous oxide (N₂O) due to gas transport in the xylem stream. Here, we quantify foliar CH₄ and N₂O exchange in urban street trees and evaluate whether biochar amendment alters these. We measured in situ foliar gas exchange on <em>Ulmus americana</em> &lsquo;Valley Forge&rsquo; and <em>Celtis occidentalis</e",
+      "full_text": "<p>Urban street trees are increasingly promoted as climate solutions, yet their exchange of non-CO₂ greenhouse gases (GHGs) remains poorly understood. Many street trees are maintained in low-volume planting pits with compacted soils, possibly leading to foliar emissions of methane (CH₄) and nitrous oxide (N₂O) due to gas transport in the xylem stream. Here, we quantify foliar CH₄ and N₂O exchange in urban street trees and evaluate whether biochar amendment alters these. We measured in situ foliar gas exchange on <em>Ulmus americana</em> &lsquo;Valley Forge&rsquo; and <em>Celtis occidentalis</em> recently planted in Toronto, Canada. Trees received biochar amendments at 0, 20, or 40 t&middot;ha⁻&sup1; applied to planting pits. Foliar CH₄ and N₂O fluxes were monitored during the summer and fall seasons using closed-dynamic leaf chambers coupled with laser-based analyzers. Control trees consistently emitted CH₄ (0.03-0.13 nmol&middot;m⁻&sup2;&middot;s⁻&sup1;) and N₂O (0.06-0.12 pmol&middot;m⁻&sup2;&middot;s⁻&sup1;), indicating that urban street tree foliage commonly acts as a source of both gases. Biochar substantially altered foliar exchange, shifting CH₄ fluxes from weak emission to net uptake and reducing N₂O emissions by up to 70%. These effects were consistent across species and biochar addition rates. Scaling to the city level suggests that biochar-treated street trees could shift from a minor CH₄ source to a net CH₄ sink while reducing N₂O emissions. These results highlight foliar GHG exchange as a previously underappreciated component of the urban carbon budget and identify biochar amendment as a promising, climate-smart strategy.</p>",
+      "url": "https://zenodo.org/api/records/22073226",
+      "_adapter": "ipcc",
+      "authors": [
+        "Karim, Md Rezaul",
+        "Bogle, Christina",
+        "Sifton, Melanie A.",
+        "Thomas, Sean C."
+      ],
+      "venue": "IPCC Data Distribution Centre",
+      "publication_date": "2026-08-24",
+      "document_type": "assessment_report",
+      "doi": "10.5281/zenodo.22073226",
+      "zenodo_id": "22073226",
+      "retrieval_method": "ipcc_zenodo_record_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "ipcc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-energy-derived-reanalysis — Climate and energy indicators for Europe from 1979 to present derived from reanalysis",
+      "snippet": "The Copernicus climate change service (C3S) operational energy dataset provides climate and energy indicators for the European energy sector. The climate-relevant indicators for the energy sector considered are: air temperature, precipitation, incoming solar radiation, wind speed at 10 m and 100 m, and mean sea level air pressure. The energy indicators are electricity demand and power generation from various sources: wind (both onshore and offshore), solar and hydro (run-of-river and reservoir) power. Depending on the indicator, the data are available at the national, regional and grid (approx",
+      "full_text": "The Copernicus climate change service (C3S) operational energy dataset provides climate and energy indicators for the European energy sector. The climate-relevant indicators for the energy sector considered are: air temperature, precipitation, incoming solar radiation, wind speed at 10 m and 100 m, and mean sea level air pressure. The energy indicators are electricity demand and power generation from various sources: wind (both onshore and offshore), solar and hydro (run-of-river and reservoir) power. Depending on the indicator, the data are available at the national, regional and grid (approximately 30x30 km) level for most European countries. The spatial aggregation of data over land uses the Eurostat NUTS0 & NUTS2 (Nomenclature des unités territoriales statistiques, 2016) regions. The offshore variables (e.g. offshore wind power) use the European maritime region definitions MAR0 and MAR1. Further information on the NUTS and MAR regions can be found in the documentation.\nThe C3S Energy operational service is composed of three main streams: historical (1979-present), seasonal forecasts and projections (typically covering the period 1970-2100). This historical dataset (1979-present) produces reference climate variables based on the ERA5 reanalysis. Energy variables are generated by transforming the climate variables using a combination of statistical models and physically based data. A comprehensive set of measured energy supply and demand data has been collected from various sources such as the European Network of Transmission System Operators (ENTSO-E). These data provide a crucial reference to assess the robustness of the models used to convert climate into electric energy variables.\nData is provided for the European domain, in a multi-variable, multi-timescale view of the climate and energy systems. This is beneficial in anticipating important climate-driven changes in the energy sector, through either long-term planning or medium-term operational activities. This is also used to investigate the role of temperature on electricity demand across Europe, as well as its interaction with the variability of renewable energy generation.",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-energy-derived-reanalysis",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-energy-derived-reanalysis",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-energy-derived-projections — Climate and energy indicators for Europe from 2005 to 2100 derived from climate projections",
+      "snippet": "This dataset provides climate and energy indicators for the Europe as part of the Copernicus climate change service (C3S) Energy operational service. The climate-relevant indicators for the energy sector considered are: air temperature, precipitation, incoming solar radiation, wind speed at 10 m and 100 m, and mean sea level air pressure. The energy indicators are electricity demand and power generation from various sources: wind (both onshore and offshore), solar and hydro (run-of-river and reservoir) power. Depending on the indicator, the data are available at the national, regional and grid",
+      "full_text": "This dataset provides climate and energy indicators for the Europe as part of the Copernicus climate change service (C3S) Energy operational service. The climate-relevant indicators for the energy sector considered are: air temperature, precipitation, incoming solar radiation, wind speed at 10 m and 100 m, and mean sea level air pressure. The energy indicators are electricity demand and power generation from various sources: wind (both onshore and offshore), solar and hydro (run-of-river and reservoir) power. Depending on the indicator, the data are available at the national, regional and grid (approximately 30x30 km) level for most European countries. The spatial aggregation of data over land uses the Eurostat NUTS0 & NUTS2 (Nomenclature des unités territoriales statistiques, 2016) regions. The offshore variables (e.g. offshore wind power) use the European maritime region definitions MAR0 and MAR1. Further information on the NUTS and MAR regions can be found in the documentation.\nData is provided for the European domain, in a multi-variable, multi-timescale view of the climate and energy systems. This is beneficial in anticipating important climate-driven changes in the energy sector, through either long-term planning or medium-term operational activities. This is also used to investigate the role of temperature on electricity demand across Europe, as well as its interaction with the variability of renewable energy generation.\nThe C3S Energy operational service is composed of three main streams: historical (1979-present), seasonal forecasts and projections (typically covering the period 2005-2100). This projections dataset (2005-2100) produces reference climate variables based on the European regional climate model experiment, CORDEX. Energy variables are generated by transforming the climate variables using a combination of statistical models and physically based data. A comprehensive set of measured energy supply and demand data has been collected from various sources such as the European Network of Transmission System Operators (ENTSO-E). These data provide a crucial reference to assess the robustness of the models used to convert climate into electric energy variables.",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-energy-derived-projections",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-energy-derived-projections",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-greenland-ice-sheet-velocity — Ice sheet velocity for Antarctica and Greenland derived from satellite observations",
+      "snippet": "This dataset provides annual ice velocity maps of the Greenland and Antarctic Ice Sheets derived from Sentinel-1 data. The product represents the current state-of-the-art in Europe for satellite-based ice velocity data records. It follows from the European Space Agency (ESA) Climate Change Initiative (CCI) and is guided by the Global Climate Observing System (GCOS) targets for the Ice Sheets Essential Climate Variable (ECV).\nMapping ice flow velocity and its temporal changes provides key information for investigating the dynamic response of glaciers and ice sheets to changing environmental con",
+      "full_text": "This dataset provides annual ice velocity maps of the Greenland and Antarctic Ice Sheets derived from Sentinel-1 data. The product represents the current state-of-the-art in Europe for satellite-based ice velocity data records. It follows from the European Space Agency (ESA) Climate Change Initiative (CCI) and is guided by the Global Climate Observing System (GCOS) targets for the Ice Sheets Essential Climate Variable (ECV).\nMapping ice flow velocity and its temporal changes provides key information for investigating the dynamic response of glaciers and ice sheets to changing environmental conditions and the contribution to global sea level rise. Remote sensing techniques that utilise satellite data are the only feasible manner to derive accurate surface velocities of the Greenland and Antarctic Ice Sheets on a regular basis.\nThe ice velocity is derived by applying feature tracking techniques using repeat-pass Sentinel-1 Synthetic Aperture Radar (SAR) data acquired in Interferometric Wide (IW) swath mode. Ice velocity is provided at 250m (Greenland) or 200m (Antarctica) grid spacing in Polar Stereographic Projection. The horizontal velocity components are provided in meters per day, towards easting and northing direction of the grid. The vertical displacement is derived from a digital elevation model (DEM). Provided is a NetCDF file with gridded maps representing the horizontal and vertical velocity components, along with maps showing the magnitude of velocity, valid pixel count and uncertainty (standard deviation). The product combines multiple ice velocity maps, derived from 6- and 12-day repeat SAR data acquired over a full year, in an annually averaged mosaic running from October 1st to September 30th (Greenland) or April 1st to March 31st (Antarctica), roughly mimicking a glaciological year. The datasets are extended on an annual basis.\nThis data was produced on behalf of the Copernicus Climate Change Service.",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-greenland-ice-sheet-velocity",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-greenland-ice-sheet-velocity",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "sis-marine-properties — Marine biogeochemistry data for the Northwest European Shelf and Mediterranean Sea from 2006 up to 2100 derived from climate projections",
+      "snippet": "The dataset contains model projections of changes in marine physics and biogeochemistry and the lower trophic levels of the marine food web across the Northwest European Shelf and Mediterranean Sea out to the year 2100. The dataset has been produced using the marine ecosystem model, ERSEM v15.06 (European Regional Seas Ecosystem Model), coupled to the regional ocean circulation models, POLCOMS (the Proudman Oceanographic Laboratory Coastal Ocean Modelling System) and NEMO (Nucleus for European Modelling of the Ocean) using the FABM (Framework for Aquatic Biogeochemical Models) coupler. ERSEM i",
+      "full_text": "The dataset contains model projections of changes in marine physics and biogeochemistry and the lower trophic levels of the marine food web across the Northwest European Shelf and Mediterranean Sea out to the year 2100. The dataset has been produced using the marine ecosystem model, ERSEM v15.06 (European Regional Seas Ecosystem Model), coupled to the regional ocean circulation models, POLCOMS (the Proudman Oceanographic Laboratory Coastal Ocean Modelling System) and NEMO (Nucleus for European Modelling of the Ocean) using the FABM (Framework for Aquatic Biogeochemical Models) coupler. ERSEM is designed to simulate the cycles of carbon and the major nutrient elements nitrogen, phosphorous and silicon within the marine environment. Organisms at the base of the marine food web – the microscopic aquatic plants known as phytoplankton – play an integral role in these cycles and are explicitly represented in the model. So are the microscopic marine organisms which feed upon them and provide a vital link to commercially exploited species of fish and shell fish higher up the food chain.\nPOLCOMS and NEMO are well-established physical models with the ability to simulate regions that include both the deep ocean and the continental shelf. They track the movement of water and transfer of energy and momentum in three dimensions, enabling the water temperature, salinity (the salt content of sea water) and currents to be modelled. The coupled POLCOMS/NEMO-ERSEM system makes it possible to include the effects of physical transport and mixing processes on the spatiotemporal distribution of nutrients, phytoplankton, and other components of the marine ecosystem. The dataset includes physical variables, such as horizontal velocity components, temperature and salinity; and a range of biogeochemical variables, including the concentration of dissolved oxygen and the concentration of different nutrients. These variables were simulated under two future scenarios, based on different Representative Concentration Pathways (RCP) for future greenhouse gas emissions: the intermediate scenario, RCP4.5, in which greenhouse gas emissions peak around 2040 before declining; and the business as usual scenario, RCP8.5, in which greenhouse gas emissions continue to rise throughout the century. The hydrodynamic biogeochemical models were each driven by a global climate model generated for the Coupled Model Inter-comparison Project Phase 5 (CMIP5) at the open ocean boundaries, in combination with downscaled atmospheric data generated using the Swedish Meteorological and Hydrological Institute (SMHI) Rossby Centre Regional Atmospheric Model (RCA4).\nThis dataset was produced on behalf of the Copernicus Climate Change Service.",
+      "url": "https://cds.climate.copernicus.eu/datasets/sis-marine-properties",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "sis-marine-properties",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-ice-sheet-mass-balance — Gravimetric mass balance data for the Antarctic and Greenland ice sheets derived from satellite observations",
+      "snippet": "This dataset provides a complete archive of monthly mass change timeseries for the drainage basins of the Antarctic and Greenland Ice Sheets from NASA's Gravity Recovery and Climate Experiment (GRACE) and GRACE Follow On (GRACE-FO) mission, which have operated from 2002 to current data.\nIt is guided by the Global Climate Observing System targets for the Ice Sheets Mass Change Essential Climate Variable. The GRACE twin satellites measured changes in the Earth’s gravitational field over time and inferred from them mass changes over the ice sheets, using the regional integration approach. A times",
+      "full_text": "This dataset provides a complete archive of monthly mass change timeseries for the drainage basins of the Antarctic and Greenland Ice Sheets from NASA's Gravity Recovery and Climate Experiment (GRACE) and GRACE Follow On (GRACE-FO) mission, which have operated from 2002 to current data.\nIt is guided by the Global Climate Observing System targets for the Ice Sheets Mass Change Essential Climate Variable. The GRACE twin satellites measured changes in the Earth’s gravitational field over time and inferred from them mass changes over the ice sheets, using the regional integration approach. A timeseries of mass change is provided for each ice sheet, and also for each drainage basin separately.\nThe dataset complements ice change measurements made by other methods, such as the surface elevation change rate detailed in the Climate Data Store (CDS) dataset: 'Ice sheet surface elevation change rate for Greenland and Antarctica from 1992 to present from derived satellite observations', which covers the same areas and includes the GRACE mission timespan.\nThe data was brokered from ESA’s Greenland and ESA's Antarctic Ice Sheet Climate Change Initiative projects.",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-ice-sheet-mass-balance",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-ice-sheet-mass-balance",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "satellite-sea-surface-temperature — Global sea surface temperature derived from satellite observations",
+      "snippet": "This dataset provides daily and monthly global estimates of sea surface temperature (SST) based on observations from multiple satellite sensors since July 1979 (for the daily product) and January 1980 respectivly (for the monthly product). SST is a key driver of global weather and climate patterns and plays an important role in the exchanges of energy, momentum, moisture and gases between the ocean and atmosphere. Accurate SST data are therefore essential for understanding and assessing variability and long-term changes in the Earth’s climate.\nThe SST data provided here are based on measuremen",
+      "full_text": "This dataset provides daily and monthly global estimates of sea surface temperature (SST) based on observations from multiple satellite sensors since July 1979 (for the daily product) and January 1980 respectivly (for the monthly product). SST is a key driver of global weather and climate patterns and plays an important role in the exchanges of energy, momentum, moisture and gases between the ocean and atmosphere. Accurate SST data are therefore essential for understanding and assessing variability and long-term changes in the Earth’s climate.\nThe SST data provided here are based on measurements made by three series of thermal infrared sensors flown onboard multiple polar-orbiting satellites: the Advanced Very High Resolution Radiometers (AVHRRs), the Along Track Scanning Radiometers (ATSRs), and the Sea and Land Surface Temperature Radiometers (SLSTRs); and two microwave sensors: the Advanced Microwave Scanning Radiometers (AMSR).\nThe dataset provides SST products of two different processing levels: Level-3 Collated (L3C) and Level-4 (L4). The L3C data product consists of SST observations from a single instrument, mapped onto a regular latitude-longitude grid. Each file typically includes all observations collected during a 24-hour period. Because no spatial interpolation is applied, the product may contain gaps in coverage, for example due to cloud cover. The L4 data product is a spatially complete, gridded product generated by combining SST observations from multiple instruments using an analysis method, such as optimal interpolation, which estimates values in areas without direct observations.\nUnlike near-real-time SST products (such as those distributed by the Copernicus Marine Service), this dataset is designed specifically for climate applications, providing the length, consistency, and continuity needed to assess long-term climate variability and trends. Its temporal consistency is ensured by using a subset of well-calibrated satellites, which maximises data stability, and by avoiding the use of in-situ measurements from ships and buoys (also important for independent validation of the satellite record). The dataset forms what is known as a Climate Data Record (CDR), a long, homogeneous, and quality-controlled time series suitable for studying climate change. Between major releases of the CDR, an Interim Climate Data Record (ICDR) provides regular updates to extend the record forward in time.\nThe SST algorithms were developed as part of the ESA SST Climate Change Initiative (CCI) project, which also funded the production of the CDR. The Copernicus Climate Change Service (C3S) funded the production of the ICDR for 2022. For 2023 and 2024, the production of the ICDR was funded by the UK Earth Observation Climate Information Service (EOCIS) and UK Marine and Climate Advisory Service (UKMCAS).",
+      "url": "https://cds.climate.copernicus.eu/datasets/satellite-sea-surface-temperature",
+      "_adapter": "copernicus_cds",
+      "authors": [
+        "Copernicus Climate Data Store"
+      ],
+      "venue": "Copernicus CDS",
+      "publication_date": null,
+      "document_type": "climate_dataset",
+      "collection_id": "satellite-sea-surface-temperature",
+      "retrieval_method": "copernicus_cds_catalogue_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "copernicus_cds",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:20:44+0100"
+  "routes_added_at": "2026-12-07T15:20:44+0100",
+  "topic": {
+    "query": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+    "keyword_query": "changes city planting trees using lighter-coloured roofs measured cool neighbourhoods heatwaves",
+    "subject": [
+      "planting",
+      "using",
+      "lighter-coloured",
+      "roofs",
+      "measured",
+      "cool",
+      "neighbourhoods",
+      "heatwaves"
+    ],
+    "facet": [
+      "changes",
+      "city",
+      "trees"
+    ],
+    "captured_at": "2026-12-08T06:42:34Z"
+  }
 }

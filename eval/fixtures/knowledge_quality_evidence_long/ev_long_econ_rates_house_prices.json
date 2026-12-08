@@ -38,6 +38,14 @@
       "openalex": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
       "crossref": "Transmission of interest rate increases to house prices under fixed and variable mortgages",
       "arxiv": "Transmission of interest rate increases to house prices under fixed and variable mortgages"
+    },
+    "topic": {
+      "openalex": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+      "crossref": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+      "arxiv": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+      "repec": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+      "world_bank": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+      "oecd": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages"
     }
   },
   "routes": {
@@ -77,6 +85,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -95,6 +121,14 @@
       "openalex": 785.2,
       "crossref": 3321.2,
       "arxiv": 953.4
+    },
+    "topic": {
+      "openalex": 989.9,
+      "crossref": 3107.8,
+      "arxiv": 1038.6,
+      "repec": 415.2,
+      "world_bank": 273.5,
+      "oecd": 609.7
     }
   },
   "gold_route_discipline": "economics",
@@ -134,6 +168,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -177,6 +216,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -226,6 +270,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -479,6 +528,12 @@
           "query": "standalone",
           "adapter": "repec",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -704,6 +759,12 @@
           "adapter": "oecd",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -728,6 +789,12 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -932,6 +999,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -956,6 +1029,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -980,6 +1059,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1004,6 +1089,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1028,6 +1119,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1052,6 +1149,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1076,6 +1179,12 @@
           "query": "standalone",
           "adapter": "world_bank",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1100,6 +1209,12 @@
           "query": "standalone",
           "adapter": "oecd",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1605,6 +1720,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1657,6 +1777,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -1707,6 +1832,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1820,6 +1950,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1876,6 +2011,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1909,6 +2049,11 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1944,6 +2089,11 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2255,6 +2405,11 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -2285,6 +2440,11 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -2370,11 +2530,542 @@
           "adapter": "arxiv",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "House Prices and Economic Activity",
+      "snippet": "House Prices and Economic Activity This paper reviews the role of house prices in influencing private consumption and residential investment in OECD countries. Deregulation of the mortgage markets in most OECD countries since the 1970s has made it easier for households to borrow for current consumption on the basis of their housing wealth, and the easing of borrowing constraints has often been accompanied by sizeable withdrawal of housing equity. The analysis presented in the paper and a review of existing empirical work for the major OECD countries suggest that house prices have a significant",
+      "full_text": "House Prices and Economic Activity This paper reviews the role of house prices in influencing private consumption and residential investment in OECD countries. Deregulation of the mortgage markets in most OECD countries since the 1970s has made it easier for households to borrow for current consumption on the basis of their housing wealth, and the easing of borrowing constraints has often been accompanied by sizeable withdrawal of housing equity. The analysis presented in the paper and a review of existing empirical work for the major OECD countries suggest that house prices have a significant positive impact on private consumption through wealth effects and/or an easing of liquidity constraints. House prices also influence the profitability of house building, and in many countries there is a close association between profitability of house construction and private residential investment. A corollary of these results is that residential property prices can be useful indicators of demand pressures in the economy.",
+      "url": "https://openalex.org/W1547817368",
+      "_adapter": "openalex",
+      "authors": [
+        "Nathalie Girouard",
+        "Sveinbjörn Blöndal"
+      ],
+      "venue": "OECD Economics Department working papers",
+      "publication_date": "2001",
+      "doi": "10.1787/061034430132",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing prices",
+        "economic activity",
+        "household consumption",
+        "housing investment",
+        "wealth effects",
+        "liquidity constraints",
+        "home equity",
+        "OECD countries",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Housing, Finance, and Neoliberalism"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "House Price Booms, Current Account Deficits, and Low Interest Rates",
+      "snippet": "Domestic factors, such as credit and preference shocks, can explain the negative correlation between house prices and the current account in the U.S. and several other countries before the recent crisis. These shocks, however, cannot account for the fall of world real interest rates observed in the data. Expansionary monetary policy shocks in the U.S., coupled with exchange rate pegs to the dollar in emerging economies, are crucial to understanding the evolution of the real interest rate. Yet, monetary policy factors play virtually no role for house prices and the current account.",
+      "full_text": "Domestic factors, such as credit and preference shocks, can explain the negative correlation between house prices and the current account in the U.S. and several other countries before the recent crisis. These shocks, however, cannot account for the fall of world real interest rates observed in the data. Expansionary monetary policy shocks in the U.S., coupled with exchange rate pegs to the dollar in emerging economies, are crucial to understanding the evolution of the real interest rate. Yet, monetary policy factors play virtually no role for house prices and the current account.",
+      "url": "https://openalex.org/W2142612166",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrea Ferrero"
+      ],
+      "venue": "Journal of money credit and banking",
+      "publication_date": "2015",
+      "doi": "10.1111/jmcb.12202",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "housing boom",
+        "current account deficit",
+        "real interest rates",
+        "credit shocks",
+        "preference shocks",
+        "monetary policy shocks",
+        "fixed exchange rates",
+        "emerging markets",
+        "international capital flows",
+        "Monetary Policy and Economic Impact",
+        "Global Financial Crisis and Policies",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Central Bank Guidance and Commercial Bank Discretion: Evidence from China's Mortgage Market",
+      "snippet": "Central Bank Guidance and Commercial Bank Discretion: Evidence from China's Mortgage Market",
+      "full_text": null,
+      "url": "https://openalex.org/W4321452290",
+      "_adapter": "openalex",
+      "authors": [
+        "Michel Antoine Habib",
+        "Yushi Peng",
+        "Yanjie Wang",
+        "Zexi Wang"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4364918",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "mortgage lending",
+        "bank organization",
+        "state-owned banks",
+        "CEO expertise",
+        "mortgage interest rates",
+        "down payment requirements",
+        "housing market",
+        "monetary policy implementation",
+        "China",
+        "Banking stability, regulation, efficiency",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Swedish mortgage structure - A time series analysis of the mortgage rate in eight European countries 1999-2011",
+      "snippet": "This study investigates the relationship between mortgage rates and other interest rates such as the repo rate and the long-term rate and whether this relationship has changed due to the financial crisis in 2008. This is done through time series estimation for eight European countries (Spain, Finland, France, Germany, Ireland, Italy, Sweden and United Kingdom) over the period 1999-2011 using quarterly data. The analysis focus on Sweden but provides a comparative perspective of the remaining countries. The generalized results reveals that mortgage rates tend to predominantly follow repo rate, w",
+      "full_text": "This study investigates the relationship between mortgage rates and other interest rates such as the repo rate and the long-term rate and whether this relationship has changed due to the financial crisis in 2008. This is done through time series estimation for eight European countries (Spain, Finland, France, Germany, Ireland, Italy, Sweden and United Kingdom) over the period 1999-2011 using quarterly data. The analysis focus on Sweden but provides a comparative perspective of the remaining countries. The generalized results reveals that mortgage rates tend to predominantly follow repo rate, which could indicate that the criticism of banks regarding high mortgage margins is unjustified. The most remarkable result however is that the crisis seems not to have affect this relationship significantly, where the only structural break was found in Ireland in 2003. Latest numbers show that mortgage rates are undergoing a downward trend as a result of increased competition in the bank sector. In light of this, policy actions should be addressed to increase the competition even further by for instance the state owned bank SBAB.",
+      "url": "https://openalex.org/W2101318772",
+      "_adapter": "openalex",
+      "authors": [
+        "Christine Westerstad",
+        "Ida Ahlberg"
+      ],
+      "venue": "Lund University Publications Student Papers (Lund University)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "mortgage interest rates",
+        "repo rate",
+        "long-term interest rates",
+        "2008 financial crisis",
+        "structural breaks",
+        "bank competition",
+        "European comparison",
+        "Housing Market and Economics",
+        "Banking stability, regulation, efficiency",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "House Price Cycles in Europe",
+      "snippet": "House Price Cycles in Europe",
+      "full_text": null,
+      "url": "https://openalex.org/W1580456277",
+      "_adapter": "openalex",
+      "authors": [
+        "Stefano Corradin",
+        "Alessandro Fontana"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2013",
+      "doi": "10.2139/ssrn.2354237",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "house price cycles",
+        "house price dynamics",
+        "European housing markets",
+        "regime switching",
+        "2008 financial crisis",
+        "eurozone crisis",
+        "Housing Market and Economics",
+        "Monetary Policy and Economic Impact",
+        "Market Dynamics and Volatility"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Interest Rates and the Distribution of House Prices",
+      "snippet": "How do interest rates affect the distribution of house prices? I develop a housing assignment framework and exploit incidental differences in the income distribution to identify the model. A one percentage point decline in mortgage rates causes a 6% contemporaneous increase in home values in middle-priced neighborhoods. High-priced neighborhoods experience half of this increase, while low-priced neighborhoods exhibit no change. Mortgage applications exhibit a similar pattern. The results also underscore the persistence of interest rate shocks. The rate shocks in between Jul-2000 and Dec-2001 a",
+      "full_text": "How do interest rates affect the distribution of house prices? I develop a housing assignment framework and exploit incidental differences in the income distribution to identify the model. A one percentage point decline in mortgage rates causes a 6% contemporaneous increase in home values in middle-priced neighborhoods. High-priced neighborhoods experience half of this increase, while low-priced neighborhoods exhibit no change. Mortgage applications exhibit a similar pattern. The results also underscore the persistence of interest rate shocks. The rate shocks in between Jul-2000 and Dec-2001 account for a significant amount of price variation in middle-priced neighborhoods during the 2000s housing boom.",
+      "url": "https://doi.org/10.2139/ssrn.2687277",
+      "_adapter": "crossref",
+      "authors": [
+        "Isaac Hacamo"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.2139/ssrn.2687277",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.7. Average interest rates for mortgages, consumer credit and business loans",
+      "snippet": "2.7. Average interest rates for mortgages, consumer credit and business loans",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/638747323123",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2009",
+      "doi": "10.1787/638747323123",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-term interest rates",
+      "snippet": "Long-term interest rates",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/154182607687",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/154182607687",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Term Structure of Interest Rates: Experience from the G7 Countries",
+      "snippet": "Term Structure of Interest Rates: Experience from the G7 Countries",
+      "full_text": null,
+      "url": "https://doi.org/10.4337/9781035363254.00014",
+      "_adapter": "crossref",
+      "authors": [
+        "Meher Manzur"
+      ],
+      "venue": "Exchange Rates, Interest Rates and Commodity Prices",
+      "publication_date": "2002",
+      "doi": "10.4337/9781035363254.00014",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Baby Boom: Predictability in House Prices and Interest Rates",
+      "snippet": "This paper explores the baby boom's impact on U.S. house prices and interest rates in the post-war 20th century and beyond. Using a simple Lucas asset pricing model, I quantitatively account for the increase in real house prices, the path of real interest rates, and the timing of low-frequency fluctuations in real house prices. The model predicts that the primary force underlying the evolution of real house prices is the systematic and predictable changes in the working age population driven by the baby boom. The model is calibrated to U.S. data and tested on international data. One surprising",
+      "full_text": "This paper explores the baby boom's impact on U.S. house prices and interest rates in the post-war 20th century and beyond. Using a simple Lucas asset pricing model, I quantitatively account for the increase in real house prices, the path of real interest rates, and the timing of low-frequency fluctuations in real house prices. The model predicts that the primary force underlying the evolution of real house prices is the systematic and predictable changes in the working age population driven by the baby boom. The model is calibrated to U.S. data and tested on international data. One surprising success of the model is its ability to predict the boom and bust in Japanese real estate markets around 1974 and 1990.",
+      "url": "https://doi.org/10.2139/ssrn.870590",
+      "_adapter": "crossref",
+      "authors": [
+        "Robert F. Martin"
+      ],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.2139/ssrn.870590",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact of Banking Competition on Interest Rates for Household Consumption Loans in the Euro Area",
+      "snippet": "This paper investigates the impact of banking competition on interest rates for household consumption loans in the Euro Area from 2014 to 2020. Utilizing a panel data regression approach, we analyze how various factors, including local banking competition, influence the interest rates set by banks across 13 Euro-area countries. Our key independent variable, local banking competition, is measured by the number of commercial bank branches per 100,000 adults. Control variables include the ECB interest rate, euro exchange rate, real GDP growth rate, inflation rate, unemployment rate, bank business",
+      "full_text": "This paper investigates the impact of banking competition on interest rates for household consumption loans in the Euro Area from 2014 to 2020. Utilizing a panel data regression approach, we analyze how various factors, including local banking competition, influence the interest rates set by banks across 13 Euro-area countries. Our key independent variable, local banking competition, is measured by the number of commercial bank branches per 100,000 adults. Control variables include the ECB interest rate, euro exchange rate, real GDP growth rate, inflation rate, unemployment rate, bank business volumes, and country risk. We address potential endogeneity and heterogeneity biases and employ both Fixed Effects and Hausman-Taylor models to ensure robust results. Our findings indicate that higher local banking competition is associated with a slight increase in interest rates for household loans. Additionally, factors such as ECB interest rate, country risk, and euro appreciation significantly affect interest rates. The results offer insights into how competitive dynamics in the banking sector influence borrowing costs for households, providing valuable implications for policymakers and financial institutions in the Euro Area.",
+      "url": "https://arxiv.org/abs/2411.17723v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alexander Rom"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.17723v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2.0.hoi.Math.pl_3.all — HOI: Mathematics Proficiency Level 3",
+      "snippet": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution ",
+      "full_text": "The Human Opportunities Index (HOI) is an economic indicator that captures the degree of inequality of access to an essential service by different circumstance groups. This index takes into account the average access rate (the coverage) of a given opportunity (service) and the inequality of its distribution. The circumstances included in the HOI are the gender of the child, parents' education, region of school location, father's occupation, and a household wealth index based on assets.An increase in the index can be related either to an increase in the coverage or to a more equal distribution of that service.",
+      "url": "https://data.worldbank.org/indicator/2.0.hoi.Math.pl_3.all",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations using PISA Data."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "2.0.hoi.Math.pl_3.all",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAX_PIT@DF_PIT_SUB_NON_PROG — Personal income tax (PIT) - sub-central rates for a non-progressive system",
+      "snippet": "Personal income tax (PIT) - sub-central rates for a non-progressive system",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAX_PIT@DF_PIT_SUB_NON_PROG&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CTP.TPS,DSD_TAX_PIT@DF_PIT_SUB_NON_PROG",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES — Analytical house prices indicators",
+      "snippet": "Analytical house prices indicators",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NASU@DF_INDICATOR_P7_P3S14_B — SUT Share of imported products in final consumption of households at basic prices",
+      "snippet": "SUT Share of imported products in final consumption of households at basic prices",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NASU@DF_INDICATOR_P7_P3S14_B&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NASU@DF_INDICATOR_P7_P3S14_B",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_HICP_IT_W — Eurostat harmonised index of consumer prices (HICP), Item weights, All countries, All items",
+      "snippet": "Eurostat harmonised index of consumer prices (HICP), Item weights, All countries, All items",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_HICP_IT_W&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_HICP_IT_W",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_N_CP045_0722 — National CPI, Growth rate over one year, All countries, Energy, COICOP 1999",
+      "snippet": "National CPI, Growth rate over one year, All countries, Energy, COICOP 1999",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_N_CP045_0722&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_N_CP045_0722",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:18:22+0100"
+  "routes_added_at": "2026-12-07T15:18:22+0100",
+  "topic": {
+    "query": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+    "keyword_query": "central banks raise interest rates sharply feed house prices differ countries fixed variable mortgages",
+    "subject": [
+      "central",
+      "banks",
+      "raise",
+      "interest",
+      "rates",
+      "sharply",
+      "house",
+      "prices",
+      "differ",
+      "countries",
+      "variable",
+      "mortgages"
+    ],
+    "facet": [
+      "feed",
+      "fixed"
+    ],
+    "captured_at": "2026-12-08T06:41:52Z"
+  }
 }

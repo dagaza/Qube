@@ -41,6 +41,15 @@
       "chemrxiv": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
       "pubmed": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies",
       "chembl": "Capacity fade in lithium-sulfur batteries and effective mitigation strategies"
+    },
+    "topic": {
+      "openalex": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "crossref": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "arxiv": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "pubchem": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "chembl": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "chemrxiv": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+      "pubmed": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles"
     }
   },
   "routes": {
@@ -83,6 +92,26 @@
         "openalex",
         "pubmed"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -103,6 +132,15 @@
       "chembl": 34511.1,
       "chemrxiv": 36768.2,
       "pubmed": 373.3
+    },
+    "topic": {
+      "openalex": 1139.2,
+      "crossref": 2143.0,
+      "arxiv": 773.8,
+      "pubchem": 10823.3,
+      "chembl": 1974.4,
+      "chemrxiv": 47989.4,
+      "pubmed": 477.8
     }
   },
   "adapters_skipped_no_key": {
@@ -110,6 +148,9 @@
       "epo_espacenet"
     ],
     "standalone": [
+      "epo_espacenet"
+    ],
+    "topic": [
       "epo_espacenet"
     ]
   },
@@ -154,6 +195,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -264,6 +310,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -309,6 +360,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -350,6 +406,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -751,6 +812,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -790,6 +856,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -1077,6 +1148,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1835,6 +1911,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -1868,6 +1949,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -2187,6 +2273,12 @@
           "adapter": "chembl",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2216,6 +2308,12 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "chembl",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "chembl",
           "rank": 1,
           "route_added": true
@@ -2251,6 +2349,12 @@
           "adapter": "chembl",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2280,6 +2384,12 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "chembl",
+          "rank": 3,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "chembl",
           "rank": 3,
           "route_added": true
@@ -2315,6 +2425,12 @@
           "adapter": "chembl",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2344,6 +2460,12 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "chembl",
+          "rank": 5,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "chembl",
           "rank": 5,
           "route_added": true
@@ -2379,6 +2501,12 @@
           "adapter": "chembl",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2411,11 +2539,517 @@
           "adapter": "chembl",
           "rank": 7,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "From Materials to Cell: State-of-the-Art and Prospective Technologies for Lithium-Ion Battery Electrode Processing",
+      "snippet": "Electrode processing plays an important role in advancing lithium-ion battery technologies and has a significant impact on cell energy density, manufacturing cost, and throughput. Compared to the extensive research on materials development, however, there has been much less effort in this area. In this Review, we outline each step in the electrode processing of lithium-ion batteries from materials to cell assembly, summarize the recent progress in individual steps, deconvolute the interplays between those steps, discuss the underlying constraints, and share some prospective technologies. This ",
+      "full_text": "Electrode processing plays an important role in advancing lithium-ion battery technologies and has a significant impact on cell energy density, manufacturing cost, and throughput. Compared to the extensive research on materials development, however, there has been much less effort in this area. In this Review, we outline each step in the electrode processing of lithium-ion batteries from materials to cell assembly, summarize the recent progress in individual steps, deconvolute the interplays between those steps, discuss the underlying constraints, and share some prospective technologies. This Review aims to provide an overview of the whole process in lithium-ion battery fabrication from powder to cell formation and bridge the gap between academic development and industrial manufacturing.",
+      "url": "https://openalex.org/W3211251066",
+      "_adapter": "openalex",
+      "authors": [
+        "Jianlin Li",
+        "James Fleetwood",
+        "William Blake Hawley",
+        "William Kays"
+      ],
+      "venue": "Chemical Reviews",
+      "publication_date": "2021",
+      "doi": "10.1021/acs.chemrev.1c00565",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "lithium-ion batteries",
+        "electrode processing",
+        "battery cell manufacturing",
+        "electrode materials",
+        "cell assemblies",
+        "energy density",
+        "production costs",
+        "production throughput",
+        "powder processing",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management",
+        "Extraction and Separation Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Silicon Anode Materials for Lithium Ion Batteries By High Energy Ball Milling",
+      "snippet": "Silicon is one of the most promising anode material for lithium ion batteries in the future, since it has largest theoretical capacity. However, the capacity fading which results from volume expansion and unstable SEI prevent it from industrial application. In this thesis, we used high energy ball milling method to get Si nanoparticles efficiently with low cost to enhance their capacity. These Si nanoparticles were also composited with graphite to increase their capacity but not influence their cycling performance. In order to deal with their volume expansion, a carbon structure based on cross",
+      "full_text": "Silicon is one of the most promising anode material for lithium ion batteries in the future, since it has largest theoretical capacity. However, the capacity fading which results from volume expansion and unstable SEI prevent it from industrial application. In this thesis, we used high energy ball milling method to get Si nanoparticles efficiently with low cost to enhance their capacity. These Si nanoparticles were also composited with graphite to increase their capacity but not influence their cycling performance. In order to deal with their volume expansion, a carbon structure based on crosslinked polymer is designed. It proves that this carbon structure can largely improve their capacity and cycling performance. After 100 cycles, it can still have a capacity of 1051mAh/g.",
+      "url": "https://openalex.org/W2796994233",
+      "_adapter": "openalex",
+      "authors": [
+        "Weiguo Chen"
+      ],
+      "venue": "eScholarship (California Digital Library)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "silicon anodes",
+        "lithium-ion batteries",
+        "high-energy ball milling",
+        "silicon nanoparticles",
+        "graphite composites",
+        "volume expansion",
+        "solid electrolyte interphase",
+        "carbon structure",
+        "polymer networks",
+        "cycling performance",
+        "capacity fade",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management",
+        "Supercapacitor Materials and Fabrication"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Core-Shell Materials as Positive Electrodes in Lithium-Ion Batteries",
+      "snippet": "Electric vehicles with lithium-ion batteries as their energy storage technology have been sold by major automotive manufacturers for the past few years, but with limited sales. Sales are poor because of the high purchase price, short driving range and limited lifetime of the battery pack. Current electric vehicles have a driving range of 30 to 265 miles, battery warranty of 5 to 8 years and a price of 30,000 to 75,000 USD. The choice of electrolyte and positive electrode materials impact cost, lifetime and energy density. In this work the synthesis and characterization of core-shell positive e",
+      "full_text": "Electric vehicles with lithium-ion batteries as their energy storage technology have been sold by major automotive manufacturers for the past few years, but with limited sales. Sales are poor because of the high purchase price, short driving range and limited lifetime of the battery pack. Current electric vehicles have a driving range of 30 to 265 miles, battery warranty of 5 to 8 years and a price of 30,000 to 75,000 USD. The choice of electrolyte and positive electrode materials impact cost, lifetime and energy density. In this work the synthesis and characterization of core-shell positive electrode materials were explored. Core-shell materials have a different composition at the surface of the particles, where oxidative degradation of the electrolyte occurs, than the bulk. This structure was previously purposed for increasing lifetime and energy density without significant cost. Several core-shell and gradient composition materials were synthesized by first making a core-shell mixed transition metal hydroxide precursor in a continuously stirred tank reactor and then blending with Li2CO3 and sintering at high temperatures. It was necessary to use multiple characterization techniques (XRD, SEM and EDS) to verify that the precursors had the desired core-shell structure and that the core and shell had the proper compositions. It was demonstrated that the composition of the core and shell phases and the thickness of the shell could easily be controlled. A technique using absorption in X-ray diffraction patterns was developed to estimate the thickness of the shell layer, which was validated with spatial EDS measurements and a constant growth model. The core-shell structure was maintained after sintering except that cobalt diffused from the shell phase into the core creating an approximately homogeneous cobalt concentration throughout the particles. Lithium uptake into the core and shell phases during sintering was different than what was observed when those phases were synthesized as single-phases not as core-shell samples. Electrochemical data was collected using ultra high precision chargers which showed that the core-shell materials had less charge endpoint capacity slippage than the core only material, suggesting less electrolyte oxidation at the positive electrode.",
+      "url": "https://openalex.org/W1495843276",
+      "_adapter": "openalex",
+      "authors": [
+        "John Camardese"
+      ],
+      "venue": "DalSpace (Dalhousie University)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "core-shell materials",
+        "lithium-ion battery positive electrode",
+        "cobalt diffusion",
+        "electrolyte oxidation",
+        "battery life",
+        "energy density",
+        "electric vehicles",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management",
+        "Extraction and Separation Processes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nondestructive Analysis of Commercial Batteries",
+      "snippet": "Electrochemical batteries play a crucial role for powering portable electronics, electric vehicles, large-scale electric grids, and future electric aircraft. However, key performance metrics such as energy density, charging speed, lifespan, and safety raise significant consumer concerns. Enhancing battery performance hinges on a deep understanding of their operational and degradation mechanisms, from material composition and electrode structure to large-scale pack integration, necessitating advanced characterization methods. These methods not only enable improved battery performance but also f",
+      "full_text": "Electrochemical batteries play a crucial role for powering portable electronics, electric vehicles, large-scale electric grids, and future electric aircraft. However, key performance metrics such as energy density, charging speed, lifespan, and safety raise significant consumer concerns. Enhancing battery performance hinges on a deep understanding of their operational and degradation mechanisms, from material composition and electrode structure to large-scale pack integration, necessitating advanced characterization methods. These methods not only enable improved battery performance but also facilitate early detection of substandard or potentially hazardous batteries before they cause serious incidents. This review comprehensively examines the operational principles, applications, challenges, and prospects of cutting-edge characterization techniques for commercial batteries, with a specific focus on in situ and operando methodologies. Furthermore, it explores how these powerful tools have elucidated the operational and degradation mechanisms of commercial batteries. By bridging the gap between advanced characterization techniques and commercial battery technologies, this review aims to guide the design of more sophisticated experiments and models for studying battery degradation and enhancement.",
+      "url": "https://openalex.org/W4405498554",
+      "_adapter": "openalex",
+      "authors": [
+        "Wenhua Zuo",
+        "Rui Liu",
+        "Jiyu Cai",
+        "Yonggang Hu",
+        "Manar Almazrouei",
+        "Xiangsi Liu",
+        "Tony Cui",
+        "Xin Jia",
+        "Emory Apodaca",
+        "Jakob Alami",
+        "Zonghai Chen",
+        "Tianyi Li",
+        "Wenqian Xu",
+        "Xianghui Xiao",
+        "Dilworth Y. Parkinson",
+        "Yong Yang",
+        "Gui‐Liang Xu",
+        "Khalil Amine"
+      ],
+      "venue": "Chemical Reviews",
+      "publication_date": "2024",
+      "doi": "10.1021/acs.chemrev.4c00566",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "commercial batteries",
+        "non-destructive characterization",
+        "in situ characterization",
+        "operando characterization",
+        "battery degradation mechanisms",
+        "battery safety",
+        "battery performance",
+        "energy density",
+        "charging rate",
+        "battery life",
+        "electrode structure",
+        "material composition",
+        "Battery Modeling and Management",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Redox Catalytic and Quasi-Solid Sulfur Conversion for High-Capacity Lean Lithium Sulfur Batteries",
+      "snippet": "Redox Catalytic and Quasi-Solid Sulfur Conversion for High-Capacity Lean Lithium Sulfur Batteries",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsnano.9b08516.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.1021/acsnano.9b08516.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "snippet": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta07255g/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta07255g/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "snippet": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta07255g/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta07255g/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Designing Lithium-Ion Batteries to Charge Faster, Last Longer",
+      "snippet": "Understanding the electrochemical polarization in lithium-ion batteries will make them more efficient.",
+      "full_text": "Understanding the electrochemical polarization in lithium-ion batteries will make them more efficient.",
+      "url": "https://doi.org/10.1063/10.0007245",
+      "_adapter": "crossref",
+      "authors": [
+        "Ashley Piccone"
+      ],
+      "venue": "Scilight",
+      "publication_date": "2021",
+      "doi": "10.1063/10.0007245",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "snippet": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta07255g/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta07255g/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "snippet": "Review for \"Correlating Charge Heterogeneity and First-Cycle Irreversible Capacity Loss in Lithium-Ion Batteries\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta07255g/v2/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta07255g/v2/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Accurate Determination of Optimal Sulfur Content in Mesoporous Carbon Hosts for High-Capacity Stable Lithium-Sulfur Batteries",
+      "snippet": "Mesoporous carbon materials have been widely used as hosts for sulfur encapsulation to mitigate the low electrical conductivity of sulfur, lithium polysulfide shuttle, and drastic volume changes of sulfur species associated with lithium-sulfur batteries (LSBs). The ideal sulfur-host composite should have an optimal content of sulfur that partially fills the pores of the host and produces the exact amount of final discharged product Li 2 S that can be completely accommodated by the pores of the host. However, accurately determining this optimal content of sulfur is a challenge and no effective ",
+      "full_text": "Mesoporous carbon materials have been widely used as hosts for sulfur encapsulation to mitigate the low electrical conductivity of sulfur, lithium polysulfide shuttle, and drastic volume changes of sulfur species associated with lithium-sulfur batteries (LSBs). The ideal sulfur-host composite should have an optimal content of sulfur that partially fills the pores of the host and produces the exact amount of final discharged product Li 2 S that can be completely accommodated by the pores of the host. However, accurately determining this optimal content of sulfur is a challenge and no effective method has been established. In this work, we successfully determined the optimal sulfur content for the Ketjenblack EC-600 JD (KB) sulfur host by simply characterizing sulfur-KB (SKB) composites with different sulfur contents using X-ray diffraction (XRD) spectroscopy coupled with thermogravimetric analysis (TGA). The LSB using the SKB with the optimal sulfur content of 52.9% showed a high specific capacity of 1535 mAh g -1 at 0.1 C and a capacity of 680 mAh g -1 even at the high rate of 5 C. Furthermore, it also showed stable cycling stability with low capacity decay rates of 0.05% and 0.09% per cycle over 500 cycles at 2 C and 5 C, respectively.",
+      "url": "https://doi.org/10.2139/ssrn.4104223",
+      "_adapter": "crossref",
+      "authors": [
+        "Yuning Li",
+        "Lin Li",
+        "Zhong Ma"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.4104223",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Stable High-Capacity Lithium-Ion Battery Using a Biomass-Derived Sulfur-Carbon Cathode and Lithiated Silicon Anode",
+      "snippet": "A full lithium-ion-sulfur cell with a remarkable cycle life was achieved by combining an environmentally sustainable biomass-derived sulfur-carbon cathode and a pre-lithiated silicon oxide anode. X-ray diffraction, Raman spectroscopy, energy dispersive spectroscopy, and thermogravimetry of the cathode evidenced the disordered nature of the carbon matrix in which sulfur was uniformly distributed with a weight content as high as 75%, while scanning and transmission electron microscopy revealed the micrometric morphology of the composite. The sulfur-carbon electrode in the lithium half-cell exhib",
+      "full_text": "A full lithium-ion-sulfur cell with a remarkable cycle life was achieved by combining an environmentally sustainable biomass-derived sulfur-carbon cathode and a pre-lithiated silicon oxide anode. X-ray diffraction, Raman spectroscopy, energy dispersive spectroscopy, and thermogravimetry of the cathode evidenced the disordered nature of the carbon matrix in which sulfur was uniformly distributed with a weight content as high as 75%, while scanning and transmission electron microscopy revealed the micrometric morphology of the composite. The sulfur-carbon electrode in the lithium half-cell exhibited a maximum capacity higher than 1200 mAhgS-1, reversible electrochemical process, limited electrode/electrolyte interphase resistance, and a rate capability up to C/2. The material showed a capacity decay of about 40% with respect to the steady-state value over 100 cycles, likely due to the reaction with the lithium metal of dissolved polysulfides or impurities including P detected in the carbon precursor. Therefore, the replacement of the lithium metal with a less challenging anode was suggested, and the sulfur-carbon composite was subsequently investigated in the full lithium-ion-sulfur battery employing a Li-alloying silicon oxide anode. The full-cell revealed an initial capacity as high as 1200 mAhgS-1, a retention increased to more than 79% for 100 galvanostatic cycles, and 56% over 500 cycles. The data reported herein well indicated the reliability of energy storage devices with extended cycle life employing high-energy, green, and safe electrode materials.",
+      "url": "https://arxiv.org/abs/2108.11284v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vittorio Marangon",
+        "Celia Hernández-Renter",
+        "Mara Olivares-Marín",
+        "Vicente Gómez-Serrano",
+        "Álvaro Caballero",
+        "Julián Morales",
+        "Jusef Hassoun"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-25",
+      "doi": "10.1002/cssc.202101069",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.11284v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Parameter Identification and Sensitivity Analysis for Zero-dimensional Physics-based Lithium-Sulfur Battery Models",
+      "snippet": "This paper examines the problem of estimating the parameters of a Lithium-Sulfur (LiS) battery from experimental cycling data. LiS batteries are attractive compared to traditional Lithium-Ion batteries, thanks largely to their potential to provide higher energy densities. The literature presents a number of different LiS battery models, with different fidelities and complexities. This includes both higher-fidelity diffusion-reaction models as well as \"zero-dimensional\" models that neglect diffusion dynamics while capturing the physics of the underlying reduction-oxidation reactions. The paper ",
+      "full_text": "This paper examines the problem of estimating the parameters of a Lithium-Sulfur (LiS) battery from experimental cycling data. LiS batteries are attractive compared to traditional Lithium-Ion batteries, thanks largely to their potential to provide higher energy densities. The literature presents a number of different LiS battery models, with different fidelities and complexities. This includes both higher-fidelity diffusion-reaction models as well as \"zero-dimensional\" models that neglect diffusion dynamics while capturing the physics of the underlying reduction-oxidation reactions. The paper focuses on zero-dimensional LiS battery models, and develops four such models from the literature, reflecting different choices of which redox reactions to model. There is a growing need for using experimental cycling datasets to both parameterize these models and compare their fidelities. To address this need, we fabricated LiS coin cells and performed charge/discharge cycling tests on these cells. In parallel, we analyzed the sensitivity of simulated LiS battery charge/discharge characteristics to underlying model parameters. Using this sensitivity analysis, we selected a subset of model parameters for identification, and estimated these parameters for all four LiS battery models from cycling data, thereby arriving at a consistent experimental comparison and assessment of these models' respective fidelities.",
+      "url": "https://arxiv.org/abs/2011.03078v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chu Xu",
+        "Timothy Cleary",
+        "Guoxing Li",
+        "Donghai Wang",
+        "Hosam K. Fathy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-05",
+      "doi": "10.1115/1.4050125",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.03078v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Polymer-based solid-state electrolytes for lithium sulfur batteries",
+      "snippet": "Lithium-sulfur (Li-S) batteries offer substantial theoretical energy density gains over Li-ion bat-teries, a crucial factor for transportation electrification. In addition, sulfur is an earth-abundant, inexpensive material obtainable from multiple resources; thus, Li-S batteries are envisioned to provide environmentally sustainable solutions to the growing demand for energy storage. A crit-ical roadblock to the realization of commercial Li-S batteries is the formation of polysulfides and their secondary reactions with liquid organic electrolytes, resulting in low coulombic efficiency for charg",
+      "full_text": "Lithium-sulfur (Li-S) batteries offer substantial theoretical energy density gains over Li-ion bat-teries, a crucial factor for transportation electrification. In addition, sulfur is an earth-abundant, inexpensive material obtainable from multiple resources; thus, Li-S batteries are envisioned to provide environmentally sustainable solutions to the growing demand for energy storage. A crit-ical roadblock to the realization of commercial Li-S batteries is the formation of polysulfides and their secondary reactions with liquid organic electrolytes, resulting in low coulombic efficiency for charging and fast self-discharge rates. The realization of solid-state electrolytes for Li-S bat-teries provides potential pathways to address the safety concerns of liquid electrolytes and inhib-it the formation of polysulfides and/or prevent their diffusion into the anode electrode. However, current solid-state electrolytes are limited by low ionic conductivity, inadequate electrode inter-facial compatibility, and restricted electrochemical windows. This review discusses the status of polymer-based electrolytes for Li-S batteries, and outlines current methods for their fabrication, their transport characteristics and ongoing research aimed at overcoming material properties hindering the development of all-solid-state Li-S batteries.",
+      "url": "https://arxiv.org/abs/2501.10567v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Praveen Balaji T",
+        "Soumyadip Choudhury",
+        "Ernesto E. Marinero"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.10567v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Charge (CID 91746717)",
+      "snippet": "Molecular formula: C23H19ClF3NO3\nMolecular weight: 449.8\nIUPAC name: trans-[cyano-(4-phenoxyphenyl)methyl] (1S,3S)-3-[(Z)-2-chloro-3,3,3-trifluoroprop-1-enyl]-2,2-dimethylcyclopropane-1-carboxylate",
+      "full_text": "Molecular formula: C23H19ClF3NO3\nMolecular weight: 449.8\nIUPAC name: trans-[cyano-(4-phenoxyphenyl)methyl] (1S,3S)-3-[(Z)-2-chloro-3,3,3-trifluoroprop-1-enyl]-2,2-dimethylcyclopropane-1-carboxylate",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91746717",
+      "_adapter": "pubchem",
+      "authors": [
+        "PubChem"
+      ],
+      "venue": "PubChem",
+      "publication_date": null,
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "compound_record",
+      "pubchem_cid": 91746717,
+      "molecular_formula": "C23H19ClF3NO3",
+      "molecular_weight": "449.8",
+      "iupac_name": "trans-[cyano-(4-phenoxyphenyl)methyl] (1S,3S)-3-[(Z)-2-chloro-3,3,3-trifluoroprop-1-enyl]-2,2-dimethylcyclopropane-1-carboxylate",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubchem",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
       "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T16:17:46+0100"
+  "routes_added_at": "2026-12-07T16:17:46+0100",
+  "topic": {
+    "query": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+    "keyword_query": "lithium-sulfur batteries lose capacity quickly fixes last hundreds charge cycles",
+    "subject": [
+      "lithium-sulfur",
+      "batteries",
+      "lose",
+      "capacity",
+      "fixes",
+      "charge",
+      "cycles"
+    ],
+    "facet": [
+      "quickly",
+      "last",
+      "hundreds"
+    ],
+    "captured_at": "2026-12-08T06:40:13Z"
+  }
 }

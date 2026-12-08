@@ -27,6 +27,11 @@
     "standalone": {
       "openalex": "What are the long-term effects of microplastics on human health",
       "arxiv": "What are the long-term effects of microplastics on human health"
+    },
+    "topic": {
+      "openalex": "Long-term effects microplastics human health",
+      "crossref": "Long-term effects microplastics human health",
+      "arxiv": "Long-term effects microplastics human health"
     }
   },
   "candidates": [
@@ -63,6 +68,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -100,6 +110,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -135,6 +150,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -174,6 +194,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "relevant",
@@ -203,6 +228,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -238,6 +268,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -277,6 +312,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -317,6 +357,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -351,6 +396,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -383,6 +433,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -421,6 +476,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -457,6 +517,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -483,6 +548,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "relevant",
@@ -571,6 +641,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -597,6 +672,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -623,6 +703,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -653,6 +738,217 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplastics in agricultural soils: sources, effects, and their fate",
+      "snippet": "Microplastics in agricultural soils: sources, effects, and their fate",
+      "full_text": null,
+      "url": "https://openalex.org/W4200624592",
+      "_adapter": "openalex",
+      "authors": [
+        "Lili Tian",
+        "Cheng Jinjin",
+        "Rong Ji",
+        "Yini Ma",
+        "Xiangyang Yu"
+      ],
+      "venue": "Current Opinion in Environmental Science & Health",
+      "publication_date": "2021",
+      "doi": "10.1016/j.coesh.2021.100311",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "microplastics",
+        "agricultural soils",
+        "microplastic sources",
+        "environmental fate",
+        "UV degradation",
+        "mechanical abrasion",
+        "soil fauna",
+        "plant effects",
+        "food security",
+        "human health risk",
+        "microplastic aging",
+        "microplastic-pollutant interactions",
+        "Microplastics and Plastic Pollution",
+        "Pharmaceutical and Antibiotic Environmental Impacts",
+        "Polymer Science and PVC"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Long-Term Exposure With Contaminated and Clean Microplastics on Mytilus edulis",
+      "snippet": "Effects of Long-Term Exposure With Contaminated and Clean Microplastics on Mytilus edulis",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-812271-6.00119-8",
+      "_adapter": "crossref",
+      "authors": [
+        "T. Hamm"
+      ],
+      "venue": "Fate and Impact of Microplastics in Marine Ecosystems",
+      "publication_date": "2017",
+      "doi": "10.1016/b978-0-12-812271-6.00119-8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Potential Effects of Microplastics on Human Health",
+      "snippet": "Potential Effects of Microplastics on Human Health",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-1-77467-090-3.50011-3",
+      "_adapter": "crossref",
+      "authors": [
+        "George Wypych"
+      ],
+      "venue": "Handbook of Microplastics",
+      "publication_date": "2026",
+      "doi": "10.1016/b978-1-77467-090-3.50011-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microplastics in Human Blood Stream: Pathophysiological Mechanisms and Long-term Health Risks",
+      "snippet": "Background/Aim: Plastic pollution has become very widespread, which has resulted in the appearance of the problem of microplastics (MPs) as a serious ecological and health issue. According to the recent scientific discoveries, these particles are present in the bloodstream of people, which creates a challenge as to the physiological effects. Methodology: This review will analyze the studies published within the last seven years to explain the pathways of systemic translocation, the pathophysiology of the toxicity, and the associated risks in the long-term health. Synthesis of Literature: The i",
+      "full_text": "Background/Aim: Plastic pollution has become very widespread, which has resulted in the appearance of the problem of microplastics (MPs) as a serious ecological and health issue. According to the recent scientific discoveries, these particles are present in the bloodstream of people, which creates a challenge as to the physiological effects. Methodology: This review will analyze the studies published within the last seven years to explain the pathways of systemic translocation, the pathophysiology of the toxicity, and the associated risks in the long-term health. Synthesis of Literature: The indications are that MPs, mostly polyethylene, polypropylene and polystyrene, get into the circulation through ingestion and inhalation, and penetrate epithelial barriers by paracellular and transcellular means of transport. When present in the blood, they bind plasma proteins, immune cells, as well as vascular endothelium. The most important toxicological pathways are the promotion of oxidative stress, general inflammation, and procoagulant effect. In clinical practice, new longitudinal evidence relates the appearance of MPs in vascular tissue to the risk of cardiovascular diseases, both myocardial infarction and stroke. Conclusion: This paper presents the existing issues in detection and quantification, research gaps deemed by researchers as critical and future directions of the chronic health impacts of this pre-polluted human condition.",
+      "url": "https://doi.org/10.24041/ejmr.2026.39",
+      "_adapter": "crossref",
+      "authors": [
+        "Tanaz Khan"
+      ],
+      "venue": "Era's Journal of Medical Research",
+      "publication_date": "2026",
+      "doi": "10.24041/ejmr.2026.39",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-Term Effects of Particulate Air Pollution on Human Health",
+      "snippet": "Long-Term Effects of Particulate Air Pollution on Human Health",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-12-409548-9.11351-x",
+      "_adapter": "crossref",
+      "authors": [
+        "J. Schwartz"
+      ],
+      "venue": "Encyclopedia of Environmental Health",
+      "publication_date": "2019",
+      "doi": "10.1016/b978-0-12-409548-9.11351-x",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-Term Effects of Particulate Air Pollution on Human Health",
+      "snippet": "Long-Term Effects of Particulate Air Pollution on Human Health",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/b978-0-444-52272-6.00062-3",
+      "_adapter": "crossref",
+      "authors": [
+        "J. Schwartz"
+      ],
+      "venue": "Encyclopedia of Environmental Health",
+      "publication_date": "2011",
+      "doi": "10.1016/b978-0-444-52272-6.00062-3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AdvMT: Adversarial Motion Transformer for Long-term Human Motion Prediction",
+      "snippet": "Human motion prediction is a crucial capability for advanced robotic systems that interact with humans. In facilities with dynamic human-robot collaboration settings, robots must anticipate human movements to ensure safety, prevent collisions, and optimize cooperative tasks. Traditionally, motion forecasting is treated as a sequential modeling problem using historical pose data, but achieving long-term accuracy and physical realism remains challenging. We present Adversarial Motion Transformer (AdvMT), a novel approach that integrates a Transformer-based motion encoder with a temporal continui",
+      "full_text": "Human motion prediction is a crucial capability for advanced robotic systems that interact with humans. In facilities with dynamic human-robot collaboration settings, robots must anticipate human movements to ensure safety, prevent collisions, and optimize cooperative tasks. Traditionally, motion forecasting is treated as a sequential modeling problem using historical pose data, but achieving long-term accuracy and physical realism remains challenging. We present Adversarial Motion Transformer (AdvMT), a novel approach that integrates a Transformer-based motion encoder with a temporal continuity discriminator to address these challenges. The Transformer captures rich spatio-temporal dependencies across human joints, while adversarial training with a continuity discriminator enforces smooth, natural motion trajectories that adhere to biomechanical constraints. Our training scheme includes a bone-length consistency term and adversarial loss to reduce common artifacts like pose freezing or unnatural transitions. In experiments on the Human3.6M motion dataset, AdvMT achieves state-of-the-art long-horizon prediction accuracy while also delivering robust short-term predictions. These improvements strengthen the prediction foundation for physical AI in manufacturing and human-robot collaboration, where anticipating human motion is a prerequisite for safe and efficient robot coordination.",
+      "url": "https://arxiv.org/abs/2401.05018v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sarmad Idrees",
+        "Seokman Sohn",
+        "Jongeun Choi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-10",
+      "doi": "10.1007/s12541-026-01556-y",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.05018v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -772,5 +1068,40 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 779.0,
+      "crossref": 3269.8,
+      "arxiv": 698.6
+    }
+  },
+  "topic": {
+    "query": "Long-term effects microplastics human health",
+    "keyword_query": "Long-term effects microplastics human health",
+    "subject": [
+      "microplastics"
+    ],
+    "facet": [
+      "Long-term",
+      "effects",
+      "human",
+      "health"
+    ],
+    "captured_at": "2026-12-08T06:44:23Z"
   }
 }

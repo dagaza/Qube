@@ -28,10 +28,27 @@
       "crossref": "Patent landscape for solid-state battery electrolytes",
       "arxiv": "Patent landscape for solid-state battery electrolytes",
       "openalex": "Patent landscape for solid-state battery electrolytes"
+    },
+    "topic": {
+      "openalex": "Patent landscape solid-state battery electrolytes",
+      "crossref": "Patent landscape solid-state battery electrolytes",
+      "arxiv": "Patent landscape solid-state battery electrolytes"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "openalex",
         "crossref",
@@ -71,6 +88,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -102,6 +124,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -139,6 +166,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -173,6 +205,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -209,6 +246,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -247,6 +289,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -283,6 +330,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -316,9 +368,522 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A reflection on polymer electrolytes for solid-state lithium metal batteries",
+      "snippet": "Before the debut of lithium-ion batteries (LIBs) in the commodity market, solid-state lithium metal batteries (SSLMBs) were considered promising high-energy electrochemical energy storage systems before being almost abandoned in the late 1980s because of safety concerns. However, after three decades of development, LIB technologies are now approaching their energy content and safety limits imposed by the rocking chair chemistry. These aspects are prompting the revival of research activities in SSLMB technologies at both academic and industrial levels. In this perspective article, we present a ",
+      "full_text": "Before the debut of lithium-ion batteries (LIBs) in the commodity market, solid-state lithium metal batteries (SSLMBs) were considered promising high-energy electrochemical energy storage systems before being almost abandoned in the late 1980s because of safety concerns. However, after three decades of development, LIB technologies are now approaching their energy content and safety limits imposed by the rocking chair chemistry. These aspects are prompting the revival of research activities in SSLMB technologies at both academic and industrial levels. In this perspective article, we present a personal reflection on solid polymer electrolytes (SPEs), spanning from early development to their implementation in SSLMBs, highlighting key milestones. In particular, we discuss the SPEs' characteristics taking into account the concept of coupled and decoupled SPEs proposed by C. Austen Angell in the early 1990s. Possible remedies to improve the physicochemical and electrochemical properties of SPEs are also examined. With this article, we also aim to highlight the missing blocks in building ideal SSLMBs and stimulate research towards innovative electrolyte materials for future rechargeable high-energy batteries.",
+      "url": "https://openalex.org/W4385774049",
+      "_adapter": "openalex",
+      "authors": [
+        "Ziyu Song",
+        "Fangfang Chen",
+        "María Martínez‐Ibáñez",
+        "Wenfang Feng",
+        "Maria Forsyth",
+        "Zhibin Zhou",
+        "Michel B. Armand",
+        "Heng Zhang"
+      ],
+      "venue": "Nature Communications",
+      "publication_date": "2023",
+      "doi": "10.1038/s41467-023-40609-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solid polymer electrolytes",
+        "solid-state lithium metal batteries",
+        "lithium metal anode",
+        "high energy density batteries",
+        "battery safety",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Aqueous and Flow Batteries"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring the potential of material information in patent data: The case of solid-state batteries",
+      "snippet": "The investigation of high-performance materials represents an essential step in the battery industry to develop innovative technologies. While patent analysis could help promote research and development (R&D) by providing insights into innovative activities, the significance of material information contained in patent documents for the advancement of battery technologies has not yet been investigated. This study explored the potential of material information derived from patent data for analyzing the patent landscape by introducing a novel analysis framework. It uses patent claims collected be",
+      "full_text": "The investigation of high-performance materials represents an essential step in the battery industry to develop innovative technologies. While patent analysis could help promote research and development (R&D) by providing insights into innovative activities, the significance of material information contained in patent documents for the advancement of battery technologies has not yet been investigated. This study explored the potential of material information derived from patent data for analyzing the patent landscape by introducing a novel analysis framework. It uses patent claims collected between 2010 and 2021 from the domain of solid-state battery technology to extract and transform material information. This study relies on 1-mode network analysis to construct a material network and a 2-mode network analysis is applied to quantify the extent of the chemical portfolios of assignees. The results indicate that the polymer-based electrolytes are highlighted as the dominant type in the solid-state batteries. A glance at the chemical portfolios of assignees reveals a heterogeneous technology profile, pointing to a highly diversified material knowledge across several industries. The proposed analysis framework is expected to offer a new empirical perspective on the patent landscape in the battery sector by exploiting material information. Broadening the view of material research within the battery sector can support R&D managers and research scientists in the design of improved material search strategies and the selection of appropriate collaborations partners for the respective process.",
+      "url": "https://openalex.org/W4381848048",
+      "_adapter": "openalex",
+      "authors": [
+        "Anton Block",
+        "Chie Hoon Song"
+      ],
+      "venue": "Journal of Energy Storage",
+      "publication_date": "2023",
+      "doi": "10.1016/j.est.2023.108123",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solid-state batteries",
+        "patent analysis",
+        "material information",
+        "patent claims",
+        "material networks",
+        "assignee",
+        "battery technology",
+        "R&D strategy",
+        "technological diversification",
+        "Intellectual Property and Patents",
+        "scientometrics and bibliometrics research",
+        "Machine Learning in Materials Science"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hybrid solid electrolyte-liquid electrolyte systems for (almost) solid-state batteries: Why, how, and where to?",
+      "snippet": "Combining solid electrolytes (SE) and liquid electrolytes (LE) may resolve interparticle contact issues in solid-state batteries. New challenges arise due SLEI, which needs to be better understood to minimize its effects at the cell-level.",
+      "full_text": "Combining solid electrolytes (SE) and liquid electrolytes (LE) may resolve interparticle contact issues in solid-state batteries. New challenges arise due SLEI, which needs to be better understood to minimize its effects at the cell-level.",
+      "url": "https://openalex.org/W4311689515",
+      "_adapter": "openalex",
+      "authors": [
+        "Henry Michael Woolley",
+        "Nella Marie Vargas-Barbosa"
+      ],
+      "venue": "Journal of Materials Chemistry A",
+      "publication_date": "2023",
+      "doi": "10.1039/d2ta02179j",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solid-state batteries",
+        "solid electrolytes",
+        "liquid electrolytes",
+        "interparticle contact",
+        "solid electrolyte interphase",
+        "solid-electrolyte interface",
+        "interfacial phenomena",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Battery Modeling and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Electrolytes for Sodium Batteries: A Patent Landscape Analysis of Material Platforms and Their Transitions",
+      "snippet": "Sodium batteries are attracting increasing attention as cost-effective alternatives to lithium-ion batteries, particularly for large-scale stationary energy storage. Their development has followed two technological pathways, high-temperature molten-sodium batteries and room-temperature sodium-ion batteries, which are fundamentally differentiated by their electrolyte systems. This review presents a comprehensive patent-based analysis of electrolyte chemistry, providing valuable insights into the evolution of sodium battery technologies. A title-based search yielded 9,563 patent families, which ",
+      "full_text": "Sodium batteries are attracting increasing attention as cost-effective alternatives to lithium-ion batteries, particularly for large-scale stationary energy storage. Their development has followed two technological pathways, high-temperature molten-sodium batteries and room-temperature sodium-ion batteries, which are fundamentally differentiated by their electrolyte systems. This review presents a comprehensive patent-based analysis of electrolyte chemistry, providing valuable insights into the evolution of sodium battery technologies. A title-based search yielded 9,563 patent families, which were consolidated based on their earliest priority dates. Candidate patents were screened using a two-stage workflow consisting of deterministic keyword filtering based on a bilingual dictionary, followed by large language model-assisted evaluation of complete patent claims. This process identified 1,068 patent families in which sodium electrolytes constituted the primary invention. The patent families were classified into three electrolyte categories: liquid, gel/polymer, and inorganic solid electrolytes. Patent activity was grouped into five segments, revealing three distinct development periods separated by a pronounced decline between 2005 and 2009. Liquid electrolytes accounted for 71.3% of filings in the most recent period, while inorganic solid electrolytes simultaneously reached their highest absolute filing level, indicating diversification rather than replacement. Within solid electrolytes, β/β″-alumina declined from 97.8% to 10.5% of filings, whereas NASICON-type oxides increased from zero to 41.1%, overtaking β/β″-alumina in the fourth period. Furthermore, applicant- and jurisdiction-level portfolios exhibited substantially greater specialization than suggested by aggregate trends, highlighting the importance of sub-type-level analysis for understanding technological evolution.",
+      "url": "https://openalex.org/W7212221645",
+      "_adapter": "openalex",
+      "authors": [
+        "Kyeong-Weon Park",
+        "Dong‐Won Kim"
+      ],
+      "venue": "Journal of Electrochemical Science and Technology",
+      "publication_date": "2026",
+      "doi": "10.33961/jecst.2026.00822",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sodium batteries",
+        "sodium-ion batteries",
+        "battery electrolytes",
+        "patent landscape",
+        "liquid electrolytes",
+        "gel polymer electrolyte",
+        "inorganic solid electrolytes",
+        "beta-alumina",
+        "technological evolution",
+        "stationary energy storage",
+        "Intellectual Property and Patents",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Lithium- and Sodium-Ion Battery Electrodes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Environmental Impact Assessment of Solid Polymer Electrolytes for Solid‐State Lithium Batteries",
+      "snippet": "Solid‐state batteries play a pivotal role in the next‐generation batteries as they satisfy the stringent safety requirements for stationary or electric vehicle applications. Notable efforts are devoted to the competitive design of solid polymer electrolytes (SPEs) acting as both the electrolyte and the separator. Although particular efforts to attain acceptable ionic conductivities and wide electrochemical stability widows are carried out, the environmental sustainability is largely neglected. To address this gap, here the cradle‐to‐gate environmental impacts of the most representative SPEs us",
+      "full_text": "Solid‐state batteries play a pivotal role in the next‐generation batteries as they satisfy the stringent safety requirements for stationary or electric vehicle applications. Notable efforts are devoted to the competitive design of solid polymer electrolytes (SPEs) acting as both the electrolyte and the separator. Although particular efforts to attain acceptable ionic conductivities and wide electrochemical stability widows are carried out, the environmental sustainability is largely neglected. To address this gap, here the cradle‐to‐gate environmental impacts of the most representative SPEs using life cycle assessment (LCA) are quantified. Raw material extraction and electrolyte fabrication are considered. Global warming potential values of 0.37–10.64 kg CO 2 equiv. g electrolyte −1 are achieved, where PEO/LiTFSI presents the lower environmental burdens. A minor role of the polymer fraction on the total impacts is observed, with a maximum CO 2 footprint share of 0.61%. Following ecodesign approaches, a sensitivity analysis is performed to simulate industrial‐scale fabrication processes and explore environmentally friendlier scenarios. The electrochemical performance of SPEs is further analyzed into Li/LiFePO 4 solid lithium metal battery cell configuration. Overall, these results are aimed to guide the ecologically sustainable design of SPEs and facilitate the implementation of next‐generation sustainable batteries.",
+      "url": "https://openalex.org/W4289101650",
+      "_adapter": "openalex",
+      "authors": [
+        "Alain Larrabide",
+        "Irene Rey",
+        "Erlantz Lizundia"
+      ],
+      "venue": "Advanced Energy and Sustainability Research",
+      "publication_date": "2022",
+      "doi": "10.1002/aesr.202200079",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "solid polymer electrolytes",
+        "solid-state lithium batteries",
+        "environmental impact assessment",
+        "cradle-to-gate life cycle assessment",
+        "global warming potential",
+        "poly(ethylene oxide)",
+        "LiTFSI",
+        "electrolyte fabrication",
+        "raw material extraction",
+        "eco-design",
+        "sensitivity analysis",
+        "Li/LiFePO4 cells",
+        "Environmental Impact and Sustainability",
+        "Solid Electrolytes, Lithium-Metal and Lithium-Sulfur Batteries",
+        "Photovoltaic Systems and Sustainability"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sodium ion conducting blended solid polymer electrolytes: Ion conduction and solid-state battery fabrication",
+      "snippet": "<title>Abstract</title>\n        <p>The present paper describes the ion conduction mechanism and solid-state battery fabrication of a new sodium (Na<sup>+</sup>) ion-conducting blended solid polymer electrolytes (BSPEs): (1-x) [70PEO:30NaCl] + x PVP where 0 ≤ x ≤ 15 wt.%. A recently established hot-press process has been used to synthesize the present BSPEs. The composition: 98(70PEO:30NaCl) + 2PVP yielded the highest ionic conductivity (σ ~ 3.7×10<sup>− 5</sup> S.cm<sup>-1</sup>). Polymer salt/PVP complexation has been studied with the help of x-ray diffraction (XRD), differential scanning cal",
+      "full_text": "<title>Abstract</title>\n        <p>The present paper describes the ion conduction mechanism and solid-state battery fabrication of a new sodium (Na<sup>+</sup>) ion-conducting blended solid polymer electrolytes (BSPEs): (1-x) [70PEO:30NaCl] + x PVP where 0 ≤ x ≤ 15 wt.%. A recently established hot-press process has been used to synthesize the present BSPEs. The composition: 98(70PEO:30NaCl) + 2PVP yielded the highest ionic conductivity (σ ~ 3.7×10<sup>− 5</sup> S.cm<sup>-1</sup>). Polymer salt/PVP complexation has been studied with the help of x-ray diffraction (XRD), differential scanning calorimetry (DSC) and thermo-gravimetric analysis (TGA). Measurements of ionic conductivity (σ), ionic mobility (µ), mobile ion concentration (n), ionic transference number (t<sub>ion</sub>), and ionic drift velocity (v<sub>d</sub>) have all been used to elucidate the process of ion conduction. A solid-state polymer battery has been fabricated by using the highest ionic conductivity composition of BSPE. Solid-state battery characteristics have been investigated at room temperature under various load conditions.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-4773133/v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Angesh Chandra"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.21203/rs.3.rs-4773133/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Compatibility of Halide Electrolytes in Solid-State LiS Battery Cathodes",
+      "snippet": "Compatibility of Halide Electrolytes in Solid-State LiS Battery Cathodes",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acs.chemmater.4c02159.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1021/acs.chemmater.4c02159.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Electrochemical Performance and Stability of Li7Si2S7I Solid Electrolytes in Solid-State Battery Cathode Composites",
+      "snippet": "Electrochemical Performance and Stability of Li7Si2S7I Solid Electrolytes in Solid-State Battery Cathode Composites",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsaem.5c03030.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1021/acsaem.5c03030.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Investigation of Solid Polymer Electrolytes for NASICON-Type Solid-State Symmetric Sodium-Ion Battery",
+      "snippet": "Investigation of Solid Polymer Electrolytes for NASICON-Type Solid-State Symmetric Sodium-Ion Battery",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsami.4c10189.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1021/acsami.4c10189.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Some non-battery applications of solid electrolytes and mixed conductors",
+      "snippet": "Some non-battery applications of solid electrolytes and mixed conductors",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/0167-2738(81)90188-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Robert A. Huggins"
+      ],
+      "venue": "Solid State Ionics",
+      "publication_date": "1981",
+      "doi": "10.1016/0167-2738(81)90188-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The relationship between the redox activity and electrochemical stability of solid electrolytes for solid-state batteries",
+      "snippet": "All-solid-state Li-ion batteries promise safer electrochemical energy storage with larger volumetric and gravimetric energy densities. A major concern is the limited electrochemical stability of solid electrolytes and related detrimental electrochemical reactions, especially because of our restricted understanding. Here we demonstrate for the argyrodite, garnet and NASICON type solid electrolytes, that the favourable decomposition pathway is indirect rather than direct, via (de)lithiated states of the solid electrolyte, into the thermodynamically stable decomposition products. The consequence ",
+      "full_text": "All-solid-state Li-ion batteries promise safer electrochemical energy storage with larger volumetric and gravimetric energy densities. A major concern is the limited electrochemical stability of solid electrolytes and related detrimental electrochemical reactions, especially because of our restricted understanding. Here we demonstrate for the argyrodite, garnet and NASICON type solid electrolytes, that the favourable decomposition pathway is indirect rather than direct, via (de)lithiated states of the solid electrolyte, into the thermodynamically stable decomposition products. The consequence is that the electrochemical stability window of the solid electrolyte is significantly larger than predicted for direct decomposition, rationalizing the observed stability window. The observed argyrodite metastable (de)lithiated solid electrolyte phases contribute to the (ir)reversible cycling capacity of all-solid-state batteries, in addition to the contribution of the decomposition products, comprehensively explaining solid electrolyte redox activity. The fundamental nature of the proposed mechanism suggests this is a key aspect for solid electrolytes in general, guiding interface and material design for all-solid-state batteries.",
+      "url": "https://arxiv.org/abs/1908.10144v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tammo Schwietert",
+        "Violetta Arszelewska",
+        "Chuang Yu",
+        "Chao Wang",
+        "Alexandros Vasileiadis",
+        "Niek J. J. de Klerk",
+        "Jart Hageman",
+        "Thomas Hupfer",
+        "Ingo Kerkamm",
+        "Yaolin Xu",
+        "Eveline van der Maas",
+        "Erik M. Kelder",
+        "Swapna Ganapathy",
+        "Marnix Wagemaker"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-08-27",
+      "doi": "10.1038/s41563-019-0576-0",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1908.10144v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A two-mechanism and multiscale compatible approach for solid state electrolytes of (Li-ion) batteries",
+      "snippet": "All solid state batteries are claimed to be the next-generation battery system, in view of their safety accompanied by high energy densities. A new advanced, multiscale compatible, and fully three dimensional model for solid electrolytes is presented in this note. The response of the electrolyte is profoundly studied theoretically and numerically, analyzing the equilibrium and steady state behaviors, the limiting factors, as well as the most relevant constitutive parameters according to the sensitivity analysis of the model.",
+      "full_text": "All solid state batteries are claimed to be the next-generation battery system, in view of their safety accompanied by high energy densities. A new advanced, multiscale compatible, and fully three dimensional model for solid electrolytes is presented in this note. The response of the electrolyte is profoundly studied theoretically and numerically, analyzing the equilibrium and steady state behaviors, the limiting factors, as well as the most relevant constitutive parameters according to the sensitivity analysis of the model.",
+      "url": "https://arxiv.org/abs/2107.02731v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "L. Cabras",
+        "D. Danilov",
+        "W. Subber",
+        "V. Oancea",
+        "A. Salvadori"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-07-06",
+      "doi": "10.1016/j.est.2021.103842",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2107.02731v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nanoscale Solid State Batteries Enabled By Thermal Atomic Layer Deposition of a Lithium Polyphosphazene Solid State Electrolyte",
+      "snippet": "Several active areas of research in novel energy storage technologies, including three-dimensional solid state batteries and passivation coatings for reactive battery electrode components, require conformal solid state electrolytes. We describe an atomic layer deposition (ALD) process for a member of the lithium phosphorus oxynitride (LiPON) family, which is employed as a thin film lithium-conducting solid electrolyte. The reaction between lithium tert-butoxide (LiO$^t$Bu) and diethyl phosphoramidate (DEPA) produces conformal, ionically conductive thin films with a stoichiometry close to Li$_2",
+      "full_text": "Several active areas of research in novel energy storage technologies, including three-dimensional solid state batteries and passivation coatings for reactive battery electrode components, require conformal solid state electrolytes. We describe an atomic layer deposition (ALD) process for a member of the lithium phosphorus oxynitride (LiPON) family, which is employed as a thin film lithium-conducting solid electrolyte. The reaction between lithium tert-butoxide (LiO$^t$Bu) and diethyl phosphoramidate (DEPA) produces conformal, ionically conductive thin films with a stoichiometry close to Li$_2$PO$_2$N between 250 and 300$^\\circ$C. The P/N ratio of the films is always 1, indicative of a particular polymorph of LiPON which closely resembles a polyphosphazene. Films grown at 300$^\\circ$C have an ionic conductivity of $6.51\\:(\\pm0.36)\\times10^{-7}$ S/cm at 35$^\\circ$C, and are functionally electrochemically stable in the window from 0 to 5.3V vs. Li/Li$^+$. We demonstrate the viability of the ALD-grown electrolyte by integrating it into full solid state batteries, including thin film devices using LiCoO$_2$ as the cathode and Si as the anode operating at up to 1 mA/cm$^2$. The high quality of the ALD growth process allows pinhole-free deposition even on rough crystalline surfaces, and we demonstrate the fabrication and operation of thin film batteries with the thinnest (<100nm) solid state electrolytes yet reported. Finally, we show an additional application of the moderate-temperature ALD process by demonstrating a flexible solid state battery fabricated on a polymer substrate.",
+      "url": "https://arxiv.org/abs/1702.04009v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Alexander J. Pearse",
+        "Thomas E. Schmitt",
+        "Elliot J. Fuller",
+        "Farid El-Gabaly",
+        "Chuan-Fu Lin",
+        "Konstantinos Gerasopoulos",
+        "Alexander C. Kozen",
+        "A. Alec Talin",
+        "Gary Rubloff",
+        "Keith E. Gregorcyzck"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-02-13",
+      "doi": "10.1021/acs.chemmater.7b00805",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1702.04009v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advancements in Solid-State Sodium-Based Batteries: A Comprehensive Review",
+      "snippet": "This manuscript explores recent advancements in solid-state sodium-based battery technology, particularly focusing on electrochemical performance and the challenges associated with developing efficient solid electrolytes. The replacement of conventional liquid electrolytes with solid-state alternatives offers numerous benefits, including enhanced safety and environmental sustainability, as solid-state systems reduce flammability and harsh chemical handling. The work emphasizes the importance of structure and interface characteristics in solid electrolytes, which play a critical role in ionic c",
+      "full_text": "This manuscript explores recent advancements in solid-state sodium-based battery technology, particularly focusing on electrochemical performance and the challenges associated with developing efficient solid electrolytes. The replacement of conventional liquid electrolytes with solid-state alternatives offers numerous benefits, including enhanced safety and environmental sustainability, as solid-state systems reduce flammability and harsh chemical handling. The work emphasizes the importance of structure and interface characteristics in solid electrolytes, which play a critical role in ionic conductivity and overall battery performance. Various classes of solid electrolytes, such as sodium-based anti-perovskites and sulphide electrolytes, are examined, highlighting their unique ionic transport mechanisms and mechanical properties that facilitate stable cycling. The manuscript also discusses strategies to enhance interfacial stability between the anode and the solid electrolyte to mitigate performance degradation during battery operation. Furthermore, advancements in electrode formulations and the integration of novel materials are considered pivotal in optimizing the charging and discharging processes, thus improving the energy and power densities of sodium batteries. The outlook on the future of sodium-based solid-state batteries underscores their potential to meet emerging energy storage demands while leveraging the abundant availability of sodium compared to lithium. This comprehensive review aims to provide insights into ongoing research and prospective directions for the commercialization of solid-state sodium-based batteries, positioning them as viable alternatives in the renewable energy landscape.",
+      "url": "https://arxiv.org/abs/2505.04391v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arianna Massaro",
+        "Lorenzo Squillantini",
+        "Francesca De Giorgio",
+        "Francesca A. Scaramuzzo",
+        "Mauro Pasquali",
+        "Sergio Brutti"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.04391v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unraveling the stable cathode electrolyte interface in all solid-state thin-film battery operating at 5V",
+      "snippet": "Spinel-type LiNi0.5Mn1.5O4 (LNMO) is one of the most promising 5 V-class cathode materials for Li-ion batteries that can achieve high energy density and low production costs. However, in liquid electrolyte cells, the high voltage causes continuous cell degradation through the oxidative decomposition of carbonate-based liquid electrolytes. In contrast, some solid-state electrolytes have a wide electrochemical stability range and can withstand the required oxidative potential. In this work, a thin-film battery consisting of a LNMO cathode with a solid lithium phosphorus oxynitride (LiPON) electr",
+      "full_text": "Spinel-type LiNi0.5Mn1.5O4 (LNMO) is one of the most promising 5 V-class cathode materials for Li-ion batteries that can achieve high energy density and low production costs. However, in liquid electrolyte cells, the high voltage causes continuous cell degradation through the oxidative decomposition of carbonate-based liquid electrolytes. In contrast, some solid-state electrolytes have a wide electrochemical stability range and can withstand the required oxidative potential. In this work, a thin-film battery consisting of a LNMO cathode with a solid lithium phosphorus oxynitride (LiPON) electrolyte is tested and their interface before and after cycling is characterized. With Li metal as the anode, this system can deliver stable performance for 600 cycles with an average Coulombic efficiency > 99%. Neutron depth profiling indicates a slight overlithiated layer at the interface prior to cycling; a result that is consistent with the excess charge capacity measured during the first cycle. Cryogenic electron microscopy further reveals intimate contact between LNMO and LiPON without noticeable structure and chemical composition evolution after extended cycling, demonstrating the superior stability of LiPON against a high voltage cathode. Consequently, we propose design guidelines for interface engineering that could accelerate the commercialization of a high voltage cell with solid or liquid electrolytes.",
+      "url": "https://arxiv.org/abs/2204.02510v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ryosuke Shimizu",
+        "Diyi Cheng",
+        "Minghao Zhang",
+        "Bingyu Lu",
+        "Thomas A. Wynn",
+        "Randall Burger",
+        "Min-cheol Kim",
+        "Guomin Zhu",
+        "Ying Shirley Meng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-04-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2204.02510v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -468,5 +1033,25 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 928.3,
+      "crossref": 1867.5,
+      "arxiv": 632.6
+    }
+  },
+  "topic": {
+    "query": "Patent landscape solid-state battery electrolytes",
+    "keyword_query": "Patent landscape solid-state battery electrolytes",
+    "subject": [
+      "Patent",
+      "landscape",
+      "solid-state",
+      "battery",
+      "electrolytes"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:30Z"
   }
 }

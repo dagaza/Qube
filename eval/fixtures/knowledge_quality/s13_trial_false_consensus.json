@@ -38,10 +38,36 @@
       "arxiv": "CONSENSUS",
       "openalex": "What is the scientific consensus on the safety of glyphosate",
       "europe_pmc": "What is the scientific consensus on the safety of glyphosate"
+    },
+    "topic": {
+      "pubmed": "scientific consensus safety glyphosate",
+      "cdc": "scientific consensus safety glyphosate",
+      "clinicaltrials_gov": "scientific consensus safety glyphosate",
+      "openfda": "scientific consensus safety glyphosate",
+      "openalex": "scientific consensus safety glyphosate",
+      "europe_pmc": "scientific consensus safety glyphosate",
+      "crossref": "scientific consensus safety glyphosate",
+      "arxiv": "scientific consensus safety glyphosate"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -270,6 +296,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -292,6 +324,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
@@ -350,6 +388,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -380,6 +424,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -409,6 +459,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
           "route_added": true
         }
       ],
@@ -457,6 +513,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -503,6 +564,16 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -537,6 +608,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -574,6 +650,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -608,6 +689,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -644,6 +730,1126 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyphosate Use, Toxicity and Occurrence in Food.",
+      "snippet": "Glyphosate is a systemic, broad-spectrum and post-emergent herbicide. The use of glyphosate has grown in the last decades, and it is currently the most used herbicide worldwide. The rise of glyphosate consumption over the years also brought an increased concern about its possible toxicity and consequences for human health. However, a scientific community consensus does not exist at the present time, and glyphosate's safety and health consequences are controversial. Since glyphosate is mainly applied in fields and can persist several months in the soil, concerns have been raised about the impac",
+      "full_text": "Glyphosate is a systemic, broad-spectrum and post-emergent herbicide. The use of glyphosate has grown in the last decades, and it is currently the most used herbicide worldwide. The rise of glyphosate consumption over the years also brought an increased concern about its possible toxicity and consequences for human health. However, a scientific community consensus does not exist at the present time, and glyphosate's safety and health consequences are controversial. Since glyphosate is mainly applied in fields and can persist several months in the soil, concerns have been raised about the impact that its presence in food can cause in humans. Therefore, this work aims to review the glyphosate use, toxicity and occurrence in diverse food samples, which, in certain cases, occurs at violative levels. The incidence of glyphosate at levels above those legally allowed and the suspected toxic effects of this compound raise awareness regarding public health.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34829065/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Soares, Diogo",
+        "Silva, Liliana",
+        "Duarte, Sofia",
+        "Pena, Angelina",
+        "Pereira, André"
+      ],
+      "venue": "Foods (Basel, Switzerland)",
+      "publication_date": "2021-Nov",
+      "doi": "10.3390/foods10112785",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "34829065",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyphosate-based herbicides and cancer risk: a post-IARC decision review of potential mechanisms, policy and avenues of research.",
+      "snippet": "Since its initial sales in the 1970s, the herbicide glyphosate attained widespread use in modern agriculture, becoming the most commercially successful and widely used herbicide of all time as of 2016. Despite a primary mechanism that targets a pathway absent from animal cells and regulatory studies showing safety margins orders of magnitude better than many other, more directly toxic herbicides, the safety status of glyphosate has recently been brought into question by a slow accumulation of studies suggesting more subtle health risks, especially when considered in combination with the surfac",
+      "full_text": "Since its initial sales in the 1970s, the herbicide glyphosate attained widespread use in modern agriculture, becoming the most commercially successful and widely used herbicide of all time as of 2016. Despite a primary mechanism that targets a pathway absent from animal cells and regulatory studies showing safety margins orders of magnitude better than many other, more directly toxic herbicides, the safety status of glyphosate has recently been brought into question by a slow accumulation of studies suggesting more subtle health risks, especially when considered in combination with the surfactants it is usually applied with. Current, official views of respected international regulatory and health bodies remain divided on glyphosate's status as a human carcinogen, but the 2015 International Agency for Research on Cancer decision to reclassify the compound as Category 2A (probably carcinogenic to humans) marked a sea change in the scientific community's consensus view. The goal of this review is to consider the state of science regarding glyphosate's potential as a human carcinogen and genotoxin, with particular focus on studies suggesting mechanisms that would go largely undetected in traditional toxicology studies, such as microbiome disruption and endocrine mimicry at very low concentrations.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30060078/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Davoren, Michael J",
+        "Schiestl, Robert H"
+      ],
+      "venue": "Carcinogenesis",
+      "publication_date": "2018-Oct",
+      "doi": "10.1093/carcin/bgy105",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "30060078",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Animals",
+        "Carcinogens",
+        "Environmental Exposure",
+        "Glycine",
+        "Herbicides",
+        "Humans",
+        "Microbiota",
+        "Mutagens",
+        "Neoplasms",
+        "Risk Assessment",
+        "Glyphosate"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cornell Alliance for Science Evaluation of Consensus on Genetically Modified Food Safety: Weaknesses in Study Design.",
+      "snippet": "Cornell Alliance for Science has launched an initiative in which \"citizen scientists\" are called upon to evaluate studies on health risks of genetically modified (GM) crops and foods. The purpose is to establish whether the consensus on GM food safety claimed by the American Association for the Advancement of Science (AAAS) is supported by a review of the scientific literature. The Alliance's citizen scientists are examining more than 12,000 publication abstracts to quantify how far the scientific literature supports the AAAS's statement. We identify a number of fundamental weaknesses in the A",
+      "full_text": "Cornell Alliance for Science has launched an initiative in which \"citizen scientists\" are called upon to evaluate studies on health risks of genetically modified (GM) crops and foods. The purpose is to establish whether the consensus on GM food safety claimed by the American Association for the Advancement of Science (AAAS) is supported by a review of the scientific literature. The Alliance's citizen scientists are examining more than 12,000 publication abstracts to quantify how far the scientific literature supports the AAAS's statement. We identify a number of fundamental weaknesses in the Alliance's study design, including evaluation is based only on information provided in the publication abstract; there is a lack of clarity as to what material is included in the 12,000 study abstracts to be reviewed, since the number of appropriately designed investigations addressing GM food safety are few; there is uncertainty as to whether studies of toxic effects arising from GM crop-associated pesticides will be included; there is a lack of clarity regarding whether divergent yet equally valid interpretations of the same study will be taken into account; and there is no definition of the cutoff point for consensus or non-consensus on GM food safety. In addition, vital industry proprietary biosafety data on GM crops and associated pesticides are not publicly available and is thus cannot inform this project. Based on these weaknesses in the study design, we believe it is questionable as to whether any objective or meaningful conclusion can be drawn from the Alliance's initiative.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28447029/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Antoniou, Michael N",
+        "Robinson, Claire J"
+      ],
+      "venue": "Frontiers in public health",
+      "publication_date": "2017",
+      "doi": "10.3389/fpubh.2017.00079",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "28447029",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Public health and international drug policy.",
+      "snippet": "In September 2015, the member states of the United Nations endorsed sustainable development goals (SDG) for 2030 that aspire to human rights-centered approaches to ensuring the health and well-being of all people. The SDGs embody both the UN Charter values of rights and justice for all and the responsibility of states to rely on the best scientific evidence as they seek to better humankind. In April 2016, these same states will consider control of illicit drugs, an area of social policy that has been fraught with controversy, seen as inconsistent with human rights norms, and for which scientif",
+      "full_text": "In September 2015, the member states of the United Nations endorsed sustainable development goals (SDG) for 2030 that aspire to human rights-centered approaches to ensuring the health and well-being of all people. The SDGs embody both the UN Charter values of rights and justice for all and the responsibility of states to rely on the best scientific evidence as they seek to better humankind. In April 2016, these same states will consider control of illicit drugs, an area of social policy that has been fraught with controversy, seen as inconsistent with human rights norms, and for which scientific evidence and public health approaches have arguably played too limited a role. The previous UN General Assembly Special Session (UNGASS) on drugs in 1998 – convened under the theme “a drug-free world, we can do it!” – endorsed drug control policies based on the goal of prohibiting all use, possession, production, and trafficking of illicit drugs. This goal is enshrined in national law in many countries. In pronouncing drugs a “grave threat to the health and well-being of all mankind,” the 1998 UNGASS echoed the foundational 1961 convention of the international drug control regime, which justified eliminating the “evil” of drugs in the name of “the health and welfare of mankind.” But neither of these international agreements refers to the ways in which pursuing drug prohibition itself might affect public health. The “war on drugs” and “zero-tolerance” policies that grew out of the prohibitionist consensus are now being challenged on multiple fronts, including their health, human rights, and development impact. The Johns Hopkins – Lancet Commission on Drug Policy and Health has sought to examine the emerging scientific evidence on public health issues arising from drug control policy and to inform and encourage a central focus on public health evidence and outcomes in drug policy debates, such as the important deliberations of the 2016 UNGASS on drugs. The Johns Hopkins- Lancet Commission is concerned that drug policies are often colored by ideas about drug use and drug dependence that are not scientifically grounded. The 1998 UNGASS declaration, for example, like the UN drug conventions and many national drug laws, does not distinguish between drug use and drug abuse. A 2015 report by the UN High Commissioner for Human Rights, by contrast, found it important to emphasize that “[d]rug use is neither a medical condition nor does it necessarily lead to drug dependence.” The idea that all drug use is dangerous and evil has led to enforcement-heavy policies and has made it difficult to see potentially dangerous drugs in the same light as potentially dangerous foods, tobacco, alcohol for which the goal of social policy is to reduce potential harms. The pursuit of drug prohibition has generated a parallel economy run by criminal networks. Both these networks, which resort to violence to protect their markets, and the police and sometimes military or paramilitary forces that pursue them contribute to violence and insecurity in communities affected by drug transit and sales. In Mexico, the dramatic increase in homicides since the government decided to use military forces against drug traffickers in 2006 has been so great that it reduced life expectancy in the country. Injection of drugs with contaminated equipment is a well-known route of HIV exposure and viral hepatitis transmission. People who inject drugs (PWID) are also at high risk of tuberculosis. The continued spread of unsafe injection-linked HIV contrasts the progress that has been seen in reducing sexual and vertical transmission of HIV in the last three decades. The Commission found that that repressive drug policing greatly contributes to the risk of HIV linked to injection. Policing may be a direct barrier to services such as needle and syringe programmes (NSP) and use of non-injected opioids to treat dependence among those who inject opioids, known as opioid substitution therapy (O",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27021149/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Csete, Joanne",
+        "Kamarulzaman, Adeeba",
+        "Kazatchkine, Michel",
+        "Altice, Frederick",
+        "Balicki, Marek",
+        "Buxton, Julia",
+        "Cepeda, Javier",
+        "Comfort, Megan",
+        "Goosby, Eric",
+        "Goulão, João",
+        "Hart, Carl",
+        "Kerr, Thomas",
+        "Lajous, Alejandro Madrazo",
+        "Lewis, Stephen",
+        "Martin, Natasha",
+        "Mejía, Daniel",
+        "Camacho, Adriana",
+        "Mathieson, David",
+        "Obot, Isidore",
+        "Ogunrombi, Adeolu",
+        "Sherman, Susan",
+        "Stone, Jack",
+        "Vallath, Nandini",
+        "Vickerman, Peter",
+        "Zábranský, Tomáš",
+        "Beyrer, Chris"
+      ],
+      "venue": "Lancet (London, England)",
+      "publication_date": "2016-Apr",
+      "doi": "10.1016/S0140-6736(16)00619-X",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "27021149",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Congresses as Topic",
+        "Drug and Narcotic Control",
+        "Equipment Contamination",
+        "HIV Infections",
+        "Health Services Accessibility",
+        "Hepatitis, Viral, Human",
+        "Humans",
+        "Internationality",
+        "Law Enforcement",
+        "Public Health",
+        "Risk-Taking",
+        "Social Control Policies",
+        "Substance Abuse Treatment Centers",
+        "Substance-Related Disorders",
+        "United Nations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA Recognized Consensus Standards",
+      "snippet": "This database consists of those national and international standards recognized by FDA which manufacturers can declare conformity to and is part of the information the Center can use to make an appropriate decision regarding the clearance or approval of a submission. Information submitted on conformance with such standards will have a direct bearing on safety and effectiveness determinations made during the review of IDEs, HDEs, PMAs, and PDPs. Conformance with recognized consensus standards in and of itself, however, may not always be a sufficient basis for regulatory decisions.",
+      "full_text": "This database consists of those national and international standards recognized by FDA which manufacturers can declare conformity to and is part of the information the Center can use to make an appropriate decision regarding the clearance or approval of a submission. Information submitted on conformance with such standards will have a direct bearing on safety and effectiveness determinations made during the review of IDEs, HDEs, PMAs, and PDPs. Conformance with recognized consensus standards in and of itself, however, may not always be a sufficient basis for regulatory decisions.",
+      "url": "https://data.cdc.gov/d/xerq-g25i",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-07-16",
+      "document_type": "government_publication",
+      "dataset_id": "xerq-g25i",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Total Inward Leakage (TIL) for Respiratory Protective Devices",
+      "snippet": "Total inward leakage (TIL) is an estimate of the performance of a respirator, which is measured as the leakage of contaminants through the filter media and through the faceseal interface and exhalation valve of respiratory protective devices under laboratory conditions. Several test agents have been used to measure TIL in different countries. There is a lack of consensus on the most appropriate test method to measure TIL. The International Organization for Standardization (ISO) developed a standard (ISO, 2014) on the comparison of TIL measurement using sodium chloride (NaCl) and corn oil aeros",
+      "full_text": "Total inward leakage (TIL) is an estimate of the performance of a respirator, which is measured as the leakage of contaminants through the filter media and through the faceseal interface and exhalation valve of respiratory protective devices under laboratory conditions. Several test agents have been used to measure TIL in different countries. There is a lack of consensus on the most appropriate test method to measure TIL. The International Organization for Standardization (ISO) developed a standard (ISO, 2014) on the comparison of TIL measurement using sodium chloride (NaCl) and corn oil aerosols, and sulfur hexafluoride gas. A comparison of the TIL values between different methods will enable the selection of a relatively suitable method for measuring TIL. NIOSH’s National Personal Protective Technology Laboratory (NPPTL) investigated the TIL values for respirators worn by test subjects exposed to NaCl and corn oil aerosols in two aerosol chambers side-by-side. Four air-purifying respirator categories, made",
+      "url": "https://data.cdc.gov/d/4ems-va7k",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-09",
+      "document_type": "government_publication",
+      "dataset_id": "4ems-va7k",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Premarket Approvals (PMA)",
+      "snippet": "Premarket approval by FDA is the required process of scientific review to ensure the safety and effectiveness of all devices classified as Class III devices. An approved Premarket Approval Application (PMA) is, in effect, a private license granted to the applicant for marketing a particular medical device. This database may be searched by a variety of fields and is updated on a monthly basis.",
+      "full_text": "Premarket approval by FDA is the required process of scientific review to ensure the safety and effectiveness of all devices classified as Class III devices. An approved Premarket Approval Application (PMA) is, in effect, a private license granted to the applicant for marketing a particular medical device. This database may be searched by a variety of fields and is updated on a monthly basis.",
+      "url": "https://data.cdc.gov/d/798x-p6ne",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-07-16",
+      "document_type": "government_publication",
+      "dataset_id": "798x-p6ne",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "FDA Online Label Repository",
+      "snippet": "The drug labels and other drug-specific information on this Web site represent the most recent drug listing information companies have submitted to the Food and Drug Administration (FDA). (See 21 CFR part 207.) The drug labeling and other information has been reformatted to make it easier to read but its content has neither been altered nor verified by FDA. The drug labeling on this Web site may not be the labeling on currently distributed products or identical to the labeling that is approved. Most OTC drugs are not reviewed and approved by FDA, however they may be marketed if they comply wit",
+      "full_text": "The drug labels and other drug-specific information on this Web site represent the most recent drug listing information companies have submitted to the Food and Drug Administration (FDA). (See 21 CFR part 207.) The drug labeling and other information has been reformatted to make it easier to read but its content has neither been altered nor verified by FDA. The drug labeling on this Web site may not be the labeling on currently distributed products or identical to the labeling that is approved. Most OTC drugs are not reviewed and approved by FDA, however they may be marketed if they comply with applicable regulations and policies described in monographs. Drugs marked 'OTC monograph final' or OTC monograph not final' are not checked for conformance to the monograph. Drugs marked 'unapproved medical gas', 'unapproved homeopathic' or 'unapproved drug other' on this Web site have not been evaluated by FDA for safety and efficacy and their labeling has not been approved. In addition, FDA is not aware of scientific evidence to support homeopathy as effective.",
+      "url": "https://data.cdc.gov/d/99b8-itww",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-07-16",
+      "document_type": "government_publication",
+      "dataset_id": "99b8-itww",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "43rd Ward Resident Survey - 2022",
+      "snippet": "In association with the July/August 2022 process for 43rd ward residents to apply for the opportunity to fill the aldermanic vacancy in that ward, residents were also invited to fill out an online survey, seeking their opinions on issues. The results of that survey are shown in this dataset.\n\nRespondents were presented with eight issues plus \"other\" and asked to rank each one as being between Not a Priority (1) and Urgent Priority (5). There was no limit to how often each ranking could be used, although respondents were encouraged to rank only a few issues as Urgent Priority.\n\nThe final questi",
+      "full_text": "In association with the July/August 2022 process for 43rd ward residents to apply for the opportunity to fill the aldermanic vacancy in that ward, residents were also invited to fill out an online survey, seeking their opinions on issues. The results of that survey are shown in this dataset.\n\nRespondents were presented with eight issues plus \"other\" and asked to rank each one as being between Not a Priority (1) and Urgent Priority (5). There was no limit to how often each ranking could be used, although respondents were encouraged to rank only a few issues as Urgent Priority.\n\nThe final question was free text, intended to capture descriptions of \"other\" issues but if the respondent provided other text, it is included except in limited cases where it is redacted for privacy or similar reasons.\n\nPlease note that the survey is not and was not intended to be a random sample or otherwise scientifically or statistically valid. There were no formal barriers to people not residents of the 43rd ward responding, people responding more than once, or other things of that nature. It was intended only as a simple tool to collect such information as people cared to submit and should be interpreted in that spirit.\n\nA copy of the original survey is at https://www.chicago.gov/content/dam/city/about/wards/ward-43-application-processs/Survey.pdf.",
+      "url": "https://data.cdc.gov/d/7gvq-8q3x",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2022-08-05",
+      "document_type": "government_publication",
+      "dataset_id": "7gvq-8q3x",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of an air sampling method for quantifying 12 legacy and emerging PFAS with the OSHA Versatile Sampler (OVS) tube and analysis by HPLC-MS/MS",
+      "snippet": "Per- and polyfluoroalkyl substances (PFAS), recognized for their advantageous physical and chemical properties, are extensively utilized in various industrial applications. However, PFAS exposures have been associated with a range of adverse health effects, including developmental issues, immune system suppression, and hormonal disruptions. The International Agency for Research on Cancer (IARC) has classified perfluorooctanoic acid (PFOA) as carcinogenic to humans and perfluorooctane sulfonate (PFOS) as possibly carcinogenic due to evidence of tumor development in animal studies. Despite these",
+      "full_text": "Per- and polyfluoroalkyl substances (PFAS), recognized for their advantageous physical and chemical properties, are extensively utilized in various industrial applications. However, PFAS exposures have been associated with a range of adverse health effects, including developmental issues, immune system suppression, and hormonal disruptions. The International Agency for Research on Cancer (IARC) has classified perfluorooctanoic acid (PFOA) as carcinogenic to humans and perfluorooctane sulfonate (PFOS) as possibly carcinogenic due to evidence of tumor development in animal studies. Despite these health concerns, occupational environments frequently expose workers to PFAS through inhalation, dermal contact, or ingestion based on the substance state and application. Air monitoring has detected significant levels of PFAS in diverse workplace settings; however, the absence of standardized protocols for airborne PFAS presents challenges in understanding and controlling exposure risks. The Occupational Safety and Health Administration (OSHA) Versatile Sampler (OVS) tube has demonstrated efficacy in capturing and analyzing airborne PFOA. Our objective was to adapt this method for broader PFAS detection, employing a novel air generation technique to simulate environmental capture conditions. For the first time, we established a robust scientific approach for air sampling of a group of 12 PFAS from different classes, which will aid in assessing potentially harmful airborne PFAS levels. Method validation tests followed the National Institute for Occupational Safety and Health (NIOSH) Manual of Analytical Methods (NMAM) evaluation criterion.",
+      "url": "https://data.cdc.gov/d/ipqz-2s6g",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "ipqz-2s6g",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Total Inward Leakage (TIL) for Respiratory Protective Devices",
+      "snippet": "Total inward leakage (TIL) is an estimate of the performance of a respirator, which is measured as the leakage of contaminants through the filter media and through the faceseal interface and exhalation valve of respiratory protective devices under laboratory conditions. Several test agents have been used to measure TIL in different countries. There is a lack of consensus on the most appropriate test method to measure TIL. The International Organization for Standardization (ISO) developed a standard (ISO, 2014) on the comparison of TIL measurement using sodium chloride (NaCl) and corn oil aeros",
+      "full_text": "Total inward leakage (TIL) is an estimate of the performance of a respirator, which is measured as the leakage of contaminants through the filter media and through the faceseal interface and exhalation valve of respiratory protective devices under laboratory conditions. Several test agents have been used to measure TIL in different countries. There is a lack of consensus on the most appropriate test method to measure TIL. The International Organization for Standardization (ISO) developed a standard (ISO, 2014) on the comparison of TIL measurement using sodium chloride (NaCl) and corn oil aerosols, and sulfur hexafluoride gas. A comparison of the TIL values between different methods will enable the selection of a relatively suitable method for measuring TIL. NIOSH’s National Personal Protective Technology Laboratory (NPPTL) investigated the TIL values for respirators worn by test subjects exposed to NaCl and corn oil aerosols in two aerosol chambers side-by-side. Four air-purifying respirator categories, made",
+      "url": "https://data.cdc.gov/d/xabu-eddx",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-10",
+      "document_type": "government_publication",
+      "dataset_id": "xabu-eddx",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Communication Methods Used in Solicitation Campaigns in Colorado",
+      "snippet": "Communication methods to be used in a particular soliciation campaign as listed in solicitation notices filed by paid solicitors and signed by charity. Data collected by the Colorado Department of State's Charities Program.",
+      "full_text": "Communication methods to be used in a particular soliciation campaign as listed in solicitation notices filed by paid solicitors and signed by charity. Data collected by the Colorado Department of State's Charities Program.",
+      "url": "https://data.cdc.gov/d/w6kb-3vsj",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-07",
+      "document_type": "government_publication",
+      "dataset_id": "w6kb-3vsj",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Is it time to reassess current safety standards for glyphosate-based herbicides?",
+      "snippet": "Use of glyphosate-based herbicides (GBHs) increased ∼100-fold from 1974 to 2014. Additional increases are expected due to widespread emergence of glyphosate-resistant weeds, increased application of GBHs, and preharvest uses of GBHs as desiccants. Current safety assessments rely heavily on studies conducted over 30 years ago. We have considered information on GBH use, exposures, mechanisms of action, toxicity and epidemiology. Human exposures to glyphosate are rising, and a number of in vitro and in vivo studies challenge the basis for the current safety assessment of glyphosate and GBHs. We c",
+      "full_text": "Use of glyphosate-based herbicides (GBHs) increased ∼100-fold from 1974 to 2014. Additional increases are expected due to widespread emergence of glyphosate-resistant weeds, increased application of GBHs, and preharvest uses of GBHs as desiccants. Current safety assessments rely heavily on studies conducted over 30 years ago. We have considered information on GBH use, exposures, mechanisms of action, toxicity and epidemiology. Human exposures to glyphosate are rising, and a number of in vitro and in vivo studies challenge the basis for the current safety assessment of glyphosate and GBHs. We conclude that current safety standards for GBHs are outdated and may fail to protect public health or the environment. To improve safety standards, the following are urgently needed: (1) human biomonitoring for glyphosate and its metabolites; (2) prioritisation of glyphosate and GBHs for hazard assessments, including toxicological studies that use state-of-the-art approaches; (3) epidemiological studies, especially of occupationally exposed agricultural workers, pregnant women and their children and (4) evaluations of GBHs in commercially used formulations, recognising that herbicide mixtures likely have effects that are not predicted by studying glyphosate alone.",
+      "url": "https://openalex.org/W2602789169",
+      "_adapter": "openalex",
+      "authors": [
+        "Laura N. Vandenberg",
+        "Bruce Blumberg",
+        "Michael Nicolas Antoniou",
+        "Charles Benbrook",
+        "Lynn Carroll",
+        "Theo Colborn",
+        "Lorne G. Everett",
+        "Michael Hansen",
+        "Philip J. Landrigan",
+        "Bruce Perrin Lanphear",
+        "Robin Mesnage",
+        "Frederick S. vom Saal",
+        "Wade V. Welshons",
+        "John Peterson Myers"
+      ],
+      "venue": "Journal of Epidemiology & Community Health",
+      "publication_date": "2017",
+      "doi": "10.1136/jech-2016-208463",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glyphosate-based herbicides",
+        "glyphosate",
+        "human exposure",
+        "human biomonitoring",
+        "glyphosate metabolites",
+        "occupational exposure",
+        "agricultural labor",
+        "prenatal exposure",
+        "herbicide mixtures",
+        "herbicide formulation",
+        "glyphosate-resistant weeds",
+        "herbicide toxicity",
+        "hazard assessment",
+        "Pesticide Exposure and Toxicity",
+        "Pesticide and Herbicide Environmental Studies",
+        "Agricultural safety and regulations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyphosate vs. Glyphosate-Based Herbicides Exposure: A Review on Their Toxicity",
+      "snippet": "Glyphosate-based herbicide has been the first choice for weed management worldwide since the 1970s, mainly due to its efficacy and reported low toxicity, which contributed to its high acceptance. Many of the recent studies focus solely on the persistence of pesticides in soils, air, water or food products, or even on the degree of exposure of animals, since their potential hazards to human health have raised concerns. Given the unaware exposure of the general population to pesticides, and the absence of a significant number of studies on occupational hazards, new glyphosate-induced toxicity da",
+      "full_text": "Glyphosate-based herbicide has been the first choice for weed management worldwide since the 1970s, mainly due to its efficacy and reported low toxicity, which contributed to its high acceptance. Many of the recent studies focus solely on the persistence of pesticides in soils, air, water or food products, or even on the degree of exposure of animals, since their potential hazards to human health have raised concerns. Given the unaware exposure of the general population to pesticides, and the absence of a significant number of studies on occupational hazards, new glyphosate-induced toxicity data obtained for both residual and acute doses should be analyzed and systematized. Additionally, recent studies also highlight the persistence and toxicity of both glyphosate metabolites and surfactants present in herbicide formulations. To renew or ban the use of glyphosate, recently published studies must be taken into account, aiming to define new levels of safety for exposure to herbicide, its metabolites, and the toxic excipients of its formulations. This review aims to provide an overview of recent publications (2010-present) on in vitro and in vivo studies aimed at verifying the animal toxicity induced by glyphosate, its metabolite aminomethylphosphonic acid (AMPA) and glyphosate-based formulations, evaluated in various experimental models. Apart from glyphosate-induced toxicity, recent data concerning the role of surfactants in the toxicity of glyphosate-based formulations are discussed.",
+      "url": "https://openalex.org/W4205576165",
+      "_adapter": "openalex",
+      "authors": [
+        "Carlos Martins‐Gomes",
+        "Tânia L. Silva",
+        "Tatiana Andreani",
+        "Amélia Maria Silva"
+      ],
+      "venue": "Journal of Xenobiotics",
+      "publication_date": "2022",
+      "doi": "10.3390/jox12010003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glyphosate",
+        "glyphosate-based herbicides",
+        "herbicide toxicity",
+        "aminomethylphosphonic acid",
+        "glyphosate metabolites",
+        "pesticide exposure",
+        "occupational exposure",
+        "human health risk",
+        "herbicide formulation",
+        "weed control",
+        "Pesticide Exposure and Toxicity",
+        "Pesticide and Herbicide Environmental Studies",
+        "Agricultural safety and regulations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Farming without Glyphosate?",
+      "snippet": "Recent statements from scientific organisations and court decisions have resulted in widespread public interest and concern over the safety of glyphosate, the most popular and effective herbicide used worldwide. Consequently, glyphosate-based products are under intense scrutiny from governments at all levels. Some jurisdictions have already banned or restricted its use, which will adversely impact international trade in bulk grain commmodities if glyphosate residues are detected. The possibility of farming without glyphosate is becoming an important issue facing the agri-food research and deve",
+      "full_text": "Recent statements from scientific organisations and court decisions have resulted in widespread public interest and concern over the safety of glyphosate, the most popular and effective herbicide used worldwide. Consequently, glyphosate-based products are under intense scrutiny from governments at all levels. Some jurisdictions have already banned or restricted its use, which will adversely impact international trade in bulk grain commmodities if glyphosate residues are detected. The possibility of farming without glyphosate is becoming an important issue facing the agri-food research and development sector. Contingency plans need to be formulated if that scenario becomes a reality. In this review, we briefly summarize international events that have led to this possible situation, describe current glyphosate usage in major agronomic field crops worldwide, outline possible alternatives to glyphosate in two agroregions and perform bioeconomic model scenarios of southern Australian broadacre cropping systems without the herbicide. Model predictions suggest that we can farm profitably without glyphosate by consistently utilizing key non-herbicidal weed management practices combined with robust pre-emergence soil residual herbicide treatments. However, maintaining low weed seed banks will be challenging. If the social license to use glyphosate is revoked, what other pesticides will soon follow?",
+      "url": "https://openalex.org/W3000054247",
+      "_adapter": "openalex",
+      "authors": [
+        "Hugh J. Beckie",
+        "Ken C. Flower",
+        "Michael B. Ashworth"
+      ],
+      "venue": "Plants",
+      "publication_date": "2020",
+      "doi": "10.3390/plants9010096",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "glyphosate",
+        "glyphosate alternatives",
+        "herbicide safety",
+        "glyphosate ban",
+        "pre-emergence herbicides",
+        "weed seed bank",
+        "bioeconomic model",
+        "southern Australia",
+        "grain trade",
+        "pesticide regulation",
+        "Weed Control and Herbicide Applications",
+        "Pesticide and Herbicide Environmental Studies",
+        "Genetically Modified Organisms Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Network-based integrative analysis of multi-level regulatory mechanisms associated with glyphosate exposure.",
+      "snippet": "Understanding the molecular effects associated with glyphosate exposure remains challenging due to the fragmentation of available evidence across heterogeneous data sources. This study aimed to integrate heterogeneous molecular evidence related to glyphosate exposure through a reproducible systems biology workflow in order to prioritize human genes, regulatory networks, and biological processes associated with glyphosate. Multiple platforms, including the Comparative Toxicogenomics Database (CTD), GeneShot, and GeneCards, were queried and complemented with artificial intelligence-assisted info",
+      "full_text": "Understanding the molecular effects associated with glyphosate exposure remains challenging due to the fragmentation of available evidence across heterogeneous data sources. This study aimed to integrate heterogeneous molecular evidence related to glyphosate exposure through a reproducible systems biology workflow in order to prioritize human genes, regulatory networks, and biological processes associated with glyphosate. Multiple platforms, including the Comparative Toxicogenomics Database (CTD), GeneShot, and GeneCards, were queried and complemented with artificial intelligence-assisted information retrieval. Genes present in at least two independent sources were selected, and additional candidates were obtained from transcriptomic datasets using GEO2R. Gene identifiers were standardized according to the HUGO Gene Nomenclature Committee (HGNC). Functional enrichment and protein-protein interaction (PPI) network analyses were performed using STRING and Cytoscape, and hub genes were identified using the cytoHubba plugin. In addition, upstream transcription factor analysis was conducted to identify potential regulatory drivers of the gene network. The resulting consensus dataset was subsequently analyzed using protein-protein interaction networks, functional enrichment, and upstream regulatory inference. The integrative workflow prioritized a core set of 50 genes was identified, with key hub genes including <i>TP53, BCL2, IL6, CASP3, ALB</i>, and <i>TNF</i>. Enrichment analyses revealed a consistent overrepresentation of pathways related to cellular stress response, apoptosis, endocrine signaling, and cancer, along with a specific epigenetic signal associated with DNA methylation. Upstream regulatory analysis identified key transcription factors linked to hormonal signaling, cellular stress response, and transcriptional control, further supporting the hierarchical organization of the gene network. Gene-disease and phenotype associations further highlighted links with hepatobiliary disorders, neoplastic processes, and endocrine alterations. Overall, this integrative systems biology framework provides a comprehensive view of the molecular architecture associated with glyphosate exposure, prioritizing candidate genes, regulatory networks, and biological processes for hypothesis generation and future experimental and epidemiological validation.",
+      "url": "https://doi.org/10.3389/fbinf.2026.1890219",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Consuegra-Mayor C",
+        "Arroyo-Salgado B",
+        "Olivero-Verbel J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-20",
+      "doi": "10.3389/fbinf.2026.1890219",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42694440",
+      "subject_terms": [
+        "Transcriptional regulation",
+        "Biomarkers",
+        "Epigenetic regulation",
+        "Network Biology",
+        "Hub Genes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Vitamin E Attenuates Glyphosate-Induced Multi-Organ Toxicity and Redox Imbalance in Rats: Biochemical and Histopathological Evidence.",
+      "snippet": "Glyphosate, the world's most widely used herbicide, is of growing concern in both human and veterinary medicine because livestock, companion, and working animals may be chronically exposed through feed, water, and grazing on treated land. This study evaluates the protective effects of vitamin E (<i>α</i>-tocopherol acetate) against chronic glyphosate-induced hepatotoxicity, multi-organ histopathological damage, and disturbances of systemic redox balance in male Wistar rats. Fifty-six rats were allocated to six groups: control, low-dose glyphosate (LG, 560 mg/kg/day), high-dose glyphosate (HG, ",
+      "full_text": "Glyphosate, the world's most widely used herbicide, is of growing concern in both human and veterinary medicine because livestock, companion, and working animals may be chronically exposed through feed, water, and grazing on treated land. This study evaluates the protective effects of vitamin E (<i>α</i>-tocopherol acetate) against chronic glyphosate-induced hepatotoxicity, multi-organ histopathological damage, and disturbances of systemic redox balance in male Wistar rats. Fifty-six rats were allocated to six groups: control, low-dose glyphosate (LG, 560 mg/kg/day), high-dose glyphosate (HG, 1120 mg/kg/day), LG + vitamin E, HG + vitamin E, and vitamin E alone. Treatments were administered by oral gavage for 30 days at equalised dosing volumes. Serum oxidant/antioxidant markers-total oxidant status (TOS), total antioxidant status (TAS) and the oxidative stress index (OSI)-hepatic enzymes (AST, ALT, ALP, LDH), renal markers (urea, creatinine) and cardiac marker creatine kinase-MB (CK-MB) were measured; liver, lung, kidney, testis and heart were examined histopathologically. Glyphosate produced dose-dependent hepatocellular enzyme elevations (AST, ALT) and progressive multi-organ histopathological injury. Contrary to expectation, serum TOS and OSI did not increase in the glyphosate-only groups but were instead lower than in controls, accompanied by a compensatory rise in TAS-indicating that circulating oxidant markers may underestimate tissue-level oxidative injury at this exposure duration. Vitamin E co-administration markedly enhanced TAS, lowered TOS relative to the corresponding glyphosate group (HG + VitE vs. HG, <i>p</i> = 0.007), reduced OSI and substantially attenuated histopathological damage across all examined organs. Vitamin E thus mitigates glyphosate-induced tissue injury and improves systemic antioxidant capacity, supporting its potential as a protective dietary antioxidant in animals subject to chronic glyphosate exposure.",
+      "url": "https://doi.org/10.3390/vetsci13080740",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Can M",
+        "Işık C",
+        "Gökbulut C",
+        "Hïsmïoğullari ŞE",
+        "Turan G",
+        "Usta A",
+        "Bulmuş Ö",
+        "Yaranoğlu MH"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-25",
+      "doi": "10.3390/vetsci13080740",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42655760",
+      "subject_terms": [
+        "Wistar rats",
+        "α-tocopherol",
+        "Redox Homeostasis",
+        "Hepatoprotection",
+        "Antioxidant Supplementation",
+        "Herbicide Toxicity"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyphosate Bioremediation Facilitated by &lt;i&gt;Serratia ureilytica&lt;/i&gt;-Derived Biosurfactants Using Amazonian Biodiversity: Genomic Insights and Adsorption Dynamics.",
+      "snippet": "The pervasive environmental dispersal of glyphosate has established this herbicide as a dominant anthropogenic xenobiotic, necessitating advanced bioremediation strategies to restore soil integrity. This study assessed the bioremediation efficacy of biosurfactants produced by <i>Serratia ureilytica</i> BM01-BS in glyphosate-contaminated soils, establishing their adsorption dynamics and ecotoxicological safety. The strain <i>S. ureilytica</i> BM01-BS gave a biosurfactant yield of 3.7 g·L<sup>-1</sup> with promising surface properties, utilizing babassu (<i>Attalea speciosa</i>) waste as the sol",
+      "full_text": "The pervasive environmental dispersal of glyphosate has established this herbicide as a dominant anthropogenic xenobiotic, necessitating advanced bioremediation strategies to restore soil integrity. This study assessed the bioremediation efficacy of biosurfactants produced by <i>Serratia ureilytica</i> BM01-BS in glyphosate-contaminated soils, establishing their adsorption dynamics and ecotoxicological safety. The strain <i>S. ureilytica</i> BM01-BS gave a biosurfactant yield of 3.7 g·L<sup>-1</sup> with promising surface properties, utilizing babassu (<i>Attalea speciosa</i>) waste as the sole nutrient source. Whole-Genome Sequencing and Biosynthetic Gene Cluster mining identified a Nonribosomal Peptide Synthetase cluster homologous to rhizomide-type lipopeptides responsible for biosurfactant production. Bioremediation assays in glyphosate-contaminated soils demonstrated a removal efficiency exceeding 95% in approximately 60 min, outperforming the synthetic surfactant SDS (20-30% efficiency). Kinetic and isothermal modeling suggest that the bioremediation process is governed by chemisorption, adhering to a pseudo-second-order model (R<sup>2</sup> = 0.998) with a maximum adsorption capacity of 845 µg·kg<sup>-1</sup>. Fourier-Transform Infrared spectroscopy confirmed that the biosurfactant effectively removes glyphosate and restores the soil's mineral integrity, as evidenced by the complete disappearance of glyphosate-associated phosphonic and carboxylic bands. Ecotoxicological assessments verified the environmental safety of the bioremediation process. These findings position the BM01-BS biosurfactant as a sustainable, biodiversity-based adjuvant for enhancing ecological resilience in glyphosate-impacted landscapes.",
+      "url": "https://doi.org/10.3390/jox16020062",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Silva KWD",
+        "da Silva EC",
+        "Sá GCDS",
+        "Alves JA",
+        "Santos DA",
+        "Orsato A",
+        "Leite K",
+        "Silva DSD",
+        "Silva ARSD",
+        "Luis ZG",
+        "Santos FKAD",
+        "Bitencourt JAP",
+        "Quintella CM",
+        "Rodrigues PD",
+        "Camilios-Neto D",
+        "Race PR",
+        "Stach JEM",
+        "Santos SCD"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-04",
+      "doi": "10.3390/jox16020062",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42041860",
+      "subject_terms": [
+        "Agro-industrial Wastes",
+        "Microbial Biosurfactant",
+        "Circular Bioeconomy",
+        "Serratia Ureilytica",
+        "Amazonian Resources",
+        "Glyphosate Remediation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Genetically Modified and Gene-Edited Organisms-Objectives, Public Perception and Applications.",
+      "snippet": "Genetic modification and genome editing have become important tools in agriculture, animal production, biotechnology, and human medicine, but their safety and societal acceptance remain subjects of debate. This review examines genetically modified (GM) and gene-edited organisms, distinguishing transgenesis from precision genome editing technologies, including CRISPR/Cas9, base editing, and prime editing. Representative applications in crops, livestock, pharmaceutical production, and xenotransplantation are discussed, together with their regulatory framework and public perception. Current scien",
+      "full_text": "Genetic modification and genome editing have become important tools in agriculture, animal production, biotechnology, and human medicine, but their safety and societal acceptance remain subjects of debate. This review examines genetically modified (GM) and gene-edited organisms, distinguishing transgenesis from precision genome editing technologies, including CRISPR/Cas9, base editing, and prime editing. Representative applications in crops, livestock, pharmaceutical production, and xenotransplantation are discussed, together with their regulatory framework and public perception. Current scientific assessments indicate that approved GM foods are not inherently more hazardous to human health than their conventional counterparts when evaluated case by case. Potential benefits include improved nutritional quality, biofortification, disease resistance, increased agricultural efficiency, production of therapeutic proteins, and applications in animal health and medicine. Possible concerns include allergenicity, toxicity, unintended genetic or phenotypic effects, altered nutritional composition, environmental consequences, animal welfare issues, and uncertainties associated with long-term or large-scale deployment. Public acceptance varies substantially according to geographical region, application, cultural and ethical considerations, regulatory environment, scientific literacy, and institutional trust. Overall, GM and gene-edited organisms should not be considered a homogeneous category. Their benefits, risks, and societal acceptability depend on the specific organism, genetic modification, intended trait, and context of use, supporting a balanced, evidence-based, and case-specific approach.",
+      "url": "https://doi.org/10.3390/biology15171563",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Solti L",
+        "Fébel H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-07",
+      "doi": "10.3390/biology15171563",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42737995",
+      "subject_terms": [
+        "Transgenic",
+        "Rejection",
+        "Genetic modification",
+        "Acceptance",
+        "Public Perception",
+        "Human Medicine",
+        "Genome Editing",
+        "Practical Use",
+        "New Eu Legislation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Genetically modified foods and human health: a comprehensive review and cross-national time-trend analysis.",
+      "snippet": "GMOs have remained at the center of scientific and societal debate since their regulatory authorization and subsequent market introduction in the 1990 s. This review synthesizes epidemiological evidence from the literature, including observational studies and prior systematic reviews, alongside international policy frameworks, to evaluate potential associations between GMO exposure and human health. Current evidence does not support consistent causal links between GMO consumption and cancer, reproductive toxicity, allergies, or other chronic diseases. We systematically searched PubMed, Web of ",
+      "full_text": "GMOs have remained at the center of scientific and societal debate since their regulatory authorization and subsequent market introduction in the 1990 s. This review synthesizes epidemiological evidence from the literature, including observational studies and prior systematic reviews, alongside international policy frameworks, to evaluate potential associations between GMO exposure and human health. Current evidence does not support consistent causal links between GMO consumption and cancer, reproductive toxicity, allergies, or other chronic diseases. We systematically searched PubMed, Web of Science, and international health databases, applied predefined inclusion and exclusion criteria, and synthesized national-level epidemiological data using time-trend and Joinpoint regression analyses. Across countries and disease categories, no consistent temporal alignment was observed between GMO authorization and changes in disease incidence, and pooled breakpoint analyses showed heterogeneous patterns with estimates frequently overlapping zero. Overall, the findings provide no consistent epidemiological support for associations between GMO consumption and major chronic diseases.",
+      "url": "https://doi.org/10.1080/21645698.2026.2634489",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kim AY",
+        "Lee B",
+        "Choi DI",
+        "Lee HY"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-02",
+      "doi": "10.1080/21645698.2026.2634489",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41772782",
+      "subject_terms": [
+        "Human health",
+        "genetically modified organisms",
+        "Public Acceptance",
+        "Gm Foods",
+        "Humans",
+        "Chronic Disease",
+        "Food, Genetically Modified"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Glyphosate",
+      "snippet": "Glyphosate",
+      "full_text": null,
+      "url": "https://doi.org/10.14252/foodsafetyfscj.2016014s",
+      "_adapter": "crossref",
+      "authors": [
+        "Food Safety Commission of Japan"
+      ],
+      "venue": "Food Safety",
+      "publication_date": "2016",
+      "doi": "10.14252/foodsafetyfscj.2016014s",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Toxicity induced by glyphosate and glyphosate-based herbicides in the zebrafish hepatocyte cell line (ZF-L)",
+      "snippet": "Toxicity induced by glyphosate and glyphosate-based herbicides in the zebrafish hepatocyte cell line (ZF-L)",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.ecoenv.2018.07.005",
+      "_adapter": "crossref",
+      "authors": [
+        "Fernanda Moreira Lopes",
+        "Juliana Zomer Sandrini",
+        "Marta Marques Souza"
+      ],
+      "venue": "Ecotoxicology and Environmental Safety",
+      "publication_date": "2018",
+      "doi": "10.1016/j.ecoenv.2018.07.005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Features of analytical control of glyphosate salts in preparative formulations",
+      "snippet": "Goal. Development of a method of analytical control of glyphosate in preparative forms of herbicides. Methods. Determination of glyphosate was carried out by the chromatographic method of thin-layer chromatography (TLC) using Sorbfil plates with a thin layer of silica gel KSK adsorbent. The active substance was identified by the value of Rf, quantitative determination was based on the formalized dependence of the size of the area of the chromatographic zones on the amount of glyphosate. Results. Physicochemical properties of herbicides — electrolytes, to which glyphosate belongs, create specia",
+      "full_text": "Goal. Development of a method of analytical control of glyphosate in preparative forms of herbicides. Methods. Determination of glyphosate was carried out by the chromatographic method of thin-layer chromatography (TLC) using Sorbfil plates with a thin layer of silica gel KSK adsorbent. The active substance was identified by the value of Rf, quantitative determination was based on the formalized dependence of the size of the area of the chromatographic zones on the amount of glyphosate. Results. Physicochemical properties of herbicides — electrolytes, to which glyphosate belongs, create special problems when developing methods for its determination in various matrices. In herbicides and desiccants, glyphosate (as a salt) usually takes the form of a deprotonated acid residue and a corresponding cation. Therefore, the determination of the active substance is carried out by the acid residue, which is important for the quantitative assessment of its content in the matrix both in the acid equivalent and in the form of the corresponding salt. The density of the preparative form serves, in particular, as a criterion for controlling the form of the glyphosate salt. The method is based on dissolution of the preparation form in 44% ethanol and quantitative determination by TLC method. The determination of the active substance is not hindered by other components of the preparations, derivatives of glycine and amines.The optimal conditions of analysis were chosen using the conceptual designs of the laboratory «Algorithm of chemical-analytical monitoring of pesticides» and «System of multi-quantitative determination of pesticides in matrices», according to which the main stages of the process are extraction/dissolution, purification of extracts, elution (chromatographic process), identification and quantitative analysis . Selective conditions for TLC determination — mobile phase with pH 9: distilled water + ethanol + aqueous ammonia (22 + 20 + 0.25 by volume), developing reagent: a specific complex of ninhydrin with cadmium acetate in an acidic medium. Quantitative determination is carried out taking into account the coefficients of conversion of the corresponding salt form to the acid equivalent. Conclusions. The use of the chromatographic method of thin-layer chromatography makes it possible to control the content of the active substance glyphosate in various salt formulations in preparative forms of herbicides and desiccants with high accuracy and reproducibility.",
+      "url": "https://doi.org/10.36495/phss.2023.69.283-291",
+      "_adapter": "crossref",
+      "authors": [
+        "L. Chervyakova",
+        "T. Panchenko",
+        "O. Tsurkan"
+      ],
+      "venue": "Interdepartmental Thematic Scientific Collection of Phytosanitary safety",
+      "publication_date": "2024",
+      "doi": "10.36495/phss.2023.69.283-291",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Features of analytical control of glyphosate salts in preparative formulations",
+      "snippet": "Goal. Development of a method of analytical control of glyphosate in preparative forms of herbicides. Methods. Determination of glyphosate was carried out by the chromatographic method of thin-layer chromatography (TLC) using Sorbfil plates with a thin layer of silica gel KSK adsorbent. The active substance was identified by the value of Rf, quantitative determination was based on the formalized dependence of the size of the area of the chromatographic zones on the amount of glyphosate. Results. Physicochemical properties of herbicides — electrolytes, to which glyphosate belongs, create specia",
+      "full_text": "Goal. Development of a method of analytical control of glyphosate in preparative forms of herbicides. Methods. Determination of glyphosate was carried out by the chromatographic method of thin-layer chromatography (TLC) using Sorbfil plates with a thin layer of silica gel KSK adsorbent. The active substance was identified by the value of Rf, quantitative determination was based on the formalized dependence of the size of the area of the chromatographic zones on the amount of glyphosate. Results. Physicochemical properties of herbicides — electrolytes, to which glyphosate belongs, create special problems when developing methods for its determination in various matrices. In herbicides and desiccants, glyphosate (as a salt) usually takes the form of a deprotonated acid residue and a corresponding cation. Therefore, the determination of the active substance is carried out by the acid residue, which is important for the quantitative assessment of its content in the matrix both in the acid equivalent and in the form of the corresponding salt. The density of the preparative form serves, in particular, as a criterion for controlling the form of the glyphosate salt. The method is based on dissolution of the preparation form in 44% ethanol and quantitative determination by TLC method. The determination of the active substance is not hindered by other components of the preparations, derivatives of glycine and amines.The optimal conditions of analysis were chosen using the conceptual designs of the laboratory «Algorithm of chemical-analytical monitoring of pesticides» and «System of multi-quantitative determination of pesticides in matrices», according to which the main stages of the process are extraction/dissolution, purification of extracts, elution (chromatographic process), identification and quantitative analysis . Selective conditions for TLC determination — mobile phase with pH 9: distilled water + ethanol + aqueous ammonia (22 + 20 + 0.25 by volume), developing reagent: a specific complex of ninhydrin with cadmium acetate in an acidic medium. Quantitative determination is carried out taking into account the coefficients of conversion of the corresponding salt form to the acid equivalent. Conclusions. The use of the chromatographic method of thin-layer chromatography makes it possible to control the content of the active substance glyphosate in various salt formulations in preparative forms of herbicides and desiccants with high accuracy and reproducibility.",
+      "url": "https://doi.org/10.36495/1606-9773.2023.69.283-291",
+      "_adapter": "crossref",
+      "authors": [
+        "L. Chervyakova",
+        "T. Panchenko",
+        "O. Tsurkan"
+      ],
+      "venue": "Interdepartmental Thematic Scientific Collection of Phytosanitary safety",
+      "publication_date": "2024",
+      "doi": "10.36495/1606-9773.2023.69.283-291",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The response of glyphosate-resistant and glyphosate-susceptible biotypes of Echinochloa colona to carbon dioxide, soil moisture and glyphosate",
+      "snippet": "Abstract Physiological and growth responses of two Australian Echinochloa colona biotypes (glyphosate-resistant and susceptible, produced from a single population) to different concentrations of carbon dioxide (CO 2 ) (ambient ~450 ppm and elevated ~750 ppm) and soil moisture (well-watered and water-stressed) were analyzed. Elevated CO 2 and well-watered conditions resulted in E. colona plants with greater biomass, height and numbers of tillers and leaves in both biotypes; however, no significant response was observed for seed production or the amount of photosynthesis pigments with increasing",
+      "full_text": "Abstract Physiological and growth responses of two Australian Echinochloa colona biotypes (glyphosate-resistant and susceptible, produced from a single population) to different concentrations of carbon dioxide (CO 2 ) (ambient ~450 ppm and elevated ~750 ppm) and soil moisture (well-watered and water-stressed) were analyzed. Elevated CO 2 and well-watered conditions resulted in E. colona plants with greater biomass, height and numbers of tillers and leaves in both biotypes; however, no significant response was observed for seed production or the amount of photosynthesis pigments with increasing CO 2 at both soil moisture levels. In addition, water availability was more influential for growth than CO 2 concentration. The mean shoot biomass of the susceptible biotype under elevated CO 2 and well-watered conditions was significantly greater than the resistant biotype. Although the susceptible biotype showed more vegetative and reproductive growth than the resistant biotype, no significant difference was observed for seed production between the biotypes in the water-stressed condition. In a second experiment, different doses of glyphosate (0, 180, 360, 720 and 1440 g a.e ha −1 ) were applied to both biotypes grown at two soil moisture levels (well-watered and water-stressed). In the water-stressed condition, glyphosate efficacy was decreased in both biotypes. The resistant biotype in the well-watered condition had only 19% survival at 1440 g ha −1 glyphosate (double the recommended rate), but this value increased in the water-stressed condition by 62%. Our study suggests that future climate change can affect the physiological and growth processes of weeds and their responses to herbicides. Knowledge of their adapting behaviors will be critical to weed management strategies.",
+      "url": "https://doi.org/10.1038/s41598-019-57307-9",
+      "_adapter": "crossref",
+      "authors": [
+        "Mahboobeh Mollaee",
+        "Ahmadreza Mobli",
+        "Bhagirath Singh Chauhan"
+      ],
+      "venue": "Scientific Reports",
+      "publication_date": "2020",
+      "doi": "10.1038/s41598-019-57307-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modification of the existing MRL for glyphosate in lentils",
+      "snippet": "Modification of the existing MRL for glyphosate in lentils",
+      "full_text": null,
+      "url": "https://doi.org/10.2903/j.efsa.2012.2550",
+      "_adapter": "crossref",
+      "authors": [
+        "European Food Safety Authority"
+      ],
+      "venue": "EFSA Journal",
+      "publication_date": "2012",
+      "doi": "10.2903/j.efsa.2012.2550",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "IPPOG : Bridging the gap between science education at school and modern scientific research",
+      "snippet": "The International Particle Physics Outreach Group (IPPOG) has been making concerted and systematic efforts to present and popularise particle physics across all audiences and age groups since 1997. Today the scientific community has in IPPOG a strategic pillar in fostering long-term, sustainable support for fundamental research around the world. One of the main tools IPPOG has been offering to the scientific community, teachers and educators for almost 10 years is the Resource Database (RDB), an online platform containing a collection of high quality engaging education and outreach materials i",
+      "full_text": "The International Particle Physics Outreach Group (IPPOG) has been making concerted and systematic efforts to present and popularise particle physics across all audiences and age groups since 1997. Today the scientific community has in IPPOG a strategic pillar in fostering long-term, sustainable support for fundamental research around the world. One of the main tools IPPOG has been offering to the scientific community, teachers and educators for almost 10 years is the Resource Database (RDB), an online platform containing a collection of high quality engaging education and outreach materials in particle physics and related sciences.",
+      "url": "https://arxiv.org/abs/2011.14743v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Barbora Bruant Gulejova"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.14743v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "International Scientific Report on the Safety of Advanced AI (Interim Report)",
+      "snippet": "This is the interim publication of the first International Scientific Report on the Safety of Advanced AI. The report synthesises the scientific understanding of general-purpose AI -- AI that can perform a wide variety of tasks -- with a focus on understanding and managing its risks. A diverse group of 75 AI experts contributed to this report, including an international Expert Advisory Panel nominated by 30 countries, the EU, and the UN. Led by the Chair, these independent experts collectively had full discretion over the report's content. The final report is available at arXiv:2501.17805",
+      "full_text": "This is the interim publication of the first International Scientific Report on the Safety of Advanced AI. The report synthesises the scientific understanding of general-purpose AI -- AI that can perform a wide variety of tasks -- with a focus on understanding and managing its risks. A diverse group of 75 AI experts contributed to this report, including an international Expert Advisory Panel nominated by 30 countries, the EU, and the UN. Led by the Chair, these independent experts collectively had full discretion over the report's content. The final report is available at arXiv:2501.17805",
+      "url": "https://arxiv.org/abs/2412.05282v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yoshua Bengio",
+        "Sören Mindermann",
+        "Daniel Privitera",
+        "Tamay Besiroglu",
+        "Rishi Bommasani",
+        "Stephen Casper",
+        "Yejin Choi",
+        "Danielle Goldfarb",
+        "Hoda Heidari",
+        "Leila Khalatbari",
+        "Shayne Longpre",
+        "Vasilios Mavroudis",
+        "Mantas Mazeika",
+        "Kwan Yee Ng",
+        "Chinasa T. Okolo",
+        "Deborah Raji",
+        "Theodora Skeadas",
+        "Florian Tramèr",
+        "Bayo Adekanmbi",
+        "Paul Christiano",
+        "David Dalrymple",
+        "Thomas G. Dietterich",
+        "Edward Felten",
+        "Pascale Fung",
+        "Pierre-Olivier Gourinchas",
+        "Nick Jennings",
+        "Andreas Krause",
+        "Percy Liang",
+        "Teresa Ludermir",
+        "Vidushi Marda",
+        "Helen Margetts",
+        "John A. McDermid",
+        "Arvind Narayanan",
+        "Alondra Nelson",
+        "Alice Oh",
+        "Gopal Ramchurn",
+        "Stuart Russell",
+        "Marietje Schaake",
+        "Dawn Song",
+        "Alvaro Soto",
+        "Lee Tiedrich",
+        "Gaël Varoquaux",
+        "Andrew Yao",
+        "Ya-Qin Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.05282v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ITRUSST Consensus on Biophysical Safety for Transcranial Ultrasound Stimulation",
+      "snippet": "Transcranial ultrasound stimulation (TUS) is an emerging technology for non-invasive brain stimulation. The International Transcranial Ultrasonic Stimulation Safety and Standards consortium (ITRUSST) has established consensus on considerations for nonsignificant biophysical risk of TUS, drawing upon the literature and established regulations for biomedical devices. Here, we assume the application of TUS to individuals without contraindications, compromised thermoregulation, vascular vulnerabilities, or administered ultrasound contrast agents. In this context, we present a concise yet comprehen",
+      "full_text": "Transcranial ultrasound stimulation (TUS) is an emerging technology for non-invasive brain stimulation. The International Transcranial Ultrasonic Stimulation Safety and Standards consortium (ITRUSST) has established consensus on considerations for nonsignificant biophysical risk of TUS, drawing upon the literature and established regulations for biomedical devices. Here, we assume the application of TUS to individuals without contraindications, compromised thermoregulation, vascular vulnerabilities, or administered ultrasound contrast agents. In this context, we present a concise yet comprehensive set of levels for nonsignificant risks of TUS application. For mechanical effects, it is non-significant risk if the mechanical index (MI) or the mechanical index for transcranial application (MItc) does not exceed 1.9. For thermal effects, it is non-significant risk if any of the following three levels are met: the peak temperature rise does not exceed 2°C or the peak absolute temperature does not exceed 39°C, assuming a baseline temperature of 37°C, the thermal dose does not exceed 2 CEM43 in brain tissue, 16 CEM43 in bone tissue, and 21 CEM43 in skin tissue, or specific values of the thermal index (TI) for a given exposure time. This report reflects a consensus expert opinion and can inform, but not replace, regulatory guidelines or official international standards. Similarly, this consensus can inform, but not replace, ethical evaluation, which weighs the total burden, risks, and benefits of the proposed action. The stated levels are not safety limits per se, and further data is needed to establish the threshold for significant risk. We review literature relevant to our considerations and discuss limitations and future developments of our approach.",
+      "url": "https://arxiv.org/abs/2311.05359v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jean-François Aubry",
+        "David Attali",
+        "Mark E. Schafer",
+        "Elsa Fouragnan",
+        "Charles F. Caskey",
+        "Robert Chen",
+        "Ghazaleh Darmani",
+        "Ellen J. Bubrick",
+        "Jérôme Sallet",
+        "Christopher R. Butler",
+        "Charlotte J. Stagg",
+        "Miriam C. Klein-Flügge",
+        "Seung-Schik Yoo",
+        "Christy Holland",
+        "Brad Treeby",
+        "Eleanor Martin",
+        "Lennart Verhagen",
+        "Kim Butts Pauly"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-11-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2311.05359v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Laser pointer prohibition: improving safety or driving misclassification",
+      "snippet": "It is well known that since 2008 Australia has had some of the world's most restrictive laws regarding the possession and importation of \"laser pointers\" with powers exceeding 1 mW. Now four years on Australia is used as a test case and question whether this has actually improved safety for those wishing to purchase these devices or if it has impacted on the availability of prohibited devices. Results from the analysis of over 40 laser pointers legitimately purchased in Australia from local and International suppliers are presented. Specifically lasers that are readily available to everyday co",
+      "full_text": "It is well known that since 2008 Australia has had some of the world's most restrictive laws regarding the possession and importation of \"laser pointers\" with powers exceeding 1 mW. Now four years on Australia is used as a test case and question whether this has actually improved safety for those wishing to purchase these devices or if it has impacted on the availability of prohibited devices. Results from the analysis of over 40 laser pointers legitimately purchased in Australia from local and International suppliers are presented. Specifically lasers that are readily available to everyday consumers through the simple on-line search \"laser pointer 1mw\" are targeted. The parameters investigated are quoted power versus measured power, correct representation in advertising and adherence to laser standards as related to specified use and purchase price. The analysis indicates that the suppliers in this market have learnt how to bypass the prohibition and the impact on general safety in these cases is detrimental.",
+      "url": "https://arxiv.org/abs/1406.4924v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Trevor A Wheatley"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-06-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1406.4924v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safety in Batches? Understanding and Mitigating Safety Failures in Batch Prompting",
+      "snippet": "Batch prompting is a practical inference strategy for large language models, but its safety implications remain underexplored. We show that the success of batch prompting for utility does not extend to safety: a harmful question that is reliably refused in isolation can elicit a harmful response when embedded in a batch of benign questions. We identify this as a distinct safety failure mode -- not reducible to known vulnerabilities such as in-context learning or long-context effects -- and analyze its causes from two complementary perspectives: alignment signal weakening and refusal signal dil",
+      "full_text": "Batch prompting is a practical inference strategy for large language models, but its safety implications remain underexplored. We show that the success of batch prompting for utility does not extend to safety: a harmful question that is reliably refused in isolation can elicit a harmful response when embedded in a batch of benign questions. We identify this as a distinct safety failure mode -- not reducible to known vulnerabilities such as in-context learning or long-context effects -- and analyze its causes from two complementary perspectives: alignment signal weakening and refusal signal dilution. Across widely used open-source and frontier commercial models, batch prompting consistently achieves high attack success rates as a simple black-box attack. We further show that batch-aware preference optimization effectively mitigates the vulnerability. These findings highlight a blind spot in current safety alignment and point to batch-aware alignment as a necessary step toward robust deployment. Code is available at https://github.com/96kihyun/batch_jailbreak",
+      "url": "https://arxiv.org/abs/2608.02681v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kihyun Kim",
+        "Hee-Seon Kim",
+        "Wonjun Lee",
+        "Changick Kim"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-03",
+      "doi": "10.18653/2026.aacl-long.193",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.02681v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -846,5 +2052,35 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 1211.1,
+      "cdc": 1256.3,
+      "clinicaltrials_gov": 248.1,
+      "openfda": 1041.8,
+      "openalex": 1031.5,
+      "europe_pmc": 26701.2,
+      "crossref": 2688.4,
+      "arxiv": 694.3
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "scientific consensus safety glyphosate",
+    "keyword_query": "scientific consensus safety glyphosate",
+    "subject": [
+      "scientific",
+      "consensus",
+      "glyphosate"
+    ],
+    "facet": [
+      "safety"
+    ],
+    "captured_at": "2026-12-08T06:47:32Z"
   }
 }

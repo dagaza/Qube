@@ -32,6 +32,12 @@
       "socarxiv": "Effect of remote work on residential relocation",
       "crossref": "Effect of remote work on residential relocation",
       "arxiv": "Effect of remote work on residential relocation"
+    },
+    "topic": {
+      "openalex": "work home shift changing neighbourhoods towns choose live",
+      "crossref": "work home shift changing neighbourhoods towns choose live",
+      "arxiv": "work home shift changing neighbourhoods towns choose live",
+      "socarxiv": "work home shift changing neighbourhoods towns choose live"
     }
   },
   "routes": {
@@ -68,6 +74,23 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -82,6 +105,12 @@
       "crossref": 10248.3,
       "arxiv": 946.0,
       "socarxiv": 381.8
+    },
+    "topic": {
+      "openalex": 894.4,
+      "crossref": 3962.8,
+      "arxiv": 826.8,
+      "socarxiv": 1214.8
     }
   },
   "gold_route_discipline": "sociology",
@@ -382,6 +411,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1171,6 +1205,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -1640,7 +1679,735 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Neighbourhood Mobility in Context: Household Moves and Changing Neighbourhoods in the Netherlands",
+      "snippet": "Although high levels of population mobility are often viewed as a problem at the neighbourhood level we know relatively little about what makes some neighbourhoods more mobile than others. The main question in this paper is to what extent differences in out-mobility between neighbourhoods can be explained by differences in the share of mobile residents, or whether other neighbourhood characteristics also play a role. To answer this question we focus on the effects of the socioeconomic status and ethnic composition of neighbourhoods and on neighbourhood change. Using data from the Netherlands p",
+      "full_text": "Although high levels of population mobility are often viewed as a problem at the neighbourhood level we know relatively little about what makes some neighbourhoods more mobile than others. The main question in this paper is to what extent differences in out-mobility between neighbourhoods can be explained by differences in the share of mobile residents, or whether other neighbourhood characteristics also play a role. To answer this question we focus on the effects of the socioeconomic status and ethnic composition of neighbourhoods and on neighbourhood change. Using data from the Netherlands population registration system and the Housing Demand Survey we model population mobility both at individual and at neighbourhood levels. The aggregate results show that the composition of the housing stock and of the neighbourhood population explain most of the variation in levels of neighbourhood out-mobility. At the same time, although ethnic minority groups in the Netherlands are shown to be relatively immobile, neighbourhoods with higher concentrations of ethnic minority residents have the highest population turnovers. The individual-level models show that people living in neighbourhoods which experience an increase in the percentage of ethnic minorities are more likely to move, except when they belong to an ethnic minority group themselves. The evidence suggests that ‘white flight’ and ‘socio-economic flight’ are important factors in neighbourhood change.",
+      "url": "https://openalex.org/W2023373838",
+      "_adapter": "openalex",
+      "authors": [
+        "Maarten van Ham",
+        "William A. V. Clark"
+      ],
+      "venue": "Environment and Planning A Economy and Space",
+      "publication_date": "2009",
+      "doi": "10.1068/a4182",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "neighborhood change",
+        "ethnic composition",
+        "ethnic minorities",
+        "socioeconomic status",
+        "white flight",
+        "population turnover",
+        "Netherlands",
+        "Urban, Neighborhood, and Segregation Studies",
+        "Urbanization and City Planning",
+        "Place Attachment and Urban Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Features of home and neighbourhood and the liveability of older South Africans",
+      "snippet": "While older people live in developing countries, little is known about the relative importance of features of their communities in influencing their liveability. We examine components of home and neighbourhood among older South Africans. Linear regression analyses revealed that features of home (basic amenities, household composition, financial status and safety) and neighbourhood (ability to shop for groceries, participate in organizations and feel safe from crime) are significantly associated with life satisfaction. Approaches to liveability that are person-centred and also set within contex",
+      "full_text": "While older people live in developing countries, little is known about the relative importance of features of their communities in influencing their liveability. We examine components of home and neighbourhood among older South Africans. Linear regression analyses revealed that features of home (basic amenities, household composition, financial status and safety) and neighbourhood (ability to shop for groceries, participate in organizations and feel safe from crime) are significantly associated with life satisfaction. Approaches to liveability that are person-centred and also set within contexts beyond home and neighbourhood are needed to address boundaries between home and neighbourhood; incorporate personal resources into liveability models and import broader environmental contexts such as health and social policy.",
+      "url": "https://openalex.org/W1590045928",
+      "_adapter": "openalex",
+      "authors": [
+        "Suzan van der Pas",
+        "Serela Ramklass",
+        "Brian O’Leary",
+        "Sharon Dorothy Anderson",
+        "Norah C. Keating",
+        "Bilkish Cassim"
+      ],
+      "venue": "European Journal of Ageing",
+      "publication_date": "2015",
+      "doi": "10.1007/s10433-015-0343-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "livability",
+        "older adults",
+        "family environment",
+        "neighborhood environment",
+        "life satisfaction",
+        "basic amenities",
+        "household composition",
+        "financial conditions",
+        "safety",
+        "crime",
+        "grocery shopping",
+        "community participation",
+        "person-centered approach",
+        "South Africa",
+        "Aging, Elder Care, and Social Issues",
+        "Aging, Health, and Disability"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Spatiotemporal dynamics of urban processes in a university town: Neighbourhood change, transit development, and crime",
+      "snippet": "Neighbourhood change, reflecting shifts in physical, social, economic, and demographic characteristics, is a central concern in cities worldwide. It encompasses a range of processes that unfold differently across local contexts. Among these processes, gentrification, commonly understood as the influx of middle-class residents into previously low-income neighbourhoods, has been the most extensively studied. In university towns and knowledge economy regions, studentification and youthification, referring to the concentration of post-secondary students and young adults, respectively, also represe",
+      "full_text": "Neighbourhood change, reflecting shifts in physical, social, economic, and demographic characteristics, is a central concern in cities worldwide. It encompasses a range of processes that unfold differently across local contexts. Among these processes, gentrification, commonly understood as the influx of middle-class residents into previously low-income neighbourhoods, has been the most extensively studied. In university towns and knowledge economy regions, studentification and youthification, referring to the concentration of post-secondary students and young adults, respectively, also represent important forms of change. These processes may overlap, while also exhibiting distinct characteristics and outcomes, leaving substantial room for research and policy consideration. This research examines neighbourhood processes in Kitchener–Waterloo, Canada, a mid-sized urban region that functions as a prominent university town and an important knowledge economy node. This dissertation includes three manuscripts to address distinct but interconnected topics using Bayesian spatiotemporal modelling approaches. The first manuscript investigates the relationship between light rail transit development and gentrification. It argues that the association between transit development and neighbourhood change is spatiotemporally varying, rather than uniform across areas served by a transit line or across different stages of its development. The second manuscript examines the spatiotemporal patterns of post-secondary students, university graduates, and young adults between 2011 and 2021, a period marked by both development and disruption. The results identify shared neighbourhoods among these sociodemographic groups around campuses and along the central transit corridor, where high-density and high-cost rental housing may create barriers for other groups such as working-class families. The third manuscript analyzes the relationship between studentification and crime and disorder. The findings demonstrate varying relationships across the academic calendar and dependent on both crime types and measures of studentification, highlighting the need for targeted crime and disorder control in studentified neighbourhoods to promote community safety. In addition, a supplementary study critically reflects on the use of official statistics in the manuscripts by examining how neighbourhood-level indicators relate to residents’ lived experiences and perceptions of wellbeing. Overall, this dissertation advances understanding of neighbourhood processes, public transit development, and environmental criminology by addressing research questions that are either highly debated or underexplored in the existing literature. It adopts a spatiotemporal perspective, an important yet underutilized lens in neighbourhood change research, and extends the application of advanced spatiotemporal models to this field. The findings also provide insights for planning and policymaking by identifying where and when important neighbourhood change may occur and highlighting implications for community inclusiveness, safety, and wellbeing.",
+      "url": "https://openalex.org/W7235826332",
+      "_adapter": "openalex",
+      "authors": [
+        "Renan Cai"
+      ],
+      "venue": "UWSpace (University of Waterloo)",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "neighborhood change",
+        "gentrification",
+        "studentification",
+        "youthification",
+        "light rail transit",
+        "university towns",
+        "knowledge economy",
+        "crime and disorder",
+        "environmental criminology",
+        "postsecondary students",
+        "young adults",
+        "rental housing affordability",
+        "spatiotemporal variation",
+        "Kitchener-Waterloo",
+        "community safety",
+        "Urban, Neighborhood, and Segregation Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cultural Value of Architecture in Homes and Neighbourhoods",
+      "snippet": "Little is known about the benefits of architectural expertise in the making of homes and neighbourhood. This project had two workpackages, the first a critical review of ‘grey literature’, the plethora of reports produced by industry, government, research councils and others to find evidence of value and of the way in which value has been collected. The findings from this workpackage have fed into the second a series of consultations with industry experts and interested parties culminating with a public consultation on the cultural value of architecture in the Sheffield University School of Ar",
+      "full_text": "Little is known about the benefits of architectural expertise in the making of homes and neighbourhood. This project had two workpackages, the first a critical review of ‘grey literature’, the plethora of reports produced by industry, government, research councils and others to find evidence of value and of the way in which value has been collected. The findings from this workpackage have fed into the second a series of consultations with industry experts and interested parties culminating with a public consultation on the cultural value of architecture in the Sheffield University School of Architecture Liveworks. Together the workpackages provide the foundations for demonstrating the value of architectural expertise in this area. Architecture is rarely, if ever, mentioned in any of the 100 documents that we reviewed. The focus is instead on ‘design’, an unhelpfully vague term as anyone can ‘design’. We also found that attempts at demonstrating value generally focus on the finished product, building or place. As these are the result of an interdisciplinary team the value of the architect’s input is very hard to discern. Our primary recommendation is that any future frameworks of architectural value should focus on processes of architecture (verb not noun) and the benefits that architectural skillsets bring to a project, rather than on the final built product. This conclusion was endorsed through our work with marketing experts as we developed a strategy for selling the brand architect. It is difficult to sell architecture when there is such a general level of confusion about what it is. We have for this reason gone back to square one in developing a tool, an ‘I Spy Guide to Architecture’, to help non-architects understand and engage with the skills and values that have gone into creating their local built environment. To do this we have had to segment architectural practice into different value systems (commercial, cultural and social) and describe the skillsets within each. Only once the skillsets are defined can we begin to establish and promote their value.",
+      "url": "https://openalex.org/W1781002876",
+      "_adapter": "openalex",
+      "authors": [
+        "Flora Samuel",
+        "Nishat Naz Awan",
+        "Carolyn Butterworth",
+        "Sophie Handler",
+        "Jo Lintonbon"
+      ],
+      "venue": "Goldsmiths (University of London)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "architectural expertise",
+        "grey literature review",
+        "built environment",
+        "neighbourhood design",
+        "Architecture, Modernity, and Design",
+        "Cultural Heritage Management and Preservation",
+        "Architecture and Cultural Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AHRC Cultural Value of Architecture in Homes and Neighbourhoods Report",
+      "snippet": "AHRC Cultural Value of Architecture in Homes and Neighbourhoods Report",
+      "full_text": null,
+      "url": "https://openalex.org/W2398187359",
+      "_adapter": "openalex",
+      "authors": [
+        "Nishat Naz Awan",
+        "Flora Samuel",
+        "Carolyn Butterworth",
+        "Sophie Handler",
+        "Jo Lintonbon"
+      ],
+      "venue": "White Rose Research Online (University of Leeds, The University of Sheffield, University of York)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "residential architecture",
+        "neighborhood",
+        "housing",
+        "built environment",
+        "cultural heritage",
+        "Cultural Heritage Management and Preservation",
+        "Architecture and Cultural Influences",
+        "Urban Development and Cultural Heritage"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Community/neighbourhood park use in Cape Town : a class-differentiated analysis",
+      "snippet": "The aim of this study was to determine how class differentiation influences local residents\" perceptions, preferences, needs and use of community/neighbourhood parks in the City of Cape Town. The research objectives included mapping the social geography and park provision; determining profile information, general park-usage information, outdoor recreation options, service-delivery perceptions and levels of park satisfaction; and making suggestions to the City Parks Department. Data were collected from the Flowmap and geographic information systems (GIS) programmes, the 2007 Community Survey, C",
+      "full_text": "The aim of this study was to determine how class differentiation influences local residents\" perceptions, preferences, needs and use of community/neighbourhood parks in the City of Cape Town. The research objectives included mapping the social geography and park provision; determining profile information, general park-usage information, outdoor recreation options, service-delivery perceptions and levels of park satisfaction; and making suggestions to the City Parks Department. Data were collected from the Flowmap and geographic information systems (GIS) programmes, the 2007 Community Survey, Census 2001 and questionnaires that were distributed through schools. Two Flowmap and GIS proximity analyses were conducted. Questionnaire data were processed at the automatic scanner of the Centre for Teaching and Learning (CTL) at Stellenbosch University. Open-ended data were manually analysed in the Statistical Package for the Social Sciences (SPSS), Excel and Word. The research findings indicate that class differences have an effect on the respondents\" demographic profiles, park provision, park usage and contentment with parks. The high-and middle-income group respondents can reach more parks, mostly within 0-5 minutes. Park provision and park proximity are more problematic for the low-income group respondents. The low-income group children frequent parks the most and visit them the longest. Children and adults in all income groups mostly walk to parks. Parks are used for active and passive recreation during different life stages. The low-income group respondents are more satisfied with service delivery, while no income groups regard parks and recreation as a crucial service to improve. Parks are also not an important outdoor recreation option for any income group. The respondents\" fears and dissatisfaction related to parks were expressed through concerns regarding safety and maintenance and a lack of park facilities and vegetation, which influences their satisfaction with parks. Future research recommendations include a park analysis of more diverse demographic profiles, distributing questionnaires to various places with authority, integrating research on community/neighbourhood park usage and the open-space system, and researching the challenges, solutions and means to encourage interclass park usage in desegregated areas. Keywords and phrases: class differences in community/neighbourhood park usage; urban/city parks/play spaces/grounds; recreation facilities/areas; public and private parks/spaces; community perceptions/preferences/needs/expectations of parks/urban green spaces; demographic characteristics/geographic behaviour of park users; delivery/distribution/accessibility/proximity of local parks; public engagement/participation in public open spaces and parks; suggestions for better park usage.OPSOMMING Die doel van hierdie studie was om te bepaal hoe klasverskille plaaslike inwoners se persepsies, voorkeure en gebruik van en behoefte aan gemeenskaps-/woonbuurtparke in die Stad Kaapstad beïnvloed. Die navorsingsdoelwitte het die volgende ingesluit: kartering van die sosiale geografie en parkvoorsiening; \"n bepaling van profielinligting, algemene parkgebruikinligting, buitemuurse ontspanningsopsies, diensleweringspersepsies en vlakke van parkbevrediging; en om voorstelle aan die Departement Stadparke te maak. Data is van die Flowmap en geografiese inligtingstelsels (GIS) programme, die 2007 gemeenskapsopname, Sensus 2001 en vraelyste wat deur skole versprei is, versamel. Twee Flowmap-en GIS-nabyheidsanalises is gedoen. Vraelysdata is met die outomatiese skandeerder van die Sentrum vir Onderrig en Leer (SOL) by die Universiteit van Stellenbosch geprosesseer. Data van oopvrae is met die hand in die Statistiese Pakket vir die Sosiale Wetenskappe (SPSS), Excel en Word geanaliseer. Die navorsingsbevindings toon dat klasverskille \"n effek op die respondente se demografiese profiele, parkvoorsiening, parkgebruik en tevredenheid met par",
+      "url": "https://openalex.org/W2148362202",
+      "_adapter": "openalex",
+      "authors": [
+        "Lodene Willemse"
+      ],
+      "venue": "SUNScholar (Stellenbosch University)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "class differentiation",
+        "income groups",
+        "urban parks",
+        "park accessibility",
+        "park proximity",
+        "outdoor recreation",
+        "park satisfaction",
+        "service delivery",
+        "park safety",
+        "park maintenance",
+        "open space",
+        "Cape Town",
+        "proximity analysis",
+        "Urban Green Space and Health",
+        "Recreation, Leisure, Wilderness Management",
+        "Urban Arborization and Environmental Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "\"Race\" Conditioning Social Cohesion in the Post-Apartheid Cape Town Neighbourhood",
+      "snippet": "This study explores whether and how race effects and shapes social integration in the post-apartheid Cape Town neighbourhood. The underlying questions are whether and how the racial classifications inherited from apartheid are meaningful when residents negotiate, determine and arrange their changing neighbourhood and neighbours. The object of this study is Thornton, a lower middle-class neighbourhood where the economic class of residents is homogeneous. Instead, racial diversification has been substantial during the post-apartheid decades. Thus, this study examines how race is processed and ma",
+      "full_text": "This study explores whether and how race effects and shapes social integration in the post-apartheid Cape Town neighbourhood. The underlying questions are whether and how the racial classifications inherited from apartheid are meaningful when residents negotiate, determine and arrange their changing neighbourhood and neighbours. The object of this study is Thornton, a lower middle-class neighbourhood where the economic class of residents is homogeneous. Instead, racial diversification has been substantial during the post-apartheid decades. Thus, this study examines how race is processed and managed inside class. I built my research design on the concept of social cohesion which relates to the ideal of Rainbow Nation. Neighbourhood social cohesion presents Rainbow Nation on a small scale, a local and space-specific interpretation of the present stage of overcoming previous segregation structures. I analysed cohesion through two approaches, with the first considering collectivities and the second individuals. First, I ask how race is visible in neighbourhood social and spatial practices. This approach explores the forms of participation, community building and using public space. Second, I ask in which way residents of different race conceive their changing neighbours and neighbourhood. This approach explores residents´ attitudes towards people from another race group than their own. It also explores individual residents´ socializing patterns and interaction orientation. The underlying discipline is urban sociology; however, this study has drawn inspiration from several disciplines and research fields. Theoretically this study draws from socio-spatial integration research which examines whether physical residential proximity produces closer social interaction between people of diverse backgrounds. Methodologically this study follows ethnographic research methods and qualitative methodology. The main research material was gathered over a period of 11 months of fieldwork during 2016 and 2017 in Thornton, Cape Town. The analysis was based on interviews of the residents in Thornton, and observation of civic and religious communities and public places and spaces. The results of this study indicate that race is both significant and insignificant when explaining neighbourhood social cohesion. There is a complex relationship between post-apartheid reconciliation speech and lived mundane realities. The results of this study contribute to the discussion on the persistent nature of social classification and categorizing difference and can be drawn to wider than South African debates. In the South African context, this study adds to the discussion of the fairly new research field focusing on the new black African middle class. In addition, results of this study correlate with previous research on the patterns and success in dismantling apartheid´s spatial planning. Keywords: urban integration, South Africa, race, social cohesion, neighbourhood, middle class",
+      "url": "https://openalex.org/W2947076938",
+      "_adapter": "openalex",
+      "authors": [
+        "Raakel Inkeri"
+      ],
+      "venue": "Helda - University of Helsinki Institutional Repository",
+      "publication_date": "2019",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "race",
+        "social cohesion",
+        "post-apartheid South Africa",
+        "neighborhood integration",
+        "Rainbow Nation",
+        "socio-spatial integration",
+        "racial classification",
+        "middle class",
+        "residential segregation",
+        "public space",
+        "community building",
+        "social interaction",
+        "urban integration",
+        "Urban, Neighborhood, and Segregation Studies",
+        "South African History and Culture",
+        "Migration, Refugees, and Integration"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "We’re at a fork in the road: do we choose neighbourhoods to live, work and play in?",
+      "snippet": "We’re at a fork in the road: do we choose neighbourhoods to live, work and play in?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.tw65tnmmh",
+      "_adapter": "crossref",
+      "authors": [
+        "Halvard Dalheim"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.tw65tnmmh",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Walkable live/work neighbourhoods in big box greyfields",
+      "snippet": "The research focussed on how urban greyfields, especially abandoned big box retail, can be redeveloped into mixed-use walkable live/work neighbourhoods for an energy-efficient future. The history of shopping centre and big box retail and the mixed-use residential redevelopment of such sites using the new LEED Neighbourhood Development rating system were studied. Four principle concepts were found and used to guide the design projects. They were sustainable urbanism planning versus Modernist auto-dependency; mixed-use planning; walkable neighbourhood concepts; and live/work units. These help cr",
+      "full_text": "The research focussed on how urban greyfields, especially abandoned big box retail, can be redeveloped into mixed-use walkable live/work neighbourhoods for an energy-efficient future. The history of shopping centre and big box retail and the mixed-use residential redevelopment of such sites using the new LEED Neighbourhood Development rating system were studied. Four principle concepts were found and used to guide the design projects. They were sustainable urbanism planning versus Modernist auto-dependency; mixed-use planning; walkable neighbourhood concepts; and live/work units. These help create local employment in transit-based neighbourhoods having nearby services and amenities to reduce commuting and auto-dependency. The design project on a 25-acre Toronto greyfield includes Continuous Productive Urban Landscapes for food production and a trail system promoting walking, cycling and greater contact with nature. Greyfield sites used for sustainable communities help offset valuable farmland losses and offer useful urban intensification possibilities for a looming energy crisis.",
+      "url": "https://doi.org/10.32920/ryerson.14648289.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "David Keith Bryan Platt"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32920/ryerson.14648289.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Walkable live/work neighbourhoods in big box greyfields",
+      "snippet": "The research focussed on how urban greyfields, especially abandoned big box retail, can be redeveloped into mixed-use walkable live/work neighbourhoods for an energy-efficient future. The history of shopping centre and big box retail and the mixed-use residential redevelopment of such sites using the new LEED Neighbourhood Development rating system were studied. Four principle concepts were found and used to guide the design projects. They were sustainable urbanism planning versus Modernist auto-dependency; mixed-use planning; walkable neighbourhood concepts; and live/work units. These help cr",
+      "full_text": "The research focussed on how urban greyfields, especially abandoned big box retail, can be redeveloped into mixed-use walkable live/work neighbourhoods for an energy-efficient future. The history of shopping centre and big box retail and the mixed-use residential redevelopment of such sites using the new LEED Neighbourhood Development rating system were studied. Four principle concepts were found and used to guide the design projects. They were sustainable urbanism planning versus Modernist auto-dependency; mixed-use planning; walkable neighbourhood concepts; and live/work units. These help create local employment in transit-based neighbourhoods having nearby services and amenities to reduce commuting and auto-dependency. The design project on a 25-acre Toronto greyfield includes Continuous Productive Urban Landscapes for food production and a trail system promoting walking, cycling and greater contact with nature. Greyfield sites used for sustainable communities help offset valuable farmland losses and offer useful urban intensification possibilities for a looming energy crisis.",
+      "url": "https://doi.org/10.32920/ryerson.14648289",
+      "_adapter": "crossref",
+      "authors": [
+        "David Keith Bryan Platt"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32920/ryerson.14648289",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Choose everything",
+      "snippet": "Choose everything",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781399415231.0051",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Smart Thinking",
+      "publication_date": "2024",
+      "doi": "10.5040/9781399415231.0051",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Choose your future",
+      "snippet": "Choose your future",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781399415231.0050",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Smart Thinking",
+      "publication_date": "2024",
+      "doi": "10.5040/9781399415231.0050",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Beyond Live/Work",
+      "snippet": "Beyond Live/Work",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315738048",
+      "_adapter": "crossref",
+      "authors": [
+        "Frances Holliss"
+      ],
+      "venue": null,
+      "publication_date": "2015",
+      "doi": "10.4324/9781315738048",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "When make yourself at home doesn't work for tourist towns",
+      "snippet": "When make yourself at home doesn't work for tourist towns",
+      "full_text": null,
+      "url": "https://doi.org/10.54377/9d9d-146a",
+      "_adapter": "crossref",
+      "authors": [
+        "Frank Zou"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.54377/9d9d-146a",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sustainability",
+      "snippet": "Sustainability",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315738048-12",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Beyond Live/Work",
+      "publication_date": "2015",
+      "doi": "10.4324/9781315738048-12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impacts of Covid-19 mode shift on road traffic",
+      "snippet": "This work considers the sensitivity of commute travel times in US metro areas due to potential changes in commute patterns, for example caused by events such as pandemics. Permanent shifts away from transit and carpooling can add vehicles to congested road networks, increasing travel times. Growth in the number of workers who avoid commuting and work from home instead can offset travel time increases. To estimate these potential impacts, 6-9 years of American Community Survey commute data for 118 metropolitan statistical areas are investigated. For 74 of the metro areas, the average commute tr",
+      "full_text": "This work considers the sensitivity of commute travel times in US metro areas due to potential changes in commute patterns, for example caused by events such as pandemics. Permanent shifts away from transit and carpooling can add vehicles to congested road networks, increasing travel times. Growth in the number of workers who avoid commuting and work from home instead can offset travel time increases. To estimate these potential impacts, 6-9 years of American Community Survey commute data for 118 metropolitan statistical areas are investigated. For 74 of the metro areas, the average commute travel time is shown to be explainable using only the number of passenger vehicles used for commuting. A universal Bureau of Public Roads model characterizes the sensitivity of each metro area with respect to additional vehicles. The resulting models are then used to determine the change in average travel time for each metro area in scenarios when 25\\% or 50\\% of transit and carpool users switch to single occupancy vehicles. Under a 25\\% mode shift, areas such as San Francisco and New York that are already congested and have high transit ridership may experience round trip travel time increases of 12 minutes (New York) to 20 minutes (San Francisco), costing individual commuters \\$1065 and \\$1601 annually in lost time. The travel time increases and corresponding costs can be avoided with an increase in working from home. The main contribution of this work is to provide a model to quantify the potential increase in commute travel times under various behavior changes, that can aid policy making for more efficient commuting.",
+      "url": "https://arxiv.org/abs/2005.01610v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yue Hu",
+        "William Barbour",
+        "Kun Qian",
+        "Christian Claudel",
+        "Samitha Samaranayake",
+        "Daniel B. Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-05-04",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2005.01610v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SAILing CAVs: Speed-Adaptive Infrastructure-Linked Connected and Automated Vehicles",
+      "snippet": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I",
+      "full_text": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I-24 in Nashville, TN. The control vehicle follows the posted variable speed limits, resulting in as much as a 25% reduction in speed variability compared to a human-piloted vehicle in the same traffic stream.",
+      "url": "https://arxiv.org/abs/2310.06931v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Matthew Nice",
+        "Matthew Bunting",
+        "George Gunter",
+        "William Barbour",
+        "Jonathan Sprinkle",
+        "Dan Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.06931v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ChatHome: Development and Evaluation of a Domain-Specific Language Model for Home Renovation",
+      "snippet": "This paper presents the development and evaluation of ChatHome, a domain-specific language model (DSLM) designed for the intricate field of home renovation. Considering the proven competencies of large language models (LLMs) like GPT-4 and the escalating fascination with home renovation, this study endeavors to reconcile these aspects by generating a dedicated model that can yield high-fidelity, precise outputs relevant to the home renovation arena. ChatHome's novelty rests on its methodology, fusing domain-adaptive pretraining and instruction-tuning over an extensive dataset. This dataset inc",
+      "full_text": "This paper presents the development and evaluation of ChatHome, a domain-specific language model (DSLM) designed for the intricate field of home renovation. Considering the proven competencies of large language models (LLMs) like GPT-4 and the escalating fascination with home renovation, this study endeavors to reconcile these aspects by generating a dedicated model that can yield high-fidelity, precise outputs relevant to the home renovation arena. ChatHome's novelty rests on its methodology, fusing domain-adaptive pretraining and instruction-tuning over an extensive dataset. This dataset includes professional articles, standard documents, and web content pertinent to home renovation. This dual-pronged strategy is designed to ensure that our model can assimilate comprehensive domain knowledge and effectively address user inquiries. Via thorough experimentation on diverse datasets, both universal and domain-specific, including the freshly introduced \"EvalHome\" domain dataset, we substantiate that ChatHome not only amplifies domain-specific functionalities but also preserves its versatility.",
+      "url": "https://arxiv.org/abs/2307.15290v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Cheng Wen",
+        "Xianghui Sun",
+        "Shuaijiang Zhao",
+        "Xiaoquan Fang",
+        "Liangyu Chen",
+        "Wei Zou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-07-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2307.15290v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Live & Local Schema Change: Challenge Problems",
+      "snippet": "Schema change is an unsolved problem in both live programming and local-first software. We include in schema change any change to the expected shape of data, whether that is expressed explicitly in a database schema or type system, or whether those expectations are implicit in the behavior of the code. Schema changes during live programming can create a mismatch between the code and data in the running environment. Similarly, schema changes in local-first programming can create mismatches between data in different replicas, and between data in a replica and the code colocated with it. In all o",
+      "full_text": "Schema change is an unsolved problem in both live programming and local-first software. We include in schema change any change to the expected shape of data, whether that is expressed explicitly in a database schema or type system, or whether those expectations are implicit in the behavior of the code. Schema changes during live programming can create a mismatch between the code and data in the running environment. Similarly, schema changes in local-first programming can create mismatches between data in different replicas, and between data in a replica and the code colocated with it. In all of these situations the problem of schema change is to migrate or translate existing data in coordination with changes to the code. This paper contributes a set of concrete scenarios involving schema change that are offered as challenge problems to the live programming and local-first communities. We hope that these problems will spur progress by providing concrete objectives and a basis for comparing alternative solutions.",
+      "url": "https://arxiv.org/abs/2309.11406v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jonathan Edwards",
+        "Tomas Petricek",
+        "Tijs van der Storm"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.11406v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Scenario-Based Mobile Application for Robot-Assisted Smart Digital Homes",
+      "snippet": "Smart homes are becoming more popular, as every day a new home appliance can be digitally controlled. Smart Digital Homes are using a server to make interaction with all the possible devices in one place, on a computer or webpage. In this paper we designed and implemented a mobile application using Windows Mobile platform that can connect to the controlling server of a Smart Home and grants the access to the Smart Home devices and robots everywhere possible. UML diagrams are presented to illustrate the application design process. Robots are also considered as devices that are able to interact ",
+      "full_text": "Smart homes are becoming more popular, as every day a new home appliance can be digitally controlled. Smart Digital Homes are using a server to make interaction with all the possible devices in one place, on a computer or webpage. In this paper we designed and implemented a mobile application using Windows Mobile platform that can connect to the controlling server of a Smart Home and grants the access to the Smart Home devices and robots everywhere possible. UML diagrams are presented to illustrate the application design process. Robots are also considered as devices that are able to interact to other object and devices. Scenarios are defined as a set of sequential actions to help manage different tasks all in one place. The mobile application can connect to the server using GPRS mobile internet and Short Message System (SMS). Interactive home map is also designed for easier status-checking and interacting with the devices using the mobile phones.",
+      "url": "https://arxiv.org/abs/1009.5398v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ali Reza Manashty",
+        "Amir Rajabzadeh",
+        "Zahra Forootan Jahromi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-09-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1009.5398v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Liveness for Verification",
+      "snippet": "We explore the use of liveness for interactive program verification for a simple concurrent object language. Our experimental IDE integrates two (formally dual) kinds of continuous testing into the development environment: compatibility-checking, which verifies an object's use of other objects, and compliance-checking, which verifies an object's claim to refine the behaviour of another object. Source code errors highlighted by the IDE are not static type errors but the reflection back to the source of runtime errors that occur in some execution of the system. We demonstrate our approach, and d",
+      "full_text": "We explore the use of liveness for interactive program verification for a simple concurrent object language. Our experimental IDE integrates two (formally dual) kinds of continuous testing into the development environment: compatibility-checking, which verifies an object's use of other objects, and compliance-checking, which verifies an object's claim to refine the behaviour of another object. Source code errors highlighted by the IDE are not static type errors but the reflection back to the source of runtime errors that occur in some execution of the system. We demonstrate our approach, and discuss opportunities and challenges.",
+      "url": "https://arxiv.org/abs/1609.04233v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Roly Perera",
+        "Simon J. Gay"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-09-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1609.04233v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Older Adults' Task Preferences for Robot Assistance in the Home",
+      "snippet": "Artificial intelligence technologies that can assist with at-home tasks have the potential to help older adults age in place. Robot assistance in particular has been applied towards physical and cognitive support for older adults living independently at home. Surveys, questionnaires, and group interviews have been used to understand what tasks older adults want robots to assist them with. We build upon prior work exploring older adults' task preferences for robot assistance through field interviews situated within older adults' aging contexts. Our findings support results from prior work indic",
+      "full_text": "Artificial intelligence technologies that can assist with at-home tasks have the potential to help older adults age in place. Robot assistance in particular has been applied towards physical and cognitive support for older adults living independently at home. Surveys, questionnaires, and group interviews have been used to understand what tasks older adults want robots to assist them with. We build upon prior work exploring older adults' task preferences for robot assistance through field interviews situated within older adults' aging contexts. Our findings support results from prior work indicating older adults' preference for physical assistance over social and care-related support from robots and indicating their preference for control when adopting robot assistance, while highlighting the variety of individual constraints, boundaries, and needs that may influence their preferences.",
+      "url": "https://arxiv.org/abs/2302.12686v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Gopika Ajaykumar",
+        "Chien-Ming Huang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-02-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2302.12686v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:20:10+0100"
+  "routes_added_at": "2026-12-07T15:20:10+0100",
+  "topic": {
+    "query": "work home shift changing neighbourhoods towns choose live",
+    "keyword_query": "work home shift changing neighbourhoods towns choose live",
+    "subject": [
+      "neighbourhoods",
+      "towns"
+    ],
+    "facet": [
+      "work",
+      "home",
+      "shift",
+      "changing",
+      "choose",
+      "live"
+    ],
+    "captured_at": "2026-12-08T06:42:20Z"
+  }
 }

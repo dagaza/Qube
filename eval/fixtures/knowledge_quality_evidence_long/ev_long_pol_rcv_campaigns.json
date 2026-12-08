@@ -29,6 +29,11 @@
       "openalex": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
       "crossref": "Effects of ranked-choice voting on campaign negativity and moderate candidates",
       "arxiv": "Effects of ranked-choice voting on campaign negativity and moderate candidates"
+    },
+    "topic": {
+      "openalex": "switching RCV city elections campaigns negative help moderate candidates win",
+      "crossref": "switching RCV city elections campaigns negative help moderate candidates win",
+      "arxiv": "switching RCV city elections campaigns negative help moderate candidates win"
     }
   },
   "routes": {
@@ -63,6 +68,22 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -75,6 +96,11 @@
       "openalex": 718.6,
       "crossref": 5310.0,
       "arxiv": 770.7
+    },
+    "topic": {
+      "openalex": 761.5,
+      "crossref": 5185.4,
+      "arxiv": 699.2
     }
   },
   "gold_route_discipline": "political_science",
@@ -112,6 +138,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -158,6 +189,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -199,6 +235,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 2
         }
@@ -249,6 +290,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -294,6 +340,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -331,6 +382,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -365,6 +421,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 6
         }
@@ -620,6 +681,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -644,6 +710,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -668,6 +739,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2
         }
@@ -696,6 +772,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -718,6 +799,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 4
         }
@@ -744,6 +830,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -768,6 +859,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -790,6 +886,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 7
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 7
         }
@@ -819,6 +920,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -885,6 +991,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -914,6 +1025,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -970,6 +1086,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -998,6 +1119,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1030,6 +1156,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1483,7 +1614,137 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "The Entrenchment of Democracy: The Comparative Constitutional Design of Elections, Parties and Voting",
+      "snippet": "This volume of essays brings together a group of leading political scientists, legal scholars, and political theorists to describe and analyze the body of constitutional law and practice within and upon democratic institutions, in particular examining how constitutional law shapes electoral democracy. Constitutional law and practice on this question are complex and varied. This volume therefore takes a thematic and regional approach: it selects a range of key theoretical questions related to democratic constitutional design and offers a series of chapters featuring a diverse range of voices, a",
+      "full_text": "This volume of essays brings together a group of leading political scientists, legal scholars, and political theorists to describe and analyze the body of constitutional law and practice within and upon democratic institutions, in particular examining how constitutional law shapes electoral democracy. Constitutional law and practice on this question are complex and varied. This volume therefore takes a thematic and regional approach: it selects a range of key theoretical questions related to democratic constitutional design and offers a series of chapters featuring a diverse range of voices, as well as a blend of theory, qualitative studies, and quantitative methods. Readers will gain a multifaceted understanding of a phenomenon of growing importance. The volume will also be useful to students of comparative constitutionalism, who will gain a rich array of empirical evidence to stimulate further work. This title is also available as Open Access on Cambridge Core.",
+      "url": "https://openalex.org/W4405409706",
+      "_adapter": "openalex",
+      "authors": [
+        "Tom Ginsburg",
+        "Aziz Z. Huq",
+        "Tarunabh Khaitan",
+        "Samuel Issacharoff",
+        "Richard H. Pildes",
+        "Rosalind Dixon",
+        "David Landau",
+        "Mila Versteeg",
+        "Adem Kassie Abebe",
+        "Tom Gerald Daly",
+        "Brian Christopher Jones",
+        "Yasmin Dawood",
+        "Stephen Gardbaum",
+        "Elizabeth H. Reese",
+        "Silvia Şuteu",
+        "Yvonne Tew"
+      ],
+      "venue": "Cambridge University Press eBooks",
+      "publication_date": "2024",
+      "doi": "10.1017/9781009447713",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "electoral democracy",
+        "constitutional design",
+        "elections",
+        "political parties",
+        "voting",
+        "comparative constitutionalism",
+        "democratic institutions",
+        "electoral systems",
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Law and Political Science"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Statistical detection of systematic election irregularities",
+      "snippet": "Democratic societies are built around the principle of free and fair elections, that each citizen's vote should count equal. National elections can be regarded as large-scale social experiments, where people are grouped into usually large numbers of electoral districts and vote according to their preferences. The large number of samples implies certain statistical consequences for the polling results which can be used to identify election irregularities. Using a suitable data collapse, we find that vote distributions of elections with alleged fraud show a kurtosis of hundred times more than no",
+      "full_text": "Democratic societies are built around the principle of free and fair elections, that each citizen's vote should count equal. National elections can be regarded as large-scale social experiments, where people are grouped into usually large numbers of electoral districts and vote according to their preferences. The large number of samples implies certain statistical consequences for the polling results which can be used to identify election irregularities. Using a suitable data collapse, we find that vote distributions of elections with alleged fraud show a kurtosis of hundred times more than normal elections on certain levels of data aggregation. As an example we show that reported irregularities in recent Russian elections are indeed well explained by systematic ballot stuffing and develop a parametric model quantifying to which extent fraudulent mechanisms are present. We show that if specific statistical properties are present in an election, the results do not represent the will of the people. We formulate a parametric test detecting these statistical properties in election results. Remarkably, this technique produces similar outcomes irrespective of the data resolution and thus allows for cross-country comparisons.",
+      "url": "https://arxiv.org/abs/1201.3087v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Peter Klimek",
+        "Yuri Yegorov",
+        "Rudolf Hanel",
+        "Stefan Thurner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-01-15",
+      "doi": "10.1073/pnas.1210722109",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1201.3087v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Indonesian's presidential social media campaigns",
+      "snippet": "Social media has been used for political campaigns of presidential candidates in a number of democratic countries, including Indonesia.The candidates for president and vice president have been following the latest trends in the virtual world by using social media such as: 1) Facebook, and 2) Twitter.The author's continuing research with a focus on the popularity of candidates for president and vice president of the Indonesian presidential election in July 9, 2014.The authors found that Facebook remains a social media most widely used in Indonesia for presidential campaigns. Prabowo secured the",
+      "full_text": "Social media has been used for political campaigns of presidential candidates in a number of democratic countries, including Indonesia.The candidates for president and vice president have been following the latest trends in the virtual world by using social media such as: 1) Facebook, and 2) Twitter.The author's continuing research with a focus on the popularity of candidates for president and vice president of the Indonesian presidential election in July 9, 2014.The authors found that Facebook remains a social media most widely used in Indonesia for presidential campaigns. Prabowo secured the most number of fans on Facebook. While Joko Widodo secured the most number of followers on Twitter.Facebook users is dominated by the user in the age range 18-24 years, and most cities are using Facebook is Jakarta.",
+      "url": "https://arxiv.org/abs/1409.8372v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Leon Andretti Abdillah"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-09-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1409.8372v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:19:30+0100"
+  "routes_added_at": "2026-12-07T15:19:30+0100",
+  "topic": {
+    "query": "switching RCV city elections campaigns negative help moderate candidates win",
+    "keyword_query": "switching RCV city elections campaigns negative help moderate candidates win",
+    "subject": [
+      "switching",
+      "RCV",
+      "city",
+      "elections",
+      "campaigns",
+      "help",
+      "moderate",
+      "candidates",
+      "win"
+    ],
+    "facet": [
+      "negative"
+    ],
+    "captured_at": "2026-12-08T06:42:06Z"
+  }
 }
