@@ -32,6 +32,12 @@
       "ietf_rfc": "Fatigue performance of additively manufactured metal parts and effective post-processing",
       "crossref": "Fatigue performance of additively manufactured metal parts and effective post-processing",
       "arxiv": "Fatigue performance of additively manufactured metal parts and effective post-processing"
+    },
+    "topic": {
+      "openalex": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
+      "crossref": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
+      "arxiv": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
+      "ietf_rfc": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap"
     }
   },
   "routes": {
@@ -72,6 +78,25 @@
         "arxiv",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -86,6 +111,12 @@
       "crossref": 12307.9,
       "arxiv": 901.7,
       "ietf_rfc": 409.8
+    },
+    "topic": {
+      "openalex": 829.6,
+      "crossref": 1810.8,
+      "arxiv": 1107.1,
+      "ietf_rfc": 605.0
     }
   },
   "adapters_skipped_no_key": {
@@ -94,6 +125,10 @@
       "epo_espacenet"
     ],
     "standalone": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "topic": [
       "ieee_xplore",
       "epo_espacenet"
     ]
@@ -144,6 +179,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -195,6 +235,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -232,6 +277,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 2
         }
@@ -285,6 +335,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -327,6 +382,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -919,6 +979,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -967,6 +1032,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1080,6 +1150,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -1109,6 +1184,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1147,6 +1227,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1186,6 +1271,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1221,6 +1311,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1257,6 +1352,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 6
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 6
         }
@@ -1765,7 +1865,351 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Revolutionising orthopaedic implants—a comprehensive review on metal 3D printing with materials, design strategies, manufacturing technologies, and post-process machining advancements",
+      "snippet": "This paper conceptualises an understanding of advanced manufacturing methods to develop 3D-printed metallic orthopaedic implants, including a brief discussion on post-process machining. The significance of Metallic Additive Manufacturing (MAM) and its practicality for industrial applications is discussed through a juxtaposition with conventional casting and machining approach. Different alloys and suitable MAM techniques are thoroughly reviewed to determine optimum operating conditions. Although MAM can produce near-net shape parts, post-processing is an unavoidable requirement to improve surf",
+      "full_text": "This paper conceptualises an understanding of advanced manufacturing methods to develop 3D-printed metallic orthopaedic implants, including a brief discussion on post-process machining. The significance of Metallic Additive Manufacturing (MAM) and its practicality for industrial applications is discussed through a juxtaposition with conventional casting and machining approach. Different alloys and suitable MAM techniques are thoroughly reviewed to determine optimum operating conditions. Although MAM can produce near-net shape parts, post-processing is an unavoidable requirement to improve surface quality and dimensional accuracy. A comparative study is presented, highlighting the importance of machining for post-processing in terms of cost savings and performance. Different materials are evaluated aiming to overcome problems associated with existing orthopaedic implants. The consequence of bone-implant mechanical mismatch leading to stress shielding and inadequate corrosion properties obstructing biodegradability are explored in detail. The effect of additive manufacturing parameters on mechanical, corrosion, and surface properties including biocompatibility is analysed. Evidence of MAM’s advantages over conventional manufacturing approaches, such as the use of functionally graded lattices and patient-specific customised designs, is also presented. Finally, for future studies, a two-way approach is conceptualised with material selection and manufacturing process control in progressions of implant development using MAM. Graphical Abstract",
+      "url": "https://openalex.org/W4401436135",
+      "_adapter": "openalex",
+      "authors": [
+        "Mustafiz Shaikh",
+        "Fadi Kahwash",
+        "Zhilun Lu",
+        "Mohammad A. Alkhreisat",
+        "Ashfaq Mohammad",
+        "Islam Shyha"
+      ],
+      "venue": "The International Journal of Advanced Manufacturing Technology",
+      "publication_date": "2024",
+      "doi": "10.1007/s00170-024-14218-y",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "orthopedic implants",
+        "metal additive manufacturing",
+        "alloys",
+        "stress shielding",
+        "corrosion resistance",
+        "biodegradability",
+        "biocompatibility",
+        "patient-specific implants",
+        "additive manufacturing process parameters",
+        "near-net-shape parts",
+        "Additive Manufacturing Materials and Processes",
+        "Cellular and Composite Structures",
+        "Orthopaedic implants and arthroplasty"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "3D printing for soft robotics – a review",
+      "snippet": "Soft robots have received an increasing attention due to their advantages of high flexibility and safety for human operators but the fabrication is a challenge. Recently, 3D printing has been used as a key technology to fabricate soft robots because of high quality and printing multiple materials at the same time. Functional soft materials are particularly well suited for soft robotics due to a wide range of stimulants and sensitive demonstration of large deformations, high motion complexities and varied multi-functionalities. This review comprises a detailed survey of 3D printing in soft robo",
+      "full_text": "Soft robots have received an increasing attention due to their advantages of high flexibility and safety for human operators but the fabrication is a challenge. Recently, 3D printing has been used as a key technology to fabricate soft robots because of high quality and printing multiple materials at the same time. Functional soft materials are particularly well suited for soft robotics due to a wide range of stimulants and sensitive demonstration of large deformations, high motion complexities and varied multi-functionalities. This review comprises a detailed survey of 3D printing in soft robotics. The development of key 3D printing technologies and new materials along with composites for soft robotic applications is investigated. A brief summary of 3D-printed soft devices suitable for medical to industrial applications is also included. The growing research on both 3D printing and soft robotics needs a summary of the major reported studies and the authors believe that this review article serves the purpose.",
+      "url": "https://openalex.org/W2792758432",
+      "_adapter": "openalex",
+      "authors": [
+        "Jahan Zeb Gul",
+        "Memoon Sajid",
+        "Muhammad Muqeet Rehman",
+        "Ghayas Uddin Siddiqui",
+        "Imran Shah",
+        "Kyung Hwan Kim",
+        "Jae-Wook Lee",
+        "Kyung Hyun Choi"
+      ],
+      "venue": "Science and Technology of Advanced Materials",
+      "publication_date": "2018",
+      "doi": "10.1080/14686996.2018.1431862",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "soft robotics",
+        "3D printing",
+        "multi-material printing",
+        "soft composites",
+        "stimuli-responsive materials",
+        "large deformation",
+        "Soft Robotics and Applications",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Advanced Materials and Mechanics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of 3D and 4D printing of natural fibre biocomposites",
+      "snippet": "To date, the literature has focused on synthetic fibre-reinforced composites, but it has not adequately addressed the unique properties that differentiate natural from synthetic fibres, such as their natural variation in microstructure and composition across species. This review paper proposes a critical overview of the current state of 3D printing of natural fibre-reinforced composites or biocomposites for mechanical purposes, as well as an overview of their role in 4D printing for stimuli-responsive applications. The paper is structured as follows: after the first part recalling the specific",
+      "full_text": "To date, the literature has focused on synthetic fibre-reinforced composites, but it has not adequately addressed the unique properties that differentiate natural from synthetic fibres, such as their natural variation in microstructure and composition across species. This review paper proposes a critical overview of the current state of 3D printing of natural fibre-reinforced composites or biocomposites for mechanical purposes, as well as an overview of their role in 4D printing for stimuli-responsive applications. The paper is structured as follows: after the first part recalling the specificities of natural fibres and their associated composites, the two main sections are each divided into two parts presenting an analysis of the available data to provide fundamental understandings and a discussion and outlook for the future. Natural discontinuous fibre-reinforced polymers exhibit moderate mechanical properties compared to composites manufactured by conventional processes due to specific factors of the 3D printing process, such as high porosity, low fibre content, and a very low fibre-aspect ratio (L/d). Hygromorph BioComposites (HBC) are categorized into a new class of smart materials that could be used for 4D printing of shape-changing mechanisms. Fibre content, fibre orientation control, and fibre continuity are outlined in relation to known challenges in actuation performance.",
+      "url": "https://openalex.org/W3037712079",
+      "_adapter": "openalex",
+      "authors": [
+        "Antoine Le Duigou",
+        "David Correa",
+        "Masahito Ueda",
+        "Ryosuke Matsuzaki",
+        "Mickaël Castro"
+      ],
+      "venue": "Materials & Design",
+      "publication_date": "2020",
+      "doi": "10.1016/j.matdes.2020.108911",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "3D printing",
+        "4D printing",
+        "stimuli-responsive materials",
+        "shape-changing mechanisms",
+        "fiber aspect ratio",
+        "porosity",
+        "mechanical properties",
+        "actuation performance",
+        "Natural Fiber Reinforced Composites",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "Dyeing and Modifying Textile Fibers"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fatigue properties of Scalmalloy® processed by laser powder bed fusion in as-built, chemically and conventionally machined surface condition",
+      "snippet": "Fatigue properties of Scalmalloy® processed by laser powder bed fusion in as-built, chemically and conventionally machined surface condition",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jmatprotec.2022.117811",
+      "_adapter": "crossref",
+      "authors": [
+        "Maximilian Raab",
+        "Markus Bambach"
+      ],
+      "venue": "Journal of Materials Processing Technology",
+      "publication_date": "2023",
+      "doi": "10.1016/j.jmatprotec.2022.117811",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Laser Shock Processing Increases the Fatigue Life of Metal Parts",
+      "snippet": "Laser Shock Processing Increases the Fatigue Life of Metal Parts",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/08871949.1991.11752452",
+      "_adapter": "crossref",
+      "authors": [
+        "Allan Clauer",
+        "John Koucky"
+      ],
+      "venue": "Materials and Processing Report",
+      "publication_date": "1991",
+      "doi": "10.1080/08871949.1991.11752452",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Fatigue Responses of 3d-Printed Pla Parts with Varying Raster Angles and Printing Speeds",
+      "snippet": "The Fatigue Responses of 3d-Printed Pla Parts with Varying Raster Angles and Printing Speeds",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4754115",
+      "_adapter": "crossref",
+      "authors": [
+        "Murat Horasan",
+        "Ismail Sarac"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4754115",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sheet Metal Parts—II",
+      "snippet": "Sheet Metal Parts—II",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315382500-19",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Introduction to SOLIDWORKS",
+      "publication_date": "2017",
+      "doi": "10.1201/9781315382500-19",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sheet Metal Parts—I",
+      "snippet": "Sheet Metal Parts—I",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781315382500-18",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Introduction to SOLIDWORKS",
+      "publication_date": "2017",
+      "doi": "10.1201/9781315382500-18",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microstructure-based fatigue life model of metallic alloys with bilinear Coffin-Manson behavior",
+      "snippet": "A microstructure-based model is presented to predict the fatigue life of polycrystalline metallic alloys which present a bilinear Coffin-Manson relationship. The model is based in the determination of the maximum value of a fatigue indicator parameter obtained from the plastic energy dissipated by cycle in the microstructure. The fatigue indicator parameter was obtained by means of the computational homogenization of a representative volume element of the microstructure using a crystal-plasticity finite element model. The microstructure-based model was applied to predict the low cyclic fatigue",
+      "full_text": "A microstructure-based model is presented to predict the fatigue life of polycrystalline metallic alloys which present a bilinear Coffin-Manson relationship. The model is based in the determination of the maximum value of a fatigue indicator parameter obtained from the plastic energy dissipated by cycle in the microstructure. The fatigue indicator parameter was obtained by means of the computational homogenization of a representative volume element of the microstructure using a crystal-plasticity finite element model. The microstructure-based model was applied to predict the low cyclic fatigue behavior of IN718 at 400$^\\circ$C which exhibits a bilinear Coffin-Manson relationship under the assumption that this behavior is triggered by a transition from highly localized plasticity at low cyclic strain amplitudes to more homogeneous deformation at high cyclic strain amplitudes. The model predictions were in very good agreement with the experimental results for a wide range of cyclic strain amplitudes and two strain ratios ($R_ε$ = 0 and -1) and corroborated the initial hypothesis. Moreover, they provided a micromechanical explanation for the influence of the strain ratio on the fatigue life at low cyclic strain amplitudes.",
+      "url": "https://arxiv.org/abs/1707.06605v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "A. Cruzado",
+        "S. Lucarini",
+        "J. LLorca",
+        "J. Segurado"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-07-20",
+      "doi": "10.1016/j.ijfatigue.2017.10.014",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1707.06605v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predictive Modeling and Uncertainty Quantification of Fatigue Life in Metal Alloys using Machine Learning",
+      "snippet": "Recent advancements in machine learning-based methods have demonstrated great potential for improved property prediction in material science. However, reliable estimation of the confidence intervals for the predicted values remains a challenge, due to the inherent complexities in material modeling. This study introduces a novel approach for uncertainty quantification in fatigue life prediction of metal materials based on integrating knowledge from physics-based fatigue life models and machine learning models. The proposed approach employs physics-based input features estimated using the Basqui",
+      "full_text": "Recent advancements in machine learning-based methods have demonstrated great potential for improved property prediction in material science. However, reliable estimation of the confidence intervals for the predicted values remains a challenge, due to the inherent complexities in material modeling. This study introduces a novel approach for uncertainty quantification in fatigue life prediction of metal materials based on integrating knowledge from physics-based fatigue life models and machine learning models. The proposed approach employs physics-based input features estimated using the Basquin fatigue model to augment the experimentally collected data of fatigue life. Furthermore, a physics-informed loss function that enforces boundary constraints for the estimated fatigue life of considered materials is introduced for the neural network models. Experimental validation on datasets comprising collected data from fatigue life tests for Titanium alloys and Carbon steel alloys demonstrates the effectiveness of the proposed approach. The synergy between physics-based models and data-driven models enhances the consistency in predicted values and improves uncertainty interval estimates.",
+      "url": "https://arxiv.org/abs/2501.15057v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jiang Chang",
+        "Deekshith Basvoju",
+        "Aleksandar Vakanski",
+        "Indrajit Charit",
+        "Min Xian"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-01-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2501.15057v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:16:29+0100"
+  "routes_added_at": "2026-12-07T15:16:29+0100",
+  "topic": {
+    "query": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
+    "keyword_query": "metal parts 3D printing fatigue life compare conventionally machined post-processing close gap",
+    "subject": [
+      "3D",
+      "printing",
+      "fatigue",
+      "life",
+      "compare",
+      "conventionally",
+      "machined",
+      "post-processing",
+      "gap"
+    ],
+    "facet": [
+      "metal",
+      "parts",
+      "close"
+    ],
+    "captured_at": "2026-12-08T06:41:02Z"
+  }
 }

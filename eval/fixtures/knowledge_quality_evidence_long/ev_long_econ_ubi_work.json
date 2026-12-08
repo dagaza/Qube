@@ -38,6 +38,14 @@
       "oecd": "Labour supply effects of universal basic income experiments",
       "crossref": "Labour supply effects of universal basic income experiments",
       "arxiv": "Labour supply effects of universal basic income experiments"
+    },
+    "topic": {
+      "openalex": "UBI experiments work unconditional monthly cash",
+      "crossref": "UBI experiments work unconditional monthly cash",
+      "arxiv": "UBI experiments work unconditional monthly cash",
+      "repec": "UBI experiments work unconditional monthly cash",
+      "world_bank": "UBI experiments work unconditional monthly cash",
+      "oecd": "UBI experiments work unconditional monthly cash"
     }
   },
   "routes": {
@@ -76,6 +84,24 @@
         "oecd",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -94,6 +120,14 @@
       "repec": 204.5,
       "world_bank": 108.1,
       "oecd": 98.2
+    },
+    "topic": {
+      "openalex": 649.3,
+      "crossref": 2095.2,
+      "arxiv": 575.6,
+      "repec": 170.9,
+      "world_bank": 94.1,
+      "oecd": 106.8
     }
   },
   "gold_route_discipline": "economics",
@@ -141,6 +175,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -655,6 +694,12 @@
           "adapter": "oecd",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -680,6 +725,12 @@
           "adapter": "oecd",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -704,6 +755,12 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3,
           "route_added": true
         }
       ],
@@ -1924,6 +1981,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1950,6 +2012,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -1979,6 +2046,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2007,6 +2079,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2042,6 +2119,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -2426,7 +2508,920 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Unconditional Endowment and Acceptance of Taxes: A Lab-in-the-Field Experiment on UBI with Unemployed",
+      "snippet": "A universal basic income (UBI) would be a guaranteed income floor for both the employed and the unemployed, from which economic theory predicts a gain in bargaining power and a disincentive to work. For high earners, the increase in taxes necessary to fund this program would decrease their motivation to earn. To assess these aspects, we conducted a lab-in-the-field experiment at a State Employment Service office in Spain. The unemployed participants received either an initial unconditional endowment, framed under the logic of the solidarity condition of UBI (UBI treatment) – to examine the tax",
+      "full_text": "A universal basic income (UBI) would be a guaranteed income floor for both the employed and the unemployed, from which economic theory predicts a gain in bargaining power and a disincentive to work. For high earners, the increase in taxes necessary to fund this program would decrease their motivation to earn. To assess these aspects, we conducted a lab-in-the-field experiment at a State Employment Service office in Spain. The unemployed participants received either an initial unconditional endowment, framed under the logic of the solidarity condition of UBI (UBI treatment) – to examine the taxes’ effect – or as a participation fee (FEE) or no initial endowment (NONUBI). Subsequently, they faced one default randomized task from a set of four paid real-effort tasks. To study bargaining power, they could change the task up to three times and/or skip all tasks and conclude the experiment. In the FEE treatment, they yielded the highest earnings. While we did not find a statistically significant difference in earnings between the FEE and the NON-UBI treatments, the UBI differed from the NON-UBI and FEE. A likely reason could be a crowding-out of motivation by the pressure to reciprocate without believing in other participants’ deservingness of the UBI. In addition, the results reveal that females change tasks more frequently than males.",
+      "url": "https://openalex.org/W4399164464",
+      "_adapter": "openalex",
+      "authors": [
+        "Blanca Tena Estrada",
+        "Nhat Luong"
+      ],
+      "venue": "Basic Income Studies",
+      "publication_date": "2024",
+      "doi": "10.1515/bis-2023-0003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "universal basic income",
+        "taxation",
+        "unemployment",
+        "bargaining power",
+        "work disincentives",
+        "participation fees",
+        "reciprocity",
+        "crowding out",
+        "gender differences",
+        "effort task",
+        "deservingness",
+        "state employment service",
+        "Experimental Behavioral Economics Studies",
+        "Social Policy and Reform Studies",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "How to Set Up, Manage, and Study a UBI+ Experiment The Case of the ‘WorkFREE’ Project in Hyderabad, India",
+      "snippet": "WorkFREE is a collaborative research project led by the University of Bath, UK in partnership with the Montfort Social Institute (MSI) and the India Network for Basic Income (INBI). It is funded by the European Research Council (ERC). The project brings together civil society institutions, academics, and activists from India and the UK to pilot and study a unique intervention that we call ‘UBI+’ in four slum communities (‘bastis’) in Hyderabad, India. The pilot combines universal basic income (UBI) and needs-focused, participatory community organising to support people to increase their power ",
+      "full_text": "WorkFREE is a collaborative research project led by the University of Bath, UK in partnership with the Montfort Social Institute (MSI) and the India Network for Basic Income (INBI). It is funded by the European Research Council (ERC). The project brings together civil society institutions, academics, and activists from India and the UK to pilot and study a unique intervention that we call ‘UBI+’ in four slum communities (‘bastis’) in Hyderabad, India. The pilot combines universal basic income (UBI) and needs-focused, participatory community organising to support people to increase their power to meet their needs. All residents in the said bastis, (approximately 1250 people across 350 households) receive monthly unconditional cash transfers for 18 months. In addition, the community organising support wraps around the cash over a period of 24 months. The project studies the impact on peoples’ lives – including their relationships, their work, and their wellbeing – and seeks to assess the prospects of UBI+ as a future social policy. WorkFREE is the first major UBI experiment to take place in urban India, and one of the first in the world to work with entire communities as opposed to selected individuals within those communities. Full project information can be found on the project’s website here. The rest of this ‘Process Document’ will outline the complex, challenging, nitty-gritty practicalities involved in project design, implementation, and management, with a view to supporting future would-be piloters embarking on similar journeys. We structure the report around three broad temporal phases.",
+      "url": "https://openalex.org/W7115353359",
+      "_adapter": "openalex",
+      "authors": [
+        "Vibhor Mathur",
+        "Neil Howard",
+        "Joel Lazarus",
+        "Bhan, Tanushree",
+        "Ardhapure, Sumiran",
+        "Devsharma, Bijita"
+      ],
+      "venue": "Pure (University of Bath)",
+      "publication_date": "2023",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "universal basic income",
+        "cash transfers",
+        "community organizing",
+        "slum communities",
+        "Basti",
+        "urban poverty",
+        "well-being",
+        "Poverty, Education, and Child Welfare",
+        "Social Policy and Reform Studies",
+        "Innovation and Socioeconomic Development"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "No Strings Attached: The Behavioral Effects of U.S. Unconditional Cash Transfer Programs",
+      "snippet": "The universal basic income has become a widely discussed measure in policy circles around the world. In this review, we cover the evidence relevant to its potential impact in the US, and in developed countries more generally. Many studies find no statistically significant effect of an unconditional cash transfer on the probability of working. In the studies that do find an effect on labor supply, the effect is small: a 10% income increase induced by an unconditional cash transfer decreases labor supply by about 1%. The evidence shows that an unconditional cash transfer can improve health and e",
+      "full_text": "The universal basic income has become a widely discussed measure in policy circles around the world. In this review, we cover the evidence relevant to its potential impact in the US, and in developed countries more generally. Many studies find no statistically significant effect of an unconditional cash transfer on the probability of working. In the studies that do find an effect on labor supply, the effect is small: a 10% income increase induced by an unconditional cash transfer decreases labor supply by about 1%. The evidence shows that an unconditional cash transfer can improve health and educational outcomes, and decrease criminality and drug & alcohol use, especially among the most disadvantaged youths.",
+      "url": "https://openalex.org/W2788557597",
+      "_adapter": "openalex",
+      "authors": [
+        "Ioana Marinescu"
+      ],
+      "venue": "National Bureau of Economic Research",
+      "publication_date": "2018",
+      "doi": "10.3386/w24337",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "unconditional cash transfers",
+        "universal basic income",
+        "labor supply",
+        "employment effects",
+        "health outcomes",
+        "educational outcomes",
+        "crime",
+        "alcohol and drug use",
+        "youth",
+        "poverty policy",
+        "behavioral effects",
+        "Poverty, Education, and Child Welfare",
+        "Gender, Labor, and Family Dynamics",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unconditional Cash Transfers as a Solution to Poverty Traps",
+      "snippet": "This literature review examines the self-enforcing mechanisms of a poverty trap such as financial and mental constraints which make people unable to climb out of poverty on their own. The research question is whether unconditional cash transfers (UCT) could be a solution to poverty traps since they can offer an ease on the capital constraint. My hypothesis is that UCTs can help the extreme poor to exceed a certain threshold level of capital above which people would escape the poverty trap. The theoretical part of the thesis is based on an economic model of a poverty trap and some literature on",
+      "full_text": "This literature review examines the self-enforcing mechanisms of a poverty trap such as financial and mental constraints which make people unable to climb out of poverty on their own. The research question is whether unconditional cash transfers (UCT) could be a solution to poverty traps since they can offer an ease on the capital constraint. My hypothesis is that UCTs can help the extreme poor to exceed a certain threshold level of capital above which people would escape the poverty trap. The theoretical part of the thesis is based on an economic model of a poverty trap and some literature on psychological effects of scarcity. Then, I compare them with some empirical evidence that consists of recent research papers which examine UCT programs in randomized controlled trials. I show that UCTs have a significant positive effect on both psychological well-being and standards of living. Also, the labor supply of the recipients is not significantly affected or the effect is small but positive. The short-term effects of UCTs are found to be positive and significant in many aspects that affect people’s income-generating activities. However, the long-term effects of UCTs are still to be examined, and the optimal design for such cash transfer programs should also be evaluated more in future studies.",
+      "url": "https://openalex.org/W3206578521",
+      "_adapter": "openalex",
+      "authors": [
+        "Matias Kokoi"
+      ],
+      "venue": "Aaltodoc (Aalto University)",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "unconditional cash transfers",
+        "poverty trap",
+        "capital constraints",
+        "extreme poverty",
+        "labor supply",
+        "psychological well-being",
+        "living standards",
+        "income-generating activities",
+        "Poverty, Education, and Child Welfare",
+        "Income, Poverty, and Inequality",
+        "Microfinance and Financial Inclusion"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring the experiences and dynamics of an unconditional cash transfer for low-income mothers: A mixed-methods study",
+      "snippet": "Little is understood about how an unconditional cash transfer might operate and affect behavior among low-income parents of infants in the United States. We investigate these questions using data from a random-assignment pilot study (N = 30) in which unconditional cash transfers were distributed monthly on debit cards to two groups of low-income parents in New York City during the first 12 months of their newborns’ lives. Mothers were randomized to receive either $100 per month or $20 per month. Mothers distinguished spending the cash transfer on essentials vs. extras, such as going out to din",
+      "full_text": "Little is understood about how an unconditional cash transfer might operate and affect behavior among low-income parents of infants in the United States. We investigate these questions using data from a random-assignment pilot study (N = 30) in which unconditional cash transfers were distributed monthly on debit cards to two groups of low-income parents in New York City during the first 12 months of their newborns’ lives. Mothers were randomized to receive either $100 per month or $20 per month. Mothers distinguished spending the cash transfer on essentials vs. extras, such as going out to dinner with family. The monthly cash transfer “tided them over,” even at the lower amount of $20, especially when income from other sources ran short at the end of the month. Some mothers reported saving money for unexpected expenses.",
+      "url": "https://openalex.org/W3003049408",
+      "_adapter": "openalex",
+      "authors": [
+        "Natalia M. Rojas",
+        "Hirokazu Yoshikawa",
+        "Lisa A. Gennetian",
+        "Mayra Lemus Rangel",
+        "Samantha A. Melvin",
+        "Kimberly G. Noble",
+        "Greg J. Duncan",
+        "Katherine Magunson"
+      ],
+      "venue": "Journal of Children and Poverty",
+      "publication_date": "2020",
+      "doi": "10.1080/10796126.2019.1704161",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unconditional cash transfers",
+        "low-income mothers",
+        "infant care",
+        "household expenditure",
+        "parental behavior",
+        "New York City",
+        "Poverty, Education, and Child Welfare",
+        "Gender, Labor, and Family Dynamics",
+        "Social Policies and Family"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Deservingness in Welfare Programs: Connecting Unconditional Cash Transfers and Homelessness",
+      "snippet": "To combat conditions of poverty, government and non-profit institutions facilitate welfare programs that target conditions such as health, food, education, or income. Programs that offer income assistance in the form of cash transfers communicate political and cultural attitudes about who is deserving of aid, and who is not deserving. The more spending freedoms cash transfer programs offer their beneficiaries, the more strictly they target populations that are considered worthy of assistance. A review of cash transfer programs reveals that people experiencing homelessness are culturally viewed",
+      "full_text": "To combat conditions of poverty, government and non-profit institutions facilitate welfare programs that target conditions such as health, food, education, or income. Programs that offer income assistance in the form of cash transfers communicate political and cultural attitudes about who is deserving of aid, and who is not deserving. The more spending freedoms cash transfer programs offer their beneficiaries, the more strictly they target populations that are considered worthy of assistance. A review of cash transfer programs reveals that people experiencing homelessness are culturally viewed as the most undeserving of government assistance. Unhoused people are routinely excluded from welfare programs that apply cash transfers, especially programs with fewer restrictions on spending and participation. Using my experience as a manager of a conditional cash transfer program for people who are homeless, I discuss how cash transfers contradict systemic mistrust. I review literature on cash transfers in the U.S. and abroad to investigate their outcomes; not only how recipients personally benefited, but also how outcomes validate or invalidate perceptions of deservingness. The success of unconditional cash transfer programs can help dispel long-held conceptions that people who are unhoused are more undeserving of cash assistance. Since there are virtually no studies on unconditional cash transfers that target people who are homeless specifically, my findings are derived from interviews, literature and program reviews, and personal experience administering a cash transfer program.",
+      "url": "https://openalex.org/W3162078561",
+      "_adapter": "openalex",
+      "authors": [
+        "Josh Steinberger"
+      ],
+      "venue": "USF Scholarship Repository (University of San Francisco)",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "deservingness",
+        "unconditional cash transfers",
+        "conditional cash transfers",
+        "homelessness",
+        "social welfare programs",
+        "cash transfers",
+        "stigma",
+        "social exclusion",
+        "poverty",
+        "Poverty, Education, and Child Welfare",
+        "Homelessness and Social Issues",
+        "Social Policy and Reform Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Welfare Effects of a Permanent Unconditional Cash Transfer Program: Evidence from Maricá, Brazil",
+      "snippet": "We investigate the impact of a permanent unconditional cash transfer called \"Citizen's Basic Income\" in the city of Maricá, Brazil. At the time of the study, the program made monthly household-level transfers of USD 180 PPP on average to about a fourth of the city's residents. The program is unique in that it is both unconditional and permanent, while existing programs typically only have one of these features. Between September 2021 and April 2022, we surveyed 5,182 individuals, about half of whom received the RBC. We use propensity score matching with inverse probability weights to create a ",
+      "full_text": "We investigate the impact of a permanent unconditional cash transfer called \"Citizen's Basic Income\" in the city of Maricá, Brazil. At the time of the study, the program made monthly household-level transfers of USD 180 PPP on average to about a fourth of the city's residents. The program is unique in that it is both unconditional and permanent, while existing programs typically only have one of these features. Between September 2021 and April 2022, we surveyed 5,182 individuals, about half of whom received the RBC. We use propensity score matching with inverse probability weights to create a matched comparison group and estimate the effect of the program on economic, social, and psychological outcomes. Our results reveal several positive welfare effects. Household income including transfers increased by 9%; consumption at the per capita level did not change significantly, but the household as a whole experienced a consumption increase of 5%. We also observe improvements in an index of children's health and education, although the effect does not survive multiple inference correction and bounding. There was a notable displacement of other income sources, particularly labor income, which decreased by 17% among recipients, suggesting shifts to lower-paying but potentially more desirable jobs during the pandemic. The program also led to increased access to financial services, but decreased the propensity to save. These findings paint a nuanced picture of the socioeconomic benefits of unconditional cash transfers and established cash transfer administrative systems.",
+      "url": "https://openalex.org/W4403819499",
+      "_adapter": "openalex",
+      "authors": [
+        "Sidhya Balakrishnan",
+        "Roberta Costa",
+        "Johannes Haushofer",
+        "Fabio Domingues Waltenberg"
+      ],
+      "venue": "National Bureau of Economic Research",
+      "publication_date": "2024",
+      "doi": "10.3386/w33089",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "unconditional cash transfers",
+        "Citizen's Basic Income",
+        "welfare effects",
+        "household income",
+        "household consumption",
+        "child health and education",
+        "financial services access",
+        "saving behavior",
+        "COVID-19 pandemic",
+        "Poverty, Education, and Child Welfare",
+        "Gender, Labor, and Family Dynamics",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Making Money Work",
+      "snippet": "Making Money Work",
+      "full_text": null,
+      "url": "https://doi.org/10.18356/f1462f03-en",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Innocenti Working Papers",
+      "publication_date": "2016",
+      "doi": "10.18356/f1462f03-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "BLT Temporary Unconditional Cash Transfer",
+      "snippet": "BLT Temporary Unconditional Cash Transfer",
+      "full_text": null,
+      "url": "https://doi.org/10.1596/26698",
+      "_adapter": "crossref",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.1596/26698",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects on Maternal Bandwidth of Monthly Unconditional Cash Starting at Birth Among U.S. Families with Low&amp;nbsp;Income",
+      "snippet": "Effects on Maternal Bandwidth of Monthly Unconditional Cash Starting at Birth Among U.S. Families with Low&amp;nbsp;Income",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4940902",
+      "_adapter": "crossref",
+      "authors": [
+        "Shannon Egan-Dailey",
+        "Lisa A. Gennetian",
+        "Greg Duncan",
+        "Nathan Fox",
+        "Katherine Magnuson",
+        "Kimberly Noble",
+        "Hirokazu Yoshikawa"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4940902",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Does Unconditional Cash during Pregnancy Affect Infant Health?",
+      "snippet": "Does Unconditional Cash during Pregnancy Affect Infant Health?",
+      "full_text": null,
+      "url": "https://doi.org/10.21034/iwp.72",
+      "_adapter": "crossref",
+      "authors": [
+        "Krista Ruffini"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.21034/iwp.72",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unconditional cash transfers to reduce homelessness?",
+      "snippet": "Unconditional cash transfers to reduce homelessness?",
+      "full_text": null,
+      "url": "https://doi.org/10.51684/firs.131878",
+      "_adapter": "crossref",
+      "authors": [
+        "Justin Morgenstern"
+      ],
+      "venue": "First10EM blog",
+      "publication_date": "2023",
+      "doi": "10.51684/firs.131878",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wages for Housework: India's Experiment with Unconditional Cash Transfers to Women",
+      "snippet": "&lt;span&gt;A silent revolution is underway in India today. Starting in 2020, twelve states have rolled out unconditional cash transfers to nearly 118 million women. While the media disparages these transfers as 'freebies', &lt;/span&gt;&lt;i&gt;Wages for Housework: India's Experiment with Unconditional Cash Transfers to Women&lt;/i&gt;&lt;span&gt; offers the first book-length study of these transfers, using social reproduction feminism, particularly the wages for housework campaign, to theorize unconditional cash transfers as providing economic recognition of women's unpaid domestic and care ",
+      "full_text": "&lt;span&gt;A silent revolution is underway in India today. Starting in 2020, twelve states have rolled out unconditional cash transfers to nearly 118 million women. While the media disparages these transfers as 'freebies', &lt;/span&gt;&lt;i&gt;Wages for Housework: India's Experiment with Unconditional Cash Transfers to Women&lt;/i&gt;&lt;span&gt; offers the first book-length study of these transfers, using social reproduction feminism, particularly the wages for housework campaign, to theorize unconditional cash transfers as providing economic recognition of women's unpaid domestic and care work. Against the backdrop of a low female labour force participation rate, a residual welfare regime, and an entrenched culture of gendered familialism wherein women are presumed responsible for care, the book addresses arguments for and against unconditional cash transfers in feminist economics and welfare theory. In doing so, it recollects the vision of the founding mothers of the Indian Constitution who advocated for the recognition of women's unpaid work. It traces how Indian courts have, since Independence, treated women's unpaid domestic and care work as being on par with an occupation to hold that the economic recognition of unpaid work is a step towards the constitutional vision of equality and dignity. Through an in-depth study of unconditional cash transfers in three states, namely, Goa, Assam, and West Bengal (implemented in 2013, 2020, and 2021, respectively), Kotiswaran elaborates on state-specific welfare regimes and analyses the implementation of cash transfers through interviews with bureaucrats, academics, feminist activists, and women beneficiaries to understand if and how they have resulted in women's empowerment, whether in terms of education, paid employment, or the gendered division of labour. In conclusion, the work posits that unconditional cash transfers represent an unprecedented and welcome expansion of the Indian welfare regime and to be truly gender transformative, they need to be embedded in a broader feminist agenda for care.&lt;/span&gt;",
+      "url": "https://doi.org/10.2139/ssrn.6973263",
+      "_adapter": "crossref",
+      "authors": [
+        "Prabha Kotiswaran"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6973263",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unconditional cash transfers reduce homelessness",
+      "snippet": "<p>Homelessness is an economic and social crisis. In a cluster-randomized controlled trial, we address a core cause of homelessness—lack of money—by providing a one-time unconditional cash transfer of CAD$7,500 to each of 50 individuals experiencing homelessness, with another 65 as controls in Vancouver, BC. Over one year, cash recipients spent fewer days homeless, increased savings and spending with no increase in temptation goods spending, and generated societal net savings of $777 per recipient via reduced time in shelters. Additional experiments revealed public mistrust toward the ability ",
+      "full_text": "<p>Homelessness is an economic and social crisis. In a cluster-randomized controlled trial, we address a core cause of homelessness—lack of money—by providing a one-time unconditional cash transfer of CAD$7,500 to each of 50 individuals experiencing homelessness, with another 65 as controls in Vancouver, BC. Over one year, cash recipients spent fewer days homeless, increased savings and spending with no increase in temptation goods spending, and generated societal net savings of $777 per recipient via reduced time in shelters. Additional experiments revealed public mistrust toward the ability of homeless individuals to manage money, and demonstrated interventions to increase public support for a cash transfer policy using counter-stereotypical or utilitarian messaging. Together, this research offers a potential approach to address homelessness and provides insights for homelessness reduction policies.</p>",
+      "url": "https://doi.org/10.31234/osf.io/ukngr",
+      "_adapter": "crossref",
+      "authors": [
+        "Ryan Joseph Dwyer",
+        "Anita Palepu",
+        "Claire Williams",
+        "Jiaying Zhao"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.31234/osf.io/ukngr",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unconditional Priors Matter! Improving Conditional Generation of Fine-Tuned Diffusion Models",
+      "snippet": "Classifier-Free Guidance (CFG) is a fundamental technique in training conditional diffusion models. The common practice for CFG-based training is to use a single network to learn both conditional and unconditional noise prediction, with a small dropout rate for conditioning. However, we observe that the joint learning of unconditional noise with limited bandwidth in training results in poor priors for the unconditional case. More importantly, these poor unconditional noise predictions become a serious reason for degrading the quality of conditional generation. Inspired by the fact that most CF",
+      "full_text": "Classifier-Free Guidance (CFG) is a fundamental technique in training conditional diffusion models. The common practice for CFG-based training is to use a single network to learn both conditional and unconditional noise prediction, with a small dropout rate for conditioning. However, we observe that the joint learning of unconditional noise with limited bandwidth in training results in poor priors for the unconditional case. More importantly, these poor unconditional noise predictions become a serious reason for degrading the quality of conditional generation. Inspired by the fact that most CFG-based conditional models are trained by fine-tuning a base model with better unconditional generation, we first show that simply replacing the unconditional noise in CFG with that predicted by the base model can significantly improve conditional generation. Furthermore, we show that a diffusion model other than the one the fine-tuned model was trained on can be used for unconditional noise replacement. We experimentally verify our claim with a range of CFG-based conditional models for both image and video generation, including Zero-1-to-3, Versatile Diffusion, DiT, DynamiCrafter, and InstructPix2Pix.",
+      "url": "https://arxiv.org/abs/2503.20240v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Prin Phunyaphibarn",
+        "Phillip Y. Lee",
+        "Jaihoon Kim",
+        "Minhyuk Sung"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-03-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2503.20240v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SAILing CAVs: Speed-Adaptive Infrastructure-Linked Connected and Automated Vehicles",
+      "snippet": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I",
+      "full_text": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I-24 in Nashville, TN. The control vehicle follows the posted variable speed limits, resulting in as much as a 25% reduction in speed variability compared to a human-piloted vehicle in the same traffic stream.",
+      "url": "https://arxiv.org/abs/2310.06931v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Matthew Nice",
+        "Matthew Bunting",
+        "George Gunter",
+        "William Barbour",
+        "Jonathan Sprinkle",
+        "Dan Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.06931v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Corporate Disruption in the Science of Machine Learning",
+      "snippet": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies",
+      "full_text": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies, this dissertation problematizes the traditional narratives of the neoliberalization of academic research by allowing the researchers themselves to discuss how their career choices, working environments and interactions with others in the field have been affected by the reinvigorated corporate interest of recent years.",
+      "url": "https://arxiv.org/abs/1612.04108v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sam Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-12-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1612.04108v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.13_PRI.MATH.BOOK.PER.PUPIL — Ratio of textbooks per pupil, primary education, mathematics",
+      "snippet": "Number of books used by a single pupil used as a standard work for the study of the mathematics subject. Country-specific definition, method and targets are determined by countries themselves.",
+      "full_text": "Number of books used by a single pupil used as a standard work for the study of the mathematics subject. Country-specific definition, method and targets are determined by countries themselves.",
+      "url": "https://data.worldbank.org/indicator/3.13_PRI.MATH.BOOK.PER.PUPIL",
+      "_adapter": "world_bank",
+      "authors": [
+        "Data were collected from national and other publicly available sources, and validated by the Local Education Group (LEG) in each country. LEGs are typically led by the Ministry of Education and include development partners and other education stakeholders. Data were not processed or analyzed by the Global Partnership for Education. It is reported as it was presented in the original sources, or as it was communicated to us through the Coordinating Agency or Lead Donor of the LEG."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.13_PRI.MATH.BOOK.PER.PUPIL",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.14_PRI.LANGU.BOOK.PER.PUPIL — Ratio of textbooks per pupil, primary education, language",
+      "snippet": "Number of books used by a single pupil used as a standard work for the study of the primary language of instruction. Country-specific definition, method and targets are determined by countries themselves.",
+      "full_text": "Number of books used by a single pupil used as a standard work for the study of the primary language of instruction. Country-specific definition, method and targets are determined by countries themselves.",
+      "url": "https://data.worldbank.org/indicator/3.14_PRI.LANGU.BOOK.PER.PUPIL",
+      "_adapter": "world_bank",
+      "authors": [
+        "Data were collected from national and other publicly available sources, and validated by the Local Education Group (LEG) in each country. LEGs are typically led by the Ministry of Education and include development partners and other education stakeholders. Data were not processed or analyzed by the Global Partnership for Education. It is reported as it was presented in the original sources, or as it was communicated to us through the Coordinating Agency or Lead Donor of the LEG."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.14_PRI.LANGU.BOOK.PER.PUPIL",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.nini.15a18 — Youth: Neither in School Nor Working  (15-18)",
+      "snippet": "Share of the population ages 15-18 that is neither employed nor in school.",
+      "full_text": "Share of the population ages 15-18 that is neither employed nor in school.",
+      "url": "https://data.worldbank.org/indicator/4.0.nini.15a18",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.nini.15a18",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.nini.15a24 — Youth: Neither in School Nor Working  (15-24)",
+      "snippet": "Share of the population ages 15-24 that is neither employed nor in school.",
+      "full_text": "Share of the population ages 15-24 that is neither employed nor in school.",
+      "url": "https://data.worldbank.org/indicator/4.0.nini.15a24",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.nini.15a24",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.nini.19a24 — Youth: Neither in School Nor Working  (19-24)",
+      "snippet": "Share of the population ages 19-24 that is neither employed nor in school.",
+      "full_text": "Share of the population ages 19-24 that is neither employed nor in school.",
+      "url": "https://data.worldbank.org/indicator/4.0.nini.19a24",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.nini.19a24",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.stud.15a18 — Youth: In School (15-18)",
+      "snippet": "Share of the population ages 15-18 that is in school and not employed.",
+      "full_text": "Share of the population ages 15-18 that is in school and not employed.",
+      "url": "https://data.worldbank.org/indicator/4.0.stud.15a18",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.stud.15a18",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.stud.15a24 — Youth: In School (15-24)",
+      "snippet": "Share of the population ages 15-24 that is in school and not employed.",
+      "full_text": "Share of the population ages 15-24 that is in school and not employed.",
+      "url": "https://data.worldbank.org/indicator/4.0.stud.15a24",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.stud.15a24",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "4.0.stud.19a24 — Youth: In School (19-24)",
+      "snippet": "Share of the population ages 19-24 that is in school and not employed.",
+      "full_text": "Share of the population ages 19-24 that is in school and not employed.",
+      "url": "https://data.worldbank.org/indicator/4.0.stud.19a24",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank), based on \"Out of School and Out of Work: A Diagnostic of Ninis in Latin America\" by De Hoyos, Popova, and Rogers (2014, World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "4.0.stud.19a24",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_FUA_TRAN@DF_TRAN_COMMUT — Main mode of transport to work - Cities and FUAs",
+      "snippet": "Main mode of transport to work - Cities and FUAs",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_FUA_TRAN@DF_TRAN_COMMUT&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_FUA_TRAN@DF_TRAN_COMMUT",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_LA_TRANSPORT_DDOWN@DF_COMMUTING_MODE_DDOWN — Main mode of transport to work - Local Areas",
+      "snippet": "Main mode of transport to work - Local Areas",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_LA_TRANSPORT_DDOWN@DF_COMMUTING_MODE_DDOWN&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_LA_TRANSPORT_DDOWN@DF_COMMUTING_MODE_DDOWN",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_HEALTH@DF_CARE_AGEING — Ageing healthcare workforce - Regions",
+      "snippet": "Ageing healthcare workforce - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_HEALTH@DF_CARE_AGEING&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_HEALTH@DF_CARE_AGEING",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B13 — Workers covered by health insurance by worker formality",
+      "snippet": "Workers covered by health insurance by worker formality",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B13&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B13",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_KIIBIH@DF_B20 — Workers by formality status gender and hours worked",
+      "snippet": "Workers by formality status gender and hours worked",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_KIIBIH@DF_B20&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.LAC,DSD_KIIBIH@DF_B20",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:19:21+0100"
+  "routes_added_at": "2026-12-07T15:19:21+0100",
+  "topic": {
+    "query": "UBI experiments work unconditional monthly cash",
+    "keyword_query": "UBI experiments work unconditional monthly cash",
+    "subject": [
+      "UBI",
+      "experiments",
+      "unconditional",
+      "monthly",
+      "cash"
+    ],
+    "facet": [
+      "work"
+    ],
+    "captured_at": "2026-12-08T06:41:59Z"
+  }
 }

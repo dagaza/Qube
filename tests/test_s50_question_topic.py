@@ -7,7 +7,13 @@ word) and facet words by the English word list's counts. Nothing is wired into
 retrieval yet: ``scientific_query_planner.plan_scientific_topic_query`` builds
 the sources' queries from it, ``tools/capture_knowledge_fixture.py --topic-arm``
 captures them as a third arm, ``topic``, and ``quality_eval``'s ``topic`` query
-mode replays that pool against the production query. No test makes a live call.
+mode replays that pool against the production query.
+
+The live capture (2026-12-08, D128) searched the topic for S49's 34 long cases
+and the 33 single-turn short fixtures. Its new rows are labelled blind, and
+``kq_s50_*_topic`` hold the replays. The topic did not close S49's search gap
+(V187-V190), so production keeps today's queries (D129). No test makes a live
+call.
 """
 
 from __future__ import annotations
@@ -17,6 +23,7 @@ import json
 import re
 import statistics
 import sys
+from collections import Counter, defaultdict
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -301,6 +308,212 @@ class TopicArmCaptureTests(unittest.TestCase):
     def test_other_paths_are_not_topic_captured(self) -> None:
         with self.assertRaises(SystemExit):
             self.tool.add_topic_arm({"id": "web", "path": "general_web"}, depth=3)
+
+
+# ---- The live capture of 2026-12-08 (D128), its labels and its replays (D129).
+
+SHORT_CORPUS = ROOT / "eval" / "retrieval_corpus" / "v1_knowledge_quality.json"
+BASELINES = ROOT / "eval" / "retrieval_corpus" / "baselines"
+# The short set's follow-ups are rewritten first (S6), so the arm skips them.
+FOLLOW_UPS = {"kq_ant_ai_followup", "mt_ant_followup_live", "mt_pronoun_statins"}
+LONG_ABSTAIN = ("ev_long_abstain_invented_drug", "ev_long_abstain_invented_compound",
+                "ev_long_abstain_invented_theory", "ev_long_abstain_invented_device")
+SHORT_ABSTAIN = ("sci_abstain_city_council", "sci_abstain_fictional_drug")
+
+
+def _scientific_entries(corpus: Path) -> list[dict]:
+    return [e for e in json.loads(corpus.read_text(encoding="utf-8"))["queries"]
+            if e.get("path") == "scientific_evidence"]
+
+
+class _TopicCapture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.long_meta = {e["id"]: e for e in _scientific_entries(S49_CORPUS)}
+        cls.long = {fid: qe.load_json(e["fixture"]) for fid, e in cls.long_meta.items()}
+        cls.short = {e["id"]: qe.load_json(e["fixture"]) for e in _scientific_entries(SHORT_CORPUS)}
+        cls.captured = {**cls.long, **{k: v for k, v in cls.short.items() if k not in FOLLOW_UPS}}
+
+    @staticmethod
+    def _pool(fx: dict, mode: str) -> list[int]:
+        return qe._pool_indices(fx, include_synthetic=False, query_mode=mode, pool_mode="widened", route_arm=None)
+
+    @classmethod
+    def _relevant(cls, fx: dict, mode: str) -> set[int]:
+        return {i for i in cls._pool(fx, mode) if fx["candidates"][i].get("label") == "relevant"}
+
+    @staticmethod
+    def _topic_only(fx: dict) -> list[dict]:
+        return [c for c in fx["candidates"] if all(h["query"] == "topic" for h in c["retrieved"])]
+
+    @staticmethod
+    def _zero_row_calls(fx: dict, variant: str) -> tuple[int, int]:
+        # S49's count: the wording's production route, less the sources skipped for want of a key.
+        route = fx["routes"][variant]["production"]
+        skipped = set((fx.get("adapters_skipped_no_key") or {}).get(variant) or [])
+        answered = fx["adapter_queries"][variant]
+        hits = Counter(h["adapter"] for c in fx["candidates"] for h in c["retrieved"]
+                       if h["query"] == variant and not h.get("recapture"))
+        called = [a for a in route if a not in skipped and a in answered]
+        return len(called), sum(1 for a in called if not hits[a])
+
+    @staticmethod
+    def _run(name: str) -> dict:
+        return json.loads((BASELINES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class TopicCaptureTests(_TopicCapture):
+    def test_the_67_cases_hold_a_complete_topic_arm(self) -> None:
+        self.assertEqual((len(self.long), len(self.captured)), (34, 67))
+        self.assertEqual({k for k, fx in self.short.items() if "topic" not in fx}, FOLLOW_UPS)
+        calls = Counter()
+        for fid, fx in self.captured.items():
+            with self.subTest(fixture=fid):
+                self.assertEqual(qe.validate_fixture(fx), [])
+                record = fx["topic"]
+                self.assertTrue(record["query"])
+                self.assertNotIn("unanswered", record)
+                self.assertEqual(record["captured_at"][:10], "2026-12-08")
+                self.assertIn("openalex", fx["adapter_queries"]["topic"])
+                self.assertIn("topic", fx["routes"])
+                self.assertEqual(qe.pool_variant(fx, "topic"), "topic")
+            calls.update(list(fx["adapter_queries"]["topic"]))
+        self.assertEqual(sum(calls.values()), 347)
+        self.assertEqual((calls["openalex"], calls["crossref"], calls["arxiv"]), (67, 67, 67))
+
+
+class TopicLabelTests(_TopicCapture):
+    def test_every_pool_row_is_labelled_by_the_model(self) -> None:
+        for fid, fx in self.captured.items():
+            modes = ("production", "standalone", "topic") if fid in self.long else ("production", "topic")
+            with self.subTest(fixture=fid):
+                for mode in modes:
+                    rows = [fx["candidates"][i] for i in self._pool(fx, mode)]
+                    self.assertTrue(rows, mode)
+                    self.assertEqual({(c["label"] is None, c.get("label_source")) for c in rows},
+                                     {(False, "model")}, mode)
+
+    def test_the_rows_only_the_topic_found(self) -> None:
+        # (relevant, partial, irrelevant), labelled blind (D3, D94, S49's borderline rules).
+        for name, fixtures, want in (("long", self.long, (48, 119, 458)),
+                                     ("short", {k: v for k, v in self.captured.items() if k in self.short},
+                                      (114, 193, 358))):
+            labels = Counter(c["label"] for fx in fixtures.values() for c in self._topic_only(fx))
+            self.assertEqual((labels["relevant"], labels["partial"], labels["irrelevant"]), want, name)
+
+    def test_the_abstain_cases_hold_no_useful_row(self) -> None:
+        for fid in LONG_ABSTAIN + SHORT_ABSTAIN:
+            self.assertEqual({c["label"] for c in self.captured[fid]["candidates"]}, {"irrelevant"}, fid)
+
+
+class TopicMeasureTests(_TopicCapture):
+    """D128's acceptance, with S49's definitions (V187-V190)."""
+
+    def test_the_search_gap_barely_moves(self) -> None:
+        # On the 30 answerable long cases: 85 of the 86 relevant rows only the short
+        # wording's search found are still missing from the topic's pool (target: 43).
+        found = Counter()
+        gap = cases = 0
+        for fid, fx in self.long.items():
+            if fid in LONG_ABSTAIN:
+                continue
+            rel = {mode: self._relevant(fx, mode) for mode in ("production", "standalone", "topic")}
+            found.update({mode: len(r) for mode, r in rel.items()})
+            missing = rel["standalone"] - rel["topic"]
+            gap += len(missing)
+            cases += bool(missing)
+        self.assertEqual((found["production"], found["standalone"], found["topic"]), (15, 89, 26))
+        self.assertEqual((gap, cases), (85, 27))
+
+    def test_zero_row_calls_fall(self) -> None:
+        totals = {variant: [0, 0] for variant in ("production", "topic")}
+        for fx in self.long.values():
+            for variant in totals:
+                calls, zero = self._zero_row_calls(fx, variant)
+                totals[variant][0] += calls
+                totals[variant][1] += zero
+        self.assertEqual(totals, {"production": [120, 30], "topic": [120, 23]})
+
+    def test_no_discipline_falls_below_production(self) -> None:
+        per = defaultdict(Counter)
+        losing_cases = set()
+        for fid, fx in self.long.items():
+            if fid in LONG_ABSTAIN:
+                continue
+            prod, topic = len(self._relevant(fx, "production")), len(self._relevant(fx, "topic"))
+            per[self.long_meta[fid]["discipline"]].update({"production": prod, "topic": topic})
+            if topic < prod:
+                losing_cases.add(fid)
+        self.assertEqual(len(per), 13)
+        self.assertEqual([d for d, c in per.items() if c["topic"] < c["production"]], [])
+        # V190: two cases lose their one relevant row; other cases of their discipline make it up.
+        self.assertEqual(losing_cases, {"ev_long_chem_pfas_water", "ev_long_math_prime_gaps"})
+
+    def test_six_short_fixtures_lose_relevant_rows(self) -> None:
+        # V188: per fixture, the topic's pool must hold at least production's relevant rows.
+        # 16 fixtures lose a row and 6 end with fewer: OpenAlex and Crossref rank titles worded
+        # like the short question lower for the topic. The set's total still grows. Fixtures
+        # with an S24 recapture replay it as production.
+        totals = Counter()
+        losing = set()
+        for fid, fx in self.captured.items():
+            if fid in self.long:
+                continue
+            prod, topic = self._relevant(fx, "production"), self._relevant(fx, "topic")
+            totals.update({"production": len(prod), "topic": len(topic), "lose_a_row": bool(prod - topic)})
+            if len(topic) < len(prod):
+                losing.add(fid)
+        self.assertEqual((totals["production"], totals["topic"], totals["lose_a_row"]), (66, 79, 16))
+        self.assertEqual(losing, {"s13_phys_ligo_detection", "s13_qt_guideline_plantar", "s13_qt_standard_nist_csf",
+                                  "sci_bio_fasting_insulin", "sci_cs_rust_ownership", "sci_phys_dark_matter"})
+
+
+class TopicBaselineTests(_TopicCapture):
+    RUNS = (("kq_s50_evidence_long_{}_topic", "eval/retrieval_corpus/v1_evidence_long.json"),
+            ("kq_s50_{}_topic", "eval/retrieval_corpus/v1_knowledge_quality.json"))
+
+    def test_token_baselines_are_todays_replay(self) -> None:
+        for name, corpus in self.RUNS:
+            run = self._run(name.format("token"))
+            self.assertEqual((run["corpus"], run["ranker"], run["query_mode"], run["pool_mode"]),
+                             (corpus, "token", "topic", "widened"))
+            stored = {r["id"]: r for r in run["results"]}
+            fixtures = self.long if "evidence_long" in name else self.short
+            for fid, fx in fixtures.items():
+                with self.subTest(run=name, fixture=fid):
+                    rep = qe.evaluate_fixture(fx, ranker="token", query_mode="topic", pool_mode="widened")
+                    self.assertEqual(rep["kept_titles"], stored[fid]["kept_titles"])
+                    self.assertEqual(rep["pool_size"], stored[fid]["pool_size"])
+                    self.assertEqual(rep["query"], stored[fid]["query"])
+
+    def test_the_gate_with_the_reranker(self) -> None:
+        # ``--ranker ce --query-mode topic --pool-mode widened``. Long set: 5 of 30 answerable
+        # cases sufficient (1 for the long question's own pool, 27 for the short wording's).
+        run = self._run("kq_s50_evidence_long_ce_topic")
+        self.assertEqual((run["ranker"], run["query_mode"], run["pool_mode"]), ("ce", "topic", "widened"))
+        self.assertEqual((run["evaluated"], run["failures"]), (34, []))
+        results = {r["id"]: r for r in run["results"]}
+        self.assertEqual(Counter(r["state"] for r in results.values()),
+                         {"sufficient": 5, "partial": 11, "insufficient": 18})
+        self.assertEqual(Counter(lab for r in results.values() for lab in r["kept_labels"]),
+                         {"relevant": 8, "partial": 15, "irrelevant": 11})
+        self.assertAlmostEqual(run["aggregates"]["all"]["all"]["relevant_recall"], 0.302, places=3)
+        short = {r["id"]: r for r in self._run("kq_s50_ce_topic")["results"] if r["id"] in self.short}
+        self.assertEqual(len(short), 36)
+        self.assertEqual(Counter(r["state"] for r in short.values()),
+                         {"sufficient": 27, "partial": 5, "insufficient": 4})
+
+    def test_the_abstain_cases(self) -> None:
+        # The 4 long cases abstain. The invented migraine drug does not: PubMed's second row
+        # for the topic, a migraine outcome-measures framework, passes the gate (V189).
+        long = {r["id"]: r for r in self._run("kq_s50_evidence_long_ce_topic")["results"]}
+        short = {r["id"]: r for r in self._run("kq_s50_ce_topic")["results"]}
+        for fid in LONG_ABSTAIN + ("sci_abstain_city_council",):
+            rep = long.get(fid) or short[fid]
+            with self.subTest(fixture=fid):
+                self.assertEqual((rep["state"], rep["kept_labels"], rep["abstained"]), ("insufficient", [], True))
+        drug = short["sci_abstain_fictional_drug"]
+        self.assertEqual((drug["state"], drug["kept_labels"], drug["abstained"]), ("partial", ["irrelevant"], False))
 
 
 if __name__ == "__main__":

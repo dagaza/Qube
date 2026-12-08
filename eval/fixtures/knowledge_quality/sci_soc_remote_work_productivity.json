@@ -23,6 +23,11 @@
     "production": {
       "openalex": "Does remote work affect employee productivity",
       "arxiv": "Does remote work affect employee productivity"
+    },
+    "topic": {
+      "openalex": "remote work affect employee productivity",
+      "crossref": "remote work affect employee productivity",
+      "arxiv": "remote work affect employee productivity"
     }
   },
   "candidates": [
@@ -55,6 +60,16 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -179,6 +194,16 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "relevant",
@@ -239,6 +264,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -277,6 +307,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -313,6 +348,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -341,6 +381,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -375,6 +420,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -407,6 +457,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -435,6 +490,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -463,6 +523,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -489,9 +554,411 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of Remote Work on Employee Productivity",
+      "snippet": "Impact of Remote Work on Employee Productivity",
+      "full_text": null,
+      "url": "https://openalex.org/W7117999332",
+      "_adapter": "openalex",
+      "authors": [
+        "Anwaar Mohamed Aldhanhani",
+        "Liza Gernal",
+        "Hazem Aldabbas",
+        "Abdallah M. Elamın",
+        "Ahmed Zain Elabdin Ahmed"
+      ],
+      "venue": "Lecture notes in networks and systems",
+      "publication_date": "2026",
+      "doi": "10.1007/978-3-032-00250-1_52",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "labor productivity",
+        "work-life balance",
+        "communication tools",
+        "working conditions",
+        "employee autonomy",
+        "burnout",
+        "working from home",
+        "COVID-19 pandemic",
+        "job design",
+        "organizational support",
+        "technological infrastructure",
+        "loneliness",
+        "flexible scheduling",
+        "work-life boundaries",
+        "videoconferencing"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Study on Remote Working of Employee Motivation and Productivity",
+      "snippet": "The COVID-19 accelerated the rise of remote work, indicating a break from widely accepted conventional working paradigms and igniting debates about its fundamentals, like how distant work affects worker productivity and motivation. The purpose of this study is to determine how employee perception, productivity, and motivation are impacted by remote work. According to the study, remote work may increase worker productivity and motivation by allowing for greater mobility, a daily hour of extra autonomy, and work-life balance. It may also result in increased savings and expenses by lowering daily",
+      "full_text": "The COVID-19 accelerated the rise of remote work, indicating a break from widely accepted conventional working paradigms and igniting debates about its fundamentals, like how distant work affects worker productivity and motivation. The purpose of this study is to determine how employee perception, productivity, and motivation are impacted by remote work. According to the study, remote work may increase worker productivity and motivation by allowing for greater mobility, a daily hour of extra autonomy, and work-life balance. It may also result in increased savings and expenses by lowering daily burden costs. A suitable workload enhances mental health, a well-organized workplace lessens the strain on physical health, and seclusion relieves social anxiety sufferers of some of their obligations. Numerous technological challenges face remote workers, including as unstable cybersecurity, background noise, internet outages, and power outages. The result indicates that there are advantages and disadvantages to working remotely. Employees choose remote employment since it enhances work-life balance. The study demonstrates a strong correlation between worker productivity and motivation. It also exposes restrictions on data insights related to time, flexibility, and potential bias. The organization, policymakers, and academics should take note of this study's findings regarding workplace flexibility and remote work regulations.",
+      "url": "https://openalex.org/W4402239776",
+      "_adapter": "openalex",
+      "authors": [
+        "Shahrizal Mohd Safri",
+        "Muhammad Amiruddin Azizi Salleh",
+        "Muhammad Syafiq Mohd Salleh"
+      ],
+      "venue": "International Journal of Academic Research in Business and Social Sciences",
+      "publication_date": "2024",
+      "doi": "10.6007/ijarbss/v14-i8/21645",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "employee motivation",
+        "labor productivity",
+        "work-life balance",
+        "work flexibility",
+        "COVID-19 pandemic",
+        "employee mental health",
+        "cybersecurity challenges",
+        "remote work regulation",
+        "employee autonomy",
+        "Work-Family Balance Challenges",
+        "Employee Performance and Management",
+        "Labor Law and Work Dynamics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The impact of remote work on Organizational Culture and employee productivity",
+      "snippet": "Abstract This study explores the impact of remote work on organizational culture and employee productivity in modern work environments. As organizations increasingly adopt remote and hybrid models, there is a growing need to understand how these changes influence workplace dynamics and performance outcomes. The objective of this research is to examine the relationship between remote work practices, employee engagement, communication patterns, and productivity levels, while also assessing how organizational culture evolves in a virtual setting. The study uses a combination of quantitative and q",
+      "full_text": "Abstract This study explores the impact of remote work on organizational culture and employee productivity in modern work environments. As organizations increasingly adopt remote and hybrid models, there is a growing need to understand how these changes influence workplace dynamics and performance outcomes. The objective of this research is to examine the relationship between remote work practices, employee engagement, communication patterns, and productivity levels, while also assessing how organizational culture evolves in a virtual setting. The study uses a combination of quantitative and qualitative approaches, including surveys and interviews across various industries. The findings suggest that remote work can positively influence productivity by offering flexibility, reducing commuting stress, and allowing employees to work in personalized environments. However, challenges such as communication barriers, lack of social interaction, and difficulties in maintaining team cohesion can affect organizational culture. The shift from physical to digital interactions requires organizations to adopt new strategies for collaboration and cultural alignment. This research highlights the importance of effective leadership, clear communication, and employee support systems in sustaining both productivity and a strong organizational culture. It provides insights for organizations aiming to successfully integrate remote work while maintaining long-term efficiency and employee well-being.",
+      "url": "https://openalex.org/W7171294874",
+      "_adapter": "openalex",
+      "authors": [
+        "Mahesh Malla",
+        "Rohit Rajendra Narayankar"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.21585392",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "remote work",
+        "organizational culture",
+        "labor productivity",
+        "employee engagement",
+        "hybrid work",
+        "communication barriers",
+        "team cohesion",
+        "work flexibility",
+        "leadership",
+        "employee well-being",
+        "remote collaboration",
+        "Work-Family Balance Challenges",
+        "Employee Performance and Management",
+        "Team Dynamics and Performance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "IMPACT OF REMOTE WORK ON EMPLOYEE PRODUCTIVITY AND JOB SATISFACTION",
+      "snippet": "The shift to remote work has not only transformed the way employees carry out their tasks but has also altered the work environment and dynamics. On average, workers perceive that productivity and meaning changed in opposite directions with the shift to WFH—productivity increased while the meaning derived from daily activities decreased. Using a combination of quantitative and qualitative methods, data was collected from a diverse sample of employees across different industries and regions. Surveys, interviews, and performance metrics were utilized to assess the effects of remote work on produ",
+      "full_text": "The shift to remote work has not only transformed the way employees carry out their tasks but has also altered the work environment and dynamics. On average, workers perceive that productivity and meaning changed in opposite directions with the shift to WFH—productivity increased while the meaning derived from daily activities decreased. Using a combination of quantitative and qualitative methods, data was collected from a diverse sample of employees across different industries and regions. Surveys, interviews, and performance metrics were utilized to assess the effects of remote work on productivity levels, job satisfaction, work-life balance, and overall employee well-being. Stress was reduced while health problems increased. One of the primary considerations of remote work is its influence on employee performance. By investigating these changes, we identify important common sources of support and friction associated with remote work that affect multiple dimensions of work and life. In this study, we aim to explore the multifaceted effects of remote work on employee performance, job satisfaction, and mental health. By shedding light on these impacts, we hope to offer practical recommendations for organisations to effectively support their remote workforce and enhance overall employee well-being.",
+      "url": "https://openalex.org/W7218332478",
+      "_adapter": "openalex",
+      "authors": [
+        "Afrah Fatima"
+      ],
+      "venue": "International Journal of Data Science and IoT Management System",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "labor productivity",
+        "job satisfaction",
+        "work-life balance",
+        "employee well-being",
+        "mental health",
+        "working from home",
+        "employee performance",
+        "Work-Family Balance Challenges",
+        "Employee Performance and Management",
+        "Workplace Health and Well-being"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of Remote Work on Employee Productivity and Job Satisfaction",
+      "snippet": "This study investigates the impact of remote work on job satisfaction and employee productivity among personnel of the United Nations Assistance Mission in Afghanistan (UNAMA) in Kabul, evaluating the effects of remote work arrangements on employee outcomes and identifying the organizational and managerial factors that affect their effectiveness. The emergence of remote labor has transformed organizational processes, particularly in complex and resource-constrained environments. The findings indicate that remote work has a statistically significant and beneficial impact on employee productivit",
+      "full_text": "This study investigates the impact of remote work on job satisfaction and employee productivity among personnel of the United Nations Assistance Mission in Afghanistan (UNAMA) in Kabul, evaluating the effects of remote work arrangements on employee outcomes and identifying the organizational and managerial factors that affect their effectiveness. The emergence of remote labor has transformed organizational processes, particularly in complex and resource-constrained environments. The findings indicate that remote work has a statistically significant and beneficial impact on employee productivity and job satisfaction. All five dimensions exerted a significant influence. Work flexibility was significantly associated with job satisfaction and positively influenced productivity by facilitating the balance between professional and personal life while reducing stress levels. Technology and communication have facilitated continuous collaboration and productivity. Employee autonomy and organizational policies enhanced motivation, trust, and accountability. Managerial support emerged as the most significant indicator of job satisfaction. The study determined that, with robust leadership, adequate technical infrastructure, employee autonomy, transparent policies, and organized flexibility, remote work can serve as an effective and sustainable organizational model within UNAMA. This provides empirical evidence from a modest context and essential guidance for enterprises aiming to enhance employee satisfaction, productivity, and long-term organizational sustainability via strategically designed remote work programs.",
+      "url": "https://openalex.org/W7142388182",
+      "_adapter": "openalex",
+      "authors": [
+        "Fazal Rabi Roshan"
+      ],
+      "venue": "Bakhtar International Journal of Economics and Management Review",
+      "publication_date": "2026",
+      "doi": "10.65460/vol2_iss1_a4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "labor productivity",
+        "job satisfaction",
+        "work flexibility",
+        "employee autonomy",
+        "management support",
+        "leadership",
+        "work-life balance",
+        "stress",
+        "technology and communication",
+        "organizational policy",
+        "UNAMA",
+        "international organizations",
+        "Work-Family Balance Challenges",
+        "Employee Performance and Management",
+        "Job Satisfaction and Organizational Behavior"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Remote Work and Employee Productivity in Nigeria Breweries PLC",
+      "snippet": "The study investigated the relationship between remote work and employee productivity of Nigeria Breweries Plc. The four specific objectives of the study were to examine the relationship between digital technology and employee productivity at Nigeria Breweries Plc; to investigate the relationship between remote training and employee productivity at Nigeria Breweries Plc; and finally, investigate the relationship between a remote working environment and employee productivity at Nigeria Breweries Plc. The study adopted a descriptive research design and targeted a population of 200 employees. A s",
+      "full_text": "The study investigated the relationship between remote work and employee productivity of Nigeria Breweries Plc. The four specific objectives of the study were to examine the relationship between digital technology and employee productivity at Nigeria Breweries Plc; to investigate the relationship between remote training and employee productivity at Nigeria Breweries Plc; and finally, investigate the relationship between a remote working environment and employee productivity at Nigeria Breweries Plc. The study adopted a descriptive research design and targeted a population of 200 employees. A sample of 150 employees was selected using the stratified random sampling technique. The researcher used Google Forms to issue questionnaires to the selected participants, whereby 150 recipients responded successfully to the survey. The collected information was analyzed through descriptive analysis using mean and standard deviation to present the demographic information and the responses to research questions. SPSS and Microsoft Excel software were utilized for data analysis. Analysis of variance was also done to determine the goodness of fit. Finally, the interpreted results were presented using charts, words, and figures. The findings reveal that digital technology significantly influences employee productivity, though its practical contribution is limited without adequate support. Remote training programs positively impact productivity and work quality but show gaps in equipping employees with new skills and enhancing task efficiency. Similarly, the remote work environment significantly affects productivity, particularly through improved work-life balance, though challenges such as disconnection and extended working hours persist. The study concludes that while these factors are vital, their effectiveness depends on complementary strategies, including improved infrastructure, targeted training, and supportive work policies. Recommendations are provided to optimize these factors, emphasizing the importance of context-specific solutions to enhance employee productivity in Nigeria Breweries Plc.",
+      "url": "https://openalex.org/W4407869584",
+      "_adapter": "openalex",
+      "authors": [
+        "Anita Limar Maganda",
+        "Blessing Onyemowo AMEH",
+        "Tamar Ashenom Yusuf",
+        "Sonia Sim Joshua"
+      ],
+      "venue": "Global Journal of Human Resource Management",
+      "publication_date": "2025",
+      "doi": "10.37745/gjhrm.2013/vol13n11834",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "remote work",
+        "labor productivity",
+        "digital technologies",
+        "remote training",
+        "work-life balance",
+        "work quality",
+        "long working hours",
+        "Work-Family Balance Challenges",
+        "Employee Performance and Management",
+        "Cyberloafing and Workplace Behavior"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Leadership Styles and Employee Productivity in Post-Pandemic Remote Work Settings",
+      "snippet": "Leadership Styles and Employee Productivity in Post-Pandemic Remote Work SettingsAbstractPurpose:This research set out to explore how various leadership styles can influence the productivity of employees in remote working conditions after the pandemic. It aims to determine the best leadership strategies to improve performance, engagement, and well-being in virtual and hybrid workplaces.Design/Methodology/Approach:The systematic literature review was performed in accordance with the PRISMA framework and involved 30 peer-reviewed studies published in 2020-2026. Major academic databases, such as ",
+      "full_text": "Leadership Styles and Employee Productivity in Post-Pandemic Remote Work SettingsAbstractPurpose:This research set out to explore how various leadership styles can influence the productivity of employees in remote working conditions after the pandemic. It aims to determine the best leadership strategies to improve performance, engagement, and well-being in virtual and hybrid workplaces.Design/Methodology/Approach:The systematic literature review was performed in accordance with the PRISMA framework and involved 30 peer-reviewed studies published in 2020-2026. Major academic databases, such as Scopus, Web of science and Google Scholar, have been used to collect data. Predefined inclusion criteria were used to evaluate the selected studies and organise them using descriptive and thematic analysis.Findings:The results indicate that transformational leadership is the best leadership approach that can be used to enhance employee productivity, engagement, and well-being in remote work settings. Transactional leadership promotes task arrangement and responsibility, but is not very successful in motivation. New styles such as servant, adaptive, and digital leadership will improve teamwork and resilience, whereas a laissez-faire leadership approach will adversely affect productivity.Originality/Value:This paper gives a critical summary of the effectiveness of leadership during post-pandemic remote working conditions and how conventional theories of leadership apply to the digital world. It presents viable suggestions to organisations and adds to the literature of the field by establishing hybrid and adaptive leadership as contributors to high productivity.",
+      "url": "https://doi.org/10.2139/ssrn.6604242",
+      "_adapter": "crossref",
+      "authors": [
+        "Wei Zhang"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6604242",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Influence of Remote Work on Employee Well Being and Productivity at Software Companies",
+      "snippet": "Influence of Remote Work on Employee Well Being and Productivity at Software Companies",
+      "full_text": null,
+      "url": "https://doi.org/10.55248/gengpi.6.0125.0231",
+      "_adapter": "crossref",
+      "authors": [
+        "B. Bhargavi"
+      ],
+      "venue": "International Journal of Research Publication and Reviews",
+      "publication_date": "2025",
+      "doi": "10.55248/gengpi.6.0125.0231",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Microsoft &amp; Remote Work Transformation: Managing Employee Productivity and Well-being in a Hybrid Work Model",
+      "snippet": "Microsoft &amp; Remote Work Transformation: Managing Employee Productivity and Well-being in a Hybrid Work Model",
+      "full_text": null,
+      "url": "https://doi.org/10.59646/csc7/327",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Corporate Case Studies",
+      "publication_date": "2025",
+      "doi": "10.59646/csc7/327",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Progressive Image Restoration Network for High-order Degradation Imaging in Remote Sensing",
+      "snippet": "Recently, deep learning methods have gained remarkable achievements in the field of image restoration for remote sensing (RS). However, most existing RS image restoration methods focus mainly on conventional first-order degradation models, which may not effectively capture the imaging mechanisms of remote sensing images. Furthermore, many RS image restoration approaches that use deep learning are often criticized for their lacks of architecture transparency and model interpretability. To address these problems, we propose a novel progressive restoration network for high-order degradation imagi",
+      "full_text": "Recently, deep learning methods have gained remarkable achievements in the field of image restoration for remote sensing (RS). However, most existing RS image restoration methods focus mainly on conventional first-order degradation models, which may not effectively capture the imaging mechanisms of remote sensing images. Furthermore, many RS image restoration approaches that use deep learning are often criticized for their lacks of architecture transparency and model interpretability. To address these problems, we propose a novel progressive restoration network for high-order degradation imaging (HDI-PRNet), to progressively restore different image degradation. HDI-PRNet is developed based on the theoretical framework of degradation imaging, also Markov properties of the high-order degradation process and Maximum a posteriori (MAP) estimation, offering the benefit of mathematical interpretability within the unfolding network. The framework is composed of three main components: a module for image denoising that relies on proximal mapping prior learning, a module for image deblurring that integrates Neumann series expansion with dual-domain degradation learning, and a module for super-resolution. Extensive experiments demonstrate that our method achieves superior performance on both synthetic and real remote sensing images.",
+      "url": "https://arxiv.org/abs/2412.07195v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yujie Feng",
+        "Yin Yang",
+        "Xiaohong Fan",
+        "Zhengpeng Zhang",
+        "Lijing Bu",
+        "Jianping Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-12-10",
+      "doi": "10.1109/TGRS.2025.3590753",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2412.07195v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Multi-scale Generalized Shrinkage Threshold Network for Image Blind Deblurring in Remote Sensing",
+      "snippet": "Remote sensing images are essential for many applications of the earth's sciences, but their quality can usually be degraded due to limitations in sensor technology and complex imaging environments. To address this, various remote sensing image deblurring methods have been developed to restore sharp and high-quality images from degraded observational data. However, most traditional model-based deblurring methods usually require predefined {hand-crafted} prior assumptions, which are difficult to handle in complex applications. On the other hand, deep learning-based deblurring methods are often ",
+      "full_text": "Remote sensing images are essential for many applications of the earth's sciences, but their quality can usually be degraded due to limitations in sensor technology and complex imaging environments. To address this, various remote sensing image deblurring methods have been developed to restore sharp and high-quality images from degraded observational data. However, most traditional model-based deblurring methods usually require predefined {hand-crafted} prior assumptions, which are difficult to handle in complex applications. On the other hand, deep learning-based deblurring methods are often considered as black boxes, lacking transparency and interpretability. In this work, we propose a new blind deblurring learning framework that utilizes alternating iterations of shrinkage thresholds. This framework involves updating blurring kernels and images, with a theoretical foundation in network design. Additionally, we propose a learnable blur kernel proximal mapping module to improve the accuracy of the blur kernel reconstruction. Furthermore, we propose a deep proximal mapping module in the image domain, which combines a generalized shrinkage threshold with a multi-scale prior feature extraction block. This module also incorporates an attention mechanism to learn adaptively the importance of prior information, improving the flexibility and robustness of prior terms, and avoiding limitations similar to hand-crafted image prior terms. Consequently, we design a novel multi-scale generalized shrinkage threshold network (MGSTNet) that focuses specifically on learning deep geometric prior features to enhance image restoration. Experimental results on real and synthetic remote sensing image datasets demonstrate the superiority of our MGSTNet framework compared to existing deblurring methods.",
+      "url": "https://arxiv.org/abs/2309.07524v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yujie Feng",
+        "Yin Yang",
+        "Xiaohong Fan",
+        "Zhengpeng Zhang",
+        "Jianping Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-14",
+      "doi": "10.1109/TGRS.2024.3368760",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.07524v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -608,5 +1075,39 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 705.3,
+      "crossref": 3002.4,
+      "arxiv": 567.6
+    }
+  },
+  "topic": {
+    "query": "remote work affect employee productivity",
+    "keyword_query": "remote work affect employee productivity",
+    "subject": [
+      "remote",
+      "work",
+      "affect",
+      "employee",
+      "productivity"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:44:35Z"
   }
 }

@@ -34,10 +34,31 @@
       "crossref": "Does quantitative easing raise inflation",
       "arxiv": "Does quantitative easing raise inflation",
       "openalex": "Does quantitative easing raise inflation"
+    },
+    "topic": {
+      "repec": "quantitative easing raise inflation",
+      "world_bank": "quantitative easing raise inflation",
+      "oecd": "quantitative easing raise inflation",
+      "openalex": "quantitative easing raise inflation",
+      "crossref": "quantitative easing raise inflation",
+      "arxiv": "quantitative easing raise inflation"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "repec",
         "world_bank",
@@ -276,6 +297,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -307,6 +333,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -338,6 +369,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -392,6 +428,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -444,6 +486,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -536,6 +584,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -571,6 +624,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -604,9 +662,1004 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Policy Rate, Forward Guidance, and Quantitative Easing Shocks: Effects on Consumer Inflation Expectations",
+      "snippet": "Policy Rate, Forward Guidance, and Quantitative Easing Shocks: Effects on Consumer Inflation Expectations. Italian Economic Journal ; 12.2025, 2, 1129-1165 — 2025 — Central bank communication, High-frequency policy surprises, Consumer inflation expectations, SVAR with external instruments",
+      "full_text": null,
+      "url": "https://www.econstor.eu/bitstream/10419/342937/1/40797_2025_Article_341.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Tran, Nga Le"
+      ],
+      "venue": "Italian Economic Journal ; 12.2025, 2, 1129-1165",
+      "publication_date": "2025",
+      "doi": "10.1007/s40797-025-00341-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10016070213",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The inflationary effects of quantitative easing",
+      "snippet": "The inflationary effects of quantitative easing. Sveriges Riksbank working paper series ; 447 — Febr — Quantitative easing, price dynamics, financial frictions, Quantitative Lockerung, Inflation, Wirkungsanalyse",
+      "full_text": null,
+      "url": "https://www.riksbank.se/globalassets/media/rapporter/working-papers/2025/no.-447-the-inflationary-effects-of-quantitative-easing.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Klein, Mathias",
+        "Zhang, Xin"
+      ],
+      "venue": "Sveriges Riksbank working paper series ; 447",
+      "publication_date": "Febr",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10015324110",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effects of Quantitative Easing Policy on Bank Lending : Evidence from Japanese Regional Banks",
+      "snippet": "The Effects of Quantitative Easing Policy on Bank Lending : Evidence from Japanese Regional Banks. [S.l.] : SSRN — 2022 — Kreditgeschäft, Bank lending, Japan, Geldpolitik, Monetary policy, Quantitative Lockerung",
+      "full_text": null,
+      "url": "https://papers.ssrn.com/abstract=4105090",
+      "_adapter": "repec",
+      "authors": [
+        "Harimaya, Kozo",
+        "Jinushi, Toshiki"
+      ],
+      "venue": "[S.l.] : SSRN",
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.4105090",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10013289670",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantitative Easing : New Normal or Emergency Measure?",
+      "snippet": "Quantitative Easing : New Normal or Emergency Measure?. [S.l.] : SSRN — 2021 — Quantitative Lockerung, Quantitative easing, Geldpolitik, Monetary policy, Wirkungsanalyse, Impact assessment",
+      "full_text": null,
+      "url": "https://papers.ssrn.com/abstract=3749882",
+      "_adapter": "repec",
+      "authors": [
+        "Bartkiewicz, Piotr"
+      ],
+      "venue": "[S.l.] : SSRN",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10013246136",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantitative easing: new normal or emergency measure?",
+      "snippet": "Quantitative easing: new normal or emergency measure?. Contemporary economics ; 14.2020, 3, 306-319 — 2020 — monetary policy, quantitative easing, central banks, global financial crisis, Geldpolitik, Monetary policy",
+      "full_text": null,
+      "url": "http://we.vizja.pl/en/download-pdf/volume/14/issue/3/id/611",
+      "_adapter": "repec",
+      "authors": [
+        "Bartkiewicz, Piotr"
+      ],
+      "venue": "Contemporary economics ; 14.2020, 3, 306-319",
+      "publication_date": "2020",
+      "doi": "10.5709/ce.1897-9254.406",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10012301645",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Different unconventional monetary policies, different stories? : a HANK perspective",
+      "snippet": "Different unconventional monetary policies, different stories? : a HANK perspective. Working paper research / National Bank of Belgium ; no 504 (October 2026) — 2026 — Unconventional monetary policy, Quantitative easing, Operation Twist, Heterogeneous agents, Zero lower bound, Wealth and income inequality",
+      "full_text": null,
+      "url": "https://www.nbb.be/doc/ts/publications/wp/wp504en.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Arazi, Martin",
+        "Dobrew, Michael",
+        "Kyriazis, Antzelos"
+      ],
+      "venue": "Working paper research / National Bank of Belgium ; no 504 (October 2026)",
+      "publication_date": "2026",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10016098169",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Exiting from quantitative easing",
+      "snippet": "Exiting from quantitative easing. Quantitative Economics ; 10.2019, 3, 1069-1107 — 2019 — Effective lower bound, structural vector autoregression, monetary policy, Taylor rule, impulse responses, Bank of Japan",
+      "full_text": null,
+      "url": "https://www.econstor.eu/handle/10419/217163",
+      "_adapter": "repec",
+      "authors": [
+        "Hayashi, Fumio",
+        "Koeda, Junko"
+      ],
+      "venue": "Quantitative Economics ; 10.2019, 3, 1069-1107",
+      "publication_date": "2019",
+      "doi": "10.3982/qe1058",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10012215393",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "6.0.GNIpc — GNI per capita (2011 $)",
+      "snippet": "GNI per capita is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years",
+      "full_text": "GNI per capita is the gross national income, converted to U.S. dollars using the World Bank Atlas method, divided by the midyear population. GNI is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad. To smooth fluctuations in prices and exchange rates, a special Atlas method of conversion is used by the World Bank. This applies a conversion factor that averages the exchange rate for a given year and the two preceding years, adjusted for differences in rates of inflation between the country, and the Euro area, Japan, the United Kingdom, and the United States.",
+      "url": "https://data.worldbank.org/indicator/6.0.GNIpc",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab Tablulations of the World Development Indicators (World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "6.0.GNIpc",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.1_AID.ALIGNMENT — Alignment of aid to education (% of total international aid to education)",
+      "snippet": "Estimated international education aid reported on the government’s budget and expressed as a percentage of the disbursed education aid for the government sector. Government sector aid includes aid disbursed in the context of an agreement with administrations (ministries, departments, agencies or municipalities) authorized to receive revenue or undertake expenditures on behalf of central government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis",
+      "full_text": "Estimated international education aid reported on the government’s budget and expressed as a percentage of the disbursed education aid for the government sector. Government sector aid includes aid disbursed in the context of an agreement with administrations (ministries, departments, agencies or municipalities) authorized to receive revenue or undertake expenditures on behalf of central government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.1_AID.ALIGNMENT",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.1_AID.ALIGNMENT",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.2_COORDINATED.TECH.COOP — Coordinated technical cooperation (% of total cooperation to education)",
+      "snippet": "Technical cooperation from development partners provided through coordinated programs and expressed as a percentage of the total disbursed technical cooperation. Coordinated technical cooperation is consistent with the capacity development priorities of the developing recipient government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and",
+      "full_text": "Technical cooperation from development partners provided through coordinated programs and expressed as a percentage of the total disbursed technical cooperation. Coordinated technical cooperation is consistent with the capacity development priorities of the developing recipient government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.2_COORDINATED.TECH.COOP",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.2_COORDINATED.TECH.COOP",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.3_PFM.COUNTRY.SYSTEMS — Use of public financial management country systems (% of total international aid to education)",
+      "snippet": "International education aid using national public financial management (PFM) systems and expressed as a percentage of the disbursed education aid for the government sector. PFM systems include budge execution procedures, financial reporting procedures and auditing procedures. Donors use national budget execution procedures when the funds they provide are managed according to the national budgeting procedures established in the general legislation and implemented by government. The use of national financial reporting means that donors do not impose additional requirements on governments for fin",
+      "full_text": "International education aid using national public financial management (PFM) systems and expressed as a percentage of the disbursed education aid for the government sector. PFM systems include budge execution procedures, financial reporting procedures and auditing procedures. Donors use national budget execution procedures when the funds they provide are managed according to the national budgeting procedures established in the general legislation and implemented by government. The use of national financial reporting means that donors do not impose additional requirements on governments for financial reporting. The use of national auditing procedures means that donors rely on the audit opinions issued by the country's supreme audit institution and on the government's normal financial reports/statements. Government sector aid includes aid disbursed in the context of an agreement with administrations (ministries, departments, agencies or municipalities) authorized to receive revenue or undertake expenditures on behalf of central government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.3_PFM.COUNTRY.SYSTEMS",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.3_PFM.COUNTRY.SYSTEMS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.4_PROCUREMENT.COUNTRY.SYSTEMS — Use of procurement country systems (% of total international aid to education)",
+      "snippet": "International education aid using national procurement systems and procedures expressed as a percentage of the disbursed education aid for the government sector. Donors use national procurement systems when the funds they provide for the implementation of projects and programs are managed according to the national procurement procedures as they were established in the general legislation and implemented by government. Government sector aid includes aid disbursed in the context of an agreement with administrations (ministries, departments, agencies or municipalities) authorized to receive reven",
+      "full_text": "International education aid using national procurement systems and procedures expressed as a percentage of the disbursed education aid for the government sector. Donors use national procurement systems when the funds they provide for the implementation of projects and programs are managed according to the national procurement procedures as they were established in the general legislation and implemented by government. Government sector aid includes aid disbursed in the context of an agreement with administrations (ministries, departments, agencies or municipalities) authorized to receive revenue or undertake expenditures on behalf of central government. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.4_PROCUREMENT.COUNTRY.SYSTEMS",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.4_PROCUREMENT.COUNTRY.SYSTEMS",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.5_PIU — Number of parallel implementation units, education sector",
+      "snippet": "Number of parallel implementation units (PIUs) in the education sector, as reported by the development donors. A project implementation unit (PIU) is parallel when it is created and operates outside existing country institutional and administrative structures at the behest of a donor. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and mana",
+      "full_text": "Number of parallel implementation units (PIUs) in the education sector, as reported by the development donors. A project implementation unit (PIU) is parallel when it is created and operates outside existing country institutional and administrative structures at the behest of a donor. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.5_PIU",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.5_PIU",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "9.6_PBA — Aid provided through program based approaches (% of international aid to education)",
+      "snippet": "International education aid provided in the context of programme-based approaches (PBAs) and expressed as a percentage of the total disbursed education aid. This indicator is measured by the donors’ use of (general or sector) budget support and/or joint financing mechanisms such as pool funding mechanisms. PBA is a way of engaging in development co-operation based on the principles of coordinated support for a locally owned programme of development, such as a national education plan. Programme-based approaches share the following features: Leadership by the host country; a single comprehensive",
+      "full_text": "International education aid provided in the context of programme-based approaches (PBAs) and expressed as a percentage of the total disbursed education aid. This indicator is measured by the donors’ use of (general or sector) budget support and/or joint financing mechanisms such as pool funding mechanisms. PBA is a way of engaging in development co-operation based on the principles of coordinated support for a locally owned programme of development, such as a national education plan. Programme-based approaches share the following features: Leadership by the host country; a single comprehensive programme and budget framework; a formalized process for donor coordination and harmonization of donor procedures; efforts to increase the use of country systems. This is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector, an unprecedented picture of aid effectiveness in the education sector that can be used as the basis for in-country dialogue and debate going forward. This information looks at how education aid is delivered and managed by development partners and governments.",
+      "url": "https://data.worldbank.org/indicator/9.6_PBA",
+      "_adapter": "world_bank",
+      "authors": [
+        "This indicator is part of the 2011 Monitoring Exercise on Development Effectiveness in the Education Sector. Data was collected in 2011 by the Global Partnership for Education (GPE) from Ministries of Education and development partners on selected Paris Declaration indicators, which were adapted for the education sector, and on other additional information. Three tools were used to collect this data: the Ministry of Education Questionnaire and the Donor questionnaire for quantitative data, and an Explanatory Note for qualitative data. The GPE Secretariat worked closely with Local Education Groups (LEGs ) to collect, process, produce, review and validate this information; and the Coordinating Agency or lead donor was tasked to coordinate the exercise with the LEG and to work with the Ministry of Education. Information refers to data from 2010. For further details in this exercise please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "9.6_PBA",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_LPR_ROPI — Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real labour productivity by main economic activity (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_LPR_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_LPR_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_CONTRIB — Contribution to year-on-year inflation by COICOP 1999 by country",
+      "snippet": "Contribution to year-on-year inflation by COICOP 1999 by country",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_CONTRIB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_CONTRIB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB — Contribution to year-on-year inflation by COICOP 2018 by country",
+      "snippet": "Contribution to year-on-year inflation by COICOP 2018 by country",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How inflation affects Japan’s “quantitatively eased” economy",
+      "snippet": "This article argues that the Bank of Japan is caught in a bind owing to both its quantitative easing policies of the last two decades and chronic inflation. In response to quantitative tightening abroad, the Bank of Japan is under pressure to raise interest rates and/or allow yields on ten-year government bonds to rise. This is because the response to inflation among G7 nations has undermined the yen, which have made clear the flaws of the Bank of Japan’s approach to restoring economic growth, namely quantitative easing as any attempt to adapt to international efforts to address inflation, usi",
+      "full_text": "This article argues that the Bank of Japan is caught in a bind owing to both its quantitative easing policies of the last two decades and chronic inflation. In response to quantitative tightening abroad, the Bank of Japan is under pressure to raise interest rates and/or allow yields on ten-year government bonds to rise. This is because the response to inflation among G7 nations has undermined the yen, which have made clear the flaws of the Bank of Japan’s approach to restoring economic growth, namely quantitative easing as any attempt to adapt to international efforts to address inflation, using monetary methods, runs the risk of triggering a cascade of loan defaults due to illiquidity issues both at home and in foreign markets. To demonstrate this, the article evaluates Japanese quantitative easing measures, including the Bank of Japan’s yield curve control policy, and assesses the problems it faces due to inflation and the responses to it, including monetary tightening abroad.",
+      "url": "https://openalex.org/W4389681785",
+      "_adapter": "openalex",
+      "authors": [
+        "Chris G. Pope"
+      ],
+      "venue": "Asian Review of Political Economy",
+      "publication_date": "2023",
+      "doi": "10.1007/s44216-023-00018-w",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "quantitative easing",
+        "Bank of Japan",
+        "inflation",
+        "yield curve control",
+        "monetary policy",
+        "quantitative tightening",
+        "interest rates",
+        "yen depreciation",
+        "loan default",
+        "illiquidity",
+        "Japan",
+        "Monetary Policy and Economic Impact",
+        "European Monetary and Fiscal Policies",
+        "Global Financial Crisis and Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Quantity Theory of Money, Quantitative Easing and the Missing Inflation Phenomenon",
+      "snippet": "Several explanations have been put forward for the observation that massive inflation has not appeared as a result of the explosive monetary growth generated by quantitative easing that was in 2008. Several plausible explanations have been put forward for this observation, but none of them can explain the huge gap between monetary inflation and price inflation. The alternative explanation presented in this paper is that monetary inflation is more reflected in stock prices than the CPI. It is demonstrated that by adjusting the CPI to reflect changes in stock prices, the gap between the trends o",
+      "full_text": "Several explanations have been put forward for the observation that massive inflation has not appeared as a result of the explosive monetary growth generated by quantitative easing that was in 2008. Several plausible explanations have been put forward for this observation, but none of them can explain the huge gap between monetary inflation and price inflation. The alternative explanation presented in this paper is that monetary inflation is more reflected in stock prices than the CPI. It is demonstrated that by adjusting the CPI to reflect changes in stock prices, the gap between the trends of the money supply the CPI can be almost eliminated.",
+      "url": "https://openalex.org/W4399427700",
+      "_adapter": "openalex",
+      "authors": [
+        "Imad A. Moosa",
+        "Khalid Al-Saad",
+        "Ibrahim Naser Khatatbeh"
+      ],
+      "venue": "Journal of Central Banking Theory and Practice",
+      "publication_date": "2024",
+      "doi": "10.2478/jcbtp-2024-0013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "quantity theory of money",
+        "quantitative easing",
+        "monetary inflation",
+        "inflation",
+        "money supply",
+        "stock prices",
+        "consumer price index",
+        "inflation expectations",
+        "monetary policy",
+        "Monetary Policy and Economic Impact",
+        "Economic theories and models",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Explaining inflation in the period of quantitative easing in Japan: Relative-price changes, aggregate demand, and monetary policy",
+      "snippet": "Explaining inflation in the period of quantitative easing in Japan: Relative-price changes, aggregate demand, and monetary policy",
+      "full_text": null,
+      "url": "https://openalex.org/W1973068485",
+      "_adapter": "openalex",
+      "authors": [
+        "Bernd Hayo",
+        "Hiroyuki Ono"
+      ],
+      "venue": "Journal of Asian Economics",
+      "publication_date": "2014",
+      "doi": "10.1016/j.asieco.2014.08.001",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "inflation",
+        "quantitative easing",
+        "relative price changes",
+        "sectoral asymmetry",
+        "aggregate demand",
+        "monetary policy",
+        "producer price index",
+        "supply-side inflation",
+        "deflation",
+        "disinflation",
+        "Japanese economy",
+        "Monetary Policy and Economic Impact",
+        "Economic Theory and Policy",
+        "Market Dynamics and Volatility"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantitative Easing, Inflation, and Federal Reserve Complicity",
+      "snippet": "Quantitative Easing, Inflation, and Federal Reserve Complicity",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4173549",
+      "_adapter": "crossref",
+      "authors": [
+        "Thomas Joseph Webster"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.4173549",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exiting from Quantitative Easing in an Era of Large Government Debt: Inflation or Default?",
+      "snippet": "Exiting from Quantitative Easing in an Era of Large Government Debt: Inflation or Default?",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4569238",
+      "_adapter": "crossref",
+      "authors": [
+        "Hidekazu Niwa"
+      ],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.2139/ssrn.4569238",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Rating-Based Regulations and Rating Inflation: New Evidence from Quantitative Easing Programs",
+      "snippet": "Rating-Based Regulations and Rating Inflation: New Evidence from Quantitative Easing Programs",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.4846866",
+      "_adapter": "crossref",
+      "authors": [
+        "Yao Tang",
+        "Xiao Xiao"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.2139/ssrn.4846866",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "THE MEASUREMENT OF INFLATION",
+      "snippet": "THE MEASUREMENT OF INFLATION",
+      "full_text": null,
+      "url": "https://doi.org/10.1142/9789814504928_0002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Quantitative Easing as a Highway to Hyperinflation",
+      "publication_date": "2013",
+      "doi": "10.1142/9789814504928_0002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quantitative Easing and Money Growth: Potential for Higher Inflation?",
+      "snippet": "Quantitative Easing and Money Growth: Potential for Higher Inflation?",
+      "full_text": null,
+      "url": "https://doi.org/10.20955/es.2012.4",
+      "_adapter": "crossref",
+      "authors": [
+        "Daniel L. Thornton"
+      ],
+      "venue": "Economic Synopses",
+      "publication_date": "2012",
+      "doi": "10.20955/es.2012.4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Free Market, Quantitative Easing, Asset Price Inflation and Inequality – Will Separate Asset Currency Help?",
+      "snippet": "The market economy progresses on the strength of human drive for income and accumulation. Income earned through rules-permitted activities brings prosperity. But for some economic agents, violation of laws and rules offers easier ways to earn income and wealth. The agents of law-enforcing authority may also patronize such violation, out of sheer greed. This process brings turmoil in the system and the authority tries to manage this tendency by following easy money policy. The outcome is asset price inflation and inequality of income and wealth. Gradually the system becomes vulnerable to econom",
+      "full_text": "The market economy progresses on the strength of human drive for income and accumulation. Income earned through rules-permitted activities brings prosperity. But for some economic agents, violation of laws and rules offers easier ways to earn income and wealth. The agents of law-enforcing authority may also patronize such violation, out of sheer greed. This process brings turmoil in the system and the authority tries to manage this tendency by following easy money policy. The outcome is asset price inflation and inequality of income and wealth. Gradually the system becomes vulnerable to economic, social and political crisis.&lt;br&gt;&lt;br&gt;This paper argues that one possible way to manage the asset price inflation without hurting the real economic growth is to introduce a separate currency for asset transactions. This helps in tracking asset price inflation better and gives the central bank an additional instrument to address macroeconomic problem of inequality and asset price bubble.",
+      "url": "https://doi.org/10.2139/ssrn.4124196",
+      "_adapter": "crossref",
+      "authors": [
+        "Debabrata Datta",
+        "Arghya Ganguli"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.2139/ssrn.4124196",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effect of Quantitative Easing on Inflation in Korea",
+      "snippet": "The Effect of Quantitative Easing on Inflation in Korea",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.3309049",
+      "_adapter": "crossref",
+      "authors": [
+        "Min-ho Nam"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2019",
+      "doi": "10.2139/ssrn.3309049",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "To the problem of turbulence in quantitative easing transmission channels and transactions network channels at quantitative easing policy implementation by central banks",
+      "snippet": "In agreement with the recent research findings in the econophysics, we propose that the nonlinear dynamic chaos can be generated by the turbulent capital flows in both the quantitative easing transmission channels and the transaction networks channels, when there are the laminar turbulent capital flows transitions in the financial system. We demonstrate that the capital flows in both the quantitative easing transmission channels and the transaction networks channels in the financial system can be accurately characterized by the Reynolds numbers. We explain that the transition to the nonlinear ",
+      "full_text": "In agreement with the recent research findings in the econophysics, we propose that the nonlinear dynamic chaos can be generated by the turbulent capital flows in both the quantitative easing transmission channels and the transaction networks channels, when there are the laminar turbulent capital flows transitions in the financial system. We demonstrate that the capital flows in both the quantitative easing transmission channels and the transaction networks channels in the financial system can be accurately characterized by the Reynolds numbers. We explain that the transition to the nonlinear dynamic chaos regime can be realized through the cascade of the Landau, Hopf bifurcations in the turbulent capital flows in both the quantitative easing transmission channels and the transaction networks channels in the financial system. We completed the computer modeling, using both the Nonlinear Dynamic Stochastic General Equilibrium Theory (NDSGET) and the Hydrodynamics Theory (HT), to accurately characterize the US economy in the conditions of the QE policy implementation by the US Federal Reserve. We found that the ability of the US financial system to adjust to the different levels of liquidity depends on the nonlinearities appearance in the QE transmission channels, and is limited by the laminar turbulent capital flows transitions in the QE transmission channels and the transaction networks channels in the US financial system. The proposed computer model allows us to make the accurate forecasts of the US economy performance in the cases, when there are the different levels of liquidity in the US financial system.",
+      "url": "https://arxiv.org/abs/1305.5656v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Dimitri O. Ledenyov",
+        "Viktor O. Ledenyov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2013-05-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1305.5656v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extraterrestrial Worlds",
+      "snippet": "The search for extraterrestrial life in the Solar System and beyond is a key science driver in astrobiology, planetary science, and astrophysics. A critical step is the identification and characterization of potential habitats, both to guide the search and to interpret its results. However, a well-accepted, self-consistent, flexible, and quantitative terminology and method of assessment of habitability are lacking. Our paper fills this gap based on a three year-long study by the NExSS Quantitative Habitability Science Working Group. We reviewed past studies of habitability, but find that the l",
+      "full_text": "The search for extraterrestrial life in the Solar System and beyond is a key science driver in astrobiology, planetary science, and astrophysics. A critical step is the identification and characterization of potential habitats, both to guide the search and to interpret its results. However, a well-accepted, self-consistent, flexible, and quantitative terminology and method of assessment of habitability are lacking. Our paper fills this gap based on a three year-long study by the NExSS Quantitative Habitability Science Working Group. We reviewed past studies of habitability, but find that the lack of a universally valid definition of life prohibits a universally applicable definition of habitability. A more nuanced approach is needed. We introduce a quantitative habitability assessment framework (QHF) that enables self-consistent, probabilistic assessment of the compatibility of two models: First, a habitat model, which describes the probability distributions of key conditions in the habitat. Second, a viability model, which describes the probability that a metabolism is viable given a set of environmental conditions. We provide an open-source implementation of this framework and four examples as a proof of concept: (a) Comparison of two exoplanets for observational target prioritization; (b) Interpretation of atmospheric O2 detection in two exoplanets; (c) Subsurface habitability of Mars; and (d) Ocean habitability in Europa. These examples demonstrate that our framework can self-consistently inform astrobiology research over a broad range of questions. The proposed framework is modular so that future work can expand the range and complexity of models available, both for habitats and for metabolisms.",
+      "url": "https://arxiv.org/abs/2505.22808v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Daniel Apai",
+        "Rory Barnes",
+        "Matthew M. Murphy",
+        "Tim Lichtenberg",
+        "Noah Tuchow",
+        "Regis Ferriere",
+        "Kevin Wagner",
+        "Antonin Affholder",
+        "Renu Malhotra",
+        "Baptiste Journaux",
+        "Allona Vazan",
+        "Ramses Ramirez",
+        "Abel Mendez",
+        "Stephen R. Kane",
+        "Veronica H. Klawender",
+        "NExSS Quantitative Habitability Science Working Group"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-28",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.22808v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inflation: a Python library for classical and quantum causal compatibility",
+      "snippet": "We introduce Inflation, a Python library for assessing whether an observed probability distribution is compatible with a causal explanation. This is a central problem in both theoretical and applied sciences, which has recently witnessed significant advances from the area of quantum nonlocality, namely, in the development of inflation techniques. Inflation is an extensible toolkit that is capable of solving pure causal compatibility problems and optimization over (relaxations of) sets of compatible correlations in both the classical and quantum paradigms. The library is designed to be modular ",
+      "full_text": "We introduce Inflation, a Python library for assessing whether an observed probability distribution is compatible with a causal explanation. This is a central problem in both theoretical and applied sciences, which has recently witnessed significant advances from the area of quantum nonlocality, namely, in the development of inflation techniques. Inflation is an extensible toolkit that is capable of solving pure causal compatibility problems and optimization over (relaxations of) sets of compatible correlations in both the classical and quantum paradigms. The library is designed to be modular and with the ability of being ready-to-use, while keeping an easy access to low-level objects for custom modifications.",
+      "url": "https://arxiv.org/abs/2211.04483v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Emanuel-Cristian Boghiu",
+        "Elie Wolfe",
+        "Alejandro Pozas-Kerstjens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-11-08",
+      "doi": "10.22331/q-2023-05-04-996",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2211.04483v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inflection point inflation and reheating",
+      "snippet": "We revisit the inflection point inflation with an extended discussion to large field values and consider the reheating effects on the inflationary predictions. Parametrizing the reheating dynamics in terms of the reheating temperature and the equation of state during inflation, we show how the observationally favored parameter space of inflection point inflation is affected by reheating dynamics. Consequently, we apply the general results to the inflation models with non-minimal coupling, such as the SM Higgs inflation and the $B-L$ Higgs inflation.",
+      "full_text": "We revisit the inflection point inflation with an extended discussion to large field values and consider the reheating effects on the inflationary predictions. Parametrizing the reheating dynamics in terms of the reheating temperature and the equation of state during inflation, we show how the observationally favored parameter space of inflection point inflation is affected by reheating dynamics. Consequently, we apply the general results to the inflation models with non-minimal coupling, such as the SM Higgs inflation and the $B-L$ Higgs inflation.",
+      "url": "https://arxiv.org/abs/1601.05979v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Soo-Min Choi",
+        "Hyun Min Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-01-22",
+      "doi": "10.1140/epjc/s10052-016-4150-5",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1601.05979v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Complex Field Inflation",
+      "snippet": "We report first study of complex field inflation. Although understood as a specific two-field inflation, a complex field inflation is able to make more robust model predictions on primordial curvature perturbation. Explicitly we discuss the model realizations of complex chaotic and exponential inflation in various large-field contexts. Both complex field models contain a single complex scalar together with only two free parameters. Using numerical handles aimed to calculate primordial curvature perturbation from multifield inflation, we show that both models are compatible with current Planck ",
+      "full_text": "We report first study of complex field inflation. Although understood as a specific two-field inflation, a complex field inflation is able to make more robust model predictions on primordial curvature perturbation. Explicitly we discuss the model realizations of complex chaotic and exponential inflation in various large-field contexts. Both complex field models contain a single complex scalar together with only two free parameters. Using numerical handles aimed to calculate primordial curvature perturbation from multifield inflation, we show that both models are compatible with current Planck data, and the individual surviving parameter space can be substantially or fully probed by future CMB-S4 experiments.",
+      "url": "https://arxiv.org/abs/2106.00977v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ruopeng Zhang",
+        "Sibo Zheng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.00977v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Generalized Non-Commutative Inflation",
+      "snippet": "Non-commutative geometry indicates a deformation of the energy-momentum dispersion relation $f(E)\\equiv\\frac{E}{pc}(\\neq 1)$ for massless particles. This distorted energy-momentum relation can affect the radiation dominated phase of the universe at sufficiently high temperature. This prompted the idea of non-commutative inflation by Alexander, Brandenberger and Magueijo (2003, 2005 and 2007). These authors studied a one-parameter family of non-relativistic dispersion relation that leads to inflation: the $α$ family of curves $f(E)=1+(λE)^α$. We show here how the conceptually different structur",
+      "full_text": "Non-commutative geometry indicates a deformation of the energy-momentum dispersion relation $f(E)\\equiv\\frac{E}{pc}(\\neq 1)$ for massless particles. This distorted energy-momentum relation can affect the radiation dominated phase of the universe at sufficiently high temperature. This prompted the idea of non-commutative inflation by Alexander, Brandenberger and Magueijo (2003, 2005 and 2007). These authors studied a one-parameter family of non-relativistic dispersion relation that leads to inflation: the $α$ family of curves $f(E)=1+(λE)^α$. We show here how the conceptually different structure of symmetries of non-commutative spaces can lead, in a mathematically consistent way, to the fundamental equations of non-commutative inflation driven by radiation. We describe how this structure can be considered independently of (but including) the idea of non-commutative spaces as a starting point of the general inflationary deformation of $SL(2,\\mathbb{C})$. We analyze the conditions on the dispersion relation that leads to inflation as a set of inequalities which plays the same role as the slow roll conditions on the potential of a scalar field. We study conditions for a possible numerical approach to obtain a general one parameter family of dispersion relations that lead to successful inflation.",
+      "url": "https://arxiv.org/abs/1102.4828v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "U. D. Machado",
+        "R. Opher"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-02-23",
+      "doi": "10.1088/0264-9381/29/6/065003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1102.4828v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A review of Quintessential Inflation",
+      "snippet": "We compute numerically the reheating temperature due to the gravitational production of conformally coupled superheavy particles during the phase transition from the end of inflation to the beginning of kination in two different Quintessential Inflation (QI) scenarios, namely Lorentzian Quintessential Inflation (LQI) and $α$-attractors in the context of Quintessential Inflation ($α$-QI). Once these superheavy particles have been created, they must decay into lighter ones to form a relativistic plasma, whose energy density will eventually dominate the one of the inflaton field in order to rehea",
+      "full_text": "We compute numerically the reheating temperature due to the gravitational production of conformally coupled superheavy particles during the phase transition from the end of inflation to the beginning of kination in two different Quintessential Inflation (QI) scenarios, namely Lorentzian Quintessential Inflation (LQI) and $α$-attractors in the context of Quintessential Inflation ($α$-QI). Once these superheavy particles have been created, they must decay into lighter ones to form a relativistic plasma, whose energy density will eventually dominate the one of the inflaton field in order to reheat after inflation our universe with a very high temperature, in both cases greater than $10^7$ GeV, contrary to the usual belief that heavy masses suppress the particle production and, thus, lead to an inefficient reheating temperature. Finally, we will show that the over-production of Gravitational Waves (GWs) during this phase transition, when one deals with our models, does not disturb the Big Bang Nucleosynthesis (BBN) success.",
+      "url": "https://arxiv.org/abs/2108.11144v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jaume de Haro",
+        "Llibert Aresté Saló"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-25",
+      "doi": "10.3390/galaxies9040073",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.11144v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -769,5 +1822,27 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "repec": 171.7,
+      "world_bank": 1639.4,
+      "oecd": 262.9,
+      "openalex": 923.3,
+      "crossref": 2986.5,
+      "arxiv": 775.9
+    }
+  },
+  "topic": {
+    "query": "quantitative easing raise inflation",
+    "keyword_query": "quantitative easing raise inflation",
+    "subject": [
+      "quantitative",
+      "easing",
+      "raise",
+      "inflation"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:48:51Z"
   }
 }

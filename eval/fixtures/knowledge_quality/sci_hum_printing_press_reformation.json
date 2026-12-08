@@ -16,12 +16,18 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
       "openalex": "What role did the printing press play in the Protestant Reformation",
       "arxiv": "What role did the printing press play in the Protestant Reformation"
+    },
+    "topic": {
+      "openalex": "role printing press play Protestant Reformation",
+      "crossref": "role printing press play Protestant Reformation",
+      "arxiv": "role printing press play Protestant Reformation"
     }
   },
   "candidates": [
@@ -44,6 +50,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -74,6 +85,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -102,6 +118,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -130,6 +151,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -156,6 +182,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -184,6 +215,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -313,6 +349,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -376,6 +417,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -408,6 +454,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -443,10 +494,467 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "THE REFORMATION AND THE BOOK: A RECONSIDERATION",
+      "snippet": "Perceptions of the role of the book in the Reformation are shaped by our knowledge of the German print world during the first decades of Protestant expansion. All indications point to evangelical domination of the press in the years when Luther first became a public figure, when the printed book undoubtedly played a crucial role in the dissemination of the evangelical message, and printing enjoyed a period of exuberant growth. But it is by no means certain that assumptions derived from this German model hold good for other parts of Europe. This article re-examines the German paradigm of book a",
+      "full_text": "Perceptions of the role of the book in the Reformation are shaped by our knowledge of the German print world during the first decades of Protestant expansion. All indications point to evangelical domination of the press in the years when Luther first became a public figure, when the printed book undoubtedly played a crucial role in the dissemination of the evangelical message, and printing enjoyed a period of exuberant growth. But it is by no means certain that assumptions derived from this German model hold good for other parts of Europe. This article re-examines the German paradigm of book and Reformation in the light of two recent bibliographical projects. The first, a trial survey of publishing outputs throughout Europe, demonstrates that the different regional print cultures that made up the European book world were organized in radically contrasting ways. These structural differences were highly significant from the point of view of assisting or impeding the output of controversial literature. The lessons from this survey are then applied to an individual case study, France, which, it emerges, deviated from the German model in almost every particular. Together these two sets of data force us to call into question the natural affinity between print and Protestantism suggested by the German paradigm.",
+      "url": "https://openalex.org/W2129362610",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew Pettegree",
+        "MATTHEW HALL"
+      ],
+      "venue": "The Historical Journal",
+      "publication_date": "2004",
+      "doi": "10.1017/s0018246x04003991",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Reformation",
+        "printed books",
+        "print culture",
+        "Protestantism",
+        "Martin Luther",
+        "German printing",
+        "French printing",
+        "polemics",
+        "early modern publishing",
+        "Reformation and Early Modern Christianity",
+        "Libraries, Manuscripts, and Books",
+        "German Literature and Culture Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "THE IMPACT OF THE PROTESTANT REFORMATION ON THE NETHERLANDS",
+      "snippet": "This article provides a comprehensive analysis of the historical, sociocultural, economic, and political impact of the Protestant Reformation in the Netherlands, emphasizing the role of Calvinism as a transformative force. The research traces the journey from the origins of the Reformed movement in the sixteenth century — through its precursors in the Devotio Moderna and the influences of Jan Łaski, Guido de Brès, and William of Orange — to the theological consolidation at the Synod of Dort (1618–1619) and the social, educational, and economic developments that defined the Dutch Golden Age of ",
+      "full_text": "This article provides a comprehensive analysis of the historical, sociocultural, economic, and political impact of the Protestant Reformation in the Netherlands, emphasizing the role of Calvinism as a transformative force. The research traces the journey from the origins of the Reformed movement in the sixteenth century — through its precursors in the Devotio Moderna and the influences of Jan Łaski, Guido de Brès, and William of Orange — to the theological consolidation at the Synod of Dort (1618–1619) and the social, educational, and economic developments that defined the Dutch Golden Age of the seventeenth century. The study examines how the principle of Sola Scriptura drove a revolution in literacy, how the Statenvertaling (1637) standardised the language and access to knowledge, and how the Protestant work ethic shaped the capitalist spirit that enabled the rise of the Dutch East India Company (VOC) and the Amsterdam Exchange Bank. The analysis extends to the republican political structuring of the United Provinces, Abraham Kuyper's doctrine of Sphere Sovereignty, and the profound secularisation characterising the contemporary Netherlands. It concludes that the Reformation was not merely a religious event, but a first-order civilisational engine.",
+      "url": "https://openalex.org/W7166848871",
+      "_adapter": "openalex",
+      "authors": [
+        "José Dalvo Maia Neto",
+        "Fabrício Miguel Sousa e Silva",
+        "Luis Andre Nobrega Bastos",
+        "Francisco Aldairton Ribeiro Carvalho Junior",
+        "Sávio Alexandre Caldas Bezerra",
+        "David Herculano"
+      ],
+      "venue": "Seven Editora eBooks",
+      "publication_date": "2026",
+      "doi": "10.56238/sevened2026.019-114",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Reformation",
+        "Reformed theology",
+        "Netherlands",
+        "Dutch Golden Age",
+        "Synod of Dort",
+        "sola scriptura",
+        "literacy",
+        "Protestant ethic",
+        "Dutch East India Company",
+        "United Provinces",
+        "sphere sovereignty",
+        "Abraham Kuyper",
+        "secularization",
+        "William of Orange",
+        "Devotio Moderna",
+        "Reformation and Early Modern Christianity"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "An “Epistolary Reformation”",
+      "snippet": "<p>Letter exchange occupies a significant and growing role in the activities of the Protestant Reformers. This chapter offers explanations for its growing significance in the evolution of the Protestant Reformation. It analyses what over a century of investment in editing the correspondence of the magisterial Reformers has achieved. It offers a yearly profile of the surviving editorial correspondence. At the same time, it underlines the limitations of our concentration on the letters of magisterial Reformers by examining the role of letter exchange in the political evolution of the Protestant ",
+      "full_text": "<p>Letter exchange occupies a significant and growing role in the activities of the Protestant Reformers. This chapter offers explanations for its growing significance in the evolution of the Protestant Reformation. It analyses what over a century of investment in editing the correspondence of the magisterial Reformers has achieved. It offers a yearly profile of the surviving editorial correspondence. At the same time, it underlines the limitations of our concentration on the letters of magisterial Reformers by examining the role of letter exchange in the political evolution of the Protestant Reformation in the sixteenth century, and especially in the context of the coalitions at a distance that sustained it. It ends by evoking martyr letters, as found in the martyrologies of John Foxe and Jean Crespin, but also in a devotional context in Hutterite and Anabaptist dissenting traditions.</p>",
+      "url": "https://doi.org/10.1093/oxfordhb/9780199646920.013.12",
+      "_adapter": "crossref",
+      "authors": [
+        "Mark Greengrass"
+      ],
+      "venue": "The Oxford Handbook of the Protestant Reformations",
+      "publication_date": "2016",
+      "doi": "10.1093/oxfordhb/9780199646920.013.12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Printing Press and Reformation",
+      "snippet": "The Printing Press and Reformation",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781784422387.ch-004",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Illuminated Manuscripts",
+      "publication_date": "2017",
+      "doi": "10.5040/9781784422387.ch-004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Catholicism, Protestant Reformation, and The Two Gentlemen of Verona",
+      "snippet": "Catholicism, Protestant Reformation, and The Two Gentlemen of Verona",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781351149242-1",
+      "_adapter": "crossref",
+      "authors": [
+        "Maurice Hunt"
+      ],
+      "venue": "Shakespeare’s Religious Allusiveness",
+      "publication_date": "2019",
+      "doi": "10.4324/9781351149242-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Faithful Partner: The Role and Agency of Pastors' Wives in the Protestant Reformation",
+      "snippet": "Faithful Partner: The Role and Agency of Pastors' Wives in the Protestant Reformation",
+      "full_text": null,
+      "url": "https://doi.org/10.33915/etd.12579",
+      "_adapter": "crossref",
+      "authors": [
+        "Elizabeth M Dubendorfer"
+      ],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.33915/etd.12579",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Seeing God: Protestant Visions of the Father",
+      "snippet": "Seeing God: Protestant Visions of the Father",
+      "full_text": null,
+      "url": "https://doi.org/10.1163/9789004236028_007",
+      "_adapter": "crossref",
+      "authors": [
+        "David J. Davis"
+      ],
+      "venue": "Seeing Faith, Printing Pictures: Religious Identity during the English Reformation",
+      "publication_date": "2013",
+      "doi": "10.1163/9789004236028_007",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Geographies of the Protestant Reformation",
+      "snippet": "<p>This chapter considers the dynamic geography of Protestant Europe. It analyzes attempts to map the impact of Protestantism across the Continent, highlighting the difficulty of presenting any sort of reliable depiction of the complex ways in which Protestant and Catholic societies divided and shared space in Europe. It examines the relationship between Protestant confessional frontiers and state borders. It also considers key factors that help to explain the spread and extent of Protestantism focusing on the role of towns and of linguistic affinity. It concludes by referencing a text on trav",
+      "full_text": "<p>This chapter considers the dynamic geography of Protestant Europe. It analyzes attempts to map the impact of Protestantism across the Continent, highlighting the difficulty of presenting any sort of reliable depiction of the complex ways in which Protestant and Catholic societies divided and shared space in Europe. It examines the relationship between Protestant confessional frontiers and state borders. It also considers key factors that help to explain the spread and extent of Protestantism focusing on the role of towns and of linguistic affinity. It concludes by referencing a text on traveling across Europe on the outbreak of the Thirty Years War to reflect on the spatial imagination of Protestants.</p>",
+      "url": "https://doi.org/10.1093/oxfordhb/9780199646920.013.24",
+      "_adapter": "crossref",
+      "authors": [
+        "Graeme Murdock"
+      ],
+      "venue": "The Oxford Handbook of the Protestant Reformations",
+      "publication_date": "2016",
+      "doi": "10.1093/oxfordhb/9780199646920.013.24",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Protestant Bodies: Gesture in the English Reformation",
+      "snippet": "Protestant Bodies: Gesture in the English Reformation",
+      "full_text": null,
+      "url": "https://doi.org/10.1080/13574175.2026.2732068",
+      "_adapter": "crossref",
+      "authors": [
+        "Harriet Lyon"
+      ],
+      "venue": "Reformation",
+      "publication_date": "2026",
+      "doi": "10.1080/13574175.2026.2732068",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Missionaries’ impact on printing technology",
+      "snippet": "Missionaries’ impact on printing technology",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203939918-13",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Origins of the Modern Chinese Press",
+      "publication_date": "2007",
+      "doi": "10.4324/9780203939918-13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the role of magnetosonic solitons in perpendicular collisionless shock reformation",
+      "snippet": "The nature of the magnetic structure arising from ion specular reflection in shock compression studies is examined by means of 1d particle in cell simulations. Propagation speed, field profiles and supporting currents for this magnetic structure are shown to be consistent with a magnetosonic soliton. Coincidentally, this structure and its evolution are typical of foot structures observed in perpendicular shock reformation. To reconcile these two observations, we propose, for the first time, that shock reformation can be explained as the result of the formation, growth and subsequent transition",
+      "full_text": "The nature of the magnetic structure arising from ion specular reflection in shock compression studies is examined by means of 1d particle in cell simulations. Propagation speed, field profiles and supporting currents for this magnetic structure are shown to be consistent with a magnetosonic soliton. Coincidentally, this structure and its evolution are typical of foot structures observed in perpendicular shock reformation. To reconcile these two observations, we propose, for the first time, that shock reformation can be explained as the result of the formation, growth and subsequent transition to a super-critical shock of a magnetosonic soliton. This argument is further supported by the remarkable agreement found between the period of the soliton evolution cycle and classical reformation results. This new result suggests that the unique properties of solitons can be used to shed new light on the long-standing issue of shock non-stationarity and its role on particle acceleration.",
+      "url": "https://arxiv.org/abs/1702.08706v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Renaud Gueroult",
+        "Yukiharu Oshawa",
+        "Nathaniel J. Fisch"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-02-28",
+      "doi": "10.1103/PhysRevLett.118.125101",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1702.08706v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PlayFusion: Skill Acquisition via Diffusion from Language-Annotated Play",
+      "snippet": "Learning from unstructured and uncurated data has become the dominant paradigm for generative approaches in language and vision. Such unstructured and unguided behavior data, commonly known as play, is also easier to collect in robotics but much more difficult to learn from due to its inherently multimodal, noisy, and suboptimal nature. In this paper, we study this problem of learning goal-directed skill policies from unstructured play data which is labeled with language in hindsight. Specifically, we leverage advances in diffusion models to learn a multi-task diffusion model to extract roboti",
+      "full_text": "Learning from unstructured and uncurated data has become the dominant paradigm for generative approaches in language and vision. Such unstructured and unguided behavior data, commonly known as play, is also easier to collect in robotics but much more difficult to learn from due to its inherently multimodal, noisy, and suboptimal nature. In this paper, we study this problem of learning goal-directed skill policies from unstructured play data which is labeled with language in hindsight. Specifically, we leverage advances in diffusion models to learn a multi-task diffusion model to extract robotic skills from play data. Using a conditional denoising diffusion process in the space of states and actions, we can gracefully handle the complexity and multimodality of play data and generate diverse and interesting robot behaviors. To make diffusion models more useful for skill learning, we encourage robotic agents to acquire a vocabulary of skills by introducing discrete bottlenecks into the conditional behavior generation process. In our experiments, we demonstrate the effectiveness of our approach across a wide variety of environments in both simulation and the real world. Results visualizations and videos at https://play-fusion.github.io",
+      "url": "https://arxiv.org/abs/2312.04549v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lili Chen",
+        "Shikhar Bahl",
+        "Deepak Pathak"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.04549v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fused Spectatorship: Designing Bodily Experiences Where Spectators Become Players",
+      "snippet": "Spectating digital games can be exciting. However, due to its vicarious nature, spectators often wish to engage in the gameplay beyond just watching and cheering. To blur the boundaries between spectators and players, we propose a novel approach called \"Fused Spectatorship\", where spectators watch their hands play games by loaning bodily control to a computational Electrical Muscle Stimulation (EMS) system. To showcase this concept, we designed three games where spectators loan control over both their hands to the EMS system and watch them play these competitive and collaborative games. A stud",
+      "full_text": "Spectating digital games can be exciting. However, due to its vicarious nature, spectators often wish to engage in the gameplay beyond just watching and cheering. To blur the boundaries between spectators and players, we propose a novel approach called \"Fused Spectatorship\", where spectators watch their hands play games by loaning bodily control to a computational Electrical Muscle Stimulation (EMS) system. To showcase this concept, we designed three games where spectators loan control over both their hands to the EMS system and watch them play these competitive and collaborative games. A study with 12 participants suggested that participants could not distinguish if they were watching their hands play, or if they were playing the games themselves. We used our results to articulate four spectator experience themes and four fused spectator types, the behaviours they elicited and offer one design consideration to support each of these behaviours. We also discuss the ethical design considerations of our approach to help game designers create future fused spectatorship experiences.",
+      "url": "https://arxiv.org/abs/2307.11297v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Rakesh Patibanda",
+        "Aryan Saini",
+        "Nathalie Overdevest",
+        "Maria F. Montoya",
+        "Xiang Li",
+        "Yuzheng Chen",
+        "Shreyas Nisal",
+        "Josh Andres",
+        "Jarrod Knibbe",
+        "Elise van den Hoven",
+        "Florian 'Floyd' Mueller"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-07-21",
+      "doi": "10.1145/3611049",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2307.11297v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Mars in the Australian Press, 1875-1899. 1. Interpretation, Authority and Planetary Science",
+      "snippet": "[Abridged] In the late nineteenth century, Mars emerged as one of the most intensively reported astronomical objects in the popular press, driven by favourable oppositions, improved telescopic capabilities and growing speculation regarding planetary habitability. I examine how Mars was interpreted in Australian newspapers between the 1870s and 1899, focusing on the ways in which astronomical knowledge was framed, contextualised and debated within a colonial media environment. Drawing on a large collection of digitised newspaper articles, I analyse how observational authority, instrumental cred",
+      "full_text": "[Abridged] In the late nineteenth century, Mars emerged as one of the most intensively reported astronomical objects in the popular press, driven by favourable oppositions, improved telescopic capabilities and growing speculation regarding planetary habitability. I examine how Mars was interpreted in Australian newspapers between the 1870s and 1899, focusing on the ways in which astronomical knowledge was framed, contextualised and debated within a colonial media environment. Drawing on a large collection of digitised newspaper articles, I analyse how observational authority, instrumental credibility and individual expertise were harnessed in press reporting. The paper situates Australian Mars coverage within a global network of scientific communication dominated by metropolitan centres in Europe and North America, while highlighting the distinctive role played by southern-hemisphere visibility. Australian observatories and observers were frequently positioned as contributors of confirmatory observation rather than interpretive leadership, reinforcing a pattern of locally grounded but internationally oriented scientific engagement. The analysis traces a shift from early emphasis on disciplined observation and measurement to later periods characterised by contested interpretations, particularly surrounding the so-called Martian \"canals\" and the speculative claims advanced by personalities such as Percival Lowell in the USA. By examining how newspapers mediated between observational astronomy, engineering analogies and popular imagination, this study contributes to a broader understanding of how planetary science entered public discourse beyond metropolitan centres. In doing so, it underscores the active role of colonial newspapers in shaping scientific meaning and situates Australian Mars reporting within the wider history of nineteenth-century astronomical culture.",
+      "url": "https://arxiv.org/abs/2603.23563v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Richard de Grijs"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-24",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.23563v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
       "label_source": "model"
     }
-  ]
+  ],
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 707.4,
+      "crossref": 2254.8,
+      "arxiv": 506.9
+    }
+  },
+  "topic": {
+    "query": "role printing press play Protestant Reformation",
+    "keyword_query": "role printing press play Protestant Reformation",
+    "subject": [
+      "printing",
+      "press",
+      "play",
+      "Protestant",
+      "Reformation"
+    ],
+    "facet": [
+      "role"
+    ],
+    "captured_at": "2026-12-08T06:44:42Z"
+  }
 }

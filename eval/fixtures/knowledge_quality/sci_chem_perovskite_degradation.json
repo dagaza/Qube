@@ -23,6 +23,11 @@
     "production": {
       "openalex": "Why do perovskite solar cells degrade",
       "arxiv": "Why do perovskite solar cells degrade"
+    },
+    "topic": {
+      "openalex": "perovskite solar cells degrade",
+      "crossref": "perovskite solar cells degrade",
+      "arxiv": "perovskite solar cells degrade"
     }
   },
   "candidates": [
@@ -284,6 +289,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -323,6 +333,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -366,6 +381,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -395,6 +415,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -439,6 +464,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -469,6 +499,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -591,6 +626,581 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Organometal halide perovskite solar cells: degradation and stability",
+      "snippet": "What are the bottlenecks for organometal halide perovskite solar cells to achieve the stability required for commercialization?",
+      "full_text": "What are the bottlenecks for organometal halide perovskite solar cells to achieve the stability required for commercialization?",
+      "url": "https://openalex.org/W1802734970",
+      "_adapter": "openalex",
+      "authors": [
+        "Taame Abraha Berhe",
+        "Wei-Nien Joe Su",
+        "Ching‐Hsiang Chen",
+        "Chun‐Jern Pan",
+        "Ju‐Hsiang Cheng",
+        "Hung-Ming Chen",
+        "Meng‐Che Tsai",
+        "Liang‐Yih Chen",
+        "Amare Aregahegn Dubale",
+        "Bing‐Joe Hwang"
+      ],
+      "venue": "Energy & Environmental Science",
+      "publication_date": "2016",
+      "doi": "10.1039/c5ee02733k",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "organometallic halide perovskites",
+        "perovskite solar cells",
+        "device stability",
+        "degradation mechanism",
+        "commercialization barriers",
+        "Perovskite Materials and Applications",
+        "Organic Electronics and Photovoltaics",
+        "Silicon and Solar Cell Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stability of Perovskite Solar Cells: Degradation Mechanisms and Remedies",
+      "snippet": "Inorganic–organic metal halide perovskite light harvester-based perovskite solar cells (PSCs) have come to the limelight of solar cell research due to their rapid growth in efficiency. At present, stability and reliability are challenging aspects concerning the Si-based or thin film-based commercial devices. Commercialization of perovskite solar cells remains elusive due to the lack of stability of these devices under real operational conditions, especially for longer duration use. A large number of researchers have been engaged in an ardent effort to improve the stability of perovskite solar ",
+      "full_text": "Inorganic–organic metal halide perovskite light harvester-based perovskite solar cells (PSCs) have come to the limelight of solar cell research due to their rapid growth in efficiency. At present, stability and reliability are challenging aspects concerning the Si-based or thin film-based commercial devices. Commercialization of perovskite solar cells remains elusive due to the lack of stability of these devices under real operational conditions, especially for longer duration use. A large number of researchers have been engaged in an ardent effort to improve the stability of perovskite solar cells. Understanding the degradation mechanisms has been the primary importance before exploring the remedies for degradation. In this review, a methodical understanding of various degradation mechanisms of perovskites and perovskite solar cells is presented followed by a discussion on different steps taken to overcome the stability issues. Recent insights on degradation mechanisms are discussed. Various approaches of stability enhancement are reviewed with an emphasis on reports that complied with the operational standard for practical application in a commercial solar module. The operational stability standard enacted by the International Electrotechnical Commission is especially discussed with reports that met the requirements or showed excellent results, which is the most important criterion to evaluate a device’s actual prospect to be utilized for practical applications in commercial solar modules. An overall understanding of degradation pathways in perovskites and perovskite solar cells and steps taken to overcome those with references including state-of-the-art devices with promising operational stability can be gained from this review.",
+      "url": "https://openalex.org/W3195661742",
+      "_adapter": "openalex",
+      "authors": [
+        "Sayantan Mazumdar",
+        "Ying Zhao",
+        "Xiaodan Zhang"
+      ],
+      "venue": "Frontiers in Electronics",
+      "publication_date": "2021",
+      "doi": "10.3389/felec.2021.712785",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "device stability",
+        "degradation mechanism",
+        "halide perovskites",
+        "stability enhancement",
+        "Perovskite Materials and Applications",
+        "Silicon and Solar Cell Technologies",
+        "Organic Electronics and Photovoltaics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Advancements in the stability of perovskite solar cells: degradation mechanisms and improvement approaches",
+      "snippet": "Recently, organic metal halide perovskites have emerged as one of the most promising photoactive materials in the field of photovoltaics.",
+      "full_text": "Recently, organic metal halide perovskites have emerged as one of the most promising photoactive materials in the field of photovoltaics.",
+      "url": "https://openalex.org/W2319655297",
+      "_adapter": "openalex",
+      "authors": [
+        "Bobo Li",
+        "Yafang Li",
+        "Chaoyue Zheng",
+        "Deqing Gao",
+        "Wei Huang"
+      ],
+      "venue": "RSC Advances",
+      "publication_date": "2016",
+      "doi": "10.1039/c5ra27424a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "device stability",
+        "degradation mechanism",
+        "organic-inorganic hybrid perovskites",
+        "halide perovskites",
+        "photovoltaics",
+        "Perovskite Materials and Applications",
+        "Organic Electronics and Photovoltaics",
+        "Silicon and Solar Cell Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques",
+      "snippet": "It is certain that perovskite materials must be a game-changer in the solar industry as long as their stability reaches a level comparable with the lifetime of a commercialized Si photovoltaic. However, the operational stability of perovskite solar cells and modules still remains unresolved, especially when devices operate in practical energy-harvesting modes represented by maximum power point tracking under 1 sun illumination at ambient conditions. This review article covers from fundamental aspects of perovskite instability including chemical decomposition pathways under light soaking and el",
+      "full_text": "It is certain that perovskite materials must be a game-changer in the solar industry as long as their stability reaches a level comparable with the lifetime of a commercialized Si photovoltaic. However, the operational stability of perovskite solar cells and modules still remains unresolved, especially when devices operate in practical energy-harvesting modes represented by maximum power point tracking under 1 sun illumination at ambient conditions. This review article covers from fundamental aspects of perovskite instability including chemical decomposition pathways under light soaking and electrical bias, to recent advances and techniques that effectively prevent such degradation of perovskite solar cells and modules. In particular, fundamental causes for permanent degradation due to ion migration and trapped charges are overviewed and explain their interplay between ions and charges. Based on the degradation mechanism, recent advances on the strategies are discussed to slow down the degradation during operation for a practical use of perovskite-based solar devices.",
+      "url": "https://openalex.org/W4388982470",
+      "_adapter": "openalex",
+      "authors": [
+        "Namyoung Ahn",
+        "Mansoo Choi"
+      ],
+      "venue": "Advanced Science",
+      "publication_date": "2023",
+      "doi": "10.1002/advs.202306110",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "device stability",
+        "degradation mechanism",
+        "ion migration",
+        "trapped charge",
+        "light soaking",
+        "maximum power point tracking",
+        "stabilization method",
+        "perovskite solar modules",
+        "chemical decomposition",
+        "Perovskite Materials and Applications",
+        "Silicon and Solar Cell Technologies",
+        "Organic Electronics and Photovoltaics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Insight to perovskite solar cell degradation from the transient response",
+      "snippet": "The study of perovskite solar cells degradation is a complex issue due to the multitude of phenomena that can contribute to it. Normally the degradation can produce two main impacts, decrease of charge collection (lowering photocurrent) or increase of recombination (lowering photovoltage). We need to find dynamical signatures of the phenomena causing these effects to discover the physical reasons for the devaluated performance. Recently, we have obtained new insights using a model that combines several electronic and ionic processes, that can produce capacitive and inductive response in differ",
+      "full_text": "The study of perovskite solar cells degradation is a complex issue due to the multitude of phenomena that can contribute to it. Normally the degradation can produce two main impacts, decrease of charge collection (lowering photocurrent) or increase of recombination (lowering photovoltage). We need to find dynamical signatures of the phenomena causing these effects to discover the physical reasons for the devaluated performance. Recently, we have obtained new insights using a model that combines several electronic and ionic processes, that can produce capacitive and inductive response in different circumstances. These models are very successful to describe huge memory effects and hysteresis in perovskite memristors, by the combination of different techniques: current-voltage scan, time transients, and impedance spectroscopy. Here we show the changes of impedance spectroscopy and time transients as a diagnosis of evolution of degradation in the perovskite solar cells. This analysis expands the tools available for understanding the transformation of perovskite solar cells under working conditions.",
+      "url": "https://openalex.org/W4409062216",
+      "_adapter": "openalex",
+      "authors": [
+        "Juan Bisquert",
+        "Enrique H. Balaguera"
+      ],
+      "venue": "MATSUS Spring Conference",
+      "publication_date": "2024",
+      "doi": "10.29363/nanoge.matsusspring.2025.055",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "device degradation",
+        "transient response",
+        "impedance spectroscopy",
+        "charge recombination",
+        "charge collection",
+        "memory effects",
+        "hysteresis",
+        "ionic processes",
+        "electronic processes",
+        "Perovskite Materials and Applications",
+        "Advanced Memory and Neural Computing",
+        "Silicon and Solar Cell Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Impact of perovskite solar cell degradation on the lifetime energy yield and economic viability of perovskite/silicon tandem modules",
+      "snippet": "Perovskite/silicon two-junction tandem solar cells have achieved higher power conversion efficiency than silicon cells. However, the long-term performance of tandem modules strongly depends on the degradation of perovskite top cells.",
+      "full_text": "Perovskite/silicon two-junction tandem solar cells have achieved higher power conversion efficiency than silicon cells. However, the long-term performance of tandem modules strongly depends on the degradation of perovskite top cells.",
+      "url": "https://openalex.org/W2941479221",
+      "_adapter": "openalex",
+      "authors": [
+        "Jiadong Qian",
+        "Marco Ernst",
+        "Nandi Wu",
+        "Andrew W Blakers"
+      ],
+      "venue": "Sustainable Energy & Fuels",
+      "publication_date": "2019",
+      "doi": "10.1039/c9se00143c",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "perovskite/silicon tandem solar cells",
+        "device degradation",
+        "power conversion efficiency",
+        "economic feasibility",
+        "Perovskite Materials and Applications",
+        "Silicon and Solar Cell Technologies",
+        "solar cell performance optimization"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Markers of perovskite solar cell degradation from the transient and impedance response",
+      "snippet": "The study of perovskite solar cells degradation is a complex issue due to the multitude of phenomena that can contribute to it. Normally the degradation can produce two main impacts, decrease of charge collection (lowering photocurrent) or increase of recombination (lowering photovoltage). We need to find dynamical signatures of the phenomena causing these effects to discover the physical reasons for the devaluated performance. Recently, we have obtained new insights using a model that combines several electronic and ionic processes, that can produce capacitive and inductive response in differ",
+      "full_text": "The study of perovskite solar cells degradation is a complex issue due to the multitude of phenomena that can contribute to it. Normally the degradation can produce two main impacts, decrease of charge collection (lowering photocurrent) or increase of recombination (lowering photovoltage). We need to find dynamical signatures of the phenomena causing these effects to discover the physical reasons for the devaluated performance. Recently, we have obtained new insights using a model that combines several electronic and ionic processes, that can produce capacitive and inductive response in different circumstances.1 These models are very successful to describe huge memory effects and hysteresis in perovskite memristors, by the combination of different techniques: current-voltage scan, time transients, and impedance spectroscopy.2-4 Here we show the changes of impedance spectroscopy and time transients as a diagnosis of evolution of degradation in the perovskite solar cells. We discuss the capacitive and inductive effects that contribute to increased recombination and reduced charge collection.",
+      "url": "https://openalex.org/W4410504742",
+      "_adapter": "openalex",
+      "authors": [
+        "Juan Bisquert",
+        "Enrique H. Balaguera"
+      ],
+      "venue": "International Conference on Hybrid and Organic Photovoltaics (HOPV)",
+      "publication_date": "2025",
+      "doi": "10.29363/nanoge.hopv.2025.091",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "device degradation",
+        "impedance spectroscopy",
+        "charge collection",
+        "recombination",
+        "memory effects",
+        "hysteresis",
+        "Perovskite Materials and Applications",
+        "Organic Electronics and Photovoltaics",
+        "Silicon and Solar Cell Technologies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the Sufficiency of Direct Regression for Perovskite Solar Cell Degradation Forecasting",
+      "snippet": "Accurate prediction of the long-term MPPT degradation trajectory of perovskite solar cells (PSCs) from short-term measurements can significantly reduce the time required for material characterization. Although conditional diffusion models have recently been introduced for degradation prediction in energy devices, their applicability to PSC-specific maximum power point tracking (MPPT) degradation trajectory forecasting remains uncertain due to the complexity of the underlying dynamics. This study benchmarks three approaches using 2245 devices from a publicly available dataset: NHITS, a hierarch",
+      "full_text": "Accurate prediction of the long-term MPPT degradation trajectory of perovskite solar cells (PSCs) from short-term measurements can significantly reduce the time required for material characterization. Although conditional diffusion models have recently been introduced for degradation prediction in energy devices, their applicability to PSC-specific maximum power point tracking (MPPT) degradation trajectory forecasting remains uncertain due to the complexity of the underlying dynamics. This study benchmarks three approaches using 2245 devices from a publicly available dataset: NHITS, a hierarchical multilayer perceptron (MLP) with direct multi-horizon regression; Probabilistic NHITS (P-NHITS), which utilizes the same architecture with multi-quantile output; and TimeDiff, a conditional diffusion model with a CSDI backbone, autoregressive initialization, mode conditioning, and classifier-free guidance. The results indicate that PSC degradation under controlled conditions is predominantly single-exponential, with device-specific decay rates identifiable within the first 30 h. Therefore, the forecasting task is most appropriately framed as a regression problem rather than a generative one. NHITS achieves a root mean squared error (RMSE) of 0.738 PCE% compared to TimeDiff’s 0.863 (a 17% increase, p < 10−15), despite TimeDiff incorporating all architectural advantages reported in the literature. P-NHITS matches deterministic accuracy (0.744 PCE%) while providing 77% coverage prediction intervals without sampling, which is closer to the nominal 80% target than TimeDiff’s 63% coverage from 50 DDPM samples. For T90 (the time at which PCE first falls below 90% of its reference value) lifetime prediction restricted to forecast-window crossings, NHITS achieves a mean absolute error (MAE) of 16.2 h, outperforming TimeDiff’s 22.5 h. For smooth, unimodal degradation processes, direct regression with quantile outputs is both sufficient and preferable to conditional diffusion. Model selection should be guided by the underlying physical processes rather than by methodological trends.",
+      "url": "https://openalex.org/W7162990283",
+      "_adapter": "openalex",
+      "authors": [
+        "Khaled Chahine",
+        "Hassan Noura"
+      ],
+      "venue": "Applied System Innovation",
+      "publication_date": "2026",
+      "doi": "10.3390/asi9060116",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "perovskite solar cells",
+        "degradation prediction",
+        "maximum power point tracking",
+        "conditional diffusion models",
+        "quantile regression",
+        "prediction intervals",
+        "classifier-free guidance",
+        "Perovskite Materials and Applications",
+        "Machine Learning in Materials Science",
+        "Photovoltaic System Optimization Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Introduction to Perovskite Solar Cells",
+      "snippet": "Introduction to Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-1",
+      "_adapter": "crossref",
+      "authors": [
+        "Muhammad Mubeen Parvaiz",
+        "Adnan Khalil"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PIN and NIP Perovskite Solar Cells",
+      "snippet": "PIN and NIP Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-6",
+      "_adapter": "crossref",
+      "authors": [
+        "B. Mounika",
+        "J. Ajayan"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Perovskite Solar Cells for Energy Harvesting in Wearable Devices",
+      "snippet": "Perovskite Solar Cells for Energy Harvesting in Wearable Devices",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-10",
+      "_adapter": "crossref",
+      "authors": [
+        "Anita Antony"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fabrication Methods for Perovskite Solar Cells",
+      "snippet": "Fabrication Methods for Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-5",
+      "_adapter": "crossref",
+      "authors": [
+        "Saad Ullah",
+        "Firoz Khan"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Doping in perovskite nanocrystals, perovskite solar cells with organic carrier transport layers, and Selenium solar cells",
+      "snippet": "Doping in perovskite nanocrystals, perovskite solar cells with organic carrier transport layers, and Selenium solar cells",
+      "full_text": null,
+      "url": "https://doi.org/10.32657/10356/147064",
+      "_adapter": "crossref",
+      "authors": [
+        "Wenbo Liu"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.32657/10356/147064",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flexible Perovskite Solar Cells",
+      "snippet": "Flexible Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-13",
+      "_adapter": "crossref",
+      "authors": [
+        "Samuel Paul David",
+        "Ananthakumar Soosaimanickam",
+        "Silviya Reeta"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tandem Perovskite Solar Cells",
+      "snippet": "Tandem Perovskite Solar Cells",
+      "full_text": null,
+      "url": "https://doi.org/10.1201/9781003478027-7",
+      "_adapter": "crossref",
+      "authors": [
+        "Anirudh Kumar",
+        "Km Preeti",
+        "Sanjeev Kumar Sharma"
+      ],
+      "venue": "Perovskite Solar Cells",
+      "publication_date": "2025",
+      "doi": "10.1201/9781003478027-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SEP environment in the inner heliosphere from Solar Orbiter and Parker Solar Probe",
+      "snippet": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles a",
+      "full_text": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles are also accelerated at planetary bow shocks. We will present recent observations of energetic particles by Solar Orbiter and Parker Solar Probe, as well as other spacecraft that allow us to study the acceleration and transport of energetic particles at multiple locations in the inner heliosphere.",
+      "url": "https://arxiv.org/abs/2408.02330v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Robert F. Wimmer-Schweingruber",
+        "Javier Rodriguez-Pacheco",
+        "George C. Ho",
+        "Christina M. Cohen",
+        "Glenn M. Mason",
+        "the Solar Orbiter EPD",
+        "Parker Solar Probe ISIS teams"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-08-05",
+      "doi": "10.1017/S1743921324001698",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2408.02330v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Provenance-grouped protocol for evaluating machine learning in perovskite photovoltaics",
+      "snippet": "Machine-learning models for perovskite solar cells are typically evaluated using random data splits, which we show systematically leak information through massive internal duplication. Because nearly two-thirds of curated devices share their exact recipe with another, random splits primarily reward the mere recall of historical data rather than testing true physical generalisation. To solve this, we mapped the institutional provenance of the Perovskite Database and established a rigorous hierarchy of grouped splits that progressively isolate duplicate devices, publications, and institutions. B",
+      "full_text": "Machine-learning models for perovskite solar cells are typically evaluated using random data splits, which we show systematically leak information through massive internal duplication. Because nearly two-thirds of curated devices share their exact recipe with another, random splits primarily reward the mere recall of historical data rather than testing true physical generalisation. To solve this, we mapped the institutional provenance of the Perovskite Database and established a rigorous hierarchy of grouped splits that progressively isolate duplicate devices, publications, and institutions. Benchmarking thirteen models establishes new state-of-the-art performance across all splits and reveals a critical regime shift: while tree ensembles dominate random splits by recognising familiar recipes, their ranking collapses on genuinely unseen institutions and future discoveries, where composition-aware neural architectures excel. Furthermore, feature importance demonstrates that the device architecture and fabrication methodology dictate final efficiency just as strongly as the absorber chemistry. This standardised protocol empowers the community to separate memorisation from true physical discovery.",
+      "url": "https://arxiv.org/abs/2610.12766v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Qiwei Han",
+        "Chi Zhou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-08",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.12766v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -726,5 +1336,38 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 704.3,
+      "crossref": 3614.2,
+      "arxiv": 527.9
+    }
+  },
+  "topic": {
+    "query": "perovskite solar cells degrade",
+    "keyword_query": "perovskite solar cells degrade",
+    "subject": [
+      "perovskite",
+      "solar",
+      "cells",
+      "degrade"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:17Z"
   }
 }

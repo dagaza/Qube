@@ -34,10 +34,31 @@
       "crossref": "What is the effect of tariffs on GDP growth",
       "arxiv": "What is the effect of tariffs on GDP growth",
       "openalex": "What is the effect of tariffs on GDP growth"
+    },
+    "topic": {
+      "repec": "effect tariffs GDP growth",
+      "world_bank": "effect tariffs GDP growth",
+      "oecd": "effect tariffs GDP growth",
+      "openalex": "effect tariffs GDP growth",
+      "crossref": "effect tariffs GDP growth",
+      "arxiv": "effect tariffs GDP growth"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "repec",
         "world_bank",
@@ -82,6 +103,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -186,6 +212,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -217,6 +248,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -248,6 +284,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -341,6 +382,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -421,6 +467,12 @@
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -446,6 +498,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -482,6 +540,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -507,6 +571,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -570,6 +640,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -637,6 +712,1139 @@
         }
       ],
       "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of tariff on import revenue and misinvoicing in Sub-Saharan Africa",
+      "snippet": "The effect of tariff on import revenue and misinvoicing in Sub-Saharan Africa. Journal of African trade : official journal of the African Export-Import Bank ; 10.2023, 1, 106-119 — 2023 — Import tariff, Import revenue, Import misinvoicing, System GMM, Sub-Saharan Africa, Import",
+      "full_text": null,
+      "url": "https://jat.afreximbank.com/cgi/viewcontent.cgi?article=1134&context=journal",
+      "_adapter": "repec",
+      "authors": [
+        "Osei-Assibey, Eric",
+        "Adokoh, Edna Owusu",
+        "Nubuor, Alice"
+      ],
+      "venue": "Journal of African trade : official journal of the African Export-Import Bank ; 10.2023, 1, 106-119",
+      "publication_date": "2023",
+      "doi": "10.59624/2214-8523.1134",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10016140256",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Tariff Tax Cut : Tariffs as Revenue",
+      "snippet": "The Tariff Tax Cut : Tariffs as Revenue. NBER working paper series ; no. w33784 — May  — Zollpolitik, Tariff policy, Zoll, Tariffs, Wirkungsanalyse, Impact assessment",
+      "full_text": null,
+      "url": "https://www.nber.org/papers/w33784",
+      "_adapter": "repec",
+      "authors": [
+        "Alessandria, George A.",
+        "Ding, Jiaxiaomei",
+        "Shafaat Yar Khan",
+        "Mix, Carter B."
+      ],
+      "venue": "NBER working paper series ; no. w33784",
+      "publication_date": "May ",
+      "doi": "10.3386/w33784",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "working_paper",
+      "repec_handle": null,
+      "econbiz_id": "10015409815",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The macroeconomic effects of import tariffs in a model with multinational firms and foreign direct investment",
+      "snippet": "The macroeconomic effects of import tariffs in a model with multinational firms and foreign direct investment. International Economics and Economic Policy ; 19.2022, 2, 245-266 — 2022 — DSGE, Macroeconomics, Foreign direct investment, Trade, USA, China",
+      "full_text": null,
+      "url": "https://www.econstor.eu/bitstream/10419/311755/1/s10368-022-00538-5.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Roeger, Werner",
+        "Welfens, Paul J. J."
+      ],
+      "venue": "International Economics and Economic Policy ; 19.2022, 2, 245-266",
+      "publication_date": "2022",
+      "doi": "10.1007/s10368-022-00538-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015209902",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tariff-induced trade disruptions in energy and non-energy sectors : Long-Term implications for emissions, energy demand and resource efficiency",
+      "snippet": "Tariff-induced trade disruptions in energy and non-energy sectors : Long-Term implications for emissions, energy demand and resource efficiency. Energy strategy reviews ; 65 — 2026 — Dynamic assessment, Energy demand, Energy tariff, Resource efficiency, Sustainability, Energiekonsum",
+      "full_text": null,
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211467X26002440/pdfft?md5=58f83493aa1a6ce77c46ae81bc4e8ada&pid=1-s2.0-S2211467X26002440-main.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Khan, Khatib Ahmad",
+        "Nejati, Mehdi",
+        "Minani, Leon Moise",
+        "Mohammed, Kamel Si"
+      ],
+      "venue": "Energy strategy reviews ; 65",
+      "publication_date": "2026",
+      "doi": "10.1016/j.esr.2026.102277",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015677722",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Trade liberalization, economic growth and welfare in Guinea-Bissau : a CGE modeling",
+      "snippet": "Trade liberalization, economic growth and welfare in Guinea-Bissau : a CGE modeling. Cogent economics & finance ; 13.2025, 1, 1-16 — 2025 — Trade liberalization, International economics, CGE modeling, Guinea-Bissau economy, Quantitative economics, Allgemeines Gleichgewicht",
+      "full_text": null,
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/23322039.2025.2477674?download=true",
+      "_adapter": "repec",
+      "authors": [
+        "Cateia, Júlio Vicente",
+        "Bittencourt, Maurício Vaz Lobo",
+        "Carvalho, Terciane Sabadini",
+        "Savard, Luc",
+        "Oliveira, Édivo de Almeira"
+      ],
+      "venue": "Cogent economics & finance ; 13.2025, 1, 1-16",
+      "publication_date": "2025",
+      "doi": "10.1080/23322039.2025.2477674",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10016084890",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Frühsommer 2025 : Deutsche Wirtschaft macht erste Schritte aus der Krise",
+      "snippet": "Frühsommer 2025 : Deutsche Wirtschaft macht erste Schritte aus der Krise. RWI Konjunkturberichte ; 76 — 2025",
+      "full_text": null,
+      "url": "https://www.rwi-essen.de/fileadmin/user_upload/RWI/Publikationen/Konjunkturberichte/rwi-kb_2-2025.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Schmidt, Torsten",
+        "Blagov, Boris",
+        "Coschignano, Eliana",
+        "Dirks, Maximilian",
+        "Isaak, Niklas",
+        "Kirsch, Florian",
+        "Kotz, Stefan",
+        "Krause, Clara",
+        "Schacht-Picozzi, Philip"
+      ],
+      "venue": "RWI Konjunkturberichte ; 76",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015414508",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Frühsommer 2025: Deutsche Wirtschaft macht erste Schritte aus der Krise",
+      "snippet": "Frühsommer 2025: Deutsche Wirtschaft macht erste Schritte aus der Krise. RWI Konjunkturberichte ; 76 — 2025",
+      "full_text": null,
+      "url": "https://www.econstor.eu/bitstream/10419/319921/1/1928861695.pdf",
+      "_adapter": "repec",
+      "authors": [
+        "Schmidt, Torsten",
+        "Blagov, Boris",
+        "Coschignano, Eliana",
+        "Dirks, Maximilian",
+        "Isaak, Niklas",
+        "Kirsch, Florian",
+        "Kotz, Stefan",
+        "Krause, Clara",
+        "Schacht-Picozzi, Philip"
+      ],
+      "venue": "RWI Konjunkturberichte ; 76",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015417862",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.1_AFG.TOTA.AID.CIDA — International aid disbursed to total education, CIDA to Afghanistan (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.1_AFG.TOTA.AID.CIDA",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.1_AFG.TOTA.AID.CIDA",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.1_ALB.TOTA.AID.WB — International aid disbursed to total education, World Bank to Albania (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.1_ALB.TOTA.AID.WB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.1_ALB.TOTA.AID.WB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.1_BFA.TOTA.AID.CIDA — International aid disbursed to total education, CIDA to Burkina Faso (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.1_BFA.TOTA.AID.CIDA",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.1_BFA.TOTA.AID.CIDA",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.1_CAF.TOT.AID.GPE — International aid disbursed to total education, Global Partnership for Education to Central African Republic (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.1_CAF.TOT.AID.GPE",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.1_CAF.TOT.AID.GPE",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.1_CIV.TOTA.AID.AFDB — International aid disbursed to total education, AfDB to Côte d'Ivoire (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.1_CIV.TOTA.AID.AFDB",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.1_CIV.TOTA.AID.AFDB",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_AFDD_STAT_ANNEX@DF_TAB04 — Africa's Development Dynamics (AfDD) Table 04 - Annual real GDP growth per capita",
+      "snippet": "Africa's Development Dynamics (AfDD) Table 04 - Annual real GDP growth per capita",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_AFDD_STAT_ANNEX@DF_TAB04&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.DEV.EMEA,DSD_AFDD_STAT_ANNEX@DF_TAB04",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH — Annual GDP and components - expenditure approach, growth rates",
+      "snippet": "Annual GDP and components - expenditure approach, growth rates",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_GROWTH",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB — Quarterly GDP and components  - expenditure approach, real growth rates and contributions to real growth",
+      "snippet": "Quarterly GDP and components  - expenditure approach, real growth rates and contributions to real growth",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_CONTRIB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20 — Quarterly real GDP growth - G20 countries",
+      "snippet": "Quarterly real GDP growth - G20 countries",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD — Quarterly real GDP growth - OECD countries",
+      "snippet": "Quarterly real GDP growth - OECD countries",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_GDP — Gross domestic product - Regions",
+      "snippet": "Gross domestic product - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_GDP&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_GDP",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_GDP_ROPI — Real gross domestic product (ROPI-adjusted for inflation) - Regions",
+      "snippet": "Real gross domestic product (ROPI-adjusted for inflation) - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_GDP_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_GDP_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Effects of Tariffs on Economics Growth",
+      "snippet": "Over the last few decades global trade has been increasing. As global trade has increased, the effort to lower trade barriers around the world has continued. TheWorld Trade Organization, and those countries that hold to free trade policies, continues to encourage all countries to utilize low trade barriers to increase trade. Tariffs are one trade barrier that is commonly scrutinized and sought out to be lowered or removed to generate increased trade. However, the benefits of free trade policies are starting to be questioned and protectionist policies are being put forward. Those countries putt",
+      "full_text": "Over the last few decades global trade has been increasing. As global trade has increased, the effort to lower trade barriers around the world has continued. TheWorld Trade Organization, and those countries that hold to free trade policies, continues to encourage all countries to utilize low trade barriers to increase trade. Tariffs are one trade barrier that is commonly scrutinized and sought out to be lowered or removed to generate increased trade. However, the benefits of free trade policies are starting to be questioned and protectionist policies are being put forward. Those countries putting forward protectionist policies believe that free trade policies will decrease their economic growth. Tariffs are used to protect domestic businesses from foreign trade and are a popular policy to use since they tend to be easy to enact and easy to measure the effect on economic growth. A great deal of economic research demonstrates that tariffs have negative effects on GDP growth, but other research argues that tariffs can have a positive effect on GDP growth, specifically for less developed countries. For this study, data were collected from 89 countries during the period of 2010-2014. The countries were then classified as rich or poor based on the definition from theWorld Bank. A multiple regression analysis was used to discover the effects that tariffs have on GDP growth. Ultimately, it showed that tariffs have no effect on the GDP growth of rich countries, although tariffs have a positive effect on GDP growth for poor countries.",
+      "url": "https://openalex.org/W2809492341",
+      "_adapter": "openalex",
+      "authors": [
+        "John Moeller"
+      ],
+      "venue": "Opus: Research & Creativity (Indiana University – Purdue University Fort Wayne)",
+      "publication_date": "2018",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "tariffs",
+        "economic growth",
+        "GDP growth",
+        "trade barriers",
+        "free trade",
+        "protectionism",
+        "developed and developing countries",
+        "trade policy",
+        "Global trade and economics",
+        "Economic Growth and Productivity",
+        "Globalization, Economics, and Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tariffs and Debt",
+      "snippet": "Tariffs and Debt",
+      "full_text": null,
+      "url": "https://openalex.org/W3198050591",
+      "_adapter": "openalex",
+      "authors": [
+        "George Galanos",
+        "Thomas Poufinas",
+        "Charalampos Agiropoulos"
+      ],
+      "venue": "Springer eBooks",
+      "publication_date": "2021",
+      "doi": "10.1007/978-3-030-74162-4_3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "tariffs",
+        "public debt",
+        "private debt",
+        "trade policy",
+        "unemployment",
+        "exports",
+        "imports",
+        "foreign direct investment",
+        "GDP growth",
+        "inflation",
+        "Fiscal Policies and Political Economy",
+        "Global trade and economics",
+        "Fiscal Policy and Economic Growth"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Tariffs and growth: Heterogeneity by economic structure",
+      "snippet": "Tariffs and growth: Heterogeneity by economic structure",
+      "full_text": null,
+      "url": "https://openalex.org/W4413964121",
+      "_adapter": "openalex",
+      "authors": [
+        "Mateo Hoyos"
+      ],
+      "venue": "Journal of Comparative Economics",
+      "publication_date": "2025",
+      "doi": "10.1016/j.jce.2025.08.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "trade liberalization",
+        "tariffs",
+        "economic growth",
+        "economic structure",
+        "manufacturing share",
+        "protectionism",
+        "productivity",
+        "capital accumulation",
+        "per capita income",
+        "treatment effect heterogeneity",
+        "Global trade and economics",
+        "Economic Growth and Productivity",
+        "Historical Economic and Social Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Differential tariffs, growth, and welfare in a small open economy",
+      "snippet": "Differential tariffs, growth, and welfare in a small open economy",
+      "full_text": null,
+      "url": "https://openalex.org/W2072245316",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas Osang",
+        "Stephen J. Turnovsky"
+      ],
+      "venue": "Journal of Development Economics",
+      "publication_date": "2000",
+      "doi": "10.1016/s0304-3878(00)00087-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "differential tariffs",
+        "optimal tariff",
+        "endogenous labor supply",
+        "economic growth",
+        "welfare",
+        "small open economy",
+        "external debt",
+        "investment subsidies",
+        "Global trade and economics",
+        "Fiscal Policy and Economic Growth",
+        "Economic Growth and Productivity"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Tariff Tax Cut: Tariffs as Revenue",
+      "snippet": "The Tariff Tax Cut: Tariffs as Revenue",
+      "full_text": null,
+      "url": "https://openalex.org/W4410312964",
+      "_adapter": "openalex",
+      "authors": [
+        "George A. Alessandria",
+        "Jiaxiaomei Ding",
+        "Shafaat Yar Khan",
+        "Carter Mix"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2025",
+      "doi": "10.2139/ssrn.5250749",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "tariffs",
+        "customs revenue",
+        "fiscal reform",
+        "investment subsidies",
+        "capital taxation",
+        "labor taxation",
+        "trade retaliation",
+        "import substitution",
+        "trade balance",
+        "trade dynamics",
+        "economic growth",
+        "Global trade and economics",
+        "Fiscal Policy and Economic Growth",
+        "Economic and Fiscal Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How do tariffs impact the US economy?",
+      "snippet": "How do tariffs impact the US economy?",
+      "full_text": null,
+      "url": "https://openalex.org/W4411050139",
+      "_adapter": "openalex",
+      "authors": [
+        "Sujan Bandyopadhyay",
+        "Domenico Ferraro",
+        "Lorenzo Octavio Vera Bower"
+      ],
+      "venue": "Economics Letters",
+      "publication_date": "2025",
+      "doi": "10.1016/j.econlet.2025.112406",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "tariffs",
+        "import tariffs",
+        "United States economy",
+        "real GDP growth",
+        "personal income tax rates",
+        "market capitalization",
+        "federal budget deficit",
+        "inflation",
+        "structural vector autoregression",
+        "Global trade and economics",
+        "Monetary Policy and Economic Impact",
+        "Fiscal Policy and Economic Growth"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ANALISIS EKONOMI DIGITAL DAN KETERBUKAAN TERHADAP PERTUMBUHAN GDP NEGARA ASEAN",
+      "snippet": "The ASEAN Economic Community was formed with the aim of achieving the perfection of economic integration in the ASEAN region which is believed to provide tangible benefits to all elements of society. Opportunities of digital economy and the pollination of each ASEAN country is very important to succeed the purpose of the establishment of The ASEAN Economic Community. This study uses quantitative methods with secondary data by panel period 2012-2016 by combining 10 ASEAN countries (Indonesia, Malaysia, Singapore, Thailand, Philippines, Vietnam, Myanmar, Brunei, Laos, Cambodia). T test results o",
+      "full_text": "The ASEAN Economic Community was formed with the aim of achieving the perfection of economic integration in the ASEAN region which is believed to provide tangible benefits to all elements of society. Opportunities of digital economy and the pollination of each ASEAN country is very important to succeed the purpose of the establishment of The ASEAN Economic Community. This study uses quantitative methods with secondary data by panel period 2012-2016 by combining 10 ASEAN countries (Indonesia, Malaysia, Singapore, Thailand, Philippines, Vietnam, Myanmar, Brunei, Laos, Cambodia). T test results obtained are the effect of digital variables on the GDP of ASEAN countries ie the probability value of t-statistics obtained 0.0420. Then the statistical probability <α = 5% is 0.0420 <0.05. So it can be concluded that digital variables partially have a positive significance to GDP variables. While the influence of openness to GDP growth of ASEAN countries is the probability value of t-statistics obtained 0.6386, then the statistical probability <α = 5% is 0.6386> 0.005. So it can be concluded that the variables of disclosure partially no effect on the significance of GDP variables. While the simultaneous F test result is the effect of digital variables and openness to GDP growth of ASEAN countries obtained Adjustted R-Squere value of 0.994. This shows that the model is able to explain 99.4% of the dependent variable, while the remaining 0.52 other factors influenced beyond the regression model. Digital influence on GDP growth of ASEAN countries is good so it needs to be improved to manage internet users. Internet users are expected not only as a consumer but also create business opportunities to make a star up (entrepreneur) for economic growth in each country can be improved. While the influence of openness to the growth of GDP of ASEAN countries needs to be improved especially in producing products that can be exported and reduce the import of goods, export and import tariff are also to be re-arranged so that grow export climate in each country. It is expected that openness will increase so much investment will be present so that ultimately the purpose of establishment of ASEAN Economic Community can prosper each ASEAN country. Keywords: Digital Economy, Openness, GDP, ASEAN",
+      "url": "https://openalex.org/W2935884595",
+      "_adapter": "openalex",
+      "authors": [
+        "Edi Wibowo"
+      ],
+      "venue": "JURNAL LENTERA BISNIS",
+      "publication_date": "2018",
+      "doi": "10.34127/jrlab.v7i2.235",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "digital economy",
+        "economic openness",
+        "GDP growth",
+        "ASEAN Economic Community",
+        "economic integration",
+        "internet users",
+        "entrepreneurship",
+        "exports and imports",
+        "tariffs",
+        "ASEAN countries",
+        "Digital Economy and Transformation",
+        "Economic Growth and Development",
+        "ICT Impact and Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Real GDP growth",
+      "snippet": "Real GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/677802652686",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/677802652686",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1.1. GDP growth",
+      "snippet": "1.1. GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932309085",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.1787/888932309085",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Persistent U.S. Tariffs: Long-Run Scenarios for Real GDP, Labour Hours, and GDP per Capita at Purchasing Power Parity",
+      "snippet": "This study examines how persistent U.S. tariffs could affect real gross domestic product (GDP), hours worked, employment, and GDP per capita at purchasing power parity (PPP) over 5, 10, and 30 years. A deterministic scenario analysis compares selected tariff measures under Sections 232, 301, and 338 (three U.S. laws that authorize duties on imports) with a baseline that excludes those duties and was performed in Python 3.12.8. The main scenario assumes 1.5% annual real GDP growth and a 10-year phase-in of tariff effects. Annual real GDP shortfalls reach USD 67.5 billion, USD 145.4 billion, and",
+      "full_text": "This study examines how persistent U.S. tariffs could affect real gross domestic product (GDP), hours worked, employment, and GDP per capita at purchasing power parity (PPP) over 5, 10, and 30 years. A deterministic scenario analysis compares selected tariff measures under Sections 232, 301, and 338 (three U.S. laws that authorize duties on imports) with a baseline that excludes those duties and was performed in Python 3.12.8. The main scenario assumes 1.5% annual real GDP growth and a 10-year phase-in of tariff effects. Annual real GDP shortfalls reach USD 67.5 billion, USD 145.4 billion, and USD 195.8 billion, respectively, in constant 2025 dollars. The cumulative undiscounted shortfall reaches USD 4.18 trillion by year 30. Annual hours worked are below baseline by the equivalent of 169,000 full-time jobs in year 5 and 338,000 full-time jobs in each of years 10 and 30. If half the annual hours reduction occurs through lower employment, the implied year-30 headcount is 169,000 below baseline. Real GDP per capita at PPP is lower by 195, 413, and 540 constant 2025 international dollars, respectively. The results show how U.S. output can continue growing while remaining below the level projected without the modeled tariffs.",
+      "url": "https://doi.org/10.20944/preprints202611.3154.v1",
+      "_adapter": "crossref",
+      "authors": [
+        "Ehsan Jozaghi"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.20944/preprints202611.3154.v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Real GDP growth",
+      "snippet": "Real GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/511708367123",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/511708367123",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.8. Real GDP growth",
+      "snippet": "3.8. Real GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932309978",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2010",
+      "doi": "10.1787/888932309978",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Real GDP growth",
+      "snippet": "Real GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/684052144860",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/684052144860",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1.1. Real GDP growth",
+      "snippet": "1.1. Real GDP growth",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/648272852007",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2009",
+      "doi": "10.1787/648272852007",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flux growth of Sr(n+1)Ir(n)O(3n+1) [n=1, 2, infinity] crystals",
+      "snippet": "Single crystals of iridates are usually grown by a flux method well above the boiling point of the SrCl2 solvent. This leads to non-equilibrium growth conditions and dramatically shortens the lifetime of expensive Pt crucibles. Here, we report the growth of Sr2IrO4, Sr3Ir2O7 and SrIrO3 single crystals in a reproducible way by using anhydrous SrCl2 flux well below its boiling point. We show that the yield of the different phases strongly depends on the nutrient/solvent ratio for fixed soak temperature and cooling rate. Using this low-temperature growth approach generally leads to a lower temper",
+      "full_text": "Single crystals of iridates are usually grown by a flux method well above the boiling point of the SrCl2 solvent. This leads to non-equilibrium growth conditions and dramatically shortens the lifetime of expensive Pt crucibles. Here, we report the growth of Sr2IrO4, Sr3Ir2O7 and SrIrO3 single crystals in a reproducible way by using anhydrous SrCl2 flux well below its boiling point. We show that the yield of the different phases strongly depends on the nutrient/solvent ratio for fixed soak temperature and cooling rate. Using this low-temperature growth approach generally leads to a lower temperature-independent contribution to the magnetic susceptibility than previously reported. Crystals of SrIrO3 exhibit a paramagnetic behavior that can be remarkably well fitted with a Curie-Weiss law yielding physically reasonable parameters, in contrast to previous reports. Hence, reducing the soak temperature below the solvent boiling point not only provides more stable and controllable growth conditions in contrast to previously reported growth protocols, but also extends considerably the lifetime of expensive platinum crucibles and reduces the corrosion of heating and thermoelements of standard furnaces, thereby reducing growth costs.",
+      "url": "https://arxiv.org/abs/2004.03654v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kaustuv Manna",
+        "Gizem Aslan-Cansever",
+        "Andrey Maljuk",
+        "Sabine Wurmehl",
+        "Silvia Seiro",
+        "Bernd Büchner"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-04-07",
+      "doi": "10.1016/j.jcrysgro.2020.125657",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2004.03654v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dislocation pipe diffusion and solute segregation during the growth of metastable GeSn",
+      "snippet": "Controlling the growth kinetics from the vapor phase has been a powerful paradigm enabling a variety of metastable epitaxial semiconductors such as Sn-containing group IV semiconductors (Si)GeSn. In addition to its importance for emerging photonic and optoelectronic applications, this class of materials is also a rich platform to highlight the interplay between kinetics and thermodynamic driving forces during growth of strained, nonequilibrium alloys. Indeed, these alloys are inherently strained and supersaturated in Sn and thus can suffer instabilities that are still to be fully elucidated. I",
+      "full_text": "Controlling the growth kinetics from the vapor phase has been a powerful paradigm enabling a variety of metastable epitaxial semiconductors such as Sn-containing group IV semiconductors (Si)GeSn. In addition to its importance for emerging photonic and optoelectronic applications, this class of materials is also a rich platform to highlight the interplay between kinetics and thermodynamic driving forces during growth of strained, nonequilibrium alloys. Indeed, these alloys are inherently strained and supersaturated in Sn and thus can suffer instabilities that are still to be fully elucidated. In this vein, in this work the atomic-scale microstructure of Ge0.82Sn0.18 is investigated at the onset of phase separation as the epitaxial growth aborts. In addition to the expected accumulation of Sn on the surface leading to Sn-rich droplets and sub-surface regions with the anticipated equilibrium Sn composition of 1.0at.%, the diffusion of Sn atoms also yields conspicuous Sn-decorated filaments with nonuniform Sn content in the range of ~1 to 11at.% . The latter are attributed to the formation and propagation of dislocations, facilitating the Sn transport toward the surface through pipe diffusion. Furthermore, the interface between the Sn droplet and GeSn shows a distinct, defective layer with Sn content of ~22at.%. This layer is likely formed by the expelled excess equilibrium Ge as the Sn solidifies, and its content seems to be a consequence of strain minimization between tetragonal Sn-rich and cubic Ge-rich equilibrium phases. The elucidation of these phenomena is crucial to understand the stability of GeSn semiconductors and control their epitaxial growth at a uniform composition.",
+      "url": "https://arxiv.org/abs/2003.01308v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jérôme Nicolas",
+        "Simone Assali",
+        "Samik Mukherjee",
+        "Andriy Lotnyk",
+        "Oussama Moutanabbir"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-03-03",
+      "doi": "10.1021/acs.cgd.0c00270",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2003.01308v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Flux growth utilizing the reaction between flux and crucible",
+      "snippet": "Flux growth involves dissolving the components of the target compound in an appropriate flux at high temperatures and then crystallizing under supersaturation controlled by cooling or evaporating the flux. A refractory crucible is generally used to contain the high temperature melt. The reaction between the melt and crucible materials can modify the composition of the melt, which typically results in growth failure, or contaminates the crystals. Thus one principle in designing a flux growth is to select suitable flux and crucible materials thus to avoid any reaction between them. In this paper",
+      "full_text": "Flux growth involves dissolving the components of the target compound in an appropriate flux at high temperatures and then crystallizing under supersaturation controlled by cooling or evaporating the flux. A refractory crucible is generally used to contain the high temperature melt. The reaction between the melt and crucible materials can modify the composition of the melt, which typically results in growth failure, or contaminates the crystals. Thus one principle in designing a flux growth is to select suitable flux and crucible materials thus to avoid any reaction between them. In this paper, we review two cases of flux growth in which the reaction between flux and Al$_2$O$_3$ crucible tunes the oxygen content in the melt and helps the crystallization of desired compositions. For the case of La$_5$Pb$_3$O, Al$_2$O$_3$ crucible oxidizes La to form a passivating La$_2$O$_3$ layer which not only prevents further oxidization of La in the melt but also provides [O] to the melt. For the case of La$_{0.4}$Na$_{0.6}$Fe$_2$As$_2$, it is believed that the Al$_2$O$_3$ crucible reacts with NaAsO$_2$ and the reaction consumes oxygen in the melt thus maintaining an oxygen-free environment.",
+      "url": "https://arxiv.org/abs/1501.03770v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "J. -Q. Yan"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-01-15",
+      "doi": "10.1016/j.jcrysgro.2015.01.017",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1501.03770v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Measurement of the Capillary Length for the Dendritic Growth of Ammonium Chloride",
+      "snippet": "We report the results of a new method of measuring the capillary length for the dendritic crystal growth of non-faceted materials. This method uses a nearly spherical crystal held near unstable equilibrium in an oscillating temperature field. For the growth of ammonium chloride crystals from aqueous solution, previous published estimates of the capillary length varied by over a factor of 20. With this new method, we find the product of the diffusion constant and capillary length $D d_0$ to be $0.78 \\pm 0.07 \\,\\mathrm{μm^3/s}$, similar to that obtained for ammonium bromide crystals.",
+      "full_text": "We report the results of a new method of measuring the capillary length for the dendritic crystal growth of non-faceted materials. This method uses a nearly spherical crystal held near unstable equilibrium in an oscillating temperature field. For the growth of ammonium chloride crystals from aqueous solution, previous published estimates of the capillary length varied by over a factor of 20. With this new method, we find the product of the diffusion constant and capillary length $D d_0$ to be $0.78 \\pm 0.07 \\,\\mathrm{μm^3/s}$, similar to that obtained for ammonium bromide crystals.",
+      "url": "https://arxiv.org/abs/1206.4030v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrew Dougherty"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-06-18",
+      "doi": "10.1016/j.jcrysgro.2018.10.025",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1206.4030v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "High pressure floating-zone growth of perovskite nickelate LaNiO3 single crystals",
+      "snippet": "We report the first single crystal growth of the correlated metal LaNiO3 using a high-pressure optical-image floating zone furnace. The crystals were studied using single crystal/powder x-ray diffraction, resistivity, specific heat, and magnetic susceptibility. The availability of bulk LaNiO3 crystals will (i) promote deep understanding in this correlated material, including the mechanism of enhanced paramagnetic susceptibility, and (ii) provide rich opportunities as a substrate for thin film growth such as important ferroelectric and/or multiferroic materials. This study demonstrates the powe",
+      "full_text": "We report the first single crystal growth of the correlated metal LaNiO3 using a high-pressure optical-image floating zone furnace. The crystals were studied using single crystal/powder x-ray diffraction, resistivity, specific heat, and magnetic susceptibility. The availability of bulk LaNiO3 crystals will (i) promote deep understanding in this correlated material, including the mechanism of enhanced paramagnetic susceptibility, and (ii) provide rich opportunities as a substrate for thin film growth such as important ferroelectric and/or multiferroic materials. This study demonstrates the power of high pO2 single crystal growth of nickelate perovskites and correlated electron oxides more generally.",
+      "url": "https://arxiv.org/abs/1705.00570v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Junjie Zhang",
+        "Hong Zheng",
+        "Yang Ren",
+        "J. F. Mitchell"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-05-01",
+      "doi": "10.1021/acs.cgd.7b00205",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1705.00570v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -799,5 +2007,28 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "repec": 171.2,
+      "world_bank": 109.0,
+      "oecd": 99.4,
+      "openalex": 969.8,
+      "crossref": 4938.9,
+      "arxiv": 852.7
+    }
+  },
+  "topic": {
+    "query": "effect tariffs GDP growth",
+    "keyword_query": "effect tariffs GDP growth",
+    "subject": [
+      "tariffs",
+      "GDP",
+      "growth"
+    ],
+    "facet": [
+      "effect"
+    ],
+    "captured_at": "2026-12-08T06:48:58Z"
   }
 }

@@ -36,10 +36,31 @@
       "crossref": "What is the current unemployment rate in the euro area",
       "arxiv": "What is the current unemployment rate in the euro area",
       "openalex": "What is the current unemployment rate in the euro area"
+    },
+    "topic": {
+      "repec": "unemployment rate euro area",
+      "world_bank": "unemployment rate euro area",
+      "oecd": "unemployment rate euro area",
+      "openalex": "unemployment rate euro area",
+      "crossref": "unemployment rate euro area",
+      "arxiv": "unemployment rate euro area"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "repec",
         "world_bank",
@@ -80,6 +101,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -111,6 +137,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -142,6 +173,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -392,6 +428,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -416,6 +458,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -548,6 +596,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -575,6 +629,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -700,6 +760,1171 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The relation between the high-yield bond spread and the unemployment rate in the euro area",
+      "snippet": "The relation between the high-yield bond spread and the unemployment rate in the euro area. Finance research letters ; 46.2022, 1, 1-8 — 2022 — Bayesian VAR, Heavy tails, Non-Gaussian error terms, Arbeitslosigkeit, Unemployment, Eurozone",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.frl.2021.102365",
+      "_adapter": "repec",
+      "authors": [
+        "Kiss, Tamás",
+        "Nguyen, Hoang",
+        "Österholm, Pär"
+      ],
+      "venue": "Finance research letters ; 46.2022, 1, 1-8",
+      "publication_date": "2022",
+      "doi": "10.1016/j.frl.2021.102365",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10013341510",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2025",
+      "snippet": "Labour market and wage developments in Europe : annual review 2025. Luxembourg : Publications Office — 2025 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/0475921",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2025",
+      "doi": "10.2767/0475921",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015520783",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2025",
+      "snippet": "Labour market and wage developments in Europe : annual review 2025. Luxembourg : Publications Office — 2025 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/1810636",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2025",
+      "doi": "10.2767/1810636",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015521284",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour Supply and Employment in the Euro Area Countries : Developments and Challenges",
+      "snippet": "Labour Supply and Employment in the Euro Area Countries : Developments and Challenges. ECB Occasional Paper ; No. 87 — 2021 — Arbeitsangebot, Labour supply, EU-Staaten, EU countries, Erwerbstätigkeit, Employment",
+      "full_text": null,
+      "url": "https://papers.ssrn.com/abstract=1084913",
+      "_adapter": "repec",
+      "authors": [
+        "Ward-Warmedinger, Melanie",
+        "Masuch, Klaus",
+        "Gómez Salvador, Ramón",
+        "Leiner-Killinger, Nadine",
+        "Strauch, Rolf",
+        "Turunen, Jarkko",
+        "De Mulder, Jan",
+        "Stahl, Harald",
+        "Nicolitsas, Daphne",
+        "Lacuesta, Aitor",
+        "Cipollone, Piero",
+        "Stiglbauer, Alfred",
+        "Stovicek, Klara",
+        "Balleer, Almut",
+        "McQuinn, Kieran",
+        "Montanaro, Pasqualino",
+        "Rosolia, Alfonso",
+        "Viviano, Eliana",
+        "Duarte, Cláudia"
+      ],
+      "venue": "ECB Occasional Paper ; No. 87",
+      "publication_date": "2021",
+      "doi": "10.2139/ssrn.1084913",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10013316621",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2024",
+      "snippet": "Labour market and wage developments in Europe : annual review 2024. Luxembourg : Publications Office — 2024 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/967925",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2024",
+      "doi": "10.2767/967925",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015428757",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2024",
+      "snippet": "Labour market and wage developments in Europe : annual review 2024. Luxembourg : Publications Office — 2024 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/888580",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2024",
+      "doi": "10.2767/888580",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015322350",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2024",
+      "snippet": "Labour market and wage developments in Europe : annual review 2024. Luxembourg : Publications Office — 2024 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/4308607",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2024",
+      "doi": "10.2767/4308607",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015322927",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Labour market and wage developments in Europe : annual review 2024 : key findings",
+      "snippet": "Labour market and wage developments in Europe : annual review 2024 : key findings. Luxembourg : Publications Office — 2024 — Arbeitsmarkt, Labor market, EU-Staaten, EU countries, Arbeitsmarktpolitik, Labour market policy",
+      "full_text": null,
+      "url": "https://doi.org/10.2767/5632621",
+      "_adapter": "repec",
+      "authors": [],
+      "venue": "Luxembourg : Publications Office",
+      "publication_date": "2024",
+      "doi": "10.2767/5632621",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "repec_handle": null,
+      "econbiz_id": "10015428772",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "repec",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.10_MDG.TOTA.AID.EC — International aid to total education executed by the European Commission in Madagascar (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.10_MDG.TOTA.AID.EC",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.10_MDG.TOTA.AID.EC",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.2_SLE.TOTA.AID.EC — International aid disbursed to total education, European Commission to Sierra Leone (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.2_SLE.TOTA.AID.EC",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.2_SLE.TOTA.AID.EC",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.3_LAO.TOTA.AID.EC — International aid disbursed to total education, European Commission to Laos (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.3_LAO.TOTA.AID.EC",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.3_LAO.TOTA.AID.EC",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.4_GNB.TOTA.AID.EU — International aid disbursed to total education, European Commission to Guinea Bissau (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.4_GNB.TOTA.AID.EU",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.4_GNB.TOTA.AID.EU",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "5.1.4_KHM.TOTA.AID.EC — International aid disbursed to total education, European Commission to Cambodia (USD million)",
+      "snippet": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "full_text": "International concessional aid disbursed by the reporting development partner to the total education sector in the specific developing country. Targets indicate scheduled or projected aid. Accounted aid includes activities, projects, technical cooperation and sector and budget support (20%), as it was reported by the donor to the Global Partnership for Education.",
+      "url": "https://data.worldbank.org/indicator/5.1.4_KHM.TOTA.AID.EC",
+      "_adapter": "world_bank",
+      "authors": [
+        "The 2011 Monitoring Exercise on Aid Effectiveness in the Education Sector was produced by the Global Partnership for Education in parallel to the OECD’s 2011 Survey on Monitoring the Paris Declaration. Through this exercise participating donors reported on the international aid allocated and projected to specific developing countries. Data were later validated and/or updated when preparing the GPE Results Report in 2012. Most of the figures were reported in 2011 and in USD. When it was not the case, currencies were converted to USD. Data are relative to a calendar year, unless it is specified otherwise in the country notes. For further details in this 2012 Monitoring Exercise, please refer to the following web site: http://www.globalpartnership.org/our-work/areas-of-focus/aid-effectiveness/2011-monitoring-exercise-on-aid-effectiveness-2/"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "5.1.4_KHM.TOTA.AID.EC",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP — Unemployment rates of adults, by educational attainment, age group and gender",
+      "snippet": "Unemployment rates of adults, by educational attainment, age group and gender",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_FIELD — Unemployment rates of tertiary-educated adults, by field of study, tertiary educational attainment, age group and gender",
+      "snippet": "Unemployment rates of tertiary-educated adults, by field of study, tertiary educational attainment, age group and gender",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_FIELD&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_FIELD",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_MIGR — Unemployment rates of adults, by educational attainment, age group, gender, country of birth and age at migration",
+      "snippet": "Unemployment rates of adults, by educational attainment, age group, gender, country of birth and age at migration",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_MIGR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.EDU.IMEP,DSD_EAG_LSO_EA@DF_LSO_NEAC_UNEMP_MIGR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_MIG@DF_MIG_NUP_SEX — Labour market outcomes of immigrants - Employment, unemployment, and participation rates by sex",
+      "snippet": "Labour market outcomes of immigrants - Employment, unemployment, and participation rates by sex",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_MIG@DF_MIG_NUP_SEX&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.IMD,DSD_MIG@DF_MIG_NUP_SEX",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_HGRR@DF_HGRR — Historical gross replacement rates of unemployment benefits",
+      "snippet": "Historical gross replacement rates of unemployment benefits",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_HGRR@DF_HGRR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_HGRR@DF_HGRR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_NRR@DF_NRR — Net replacement rates in unemployment",
+      "snippet": "Net replacement rates in unemployment",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_NRR@DF_NRR&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRCCUB — Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "snippet": "Effective tax rates on taking up work when claiming unemployment benefits and using childcare services",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRCCUB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRCCUB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_TAXBEN_PTR@DF_PTRUB — Effective tax rate on taking up work when claiming unemployment benefits",
+      "snippet": "Effective tax rate on taking up work when claiming unemployment benefits",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_TAXBEN_PTR@DF_PTRUB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.ELS.JAI,DSD_TAXBEN_PTR@DF_PTRUB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparing U.S. and Euro Area Unemployment Rates",
+      "snippet": "Euro area growth has been stalled since 2010, mired in the sovereign debt crisis, while the United States has managed a slow but steady recovery following the Great Recession. Euro area and U.S. labor markets reflect these differing growth paths. While unemployment rates in the euro area and the United States were both around 10 percent in 2010, the unemployment rate in the euro area has since increased to 12.0 percent, and the U.S. rate has fallen to 6.7 percent. However, the outperformance of the U.S. labor market as measured by unemployment rates is overstated. Employment relative to the po",
+      "full_text": "Euro area growth has been stalled since 2010, mired in the sovereign debt crisis, while the United States has managed a slow but steady recovery following the Great Recession. Euro area and U.S. labor markets reflect these differing growth paths. While unemployment rates in the euro area and the United States were both around 10 percent in 2010, the unemployment rate in the euro area has since increased to 12.0 percent, and the U.S. rate has fallen to 6.7 percent. However, the outperformance of the U.S. labor market as measured by unemployment rates is overstated. Employment relative to the population has declined in the euro area, but the divergence of this measure from that of the United States is more modest than suggested by unemployment rates. The difference is that, unlike in the United States, the share of women in the euro area labor force is increasing, and that development accounts for roughly half of the current gap between unemployment rates in the two economies.",
+      "url": "https://openalex.org/W3017733784",
+      "_adapter": "openalex",
+      "authors": [
+        "Thomas Klitgaard",
+        "Richard Merton Peck"
+      ],
+      "venue": "Liberty Street Economics",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unemployment rate",
+        "euro area",
+        "United States",
+        "women's employment",
+        "sovereign debt crisis",
+        "Great Recession recovery",
+        "labor force growth",
+        "Unemployment and Economic Growth",
+        "Labor market dynamics and wage inequality",
+        "European Monetary and Fiscal Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Chaotic Unemployment Rate Growth Model: Euro Area",
+      "snippet": "The unemployment rate in the Euro Area fall to 10.026 per cent in 2016. Among the Member States, the lowest unemployment rates were recorded in Germany and Malta. On the other hand, the highest unemployment rates were observed in Greece and Spain. Unemployment rates have fallen from their postcrisis peaks, but remain high. The basic aims of this paper are: firstly, to provide a relatively simple chaotic unemployment rate growth model that is capable of generating stable equilibria, cycles, or chaos, and secondly, to analyze the unemployment rate growth stability in the period 1991-2015 in the ",
+      "full_text": "The unemployment rate in the Euro Area fall to 10.026 per cent in 2016. Among the Member States, the lowest unemployment rates were recorded in Germany and Malta. On the other hand, the highest unemployment rates were observed in Greece and Spain. Unemployment rates have fallen from their postcrisis peaks, but remain high. The basic aims of this paper are: firstly, to provide a relatively simple chaotic unemployment rate growth model that is capable of generating stable equilibria, cycles, or chaos, and secondly, to analyze the unemployment rate growth stability in the period 1991-2015 in the Euro Area.. This paper confirms stable growth of the unemployment rate in the Euro Area in the observed period.",
+      "url": "https://openalex.org/W2749750166",
+      "_adapter": "openalex",
+      "authors": [
+        "Vesna D. Jablanović"
+      ],
+      "venue": "Regional Science Inquiry",
+      "publication_date": "2017",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unemployment rate",
+        "chaotic dynamics",
+        "nonlinear dynamic model",
+        "stability analysis",
+        "euro area",
+        "economic growth",
+        "Unemployment and Economic Growth",
+        "Monetary Policy and Economic Impact",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Persistence and stochastic convergence of euro area unemployment rates*",
+      "snippet": "Persistence and stochastic convergence of euro area unemployment rates*",
+      "full_text": null,
+      "url": "https://openalex.org/W2885097267",
+      "_adapter": "openalex",
+      "authors": [
+        "Irena Raguž Krištić",
+        "Lucija Rogić Dumančić",
+        "Vladimir Arčabić"
+      ],
+      "venue": "Economic Modelling",
+      "publication_date": "2018",
+      "doi": "10.1016/j.econmod.2018.07.032",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unemployment persistence",
+        "stochastic convergence",
+        "unemployment hysteresis",
+        "structural breaks",
+        "unit root tests",
+        "economic integration",
+        "optimal currency area",
+        "euro area membership",
+        "financial crisis",
+        "Unemployment and Economic Growth",
+        "Monetary Policy and Economic Impact",
+        "Global Financial Crisis and Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Euro Area unemployment insurance at the time of zero nominal interest rates",
+      "snippet": "The discussion about a fiscal stabilisation capacity as a way of providing more fiscal integration in the euro area has strengthened in the aftermath of the European sovereign debt crisis. Among the instruments that can be used for temporary macroeconomic stabilisation in the presence of both asymmetric and area-wide shocks, a euro area unemployment insurance scheme has attracted increased attention. We build a two-region DSGE model with supply, demand and labour market frictions and introduce in it an area-wide unemployment insurance scheme that is entitled to borrow in financial markets. The",
+      "full_text": "The discussion about a fiscal stabilisation capacity as a way of providing more fiscal integration in the euro area has strengthened in the aftermath of the European sovereign debt crisis. Among the instruments that can be used for temporary macroeconomic stabilisation in the presence of both asymmetric and area-wide shocks, a euro area unemployment insurance scheme has attracted increased attention. We build a two-region DSGE model with supply, demand and labour market frictions and introduce in it an area-wide unemployment insurance scheme that is entitled to borrow in financial markets. The model is calibrated to the euro area core and periphery data. For a country-specific negative demand shock hitting the periphery, we find the scheme to reduce the drop in Periphery output by about one fifth and the drop in union output by about a third. The scheme is effective when some households are cut from financial markets, and even more so when the national government also loses market access.",
+      "url": "https://openalex.org/W2891716432",
+      "_adapter": "openalex",
+      "authors": [
+        "Guillaume Claveres",
+        "Jan Stráský"
+      ],
+      "venue": "OECD Economics Department working papers",
+      "publication_date": "2018",
+      "doi": "10.1787/99b92f5b-en",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unemployment insurance",
+        "euro area",
+        "zero nominal interest rate",
+        "fiscal stabilization",
+        "fiscal integration",
+        "sovereign debt crisis",
+        "asymmetric shocks",
+        "labor market frictions",
+        "financial market access",
+        "demand shocks",
+        "periphery",
+        "European Monetary and Fiscal Policies",
+        "Global Financial Crisis and Policies",
+        "Monetary Policy and Economic Impact"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating the natural rate of unemployment in euro-area countries with co-integrated systems",
+      "snippet": "Given that for France, Germany, Italy and the Netherlands the unemployment rates are best classified as I(1), we apply permanent-transitory decompositions based on co-integrated Vector Autoregressions (VAR) with relevant variables (labour productivity, wages, tax wedges, foreign relative prices) to estimate the time-varying natural unemployment rates. In general all variables seem to matter, and the results are quite different from published Organization for Economic Co-operation and Development (OECD) Nairus. Our implied unemployment gaps are better than the OECD gaps in predicting unemployme",
+      "full_text": "Given that for France, Germany, Italy and the Netherlands the unemployment rates are best classified as I(1), we apply permanent-transitory decompositions based on co-integrated Vector Autoregressions (VAR) with relevant variables (labour productivity, wages, tax wedges, foreign relative prices) to estimate the time-varying natural unemployment rates. In general all variables seem to matter, and the results are quite different from published Organization for Economic Co-operation and Development (OECD) Nairus. Our implied unemployment gaps are better than the OECD gaps in predicting unemployment changes and inflation gaps, but they are (except for Italy) as bad as the OECD gaps for forecasting inflation changes.",
+      "url": "https://openalex.org/W2159795688",
+      "_adapter": "openalex",
+      "authors": [
+        "Sven Schreiber"
+      ],
+      "venue": "Applied Economics",
+      "publication_date": "2011",
+      "doi": "10.1080/00036846.2010.539548",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "natural rate of unemployment",
+        "euro area",
+        "permanent-transitory decomposition",
+        "cointegrated vector autoregression",
+        "unemployment gap",
+        "labor productivity",
+        "wages",
+        "tax wedge",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "Unemployment and Economic Growth",
+        "Monetary Policy and Economic Impact",
+        "German Economic Analysis & Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessing the Causal Impact of Trade Balance, Interest Rates, and Exchange Rates on Unemployment in the Euro Area: A Double Machine Learning Approach",
+      "snippet": "This study employs three sophisticated econometric models based on the Dual Machine Learning (DML) methodology to examine the causal effect of pivotal economic variables on unemployment rates within the Eurozone. The models analyse the impact of the trade balance, interest rates and real effective exchange rate on the unemployment rate, while controlling for complex interactions among macroeconomic variables such as exports, imports and exchange rates. A sensitivity analysis of each model demonstrates the varying degree of dependence on the control variables. The results indicate that exchange",
+      "full_text": "This study employs three sophisticated econometric models based on the Dual Machine Learning (DML) methodology to examine the causal effect of pivotal economic variables on unemployment rates within the Eurozone. The models analyse the impact of the trade balance, interest rates and real effective exchange rate on the unemployment rate, while controlling for complex interactions among macroeconomic variables such as exports, imports and exchange rates. A sensitivity analysis of each model demonstrates the varying degree of dependence on the control variables. The results indicate that exchange rate and interest rate variables are pivotal in stabilising treatment effect estimates, emphasising the necessity to consider these factors for the development of reliable unemployment modelling. By employing machine learning-based causal inference, this chapter contributes to the field of labour economics and provides insights for policymakers aiming to achieve balanced economic growth and employment stability in the Euro Area.",
+      "url": "https://openalex.org/W7241150813",
+      "_adapter": "openalex",
+      "authors": [
+        "Ayşe Paksoy",
+        "Yeşim Altay"
+      ],
+      "venue": "Istanbul University-Cerrahpaşa - AVESIS",
+      "publication_date": "2025",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "unemployment",
+        "trade balance",
+        "interest rates",
+        "real effective exchange rate",
+        "euro area",
+        "causal effect estimation",
+        "exports and imports",
+        "labour market policy",
+        "Unemployment and Economic Growth",
+        "Monetary Policy and Economic Impact",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessing the Causal Impact of Trade Balance, Interest Rates, and Exchange Rates on Unemployment in the Euro Area: A Double Machine Learning Approach",
+      "snippet": "This study employs three sophisticated econometric models based on the dual machine learning (DML) methodology to examine the causal effect of pivotal economic variables on unemployment rates within the Eurozone. The models analyse the impact of the trade balance, interest rates and real effective exchange rate on the unemployment rate, while controlling for complex interactions among macroeconomic variables such as exports, imports, and exchange rates. A sensitivity analysis of each model demonstrates the varying degree of dependence on the control variables. The results indicate that exchang",
+      "full_text": "This study employs three sophisticated econometric models based on the dual machine learning (DML) methodology to examine the causal effect of pivotal economic variables on unemployment rates within the Eurozone. The models analyse the impact of the trade balance, interest rates and real effective exchange rate on the unemployment rate, while controlling for complex interactions among macroeconomic variables such as exports, imports, and exchange rates. A sensitivity analysis of each model demonstrates the varying degree of dependence on the control variables. The results indicate that exchange rate and interest rate variables are pivotal in stabilising treatment effect estimates, emphasising the necessity to consider these factors for the development of reliable unemployment modelling. By employing machine learning-based causal inference, this chapter contributes to the field of labour economics and provides insights for policymakers aiming to achieve balanced economic growth and employment stability in the Euro area.",
+      "url": "https://openalex.org/W4409097164",
+      "_adapter": "openalex",
+      "authors": [
+        "Ayşe Paksoy",
+        "Yeşim Altay"
+      ],
+      "venue": "Advances in public policy and administration (APPA) book series",
+      "publication_date": "2025",
+      "doi": "10.4018/979-8-3373-2272-8.ch011",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "unemployment",
+        "trade balance",
+        "interest rates",
+        "real effective exchange rate",
+        "euro area",
+        "causal effect estimation",
+        "exports and imports",
+        "labour market policy",
+        "Unemployment and Economic Growth",
+        "Monetary Policy and Economic Impact",
+        "Labor market dynamics and wage inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and investment: Euro Area",
+      "snippet": "Unemployment and investment: Euro Area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933631475",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2017",
+      "doi": "10.1787/888933631475",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and competitiveness: Euro area",
+      "snippet": "Unemployment and competitiveness: Euro area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933169410",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2014",
+      "doi": "10.1787/888933169410",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and foreign assets: Euro area",
+      "snippet": "Unemployment and foreign assets: Euro area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932743349",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": "10.1787/888932743349",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and unit labour cost: Euro area",
+      "snippet": "Unemployment and unit labour cost: Euro area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932948302",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2013",
+      "doi": "10.1787/888932948302",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and unit labour cost: Euro area",
+      "snippet": "Unemployment and unit labour cost: Euro area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888932835917",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2013",
+      "doi": "10.1787/888932835917",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Figure 3. Unemployment dispersion in the euro area",
+      "snippet": "Figure 3. Unemployment dispersion in the euro area",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/888933366937",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2016",
+      "doi": "10.1787/888933366937",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unemployment and Endogenous Reallocation over the Business Cycle",
+      "snippet": "This paper studies the extent to which the cyclicality of occupational mobility shapes that of aggregate unemployment and its duration distribution. We document the relation between workers' occupational mobility and unemployment duration over the long run and business cycle. To interpret this evidence, we develop a multi-sector business cycle model with heterogenous agents. The model is quantitatively consistent with several important features of the US labor market: procyclical gross and countercyclical net occupational mobility, the large volatility of unemployment and the cyclical properti",
+      "full_text": "This paper studies the extent to which the cyclicality of occupational mobility shapes that of aggregate unemployment and its duration distribution. We document the relation between workers' occupational mobility and unemployment duration over the long run and business cycle. To interpret this evidence, we develop a multi-sector business cycle model with heterogenous agents. The model is quantitatively consistent with several important features of the US labor market: procyclical gross and countercyclical net occupational mobility, the large volatility of unemployment and the cyclical properties of the unemployment duration distribution, among many others. Our analysis shows that occupational mobility due to workers; changing career prospects, and not occupation-wide differences, interacts with aggregate conditions to drive the fluctuations of the unemployment duration distribution and the aggregate unemployment rate.",
+      "url": "https://arxiv.org/abs/2304.00544v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carlos Carrillo-Tudela",
+        "Ludo Visschers"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-04-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2304.00544v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Implications of macroeconomic volatility in the Euro area",
+      "snippet": "In this paper we estimate a Bayesian vector autoregressive model with factor stochastic volatility in the error term to assess the effects of an uncertainty shock in the Euro area. This allows us to treat macroeconomic uncertainty as a latent quantity during estimation. Only a limited number of contributions to the literature estimate uncertainty and its macroeconomic consequences jointly, and most are based on single country models. We analyze the special case of a shock restricted to the Euro area, where member states are highly related by construction. We find significant results of a decre",
+      "full_text": "In this paper we estimate a Bayesian vector autoregressive model with factor stochastic volatility in the error term to assess the effects of an uncertainty shock in the Euro area. This allows us to treat macroeconomic uncertainty as a latent quantity during estimation. Only a limited number of contributions to the literature estimate uncertainty and its macroeconomic consequences jointly, and most are based on single country models. We analyze the special case of a shock restricted to the Euro area, where member states are highly related by construction. We find significant results of a decrease in real activity for all countries over a period of roughly a year following an uncertainty shock. Moreover, equity prices, short-term interest rates and exports tend to decline, while unemployment levels increase. Dynamic responses across countries differ slightly in magnitude and duration, with Ireland, Slovakia and Greece exhibiting different reactions for some macroeconomic fundamentals.",
+      "url": "https://arxiv.org/abs/1801.02925v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Niko Hauzenberger",
+        "Maximilian Böck",
+        "Michael Pfarrhofer",
+        "Anna Stelzer",
+        "Gregor Zens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-01-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1801.02925v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nowcasting the euro area with social media data",
+      "snippet": "Using a state-of-the-art large language model, we extract forward-looking and context-sensitive signals related to inflation and unemployment in the euro area from millions of Reddit submissions and comments. We develop daily indicators that incorporate, in addition to posts, the social interaction among users. Our empirical results show consistent gains in out-of-sample nowcasting accuracy relative to daily newspaper sentiment and financial variables, especially in unusual times such as the (post-)COVID-19 period. We conclude that the application of AI tools to the analysis of social media, s",
+      "full_text": "Using a state-of-the-art large language model, we extract forward-looking and context-sensitive signals related to inflation and unemployment in the euro area from millions of Reddit submissions and comments. We develop daily indicators that incorporate, in addition to posts, the social interaction among users. Our empirical results show consistent gains in out-of-sample nowcasting accuracy relative to daily newspaper sentiment and financial variables, especially in unusual times such as the (post-)COVID-19 period. We conclude that the application of AI tools to the analysis of social media, specifically Reddit, provides useful signals about inflation and unemployment in Europe at daily frequency and constitutes a useful addition to the toolkit available to economic forecasters and nowcasters.",
+      "url": "https://arxiv.org/abs/2506.10546v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Konstantin Boss",
+        "Luigi Longo",
+        "Luca Onorante"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-06-12",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2506.10546v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Hybrid Machine Learning Forecasts for the UEFA EURO 2020",
+      "snippet": "Three state-of-the-art statistical ranking methods for forecasting football matches are combined with several other predictors in a hybrid machine learning model. Namely an ability estimate for every team based on historic matches; an ability estimate for every team based on bookmaker consensus; average plus-minus player ratings based on their individual performances in their home clubs and national teams; and further team covariates (e.g., market value, team structure) and country-specific socio-economic factors (population, GDP). The proposed combined approach is used for learning the number",
+      "full_text": "Three state-of-the-art statistical ranking methods for forecasting football matches are combined with several other predictors in a hybrid machine learning model. Namely an ability estimate for every team based on historic matches; an ability estimate for every team based on bookmaker consensus; average plus-minus player ratings based on their individual performances in their home clubs and national teams; and further team covariates (e.g., market value, team structure) and country-specific socio-economic factors (population, GDP). The proposed combined approach is used for learning the number of goals scored in the matches from the four previous UEFA EUROs 2004-2016 and then applied to current information to forecast the upcoming UEFA EURO 2020. Based on the resulting estimates, the tournament is simulated repeatedly and winning probabilities are obtained for all teams. A random forest model favors the current World Champion France with a winning probability of 14.8% before England (13.5%) and Spain (12.3%). Additionally, we provide survival probabilities for all teams and at all tournament stages.",
+      "url": "https://arxiv.org/abs/2106.05799v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andreas Groll",
+        "Lars Magnus Hvattum",
+        "Christophe Ley",
+        "Franziska Popp",
+        "Gunther Schauberger",
+        "Hans Van Eetvelde",
+        "Achim Zeileis"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-06-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2106.05799v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Labor Market Policies in High- and Low-Interest Rate Environments: Evidence from the Euro Area",
+      "snippet": "Do labor market policies initiated in periods of loose monetary policy yield different outcomes from those introduced when monetary tightening prevails? Using data from 11 euro-area members up to 2010 -- and extending to 17 countries up to 2020 -- we analyze three labor market policies: replacement rates, spending on active labor market policies (ALMPs), and employment protection. We find that these policies deliver different macroeconomic outcomes in low- and high-interest rate environments. In particular, ALMPs reduce unemployment if implemented under a loose monetary policy but not otherwis",
+      "full_text": "Do labor market policies initiated in periods of loose monetary policy yield different outcomes from those introduced when monetary tightening prevails? Using data from 11 euro-area members up to 2010 -- and extending to 17 countries up to 2020 -- we analyze three labor market policies: replacement rates, spending on active labor market policies (ALMPs), and employment protection. We find that these policies deliver different macroeconomic outcomes in low- and high-interest rate environments. In particular, ALMPs reduce unemployment if implemented under a loose monetary policy but not otherwise, whereas higher employment protection delivers expansionary effects under a tight monetary policy. These findings highlight that the effectiveness of labor market policies is significantly influenced by the monetary policy environment, emphasizing the need for coordinated policy design. Methodologically, we contribute by proposing to average local projections using Mallow's $C_{p}$ criterion, allowing for inferences that are robust to mis-specification and accommodate non-linearities.",
+      "url": "https://arxiv.org/abs/2410.12024v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Povilas Lastauskas",
+        "Julius Stakėnas"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-10-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2410.12024v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Algorithmic Barrier: A Framework for Artificial Frictional Unemployment and Information Asymmetry in Automated Recruitment Systems",
+      "snippet": "The United States labor market has entered a period in which high job vacancy rates and prolonged unemployment persist together. Classical theory attributes such conditions to skills mismatch or geographic immobility, but neither fully explains a pattern now widely reported: qualified candidates are rejected at the earliest, automated stage of hiring, before any human sees their application. This paper introduces Artificial Frictional Unemployment (AFU), a framework describing how deterministic automated screening rejects qualified candidates through semantic misinterpretation rather than genu",
+      "full_text": "The United States labor market has entered a period in which high job vacancy rates and prolonged unemployment persist together. Classical theory attributes such conditions to skills mismatch or geographic immobility, but neither fully explains a pattern now widely reported: qualified candidates are rejected at the earliest, automated stage of hiring, before any human sees their application. This paper introduces Artificial Frictional Unemployment (AFU), a framework describing how deterministic automated screening rejects qualified candidates through semantic misinterpretation rather than genuine skill gaps. We situate the phenomenon within labor economics and information asymmetry theory and formalize the mechanism by which legacy Applicant Tracking Systems (ATS) turn hiring into a high-precision classification problem that inflates false negatives. The contribution is primarily conceptual. To make the mechanism concrete, we report a controlled proof-of-concept simulation comparing keyword-based screening with vector-space semantic matching under identical conditions. The simulation shows how lexical variance alone can produce false negatives; it is not a measurement of how much real-world friction is artificial, which we leave to future field studies. Building on the framework, we outline JobOS, a candidate-side architecture that illustrates how semantic competency mapping could operate alongside existing hiring infrastructure. Framing automated recruitment as labor market infrastructure, rather than a firm-level convenience, exposes a correctable source of matching inefficiency with consequences for workforce participation and the use of human capital.",
+      "url": "https://arxiv.org/abs/2601.14534v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ibrahim Denis Fofanah"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-01-20",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2601.14534v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -869,5 +2094,27 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "repec": 197.0,
+      "world_bank": 92.7,
+      "oecd": 106.5,
+      "openalex": 942.2,
+      "crossref": 2076.4,
+      "arxiv": 894.9
+    }
+  },
+  "topic": {
+    "query": "unemployment rate euro area",
+    "keyword_query": "unemployment rate euro area",
+    "subject": [
+      "unemployment",
+      "rate",
+      "euro",
+      "area"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:22Z"
   }
 }

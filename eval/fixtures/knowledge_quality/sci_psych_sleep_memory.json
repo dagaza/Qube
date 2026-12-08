@@ -23,6 +23,11 @@
     "production": {
       "openalex": "How does sleep deprivation affect memory consolidation",
       "arxiv": "How does sleep deprivation affect memory consolidation"
+    },
+    "topic": {
+      "openalex": "sleep deprivation affect memory consolidation",
+      "crossref": "sleep deprivation affect memory consolidation",
+      "arxiv": "sleep deprivation affect memory consolidation"
     }
   },
   "candidates": [
@@ -65,6 +70,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -127,6 +137,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -256,6 +271,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -295,6 +315,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -335,6 +360,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -361,6 +391,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -399,6 +434,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -429,6 +469,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -457,6 +502,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "relevant",
@@ -488,6 +538,542 @@
         }
       ],
       "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The effect of selective REM-sleep deprivation on the consolidation and affective evaluation of emotional memories",
+      "snippet": "Emotion boosts the consolidation of events in the declarative memory system. Rapid eye movement (REM) sleep is believed to foster the memory consolidation of emotional events. On the other hand, REM sleep is assumed to reduce the emotional tone of the memory. Here, we investigated the effect of selective REM-sleep deprivation, SWS deprivation, or wake on the affective evaluation and consolidation of emotional and neutral pictures. Prior to an 9-h retention interval, sixty-two healthy participants (23.5 ± 2.5 years, 32 female, 30 male) learned and rated their affect to 80 neutral and 80 emotion",
+      "full_text": "Emotion boosts the consolidation of events in the declarative memory system. Rapid eye movement (REM) sleep is believed to foster the memory consolidation of emotional events. On the other hand, REM sleep is assumed to reduce the emotional tone of the memory. Here, we investigated the effect of selective REM-sleep deprivation, SWS deprivation, or wake on the affective evaluation and consolidation of emotional and neutral pictures. Prior to an 9-h retention interval, sixty-two healthy participants (23.5 ± 2.5 years, 32 female, 30 male) learned and rated their affect to 80 neutral and 80 emotionally negative pictures. Despite rigorous deprivation of REM sleep or SWS, the residual sleep fostered the consolidation of neutral and negative pictures. Furthermore, emotional arousal helped to memorize the pictures. The better consolidation of negative pictures compared to neutral ones was most pronounced in the SWS-deprived group where a normal amount of REM sleep was present. This emotional memory bias correlated with REM sleep only in the SWS-deprived group. Furthermore, emotional arousal to the pictures decreased over time, but neither sleep nor wake had any differential effect. Neither the comparison of the affective ratings (arousal, valence) during encoding and recognition, nor the affective ratings of the recognized targets and rejected distractors supported the hypothesis that REM sleep dampens the emotional reaction to remembered stimuli. The data suggest that REM sleep fosters the consolidation of emotional memories but has no effect on the affective evaluation of the remembered contents.",
+      "url": "https://openalex.org/W2043566108",
+      "_adapter": "openalex",
+      "authors": [
+        "Christian Dirk Wiesner",
+        "Julika Pulst",
+        "Fanny Krause",
+        "Marike Elsner",
+        "Lioba Baving",
+        "Anya Pedersen",
+        "Alexander Prehn‐Kristensen",
+        "Robert Göder"
+      ],
+      "venue": "Neurobiology of Learning and Memory",
+      "publication_date": "2015",
+      "doi": "10.1016/j.nlm.2015.02.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "REM sleep deprivation",
+        "emotional memory consolidation",
+        "affective evaluation",
+        "emotional arousal",
+        "negative pictures",
+        "memory bias",
+        "emotional valence",
+        "recognition memory",
+        "sleep deprivation",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep deprivation affects fear memory consolidation: bi-stable amygdala connectivity with insula and ventromedial prefrontal cortex",
+      "snippet": "Sleep plays an important role for successful fear memory consolidation. Growing evidence suggests that sleep disturbances might contribute to the development and the maintenance of posttraumatic stress disorder (PTSD), a disorders characterized by dysregulations in fear learning mechanisms, as well as exaggerated arousal and salience processing. Against this background, the present study examined the effects of sleep deprivation (SD) on the acquisition of fear and the subsequent neural consolidation. To this end, the present study assessed fear acquisition and associated changes in fMRI-based ",
+      "full_text": "Sleep plays an important role for successful fear memory consolidation. Growing evidence suggests that sleep disturbances might contribute to the development and the maintenance of posttraumatic stress disorder (PTSD), a disorders characterized by dysregulations in fear learning mechanisms, as well as exaggerated arousal and salience processing. Against this background, the present study examined the effects of sleep deprivation (SD) on the acquisition of fear and the subsequent neural consolidation. To this end, the present study assessed fear acquisition and associated changes in fMRI-based amygdala-functional connectivity following 24 h of SD. Relative to non-sleep deprived controls, SD subjects demonstrated increased fear ratings and skin conductance responses (SCR) during fear acquisition. During fear consolidation SD inhibited increased amygdala-ventromendial prefrontal cortex (vmPFC) connectivity and concomitantly increased changes in amygdala-insula connectivity. Importantly, whereas in controls fear indices during acquisition were negatively associated with amygdala-vmPFC connectivity during consolidation, fear indices were positively associated with amygdala-insula coupling following SD. Together the findings suggest that SD may interfere with vmPFC control of the amygdala and increase bottom-up arousal signaling in the amygdala-insula pathway during fear consolidation, which might mediate the negative impact of sleep disturbances on PSTD symptomatology.",
+      "url": "https://openalex.org/W2780760689",
+      "_adapter": "openalex",
+      "authors": [
+        "Pan Feng",
+        "Benjamin Becker",
+        "Yong Zheng",
+        "Tingyong Feng"
+      ],
+      "venue": "Social Cognitive and Affective Neuroscience",
+      "publication_date": "2017",
+      "doi": "10.1093/scan/nsx148",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sleep deprivation",
+        "fear memory consolidation",
+        "amygdala",
+        "insula",
+        "ventromedial prefrontal cortex",
+        "fear acquisition",
+        "post-traumatic stress disorder",
+        "skin conductance response",
+        "neural coupling",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SLEEP DEPRIVATION DOES NOT AFFECT ACQUISITION AND CONSOLIDATION OF MEMORY EXTINCTION ON CONTEXTUAL FEAR CONDITIONING IN RATS",
+      "snippet": "SLEEP DEPRIVATION DOES NOT AFFECT ACQUISITION AND CONSOLIDATION OF MEMORY EXTINCTION ON CONTEXTUAL FEAR CONDITIONING IN RATS",
+      "full_text": null,
+      "url": "https://openalex.org/W2807919122",
+      "_adapter": "openalex",
+      "authors": [
+        "Fernanda Soncini",
+        "Maria Gabriela Menezes Oliveira",
+        "Lígia Jardim",
+        "Sérgio Tufik",
+        "Débora Cristina Hipólide"
+      ],
+      "venue": "UNIFESP Institutional Repository (Universidade Federal de São Paulo)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sleep deprivation",
+        "memory extinction",
+        "contextual fear conditioning",
+        "memory consolidation",
+        "memory acquisition",
+        "rats",
+        "Memory and Neural Mechanisms",
+        "Sleep and Wakefulness Research",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Corrigendum to: Sleep deprivation affects fear memory consolidation: bi-stable amygdala connectivity with insula and ventromedial prefrontal cortex",
+      "snippet": "Soc Cogn Affect Neurosci (2017), 1–11. DOI: https://doi.org/10.1093/scan/nsx148 The corresponding author for this article was originally listed as Yong Zheng in error. This has now been corrected to read the following: ‘Correspondence should be addressed to Tingyong Feng, Faculty of Psychology, Southwest University, No. 1, Tian Sheng RD., Beibei, Chongqing 400715, China. E-mail: fengty0@swu.edu.cn’",
+      "full_text": "Soc Cogn Affect Neurosci (2017), 1–11. DOI: https://doi.org/10.1093/scan/nsx148 The corresponding author for this article was originally listed as Yong Zheng in error. This has now been corrected to read the following: ‘Correspondence should be addressed to Tingyong Feng, Faculty of Psychology, Southwest University, No. 1, Tian Sheng RD., Beibei, Chongqing 400715, China. E-mail: fengty0@swu.edu.cn’",
+      "url": "https://openalex.org/W2792919913",
+      "_adapter": "openalex",
+      "authors": [
+        "Pan Feng",
+        "Benjamin Becker",
+        "Yong Zheng",
+        "Tingyong Feng"
+      ],
+      "venue": "Social Cognitive and Affective Neuroscience",
+      "publication_date": "2018",
+      "doi": "10.1093/scan/nsy003",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sleep deprivation",
+        "fear memory consolidation",
+        "amygdala",
+        "insula",
+        "ventromedial prefrontal cortex",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Sleep and Work-Related Fatigue"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep Deprivation Selectively Impairs Memory Consolidation for Contextual Fear Conditioning",
+      "snippet": "Many behavioral and electrophysiological studies in animals and humans have suggested that sleep and circadian rhythms influence memory consolidation. In rodents, hippocampus-dependent memory may be particularly sensitive to sleep deprivation after training, as spatial memory in the Morris water maze is impaired by rapid eye movement sleep deprivation following training. Spatial learning in the Morris water maze, however, requires multiple training trials and performance, as measured by time to reach the hidden platform is influenced by not only spatial learning but also procedural learning. T",
+      "full_text": "Many behavioral and electrophysiological studies in animals and humans have suggested that sleep and circadian rhythms influence memory consolidation. In rodents, hippocampus-dependent memory may be particularly sensitive to sleep deprivation after training, as spatial memory in the Morris water maze is impaired by rapid eye movement sleep deprivation following training. Spatial learning in the Morris water maze, however, requires multiple training trials and performance, as measured by time to reach the hidden platform is influenced by not only spatial learning but also procedural learning. To determine if sleep is important for the consolidation of a single-trial, hippocampus-dependent task, we sleep deprived animals for 0-5 and 5-10 h after training for contextual and cued fear conditioning. We found that sleep deprivation from 0-5 h after training for this task impaired memory consolidation for contextual fear conditioning whereas sleep deprivation from 5-10 h after training had no effect. Sleep deprivation at either time point had no effect on cued fear conditioning, a hippocampus-independent task. Previous studies have determined that memory consolidation for fear conditioning is impaired when protein kinase A and protein synthesis inhibitors are administered at the same time as when sleep deprivation is effective, suggesting that sleep deprivation may act by modifying these molecular mechanisms of memory storage.",
+      "url": "https://openalex.org/W7135293462",
+      "_adapter": "openalex",
+      "authors": [
+        "Laurel A. Graves",
+        "Elizabeth A. Heller",
+        "Allan I Pack",
+        "Ted G. Abel"
+      ],
+      "venue": "Learning & Memory",
+      "publication_date": "2003",
+      "doi": "10.1101/lm.48803",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sleep deprivation",
+        "memory consolidation",
+        "contextual fear conditioning",
+        "cued fear conditioning",
+        "hippocampal-dependent memory",
+        "circadian rhythm",
+        "protein kinase A",
+        "protein synthesis",
+        "one-trial learning",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Daytime Food Intake on Memory Consolidation during Sleep or Sleep Deprivation",
+      "snippet": "Sleep enhances memory consolidation. Bearing in mind that food intake produces many metabolic signals that can influence memory processing in humans (e.g., insulin), the present study addressed the question as to whether the enhancing effect of sleep on memory consolidation is affected by the amount of energy consumed during the preceding daytime. Compared to sleep, nocturnal wakefulness has been shown to impair memory consolidation in humans. Thus, a second question was to examine whether the impaired memory consolidation associated with sleep deprivation (SD) could be compensated by increase",
+      "full_text": "Sleep enhances memory consolidation. Bearing in mind that food intake produces many metabolic signals that can influence memory processing in humans (e.g., insulin), the present study addressed the question as to whether the enhancing effect of sleep on memory consolidation is affected by the amount of energy consumed during the preceding daytime. Compared to sleep, nocturnal wakefulness has been shown to impair memory consolidation in humans. Thus, a second question was to examine whether the impaired memory consolidation associated with sleep deprivation (SD) could be compensated by increased daytime energy consumption. To these aims, 14 healthy normal-weight men learned a finger tapping sequence (procedural memory) and a list of semantically associated word pairs (declarative memory). After the learning period, standardized meals were administered, equaling either ∼50% or ∼150% of the estimated daily energy expenditure. In the morning, after sleep or wakefulness, memory consolidation was tested. Plasma glucose was measured both before learning and retrieval. Polysomnographic sleep recordings were performed by electroencephalography (EEG). Independent of energy intake, subjects recalled significantly more word pairs after sleep than they did after SD. When subjects stayed awake and received an energy oversupply, the number of correctly recalled finger sequences was equal to those seen after sleep. Plasma glucose did not differ among conditions, and sleep time in the sleep conditions was not influenced by the energy intake interventions. These data indicate that the daytime energy intake level affects neither sleep's capacity to boost the consolidation of declarative and procedural memories, nor sleep's quality. However, high energy intake was followed by an improved procedural but not declarative memory consolidation under conditions of SD. This suggests that the formation of procedural memory is not only triggered by sleep but is also sensitive to the fluctuations in the energy state of the body.",
+      "url": "https://openalex.org/W2105005296",
+      "_adapter": "openalex",
+      "authors": [
+        "Nina Herzog",
+        "Alexia Friedrich",
+        "Naoko Fujita",
+        "Steffen Gais",
+        "Kamila Jauch‐Chara",
+        "Kerstin M. Oltmanns",
+        "Christian Benedict"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2012",
+      "doi": "10.1371/journal.pone.0040298",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "memory consolidation",
+        "sleep",
+        "sleep deprivation",
+        "energy intake",
+        "procedural memory",
+        "declarative memory",
+        "plasma glucose",
+        "insulin",
+        "nocturnal wakefulness",
+        "sleep quality",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Sleep and Work-Related Fatigue"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Slow wave and REM sleep deprivation effects on explicit and implicit memory during sleep.",
+      "snippet": "OBJECTIVE: It has been debated whether different stages in the human sleep cycle preferentially mediate the consolidation of explicit and implicit memories, or whether all of the stages in succession are necessary for optimal consolidation. Here we investigated whether the selective deprivation of slow wave sleep (SWS) or rapid eye movement (REM) sleep over an entire night would have a specific effect on consolidation in explicit and implicit memory tasks. METHOD: Participants completed a set of explicit and implicit memory tasks at night, prior to sleep. They had 1 control night of undisturbe",
+      "full_text": "OBJECTIVE: It has been debated whether different stages in the human sleep cycle preferentially mediate the consolidation of explicit and implicit memories, or whether all of the stages in succession are necessary for optimal consolidation. Here we investigated whether the selective deprivation of slow wave sleep (SWS) or rapid eye movement (REM) sleep over an entire night would have a specific effect on consolidation in explicit and implicit memory tasks. METHOD: Participants completed a set of explicit and implicit memory tasks at night, prior to sleep. They had 1 control night of undisturbed sleep and 2 experimental nights, during which either SWS or REM sleep was selectively deprived across the entire night (sleep conditions counterbalanced across participants). Polysomnography recordings quantified precisely the amount of SWS and REM sleep that occurred during each of the sleep conditions, and spindle counts were recorded. In the morning, participants completed the experimental tasks in the same sequence as the night before. RESULTS: SWS deprivation disrupted the consolidation of explicit memories for visuospatial information (ηp2 = .23), and both SWS (ηp2 = .53) and REM sleep (ηp2 = .52) deprivation adversely affected explicit verbal recall. Neither SWS nor REM sleep deprivation affected aspects of short-term or working memory, and did not affect measures of verbal implicit memory. Spindle counts did not correlate significantly with memory performance. CONCLUSIONS: These findings demonstrate the importance of measuring the sleep cycles throughout the entire night, and the contribution of both SWS and REM sleep to memory consolidation. (PsycINFO Database Record",
+      "url": "https://openalex.org/W2523677664",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah J. Casey",
+        "Luke C. Solomons",
+        "Joerg S. Steier",
+        "Neeraj Kabra",
+        "Anna M Burnside",
+        "Martino Francesco Pengo",
+        "John Moxham",
+        "Laura H. Goldstein",
+        "Michael D. Kopelman"
+      ],
+      "venue": "Neuropsychology",
+      "publication_date": "2016",
+      "doi": "10.1037/neu0000314",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "slow-wave sleep",
+        "REM sleep",
+        "sleep deprivation",
+        "memory consolidation",
+        "declarative memory",
+        "implicit memory",
+        "visuospatial memory",
+        "word recall",
+        "sleep spindles",
+        "sleep stages",
+        "Sleep and Wakefulness Research",
+        "Memory and Neural Mechanisms",
+        "Memory Processes and Influences"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep deprivation and memory: effects in acquisition, consolidation, retrieval and extinction.",
+      "snippet": "Sleep deprivation and memory: effects in acquisition, consolidation, retrieval and extinction.",
+      "full_text": null,
+      "url": "https://doi.org/10.3389/conf.neuro.08.2009.09.311",
+      "_adapter": "crossref",
+      "authors": [
+        "Tiba Paula"
+      ],
+      "venue": "Frontiers in Behavioral Neuroscience",
+      "publication_date": "2009",
+      "doi": "10.3389/conf.neuro.08.2009.09.311",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep deprivation impairs contextual fear conditioning and attenuates subsequent behavioural, endocrine and neuronal responses",
+      "snippet": "Sleep deprivation impairs contextual fear conditioning and attenuates subsequent behavioural, endocrine and neuronal responses",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/j.1365-2869.2010.00895.x",
+      "_adapter": "crossref",
+      "authors": [
+        "ROELINA HAGEWOUD",
+        "LILLIAN J. BULTSMA",
+        "R. PAULIEN BARF",
+        "JAAP M. KOOLHAAS",
+        "PETER MEERLO"
+      ],
+      "venue": "Journal of Sleep Research",
+      "publication_date": "2011",
+      "doi": "10.1111/j.1365-2869.2010.00895.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The modulation of emotional memory consolidation by dream affect",
+      "snippet": "Introduction Research in the field of cognitive neuroscience has focused on the role of sleep in various neurocognitive processes such as memory consolidation. However, an area that has not been adequately researched is the role of dreaming in this memory process. This study aimed to determine the relationship between affect experienced in dreams and emotional memory consolidation. Considering that REM dreams are laden with emotion and that emotion enhances memory, one possibility is that dream affect could also play a role in emotional memory consolidation. We hypothesised that greater dream-",
+      "full_text": "Introduction Research in the field of cognitive neuroscience has focused on the role of sleep in various neurocognitive processes such as memory consolidation. However, an area that has not been adequately researched is the role of dreaming in this memory process. This study aimed to determine the relationship between affect experienced in dreams and emotional memory consolidation. Considering that REM dreams are laden with emotion and that emotion enhances memory, one possibility is that dream affect could also play a role in emotional memory consolidation. We hypothesised that greater dream-related affect would be associated with greater memory retention of emotional but not neutral information. Methods 126 healthy participants, aged 18–35, were recruited for the online study, of which 103 participants had valid data (female: n =73). On the night of the study, participants viewed a series of pictures from the South African Affective Picture System (SA-APS) in an online session. Afterwards, they verbally recalled as many pictures as possible. The following morning, they were asked to recall any dreams and rate the emotional intensity of their dreams. Participants then again verbally recalled all the pictures that they could remember from the previous night. Results Contrary to the prediction, dream-related affect, regardless of valence, did not predict memory consolidation of positive or negative information. Instead, increases in dream-related affect, and especially anxiety were predictive of better memory retention of all information. The findings also showed that an increase in negative affect in dreams predicted better memory retention of negative information. Discussion Our results suggest that dream affect is an important modulator of memory consolidation processes occurring during sleep. Furthermore, increased negative affect may indicate which experiences are salient and require consolidation to form long-lasting memories that can guide future behaviour. Conclusion These findings have implications for psychiatric disorders, such as major depression, which is characterised by negative affect and increased memory sensitivity to negative stimuli.",
+      "url": "https://doi.org/10.3389/frsle.2023.1239530",
+      "_adapter": "crossref",
+      "authors": [
+        "Liëtte du Plessis",
+        "Gosia Lipinska"
+      ],
+      "venue": "Frontiers in Sleep",
+      "publication_date": "2023",
+      "doi": "10.3389/frsle.2023.1239530",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of sleep deprivation on memory consolidation and resistance to interference",
+      "snippet": "Effects of sleep deprivation on memory consolidation and resistance to interference",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e512592013-522",
+      "_adapter": "crossref",
+      "authors": [
+        "G. Deliens",
+        "R. Schmitz",
+        "A. Mary",
+        "P. Peigneux"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2011",
+      "doi": "10.1037/e512592013-522",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep Deprivation, Memory Consolidation, and Cognitive Function: A Neuroscience Analysis",
+      "snippet": "Although the negative effects of sleep deprivation on learning, memory and executive function are well-known, an increasing number of studies have put forward that these impairments are mainly due to a disturbance in sleep-dependent memory consolidation rather than fatigue alone. This paper investigates the connection between sleep and memory and cognition, examines how the brain processes information during sleep to promote learning, and enhances high-order thinking skills. Currently, it has been shown that memories formed in a waking state are organised during sleep through cooperation among",
+      "full_text": "Although the negative effects of sleep deprivation on learning, memory and executive function are well-known, an increasing number of studies have put forward that these impairments are mainly due to a disturbance in sleep-dependent memory consolidation rather than fatigue alone. This paper investigates the connection between sleep and memory and cognition, examines how the brain processes information during sleep to promote learning, and enhances high-order thinking skills. Currently, it has been shown that memories formed in a waking state are organised during sleep through cooperation among the hippocampus, neocortex and prefrontal cortex. Meanwhile, there is temporal coupling between the cortical slow oscillations, thalamocortical sleep spindles and hippocampal sharp-wave ripples which collectively promote hippocampal replay and cortical plasticity and drive a redistribution of newly acquired information through long-term cortical networks. Synaptic homeostasis which keeps the brain efficient and prevents the loss of learning capability also mentioned in this review. All the above mechanisms are disrupted when sleep is lost, there is an impact on the communication between the hippocampus and cortex and memory and executive function are reduced. Finally, behaviour and neuroscience-based interventions to enhance sleep-dependent memory consolidation and thus improve cognitive functioning are discussed. Overall, the available evidence suggests that sleep primarily affects cognition via modulation of memory processes, and better understanding of the physiology of sleep can help improve cognitive function and contribute to new therapeutic approaches.",
+      "url": "https://doi.org/10.54254/2753-8818/2026.hz37188",
+      "_adapter": "crossref",
+      "authors": [
+        "Anting Cai"
+      ],
+      "venue": "Theoretical and Natural Science",
+      "publication_date": "2026",
+      "doi": "10.54254/2753-8818/2026.hz37188",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep Loss in Older Adults: Effects on Waking Performance and Sleep-Dependent Memory Consolidation with Healthy Aging and Insomnia",
+      "snippet": "Sleep Loss in Older Adults: Effects on Waking Performance and Sleep-Dependent Memory Consolidation with Healthy Aging and Insomnia",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4614-9087-6_14",
+      "_adapter": "crossref",
+      "authors": [
+        "Edward F. Pace-Schott",
+        "Rebecca M. C. Spencer"
+      ],
+      "venue": "Sleep Deprivation and Disease",
+      "publication_date": "2014",
+      "doi": "10.1007/978-1-4614-9087-6_14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sleep Deprivation Attack Detection in Wireless Sensor Network",
+      "snippet": "Deployment of sensor network in hostile environment makes it mainly vulnerable to battery drainage attacks because it is impossible to recharge or replace the battery power of sensor nodes. Among different types of security threats, low power sensor nodes are immensely affected by the attacks which cause random drainage of the energy level of sensors, leading to death of the nodes. The most dangerous type of attack in this category is sleep deprivation, where target of the intruder is to maximize the power consumption of sensor nodes, so that their lifetime is minimized. Most of the existing w",
+      "full_text": "Deployment of sensor network in hostile environment makes it mainly vulnerable to battery drainage attacks because it is impossible to recharge or replace the battery power of sensor nodes. Among different types of security threats, low power sensor nodes are immensely affected by the attacks which cause random drainage of the energy level of sensors, leading to death of the nodes. The most dangerous type of attack in this category is sleep deprivation, where target of the intruder is to maximize the power consumption of sensor nodes, so that their lifetime is minimized. Most of the existing works on sleep deprivation attack detection involve a lot of overhead, leading to poor throughput. The need of the day is to design a model for detecting intrusions accurately in an energy efficient manner. This paper proposes a hierarchical framework based on distributed collaborative mechanism for detecting sleep deprivation torture in wireless sensor network efficiently. Proposed model uses anomaly detection technique in two steps to reduce the probability of false intrusion.",
+      "url": "https://arxiv.org/abs/1203.0231v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Tapalina Bhattasali",
+        "Rituparna Chaki",
+        "Sugata Sanyal"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-03-01",
+      "doi": "10.5120/5056-7374",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1203.0231v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Large Collection of Real-world Pediatric Sleep Studies",
+      "snippet": "Despite being crucial to health and quality of life, sleep -- especially pediatric sleep -- is not yet well understood. This is exacerbated by lack of access to sufficient pediatric sleep data with clinical annotation. In order to accelerate research on pediatric sleep and its connection to health, we create the Nationwide Children's Hospital (NCH) Sleep DataBank and publish it at Physionet and the National Sleep Research Resource (NSRR), which is a large sleep data common with physiological data, clinical data, and tools for analyses. The NCH Sleep DataBank consists of 3,984 polysomnography s",
+      "full_text": "Despite being crucial to health and quality of life, sleep -- especially pediatric sleep -- is not yet well understood. This is exacerbated by lack of access to sufficient pediatric sleep data with clinical annotation. In order to accelerate research on pediatric sleep and its connection to health, we create the Nationwide Children's Hospital (NCH) Sleep DataBank and publish it at Physionet and the National Sleep Research Resource (NSRR), which is a large sleep data common with physiological data, clinical data, and tools for analyses. The NCH Sleep DataBank consists of 3,984 polysomnography studies and over 5.6 million clinical observations on 3,673 unique patients between 2017 and 2019 at NCH. The novelties of this dataset include: 1) large-scale sleep dataset suitable for discovering new insights via data mining, 2) explicit focus on pediatric patients, 3) gathered in a real-world clinical setting, and 4) the accompanying rich set of clinical data. The NCH Sleep DataBank is a valuable resource for advancing automatic sleep scoring and real-time sleep disorder prediction, among many other potential scientific discoveries.",
+      "url": "https://arxiv.org/abs/2102.13284v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Harlin Lee",
+        "Boyue Li",
+        "Shelly DeForte",
+        "Mark Splaingard",
+        "Yungui Huang",
+        "Yuejie Chi",
+        "Simon Lin Linwood"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-02-26",
+      "doi": "10.1038/s41597-022-01545-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2102.13284v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -604,5 +1190,39 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 719.7,
+      "crossref": 1767.2,
+      "arxiv": 873.6
+    }
+  },
+  "topic": {
+    "query": "sleep deprivation affect memory consolidation",
+    "keyword_query": "sleep deprivation affect memory consolidation",
+    "subject": [
+      "sleep",
+      "deprivation",
+      "affect",
+      "memory",
+      "consolidation"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:44:39Z"
   }
 }

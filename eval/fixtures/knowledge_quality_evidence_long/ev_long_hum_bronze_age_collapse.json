@@ -29,6 +29,11 @@
       "openalex": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
       "crossref": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples",
       "arxiv": "Causes of the Late Bronze Age collapse and the role of the Sea Peoples"
+    },
+    "topic": {
+      "openalex": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
+      "crossref": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
+      "arxiv": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously"
     }
   },
   "routes": {
@@ -65,6 +70,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -77,6 +99,11 @@
       "openalex": 735.6,
       "crossref": 7146.0,
       "arxiv": 1141.6
+    },
+    "topic": {
+      "openalex": 669.6,
+      "crossref": 2732.4,
+      "arxiv": 5721.8
     }
   },
   "gold_route_discipline": "general_science",
@@ -118,6 +145,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -162,6 +194,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -206,6 +243,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -250,6 +292,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -289,6 +336,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -791,6 +843,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -822,6 +879,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -846,6 +908,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2
         }
@@ -876,6 +943,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -900,6 +972,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 4
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 4
         }
@@ -927,6 +1004,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 5
         }
@@ -960,6 +1042,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -1158,6 +1245,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1192,6 +1284,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1259,6 +1356,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -1622,6 +1724,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1746,7 +1853,304 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "The Development of Iron Technology in the Mediterranean Bronze Age",
+      "snippet": "In the eastern Mediterranean region in the Bronze Age there were a number of elite controlled, complex societies that through cultural activities and trade and international agreements, participated in a regional exchange economy. In the transition to Iron Age there was a confusing period with wars, migrations and the collapse of most of the elite societies,. At this time, iron technology had already spread to some parts of the region. When the regional economy collapsed in c. 1200 BC it created the opportunity for low-level markets to expand, and alchemists to develop their activities and pro",
+      "full_text": "In the eastern Mediterranean region in the Bronze Age there were a number of elite controlled, complex societies that through cultural activities and trade and international agreements, participated in a regional exchange economy. In the transition to Iron Age there was a confusing period with wars, migrations and the collapse of most of the elite societies,. At this time, iron technology had already spread to some parts of the region. When the regional economy collapsed in c. 1200 BC it created the opportunity for low-level markets to expand, and alchemists to develop their activities and produce more iron tools, jewellery and weapons. In addition, a new class of entrepreneurs arose, including shipowners who transported and marketed scrap metals and various small and large items in ports and settlements in the region. People's preferences for iron objects grew in the aftermath of the collapse, where a growth in low-level markets made it possible for people to exchange wares more freely. Iron was not seen as poorer than bronze, because people's perception of it was of a preferential metal, based on their beliefs and attitudes. This was the precursor of the Iron Age, which probably didn't achieve Snodgrass's stage 3 until 2-3 centuries later. There followed a period of strong economic growth in the region.",
+      "url": "https://openalex.org/W2398988239",
+      "_adapter": "openalex",
+      "authors": [
+        "Rodney Thomas Leek"
+      ],
+      "venue": "NVA (Nasjonalt vitenarkiv)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "iron technology",
+        "Bronze Age",
+        "Iron Age transition",
+        "Eastern Mediterranean",
+        "alchemy",
+        "shipowners",
+        "elite society",
+        "economic growth",
+        "Ancient Mediterranean Archaeology and History",
+        "Metallurgy and Cultural Artifacts",
+        "Ancient and Medieval Archaeology Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Bronze Age World System Cycles [and Comments and Reply]",
+      "snippet": "This essay explores the geographical extent of the world system and dates its cyclical ups and downs during the Bronze Age and, in a preliminary way, the early Iron Age. The scope of these twin tasks is exceptionally wide and deep: wide in exploring a single world system that encompasses much of Afro-Eurasia, deep in identifying systemwide economic and political cycles since more than 5,000 years ago.",
+      "full_text": "This essay explores the geographical extent of the world system and dates its cyclical ups and downs during the Bronze Age and, in a preliminary way, the early Iron Age. The scope of these twin tasks is exceptionally wide and deep: wide in exploring a single world system that encompasses much of Afro-Eurasia, deep in identifying systemwide economic and political cycles since more than 5,000 years ago.",
+      "url": "https://openalex.org/W2259271445",
+      "_adapter": "openalex",
+      "authors": [
+        "André Gunder Frank",
+        "Guillermo Algaze",
+        "Juan Antonio Barceló",
+        "Christopher K. Chase-Dunn",
+        "Christopher M. Edens",
+        "Jonathan Friedman",
+        "Antonio Gilman",
+        "Chris Gosden",
+        "Anthony Harding",
+        "Alexander H. Joffe",
+        "A. Bernard Knapp",
+        "Philip L. Kohl",
+        "Kristian Kristiansen",
+        "C. C. Lamberg‐Karlovsky",
+        "John Robert McNeill",
+        "James David Muhly",
+        "Andrew G. Sherratt",
+        "Susan Sherratt"
+      ],
+      "venue": "Current Anthropology",
+      "publication_date": "1993",
+      "doi": "10.1086/204184",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "Bronze Age",
+        "world-system",
+        "business cycles",
+        "political cycles",
+        "Afro-Eurasia",
+        "Early Iron Age",
+        "long-term social change",
+        "World Systems and Global Transformations",
+        "Ancient Near East History",
+        "Globalization, Historical Perspectives, and International Relations"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Cultural Mobility in Bronze Age Europe",
+      "snippet": "Cultural Mobility in Bronze Age Europe",
+      "full_text": null,
+      "url": "https://openalex.org/W4412326605",
+      "_adapter": "openalex",
+      "authors": [
+        "Helle Vandkilde",
+        "Svend Illum Hansen",
+        "Kostas Kotsakis",
+        "Kristian Kristiansen",
+        "Johannes Müller",
+        "Joanna R. Sofaer",
+        "Marie Louise Stig Sørensen"
+      ],
+      "venue": "BAR Publishing eBooks",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "cultural mobility",
+        "Bronze Age",
+        "Bronze Age Europe",
+        "cultural exchange",
+        "migration",
+        "prehistoric societies",
+        "Ancient and Medieval Archaeology Studies",
+        "Archaeological and Geological Studies",
+        "Ancient Mediterranean Archaeology and History"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Towards a Resolution of the ‘Sea Peoples’ Rubik’s Cube:",
+      "snippet": "Towards a Resolution of the ‘Sea Peoples’ Rubik’s Cube:",
+      "full_text": null,
+      "url": "https://doi.org/10.2307/jj.40302998.20",
+      "_adapter": "crossref",
+      "authors": [
+        "Peter James"
+      ],
+      "venue": "Assyria and the West",
+      "publication_date": "2025",
+      "doi": "10.2307/jj.40302998.20",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A Collapse of the Eastern Mediterranean? New results and theories on the interplay between climate and societies in Byzantium and the Near East, ca. 1000-1200 AD",
+      "snippet": "This paper discusses a recently proposed scenario of a climate-induced Collapse of the Eastern Mediterranean in the 11th century AD. It demonstrates that such a scenario cannot be maintained when confronted with proxy data from various regions. On the other hand, data on the interplay between environment and economy in the Komnenian period (1081-1185) and evidence for a change of climatic conditions in the period of the Angeloi (1185-1204) is presented, arguing that climatic parameters should be taken into consideration when comparing socio-economic dynamics in the Eastern Mediterranean with t",
+      "full_text": "This paper discusses a recently proposed scenario of a climate-induced Collapse of the Eastern Mediterranean in the 11th century AD. It demonstrates that such a scenario cannot be maintained when confronted with proxy data from various regions. On the other hand, data on the interplay between environment and economy in the Komnenian period (1081-1185) and evidence for a change of climatic conditions in the period of the Angeloi (1185-1204) is presented, arguing that climatic parameters should be taken into consideration when comparing socio-economic dynamics in the Eastern Mediterranean with those in Western Europe. The necessity of further research on the regional as well as over-regional level for many aspects of the interaction between human society and environment in the medieval Eastern Mediterranean is highlighted.",
+      "url": "https://arxiv.org/abs/1705.04013v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Johannes Preiser-Kapeller"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-05-11",
+      "doi": "10.1553/joeb65s195",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1705.04013v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Internal tides in the Mediterranean Sea",
+      "snippet": "The generation and propagation sites of internal tides in the Mediterranean Sea are mapped through a comprehensive high-resolution numerical study. Two ocean general circulation models were used for this: NEMO v3.6, and ICON-O, both hydrostatic ocean models based on primitive equations with Boussinesq approximation, where NEMO is a regional Mediterranean Sea model with an Atlantic box, and ICON a global model. Internal tides are widespread in the Mediterranean Sea. The primary generation sites: the Gibraltar Strait, Sicily Strait/Malta Bank, and Hellenic Arc, are mapped through analysis of the",
+      "full_text": "The generation and propagation sites of internal tides in the Mediterranean Sea are mapped through a comprehensive high-resolution numerical study. Two ocean general circulation models were used for this: NEMO v3.6, and ICON-O, both hydrostatic ocean models based on primitive equations with Boussinesq approximation, where NEMO is a regional Mediterranean Sea model with an Atlantic box, and ICON a global model. Internal tides are widespread in the Mediterranean Sea. The primary generation sites: the Gibraltar Strait, Sicily Strait/Malta Bank, and Hellenic Arc, are mapped through analysis of the tidal barotropic to baroclinic energy conversion. Semidiurnal internal tides can propagate for hundreds of kilometres from these generation sites into the Algerian Sea, Tyrrhenian Sea, and Ionian Sea respectively. Diurnal internal tides remain trapped along the bathymetry, and are generated in the central Mediterranean Sea and southeastern coasts of the basin. The total energy used for internal tide generation in the Mediterranean Sea is 2.89 GW in NEMO and 1.36 GW in ICON. Wavelengths of the first baroclinic modes of the M2 tide are calculated in various regions of the Mediterranean Sea where internal tides are propagating, comparing model outputs to a theory-based calculation. The models are also intercompared to investigate the differences between them in their representation of internal tides.",
+      "url": "https://arxiv.org/abs/2411.19790v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bethany McDonagh",
+        "Jin-Song von Storch",
+        "Emanuela Clementi",
+        "Nadia Pinardi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.19790v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modeling of small sea floaters in the central Mediterranean Sea: seasonality of at-sea distributions",
+      "snippet": "Floating marine debris represent a threat to marine and coastal ecology. Since the Mediterranean basin is one of the highly impacted regions, both by the coastal pollution as well as from sea traffic, the potential harm of a floating pollution on the marine ecology could be overwhelming in this area. Our study area covers the central Mediterranean crossing that connects the western and eastern Mediterranean and is one of the areas impacted by a high intensity of sea traffic. To identify regions in the central Mediterranean that could be more exposed by high concentration of floating marine pol",
+      "full_text": "Floating marine debris represent a threat to marine and coastal ecology. Since the Mediterranean basin is one of the highly impacted regions, both by the coastal pollution as well as from sea traffic, the potential harm of a floating pollution on the marine ecology could be overwhelming in this area. Our study area covers the central Mediterranean crossing that connects the western and eastern Mediterranean and is one of the areas impacted by a high intensity of sea traffic. To identify regions in the central Mediterranean that could be more exposed by high concentration of floating marine pollutants we use Leeway model for lower windage small-size particles. We perform numerical simulation of a large ensemble of Lagrangian particles that approximate at-sea debris. The particles are forced by high-resolution sea kinematics from the Copernicus Marine Environment Monitoring Service (CMEMS) and 10 m atmospheric wind from the European Centre for Medium-Range Weather Forecasts (ECMWF) for two reference periods in summer and winter of 2013--2016. We identify the regions with a high accumulation of particles in terms of particle surface densities per unit area. Although seasonal and annual variability of ocean current and atmospheric wind is an important factor that influences accumulation regimes across the central Mediterranean, we found that the border of the Libyan shelf harbors larger percentage of particles after 30 days of simulation.",
+      "url": "https://arxiv.org/abs/1804.07166v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Elena Shchekinova",
+        "Yogesh Kumkar"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-04-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1804.07166v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New estimates of ongoing sea level change and land movements caused by Glacial Isostatic Adjustment in the Mediterranean region",
+      "snippet": "Glacial Isostatic Adjustment (GIA) caused by the melting of past ice sheets is still a major cause of sea-level variations and 3-D crustal deformation in the Mediterranean region. However, since the contribution of GIA cannot be separated from those of oceanic or tectonic origin, its role can be only assessed by numerical modelling, solving the gravitationally self-consistent Sea Level Equation. Nonetheless, uncertainties about the melting history of the late-Pleistocene ice sheets and the rheological profile of the Earth's mantle affect the GIA predictions by an unknown amount. Estimating the",
+      "full_text": "Glacial Isostatic Adjustment (GIA) caused by the melting of past ice sheets is still a major cause of sea-level variations and 3-D crustal deformation in the Mediterranean region. However, since the contribution of GIA cannot be separated from those of oceanic or tectonic origin, its role can be only assessed by numerical modelling, solving the gravitationally self-consistent Sea Level Equation. Nonetheless, uncertainties about the melting history of the late-Pleistocene ice sheets and the rheological profile of the Earth's mantle affect the GIA predictions by an unknown amount. Estimating the GIA modelling uncertainties would be particularly important in the Mediterranean region, due to the amount of high quality geodetic data from space-borne and ground-based observations currently available, whose interpretation demands a suitable isostatic correction. Here we first review previous results about the effects of GIA in the Mediterranean Sea, enlightening the variability of all the fields affected by the persistent condition of isostatic disequilibrium. Then, for the first time in this region, we adopt an ensemble modelling approach to better constrain the present-day GIA contributions to sea-level rise and geodetic variations, and their uncertainty.",
+      "url": "https://arxiv.org/abs/2301.07352v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Giorgio Spada",
+        "Daniele Melini"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-01-18",
+      "doi": "10.1093/gji/ggab508",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2301.07352v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:21:14+0100"
+  "routes_added_at": "2026-12-07T15:21:14+0100",
+  "topic": {
+    "query": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
+    "keyword_query": "caused collapse Bronze Age civilisations eastern Mediterranean Sea Peoples explanation taken seriously",
+    "subject": [
+      "collapse",
+      "Bronze",
+      "Age",
+      "civilisations",
+      "eastern",
+      "Mediterranean",
+      "Sea",
+      "Peoples",
+      "explanation"
+    ],
+    "facet": [
+      "caused",
+      "taken",
+      "seriously"
+    ],
+    "captured_at": "2026-12-08T06:42:53Z"
+  }
 }

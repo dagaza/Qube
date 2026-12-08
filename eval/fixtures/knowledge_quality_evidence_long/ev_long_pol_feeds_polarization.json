@@ -29,6 +29,11 @@
       "openalex": "Effect of social media feed algorithms on political polarization",
       "crossref": "Effect of social media feed algorithms on political polarization",
       "arxiv": "Effect of social media feed algorithms on political polarization"
+    },
+    "topic": {
+      "openalex": "social media feeds designed driving political polarization point causes",
+      "crossref": "social media feeds designed driving political polarization point causes",
+      "arxiv": "social media feeds designed driving political polarization point causes"
     }
   },
   "routes": {
@@ -63,6 +68,22 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -75,6 +96,11 @@
       "openalex": 819.4,
       "crossref": 15727.8,
       "arxiv": 904.6
+    },
+    "topic": {
+      "openalex": 705.8,
+      "crossref": 5079.6,
+      "arxiv": 966.7
     }
   },
   "gold_route_discipline": "political_science",
@@ -123,6 +149,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -163,6 +194,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -208,6 +244,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -586,6 +627,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "relevant",
@@ -967,6 +1013,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -1005,6 +1056,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1036,6 +1092,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -1074,6 +1135,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1109,6 +1175,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -1140,6 +1211,11 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -1178,6 +1254,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1213,6 +1294,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -1239,6 +1325,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 7
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 7
         }
@@ -1370,6 +1461,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1420,6 +1516,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -1451,7 +1552,326 @@
       ],
       "label": "relevant",
       "label_source": "model"
+    },
+    {
+      "title": "Political Effects of the Internet and Social Media",
+      "snippet": "How do the Internet and social media affect political outcomes? We review empirical evidence from the recent political economy literature, focusing primarily on work that considers traits that distinguish the Internet and social media from traditional off-line media, such as low barriers to entry and reliance on user-generated content. We discuss the main results about the effects of the Internet in general, and social media in particular, on voting, street protests, attitudes toward government, political polarization, xenophobia, and politicians’ behavior. We also review evidence on the role ",
+      "full_text": "How do the Internet and social media affect political outcomes? We review empirical evidence from the recent political economy literature, focusing primarily on work that considers traits that distinguish the Internet and social media from traditional off-line media, such as low barriers to entry and reliance on user-generated content. We discuss the main results about the effects of the Internet in general, and social media in particular, on voting, street protests, attitudes toward government, political polarization, xenophobia, and politicians’ behavior. We also review evidence on the role of social media in the dissemination of fake news, and we summarize results about the strategies employed by autocratic regimes to censor the Internet and to use social media for surveillance and propaganda. We conclude by highlighting open questions about how the Internet and social media shape politics in democracies and autocracies.",
+      "url": "https://openalex.org/W3123948795",
+      "_adapter": "openalex",
+      "authors": [
+        "Ekaterina V. Zhuravskaya",
+        "Maria Petrova",
+        "Ениколопов Рубен Сергеевич"
+      ],
+      "venue": "Annual Review of Economics",
+      "publication_date": "2020",
+      "doi": "10.1146/annurev-economics-081919-050239",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "internet",
+        "social media",
+        "political outcomes",
+        "voting",
+        "street protests",
+        "attitudes toward government",
+        "political polarization",
+        "xenophobia",
+        "fake news",
+        "internet censorship",
+        "authoritarian regimes",
+        "surveillance",
+        "propaganda",
+        "democracy",
+        "Social Media and Politics",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Social Media Use on Political Polarization",
+      "snippet": "21st century political science has seen a growing field of research focused around the idea of political polarization. While authors like Fiorina and Abramowitz have been debating the existence of such polarization, the literature has come to understand that perhaps the root of the issue lies in differing definitions. The never-ending quest for clarity has produced a variety of measures of polarization and, subsequently, theories on why 21st century Americans may be experiencing such polarization. Unsurprisingly, as political science questions what may be causing various trends in 21st century",
+      "full_text": "21st century political science has seen a growing field of research focused around the idea of political polarization. While authors like Fiorina and Abramowitz have been debating the existence of such polarization, the literature has come to understand that perhaps the root of the issue lies in differing definitions. The never-ending quest for clarity has produced a variety of measures of polarization and, subsequently, theories on why 21st century Americans may be experiencing such polarization. Unsurprisingly, as political science questions what may be causing various trends in 21st century voter behaviors and attitudes, the Internet is often mentioned. With the Internet being a clearly powerful tool for political mobilization, whether or not it is divisive among the public could have politically consequential implications. Because of its interactive nature, it is difficult to evaluate a person's social media use. This study uses a unique survey to evaluate a respondent's general social media and internet use, as well as measures of political polarization. Using this information, along with analysis of the 2016 ANES, I am able to make associations of various levels of social media activity and political polarization. Using means comparison and multivariate regression, I am able to evaluate social media use controlling for effects of age and other confounding variables and how it relates to measures of political polarization. The survey results ultimately provide some evidence for the claim that increasing social media use is associated with higher levels of political polarization. Additionally, in an OLS regression model testing the effects of different sources of political news, increases in internet use are highly correlated with an increase in political polarization.",
+      "url": "https://openalex.org/W3089295414",
+      "_adapter": "openalex",
+      "authors": [
+        "Jacob Anthony Kansco"
+      ],
+      "venue": "VTechWorks (Virginia Tech)",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social media use",
+        "political polarization",
+        "internet use",
+        "American voters",
+        "political attitudes",
+        "political mobilization",
+        "Social Media and Politics",
+        "Electoral Systems and Political Participation",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Role of Social Media in Political Polarization in Pakistan",
+      "snippet": "This study examines how social media contributes to political polarization through the formation of “echo chambers,” where selective exposure limits individuals’ engagement with opposing viewpoints. Social networking platforms such as Facebook and Twitter allow users to curate their information environments and interactions, potentially reinforcing existing beliefs and promoting ideological extremity. Addressing ongoing debates in the literature, this research investigates whether exposure to reinforcement messages within such environments intensifies political polarization. Using a survey-bas",
+      "full_text": "This study examines how social media contributes to political polarization through the formation of “echo chambers,” where selective exposure limits individuals’ engagement with opposing viewpoints. Social networking platforms such as Facebook and Twitter allow users to curate their information environments and interactions, potentially reinforcing existing beliefs and promoting ideological extremity. Addressing ongoing debates in the literature, this research investigates whether exposure to reinforcement messages within such environments intensifies political polarization. Using a survey-based experimental design focused on the #MeToo movement, participants were randomly assigned to treatment and placebo groups. The treatment group received belief-congruent messages, while the placebo group was exposed to unrelated content. Pre- and post-surveys measured changes in attitudes. Employing Ordinary Least Squares (OLS) regression and a difference-in-difference approach, the findings reveal statistically significant effects, showing that reinforcement messages strengthen prior beliefs and push individuals toward more extreme positions. The study contributes to understanding the causal role of social media in shaping political attitudes in Pakistan and highlights implications for future research on digital communication and polarization.",
+      "url": "https://openalex.org/W7149377071",
+      "_adapter": "openalex",
+      "authors": [
+        "Hufsa Ali",
+        "Dania Malik"
+      ],
+      "venue": "INTERNATIONAL JOURNAL OF HUMAN AND SOCIETY",
+      "publication_date": "2026",
+      "doi": "10.5281/zenodo.19262852",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "political polarization",
+        "echo chambers",
+        "selective exposure",
+        "belief reinforcement",
+        "ideological extremity",
+        "#MeToo",
+        "political attitudes",
+        "Facebook",
+        "Twitter",
+        "Pakistan",
+        "Social Media and Politics",
+        "Misinformation and Its Impacts",
+        "Media Influence and Politics"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact of Social Media on Political Polarization and Public Opinion in Democratic Societies",
+      "snippet": "The research discusses the contribution of social media in democratic societies in polarizing politics and shaping the opinion of the people on a mixed-method experimental design that incorporates both a quantitative and a qualitative study. A randomized controlled experiment was carried out to investigate the effects of exposure to ideologically homogeneous, ideologically heterogeneous and ideologically neutral political content on ideological extremism, emotional polarization, and trust in democratic institutions. The quantitative findings indicate that homogeneous political news can have a ",
+      "full_text": "The research discusses the contribution of social media in democratic societies in polarizing politics and shaping the opinion of the people on a mixed-method experimental design that incorporates both a quantitative and a qualitative study. A randomized controlled experiment was carried out to investigate the effects of exposure to ideologically homogeneous, ideologically heterogeneous and ideologically neutral political content on ideological extremism, emotional polarization, and trust in democratic institutions. The quantitative findings indicate that homogeneous political news can have a substantial impact on enhancing polarization and strong partisan beliefs whereas heterogeneous exposure can have depolarizing effects of small scale, which depend on ideological affiliation of previous and media literacy. Further qualitative data indicates that algorithmic curation and emotionally attractive narratives do influence the perception of political material among users and tends to justify in-group identity and breed out-group hate. All of the findings support the idea that social media sites lead to the heightening of political polarization through their capacity to enhance selective exposure and emotional involvement, and moderate opinion formation through a set of conditions. This empirical research demonstrates that the digital age causes political polarization which is brought by the structural platform factors and people thinking and social processes. The consequences of this research to democratic governance are gigantic, and in order to build healthier political discussions and healthier democratic situations, platform responsibility, information ecosystems that are more inclusive, and media literacy initiatives must be developed.",
+      "url": "https://openalex.org/W7220233484",
+      "_adapter": "openalex",
+      "authors": [
+        "Maria Siddique",
+        "Ahsan Tariq"
+      ],
+      "venue": "Social Thought and Policy Review",
+      "publication_date": "2025",
+      "doi": "10.5281/zenodo.24655060",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media",
+        "political polarization",
+        "public opinion",
+        "democratic society",
+        "ideological extremism",
+        "emotional polarization",
+        "trust in democratic institutions",
+        "selective exposure",
+        "algorithmic curation",
+        "ingroup identification",
+        "media literacy",
+        "platform liability",
+        "information ecosystem",
+        "Social Media and Politics",
+        "Media Influence and Politics",
+        "Misinformation and Its Impacts"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hostile Content in Social Media Feeds and Affective Polarization among Young Users",
+      "snippet": "Hostile Content in Social Media Feeds and Affective Polarization among Young Users",
+      "full_text": null,
+      "url": "https://doi.org/10.47297/wspciwsp2516-252729.20261005",
+      "_adapter": "crossref",
+      "authors": [
+        "Tang Xinling"
+      ],
+      "venue": "Creativity and Innovation",
+      "publication_date": "2026",
+      "doi": "10.47297/wspciwsp2516-252729.20261005",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "#Polarized Feeds - Two Experiments on Polarization and Social Media",
+      "snippet": "#Polarized Feeds - Two Experiments on Polarization and Social Media",
+      "full_text": null,
+      "url": "https://doi.org/10.2139/ssrn.3122880",
+      "_adapter": "crossref",
+      "authors": [
+        "Antoine Banks",
+        "David Karol",
+        "Ernesto F. Calvo",
+        "Shibley Telhami"
+      ],
+      "venue": "SSRN Electronic Journal",
+      "publication_date": "2018",
+      "doi": "10.2139/ssrn.3122880",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "How better educated whites are driving political polarization",
+      "snippet": "How better educated whites are driving political polarization",
+      "full_text": null,
+      "url": "https://doi.org/10.5040/9781501306266.0020",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Political Polarization in American Politics",
+      "publication_date": "2015",
+      "doi": "10.5040/9781501306266.0020",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Political Polarization",
+      "snippet": "Political Polarization",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781529777970",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.4135/9781529777970",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Political Polarization and Blatant Lies on Social Media",
+      "snippet": "We propose a possible link between the political polarization among citizens and the level of shamelessness of lies issued by politicians on social media websites. To this purpose, we study the problem of a candidate who has (exogenously) decided to issue a lie on social media and that must decide how blatantly the lie should be. We assume the candidate's payoff function increases with the dissemination of the lie up to the election date. The dissemination of the lie up to the election date is shown to be a decreasing function of the shamelessness level. Nonetheless, the electorate's political",
+      "full_text": "We propose a possible link between the political polarization among citizens and the level of shamelessness of lies issued by politicians on social media websites. To this purpose, we study the problem of a candidate who has (exogenously) decided to issue a lie on social media and that must decide how blatantly the lie should be. We assume the candidate's payoff function increases with the dissemination of the lie up to the election date. The dissemination of the lie up to the election date is shown to be a decreasing function of the shamelessness level. Nonetheless, the electorate's political polarization is an incentive for the candidate to lie brazenly. The dissemination process is carried by social media users who decide between inspecting (or not) and sharing (or not) the candidate's message. Furthermore, we include programmed bots as sources of dissemination. In this regard, we show how the influence of bots over the dissemination process relates to the electorate's political polarization level, with the lie's shamelessness and with the time interval between the posting and election dates.",
+      "url": "https://doi.org/10.2139/ssrn.3579542",
+      "_adapter": "crossref",
+      "authors": [
+        "Samuel Santos",
+        "Marcelo Griebeler"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.2139/ssrn.3579542",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:19:53+0100"
+  "routes_added_at": "2026-12-07T15:19:53+0100",
+  "topic": {
+    "query": "social media feeds designed driving political polarization point causes",
+    "keyword_query": "social media feeds designed driving political polarization point causes",
+    "subject": [
+      "social",
+      "media",
+      "feeds",
+      "driving",
+      "political",
+      "polarization"
+    ],
+    "facet": [
+      "designed",
+      "point",
+      "causes"
+    ],
+    "captured_at": "2026-12-08T06:42:13Z"
+  }
 }

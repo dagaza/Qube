@@ -38,10 +38,36 @@
       "arxiv": "DAPA-HF",
       "openalex": "What were the main results of the DAPA-HF trial",
       "europe_pmc": "What were the main results of the DAPA-HF trial"
+    },
+    "topic": {
+      "pubmed": "DAPA-HF",
+      "cdc": "DAPA-HF trial",
+      "clinicaltrials_gov": "DAPA-HF trial",
+      "openfda": "DAPA-HF trial",
+      "openalex": "DAPA-HF trial",
+      "europe_pmc": "DAPA-HF trial",
+      "crossref": "DAPA-HF trial",
+      "arxiv": "DAPA-HF"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -95,6 +121,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -148,6 +179,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -181,6 +217,11 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -323,6 +364,17 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -349,6 +401,17 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -380,6 +443,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -415,6 +484,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
@@ -589,6 +664,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -714,6 +794,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -743,6 +828,1090 @@
         }
       ],
       "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Low-Normal Hemoglobin Concentrations and Clinical Outcomes in Heart Failure.",
+      "snippet": "The World Health Organization (WHO) defines anemia as hemoglobin concentration <12 g/dL in women and <13 g/dL in men. Although widely used clinically, these thresholds were based on distributions in healthy populations rather than on outcomes. Whether these WHO thresholds adequately reflect the relationship between hemoglobin concentration and clinical outcomes in patients with heart failure (HF) is uncertain. We sought to characterize sex-specific associations between hemoglobin concentration and clinical outcomes and to identify the hemoglobin concentrations associated with the lowest observ",
+      "full_text": "The World Health Organization (WHO) defines anemia as hemoglobin concentration <12 g/dL in women and <13 g/dL in men. Although widely used clinically, these thresholds were based on distributions in healthy populations rather than on outcomes. Whether these WHO thresholds adequately reflect the relationship between hemoglobin concentration and clinical outcomes in patients with heart failure (HF) is uncertain. We sought to characterize sex-specific associations between hemoglobin concentration and clinical outcomes and to identify the hemoglobin concentrations associated with the lowest observed risk in patients with HF across the spectrum of left ventricular ejection fraction. Patient-level data were pooled from 6 trials in heart failure with reduced ejection fraction (HFrEF) and 5 trials in heart failure with preserved ejection fraction (HFpEF) or heart failure with mildly reduced ejection fraction (HFmrEF). Associations among baseline hemoglobin and a first HF hospitalization or cardiovascular death, the components of this composite, and all-cause death were examined using Cox proportional hazards models. Sex-specific hemoglobin concentrations associated with the lowest incidence rates were estimated using Poisson regression with restricted cubic splines. Outcomes were also examined by hemoglobin categories defined relative to WHO anemia thresholds. Overall, 25,003 patients with HFrEF (5,581 women, 19,422 men) and 17,210 with HFpEF/HFmrEF (8,763 women, 8,447 men) were included. In HFrEF, median hemoglobin was 13.0 g/dL (Q1-Q3: 12.1-13.9 g/dL) in women and 14.0 g/dL (Q1-Q3: 12.9-15.1 g/dL) in men; corresponding values in HFpEF/HFmrEF were 13.1 g/dL (Q1-Q3: 12.1-14.0 g/dL) and 14.0 g/dL (Q1-Q3: 12.8-15.0 g/dL), respectively. Across HF phenotypes and outcomes, the lowest risk occurred at hemoglobin concentrations of approximately 14 g/dL in women and 15 g/dL in men, above the WHO anemia thresholds. With hemoglobin ≥2 g/dL above the WHO anemia thresholds as the reference, WHO-defined anemia was associated with the highest adjusted risk. Excess risk was also observed at 0 to <1 g/dL above the thresholds. In patients with HF, hemoglobin concentrations associated with the lowest risk of death and HF hospitalization were approximately 14 g/dL in women and 15 g/dL in men. Hemoglobin concentrations above WHO anemia thresholds may still carry prognostic information and, in conjunction with other clinical findings, may prompt consideration of potentially reversible contributors such as iron deficiency. (Candesartan Cilexetil in Heart Failure Assessment of Reduction in Mortality and Morbidity [CHARM-Added], NCT00634309; Candesartan in Heart Failure Assessment of Reduction in Mortality and Morbidity [CHARM-Alternative], NCT00634400; Candesartan Cilexetil in Heart Failure Assessment of Reduction in Mortality and Morbidity [CHARM-Preserved], NCT00634712; A Comparison Of Outcomes In Patients In New York Heart Association [NYHA] Class II Heart Failure When Treated With Eplerenone Or Placebo In Addition To Standard Heart Failure Medicines [EMPHASIS-HF], NCT00232180; Irbesartan in Heart Failure With Preserved Systolic Function [I-Preserve], NCT00095238; Aldosterone Antagonist Therapy for Adults With Heart Failure and Preserved Systolic Function [TOPCAT], NCT00094302; This Study Will Evaluate the Efficacy and Safety of LCZ696 Compared to Enalapril on Morbidity and Mortality of Patients With Chronic Heart Failure [PARADIGM-HF], NCT01035255; Efficacy and Safety of LCZ696 Compared to Valsartan, on Morbidity and Mortality in Heart Failure Patients With Preserved Ejection Fraction [PARAGON-HF], NCT01920711; Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure [DAPA-HF], NCT03036124; Registrational Study With Omecamtiv Mecarbil [AMG 423] to Treat Chronic Heart Failure With Reduced Ejection Fraction [GALACTIC-HF], NCT02929329; Study to Evaluate the Effi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42663359/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Chimura, Misato",
+        "Pellicori, Pierpaolo",
+        "Docherty, Kieran",
+        "Claggett, Brian L",
+        "Campbell, Ross T",
+        "Desai, Akshay S",
+        "Packer, Milton",
+        "Jhund, Pardeep S",
+        "Petrie, Mark C",
+        "Rouleau, Jean L",
+        "Teerlink, John R",
+        "Vaduganathan, Muthiah",
+        "van Veldhuisen, Dirk J",
+        "Zannad, Faiez",
+        "Zile, Michael R",
+        "Solomon, Scott D",
+        "McMurray, John J V"
+      ],
+      "venue": "Journal of the American College of Cardiology",
+      "publication_date": "2026-Aug",
+      "doi": "10.1016/j.jacc.2026.08.013",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42663359",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Dapagliflozin in Patients With Heart Failure Across the Care Spectrum: A Meta-Analysis of DAPA-HF, DELIVER, and DAPA ACT HF-TIMI 68.",
+      "snippet": "Dapagliflozin in Patients With Heart Failure Across the Care Spectrum: A Meta-Analysis of DAPA-HF, DELIVER, and DAPA ACT HF-TIMI 68.",
+      "full_text": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42547169/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Berg, David D",
+        "Vaduganathan, Muthiah",
+        "Docherty, Kieran F",
+        "Bellavia, Andrea",
+        "Murphy, Sabina A",
+        "Claggett, Brian L",
+        "Desai, Akshay S",
+        "Inzucchi, Silvio E",
+        "Patel, Siddharth M",
+        "Wiviott, Stephen D",
+        "Solomon, Scott D",
+        "McMurray, John J V",
+        "Sabatine, Marc S"
+      ],
+      "venue": "JACC. Heart failure",
+      "publication_date": "2026-Aug",
+      "doi": "10.1016/j.jchf.2026.103232",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42547169",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Economic evaluation of dapagliflozin added to standard therapy in chronic heart failure in Argentina: a cost-utility analysis.",
+      "snippet": "Heart failure is associated with high morbidity, mortality, and substantial resource use. Dapagliflozin improves outcomes in heart failure, but local economic evidence for Argentina is limited. We conducted a cost-utility analysis of dapagliflozin added to standard therapy for chronic heart failure in Argentina. We conducted a cost-utility analysis from the Argentine public health system perspective using two trial-based Markov models (DAPA-HF and DELIVER populations), monthly cycles, lifetime horizon, and 3% annual discounting for costs and outcomes. Inputs were derived from published trial d",
+      "full_text": "Heart failure is associated with high morbidity, mortality, and substantial resource use. Dapagliflozin improves outcomes in heart failure, but local economic evidence for Argentina is limited. We conducted a cost-utility analysis of dapagliflozin added to standard therapy for chronic heart failure in Argentina. We conducted a cost-utility analysis from the Argentine public health system perspective using two trial-based Markov models (DAPA-HF and DELIVER populations), monthly cycles, lifetime horizon, and 3% annual discounting for costs and outcomes. Inputs were derived from published trial data and Argentine sources where available. We estimated costs, quality-adjusted life-years (QALYs), and incremental cost-effectiveness ratios (ICERs), and performed deterministic and probabilistic sensitivity analyses. In the DAPA-HF model, dapagliflozin increased QALYs by 0.76 with an incremental cost of US$5069, yielding an ICER of US$6672 per QALY. In the DELIVER model, dapagliflozin increased QALYs by 0.44 with an incremental cost of US$4542, yielding an ICER of US$10,371 per QALY. At a willingness-to-pay threshold of 1 gross domestic product (GDP) per capita, the probability of cost-effectiveness was 97% (DAPA-HF) and 73% (DELIVER). Dapagliflozin added to standard therapy is likely to be cost-effective in Argentina, with greater robustness in heart failure with reduced ejection fraction. In preserved or mildly reduced ejection fraction, cost-effectiveness is compatible with a 1 GDP per capita threshold but more sensitive to key assumptions; price negotiation could improve value for money. None. © 2026 The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42518666/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Araujo, Javier Santiago",
+        "Moioni, Francisco",
+        "Novielli, Diego Sebastián",
+        "Jelusic, Germán Andrés",
+        "Lucini, Sofía Inés",
+        "Zabalo, Jeremías Augusto",
+        "Spala, José Alberto",
+        "Piervincenzi, María Celeste"
+      ],
+      "venue": "Lancet regional health. Americas",
+      "publication_date": "2026-Oct",
+      "doi": "10.1016/j.lana.2026.101571",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42518666",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "[Sodium-Glucose Cotransporter 2 Inhibitors (SGLT2i): A Therapeutic Revolution Beyond Diabetes. New Indications in Non-Diabetic Chronic Kidney Disease and Heart Failure].",
+      "snippet": "Sodium-Glucose Co-Transporter 2 Inhibitors (SGLT2i), initially developed as hypoglycemic agents, have revolutionized the management of cardiorenal diseases due to potent organ-protective effects. Evidence from large clinical trials (DAPA-CKD, EMPA-KIDNEY, DAPA-HF, EMPEROR-Preserved) has established that their renal and cardiac benefits manifest independently of the presence of Type 2 Diabetes Mellitus (T2DM). Renally, nephroprotection mainly stems from the restoration of tubulo-glomerular feedback, which reduces hyperfiltration and intraglomerular pressure, thereby mitigating structural damage",
+      "full_text": "Sodium-Glucose Co-Transporter 2 Inhibitors (SGLT2i), initially developed as hypoglycemic agents, have revolutionized the management of cardiorenal diseases due to potent organ-protective effects. Evidence from large clinical trials (DAPA-CKD, EMPA-KIDNEY, DAPA-HF, EMPEROR-Preserved) has established that their renal and cardiac benefits manifest independently of the presence of Type 2 Diabetes Mellitus (T2DM). Renally, nephroprotection mainly stems from the restoration of tubulo-glomerular feedback, which reduces hyperfiltration and intraglomerular pressure, thereby mitigating structural damage in non-diabetic Chronic Kidney Disease (CKD). Cardiologically, SGLT2i improve myocardial metabolism and reduce congestion, demonstrating efficacy in both Heart Failure with reduced ejection fraction (HFrEF) and preserved ejection fraction (HFpEF). This review synthesizes the pleiotropic mechanisms of action and the clinical evidence that extends the use of SGLT2i across the entire spectrum of CKD (eGFR ≥ 20 mL/min/1.73 m2) and Heart Failure offering practical considerations for clinicians regarding dosing and the management of adverse events, such as the initial eGFR dip and the prevention of euglycemic ketoacidosis. Copyright by Società Italiana di Nefrologia SIN, Rome,Italy.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42423061/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Gentile, Fabio Pio"
+      ],
+      "venue": "Giornale italiano di nefrologia : organo ufficiale della Societa italiana di nefrologia",
+      "publication_date": "2026-Jun",
+      "doi": "10.69097/43-03-2026-09",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42423061",
+      "publication_types": [
+        "English Abstract",
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Heart Failure",
+        "Renal Insufficiency, Chronic",
+        "Diabetes Mellitus, Type 2"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06954090 — Urinary Proteomics to Guide Early Intervention to Prevent Complications in Type 2 Diabetes - a Feasibility Study",
+      "snippet": "ENROLLING_BY_INVITATION. Type 2 DM, Type 2 DM /Diabetic Nephropathy, Albuminuria. Title:\n\nBody fluid proteome SIGnatures for persoNALised intervention to prevent cardiovascular and renal complications in diabetes.\n\nAim:\n\nTo explore the feasibility of using urinary proteomic risk scores in clinical practice to identify patients at risk of developing end organ damage and identify which patients should receive additional renocardiovascular protective treatment.",
+      "full_text": "Title:\n\nBody fluid proteome SIGnatures for persoNALised intervention to prevent cardiovascular and renal complications in diabetes.\n\nAim:\n\nTo explore the feasibility of using urinary proteomic risk scores in clinical practice to identify patients at risk of developing end organ damage and identify which patients should receive additional renocardiovascular protective treatment.",
+      "url": "https://clinicaltrials.gov/study/NCT06954090",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06954090",
+      "trial_status": "ENROLLING_BY_INVITATION",
+      "conditions": [
+        "Type 2 DM",
+        "Type 2 DM /Diabetic Nephropathy",
+        "Albuminuria"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03036124 — Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure",
+      "snippet": "COMPLETED. Chronic Heart Failure With Reduced Ejection Fraction (HFrEF). The purpose of this study is to evaluate the effect of dapagliflozin on the incidence of worsening heart failure or cardiovascular death in patients with chronic heart failure with reduced ejection fraction",
+      "full_text": "The purpose of this study is to evaluate the effect of dapagliflozin on the incidence of worsening heart failure or cardiovascular death in patients with chronic heart failure with reduced ejection fraction",
+      "url": "https://clinicaltrials.gov/study/NCT03036124",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03036124",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Chronic Heart Failure With Reduced Ejection Fraction (HFrEF)"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04782245 — Acute Reno-Cardiac Action of Dapagliflozin In Advanced Heart Failure Patients on Heart Transplant Waiting List",
+      "snippet": "WITHDRAWN. End-stage Heart Failure. In the DAPA-HF trial, the use of dapagliflozin, an inhibitor of sodium-glucose cotransporter 2 (SGLT2), reduced significantly the risk of worsening heart failure or death from cardiovascular causes compared to placebo among patients with heart failure (HF) and a reduced ejection fraction. This new drug offers a very potent and interesting therapeutic pathway since it reduces clinical congestion, i",
+      "full_text": "In the DAPA-HF trial, the use of dapagliflozin, an inhibitor of sodium-glucose cotransporter 2 (SGLT2), reduced significantly the risk of worsening heart failure or death from cardiovascular causes compared to placebo among patients with heart failure (HF) and a reduced ejection fraction. This new drug offers a very potent and interesting therapeutic pathway since it reduces clinical congestion, it preserves glomerular renal function, does not appear to cause symptomatic clinical hypotension and improves symptoms and quality of life compared to placebo.\n\nAdvanced heart failure patients with reduced ejection fraction represent a small and severe subgroup of heart failure of patients with frequent worsening heart failure events and high rates of death. The effect of dapagliflozin in this subgroup of patients was not assessed in the DAPA-HF study. The therapeutic profile of SGLT2 inhibitors appears to be of high interest, since this group of patients has a poor tolerance to usual heart failure drugs, frequent worsening renal function and congestive symptoms persistence with poor quality of life scores.\n\nSoluble urokinase-type plasminogen activator receptor (suPAR) is a signaling glycoprotein considered to be involved in the pathogenesis of kidney disease. It is associated with the risk of acute kidney injury in different clinical and experimental situation. It is also a new validated biomarker predictive of adverse clinical outcome in heart failure patients. This biomarker allows a better risk stratification in heart failure patients after adjustment for Nt-proBNP.\n\nAs a useful biomarker implicated in both heart failure and acute kidney injury, suPAR seems to be an interesting biomarker to assess cardio-renal benefits of dapagliflozin.\n\nThe aim of this study is to investigate if a treatment by dapagliflozin reduces significantly suPAR compared to placebo in a population of advanced heart failure patients, candidates to heart transplantation. The effect of dapagliflozin compared to placebo will also be assessed on other secondary heart failure outcomes in this patient population.",
+      "url": "https://clinicaltrials.gov/study/NCT04782245",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04782245",
+      "trial_status": "WITHDRAWN",
+      "conditions": [
+        "End-stage Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06528262 — Effect of Enavogliflozin on Recurrence of Atrial Fibrillation After Catheter Ablation",
+      "snippet": "RECRUITING. Atrial Fibrillation. Objective: The purpose of this study is to determine if there is a difference in the recurrence rate of atrial fibrillation (AF) between a group of patients with AF and heart failure undergoing catheter ablation who are administered the SGLT2 inhibitor, Enavogliflozin, and a control group (placebo group). This study aims to investigate whether SGLT2 inhibitors can prevent the recurrence of AF afte",
+      "full_text": "Objective: The purpose of this study is to determine if there is a difference in the recurrence rate of atrial fibrillation (AF) between a group of patients with AF and heart failure undergoing catheter ablation who are administered the SGLT2 inhibitor, Enavogliflozin, and a control group (placebo group). This study aims to investigate whether SGLT2 inhibitors can prevent the recurrence of AF after the procedure.\n\nBackground: AF is the most common arrhythmia requiring treatment, with its prevalence increasing with age. In the US, AF affected 5.2 million people in 2010 and is projected to reach 12.1 million by 2030. In South Korea, prevalence rose from 0.73% in 2006 to 1.53% in 2015. Early-stage AF patients benefit more from rhythm control therapy than from heart rate control alone, as shown by the 2020 EAST-AFNET-4 trial, which reported a 21% reduction in adverse cardiovascular events. Catheter ablation for rhythm control significantly reduces AF recurrence compared to antiarrhythmic drugs, leading to more patients undergoing this procedure. AF and heart failure often coexist, forming a vicious cycle that exacerbates both conditions and leads to poorer outcomes. They share common risk factors like hypertension, diabetes, ischemic heart disease, and valvular disease. Heart failure increases left atrial filling pressure and alters intracellular calcium levels, raising AF risk. Further research is needed on their pathophysiological link. SGLT2 inhibitors reduce glucose reabsorption in the kidneys to control hyperglycemia in diabetics and have been shown in large studies (DAPA-HF, EMPEROR-Reduced) to significantly reduce heart failure worsening and cardiovascular mortality, regardless of diabetes status. These benefits were seen in both HFrEF and HFpEF. In the DAPA-HF trial, 55% of participants were non-diabetic, and reductions in heart failure worsening or cardiovascular death were similar between those with and without diabetes (25% vs. 27%). Adverse events, including volume depletion and renal function decline, were not significantly different between diabetic and non-diabetic patients, and no hypoglycemia or ketoacidosis occurred in non-diabetic patients. Recent studies show SGLT2 inhibitors reduce AF incidence and benefit heart failure. A sub-analysis of the DECLARE-TIMI 58 trial reported a 19% reduction in AF risk among diabetic patients with SGLT2 inhibitors. Meta-analyses by Okunrintemi and Zheng showed an 18% reduction in AF risk irrespective of diabetes status. Interest is growing in the relationship between SGLT2 inhibitors and AF recurrence post-catheter ablation. Luo et al. reported a nearly 39% reduction in AF recurrence post-ablation with dapagliflozin in diabetic patients. Kishima et al. found a 49% reduction in AF recurrence post-ablation with SGLT2 inhibitors versus DPP-IV inhibitors in a small prospective randomized study. However, most studies were retrospective, sub-analyses, or small-scale studies limited to diabetics. Prospective randomized studies involving AF patients regardless of diabetes status are urgently needed for validation.",
+      "url": "https://clinicaltrials.gov/study/NCT06528262",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06528262",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Atrial Fibrillation"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06174753 — Dapagliflozin in STEMI",
+      "snippet": "RECRUITING. ST Elevation Myocardial Infarction, Myocardial Infarction. The goal of this clinical trial is to assess the safety and efficacy of SGLT2i in limiting infarct size in patients with STEMI referred for PPCI.\n\nEligible STEMI patients enrolled into the trial will be randomized to a SGLT2i or placebo.\n\nCardiovascular Magnetic Resonance (CMR) imaging will be used to determine the infarct size.",
+      "full_text": "The goal of this clinical trial is to assess the safety and efficacy of SGLT2i in limiting infarct size in patients with STEMI referred for PPCI.\n\nEligible STEMI patients enrolled into the trial will be randomized to a SGLT2i or placebo.\n\nCardiovascular Magnetic Resonance (CMR) imaging will be used to determine the infarct size.",
+      "url": "https://clinicaltrials.gov/study/NCT06174753",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06174753",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "ST Elevation Myocardial Infarction",
+        "Myocardial Infarction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04869124 — Dapagliflozin on Volume Vascular Outcomes.",
+      "snippet": "COMPLETED. Heart Failure，Congestive. The purpose of the DAPA-VOLVO trial is to investigate the effects of Dapagliflozin on top of recommended standard therapy on volume status and vascular function in clinically stable de novo or chronic heart failure patients after hospitalization because of an acute decompensated heart failure event.",
+      "full_text": "The purpose of the DAPA-VOLVO trial is to investigate the effects of Dapagliflozin on top of recommended standard therapy on volume status and vascular function in clinically stable de novo or chronic heart failure patients after hospitalization because of an acute decompensated heart failure event.",
+      "url": "https://clinicaltrials.gov/study/NCT04869124",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04869124",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure，Congestive"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05374291 — The RENAL LIFECYCLE Trial: A RCT to Assess the Effect of Dapagliflozin on Renal and Cardiovascular Outcomes in Patients With Severe CKD",
+      "snippet": "ACTIVE_NOT_RECRUITING. Kidney Disease, Chronic, Renal Transplant Failure, Heart Failure. Rationale:\n\nSodium glucose co transporter 2 (SGLT2) inhibitors are a relatively new class of agents, originally developed as oral antihyperglycemic drugs. SGLT2 inhibitors are clinically available since 2012 for the treatment of patients with diabetes mellitus type 2. Later, SGLT2 inhibitors appeared to have also specific reno- and cardioprotective effects. Remarkably, the trials that have been pe",
+      "full_text": "Rationale:\n\nSodium glucose co transporter 2 (SGLT2) inhibitors are a relatively new class of agents, originally developed as oral antihyperglycemic drugs. SGLT2 inhibitors are clinically available since 2012 for the treatment of patients with diabetes mellitus type 2. Later, SGLT2 inhibitors appeared to have also specific reno- and cardioprotective effects. Remarkably, the trials that have been performed thus far excluded patients with an eGFR below 25 mL/min/1.73m2 at inclusion, prevalent dialysis patients, and kidney transplant recipients. This is unfortunate, because especially these patients are at high risk of reaching kidney failure requiring dialysis, cardiovascular complications and mortality, whereas there are only few proven effective therapies. There is emerging evidence from experimental studies and post hoc-analyses of randomized clinical trials that SGLT2 inhibitors may also be effective in preventing cardiovascular and mortality outcomes in these patients with severe CKD, including patients receiving dialysis or living with a kidney transplant. For instance, subgroup analysis of the DAPA-CKD trial comparing 624 patients with an eGFR\\<30 to the remainder of the trial population with better kidney function, demonstrated that the efficacy of the SGLT2 inhibitor dapagliflozin in reducing cardiovascular, heart failure and renal outcomes persisted in the population with impaired kidney function. Furthermore, in the DAPA-CKD trial patients continued to use dapagliflozin or placebo when dialysis was initiated. In the subgroup of patients who initiated dialysis, dapagliflozin was associated with a relative risk reduction for mortality of 21%. Finally, in kidney transplant recipients, SGLT2 inhibitors have been shown to be effective in lowering HbA1c, body weight, blood pressure and stabilize kidney function, and these agents were well tolerated and safe. Taken these findings together there is a sound rationale to study the long-term reno- and cardioprotective efficacy and safety of SGLT2 inhibitors in patients with severe CKD.\n\nThere are two cardiac sub-studies: the cardiac magnetic resonance imaging (MRI) sub-study and the echocardiography sub-study. The echocardiography sub-study is referred to as the \"SGLT-2-inhibitors to Target Heart Failure in Peritoneal Dialysis\" (STOP-HF-in-PD) study.",
+      "url": "https://clinicaltrials.gov/study/NCT05374291",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05374291",
+      "trial_status": "ACTIVE_NOT_RECRUITING",
+      "conditions": [
+        "Kidney Disease, Chronic",
+        "Renal Transplant Failure",
+        "Heart Failure",
+        "Kidney Failure",
+        "Death"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT06442280 — SGLT-2 Inhibitor and High-Dose Furosemide Plus Small-Volume Hypertonic Saline Solution in Acute HF",
+      "snippet": "UNKNOWN. Heart Failure Acute, Diabetes Type 2, Heart Failure With Reduced Ejection Fraction. The purpose of the current investigation is to demonstrate the efficacy of high-dose furosemide plus small-volume hypertonic saline solution and a Sodium-Glucose cotransporter-2 (SGLT-2) inhibitor among patients admitted for acute exacerbation of heart failure, in determining a significant increase in diuresis and natriuresis. It is also accompanied by a rapid reduction in body weight and a substa",
+      "full_text": "The purpose of the current investigation is to demonstrate the efficacy of high-dose furosemide plus small-volume hypertonic saline solution and a Sodium-Glucose cotransporter-2 (SGLT-2) inhibitor among patients admitted for acute exacerbation of heart failure, in determining a significant increase in diuresis and natriuresis. It is also accompanied by a rapid reduction in body weight and a substantial decrease in hospitalization length without compromising renal function.",
+      "url": "https://clinicaltrials.gov/study/NCT06442280",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT06442280",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Heart Failure Acute",
+        "Diabetes Type 2",
+        "Heart Failure With Reduced Ejection Fraction",
+        "Heart Failure With Preserved Ejection Fraction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Dapagliflozin in Patients With HFrEF Treated With Sacubitril/Valsartan: The DAPA-HF Trial",
+      "snippet": "Effect of Dapagliflozin in Patients With HFrEF Treated With Sacubitril/Valsartan: The DAPA-HF Trial",
+      "full_text": null,
+      "url": "https://openalex.org/W3041148537",
+      "_adapter": "openalex",
+      "authors": [
+        "Scott David Solomon",
+        "Pardeep S. Jhund",
+        "Brian Lee Claggett",
+        "Pooja Dewan",
+        "Lars Køber",
+        "Mikhail Kosiborod",
+        "Felipe A. Martínez",
+        "Piotr P. Ponikowski",
+        "Marc Steven Sabatine",
+        "Silvio E. Inzucchi",
+        "Akshay Suvas Desai",
+        "Olof Bengtsson",
+        "Daniel P. Lindholm",
+        "Mikaela Sjöstrand",
+        "Anna Maria Langkilde",
+        "John J.V. McMurray"
+      ],
+      "venue": "JACC Heart Failure",
+      "publication_date": "2020",
+      "doi": "10.1016/j.jchf.2020.04.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "heart failure with reduced ejection fraction",
+        "SGLT2 inhibitors",
+        "drug-drug interactions",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "hypovolemia",
+        "drug safety",
+        "DAPA-HF trial",
+        "all-cause mortality",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The Dapagliflozin And Prevention of Adverse-Outcomes in Heart Failure (DAPA-HF) Trial: Baseline Characteristics",
+      "snippet": "BACKGROUND: The aims of this study were to: (i) report the baseline characteristics of patients enrolled in the Dapagliflozin And Prevention of Adverse-outcomes in Heart Failure (DAPA-HF) trial, (ii) compare DAPA-HF patients to participants in contemporary heart failure (HF) registries and in other recent HF trials, and (iii) compare individuals with diabetes, pre-diabetes and a normal glycated haemoglobin (HbA1c) in DAPA-HF. METHODS AND RESULTS: Adults with HF in New York Heart Association functional class ≥ II, a left ventricular ejection fraction ≤ 40%, an elevated N-terminal pro-B-type nat",
+      "full_text": "BACKGROUND: The aims of this study were to: (i) report the baseline characteristics of patients enrolled in the Dapagliflozin And Prevention of Adverse-outcomes in Heart Failure (DAPA-HF) trial, (ii) compare DAPA-HF patients to participants in contemporary heart failure (HF) registries and in other recent HF trials, and (iii) compare individuals with diabetes, pre-diabetes and a normal glycated haemoglobin (HbA1c) in DAPA-HF. METHODS AND RESULTS: Adults with HF in New York Heart Association functional class ≥ II, a left ventricular ejection fraction ≤ 40%, an elevated N-terminal pro-B-type natriuretic peptide concentration and receiving standard treatment were eligible for DAPA-HF, which is comparing dapagliflozin 10 mg once daily to matching placebo. In patients without a history of diabetes, previously undiagnosed diabetes was defined as a confirmed HbA1c ≥ 6.5%. Among patients without known or undiagnosed diabetes, pre-diabetes was defined as a HbA1c ≥ 5.7% The remainder of patients, with a HbA1c < 5.7%, were defined as normoglycaemic. Of the 4744 patients (mean age 66 years; 23% women) randomized, 42% had known diabetes and 3% undiagnosed diabetes. Of the remainder, 67% had pre-diabetes and 33% normal HbA1c. Overall, DAPA-HF patients were generally similar to those in recent registries and in relevant trials and had high levels of background therapy: 94% angiotensin-converting enzyme inhibitor/angiotensin receptor blocker/angiotensin receptor-neprilysin inhibitor, 96% beta-blocker, and 71% mineralocorticoid receptor antagonist; 26% had a defibrillator. Patients with diabetes had worse HF status, more co-morbidity, and greater renal impairment but received similar HF therapy. Patients with diabetes received non-insulin hypoglycaemic therapy alone in 49%, insulin alone in 11%, both in 14%, and none in 26%. CONCLUSIONS: Patients randomized in DAPA-HF were similar to those in other contemporary HF with reduced ejection fraction (HFrEF) registries and trials. These patients were receiving recommended HFrEF therapy and those with diabetes were also treated with conventional glucose-lowering therapy. Consequently, DAPA-HF will test the incremental efficacy and safety of dapagliflozin in HFrEF patients with and without diabetes. CLINICAL TRIAL REGISTRATION: ClinicalTrials.gov Identifier NCT03036124.",
+      "url": "https://openalex.org/W2957825956",
+      "_adapter": "openalex",
+      "authors": [
+        "John J.V. McMurray",
+        "David L. DeMets",
+        "Silvio E. Inzucchi",
+        "Lars Køber",
+        "Mikhail Kosiborod",
+        "Anna Maria Langkilde",
+        "Felipe A. Martínez",
+        "Olof Bengtsson",
+        "Piotr P. Ponikowski",
+        "Marc Steven Sabatine",
+        "Mikaela Sjöstrand",
+        "Scott David Solomon"
+      ],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2019",
+      "doi": "10.1002/ejhf.1548",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "heart failure with reduced ejection fraction",
+        "dapagliflozin",
+        "DAPA-HF trial",
+        "baseline characteristics",
+        "diabetes mellitus",
+        "prediabetes",
+        "HbA1c",
+        "N-terminal pro-brain natriuretic peptide",
+        "background therapy",
+        "mineralocorticoid receptor antagonists",
+        "beta-blockers",
+        "ACE inhibitors",
+        "insulin therapy",
+        "renal dysfunction",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Relationship of Dapagliflozin With Serum Sodium: Findings From the DAPA-HF Trial",
+      "snippet": "OBJECTIVES: This study aimed to assess the prognostic importance of hyponatremia and the effects of dapagliflozin on serum sodium in the DAPA-HF (Dapagliflozin And Prevention of Adverse outcomes in Heart Failure) trial. BACKGROUND: Hyponatremia is common and prognostically important in hospitalized patients with heart failure with reduced ejection fraction, but its prevalence and importance in ambulatory patients are uncertain. METHODS: We calculated the incidence of the primary outcome (cardiovascular death or worsening heart failure) and secondary outcomes according to sodium category (≤135 ",
+      "full_text": "OBJECTIVES: This study aimed to assess the prognostic importance of hyponatremia and the effects of dapagliflozin on serum sodium in the DAPA-HF (Dapagliflozin And Prevention of Adverse outcomes in Heart Failure) trial. BACKGROUND: Hyponatremia is common and prognostically important in hospitalized patients with heart failure with reduced ejection fraction, but its prevalence and importance in ambulatory patients are uncertain. METHODS: We calculated the incidence of the primary outcome (cardiovascular death or worsening heart failure) and secondary outcomes according to sodium category (≤135 and >135 mmol/L). Additionally, we assessed: 1) whether baseline serum sodium modified the treatment effect of dapagliflozin; and 2) the effect of dapagliflozin on serum sodium. RESULTS: Of 4,740 participants with a baseline measurement, 398 (8.4%) had sodium ≤135 mmol/L. Participants with hyponatremia were more likely to have diabetes, be treated with diuretics, and have lower systolic blood pressure, left ventricular ejection fraction, and estimated glomerular filtration rate. Hyponatremia was associated with worse outcomes even after adjustment for predictive variables (adjusted HRs for the primary outcome 1.50 [95% CI: 1.23-1.84] and all-cause death 1.59 [95% CI: 1.26-2.01]). The benefits of dapagliflozin were similar in patients with and without hyponatremia (HR for primary endpoint: 0.83 [95% CI: 0.57-1.19] and 0.73 [95% CI: 0.63-0.84], respectively, P for interaction = 0.54; HR for all-cause death: 0.85 [95% CI: 0.56-1.29] and 0.83 [95% CI: 0.70-0.98], respectively, P for interaction = 0.96). Between baseline and day 14, more patients on dapagliflozin developed hyponatremia (11.3% vs 9.4%; P = 0.04); thereafter, this pattern reversed and at 12 months fewer patients on dapagliflozin had hyponatremia (4.6% vs 6.7%; P = 0.003). CONCLUSIONS: Baseline serum sodium concentration was prognostically important, but did not modify the benefits of dapagliflozin on morbidity and mortality in heart failure with reduced ejection fraction. (Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure [DAPA-HF]: NCT03036124).",
+      "url": "https://openalex.org/W4225163372",
+      "_adapter": "openalex",
+      "authors": [
+        "Su Ern Yeoh",
+        "Kieran F. Docherty",
+        "Pardeep S. Jhund",
+        "Mark Colquhoun Petrie",
+        "Silvio E. Inzucchi",
+        "Lars Køber",
+        "Mikhail Kosiborod",
+        "Felipe A. Martínez",
+        "Piotr P. Ponikowski",
+        "Marc Steven Sabatine",
+        "Olof Bengtsson",
+        "David W. Boulton",
+        "Peter J. Greasley",
+        "Anna Maria Langkilde",
+        "Mikaela Sjöstrand",
+        "Scott David Solomon",
+        "John J.V. McMurray"
+      ],
+      "venue": "JACC Heart Failure",
+      "publication_date": "2022",
+      "doi": "10.1016/j.jchf.2022.01.019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dapagliflozin",
+        "hyponatremia",
+        "serum sodium",
+        "heart failure with reduced ejection fraction",
+        "SGLT2 inhibitors",
+        "DAPA-HF trial",
+        "cardiovascular mortality",
+        "worsening heart failure",
+        "all-cause mortality",
+        "treatment effect heterogeneity",
+        "Electrolyte and hormonal disorders",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The DAPA-HF Trial: A Momentous Victory in the War against Heart Failure",
+      "snippet": "The DAPA-HF Trial: A Momentous Victory in the War against Heart Failure",
+      "full_text": null,
+      "url": "https://openalex.org/W2983971116",
+      "_adapter": "openalex",
+      "authors": [
+        "Deepak L. Bhatt",
+        "Subodh Verma",
+        "Eugene Braunwald"
+      ],
+      "venue": "Cell Metabolism",
+      "publication_date": "2019",
+      "doi": "10.1016/j.cmet.2019.10.008",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dapagliflozin",
+        "SGLT2 inhibitors",
+        "heart failure with reduced ejection fraction",
+        "DAPA-HF trial",
+        "mortality",
+        "worsening heart failure",
+        "diabetes mellitus",
+        "heart failure treatment",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Journal Club - DAPA-HF trial",
+      "snippet": "Journal Club - DAPA-HF trial",
+      "full_text": null,
+      "url": "https://openalex.org/W3088588161",
+      "_adapter": "openalex",
+      "authors": [
+        "de Louw",
+        "Pgy",
+        "Emma Emma"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "DAPA-HF trial",
+        "dapagliflozin",
+        "heart failure with reduced ejection fraction",
+        "SGLT2 inhibitors",
+        "heart failure prevention",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Blood Pressure and Hypertension Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SGLT2 inhibitors in patients with heart failure with reduced ejection fraction: a meta-analysis of the EMPEROR-Reduced and DAPA-HF trials",
+      "snippet": "BACKGROUND: Both DAPA-HF (assessing dapagliflozin) and EMPEROR-Reduced (assessing empagliflozin) trials showed that sodium-glucose co-transporter-2 (SGLT2) inhibition reduced the combined risk of cardiovascular death or hospitalisation for heart failure in patients with heart failure with reduced ejection fraction (HFrEF) with or without diabetes. However, neither trial was powered to assess effects on cardiovascular death or all-cause death or to characterise effects in clinically important subgroups. Using study-level published data from DAPA-HF and patient-level data from EMPEROR-Reduced, w",
+      "full_text": "BACKGROUND: Both DAPA-HF (assessing dapagliflozin) and EMPEROR-Reduced (assessing empagliflozin) trials showed that sodium-glucose co-transporter-2 (SGLT2) inhibition reduced the combined risk of cardiovascular death or hospitalisation for heart failure in patients with heart failure with reduced ejection fraction (HFrEF) with or without diabetes. However, neither trial was powered to assess effects on cardiovascular death or all-cause death or to characterise effects in clinically important subgroups. Using study-level published data from DAPA-HF and patient-level data from EMPEROR-Reduced, we aimed to estimate the effect of SGLT2 inhibition on fatal and non-fatal heart failure events and renal outcomes in all randomly assigned patients with HFrEF and in relevant subgroups from DAPA-HF and EMPEROR-Reduced trials. METHODS: We did a prespecified meta-analysis of the two single large-scale trials assessing the effects of SGLT2 inhibitors on cardiovascular outcomes in patients with HFrEF with or without diabetes: DAPA-HF (assessing dapagliflozin) and EMPEROR-Reduced (assessing empagliflozin). The primary endpoint was time to all-cause death. Additionally, we assessed the effects of treatment in prespecified subgroups on the combined risk of cardiovascular death or hospitalisation for heart failure. These subgroups were based on type 2 diabetes status, age, sex, angiotensin receptor neprilysin inhibitor (ARNI) treatment, New York Heart Association (NYHA) functional class, race, history of hospitalisation for heart failure, estimated glomerular filtration rate (eGFR), body-mass index, and region (post-hoc). We used hazard ratios (HRs) derived from Cox proportional hazard models for time-to-first event endpoints and Cochran's Q test for treatment interactions; the analysis of recurrent events was based on rate ratios derived from the Lin-Wei-Yang-Ying model. FINDINGS: Among 8474 patients combined from both trials, the estimated treatment effect was a 13% reduction in all-cause death (pooled HR 0·87, 95% CI 0·77-0·98; p=0·018) and 14% reduction in cardiovascular death (0·86, 0·76-0·98; p=0·027). SGLT2 inhibition was accompanied by a 26% relative reduction in the combined risk of cardiovascular death or first hospitalisation for heart failure (0·74, 0·68-0·82; p<0·0001), and by a 25% decrease in the composite of recurrent hospitalisations for heart failure or cardiovascular death (0·75, 0·68-0·84; p<0·0001). The risk of the composite renal endpoint was also reduced (0·62, 0·43-0·90; p=0·013). All tests for heterogeneity of effect size between trials were not significant. The pooled treatment effects showed consistent benefits for subgroups based on age, sex, diabetes, treatment with an ARNI and baseline eGFR, but suggested treatment-by-subgroup interactions for subgroups based on NYHA functional class and race. INTERPRETATION: The effects of empagliflozin and dapagliflozin on hospitalisations for heart failure were consistent in the two independent trials and suggest that these agents also improve renal outcomes and reduce all-cause and cardiovascular death in patients with HFrEF. FUNDING: Boehringer Ingelheim.",
+      "url": "https://openalex.org/W3082758064",
+      "_adapter": "openalex",
+      "authors": [
+        "Faiez M. Zannad",
+        "João Pedro Ferreira",
+        "Stuart Pocock",
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Gerasimos S Filippatos",
+        "Martina Brueckmann",
+        "Anne Pernille Ofstad",
+        "Egon Pfarr",
+        "Waheed Jamal",
+        "Milton Packer"
+      ],
+      "venue": "The Lancet",
+      "publication_date": "2020",
+      "doi": "10.1016/s0140-6736(20)31824-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "SGLT2 inhibitors",
+        "heart failure with reduced ejection fraction",
+        "dapagliflozin",
+        "empagliflozin",
+        "all-cause mortality",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "renal outcomes",
+        "type 2 diabetes",
+        "subgroup analysis",
+        "treatment interaction",
+        "DAPA-HF",
+        "EMPEROR-Reduced",
+        "estimated glomerular filtration rate",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Evidence-based Appraisal of the DAPA-HF Trial",
+      "snippet": "Patient Population: Adults (≥18 years) with ejection fraction (EF) ≤ 40%, NYHA II-IV symptoms, NT-proBNP ≥ 600 pg/mL (≥ 400 pg/mL if heart failure (HF) hospitalization in last year; ≥ 900 pg/mL if AFib/flutter) receiving standard HF device (ICD, CRT, or both) and standard drug therapy (angiotensin converting enzyme inhibitor (ACEi), angiotensin II receptor blocker (ARB) or angiotensin receptor neprilysin inhibitor (ARNI), beta-blocker, unless contraindicated or not tolerated, with mineralocorticoid receptor antagonist (MRA) use encouraged). Those with recent treatment with or intolerance to an",
+      "full_text": "Patient Population: Adults (≥18 years) with ejection fraction (EF) ≤ 40%, NYHA II-IV symptoms, NT-proBNP ≥ 600 pg/mL (≥ 400 pg/mL if heart failure (HF) hospitalization in last year; ≥ 900 pg/mL if AFib/flutter) receiving standard HF device (ICD, CRT, or both) and standard drug therapy (angiotensin converting enzyme inhibitor (ACEi), angiotensin II receptor blocker (ARB) or angiotensin receptor neprilysin inhibitor (ARNI), beta-blocker, unless contraindicated or not tolerated, with mineralocorticoid receptor antagonist (MRA) use encouraged). Those with recent treatment with or intolerance to an SGLT2 inhibitor, T1DM, hypotension symptoms or SBP < 95 mmHg, eGFR < 30 mL/min/1.73m2, or rapidly declining renal function were excluded. Intervention (n = 2,373): Dapagliflozin 10 mg PO dailyComparison (n = 2,371): Matching placebo PO dailyOutcome: Primary outcome: composite of worsening HF (unplanned hospitalization or urgent visit for IV HF therapy) or death from cardiovascular causes over a median of 18 months",
+      "url": "https://openalex.org/W3094406670",
+      "_adapter": "openalex",
+      "authors": [
+        "Anthony Sengul",
+        "Edison Escobar",
+        "Cynthia Anne Jackevicius"
+      ],
+      "venue": "Journal of Contemporary Pharmacy Practice",
+      "publication_date": "2020",
+      "doi": "10.37901/jcphp20-00011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "dapagliflozin",
+        "DAPA-HF trial",
+        "heart failure",
+        "SGLT2 inhibitors",
+        "NT-proBNP",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "angiotensin receptor-neprilysin inhibitors",
+        "mineralocorticoid receptor antagonists",
+        "beta-blockers",
+        "ACE inhibitors",
+        "angiotensin receptor blockers",
+        "atrial fibrillation",
+        "renal function",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Growth Differentiation Factor-15 and the Effect of Dapagliflozin in Heart Failure: Insights From the DAPA-HF Trial.",
+      "snippet": "<h4>Background</h4>Growth differentiation factor (GDF)-15, a stress-induced cytokine implicated in systemic energy homeostasis, is associated with adverse outcomes in heart failure (HF). This study evaluated the associations between baseline GDF-15 and the clinical characteristics and outcomes in patients with HF with reduced ejection fraction in the DAPA-HF (Dapagliflozin and Prevention of Adverse-outcomes in Heart Failure) trial. The effect of the sodium-glucose cotransporter-2 inhibitor dapagliflozin on circulating GDF-15 levels and the effect of dapagliflozin on clinical outcomes in relati",
+      "full_text": "<h4>Background</h4>Growth differentiation factor (GDF)-15, a stress-induced cytokine implicated in systemic energy homeostasis, is associated with adverse outcomes in heart failure (HF). This study evaluated the associations between baseline GDF-15 and the clinical characteristics and outcomes in patients with HF with reduced ejection fraction in the DAPA-HF (Dapagliflozin and Prevention of Adverse-outcomes in Heart Failure) trial. The effect of the sodium-glucose cotransporter-2 inhibitor dapagliflozin on circulating GDF-15 levels and the effect of dapagliflozin on clinical outcomes in relation to baseline GDF-15 concentrations were also examined.<h4>Methods and results</h4>DAPA-HF was a randomized trial of dapagliflozin in patients with HF and LVEF ≤ 40%. GDF-15 was measured at baseline and 12 months. The primary outcome was the composite of worsening HF or cardiovascular death. The median baseline GDF-15 level was 1888 (IQR: 1323-2755) pg/mL. Higher GDF-15 levels were associated with older age, lower body mass index, and greater HF symptom burden. There was a stepwise increase in adjusted risk for the primary outcome across quartiles of baseline GDF-15 (adjusted hazard ratio [Q4 vs Q1] 2.30, 95% CI 1.66-18; P trend < 0.001). Dapagliflozin did not significantly change GDF-15 concentrations over 12 months, compared to placebo (placebo-corrected relative change +4%; 95% CI, -2% to +10%). The relative effect of dapagliflozin on the primary outcome was consistent across GDF-15 quartiles (P interaction = 0.96), with a greater absolute benefit in those with higher GDF-15 (P trend < 0.01).<h4>Conclusions</h4>In DAPA-HF, GDF-15 was independently prognostic of worsening HF or cardiovascular death. Absolute risk reduction with dapagliflozin was greater in patients with higher baseline GDF-15, but the benefit was not associated with an effect on GDF-15 itself.",
+      "url": "https://doi.org/10.1016/j.cardfail.2025.07.019",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Berg DD",
+        "Docherty KF",
+        "Talebi A",
+        "Sattar N",
+        "Jarolim P",
+        "Welsh P",
+        "Jhund PS",
+        "Anand IS",
+        "DE Boer RA",
+        "Kato ET",
+        "Kober L",
+        "Martinez FA",
+        "O'Meara E",
+        "Ponikowski P",
+        "Schou M",
+        "Solomon SD",
+        "Hammarstedt A",
+        "McMurray JJV",
+        "Sabatine MS",
+        "Morrow DA"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-08-15",
+      "doi": "10.1016/j.cardfail.2025.07.019",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "40819681",
+      "subject_terms": [
+        "Biomarkers",
+        "Heart Failure",
+        "Clinical Trials",
+        "Growth Differentiation Factor-15 (Gdf-15)",
+        "Sodium-glucose Contransporter-2 Inhibitor",
+        "Humans",
+        "Benzhydryl Compounds",
+        "Glucosides",
+        "Stroke Volume",
+        "Treatment Outcome",
+        "Follow-Up Studies",
+        "Aged",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Growth Differentiation Factor 15"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Dapagliflozin and Days of Full Health Lost in the DAPA-HF Trial.",
+      "snippet": "<h4>Background</h4>Conventional time-to-first-event analyses cannot incorporate recurrent hospitalizations and patient well-being in a single outcome.<h4>Objectives</h4>To overcome this limitation, we tested an integrated measure that includes days lost from death and hospitalization, and additional days of full health lost through diminished well-being.<h4>Methods</h4>The effect of dapagliflozin on this integrated measure was assessed in the DAPA-HF (Dapagliflozin and Prevention of Adverse Outcomes in Heart Failure) trial, which examined the efficacy of dapagliflozin, compared with placebo, i",
+      "full_text": "<h4>Background</h4>Conventional time-to-first-event analyses cannot incorporate recurrent hospitalizations and patient well-being in a single outcome.<h4>Objectives</h4>To overcome this limitation, we tested an integrated measure that includes days lost from death and hospitalization, and additional days of full health lost through diminished well-being.<h4>Methods</h4>The effect of dapagliflozin on this integrated measure was assessed in the DAPA-HF (Dapagliflozin and Prevention of Adverse Outcomes in Heart Failure) trial, which examined the efficacy of dapagliflozin, compared with placebo, in patients with NYHA functional class II to IV heart failure and a left ventricular ejection fraction ≤40%.<h4>Results</h4>Over 360 days, patients in the dapagliflozin group (n = 2,127) lost 10.6 ± 1.0 (2.9%) of potential follow-up days through cardiovascular death and heart failure hospitalization, compared with 14.4 ± 1.0 days (4.0%) in the placebo group (n = 2,108), and this component of all measures of days lost accounted for the greatest between-treatment difference (-3.8 days [95% CI: -6.6 to -1.0 days]). Patients receiving dapagliflozin also had fewer days lost to death and hospitalization from all causes vs placebo (15.5 ± 1.1 days [4.3%] vs 20.3 ± 1.1 days [5.6%]). When additional days of full health lost (ie, adjusted for Kansas City Cardiomyopathy Questionnaire-overall summary score) were added, total days lost were 110.6 ± 1.6 days (30.7%) with dapagliflozin vs 116.9 ± 1.6 days (32.5%) with placebo. The difference in all measures between the 2 groups increased over time (ie, days lost by death and hospitalization -0.9 days [-0.7%] at 120 days, -2.3 days [-1.0%] at 240 days, and -4.8 days [-1.3%] at 360 days).<h4>Conclusions</h4>Dapagliflozin reduced the total days of potential full health lost due to death, hospitalizations, and impaired well-being, and this benefit increased over time during the first year. (Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure; NCT03036124).",
+      "url": "https://doi.org/10.1016/j.jacc.2024.03.385",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kondo T",
+        "Mogensen UM",
+        "Talebi A",
+        "Gasparyan SB",
+        "Campbell RT",
+        "Docherty KF",
+        "de Boer RA",
+        "Inzucchi SE",
+        "Køber L",
+        "Kosiborod MN",
+        "Martinez FA",
+        "Sabatine MS",
+        "Bengtsson O",
+        "Sjöstrand M",
+        "Vaduganathan M",
+        "Solomon SD",
+        "Jhund PS",
+        "McMurray JJV"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-03-25",
+      "doi": "10.1016/j.jacc.2024.03.385",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "38537918",
+      "subject_terms": [
+        "Prognosis",
+        "Trial",
+        "Heart Failure",
+        "Health-related Quality Of Life",
+        "Dapagliflozin",
+        "Humans",
+        "Benzhydryl Compounds",
+        "Glucosides",
+        "Treatment Outcome",
+        "Hospitalization",
+        "Follow-Up Studies",
+        "Double-Blind Method",
+        "Aged",
+        "Middle Aged",
+        "Female",
+        "Male"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and Safety of Dapagliflozin According to Frailty in Heart Failure With Reduced Ejection Fraction : A Post Hoc Analysis of the DAPA-HF Trial.",
+      "snippet": "<h4>Background</h4>Frailty may modify the risk-benefit profile of certain treatments, and frail patients may have reduced tolerance to treatments.<h4>Objective</h4>To investigate the efficacy of dapagliflozin according to frailty status, using the Rockwood cumulative deficit approach, in DAPA-HF (Dapagliflozin and Prevention of Adverse Outcomes in Heart Failure).<h4>Design</h4>Post hoc analysis of a phase 3 randomized clinical trial. (ClinicalTrials.gov: NCT03036124).<h4>Setting</h4>410 sites in 20 countries.<h4>Patients</h4>Patients with symptomatic heart failure (HF) with a left ventricular ",
+      "full_text": "<h4>Background</h4>Frailty may modify the risk-benefit profile of certain treatments, and frail patients may have reduced tolerance to treatments.<h4>Objective</h4>To investigate the efficacy of dapagliflozin according to frailty status, using the Rockwood cumulative deficit approach, in DAPA-HF (Dapagliflozin and Prevention of Adverse Outcomes in Heart Failure).<h4>Design</h4>Post hoc analysis of a phase 3 randomized clinical trial. (ClinicalTrials.gov: NCT03036124).<h4>Setting</h4>410 sites in 20 countries.<h4>Patients</h4>Patients with symptomatic heart failure (HF) with a left ventricular ejection fraction of 40% or less and elevated natriuretic peptide.<h4>Intervention</h4>Addition of once-daily 10 mg of dapagliflozin or placebo to guideline-recommended therapy.<h4>Measurements</h4>The primary outcome was worsening HF or cardiovascular death.<h4>Results</h4>Of the 4744 patients randomly assigned in DAPA-HF, a frailty index (FI) was calculable in 4742. In total, 2392 patients (50.4%) were in FI class 1 (FI ≤0.210; not frail), 1606 (33.9%) in FI class 2 (FI 0.211 to 0.310; more frail), and 744 (15.7%) in FI class 3 (FI ≥0.311; most frail). The median follow-up time was 18.2 months. Dapagliflozin reduced the risk for worsening HF or cardiovascular death, regardless of FI class. The differences in event rate per 100 person-years for dapagliflozin versus placebo from lowest to highest FI class were -3.5 (95% CI, -5.7 to -1.2), -3.6 (CI, -6.6 to -0.5), and -7.9 (CI, -13.9 to -1.9). Consistent benefits were observed for other clinical events and health status, but the absolute reductions were generally larger in the most frail patients. Study drug discontinuation and serious adverse events were not more frequent with dapagliflozin than placebo, regardless of FI class.<h4>Limitation</h4>Enrollment criteria precluded the inclusion of very high-risk patients.<h4>Conclusion</h4>Dapagliflozin improved all outcomes examined, regardless of frailty status. However, the absolute reductions were larger in more frail patients.<h4>Primary funding source</h4>AstraZeneca.",
+      "url": "https://doi.org/10.7326/m21-4776",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Butt JH",
+        "Dewan P",
+        "Merkely B",
+        "Belohlávek J",
+        "Drożdż J",
+        "Kitakaze M",
+        "Inzucchi SE",
+        "Kosiborod MN",
+        "Martinez FA",
+        "Tereshchenko S",
+        "Ponikowski P",
+        "Bengtsson O",
+        "Lindholm D",
+        "Langkilde AM",
+        "Schou M",
+        "Sjöstrand M",
+        "Solomon SD",
+        "Sabatine MS",
+        "Chiang CE",
+        "Docherty KF",
+        "Jhund PS",
+        "Køber L",
+        "McMurray JJV"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2022-04-26",
+      "doi": "10.7326/m21-4776",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "35467935",
+      "subject_terms": [
+        "Humans",
+        "Ventricular Dysfunction, Left",
+        "Diabetes Mellitus, Type 2",
+        "Benzhydryl Compounds",
+        "Glucosides",
+        "Stroke Volume",
+        "Ventricular Function, Left",
+        "Heart Failure",
+        "Frailty"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Supplemental Information 21: Raw sequence data of samples in HF group (HF_5) and HF+Dapa group (HF_Dapa_1 and HF_Dapa_2).",
+      "snippet": "Supplemental Information 21: Raw sequence data of samples in HF group (HF_5) and HF+Dapa group (HF_Dapa_1 and HF_Dapa_2).",
+      "full_text": null,
+      "url": "https://doi.org/10.7717/peerj.15589/supp-21",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.7717/peerj.15589/supp-21",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Guideline-recommended medical therapy efficacy according to use of digoxin: RALES, EMPHASIS-HF, PARADIGM-HF, and DAPA-HF trials",
+      "snippet": "Guideline-recommended medical therapy efficacy according to use of digoxin: RALES, EMPHASIS-HF, PARADIGM-HF, and DAPA-HF trials",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/eurheartj/ehag387",
+      "_adapter": "crossref",
+      "authors": [
+        "Ragnhild Helseth",
+        "Ryohei Ono",
+        "Brian Claggett",
+        "Yasuhiro Hamatani",
+        "Mihaly Ruppert",
+        "Akshay S Desai",
+        "Pardeep Jhund",
+        "Bertram Pitt",
+        "Faiez Zannad",
+        "Milton Packer",
+        "John J V McMurray",
+        "Kieran Docherty",
+        "Scott Solomon",
+        "Muthiah Vaduganathan"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2026",
+      "doi": "10.1093/eurheartj/ehag387",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "502 Applying Landmark DECLARE, DAPA-CKD, DAPA-HF and DELIVER Trial Findings in US Adults with Cardiometabolic and Renal Diseases: Medical Care Cost-Offsets Associated with Dapagliflozin compared to Standard of Care",
+      "snippet": "502 Applying Landmark DECLARE, DAPA-CKD, DAPA-HF and DELIVER Trial Findings in US Adults with Cardiometabolic and Renal Diseases: Medical Care Cost-Offsets Associated with Dapagliflozin compared to Standard of Care",
+      "full_text": null,
+      "url": "https://doi.org/10.1053/j.ajkd.2024.01.505",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "American Journal of Kidney Diseases",
+      "publication_date": "2024",
+      "doi": "10.1053/j.ajkd.2024.01.505",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Early Sodium–Glucose Cotransporter 2 Inhibitor Initiation During Hospitalisation: Viewpoint on the DAPA ACT HF-TIMI 68 Trial",
+      "snippet": "Early Sodium–Glucose Cotransporter 2 Inhibitor Initiation During Hospitalisation: Viewpoint on the DAPA ACT HF-TIMI 68 Trial",
+      "full_text": null,
+      "url": "https://doi.org/10.15420/ecr.2025.70",
+      "_adapter": "crossref",
+      "authors": [
+        "Hugo Prado-Prado",
+        "Sergio Raposeiras-Roubín"
+      ],
+      "venue": "European Cardiology Review",
+      "publication_date": "2026",
+      "doi": "10.15420/ecr.2025.70",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The DAPA-HF trial marks the beginning of a new era in the treatment of heart failure with reduced ejection fraction",
+      "snippet": "The DAPA-HF trial marks the beginning of a new era in the treatment of heart failure with reduced ejection fraction",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/cvr/cvz328",
+      "_adapter": "crossref",
+      "authors": [
+        "Subodh Verma"
+      ],
+      "venue": "Cardiovascular Research",
+      "publication_date": "2020",
+      "doi": "10.1093/cvr/cvz328",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
       "label_source": "model"
     }
   ],
@@ -954,5 +2123,32 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 1222.4,
+      "cdc": 1089.4,
+      "clinicaltrials_gov": 388.9,
+      "openfda": 1450.4,
+      "openalex": 768.0,
+      "europe_pmc": 13856.0,
+      "crossref": 2160.1,
+      "arxiv": 381.4
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "DAPA-HF trial",
+    "keyword_query": "DAPA-HF",
+    "subject": [
+      "DAPA-HF",
+      "trial"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:46:32Z"
   }
 }

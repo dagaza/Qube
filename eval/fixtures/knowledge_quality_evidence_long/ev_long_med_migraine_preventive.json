@@ -44,6 +44,16 @@
       "europe_pmc": "Efficacy of newer preventive therapies for chronic migraine",
       "arxiv": "Efficacy of newer preventive therapies for chronic migraine",
       "crossref": "Efficacy of newer preventive therapies for chronic migraine"
+    },
+    "topic": {
+      "openalex": "chronic migraines preventive therapies trials cut number headache days month",
+      "crossref": "chronic migraines preventive therapies trials cut number headache days month",
+      "arxiv": "chronic migraines preventive therapies trials cut number headache days month",
+      "pubmed": "chronic migraines preventive therapies trials cut number headache days month",
+      "cdc": "chronic migraines preventive therapies trials cut number headache days month",
+      "clinicaltrials_gov": "chronic migraines preventive therapies trials cut number headache days month",
+      "openfda": "chronic migraines preventive therapies trials cut number headache days month",
+      "europe_pmc": "chronic migraines preventive therapies trials cut number headache days month"
     }
   },
   "routes": {
@@ -92,6 +102,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +145,16 @@
       "europe_pmc": 7135.2,
       "crossref": 9143.8,
       "arxiv": 594.4
+    },
+    "topic": {
+      "openalex": 1105.5,
+      "crossref": 2081.3,
+      "arxiv": 782.1,
+      "pubmed": 1302.4,
+      "cdc": 11062.5,
+      "clinicaltrials_gov": 267.4,
+      "openfda": 1079.8,
+      "europe_pmc": 628.7
     }
   },
   "adapters_skipped_no_key": {
@@ -121,6 +162,9 @@
       "nice"
     ],
     "standalone": [
+      "nice"
+    ],
+    "topic": [
       "nice"
     ]
   },
@@ -473,6 +517,12 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2,
           "route_added": true
         }
       ],
@@ -867,6 +917,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -1383,6 +1438,12 @@
           "query": "standalone",
           "adapter": "pubmed",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -2085,6 +2146,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -2358,6 +2424,11 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -2390,6 +2461,11 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -2419,6 +2495,11 @@
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -2927,7 +3008,1041 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "European headache federation consensus on the definition of resistant and refractory migraine",
+      "snippet": "INTRODUCTION: Despite advances in the management of headache disorders, some patients with migraine do not experience adequate pain relief with acute and preventive treatments. It is the aim of the present document to provide a definition of those migraines which are difficult-to-treat, to create awareness of existence of this group of patients, to help Healthcare Authorities in understanding the implications, and to create a basis to develop a better pathophysiological understanding and to support further therapeutic advances. MAIN BODY: Definitions were established with a consensus process u",
+      "full_text": "INTRODUCTION: Despite advances in the management of headache disorders, some patients with migraine do not experience adequate pain relief with acute and preventive treatments. It is the aim of the present document to provide a definition of those migraines which are difficult-to-treat, to create awareness of existence of this group of patients, to help Healthcare Authorities in understanding the implications, and to create a basis to develop a better pathophysiological understanding and to support further therapeutic advances. MAIN BODY: Definitions were established with a consensus process using the Delphi method. Patients with migraine with or without aura or with chronic migraine can be defined as having resistant migraine and refractory migraine according to previous preventative failures. Resistant migraine is defined by having failed at least 3 classes of migraine preventatives and suffer from at least 8 debilitating headache days per month for at least 3 consecutive months without improvement; definition can be based on review of medical charts. Refractory migraine is defined by having failed all of the available preventatives and suffer from at least 8 debilitating headache days per month for at least 6 consecutive months. Drug failure may include lack of efficacy or lack of tolerability. Debilitating headache is defined as headache causing serious impairment to conduct activities of daily living despite the use of pain-relief drugs with established efficacy at the recommended dose and taken early during the attack; failure of at least two different triptans is required. CONCLUSIONS: We hope, that the updated EHF definition will be able to solve the conflicts that have limited the use of definitions which have been put forward in the past. Only with a widely accepted definition, progresses in difficult-to-treat migraine can be achieved. This new definition has also the aim to increase the understanding of the impact of the migraine as a disease with all of its social, legal and healthcare implications. It is the hope of the EHF Expert Consensus Group that the proposed criteria will stimulate further clinical, scientific and social attention to patients who suffer from migraine which is difficult-to-treat.",
+      "url": "https://openalex.org/W3035231691",
+      "_adapter": "openalex",
+      "authors": [
+        "Simona Sacco",
+        "Mark Braschinsky",
+        "Anne Ducros",
+        "Christian Lampl",
+        "Patrick Little",
+        "Antoinette MaassenVanDenBrink",
+        "Patricia Pozo‐Rosich",
+        "Uwe Reuter",
+        "Elena Ruiz de la Torre",
+        "Margarita Sánchez del Río",
+        "Alexandra Jean Sinclair",
+        "Zaza Katsarava",
+        "Paolo Martelletti"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2020",
+      "doi": "10.1186/s10194-020-01130-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "refractory migraine",
+        "migraine prophylaxis",
+        "chronic migraine",
+        "headache days",
+        "drug failure",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders",
+        "Intracranial Aneurysms: Treatment and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Defining Refractory Migraine and Refractory Chronic Migraine: Proposed Criteria From the Refractory Headache Special Interest Section of the American Headache Society",
+      "snippet": "Certain migraines are labeled as refractory, but the entity lacks a well-accepted operational definition. This article summarizes the results of a survey sent to American Headache Society members to evaluate interest in a definition for RM and what were considered necessary criteria. Review of the literature, collaborative discussions and results of the survey contributed to the proposed definition for RM. We also comment on our considerations in formulating the criteria and any issues in making the criteria operational. For the proposed definition for RM and refractory chronic migraine, patie",
+      "full_text": "Certain migraines are labeled as refractory, but the entity lacks a well-accepted operational definition. This article summarizes the results of a survey sent to American Headache Society members to evaluate interest in a definition for RM and what were considered necessary criteria. Review of the literature, collaborative discussions and results of the survey contributed to the proposed definition for RM. We also comment on our considerations in formulating the criteria and any issues in making the criteria operational. For the proposed definition for RM and refractory chronic migraine, patients must meet the International Classification of Headache Disorders, Second Edition criteria for migraine or chronic migraine, respectively. Headaches need to cause significant interference with function or quality of life despite modification of triggers, lifestyle factors, and adequate trials of acute and preventive medicines with established efficacy. The definition requires that patients fail adequate trials of preventive medicines, alone or in combination, from at least 2 of 4 drug classes including: beta-blockers, anticonvulsants, tricyclics, and calcium channel blockers. Patients must also fail adequate trials of abortive medicines, including both a triptan and dihydroergotamine (DHE) intranasal or injectable formulation and either nonsteroidal anti-inflammatory drugs (NSAIDs) or combination analgesic, unless contraindicated. An adequate trial is defined as a period of time during which an appropriate dose of medication is administered, typically at least 2 months at optimal or maximum-tolerated dose, unless terminated early due to adverse effects. The definition also employs modifiers for the presence or absence of medication overuse, and with or without significant disability.",
+      "url": "https://openalex.org/W2096455876",
+      "_adapter": "openalex",
+      "authors": [
+        "Elliott A. Schulman",
+        "Alvin E. Lake",
+        "Peter James Goadsby",
+        "Barbara Lee Peterlin",
+        "Sherry Siegel",
+        "Herbert G. Markley",
+        "Richard B. Lipton"
+      ],
+      "venue": "Headache The Journal of Head and Face Pain",
+      "publication_date": "2008",
+      "doi": "10.1111/j.1526-4610.2008.01132.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "refractory migraine",
+        "definition criteria",
+        "triptans",
+        "dihydroergotamine",
+        "nonsteroidal anti-inflammatory drugs",
+        "medication overuse headache",
+        "disability",
+        "quality of life",
+        "International Classification of Headache Disorders",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders",
+        "Traumatic Brain Injury Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Influence of headache pain intensity and frequency on migraine-related disability in chronic migraine patients treated with OnabotulinumtoxinA",
+      "snippet": "BACKGROUND: There is a need to establish which are the more relevant headache-related outcomes that have an impact on our patient's lives to accurately evaluate treatment response in daily clinical practice. OBJECTIVE: The aim of this study was to evaluate the relevance of clinical trial endpoints in clinical real-life disability improvement in response to migraine preventive treatment with OnabotulinumtoxinA. METHODS: This is an observational prospective study. We included patients with chronic migraine fulfilling ICHD-3beta/3 criteria. We prospectively collected data of 8 headache-related an",
+      "full_text": "BACKGROUND: There is a need to establish which are the more relevant headache-related outcomes that have an impact on our patient's lives to accurately evaluate treatment response in daily clinical practice. OBJECTIVE: The aim of this study was to evaluate the relevance of clinical trial endpoints in clinical real-life disability improvement in response to migraine preventive treatment with OnabotulinumtoxinA. METHODS: This is an observational prospective study. We included patients with chronic migraine fulfilling ICHD-3beta/3 criteria. We prospectively collected data of 8 headache-related and acute medication use endpoints recommended by the Guidelines of the International Headache Society for controlled trials of preventive treatment of chronic migraine. We evaluated their impact on disability improvement after 6 months of treatment with OnabotulinumtoxinA. We defined as a responder in disability, patients with ≥50% MIDAS score reduction after 2 cycles of treatment following PREEMPT protocol. We performed an analysis to measure the impact of improvement in the evaluated outcome measures according to perceived disability in clinical practice. RESULTS: We included 395 patients (85.1% women, mean age 46.7 ± 12.6 years). Mean headache frequency at baseline was 26.5 ± 5.2 headache days/month. After 6 months, 49.1% of patients were headache-related disability responders. From all outcome measures collected, variables independently associated to disability improvement were headache days reduction (p = 0.02) and ≥ 50% pain intensity reduction (p = 0.04). A ≥ 50% reduction in headache frequency or pain intensity showed similar influence on disability improvement after treatment. CONCLUSIONS: Headache pain intensity is as important as frequency when evaluating the clinical response and impact on patient headache-related disability after migraine preventive treatment with OnabotulinumtoxinA.",
+      "url": "https://openalex.org/W3040708923",
+      "_adapter": "openalex",
+      "authors": [
+        "Marta Torres‐Ferrús",
+        "Victor José Gallardo",
+        "Alicia Alpuente",
+        "Patricia Pozo‐Rosich"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2020",
+      "doi": "10.1186/s10194-020-01157-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "chronic migraine",
+        "onabotulinumtoxinA",
+        "migraine disability",
+        "headache severity",
+        "headache frequency",
+        "migraine prophylaxis",
+        "MIDAS score",
+        "treatment response",
+        "acute medication use",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders",
+        "Botulinum Toxin and Related Neurological Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A prospective real-world analysis of erenumab in refractory chronic migraine",
+      "snippet": "BACKGROUND: Clinical trials have shown the safety and clinical superiority of erenumab compared to placebo in chronic migraine (CM). The aim of this analysis is to evaluate the effectiveness and tolerability of erenumab in a real-world setting in patients with refractory CM. METHODS: This is a prospective single centre real-world audit conducted in patients with CM with and without medication overuse, refractory to established preventive medications, who received monthly erenumab for 6 months. RESULTS: Of 164 patients treated, 162 patients (female = 135, mean age 46 ± 14.3 years old) were incl",
+      "full_text": "BACKGROUND: Clinical trials have shown the safety and clinical superiority of erenumab compared to placebo in chronic migraine (CM). The aim of this analysis is to evaluate the effectiveness and tolerability of erenumab in a real-world setting in patients with refractory CM. METHODS: This is a prospective single centre real-world audit conducted in patients with CM with and without medication overuse, refractory to established preventive medications, who received monthly erenumab for 6 months. RESULTS: Of 164 patients treated, 162 patients (female = 135, mean age 46 ± 14.3 years old) were included in the audit. Patients had failed a mean of 8.4 preventive treatments at baseline and 91% of patients failed Botulinum toxin type A at baseline. The mean reduction in monthly migraine days was 6.0 days at month 3 (P = 0.002) and 7.5 days at month 6 (P < 0.001) compared to baseline. The mean reduction in monthly headache days was 6.3 days (P < 0.001) at month 3 and 6.8 days (P < 0.001) at month 6. At month 3, 49%, 35% and 13% and at month 6, 60%, 38% and 22% of patients obtained at least a 30%, 50% and 75% reduction in migraine days, respectively. The percentage of patients with medication overuse was reduced from 54% at baseline to 20% at month 3 and to 25% at month 6. Compared to baseline, the mean reduction of Headache Impact Test-6 score was 7.7 points at month 3 (from 67.6 ± 0.4 to 59.9 ± 0.9) (P < 0.001) and of 7.5 points at month 6 (60.1 ± 1.3) (P = 0.01). The percentage of patients with severe headache-related disability (HIT-6: 60-78) was reduced from 96% at baseline to 68% after three monthly treatments and to 59% after six treatments. At least one side effect was reported by 48% of patients at month 1, 22% at month 3 and 15% at month 6. Constipation (20%) and cold/flu-like symptoms (15%) were the most frequent adverse events reported. CONCLUSION: Erenumab may be an effective and well tolerated therapy for medically refractory CM patients with and without medication overuse.",
+      "url": "https://openalex.org/W3030140473",
+      "_adapter": "openalex",
+      "authors": [
+        "Giorgio Lambru",
+        "Bethany Hill",
+        "Madeleine Murphy",
+        "Ivona Tylova",
+        "Anna P. Andreou"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2020",
+      "doi": "10.1186/s10194-020-01127-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "erenumab",
+        "chronic migraine",
+        "refractory migraine",
+        "migraine prophylaxis",
+        "calcitonin gene-related peptide",
+        "medication overuse headache",
+        "migraine days",
+        "headache-related disability",
+        "treatment tolerability",
+        "real-world effectiveness",
+        "HIT-6",
+        "adverse events",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders",
+        "Pain Mechanisms and Treatments"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effectiveness and Safety of Chronic Migraine Preventive Treatments: A Systematic Literature Review",
+      "snippet": "INTRODUCTION: Numerous medications are used for the preventive treatment of chronic migraine (CM), including oral treatments, onabotulinumtoxinA (onabotA; BOTOX), and calcitonin gene-related peptide (CGRP) monoclonal antibodies (mAbs). Despite substantial clinical trial evidence, less is published about the real-world experience of these treatments based on data routinely collected from a variety of sources. This systematic review assessed real-world evidence on the effectiveness and safety of preventive treatments for CM in adults. METHODS: A systematic search of MEDLINE, Embase, and the Coch",
+      "full_text": "INTRODUCTION: Numerous medications are used for the preventive treatment of chronic migraine (CM), including oral treatments, onabotulinumtoxinA (onabotA; BOTOX), and calcitonin gene-related peptide (CGRP) monoclonal antibodies (mAbs). Despite substantial clinical trial evidence, less is published about the real-world experience of these treatments based on data routinely collected from a variety of sources. This systematic review assessed real-world evidence on the effectiveness and safety of preventive treatments for CM in adults. METHODS: A systematic search of MEDLINE, Embase, and the Cochrane library with back-referencing and supplementary searches retrieved data published between January 2010 and February 2020. Publications were screened, extracted, and quality assessed. Data were narratively synthesized. Search criteria included preventive medications for CM. Evidence was available for topiramate, onabotulinumtoxinA, CGRP mAbs (erenumab, galcanezumab, and fremanezumab). OnabotulinumtoxinA was most commonly assessed (55 studies), followed by erenumab (six studies), multiple CGRP mAbs (one study), and topiramate (one study). Long-term data (> 1 year) were available for onabotulinumtoxinA only, with erenumab reported up 6 months, topiramate up to 3 months, and multiple CGRP mAbs up to 12 months. RESULTS: Substantial data demonstrated that onabotulinumtoxinA reduces the number/frequency of headaches, concomitant acute medication use, and impact of headaches on well-being and daily activity. More limited evidence showed benefits for the same parameters with erenumab. Single studies suggested topiramate and multiple CGRP mAbs decrease the number/frequency of headaches and impact of headaches. To date, onabotulinumtoxinA is the only preventive treatment for CM that has long-term safety data in real-world settings reporting treatment-related adverse events of up to 3 years. CONCLUSION: While substantial real-world evidence supports the long-term effectiveness and safety of onabotulinumtoxinA, real-world data on other preventive treatments of CM are currently limited to short term effectiveness due to their more recent approvals.",
+      "url": "https://openalex.org/W4309728314",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew M. Blumenfeld",
+        "Gavneet Kaur",
+        "Anadi Mahajan",
+        "Hemlata Shukla",
+        "Katherine Sommer",
+        "Amy Tung",
+        "Kerry L. Knievel"
+      ],
+      "venue": "Pain and Therapy",
+      "publication_date": "2022",
+      "doi": "10.1007/s40122-022-00452-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "chronic migraine",
+        "migraine prophylaxis",
+        "onabotulinumtoxinA",
+        "CGRP monoclonal antibodies",
+        "erenumab",
+        "galcanezumab",
+        "fremanezumab",
+        "topiramate",
+        "real-world evidence",
+        "treatment effectiveness",
+        "drug safety",
+        "adverse events",
+        "headache frequency",
+        "acute medication use",
+        "Migraine and Headache Studies",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Intracranial pressure in unresponsive chronic migraine",
+      "snippet": "To assess the prevalence and possible pathogenetic involvement of raised intracranial pressure in patients presenting with unresponsive chronic migraine (CM), we evaluated the intracranial opening pressure (OP) and clinical outcome of a single cerebrospinal fluid withdrawal by lumbar puncture in 44 consecutive patients diagnosed with unresponsive chronic/transformed migraine and evidence of sinus stenosis at magnetic resonance venography. The large majority of patients complained of daily or near-daily headache. Thirty-eight (86.4%) had an OP >200 mmH2O. Lumbar puncture-induced normalization o",
+      "full_text": "To assess the prevalence and possible pathogenetic involvement of raised intracranial pressure in patients presenting with unresponsive chronic migraine (CM), we evaluated the intracranial opening pressure (OP) and clinical outcome of a single cerebrospinal fluid withdrawal by lumbar puncture in 44 consecutive patients diagnosed with unresponsive chronic/transformed migraine and evidence of sinus stenosis at magnetic resonance venography. The large majority of patients complained of daily or near-daily headache. Thirty-eight (86.4%) had an OP >200 mmH2O. Lumbar puncture-induced normalization of intracranial pressure resulted in prompt remission of chronic pain in 34/44 patients (77.3%); and an episodic pattern of headache was maintained for 2, 3 and 4 months in 24 (54.6%), 20 (45.4%) and 17 (38.6%) patients, respectively. The medians of overall headache days/month and of disabling headache days/month significantly decreased (p < 0.0001) at each follow-up versus baseline. Despite the absence of papilledema, 31/44 (70.5%) patients fulfilled the ICHD-II criteria for \"Headache attributed to Intracranial Hypertension\". Our findings indicate that most patients diagnosed with unresponsive CM in specialized headache clinics may present an increased intracranial pressure involved in the progression and refractoriness of pain. Moreover, a single lumbar puncture with cerebrospinal fluid withdrawal results in sustained remission of chronic pain in many cases. Prospective controlled studies are needed before this procedure can be translated into clinical practice. Nonetheless, we suggest that intracranial hypertension without papilledema should be considered in all patients with almost daily migraine pain, with evidence of sinus stenosis, and unresponsive to medical treatment referred to specialized headache clinics.",
+      "url": "https://openalex.org/W2014774908",
+      "_adapter": "openalex",
+      "authors": [
+        "Roberto De Simone",
+        "Angelo Ranieri",
+        "Silvana Montella",
+        "Paolo Cappabianca",
+        "Mario Quarantelli",
+        "Felice Esposito",
+        "Giuseppe Cardillo",
+        "V. Bonavita"
+      ],
+      "venue": "Journal of Neurology",
+      "publication_date": "2014",
+      "doi": "10.1007/s00415-014-7355-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "intracranial pressure",
+        "chronic migraine",
+        "refractory migraine",
+        "intracranial hypertension",
+        "lumbar puncture",
+        "headache remission",
+        "episodic headache",
+        "papilledema",
+        "Migraine and Headache Studies",
+        "Cerebral Venous Sinus Thrombosis",
+        "Neurosurgical Procedures and Complications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effectiveness of onabotulinumtoxinA (BOTOX®) for the preventive treatment of chronic migraine: A meta-analysis on 10 years of real-world data",
+      "snippet": "BACKGROUND: This meta-analysis evaluated the real-world effectiveness of onabotulinumtoxinA (BOTOX®), the first preventive treatment FDA-approved specifically for chronic migraine in 2010. METHODS: We systematically reviewed onabotulinumtoxinA observational data in chronic migraine published between 1 January 2010 and 31 March 2021. Random-effects models evaluated available data for primary and secondary endpoints defined in onabotulinumtoxinA pivotal trials at approximately 24 weeks and 52 weeks. RESULTS: Of the 44 full-text eligible studies (29 prospective; 13 retrospective; 2 other), seven ",
+      "full_text": "BACKGROUND: This meta-analysis evaluated the real-world effectiveness of onabotulinumtoxinA (BOTOX®), the first preventive treatment FDA-approved specifically for chronic migraine in 2010. METHODS: We systematically reviewed onabotulinumtoxinA observational data in chronic migraine published between 1 January 2010 and 31 March 2021. Random-effects models evaluated available data for primary and secondary endpoints defined in onabotulinumtoxinA pivotal trials at approximately 24 weeks and 52 weeks. RESULTS: Of the 44 full-text eligible studies (29 prospective; 13 retrospective; 2 other), seven evaluated change from baseline (mean[confidence interval]) at ∼24 weeks and ∼52 weeks, respectively, for onabotulinumtoxinA in: number of headache days/month: (-10.64 [-12.31, -8.97]; -10.32 [-14.92, -5.73]); number of days of acute headache pain medication intake per month (-7.40 [-13.04, -1.77]; overlapping CIs at 52 weeks); total Headache Impact Test-6 score (-11.70 [-13.86, -9.54]); -11.80 [14.70, -8.90]); and Migraine-Specific Quality-of-Life v2.1 score (MSQ; 23.60 [CI: 21.56, 25.64]; 30.90 [CI: 28.29, 33.51]). At ∼24 weeks onabotulinumtoxinA showed total Migraine Disability Assessment score of 44.74 [28.50, 60.99] and ≥50% reduction in migraine days response rate of 46.57% [29.50%, 63.65%]. A sensitivity analysis at study-end suggested durability of onabotulinumtoxinA effectiveness on MSQ. CONCLUSION: The meta-analysis reflecting real-world practice broadly corroborated with evidence from pivotal and long-term open-label studies of onabotulinumtoxinA in chronic migraine preventive treatment.",
+      "url": "https://openalex.org/W4295077995",
+      "_adapter": "openalex",
+      "authors": [
+        "Michel Lantéri‐Minet",
+        "Anne Ducros",
+        "Clément François",
+        "Elżbieta Olewińska",
+        "Mateusz Nikodem",
+        "L. Benjamin"
+      ],
+      "venue": "Cephalalgia",
+      "publication_date": "2022",
+      "doi": "10.1177/03331024221123058",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "chronic migraine",
+        "migraine prophylaxis",
+        "real-world effectiveness",
+        "headache days",
+        "HIT-6",
+        "migraine-specific quality of life",
+        "migraine disability",
+        "Migraine and Headache Studies",
+        "Botulinum Toxin and Related Neurological Disorders",
+        "Temporomandibular Joint Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Should chronic migraine be defined by eight or more headache days per month?",
+      "snippet": "Should chronic migraine be defined by eight or more headache days per month?",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/head.14170",
+      "_adapter": "crossref",
+      "authors": [
+        "Ryotaro Ishii"
+      ],
+      "venue": "Headache: The Journal of Head and Face Pain",
+      "publication_date": "2021",
+      "doi": "10.1111/head.14170",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Migraines and Beyond: Advances in the Pathogenesis and Treatment of Chronic Headache Disorders",
+      "snippet": "Migraines and Beyond: Advances in the Pathogenesis and Treatment of Chronic Headache Disorders",
+      "full_text": null,
+      "url": "https://doi.org/10.3390/books978-3-7258-1810-5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.3390/books978-3-7258-1810-5",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "EHMTI-0108. Efficacy of therapy in patients with migraine: comparison in group of &lt; 9 migraines and &gt; 10 migraines per month",
+      "snippet": "EHMTI-0108. Efficacy of therapy in patients with migraine: comparison in group of &lt; 9 migraines and &gt; 10 migraines per month",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/1129-2377-15-s1-g40",
+      "_adapter": "crossref",
+      "authors": [
+        "V Vukovic Cvetkovic",
+        "S Zupanic",
+        "M Bosnar Puretic"
+      ],
+      "venue": "The Journal of Headache and Pain",
+      "publication_date": "2014",
+      "doi": "10.1186/1129-2377-15-s1-g40",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Headache or Migraine, Acute or Chronic?",
+      "snippet": "Headache or Migraine, Acute or Chronic?",
+      "full_text": null,
+      "url": "https://doi.org/10.1002/0470030232.ch1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Understanding Headaches and Migraines",
+      "publication_date": "2004",
+      "doi": "10.1002/0470030232.ch1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Correction to “Effects of acute and preventive therapies for episodic and chronic cluster headache: A scoping review of the literature”",
+      "snippet": "Correction to “Effects of acute and preventive therapies for episodic and chronic cluster headache: A scoping review of the literature”",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/head.14507",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Headache: The Journal of Head and Face Pain",
+      "publication_date": "2023",
+      "doi": "10.1111/head.14507",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nummular Headache",
+      "snippet": "Nummular Headache",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-3-030-36794-7_10",
+      "_adapter": "crossref",
+      "authors": [
+        "Jacob M. Marks",
+        "Ahmed M. Afifi"
+      ],
+      "venue": "Surgical Treatment of Chronic Headaches and Migraines",
+      "publication_date": "2020",
+      "doi": "10.1007/978-3-030-36794-7_10",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tension-Type Headache: Acute and Preventive Therapies",
+      "snippet": "Tension-type headache (TTH) is an incredibly common condition. The clinician should be careful to distinguish TTH from migraine and from causes of secondary headache. The importance of regular sleep, nutrition, hydration, and appropriate management of life stressors cannot be overemphasized. The mainstays of abortive pharmacologic therapy for TTH are the nonsteroidal antiinflammatory drugs. Most of these drugs are thought to have roughly equivalent efficacies based on many older clinical trials and more recent meta-analyses. The side effects of this drug class can be severe and include renal t",
+      "full_text": "Tension-type headache (TTH) is an incredibly common condition. The clinician should be careful to distinguish TTH from migraine and from causes of secondary headache. The importance of regular sleep, nutrition, hydration, and appropriate management of life stressors cannot be overemphasized. The mainstays of abortive pharmacologic therapy for TTH are the nonsteroidal antiinflammatory drugs. Most of these drugs are thought to have roughly equivalent efficacies based on many older clinical trials and more recent meta-analyses. The side effects of this drug class can be severe and include renal toxicity and gastrointestinal bleeding; these drugs may also increase cardiovascular risk. Tricyclic antidepressants are thought to be the most effective preventive therapy for TTH, particularly amitriptyline. Other antidepressant medications as well as muscle relaxants may also be beneficial in some patients. A number of other nonpharmacologic and procedural therapies exist, although the evidence supporting the use of these treatments is variable. However, in many patients, these other modalities can be helpful therapeutic adjuncts. In this review, we also discuss the evidence base for physical therapy, acupuncture, trigger-point injections, massage therapy, and psychological therapy.",
+      "url": "https://doi.org/10.2310/neuro.6816",
+      "_adapter": "crossref",
+      "authors": [
+        "Melissa Rayhill"
+      ],
+      "venue": "DeckerMed Neurology",
+      "publication_date": "2016",
+      "doi": "10.2310/neuro.6816",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Small-Sample Behavior of Novel Phase I Cancer Trial Designs",
+      "snippet": "Novel dose-finding designs, using estimation to assign the best estimated maximum- tolerated-dose (MTD) at each point in the experiment, most commonly via Bayesian techniques, have recently entered large-scale implementation in Phase I cancer clinical trials. We examine the small-sample behavior of these \"Bayesian Phase I\" (BP1) designs, and also of non-Bayesian designs sharing the same main \"long-memory\" traits (hereafter: LMP1s). For all LMP1s examined, the number of cohorts treated at the true MTD (denoted here as n*) was highly variable between numerical runs drawn from the same toxicity-t",
+      "full_text": "Novel dose-finding designs, using estimation to assign the best estimated maximum- tolerated-dose (MTD) at each point in the experiment, most commonly via Bayesian techniques, have recently entered large-scale implementation in Phase I cancer clinical trials. We examine the small-sample behavior of these \"Bayesian Phase I\" (BP1) designs, and also of non-Bayesian designs sharing the same main \"long-memory\" traits (hereafter: LMP1s). For all LMP1s examined, the number of cohorts treated at the true MTD (denoted here as n*) was highly variable between numerical runs drawn from the same toxicity-threshold distribution, especially when compared with \"up-and-down\" (U&D) short-memory designs. Further investigation using the same set of thresholds in permuted order, produced a nearly-identical magnitude of variability in n*. Therefore, this LMP1 behavior is driven by a strong sensitivity to the order in which toxicity thresholds appear in the experiment. We suggest that the sensitivity is related to LMP1's tendency to \"settle\" early on a specific dose level - a tendency caused by the repeated likelihood-based \"winner-takes-all\" dose assignment rule, which grants the early cohorts a disproportionately large influence upon experimental trajectories. Presently, U&D designs offer a simpler and more stable alternative, with roughly equivalent MTD estimation performance. A promising direction for combining the two approaches is briefly discussed (note: the '3+3' protocol is not a U&D design).",
+      "url": "https://arxiv.org/abs/1202.4962v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Assaf P. Oron",
+        "Peter D. Hoff"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-02-22",
+      "doi": "10.1177/1740774512469311",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1202.4962v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A foundation-model approach to pediatric headache classification from rs-fMRI",
+      "snippet": "Headache is the most common neurological disorder in children and substantially affects quality of life. We investigated whether resting-state functional MRI (rs-fMRI) can support pediatric headache classification using machine learning. We encoded rs-fMRI data using NeuroSTORM, a recent foundation model, and fine-tuned it to distinguish healthy controls from children with headache and subsequently classify headache subtypes. We compared NeuroSTORM with a standard neuroscience approach using functional-connectivity (FC) matrices derived from brain activity as predictors. Using 189 rs-fMRI scan",
+      "full_text": "Headache is the most common neurological disorder in children and substantially affects quality of life. We investigated whether resting-state functional MRI (rs-fMRI) can support pediatric headache classification using machine learning. We encoded rs-fMRI data using NeuroSTORM, a recent foundation model, and fine-tuned it to distinguish healthy controls from children with headache and subsequently classify headache subtypes. We compared NeuroSTORM with a standard neuroscience approach using functional-connectivity (FC) matrices derived from brain activity as predictors. Using 189 rs-fMRI scans from 110 individuals collected across two visits (prevalence of any headache: 74%), NeuroSTORM achieved an area under the receiver operating characteristic curve (AUROC) of 0.82 (95% CI, 0.82-0.82) and an area under the precision-recall curve (AUPRC) of 0.93 (95% CI, 0.93-0.94) for discriminating headache from non-headache. In contrast, models trained on FC matrices showed lower performance (AUROC, 0.67 [95% CI, 0.67-0.67]; AUPRC, 0.85 [95% CI, 0.85-0.85]). In multiclass classification of healthy controls, chronic migraine, and non-chronic headaches (e.g., post-viral headache, new daily persistent headache, post-traumatic headache), NeuroSTORM achieved a macro-AUROC of 0.69 (95% CI, 0.68-0.69). Results suggest that the approach can distinguish chronic migraine but has difficulty differentiating other headache subtypes from chronic migraine. Overall, under limited-data conditions, NeuroSTORM appears to capture latent rs-fMRI representations that transfer to headache-related tasks without relying on FC features. These findings provide proof of concept for fMRI-based prediction of pediatric headache and highlight potential future utility for subtype identification and individualized treatment strategies.",
+      "url": "https://arxiv.org/abs/2608.07287v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guilherme S. Imai Aldeia",
+        "Clara Moon",
+        "Julie Shulman",
+        "Navil Sethna",
+        "Allison Smith",
+        "Alyssa Lebel",
+        "William G. La Cava",
+        "Scott Holmes"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.07287v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the Frobenius fields of abelian varieties over number fields",
+      "snippet": "Let $A$ be a non-CM simple abelian variety over a number field $K$. For a place $v$ of $K$ such that $A$ has good reduction at $v$, let $F(A,v)$ denote the Frobenius field generated by the corresponding Frobenius eigenvalues. Assuming $A$ has connected monodromy groups, we show that the set of places $v$ such that $F(A,v)$ is isomorphic to a fixed number field has upper Dirichlet density zero. Assuming the GRH, we give a power saving upper bound for the number of such places.",
+      "full_text": "Let $A$ be a non-CM simple abelian variety over a number field $K$. For a place $v$ of $K$ such that $A$ has good reduction at $v$, let $F(A,v)$ denote the Frobenius field generated by the corresponding Frobenius eigenvalues. Assuming $A$ has connected monodromy groups, we show that the set of places $v$ such that $F(A,v)$ is isomorphic to a fixed number field has upper Dirichlet density zero. Assuming the GRH, we give a power saving upper bound for the number of such places.",
+      "url": "https://arxiv.org/abs/2402.07935v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ashay A. Burungale",
+        "Haruzo Hida",
+        "Shilin Lai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-06",
+      "doi": "10.2140/ant.2026.20.577",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.07935v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Machine learning to optimize precision in the analysis of randomized trials: A journey in pre-specified, yet data-adaptive learning",
+      "snippet": "Covariate adjustment is an approach to improve the precision of trial analyses by adjusting for baseline variables that are prognostic of the primary endpoint. Motivated by the SEARCH Universal HIV Test-and-Treat Trial (2013-2017), we tell our story of developing, evaluating, and implementing a machine learning-based approach for covariate adjustment. We provide the rationale for as well as the practical concerns with such an approach for estimating marginal effects. Using schematics, we illustrate our procedure: targeted machine learning estimation (TMLE) with Adaptive Pre-specification. Brie",
+      "full_text": "Covariate adjustment is an approach to improve the precision of trial analyses by adjusting for baseline variables that are prognostic of the primary endpoint. Motivated by the SEARCH Universal HIV Test-and-Treat Trial (2013-2017), we tell our story of developing, evaluating, and implementing a machine learning-based approach for covariate adjustment. We provide the rationale for as well as the practical concerns with such an approach for estimating marginal effects. Using schematics, we illustrate our procedure: targeted machine learning estimation (TMLE) with Adaptive Pre-specification. Briefly, sample-splitting is used to data-adaptively select the combination of estimators of the outcome regression (i.e., the conditional expectation of the outcome given the trial arm and covariates) and known propensity score (i.e., the conditional probability of being randomized to the intervention given the covariates) that minimizes the cross-validated variance estimate and, thereby, maximizes empirical efficiency. We discuss our approach for evaluating finite sample performance with parametric and plasmode simulations, pre-specifying the Statistical Analysis Plan, and unblinding in real-time on video conference with our colleagues from around the world. We present the results from applying our approach in the primary, pre-specified analysis of 8 recently published trials (2022-2024). We conclude with practical recommendations and an invitation to implement our approach in the primary analysis of your next trial.",
+      "url": "https://arxiv.org/abs/2512.13610v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Laura B. Balzer",
+        "Mark J. van der Laan",
+        "Maya L. Petersen"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.13610v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Long-term real-world effectiveness and safety of fremanezumab in 1140 patients with migraine and at least 6 months of treatment: third interim analysis of the pan-European PEARL study.",
+      "snippet": "Real-world data on the long-term use of fremanezumab for migraine prevention remain limited. This third interim analysis of the PEARL study addresses this gap by investigating the long-term effectiveness, safety, and tolerability of fremanezumab for up to 12 months of treatment. PEARL is a 24-month, prospective, observational, Phase 4 study conducted in 11 European countries. Eligible participants were adults (≥ 18 years) diagnosed with chronic or episodic migraine who received subcutaneous fremanezumab (225 mg monthly or 675 mg quarterly) and completed ≥ 6 months of treatment. The primary end",
+      "full_text": "Real-world data on the long-term use of fremanezumab for migraine prevention remain limited. This third interim analysis of the PEARL study addresses this gap by investigating the long-term effectiveness, safety, and tolerability of fremanezumab for up to 12 months of treatment. PEARL is a 24-month, prospective, observational, Phase 4 study conducted in 11 European countries. Eligible participants were adults (≥ 18 years) diagnosed with chronic or episodic migraine who received subcutaneous fremanezumab (225 mg monthly or 675 mg quarterly) and completed ≥ 6 months of treatment. The primary endpoint was defined as the proportion of participants achieving a ≥ 50% reduction in monthly migraine days (MMD) during the 6-month period following treatment initiation. Secondary endpoints included mean change from baseline to Month 12 in: average MMD, acute migraine medication use, and migraine-related disability scores, as measured by the Migraine Disability Assessment and the 6-item Headache Impact Test. Safety was assessed through the collection of adverse events. At data cut-off (22 September 2022), 968 of 1140 enrolled participants were included in the effectiveness analysis with 58.5% achieving the primary endpoint. Sustained reductions in MMD, acute medication use, and disability scores were observed over 12 months, and no new safety signals were detected. Findings from this third interim analysis of PEARL provide compelling evidence for the long-term effectiveness of fremanezumab in a large, real-world patient population. The results support the continued use of fremanezumab as a preventive strategy for migraine and underscore the value of integrating real-world evidence into migraine management. EUPAS35111. © 2025. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41032235/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ashina, Messoud",
+        "Mitsikostas, Dimos D",
+        "Amin, Faisal Mohammad",
+        "Kokturk, Pinar",
+        "Schankin, Christoph J",
+        "Sahin, Gurdal",
+        "Pozo-Rosich, Patricia",
+        "Dorman, Paul J",
+        "Nežádal, Tomáš",
+        "Poole, Anne Christine",
+        "Martins, Isabel Pavão",
+        "Sumelahti, Marja-Liisa",
+        "Ramirez Campos, Verena",
+        "Ahn, Andrew H",
+        "Akcicek, Hasan",
+        "Tassorelli, Cristina"
+      ],
+      "venue": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+      "publication_date": "2025-Dec",
+      "doi": "10.1007/s10072-025-08484-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "41032235",
+      "publication_types": [
+        "Journal Article",
+        "Observational Study",
+        "Multicenter Study",
+        "Clinical Trial, Phase IV"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Male",
+        "Female",
+        "Adult",
+        "Middle Aged",
+        "Europe",
+        "Treatment Outcome",
+        "Prospective Studies",
+        "Antibodies, Monoclonal",
+        "Young Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Point In Time Homeless Survey Data",
+      "snippet": "The County of Sonoma conducts an annual homeless count for the entire county.  The survey data is derived from a sample of about 600 homeless persons countywide per year. The resulting information is statistically reliable only for the county as a whole, not for individual locations. The exception is the City of Santa Rosa, where the sample taken within the city is large enough to be predictive of the overall homeless population in that city.",
+      "full_text": "The County of Sonoma conducts an annual homeless count for the entire county.  The survey data is derived from a sample of about 600 homeless persons countywide per year. The resulting information is statistically reliable only for the county as a whole, not for individual locations. The exception is the City of Santa Rosa, where the sample taken within the city is large enough to be predictive of the overall homeless population in that city.",
+      "url": "https://data.cdc.gov/d/d5jk-fziy",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2019-07-12",
+      "document_type": "government_publication",
+      "dataset_id": "d5jk-fziy",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04939922 — China Headache and Vertigo Registry Study",
+      "snippet": "RECRUITING. Headache Disorders, Primary, Headache Disorders, Secondary, Migraine. In the Chinese Headache and Vertigo Registration Study, patients aged 4-99 years with headache (primary headache and secondary headache such as migraine and tension type headache), vertigo (vertigo diseases such as vestibular migraine) and chronic pain (fibromyalgia and other diseases) were collected. The biomarkers, imaging features, right-to-left shunt of the heart (lung), genetic characteristic",
+      "full_text": "In the Chinese Headache and Vertigo Registration Study, patients aged 4-99 years with headache (primary headache and secondary headache such as migraine and tension type headache), vertigo (vertigo diseases such as vestibular migraine) and chronic pain (fibromyalgia and other diseases) were collected. The biomarkers, imaging features, right-to-left shunt of the heart (lung), genetic characteristics, treatment, and outcome (in relation to other diseases) of headache-related diseases were studied, and long-term follow-up was planned.",
+      "url": "https://clinicaltrials.gov/study/NCT04939922",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04939922",
+      "trial_status": "RECRUITING",
+      "conditions": [
+        "Headache Disorders, Primary",
+        "Headache Disorders, Secondary",
+        "Migraine",
+        "Tension-Type Headache",
+        "Cluster Headache"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effectiveness of Galcanezumab and Traditional Oral Migraine Preventive Medications: Interim 3-Month Japan Subgroup Findings from the TRIUMPH Study.",
+      "snippet": "<h4>Introduction</h4>Galcanezumab, a humanized calcitonin gene-related peptide monoclonal antibody, is approved in Japan for migraine prevention, but real-world effectiveness data are limited. This analysis describes the 3-month treatment outcomes of galcanezumab and traditional oral migraine preventive medications (TOMPs) in the TReatment of mIgraine: oUtcoMes for Patients in real-world Healthcare systems (TRIUMPH) study's Japan subgroup.<h4>Methods</h4>TRIUMPH, an international, prospective, observational, 24-month cohort study, included adults with migraine who initiated or switched to galc",
+      "full_text": "<h4>Introduction</h4>Galcanezumab, a humanized calcitonin gene-related peptide monoclonal antibody, is approved in Japan for migraine prevention, but real-world effectiveness data are limited. This analysis describes the 3-month treatment outcomes of galcanezumab and traditional oral migraine preventive medications (TOMPs) in the TReatment of mIgraine: oUtcoMes for Patients in real-world Healthcare systems (TRIUMPH) study's Japan subgroup.<h4>Methods</h4>TRIUMPH, an international, prospective, observational, 24-month cohort study, included adults with migraine who initiated or switched to galcanezumab or TOMP. Japan subgroup data were collected from September 2021 to November 2024. Physicians decided on the treatment course in routine clinical practice. The primary outcome was achieving a clinically meaningful response at 3 months, defined as a ≥ 50% reduction in monthly migraine headache days for episodic migraine and ≥ 30% for chronic migraine. Secondary outcomes included changes in migraine headache days and patient-reported outcomes (PROs): Migraine Disability Assessment (MIDAS), Headache Impact Test-6 (HIT-6), Migraine Interictal Burden Scale-4 (MIBS-4), Migraine-Specific Quality of Life Questionnaire (MSQv2.1), and Work Productivity and Activity Impairment (WPAI). Inverse probability of treatment weighting was used to adjust for baseline differences in the primary analysis. No alpha was allocated for comparative formal testing between treatment groups.<h4>Results</h4>Of 846 patients, 469 received galcanezumab and 377 received TOMPs. In the galcanezumab and TOMP groups, the 3-month weighted response rates were 59.4% and 38.3%, and the reduction in mean migraine headache days from baseline was - 6.2 [95% confidence interval (CI): - 6.9, - 5.5] and - 4.2 (95% CI: - 5.0, - 3.4), respectively. Mean change at 3 months from baseline was numerically higher in the galcanezumab group than in the TOMP group for all the PROs.<h4>Conclusions</h4>Patients receiving galcanezumab had numerically greater 3-month response rates and experienced improved PROs after initiating galcanezumab. These real-world findings may help physicians make treatment decisions in clinical settings.<h4>Trial registration</h4>EU PAS Register number-EUPAS33068.",
+      "url": "https://doi.org/10.1007/s12325-026-03588-2",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Takeshima T",
+        "Matsumori Y",
+        "Danno D",
+        "Takizawa T",
+        "Ueda K",
+        "Cai Z",
+        "Hashimoto C",
+        "Katagiri H"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-04-22",
+      "doi": "10.1007/s12325-026-03588-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42018233",
+      "subject_terms": [
+        "Headache",
+        "Chronic Migraine",
+        "Episodic Migraine",
+        "Galcanezumab",
+        "Traditional oral Migraine Preventive Therapies",
+        "Humans",
+        "Treatment Outcome",
+        "Administration, Oral",
+        "Prospective Studies",
+        "Quality of Life",
+        "Adult",
+        "Middle Aged",
+        "Japan",
+        "Female",
+        "Male",
+        "Migraine Disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical and Genetic Factors Associated with Non-Response to Erenumab.",
+      "snippet": "<b>Background</b>: Monoclonal antibodies targeting the calcitonin gene-related peptide (CGRP) pathway, such as erenumab (ERE), are effective migraine-preventive therapies for many patients. Identifying clinical and genetic factors associated with treatment failure is crucial for optimizing patient management. <b>Methods</b>: This multicenter, prospective observational study included patients with episodic or chronic migraine treated with ERE for 12 months. Demographics, migraine history, comorbidities, treatment outcomes, and genetic variants in CGRP receptor-related genes (CALCRL and RAMP1) w",
+      "full_text": "<b>Background</b>: Monoclonal antibodies targeting the calcitonin gene-related peptide (CGRP) pathway, such as erenumab (ERE), are effective migraine-preventive therapies for many patients. Identifying clinical and genetic factors associated with treatment failure is crucial for optimizing patient management. <b>Methods</b>: This multicenter, prospective observational study included patients with episodic or chronic migraine treated with ERE for 12 months. Demographics, migraine history, comorbidities, treatment outcomes, and genetic variants in CGRP receptor-related genes (CALCRL and RAMP1) were evaluated for associations with non-response to ERE, defined as a <50% reduction in monthly migraine days. <b>Results</b>: Of the 140 patients starting ERE, 11 were lost to follow up, 12 stopped ERE due to side effects; 18 patients were non-responders and were compared to 99 responders. Arterial hypertension [adjusted OR (aOR): 7.77, <i>p</i> = 0.007], smoking (aOR: 4.98, <i>p</i> = 0.014), and insomnia requiring medication (aOR: 4.51, <i>p</i> = 0.027) were associated with non-responder status. Genetic analysis revealed a nominal association between the RAMP1 rs6431564 polymorphism and non-responder status (nominal <i>p</i> = 0.025), which did not survive Bonferroni correction. The G allele was linked to a reduced risk (aOR per G allele: 0.28, <i>p</i> = 0.025) and caused the increased expression of RAMP1 in an allele-dose manner. <b>Conclusions</b>: Hypertension, smoking, insomnia requiring medication, and, nominally, the RAMP1 rs6431564 polymorphism were associated with non-responder status to ERE in migraine patients. Further validation of the present results in larger cohorts is needed.",
+      "url": "https://doi.org/10.3390/jcm14248922",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mallucci G",
+        "Terrazzino S",
+        "Giacon M",
+        "Cordella A",
+        "Cargnin S",
+        "Schankin C",
+        "Gobbi C",
+        "Zecca C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-12-17",
+      "doi": "10.3390/jcm14248922",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41464829",
+      "subject_terms": [
+        "Migraine",
+        "Treatment Non-response",
+        "Erenumab",
+        "Anti Cgrp Antibodies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A multidisciplinary multicentric approach to the identification of predictive biomarkers of response to erenumab - the protocol of the phase 4, European, open-label controlled trial of the BIOMIGA project.",
+      "snippet": "<h4>Background</h4>Migraine is a highly prevalent disease and the leading cause of years lived with disability in women. The development of therapies targeting the calcitonin gene-related peptide (CGRP) pathway has provided the first mechanism-based approach for migraine prevention. Although these treatments have demonstrated substantial efficacy, 30-50% of patients do not achieve an adequate clinical response. This variability underscores the need of prospectively identifying responders and non-responders, thereby enabling precise treatment allocation and improving clinical outcomes.<h4>Objec",
+      "full_text": "<h4>Background</h4>Migraine is a highly prevalent disease and the leading cause of years lived with disability in women. The development of therapies targeting the calcitonin gene-related peptide (CGRP) pathway has provided the first mechanism-based approach for migraine prevention. Although these treatments have demonstrated substantial efficacy, 30-50% of patients do not achieve an adequate clinical response. This variability underscores the need of prospectively identifying responders and non-responders, thereby enabling precise treatment allocation and improving clinical outcomes.<h4>Objectives</h4>BIOMIGA is a multicentre phase IV study aimed at identifying biomarkers of response to anti-CGRP therapy in migraine through integrated clinical, molecular, genetic, and neuroimaging profiling, with patients stratified according to treatment response after 3 months treatment cycle with an mAB targeting the CGRP receptor (erenumab).<h4>Methods</h4>Individuals with episodic and chronic migraine eligible for treatment with erenumab are enrolled along with healthy control subjects. Biomarkers are collected longitudinally at baseline and at the end of a 3-month treatment with erenumab. Circulating levels of CGRP and cytokines, genetic polymorphisms, and DNA methylation are assessed. Advanced structural and functional MRI scans are performed simultaneously, and comprehensive psychometric scales are used to map central pain processing and clinical burden. The final multimodal dataset is analysed using machine learning to develop and evaluate integrated models of treatment response.<h4>Expected results</h4>The integration of multimodal data from patients and healthy controls, stratified according to treatment response, will enable the identification of a panel of biomarkers predictive of response to anti-CGRP therapy.<h4>Conclusion</h4>The BIOMIGA trial represents a major step forward in the management of migraine. By combining a comprehensive multimodal profiling with a real-world, multicentre cohort of patients treated with erenumab, the study provides a framework for identifying robust biomarkers of treatment response and lays the foundation for truly individualised migraine prevention strategies.<h4>Clinical trial registration</h4>ClinicalTrials.gov, identifier NCT04503083.",
+      "url": "https://doi.org/10.3389/fneur.2026.1878729",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Martinelli D",
+        "Caronna E",
+        "Basedau H",
+        "Greco R",
+        "Pocora MM",
+        "Schönthaler M",
+        "De Icco R",
+        "Vaghi G",
+        "Sances G",
+        "Ghiotto N",
+        "Guaschino E",
+        "Allena M",
+        "Demartini C",
+        "Francavilla M",
+        "Pichiecchio A",
+        "Mas-de-Les-Valls R",
+        "Pareto D",
+        "Rovira À",
+        "Gallardo VJ",
+        "Asskour L",
+        "Gine-Cipres E",
+        "Alpuente A",
+        "Torres-Ferrús M",
+        "Ballante E",
+        "Castellazzi G",
+        "Mehnert J",
+        "May A",
+        "Pozo-Rosich P",
+        "Tassorelli C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-08-31",
+      "doi": "10.3389/fneur.2026.1878729",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42741009",
+      "subject_terms": [
+        "Biomarkers",
+        "Migraine",
+        "Machine Learning",
+        "Precision Medicine",
+        "Cgrp - Calcitonin Gene-related Peptide",
+        "Humans",
+        "Calcitonin Gene-Related Peptide",
+        "Treatment Outcome",
+        "Adult",
+        "Europe",
+        "Female",
+        "Migraine Disorders",
+        "Multicenter Studies as Topic",
+        "Clinical Trials, Phase IV as Topic",
+        "Antibodies, Monoclonal, Humanized",
+        "Observational Studies as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PRIME-Teen-Treatment Persistence and Outcomes Associated with CGRP Monoclonal Antibodies Compared with Conventional Oral Preventives in Adolescents with High-Burden Migraine: An Exploratory Real-World Analysis from the German Pain e-Registry (GPeR).",
+      "snippet": "<b>Background</b>: Adolescent migraine is highly prevalent and associated with substantial functional and psychosocial burden. Conventional oral preventives are widely used off-label with limited pediatric efficacy and frequent tolerability problems. Real-world data on calcitonin gene-related peptide (CGRP) monoclonal antibodies in adolescents are scarce. <b>Methods</b>: We conducted an exploratory, retrospective cohort analysis of depersonalized routine-care data from adolescents with migraine in the German Pain e-Registry. Patients were eligible if they had at least one 6-month episode with ",
+      "full_text": "<b>Background</b>: Adolescent migraine is highly prevalent and associated with substantial functional and psychosocial burden. Conventional oral preventives are widely used off-label with limited pediatric efficacy and frequent tolerability problems. Real-world data on calcitonin gene-related peptide (CGRP) monoclonal antibodies in adolescents are scarce. <b>Methods</b>: We conducted an exploratory, retrospective cohort analysis of depersonalized routine-care data from adolescents with migraine in the German Pain e-Registry. Patients were eligible if they had at least one 6-month episode with high-evidence conventional oral preventives (HECP) and one 6-month episode with a CGRP monoclonal antibody (CGRP-mAb), each with baseline and follow-up documentation, enabling intra-individual descriptive comparisons. The primary endpoint was a pragmatic composite of 6-month treatment persistence and ≥50% reduction in monthly migraine days (MMD). Secondary outcomes included MMD, MMD with acute medication (MMDAM), migraine-related sick-leave days (MMSLD), disability (MIDAS), and patient-reported psychosocial outcomes. <b>Results</b>: A total of 422 adolescents contributed 1448 HECP and 422 CGRP-mAb episodes. Premature discontinuation occurred in 68.8% (HECP) and 11.9% (CGRP-mAb) of episodes; corresponding 6-month persistence was 30.6% and 88.2%, respectively. Mean MMD decreased from 11.7 to 9.4 during HECP episodes and from 11.6 to 4.4 during CGRP-mAb episodes. A ≥50% MMD reduction occurred in 25.4% (HECP) and 70.9% (CGRP-mAb) of episodes; the composite endpoint was met in 23.7% and 69.9%, respectively. CGRP-mAb episodes were associated with numerically larger improvements across secondary outcomes. <b>Conclusions</b>: In this high-burden adolescent cohort, CGRP-mAb treatment episodes were associated with higher persistence and broader improvements than prior conventional preventive episodes. Given the retrospective, non-randomized, sequential design, these findings are hypothesis-generating and do not constitute evidence of comparative effectiveness. Controlled pediatric trials and long-term safety studies are warranted.",
+      "url": "https://doi.org/10.3390/jcm15051976",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Überall MA"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-03-04",
+      "doi": "10.3390/jcm15051976",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41827393",
+      "subject_terms": [
+        "Migraine",
+        "Effectiveness",
+        "Adolescents",
+        "Pediatric Migraine",
+        "Treatment Persistence",
+        "Migraine Prevention",
+        "Real-world Evidence",
+        "Cgrp Monoclonal Antibodies",
+        "German Pain E-registry"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Abstracts from the 18 th European Headache Congress (EHC) : Rotterdam, The Netherlands. 4-7 December 2024.",
+      "snippet": "Abstracts from the 18 th European Headache Congress (EHC) : Rotterdam, The Netherlands. 4-7 December 2024.",
+      "full_text": null,
+      "url": "https://doi.org/10.1186/s10194-025-02062-8",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-06-23",
+      "doi": "10.1186/s10194-025-02062-8",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40545525",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Real-world experience of galcanezumab in the prevention of migraine in Spain: a systematic literature review.",
+      "snippet": "<h4>Introduction</h4>In the context of migraine preventive therapy, new therapeutic modalities such as monoclonal antibodies targeting the calcitonin gene-related peptide receptor (CGRP) or ligand offer potential advantages over traditional preventive treatments.<h4>Methods</h4>This systematic literature review gathered recent real-world evidence from Spain on the use of galcanezumab, a CGRP-targeting treatment, in migraine patients. The review included observational studies in English or Spanish, published from August 2020 to August 2023, following the Preferred Reporting Items for Systematic",
+      "full_text": "<h4>Introduction</h4>In the context of migraine preventive therapy, new therapeutic modalities such as monoclonal antibodies targeting the calcitonin gene-related peptide receptor (CGRP) or ligand offer potential advantages over traditional preventive treatments.<h4>Methods</h4>This systematic literature review gathered recent real-world evidence from Spain on the use of galcanezumab, a CGRP-targeting treatment, in migraine patients. The review included observational studies in English or Spanish, published from August 2020 to August 2023, following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) and Cochrane guidelines.<h4>Results</h4>A total of 29 publications involving 2,592 Spanish adult patients were identified, reporting relevant information on clinical outcomes (treatment effectiveness and safety), treatment persistence and patterns (switching from other therapies and time to discontinuation and restart), and patient-reported outcomes (including satisfaction with treatment). The most frequently reported variables were related to the clinical effectiveness of galcanezumab, demonstrating a significant reduction in monthly migraine days and monthly headache days. Additionally, adverse impact of headache per HIT-6 (Headache Impact Test-6) and disability per MIDAS (Migraine Disability Assessment) also improve. Studies also showed that up to 12-month persistence to galcanezumab ranged from 76.8 to 59.8%. Serious adverse events were rare. None of the publications included health-related quality of life data, either generic or migraine-specific. One study highlighted that galcanezumab treatment would offer high patient satisfaction for people with migraine.<h4>Conclusion</h4>The real-world evidence on the use of galcanezumab treatment among the Spanish population shows that its effectiveness, persistence, safety, and impact on health burden align with findings from clinical trials and observational studies conducted in other countries. Future studies should incorporate health-related quality of life data to gain a more holistic understanding of this treatment's impact.",
+      "url": "https://doi.org/10.3389/fneur.2024.1502475",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Pozo-Rosich P",
+        "García-Azorín D",
+        "Díaz-Cerezo S",
+        "Fernández-Montoya J",
+        "de Paz HD",
+        "Núñez M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2024-11-21",
+      "doi": "10.3389/fneur.2024.1502475",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "39639987",
+      "subject_terms": [
+        "Monoclonal antibodies",
+        "CGRP",
+        "Migraine",
+        "Prophylaxis",
+        "Systematic review",
+        "Observational Studies",
+        "Calcitonin Gene-related Peptide-targeting Therapies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:13:13+0100"
+  "routes_added_at": "2026-12-07T15:13:13+0100",
+  "topic": {
+    "query": "chronic migraines preventive therapies trials cut number headache days month",
+    "keyword_query": "chronic migraines preventive therapies trials cut number headache days month",
+    "subject": [
+      "chronic",
+      "migraines",
+      "preventive",
+      "therapies",
+      "trials",
+      "headache",
+      "days"
+    ],
+    "facet": [
+      "cut",
+      "number",
+      "month"
+    ],
+    "captured_at": "2026-12-08T06:34:59Z"
+  }
 }

@@ -29,6 +29,11 @@
       "openalex": "Reliability of reconstructing the pronunciation of unattested proto-languages",
       "crossref": "Reliability of reconstructing the pronunciation of unattested proto-languages",
       "arxiv": "Reliability of reconstructing the pronunciation of unattested proto-languages"
+    },
+    "topic": {
+      "openalex": "linguists work languages written pronounced thousands years ago reconstructions",
+      "crossref": "linguists work languages written pronounced thousands years ago reconstructions",
+      "arxiv": "linguists work languages written pronounced thousands years ago reconstructions"
     }
   },
   "routes": {
@@ -65,6 +70,23 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -77,6 +99,11 @@
       "openalex": 614.1,
       "crossref": 8802.3,
       "arxiv": 865.2
+    },
+    "topic": {
+      "openalex": 648.5,
+      "crossref": 2476.8,
+      "arxiv": 817.5
     }
   },
   "gold_route_discipline": "general_science",
@@ -114,6 +141,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -178,6 +210,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -211,6 +248,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 2
         }
@@ -292,6 +334,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1858,7 +1905,619 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Linguistic inheritance, social difference, and the last two thousand years of contact among Lowland Mayan languages",
+      "snippet": "The analysis of language contact phenomena, as with many types of linguistic analysis, starts from the similarity and difference of linguistic systems. This dissertation will examine the consequences of linguistic similarity and the social construction of difference in the ‘Lowland Mayan linguistic area’, a region spanning parts of Guatemala, Southern Mexico, Belize and Honduras, in which related languages, all belonging to the Mayan language family, have been in intensive contact with each other over at least the past two millennia. The linguistic outcomes of this contact are described in det",
+      "full_text": "The analysis of language contact phenomena, as with many types of linguistic analysis, starts from the similarity and difference of linguistic systems. This dissertation will examine the consequences of linguistic similarity and the social construction of difference in the ‘Lowland Mayan linguistic area’, a region spanning parts of Guatemala, Southern Mexico, Belize and Honduras, in which related languages, all belonging to the Mayan language family, have been in intensive contact with each other over at least the past two millennia. The linguistic outcomes of this contact are described in detail in the dissertation. They include contact-induced changes in the phonology, morphology, and syntax of the languages involved of a type and degree that seems to contravene otherwise robust cross-linguistic tendencies. I propose that these cross-linguistically unusual outcomes of language contact in the Maya Lowlands result, in part, from an awareness of the inherited similarities between these languages, and in part from the role that linguistic features, but not languages as whole systems, appear to have played in the formation of community or other identities. This dissertation investigates two complementary questions about language contact phenomena that can be ideally explored through the study of languages with a high level of inherited similarity in contact with one another. The first is how historically specific, dynamic strategies and processes of constructing and asserting group identity and difference, as well as the role that language plays in these, can condition the outcomes of language contact. The second is more language internal: what role does (formal, structural) inherited similarity play in conditioning the outcome of language contact between related languages? These two questions are connected in the following hypothesis: that inherited linguistic similarity can itself be an important resource in the construction of identity and difference in particular social settings, and that the awareness of similarity between languages (mediated, as it is, by these processes of identity construction) facilitates contact-induced changes that are unlikely, or even unavailable without that perception of sameness. This proposal carries with it a call for more research on contact between related languages as related languages, and not as utterly separate systems.",
+      "url": "https://openalex.org/W2764413403",
+      "_adapter": "openalex",
+      "authors": [
+        "Danny Law"
+      ],
+      "venue": "Texas ScholarWorks (Texas Digital Library)",
+      "publication_date": "2011",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "language contact",
+        "social identity",
+        "related languages",
+        "contact-induced change",
+        "phonology",
+        "morphology (linguistics)",
+        "syntax",
+        "Maya lowlands",
+        "Linguistics, Language Diversity, and Identity",
+        "Linguistic and Sociocultural Studies",
+        "Spanish Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A thousand years of translanguaging in the multilingual Maghreb",
+      "snippet": "In this paper we explore the interaction between Maghrebi Darijas and Romance languages from the perspective of both historical and contemporary evidence. As Caubet 2002, following Lahlou 1991 argues, among contemporary educated populations in urban centres across the Maghreb, bilingual/multilingual interaction is the norm not the exception. Historical evidence tells us this was also the case in 11th century al-Andalus, though it is of course impossible down the centuries to reconstruct the actual interaction. We will however argue that certain surviving texts can provide an indication when an",
+      "full_text": "In this paper we explore the interaction between Maghrebi Darijas and Romance languages from the perspective of both historical and contemporary evidence. As Caubet 2002, following Lahlou 1991 argues, among contemporary educated populations in urban centres across the Maghreb, bilingual/multilingual interaction is the norm not the exception. Historical evidence tells us this was also the case in 11th century al-Andalus, though it is of course impossible down the centuries to reconstruct the actual interaction. We will however argue that certain surviving texts can provide an indication when analysed in terms of the constraints on conversational codeswitching such as is provided by Aabi. We start from the position that Maghrebi Darija is a special case of linguistic permeability due to its politico-geographic location on the frontier and given its thousand year history of close contact with Romance. To investigate this phenomenon in both its historical and contemporary manifestations we draw on the current construct of translanguaging, an alternative perspective on multilingual interaction to code switching as expounded in Baynham & Lee (2018) and the notion of convivencia as elaborated by Bossong in his study of linguistic conviviality and coexistence in mediaeval Andalusian poetry (Bossong 2010). We then go on to analyze this in two time slices: examining evidence of the productive convivencia/coexistence of romance and dialectal Arabic i) in the kharjas of 11th century al-Andalus as discussed by Bossong and others and ii) in the modern Maghreb music and performance scene (cf. Caubet 2002; Baynham & Gintsburg 2022). We do this here through analysis of a song by the Algerian singer Talyani and a performance of the Moroccan comedian Hanane el-Fadhili, using in both time slices translanguaging and Bossong’s notion of convivencia in our analysis. We then conclude by arguing as Heath (2020) does that for effective research into such varieties as Maghrebi Arabic, both currently and historically, it is necessary for cross disciplinary work between researchers in Arabic and its Romance contact languages, in order to fully address its sociolinguistics. We understand this as a form of disciplinary translanguaging to be undertaken in order to establish the dynamics of the convivencia/coexistence of Arabic and Romance elements in this type of data.",
+      "url": "https://openalex.org/W7124256346",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarali Gintsburg",
+        "Mike Baynham"
+      ],
+      "venue": "Lingua Posnaniensis",
+      "publication_date": "2026",
+      "doi": "10.14746/linpo.2025.67.1.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "translanguaging",
+        "Maghrebi Arabic",
+        "Romance languages",
+        "code-switching",
+        "al-Andalus",
+        "kharja",
+        "multilingual interaction",
+        "Linguistic and Sociocultural Studies",
+        "Linguistics, Language Diversity, and Identity",
+        "Spanish Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The reconstruction of Proto-Huastecan.",
+      "snippet": "The broad objective of this investigation is a phonological and lexical reconstruction of ProtoHuastecan, the proto-language from which the Huastecan languages, Chicomuceltec and Huaslee, are descended. The thesis outlines the probable sound changes that took place in the language's evolution, from its beginnings in Proto-Mayan to its split into the two daughter languages. The methodology employed to reconstruct Proto-Huastecan is the Comparative Method, the established method of historical linguistic reconstruction. Because Chicomueeltee is extinct, and is recorded only in sources which do no",
+      "full_text": "The broad objective of this investigation is a phonological and lexical reconstruction of ProtoHuastecan, the proto-language from which the Huastecan languages, Chicomuceltec and Huaslee, are descended. The thesis outlines the probable sound changes that took place in the language's evolution, from its beginnings in Proto-Mayan to its split into the two daughter languages. The methodology employed to reconstruct Proto-Huastecan is the Comparative Method, the established method of historical linguistic reconstruction. Because Chicomueeltee is extinct, and is recorded only in sources which do not accurately represent its phonology, this study also encompasses the philological interpretation of the Chicomucehec transcriptions. To place the reconstruction with in the broader context of Huaslecun linguistic prehistory, an overview of scholarship pertaining to Huastecan's placement in Mayan sub-grouping, and of the diversification of Chicomuceltec and Huastec is also presented.",
+      "url": "https://openalex.org/W31726619",
+      "_adapter": "openalex",
+      "authors": [
+        "Elizabeth Norcliffe"
+      ],
+      "venue": "UC Research Repository  (University of Canterbury)",
+      "publication_date": "2003",
+      "doi": "10.26021/4646",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sound change",
+        "historical phonology",
+        "lexical reconstruction",
+        "comparative analysis",
+        "language divergence",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Hmong-Mien Language History",
+      "snippet": "This book presents a new reconstruction of Proto Hmong-Mien, the ancestor language of the modern Hmong-Mien (Miao-Yao) languages of southern China and northern Southeast Asia. It also contains discussion of selected topics in the history of Hmong-Mien: phonological change, tonogenesis and tone development, ancient morphology, numerals and pronouns, language contact, and the ancient Hmong-Mien world.",
+      "full_text": "This book presents a new reconstruction of Proto Hmong-Mien, the ancestor language of the modern Hmong-Mien (Miao-Yao) languages of southern China and northern Southeast Asia. It also contains discussion of selected topics in the history of Hmong-Mien: phonological change, tonogenesis and tone development, ancient morphology, numerals and pronouns, language contact, and the ancient Hmong-Mien world.",
+      "url": "https://openalex.org/W416884716",
+      "_adapter": "openalex",
+      "authors": [
+        "Martha Ratliff"
+      ],
+      "venue": "ANU Open Research (Australian National University)",
+      "publication_date": "2010",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Hmong-Mien languages",
+        "Miao-Yao languages",
+        "language reconstruction",
+        "historical phonology",
+        "tonogenesis",
+        "tone development",
+        "numerals",
+        "pronouns",
+        "language contact",
+        "Linguistics and language evolution",
+        "Historical Linguistics and Language Studies",
+        "Linguistics and Language Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Prophecies of the India Seers Thousands of Years Ago",
+      "snippet": "Prophecies of the India Seers Thousands of Years Ago",
+      "full_text": null,
+      "url": "https://doi.org/10.21275/sr25910125422",
+      "_adapter": "crossref",
+      "authors": [
+        "Robin Ghosh"
+      ],
+      "venue": "International Journal of Science and Research (IJSR)",
+      "publication_date": "2025",
+      "doi": "10.21275/sr25910125422",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Humans Chased Massive Sloths Thousands Of Years Ago",
+      "snippet": "Humans Chased Massive Sloths Thousands Of Years Ago",
+      "full_text": null,
+      "url": "https://doi.org/10.31988/scitrends.16578",
+      "_adapter": "crossref",
+      "authors": [
+        "Kate Broome"
+      ],
+      "venue": "Science Trends",
+      "publication_date": "2018",
+      "doi": "10.31988/scitrends.16578",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "People’s languages and linguists’ grammars",
+      "snippet": "People’s languages and linguists’ grammars",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203342763_chapter_8",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Written Language Bias in Linguistics",
+      "publication_date": "2010",
+      "doi": "10.4324/9780203342763_chapter_8",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "People’s languages and linguists’ grammars",
+      "snippet": "People’s languages and linguists’ grammars",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203342763-16",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "The Written Language Bias in Linguistics",
+      "publication_date": "2004",
+      "doi": "10.4324/9780203342763-16",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The real reason states first emerged thousands of years ago – new research",
+      "snippet": "The real reason states first emerged thousands of years ago – new research",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/ab.rdddarx9c",
+      "_adapter": "crossref",
+      "authors": [
+        "Christopher Opie",
+        "Quentin Atkinson"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/ab.rdddarx9c",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "When the Bullin shrieked: Aboriginal memories of volcanic eruptions thousands of years ago",
+      "snippet": "When the Bullin shrieked: Aboriginal memories of volcanic eruptions thousands of years ago",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.5ppt94k3e",
+      "_adapter": "crossref",
+      "authors": [
+        "Patrick Nunn"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.5ppt94k3e",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cats first finagled their way into human hearts and homes thousands of years ago – here’s how",
+      "snippet": "Cats first finagled their way into human hearts and homes thousands of years ago – here’s how",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aai.q9s7rdhmp",
+      "_adapter": "crossref",
+      "authors": [
+        "Jonathan Losos"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aai.q9s7rdhmp",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "West Antarctica’s ice sheet was smaller thousands of years ago – here’s why this matters today",
+      "snippet": "West Antarctica’s ice sheet was smaller thousands of years ago – here’s why this matters today",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.vw33suvka",
+      "_adapter": "crossref",
+      "authors": [
+        "Dan Lowry",
+        "Holly Han"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.vw33suvka",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A novel datatype architecture support for programming languages",
+      "snippet": "In programmers point of view, Datatypes in programming language level have a simple description but inside hardware, huge machine codes are responsible to describe type features. Datatype architecture design is a novel approach to match programming features along with hardware design. In this paper a novel Data type-Based Code Reducer (TYPELINE) architecture is proposed and implemented according to significant data types (SDT) of programming languages. TYPELINE uses TEUs for processing various SDT operations. This architecture design leads to reducing the number of machine codes, and increases",
+      "full_text": "In programmers point of view, Datatypes in programming language level have a simple description but inside hardware, huge machine codes are responsible to describe type features. Datatype architecture design is a novel approach to match programming features along with hardware design. In this paper a novel Data type-Based Code Reducer (TYPELINE) architecture is proposed and implemented according to significant data types (SDT) of programming languages. TYPELINE uses TEUs for processing various SDT operations. This architecture design leads to reducing the number of machine codes, and increases execution speed, and also improves some parallelism level. This is because this architecture supports some operation for the execution of Abstract Data Types in parallel. Also it ensures to maintain data type features and entire application level specifications using the proposed type conversion unit. This framework includes compiler level identifying execution modes and memory management unit for decreasing object read/write in heap memory by ISA support. This energy-efficient architecture is completely compatible with object oriented programming languages and in combination mode it can process complex C++ data structures with respect to parallel TYPELINE architecture support.",
+      "url": "https://arxiv.org/abs/1402.0087v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mehran Alidoost Nia",
+        "Reza Ebrahimi Atani"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-02-01",
+      "doi": "10.5121/ijpla",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1402.0087v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "safeL4: Rethinking Safe-Language-Based Single Address Space Microkernels",
+      "snippet": "Microkernels provide good features such as high security, safety, and flexibility, but their reliance on hardware-based isolation leads to heavy performance overhead, limiting their widespread adoption. Although constructing single-address-space microkernels based on safe language-based isolation is a promising approach to addressing the performance issue, this approach still faces challenges in maintaining the principle of minimality and enforcing capability-based, fine-grained access control over system resources. We propose safeL4, an approach to constructing microkernels based on safe lang",
+      "full_text": "Microkernels provide good features such as high security, safety, and flexibility, but their reliance on hardware-based isolation leads to heavy performance overhead, limiting their widespread adoption. Although constructing single-address-space microkernels based on safe language-based isolation is a promising approach to addressing the performance issue, this approach still faces challenges in maintaining the principle of minimality and enforcing capability-based, fine-grained access control over system resources. We propose safeL4, an approach to constructing microkernels based on safe languages. It guarantees minimality through low-level abstractions for unsafe operations, and implements a capability system based on the safe language's object capabilities to achieve fine-grained access control over all operations on system resources. We implement a prototype system in Rust, and our evaluation results show that the primitives provided by safeL4 are, on average, 1.9$\\times$ faster than those of seL4.",
+      "url": "https://arxiv.org/abs/2610.35999v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zheyuan Xu",
+        "Xiaobei Zhang",
+        "Zihan Li",
+        "Zekai Nie",
+        "Guangtao Zhu",
+        "Zhuang Lu",
+        "Qianying Zhang",
+        "Shijun Zhao",
+        "Haibo Chen",
+        "Rui Hou"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-26",
+      "doi": "10.1145/3845814.3850085",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.35999v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SAILing CAVs: Speed-Adaptive Infrastructure-Linked Connected and Automated Vehicles",
+      "snippet": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I",
+      "full_text": "This work demonstrates a new capability in roadway control: Speed-adaptive, infrastructure-linked connected and automated vehicles. We develop and deploy a lightly modified vehicle that is able to dynamically adjust the vehicle speed in response to posted variable speed limit messages generated by the infrastructure using LTE connectivity. This work describes the open source hardware and software platform that enables integration between infrastructure-based variable posted speed limits, and existing vehicle platforms for automated control. The vehicle is deployed in heavy morning traffic on I-24 in Nashville, TN. The control vehicle follows the posted variable speed limits, resulting in as much as a 25% reduction in speed variability compared to a human-piloted vehicle in the same traffic stream.",
+      "url": "https://arxiv.org/abs/2310.06931v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Matthew Nice",
+        "Matthew Bunting",
+        "George Gunter",
+        "William Barbour",
+        "Jonathan Sprinkle",
+        "Dan Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-10-10",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2310.06931v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Corporate Disruption in the Science of Machine Learning",
+      "snippet": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies",
+      "full_text": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies, this dissertation problematizes the traditional narratives of the neoliberalization of academic research by allowing the researchers themselves to discuss how their career choices, working environments and interactions with others in the field have been affected by the reinvigorated corporate interest of recent years.",
+      "url": "https://arxiv.org/abs/1612.04108v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sam Work"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-12-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1612.04108v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Anti-Context-Free languages",
+      "snippet": "Context-free languages can be characterized in several ways. This article studies projective linearisations of languages of simple dependency trees, i.e., dependency trees in which a node can govern at most one node with a given syntactic function. We prove that the projective linearisations of local languages of simple dependency trees coincide with the context-free languages. Simple dependency trees suggest alternative dual notions of locality and projectivity, which permits defining a dual language for each context-free language. We call this new class of languages anti-context-free. These ",
+      "full_text": "Context-free languages can be characterized in several ways. This article studies projective linearisations of languages of simple dependency trees, i.e., dependency trees in which a node can govern at most one node with a given syntactic function. We prove that the projective linearisations of local languages of simple dependency trees coincide with the context-free languages. Simple dependency trees suggest alternative dual notions of locality and projectivity, which permits defining a dual language for each context-free language. We call this new class of languages anti-context-free. These languages are related to some linguistic constructions exhibiting the so-called cross-serial dependencies that were historically important for the development of computational linguistics. We propose that this duality could be a relevant linguistic phenomenon.",
+      "url": "https://arxiv.org/abs/2401.07815v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carles Cardó"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-01-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2401.07815v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Regular languages, derivatives and finite automata",
+      "snippet": "This report is mostly written for educational purposes. It is meant as a self contained introduction to regular languages, regular expressions, and regular expression matching by using Brzozowski derivatives. As such it is mostly based on the work by Brzozowski[4] and Owens et al.[12] The language basics material have been inspired by books[2] and web material[16]. Chapter 1 introduces the fundamental concepts of formal languages, as well as the idea of string derivatives. In chapter 2 we define the class of regular languages, and further develops the theory of derivatives for that class. We u",
+      "full_text": "This report is mostly written for educational purposes. It is meant as a self contained introduction to regular languages, regular expressions, and regular expression matching by using Brzozowski derivatives. As such it is mostly based on the work by Brzozowski[4] and Owens et al.[12] The language basics material have been inspired by books[2] and web material[16]. Chapter 1 introduces the fundamental concepts of formal languages, as well as the idea of string derivatives. In chapter 2 we define the class of regular languages, and further develops the theory of derivatives for that class. We use derivatives to prove the Myhill-Nerod theorem, the Pumping lemma, and the closure of regular languages under all Boolean connectives. In chapter 3 we introduce regular expressions and regular expression matching. Chapter 4 connects the theory of regular languages and derivatives with that of finite automata. Chapter 5 looks at the concept of anchors, and how this can be incorporated into a matcher based on derivatives. Chapter 6 discusses submatching using derivatives with an approach inspired by Laurikari and his work on tagged transitions[11]. This is the part we consider as our main contribution to the field. In the last chapter, chapter 7, we summarize by giving a regular expression matching algorithm using the previously discussed techniques. We also discuss related work by others.",
+      "url": "https://arxiv.org/abs/1907.13577v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ola Wingbrant"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2019-07-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1907.13577v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Engineering Tagging Languages for DSLs",
+      "snippet": "To keep a DSL clean, readable and reusable in different contexts, it is useful to define a separate tagging language. A tag model logically adds information to the tagged DSL model while technically keeping the artifacts separated. Using a generic tagging language leads to promiscuous tag models, whereas defining a target DSL-specific tag language has a high initial overhead. This paper presents a systematic approach to define a DSL-specific tag language and a corresponding schema language, combining the advantages of both worlds: (a) the tag language specifically fits to the DSL, (b) the arti",
+      "full_text": "To keep a DSL clean, readable and reusable in different contexts, it is useful to define a separate tagging language. A tag model logically adds information to the tagged DSL model while technically keeping the artifacts separated. Using a generic tagging language leads to promiscuous tag models, whereas defining a target DSL-specific tag language has a high initial overhead. This paper presents a systematic approach to define a DSL-specific tag language and a corresponding schema language, combining the advantages of both worlds: (a) the tag language specifically fits to the DSL, (b) the artifacts are kept separated and enabling reuse with different tag decorations, (c) the tag language follows a defined type schema, and (d) systematic derivation considerably reduces the effort necessary to implement the tag language. An example shows that it can at least partially be realized by a generator and applied for any kind of DSL. Index Terms Software Engineering, Modeling, MDE, GSE",
+      "url": "https://arxiv.org/abs/1606.05112v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Timo Greifenberg",
+        "Markus Look",
+        "Sebastian Roidl",
+        "Bernhard Rumpe"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-06-16",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1606.05112v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Gremlin Graph Traversal Machine and Language",
+      "snippet": "Gremlin is a graph traversal machine and language designed, developed, and distributed by the Apache TinkerPop project. Gremlin, as a graph traversal machine, is composed of three interacting components: a graph $G$, a traversal $Ψ$, and a set of traversers $T$. The traversers move about the graph according to the instructions specified in the traversal, where the result of the computation is the ultimate locations of all halted traversers. A Gremlin machine can be executed over any supporting graph computing system such as an OLTP graph database and/or an OLAP graph processor. Gremlin, as a g",
+      "full_text": "Gremlin is a graph traversal machine and language designed, developed, and distributed by the Apache TinkerPop project. Gremlin, as a graph traversal machine, is composed of three interacting components: a graph $G$, a traversal $Ψ$, and a set of traversers $T$. The traversers move about the graph according to the instructions specified in the traversal, where the result of the computation is the ultimate locations of all halted traversers. A Gremlin machine can be executed over any supporting graph computing system such as an OLTP graph database and/or an OLAP graph processor. Gremlin, as a graph traversal language, is a functional language implemented in the user's native programming language and is used to define the $Ψ$ of a Gremlin machine. This article provides a mathematical description of Gremlin and details its automaton and functional properties. These properties enable Gremlin to naturally support imperative and declarative querying, host language agnosticism, user-defined domain specific languages, an extensible compiler/optimizer, single- and multi-machine execution models, hybrid depth- and breadth-first evaluation, as well as the existence of a Universal Gremlin Machine and its respective entailments.",
+      "url": "https://arxiv.org/abs/1508.03843v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Marko A. Rodriguez"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-16",
+      "doi": "10.1145/2815072.2815073",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1508.03843v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:21:33+0100"
+  "routes_added_at": "2026-12-07T15:21:33+0100",
+  "topic": {
+    "query": "linguists work languages written pronounced thousands years ago reconstructions",
+    "keyword_query": "linguists work languages written pronounced thousands years ago reconstructions",
+    "subject": [
+      "linguists",
+      "work",
+      "languages",
+      "pronounced",
+      "thousands",
+      "reconstructions"
+    ],
+    "facet": [
+      "written",
+      "years",
+      "ago"
+    ],
+    "captured_at": "2026-12-08T06:42:57Z"
+  }
 }

@@ -27,6 +27,11 @@
     "standalone": {
       "openalex": "What is the effect of social media use on adolescent depression",
       "arxiv": "What is the effect of social media use on adolescent depression"
+    },
+    "topic": {
+      "openalex": "social media use adolescent depression",
+      "crossref": "social media use adolescent depression",
+      "arxiv": "social media use adolescent depression"
     }
   },
   "candidates": [
@@ -258,6 +263,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -317,6 +327,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -409,6 +424,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -449,6 +469,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -487,6 +512,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -515,6 +545,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -546,6 +581,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -571,6 +611,11 @@
       "retrieved": [
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 5
         }
@@ -653,6 +698,523 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social media use and depression in adolescents: a scoping review",
+      "snippet": "There have been increases in adolescent depression and suicidal behaviour over the last two decades that coincide with the advent of social media (SM) (platforms that allow communication via digital media), which is widely used among adolescents. This scoping review examined the bi-directional association between the use of SM, specifically social networking sites (SNS), and depression and suicidality among adolescents. The studies reviewed yielded four main themes in SM use through thematic analysis: quantity of SM use, quality of SM use, social aspects associated with SM use, and disclosure ",
+      "full_text": "There have been increases in adolescent depression and suicidal behaviour over the last two decades that coincide with the advent of social media (SM) (platforms that allow communication via digital media), which is widely used among adolescents. This scoping review examined the bi-directional association between the use of SM, specifically social networking sites (SNS), and depression and suicidality among adolescents. The studies reviewed yielded four main themes in SM use through thematic analysis: quantity of SM use, quality of SM use, social aspects associated with SM use, and disclosure of mental health symptoms. Research in this field would benefit from use of longitudinal designs, objective and timely measures of SM use, research on the mechanisms of the association between SM use and depression and suicidality, and research in clinical populations to inform clinical practice.",
+      "url": "https://openalex.org/W3008073110",
+      "_adapter": "openalex",
+      "authors": [
+        "Carol Vidal",
+        "Tenzin C. Lhaksampa",
+        "Leslie Miller",
+        "Rheanna E. Platt"
+      ],
+      "venue": "International Review of Psychiatry",
+      "publication_date": "2020",
+      "doi": "10.1080/09540261.2020.1720623",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media use",
+        "adolescent depression",
+        "suicidality",
+        "social networking sites",
+        "adolescents",
+        "mental health disclosure",
+        "Impact of Technology on Adolescents",
+        "Mental Health via Writing",
+        "Suicide and Self-Harm Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Self-Esteem, Daily Internet Use and Social Media Addiction as Predictors of Depression among Turkish Adolescents",
+      "snippet": "In this study, direct and indirect effects of self-esteem, daily internet use and social media addiction to depression levels of adolescents have been investigated by testing a model. This descriptive study was conducted with 1130 students aged between 12 and 18 who are enrolled at different schools in southern region of Aegean. In order to collect data, \"Children's Depression Inventory\", \"Rosenberg Self-esteem Scale\" and \"Social Media Addiction Scale\" have been used. In order to test the hypotheses Pearson's correlation and structural equation modeling were performed. The findings revealed th",
+      "full_text": "In this study, direct and indirect effects of self-esteem, daily internet use and social media addiction to depression levels of adolescents have been investigated by testing a model. This descriptive study was conducted with 1130 students aged between 12 and 18 who are enrolled at different schools in southern region of Aegean. In order to collect data, \"Children's Depression Inventory\", \"Rosenberg Self-esteem Scale\" and \"Social Media Addiction Scale\" have been used. In order to test the hypotheses Pearson's correlation and structural equation modeling were performed. The findings revealed that self-esteem and social media addiction predict %20 of the daily internet use. Furthermore, while depression was associated with self-esteem and daily internet use directly, social media addiction was affecting depression indirectly. Tested model was able to predict %28 of the depression among adolescents.",
+      "url": "https://openalex.org/W2517733667",
+      "_adapter": "openalex",
+      "authors": [
+        "Kağan Kırcaburun"
+      ],
+      "venue": "Journals & Books Hosting (International Knowledge Sharing Platform)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "self-esteem",
+        "daily internet use",
+        "social media addiction",
+        "adolescent depression",
+        "mediating effect",
+        "Turkish adolescents",
+        "Impact of Technology on Adolescents",
+        "Child and Adolescent Psychosocial and Emotional Development",
+        "Psychosocial Factors Impacting Youth"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relationship Between Depression and the Use of Mobile Technologies and Social Media Among Adolescents: Umbrella Review",
+      "snippet": "BACKGROUND: Despite the relevance of mobile technologies and social media (MTSM) for adolescents, their association with depressive disorders in this population remains unclear. While there are previous reviews that have identified the use of MTSM as a risk factor for developing depression, other reviews have indicated their possible preventive effect. OBJECTIVE: The aim of this review was to synthesize the current evidence on the association between MTSM use and the development or prevention of depressive disorders in adolescents. METHODS: An umbrella review was conducted using information pu",
+      "full_text": "BACKGROUND: Despite the relevance of mobile technologies and social media (MTSM) for adolescents, their association with depressive disorders in this population remains unclear. While there are previous reviews that have identified the use of MTSM as a risk factor for developing depression, other reviews have indicated their possible preventive effect. OBJECTIVE: The aim of this review was to synthesize the current evidence on the association between MTSM use and the development or prevention of depressive disorders in adolescents. METHODS: An umbrella review was conducted using information published up to June 2019 from PubMed/MEDLINE, PsycINFO, Web of Science, and The Cochrane Library. Systematic reviews focusing on the adolescent population (up to 20 years old) and depression and its potential relationship with MTSM use were included. Screening of titles, abstracts, and full texts was performed. After selecting the reviews and given the heterogeneity of the outcome variables and exposures, a narrative synthesis of the results was carried out. RESULTS: The search retrieved 338 documents, from which 7 systematic reviews (3 meta-analyses) were selected for data extraction. There were 11-70 studies and 5582-46,015 participants included in the 7 reviews. All reviews included quantitative research, and 2 reviews also included qualitative studies. A statistically significant association between social media and developing depressive symptoms was reported in 2 reviews, while 5 reviews reported mixed results. CONCLUSIONS: Excessive social comparison and personal involvement when using MTSM could be associated with the development of depressive symptomatology. Nevertheless, MTSM might promote social support and even become a point of assistance for people with depression. Due to the mixed results, prospective research could be valuable for providing stronger evidence.",
+      "url": "https://openalex.org/W3043235062",
+      "_adapter": "openalex",
+      "authors": [
+        "Jorge Arias de la Torre",
+        "Elisa Puigdomènech",
+        "Xavier Gironès García",
+        "José M Valderas",
+        "Francisco José Eiroá‐Orosa",
+        "Tania Fernández‐Villa",
+        "Antonio José Molina",
+        "Vicente Martín",
+        "Antoni Serrano‐Blanco",
+        "Jordi Alonso",
+        "Mireia Espallargues"
+      ],
+      "venue": "Journal of Medical Internet Research",
+      "publication_date": "2020",
+      "doi": "10.2196/16388",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "adolescent depression",
+        "mobile technology",
+        "social media use",
+        "depressive symptoms",
+        "social comparison",
+        "social support",
+        "depression prevention",
+        "Impact of Technology on Adolescents",
+        "Mental Health via Writing",
+        "Child Development and Digital Technology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Depression and Social Media Use in Children and Adolescents",
+      "snippet": "Depression and Social Media Use in Children and Adolescents",
+      "full_text": null,
+      "url": "https://openalex.org/W4401931566",
+      "_adapter": "openalex",
+      "authors": [
+        "Ailyn D. Diaz",
+        "Dale A. Peeples",
+        "Paul E. Weigle"
+      ],
+      "venue": "Pediatric Clinics of North America",
+      "publication_date": "2024",
+      "doi": "10.1016/j.pcl.2024.07.033",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "depression",
+        "social media use",
+        "children",
+        "adolescents",
+        "social media addiction",
+        "youth suicide",
+        "Facebook",
+        "peer connection",
+        "identity exploration",
+        "Impact of Technology on Adolescents",
+        "Child Development and Digital Technology",
+        "Child and Adolescent Psychosocial and Emotional Development"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Social Media use on Depression in Adolescents",
+      "snippet": "Background: Depression is a psychological disorder which impairs your mental health in a negative way and in extreme cases it also causes physical symptoms. There are many cases of depression. Overall prevalence of depression is about 50%1. Aim: To determine relationship among social media use and depression in adolescents. Study Design: cross sectional study Methods: Sample size was calculated with epitool calculator. Sample size will be 323 by using finite population of 1000 with 95% confidence interval and 5% level of significance. All students of a particular semester (convenient sampling)",
+      "full_text": "Background: Depression is a psychological disorder which impairs your mental health in a negative way and in extreme cases it also causes physical symptoms. There are many cases of depression. Overall prevalence of depression is about 50%1. Aim: To determine relationship among social media use and depression in adolescents. Study Design: cross sectional study Methods: Sample size was calculated with epitool calculator. Sample size will be 323 by using finite population of 1000 with 95% confidence interval and 5% level of significance. All students of a particular semester (convenient sampling) was enrolled for this study. The students were asked to fill questionnaire which contains scale PHQ-9 (Patient health questionnaire-9) a valid scale to measure depression2,3. Data was gathered and analyzed by SPSS version 23 for results. Result: 351 people participated in this survey, mean age was 21.58 SD 2.46, male to female ratio was almost equal. Average timing of social media use was(3h15mins) (SD=1.42), 82 people was suffering from mild depression, 166 with moderate depression, 75 people have moderately severe depression and 8 people was found to have severe depression scoring. Finally, no of hours people using social media was tested against depression in the form of chi-square value which was significant. Conclusion: It was observed in this study that people using social media are prone to develop depression because they self-compare themselves to other people; however, this relationship was not linear to inference any exact limit of social media use. Depression Could be due to other causes due to physical and mental effects of computers and mobile phone use. Keywords: Depression, Social media.",
+      "url": "https://openalex.org/W4225155266",
+      "_adapter": "openalex",
+      "authors": [
+        "Raza Hassan",
+        "Mansoor Ahmad",
+        "Mudassir Mahdi",
+        "Muhammad Aaqib Sajjad",
+        "Ali Hassan Sajjad",
+        "Ahmed Hassan Usman"
+      ],
+      "venue": "Pakistan Journal of Medical and Health Sciences",
+      "publication_date": "2022",
+      "doi": "10.53350/pjmhs22164142",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media use",
+        "depression",
+        "adolescents",
+        "PHQ-9",
+        "self-comparison",
+        "screen time",
+        "mental health",
+        "university students",
+        "Impact of Technology on Adolescents",
+        "Mental Health via Writing",
+        "Body Image and Dysmorphia Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Relationship of Social Media Use with Depression and Loneliness in Adolescents: A Descriptive Study",
+      "snippet": "Objective: The purpose of this study is to determine the relationship of social media use with depression and loneliness in adolescents. Material and Methods: The sample of the descriptive study was determined as 599 students by power analysis and the students were selected by simple random method. To collect the data of the study Descriptive Characteristics Form, Social Media Addiction Scale for Adolescents, UCLA Loneliness Scale, and Reynolds Adolescent Depression Scale were used. In the analyses of the data percentage, mean and the linear regression analysis were used. Results: Social media",
+      "full_text": "Objective: The purpose of this study is to determine the relationship of social media use with depression and loneliness in adolescents. Material and Methods: The sample of the descriptive study was determined as 599 students by power analysis and the students were selected by simple random method. To collect the data of the study Descriptive Characteristics Form, Social Media Addiction Scale for Adolescents, UCLA Loneliness Scale, and Reynolds Adolescent Depression Scale were used. In the analyses of the data percentage, mean and the linear regression analysis were used. Results: Social media addiction total score average of adolescents was 6.21±2.50 (moderate), depression total score average 67.60±15.59 (moderate), loneliness total score average 58.65±9.90 (moderate). In the study, it was determined that adolescents' social media addiction has statistical significance in explaining depression and loneliness (p<0.05). Social media addiction explains depression with 8% and loneliness with 3%. Conclusion: It was determined that social media addiction has been found to affect depression and loneliness in adolescents.",
+      "url": "https://openalex.org/W4205303623",
+      "_adapter": "openalex",
+      "authors": [
+        "Sevinç Yaşar Can",
+        "Funda Kavak Budak"
+      ],
+      "venue": "Turkiye Klinikleri Journal of Nursing Sciences",
+      "publication_date": "2021",
+      "doi": "10.5336/nurses.2021-82198",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social media use",
+        "social media addiction",
+        "adolescent depression",
+        "loneliness",
+        "adolescents",
+        "Social Media Addiction Scale",
+        "UCLA Loneliness Scale",
+        "Impact of Technology on Adolescents",
+        "Mental Health via Writing",
+        "Sexuality, Behavior, and Technology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social media use in adolescent girls with depression: The relationship between social media use purposes, lack of social support, and cyber victimization",
+      "snippet": "Objective: Our study examined the relationship between purpose of social media use, perceived social support, and cyberbullying among adolescent girls with or without major depressive disorder (MDD). Patients and Methods: Fifty-two adolescent girls aged 13-18 years with a diagnosis of MDD were recruited. The control group consisted of 51 adolescents who were matched for age and gender. The adolescents completed a sociodemographic form, the Childhood Depression Inventory (CDI), the Social Media Attitude Scale (SMAS), the Cyberbullying Scale (CBS), and the Social Support Appraisal Scale for Chil",
+      "full_text": "Objective: Our study examined the relationship between purpose of social media use, perceived social support, and cyberbullying among adolescent girls with or without major depressive disorder (MDD). Patients and Methods: Fifty-two adolescent girls aged 13-18 years with a diagnosis of MDD were recruited. The control group consisted of 51 adolescents who were matched for age and gender. The adolescents completed a sociodemographic form, the Childhood Depression Inventory (CDI), the Social Media Attitude Scale (SMAS), the Cyberbullying Scale (CBS), and the Social Support Appraisal Scale for Children (SSAS). Results: Social media use was significantly higher among adolescent girls with MDD (P&amp;lt;0.001). They had significantly higher social isolation (P=0.006) and cyberbullying scores (P=0.013). They used more social media for social skills (P&amp;lt;0.001) and their perceptions of social support levels were lower than adolescents without MDD (P&amp;lt;0.001). Cyberbullying was inversely related to perceived social support (P=0.015) and positively related to social media use for social competence (P=0.004) (e.g., satisfying the need for esteem). Conclusion: This study suggests that increases in social competence problems and decreases in perceived social support were associated with being a victim of cyberbullying. In depressed adolescents, cyberbullying can be prevented by interventions aimed at promoting social competence and obtaining sufficient support.",
+      "url": "https://doi.org/10.5472/marumj.1379988",
+      "_adapter": "crossref",
+      "authors": [
+        "Muhsine Göksu",
+        "Ayşe Rodopman Arman",
+        "Ümmügülsüm Gündoğdu",
+        "Funda Gümüştaş"
+      ],
+      "venue": "Marmara Medical Journal",
+      "publication_date": "2024",
+      "doi": "10.5472/marumj.1379988",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Elucidating the Role of Behavior in Social Media Use and Depression",
+      "snippet": "Elucidating the Role of Behavior in Social Media Use and Depression",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.jadohealth.2020.09.017",
+      "_adapter": "crossref",
+      "authors": [
+        "Sarah Shidid",
+        "Ramaswamy Viswanathan"
+      ],
+      "venue": "Journal of Adolescent Health",
+      "publication_date": "2020",
+      "doi": "10.1016/j.jadohealth.2020.09.017",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Media Use and Adolescent Mental Health: Exploring the Relationship Between Social Media Engagement, Anxiety and Depression",
+      "snippet": "Excessive or problematic social media engagement is strongly linked to higher rates of anxiety, depression, and psychological distress in adolescents, though the overall impact depends heavily on the quality of use and personal vulnerabilities. Spending more than two hours a day on social networking sites correlates with increased depressive symptoms, emotional distress, and sleep disruption. However, active one-to-one communication and mutual online friendships can actually alleviate loneliness and stress. Core Risk Mechanisms: Social Comparison: Constantly viewing idealized peer profiles tri",
+      "full_text": "Excessive or problematic social media engagement is strongly linked to higher rates of anxiety, depression, and psychological distress in adolescents, though the overall impact depends heavily on the quality of use and personal vulnerabilities. Spending more than two hours a day on social networking sites correlates with increased depressive symptoms, emotional distress, and sleep disruption. However, active one-to-one communication and mutual online friendships can actually alleviate loneliness and stress. Core Risk Mechanisms: Social Comparison: Constantly viewing idealized peer profiles triggers negative self-evaluation and body dissatisfaction. Feedback-Seeking: Relying on \"likes\" and comments makes adolescent mood overly dependent on digital validation. Fear of Missing Out (FOMO): The compulsion to stay constantly updated drives repetitive checking behaviors and sleep deprivation. Individual and Contextual Factors: Adolescents with pre-existing internalizing conditions (like anxiety or depression) tend to spend more time engaging in harmful social comparisons online. Active parental monitoring and supportive family communication significantly mitigate the adverse psychological risks of heavy social media use.",
+      "url": "https://doi.org/10.37082/ijirmps.v14.i5.233209",
+      "_adapter": "crossref",
+      "authors": [
+        "Sonal G. Bairagi"
+      ],
+      "venue": "International Journal of Innovative Research in Engineering &amp; Multidisciplinary Physical Sciences",
+      "publication_date": "2026",
+      "doi": "10.37082/ijirmps.v14.i5.233209",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "#ConnectedTeens: Social media use and adolescent wellbeing",
+      "snippet": "#ConnectedTeens: Social media use and adolescent wellbeing",
+      "full_text": null,
+      "url": "https://doi.org/10.33540/1272",
+      "_adapter": "crossref",
+      "authors": [
+        "Maartje Boer"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.33540/1272",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Lack of sample diversity in research on adolescent depression and social media use: a scoping review and meta-analysis",
+      "snippet": "<p>Research on whether social media use relates to adolescent depression is rapidly increasing. However, is it adequately representing the diversity of global adolescent populations? We conducted a pre-registered scoping review (research published between 2018-2020; 34 articles) to investigate the proportion of studies recruiting samples from the Global North vs. Global South and assess whether the association between social media and depression varies depending on the population being studied. Sample diversity was lacking between regions: 70% of studies examined Global North populations. The ",
+      "full_text": "<p>Research on whether social media use relates to adolescent depression is rapidly increasing. However, is it adequately representing the diversity of global adolescent populations? We conducted a pre-registered scoping review (research published between 2018-2020; 34 articles) to investigate the proportion of studies recruiting samples from the Global North vs. Global South and assess whether the association between social media and depression varies depending on the population being studied. Sample diversity was lacking between regions: 70% of studies examined Global North populations. The link between social media and depression was positive and significant in the Global North but null and non-significant in the Global South. There was also little evidence of diversity within regions in both sampling choices and reporting of participants’ demographics. Given that most adolescents live in the Global South and sample diversity is crucial for the generalisability of research findings, urgent action is needed to address these oversights.</p>",
+      "url": "https://doi.org/10.31234/osf.io/s7juz",
+      "_adapter": "crossref",
+      "authors": [
+        "Sakshi Ghai",
+        "Luisa Fassi",
+        "Faisal Awadh",
+        "Amy Orben"
+      ],
+      "venue": null,
+      "publication_date": "2021",
+      "doi": "10.31234/osf.io/s7juz",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Social media are many things: Addressing the components and patterns of adolescent social media use\"",
+      "snippet": "Review for \"Social media are many things: Addressing the components and patterns of adolescent social media use\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/nyas.15326/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/nyas.15326/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Social media are many things: Addressing the components and patterns of adolescent social media use\"",
+      "snippet": "Review for \"Social media are many things: Addressing the components and patterns of adolescent social media use\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/nyas.15326/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2024",
+      "doi": "10.1111/nyas.15326/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Increases in adolescent depression following social media use",
+      "snippet": "Increases in social media use during early adolescence were associated with greater depressive symptoms one year later, according to new research published May 21 in JAMA Network Open . Conversely, depressive symptoms were not associated with later social media use, researchers found.",
+      "full_text": "Increases in social media use during early adolescence were associated with greater depressive symptoms one year later, according to new research published May 21 in JAMA Network Open . Conversely, depressive symptoms were not associated with later social media use, researchers found.",
+      "url": "https://doi.org/10.1002/mhw.34482",
+      "_adapter": "crossref",
+      "authors": [
+        "Valerie A. Canady"
+      ],
+      "venue": "Mental Health Weekly",
+      "publication_date": "2025",
+      "doi": "10.1002/mhw.34482",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modeling the adoption and use of social media by nonprofit organizations",
+      "snippet": "This study examines what drives organizational adoption and use of social media through a model built around four key factors - strategy, capacity, governance, and environment. Using Twitter, Facebook, and other data on 100 large US nonprofit organizations, the model is employed to examine the determinants of three key facets of social media utilization: 1) adoption, 2) frequency of use, and 3) dialogue. We find that organizational strategies, capacities, governance features, and external pressures all play a part in these social media adoption and utilization outcomes. Through its integrated,",
+      "full_text": "This study examines what drives organizational adoption and use of social media through a model built around four key factors - strategy, capacity, governance, and environment. Using Twitter, Facebook, and other data on 100 large US nonprofit organizations, the model is employed to examine the determinants of three key facets of social media utilization: 1) adoption, 2) frequency of use, and 3) dialogue. We find that organizational strategies, capacities, governance features, and external pressures all play a part in these social media adoption and utilization outcomes. Through its integrated, multi-disciplinary theoretical perspective, this study thus helps foster understanding of which types of organizations are able and willing to adopt and juggle multiple social media accounts, to use those accounts to communicate more frequently with their external publics, and to build relationships with those publics through the sending of dialogic messages.",
+      "url": "https://arxiv.org/abs/1208.3394v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Seungahn Nah",
+        "Gregory D. Saxton"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-08-16",
+      "doi": "10.1177/1461444812452411",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1208.3394v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Empirical Evaluation of Link Deletion Methods for Limiting Information Diffusion on Social Media",
+      "snippet": "Although beneficial information abounds on social media, the dissemination of harmful information such as so-called ``fake news'' has become a serious issue. Therefore, many researchers have devoted considerable effort to limiting the diffusion of harmful information. A promising approach to limiting diffusion of such information is link deletion methods in social networks. Link deletion methods have been shown to be effective in reducing the size of information diffusion cascades generated by synthetic models on a given social network. In this study, we evaluate the effectiveness of link dele",
+      "full_text": "Although beneficial information abounds on social media, the dissemination of harmful information such as so-called ``fake news'' has become a serious issue. Therefore, many researchers have devoted considerable effort to limiting the diffusion of harmful information. A promising approach to limiting diffusion of such information is link deletion methods in social networks. Link deletion methods have been shown to be effective in reducing the size of information diffusion cascades generated by synthetic models on a given social network. In this study, we evaluate the effectiveness of link deletion methods by using actual logs of retweet cascades, rather than by using synthetic diffusion models. Our results show that even after deleting 10\\%--50\\% of links from a social network, the size of cascades after link deletion is estimated to be only 50\\% the original size under the optimistic estimation, which suggests that the effectiveness of the link deletion strategy for suppressing information diffusion is limited. Moreover, our results also show that there is a considerable number of cascades with many seed users, which renders link deletion methods inefficient.",
+      "url": "https://arxiv.org/abs/2603.21470v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Shiori Furukawa",
+        "Sho Tsugawa"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-23",
+      "doi": "10.1007/s13278-022-00994-6",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.21470v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -772,5 +1334,40 @@
         }
       }
     }
+  },
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 944.9,
+      "crossref": 2269.5,
+      "arxiv": 715.3
+    }
+  },
+  "topic": {
+    "query": "social media use adolescent depression",
+    "keyword_query": "social media use adolescent depression",
+    "subject": [
+      "adolescent",
+      "depression"
+    ],
+    "facet": [
+      "social",
+      "media",
+      "use"
+    ],
+    "captured_at": "2026-12-08T06:44:31Z"
   }
 }

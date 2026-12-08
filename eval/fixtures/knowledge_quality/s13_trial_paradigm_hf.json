@@ -38,10 +38,36 @@
       "crossref": "What did the PARADIGM-HF trial find for sacubitril-valsartan",
       "arxiv": "PARADIGM-HF",
       "openalex": "What did the PARADIGM-HF trial find for sacubitril-valsartan"
+    },
+    "topic": {
+      "pubmed": "PARADIGM-HF",
+      "cdc": "PARADIGM-HF trial sacubitril-valsartan",
+      "clinicaltrials_gov": "PARADIGM-HF trial sacubitril-valsartan",
+      "openfda": "PARADIGM-HF trial sacubitril-valsartan",
+      "openalex": "PARADIGM-HF trial sacubitril-valsartan",
+      "europe_pmc": "PARADIGM-HF trial sacubitril-valsartan",
+      "crossref": "PARADIGM-HF trial sacubitril-valsartan",
+      "arxiv": "PARADIGM-HF"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -93,6 +119,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -141,6 +172,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -188,6 +224,11 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -312,6 +353,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -339,6 +386,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -361,6 +414,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -390,6 +449,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -424,6 +489,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -452,6 +523,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -606,6 +683,1207 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of sacubitril/valsartan on patient-reported intimate relationships: post-hoc analyses from the PARADIGM-HF and PARAGON-HF trials.",
+      "snippet": "Problems with sexual health are common and clinically relevant in patients with heart failure (HF). We aimed to examine whether sacubitril/valsartan improves patient-reported intimate relationships across HF spectrum. We performed a post-hoc analysis of PARADIGM-HF (left ventricular ejection fraction [LVEF] ≤40%) and PARAGON-HF (LVEF ≥45%) randomized trials comparing sacubitril/valsartan with enalapril or valsartan. Intimate relationships were assessed using the corresponding item of the 23-item Kansas City Cardiomyopathy Questionnaire (KCCQ) at baseline and 8 months (scaled 0 [worst] to 100 [",
+      "full_text": "Problems with sexual health are common and clinically relevant in patients with heart failure (HF). We aimed to examine whether sacubitril/valsartan improves patient-reported intimate relationships across HF spectrum. We performed a post-hoc analysis of PARADIGM-HF (left ventricular ejection fraction [LVEF] ≤40%) and PARAGON-HF (LVEF ≥45%) randomized trials comparing sacubitril/valsartan with enalapril or valsartan. Intimate relationships were assessed using the corresponding item of the 23-item Kansas City Cardiomyopathy Questionnaire (KCCQ) at baseline and 8 months (scaled 0 [worst] to 100 [best]). Changes were analysed using multivariable linear regression adjusted for baseline score. Effect modification by continuous LVEF was examined. The KCCQ assessments at baseline and 8 months were available for 6881 patients in PARADIGM-HF (mean age: 64 ± 11 years; 21% women; LVEF: 30 ± 6%) and 4375 in PARAGON-HF (mean age: 73 ± 9 years; 51% women; LVEF: 58 ± 8%). Among patients with available baseline responses to the intimate relationship item, 30% and 49% in PARADIGM-HF and PARAGON-HF, respectively, selected 'does not apply' (treated as missing for scoring). Among respondents, the mean baseline scores were 63.1 ± 35.4 and 69.7 ± 34.3. At 8 months, sacubitril/valsartan was associated with greater improvement in intimate relationships versus comparators [+2.7 (95% confidence interval 1.0-4.5) in PARADIGM-HF and +2.7 (0.2-5.3) in PARAGON-HF]. Among the 23 KCCQ components, intimate relationships showed the numerically largest estimated treatment benefit in both trials. Treatment effects were consistent across LVEF in both trials (P for interaction = .33 in PARADIGM-HF and .10 in PARAGON-HF). Sacubitril/valsartan was associated with improved patient-reported intimate relationships in HF, with consistent effects across the LVEF spectrum. ClinicalTrials.gov Identifier: NCT01035255 (PARADIGM-HF) and NCT01920711 (PARAGON-HF). © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology. All rights reserved. For commercial re-use, please contact reprints@oup.com for reprints and translation rights for reprints. All other permissions can be obtained through our RightsLink service via the Permissions link on the article page on our site—for further information please contact journals.permissions@oup.com.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43116461/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Hamatani, Yasuhiro",
+        "Claggett, Brian L",
+        "Lam, Carolyn S P",
+        "Chandra, Alvin",
+        "Lewis, Eldrin F",
+        "Pfeffer, Marc A",
+        "Rouleau, Jean L",
+        "Zile, Michael R",
+        "Swedberg, Karl",
+        "Lefkowitz, Martin P",
+        "Desai, Akshay S",
+        "Jhund, Pardeep S",
+        "Packer, Milton",
+        "McMurray, John J V",
+        "Vaduganathan, Muthiah",
+        "Solomon, Scott D"
+      ],
+      "venue": "European journal of heart failure",
+      "publication_date": "2026-Dec",
+      "doi": "10.1093/ejhf/xuag310",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43116461",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and safety of sacubitril/valsartan in patients eligible for cardiac resynchronization therapy: insights from the PARADIGM-HF trial.",
+      "snippet": "Guidelines recommend optimizing pharmacological therapy before cardiac resynchronization therapy (CRT) implantation in patients with heart failure (HF) with reduced ejection fraction (HFrEF). However, data are limited regarding clinical response to medical therapy and the evolution of CRT eligibility over time. We evaluated the efficacy and safety of sacubitril/valsartan compared with enalapril according to CRT eligibility in PARADIGM-HF. PARADIGM-HF compared sacubitril/valsartan with enalapril in HFrEF. Patients were stratified by baseline CRT eligibility [ejection fraction (EF) ≤ 35%, New Yo",
+      "full_text": "Guidelines recommend optimizing pharmacological therapy before cardiac resynchronization therapy (CRT) implantation in patients with heart failure (HF) with reduced ejection fraction (HFrEF). However, data are limited regarding clinical response to medical therapy and the evolution of CRT eligibility over time. We evaluated the efficacy and safety of sacubitril/valsartan compared with enalapril according to CRT eligibility in PARADIGM-HF. PARADIGM-HF compared sacubitril/valsartan with enalapril in HFrEF. Patients were stratified by baseline CRT eligibility [ejection fraction (EF) ≤ 35%, New York Heart Association (NYHA) class ≥ II, and left bundle branch block (LBBB) with QRS ≥ 120 ms or non-LBBB with QRS ≥ 150 ms), excluding those with prior devices or EF >35%. Treatment effects on the primary composite outcome of cardiovascular death or HF hospitalization, its components, and all-cause mortality were estimated using Cox proportional hazards models. Transitions in CRT eligibility at 1 year follow-up were assessed using baseline EF with time-updated electrocardiography and NYHA class. Overall, 5639 patients were classified as CRT-eligible (n = 1219) or CRT-non-eligible (n = 4420). CRT-eligible patients were older, more often female, had lower EF and higher N-terminal pro-B-type natriuretic peptide and were at higher risk for the primary outcome. Sacubitril/valsartan consistently reduced the primary outcome (Pinteraction .702) and all-cause mortality (Pinteraction = .854) and improved Kansas City Cardiomyopathy Questionnaire Clinical Summary Score irrespective of CRT eligibility. CRT eligibility was dynamic over 1 year follow-up with 6.4% (240/3735) becoming newly eligible and 26.8% (266/992) becoming non-eligible, with no differences between treatment arms. Sacubitril/valsartan reduced clinical risk and improved health status in CRT candidates. CRT eligibility was dynamic during follow-up. © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology. All rights reserved. For commercial re-use, please contact reprints@oup.com for reprints and translation rights for reprints. All other permissions can be obtained through our RightsLink service via the Permissions link on the article page on our site—for further information please contact journals.permissions@oup.com.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43111311/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ruppert, Mihály",
+        "Claggett, Brian L",
+        "Bryan Lo, Kevin",
+        "Merkely, Béla",
+        "Rouleau, Jean L",
+        "Zile, Michael R",
+        "Swedberg, Karl",
+        "Desai, Akshay S",
+        "Lefkowitz, Martin P",
+        "Packer, Milton",
+        "McMurray, John J V",
+        "Solomon, Scott D",
+        "Vaduganathan, Muthiah"
+      ],
+      "venue": "European journal of heart failure",
+      "publication_date": "2026-Nov",
+      "doi": "10.1093/ejhf/xuag321",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43111311",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "PARADIGM-HF eligibility in historical German HFrEF populations: clinical characteristics and 1-year outcomes.",
+      "snippet": "In the PARADIGM-HF trial, sacubitril/valsartan improved outcomes in patients with heart failure with reduced ejection fraction (HFrEF). Because patients enrolled in randomized trials often differ from those in routine care, we assessed the proportion and characteristics of patients fulfilling PARADIGM-HF eligibility criteria in historical German HFrEF datasets and used the PARADIGM-HF enalapril arm as descriptive clinical context. We analyzed 7605 HFrEF patients enrolled between 1994 and 2013 in three German datasets (EVITA-HF, HeLuMa, INH). Full eligibility, including natriuretic peptide (NP)",
+      "full_text": "In the PARADIGM-HF trial, sacubitril/valsartan improved outcomes in patients with heart failure with reduced ejection fraction (HFrEF). Because patients enrolled in randomized trials often differ from those in routine care, we assessed the proportion and characteristics of patients fulfilling PARADIGM-HF eligibility criteria in historical German HFrEF datasets and used the PARADIGM-HF enalapril arm as descriptive clinical context. We analyzed 7605 HFrEF patients enrolled between 1994 and 2013 in three German datasets (EVITA-HF, HeLuMa, INH). Full eligibility, including natriuretic peptide (NP) criteria, was assessable in 4442 patients and confirmed in 1828 (41.2%). Mean age was 63.8 ± 13.3 years, 23.1% were female, and ischemic heart disease was the predominant etiology (51.7%). Compared with non-PARADIGM patients, PARADIGM-like patients were older, had lower LVEF, higher NP concentrations, and more comorbidities. In an exploratory pooled Cox analysis, the unadjusted HR of the PARADIGM-like patients for one-year all-cause mortality was 1.17 (95% CI 0.97-1.40) and was attenuated to 1.08 (95% CI 0.90-1.30) after adjustment for age, sex, NYHA functional class III/IV, LVEF, and renal function. Descriptive contextualization against the PARADIGM-HF enalapril arm showed overlap in clinical characteristics but also differences in disease severity, biomarker concentrations, and ascertainment conditions. In these historical German HFrEF datasets, full PARADIGM-HF eligibility including NP criteria was confirmed in 41.2% of patients with completely assessable eligibility information, indicating that PARADIGM-HF included a high rate of patients seen in routine care. PARADIGM-like compared to non-PARADIGM-like patients exhibited a more advanced clinical profile. Copyright © 2026 The Authors. Published by Elsevier B.V. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42641814/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Hobbach, Anastasia Janina",
+        "Hochadel, Matthias",
+        "Angermann, Christiane",
+        "Störk, Stefan",
+        "Senges, Jochen",
+        "Zeymer, Uwe"
+      ],
+      "venue": "International journal of cardiology",
+      "publication_date": "2026-Nov",
+      "doi": "10.1016/j.ijcard.2026.134749",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42641814",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Female",
+        "Heart Failure",
+        "Germany",
+        "Middle Aged",
+        "Male",
+        "Valsartan",
+        "Aged",
+        "Drug Combinations",
+        "Biphenyl Compounds",
+        "Treatment Outcome",
+        "Stroke Volume",
+        "Aminobutyrates",
+        "Tetrazoles",
+        "Angiotensin Receptor Antagonists",
+        "Follow-Up Studies",
+        "Time Factors",
+        "Population Surveillance"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Unintended Financial Barriers: When \"Generic\" Does Not Mean Affordable.",
+      "snippet": "Sacubitril/valsartan is a foundational component of guideline-directed medical therapy (GDMT) for heart failure with reduced ejection fraction (HFrEF), demonstrating reductions in cardiovascular mortality and hospitalization in PARADIGM-HF. The introduction of generic sacubitril/valsartan was expected to improve affordability and expand access. However, real-world experience suggests that financial and administrative barriers persist despite generic availability. High deductibles under Medicare Part D, variable formulary placement, loss of manufacturer copay assistance, prior authorization req",
+      "full_text": "Sacubitril/valsartan is a foundational component of guideline-directed medical therapy (GDMT) for heart failure with reduced ejection fraction (HFrEF), demonstrating reductions in cardiovascular mortality and hospitalization in PARADIGM-HF. The introduction of generic sacubitril/valsartan was expected to improve affordability and expand access. However, real-world experience suggests that financial and administrative barriers persist despite generic availability. High deductibles under Medicare Part D, variable formulary placement, loss of manufacturer copay assistance, prior authorization requirements, and digital enrollment barriers continue to disrupt therapy continuity. These obstacles disproportionately affect elderly and socioeconomically vulnerable patients and contribute to cost-related nonadherence, treatment interruption and 'financial toxicity': the negative effects of the economic burden of medical care on patients. From a frontline clinical perspective, financial toxicity functions as a modifiable risk factor in HFrEF management. Aligning benefit design with evidence-based care is necessary to ensure that generic availability translates into sustained access and clinical benefit. Copyright © 2026. Published by Elsevier Inc.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42448390/",
+      "_adapter": "pubmed",
+      "authors": [
+        "DiStefano, Jill",
+        "Pierson, Natalie W"
+      ],
+      "venue": "Journal of cardiac failure",
+      "publication_date": "2026-Jul",
+      "doi": "10.1016/j.cardfail.2026.06.009",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42448390",
+      "publication_types": [
+        "Editorial"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Aminobutyrates",
+        "Angiotensin Receptor Antagonists",
+        "Biphenyl Compounds",
+        "Drug Combinations",
+        "Drugs, Generic",
+        "Health Services Accessibility",
+        "Heart Failure",
+        "Medicare Part D",
+        "Tetrazoles",
+        "United States",
+        "Valsartan"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02226120 — Safety and Tolerability During Open-label Treatment With LCZ696 in Patients With CHF and Reduced Ejection Fraction",
+      "snippet": "COMPLETED. Chronic Heart Failure With Reduced Ejection Fraction. The purpose of this study was to collect safety and tolerability data on LCZ696 in eligible PARADIGM-HF patients who received open-label investigational drug. The parent PARADIGM-HF (NCT01035255) trial was terminated early due to compelling efficacy of LCZ696 in patients with heart failure with reduced ejection fraction (HFrEF) after the final pre-specified interim analysis in March 2014.",
+      "full_text": "The purpose of this study was to collect safety and tolerability data on LCZ696 in eligible PARADIGM-HF patients who received open-label investigational drug. The parent PARADIGM-HF (NCT01035255) trial was terminated early due to compelling efficacy of LCZ696 in patients with heart failure with reduced ejection fraction (HFrEF) after the final pre-specified interim analysis in March 2014.",
+      "url": "https://clinicaltrials.gov/study/NCT02226120",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02226120",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Chronic Heart Failure With Reduced Ejection Fraction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04736433 — Replication of the PARADIGM-HF Heart Failure Trial in Healthcare Claims Data.",
+      "snippet": "COMPLETED. Heart Failure. Investigators are building an empirical evidence base for real world data through large-scale replication of randomized controlled trials. The investigators' goal is to understand for what types of clinical questions real world data analyses can be conducted with confidence and how to implement such studies.",
+      "full_text": "Investigators are building an empirical evidence base for real world data through large-scale replication of randomized controlled trials. The investigators' goal is to understand for what types of clinical questions real world data analyses can be conducted with confidence and how to implement such studies.",
+      "url": "https://clinicaltrials.gov/study/NCT04736433",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04736433",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT02916160 — Sacubitril-valsartan and Heart Failure Patients : the ENTRESTO-SAS Study",
+      "snippet": "COMPLETED. Chronic Heart Failure, Sleep Apnea Syndrome. Chronic Heart Failure (CHF) is a frequent pathology burdened with mortality and significant morbidity. Sleep apnea syndrome (SAS) is frequently associated with CHF in 20% to 75% of cases. Treatment of SAS is however inconsistently associated with a decline in the morbidity and mortality. To date, the CHF medical treatments have been reported to be inconsistently efficient in the treatment of SAS.\n",
+      "full_text": "Chronic Heart Failure (CHF) is a frequent pathology burdened with mortality and significant morbidity. Sleep apnea syndrome (SAS) is frequently associated with CHF in 20% to 75% of cases. Treatment of SAS is however inconsistently associated with a decline in the morbidity and mortality. To date, the CHF medical treatments have been reported to be inconsistently efficient in the treatment of SAS.\n\nSACUBITRIL-VALSARTAN (ENTRESTO®) is a new treatment of CHF recently indicated class I, level B in the recent European Society of Cardiology (ESC) guidelines 2016 on CHF. PARADIGM-HF trial demonstrated that morbidity and mortality can be improved with SACUBITRIL-VALSARTAN. In comparison to enalapril, it reduced the occurrence of cardiovascular death or hospitalisation for CHF by 20% with a 16% reduction in all-cause mortality.\n\nThe purpose of the research is the evaluation of SACUBITRIL-VALSARTAN combination in CHF patients presenting sleep apnea syndrome. A three months real life observational trial is performed. A measure of the Apnea Hypopnea Index is realised before and after 3 months of SACUBITRIL-VALSARTAN treatment. A concomitant evaluation of cardiological and quality of life parameters is realized.",
+      "url": "https://clinicaltrials.gov/study/NCT02916160",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT02916160",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Chronic Heart Failure",
+        "Sleep Apnea Syndrome"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03893435 — The Role of Sacubitril/Valsartan in Post-acute Myocardial Infarction",
+      "snippet": "COMPLETED. Acute Myocardial Infarction. Sacubitril/Valsartan (SAC/VAL) is a new treatment of congestive heart failure (CHF) recently indicated as class I, level of evidence B in the recent European Society of Cardiology (ESC) guidelines 2016 of CHF. PARADIGM-HF trial demonstrated a significant improvement of morbidity and mortality with SAC/VAL in comparison to enalapril. So far, no data available about the effect of usage of SAC/VAL po",
+      "full_text": "Sacubitril/Valsartan (SAC/VAL) is a new treatment of congestive heart failure (CHF) recently indicated as class I, level of evidence B in the recent European Society of Cardiology (ESC) guidelines 2016 of CHF. PARADIGM-HF trial demonstrated a significant improvement of morbidity and mortality with SAC/VAL in comparison to enalapril. So far, no data available about the effect of usage of SAC/VAL post-acute myocardial infarction (AMI) except in animal experimental models.\n\nThe purpose of the research is evaluation of the effects of SAC/VAL in post-AMI in comparison to the traditional Angiotensin Converting Enzyme inhibitors (ACEs inhibitors) or Angiotensin II Receptor Blockers (ARBs) in a real-life clinical trial in treatment of post-AMI patients with reduced left ventricular (LV) systolic function.",
+      "url": "https://clinicaltrials.gov/study/NCT03893435",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03893435",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Acute Myocardial Infarction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04113109 — Mechanisms Underlying Hypotensive Response to ARB/NEP Inhibition - Aim 2",
+      "snippet": "COMPLETED. Heart Failure. LCZ696, a molecular complex of the angiotensin receptor blocker (ARB) valsartan with an inhibitor of neprilysin (NEP, neutral endopeptidase-24.11) sacubitril improved mortality compared to enalapril in patients with heart failure (HF), reduced ejection fraction (EF), and increased brain natriuretic peptide (BNP) or N-terminal pro-BNP (NT-proBNP) in the PARADIGM-HF trial.1 The PIONEER-HF study demo",
+      "full_text": "LCZ696, a molecular complex of the angiotensin receptor blocker (ARB) valsartan with an inhibitor of neprilysin (NEP, neutral endopeptidase-24.11) sacubitril improved mortality compared to enalapril in patients with heart failure (HF), reduced ejection fraction (EF), and increased brain natriuretic peptide (BNP) or N-terminal pro-BNP (NT-proBNP) in the PARADIGM-HF trial.1 The PIONEER-HF study demonstrated the efficacy of LCZ696 in preventing rehospitalization in patients with acutely decompensated HF.2\n\nLCZ696 has been underutilized in heart failure, in part due to concerns about hypotension. NEP degrades several vasodilator peptides including bradykinin, substance P and brain-type natriuretic peptide. Decreased degradation of endogenous bradykinin could contribute to hypotension at initiation of LCZ696 through vasodilation or through increased natriuresis and diuresis. Inhibition of the bradykinin B2 receptor using icatibant would be expected to prevent this effect.\n\nObjectives\n\nThe main objectives of this mechanistic randomized, double-blind, crossover-design study are:\n\n* The primary objective is to test the hypothesis that endogenous bradykinin contributes to effects of ARB/NEP inhibition on blood pressure, natriuresis, and diuresis at initiation.\n* The secondary objective is to test the hypothesis endogenous bradykinin contributes to effects of ARB/NEP inhibition on blood pressure, natriuresis, and diuresis after up-titration.\n\nEighty (80) subjects with stable heart failure who meet all inclusion/exclusion criteria will be enrolled. Subjects who qualify will collect their urine for 24 hours before each study day for measurement of volume, sodium and potassium. At the start of the study, they will stop their regular angiotensin-converting enzyme (ACE) inhibitor or ARB. After a 48-hour washout, they will undergo a study day in which they are given a single dose of 50 mg LCZ696. They will also receive either the bradykinin B2 receptor antagonist icatibant or placebo vehicle in random order (double-blind). After a 96-hour washout, they will repeat the study day and receive a single dose of 50 mg LCZ696 and the opposite study drug (icatibant or placebo). After completion of the two acute study days, subjects will take LCZ696 50 mg bid for two weeks, followed by LCZ696 100 mg bid for three weeks, and then LCZ696 200 mg bid, following the conservative up-titration protocol from the TITRATION study.3 Criteria for continuing up-titration appear in the full study protocol. On the 7th and 10th day of the 200 mg bid or highest tolerated dose, subjects will again undergo two more study days three days apart in which they are randomized to receive either icatibant or vehicle.",
+      "url": "https://clinicaltrials.gov/study/NCT04113109",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04113109",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT04853758 — Angiotensin Receptor-Neprilysin Inhibition in Chagas Cardiomyopathy With Reduced Ejection Fraction: ANSWER-HF.",
+      "snippet": "UNKNOWN. Chagas Cardiomyopathy. Chagas disease is considered by the World Health Organization (WHO) as one of the most neglected tropical diseases in the world, having relevance in many Latin America countries. In addition, it already affects North America, Europe, Asia and Oceania. Some studies suggest that chagasic heart failure has a worse prognosis, with up to 50% shorter survival than other etiologies. The PARADIGM-HF (Pros",
+      "full_text": "Chagas disease is considered by the World Health Organization (WHO) as one of the most neglected tropical diseases in the world, having relevance in many Latin America countries. In addition, it already affects North America, Europe, Asia and Oceania. Some studies suggest that chagasic heart failure has a worse prognosis, with up to 50% shorter survival than other etiologies. The PARADIGM-HF (Prospective Comparison of Angiotensin Receptor Blocker-Neprilysin Inhibitor With Angiotensin-Converting Enzyme Inhibitor to Determine Impact on Global Mortality and Morbidity in Heart Failure) study showed 20% reduction in mortality comparing sacubitril/valsartan with the standard treatment with ACE (angiotensin converting enzyme) inhibitors. In the scenario of chagasic cardiomyopathy, a post hoc analysis of PARADGIM-HF was reported on 113 patients. Reduced risk of cardiovascular death or hospitalization for HF was noted in the group treated with sacubitril/valsartan. Attention was drawn the study's limitations that included the small number of patients and reduced statistical power. Therefore, the benefit of this new class remains uncertain in heart failure due to Chagas cardiomyopathy. The ANSWER-HF Trial will be a clinical, randomized, single-center, prospective, double-blind, controlled study. It will include 200 consecutive participants with Chagas cardiomyopathy and left ventricular ejection fraction less than 40% randomized independently. The objective of this study is to evaluate the benefit of sacubitril/valsartan compared with enalapril in patients with heart failure due to Chagas cardiomyopathy, with reduced ejection fraction. The primary endpoint of the study is the change of left ventricular ejection fraction determined by transthoracic echocardiography. Secondary endpoints include: assessment of ventricular arrhythmias; evaluation of functional class; assessment of functional capacity; assessment of ventricular remodeling; and evaluation of biomarkers. The patients will be followed for 6 months after treatment start. All patients will be undergone to Doppler Echocardiography, 24-hour Holter, 6-minute walk test, Biochemical and hematological exams and Biomarkers at the baseline and after 6 months.",
+      "url": "https://clinicaltrials.gov/study/NCT04853758",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT04853758",
+      "trial_status": "UNKNOWN",
+      "conditions": [
+        "Chagas Cardiomyopathy"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy of Sacubitril/Valsartan Relative to a Prior Decompensation: The PARADIGM-HF Trial",
+      "snippet": "OBJECTIVES: This study assessed whether the benefit of sacubtril/valsartan therapy varied with clinical stability. BACKGROUND: Despite the benefit of sacubitril/valsartan therapy shown in the PARADIGM-HF (Prospective Comparison of ARNI with ACEI to Determine Impact on Global Mortality and Morbidity in Heart Failure) trial, it has been suggested that switching from an angiotensin-converting enzyme inhibitor or an angiotensin receptor blocker should be delayed until occurrence of clinical decompensation. METHODS: Outcomes were compared among patients who had prior hospitalization within 3 months",
+      "full_text": "OBJECTIVES: This study assessed whether the benefit of sacubtril/valsartan therapy varied with clinical stability. BACKGROUND: Despite the benefit of sacubitril/valsartan therapy shown in the PARADIGM-HF (Prospective Comparison of ARNI with ACEI to Determine Impact on Global Mortality and Morbidity in Heart Failure) trial, it has been suggested that switching from an angiotensin-converting enzyme inhibitor or an angiotensin receptor blocker should be delayed until occurrence of clinical decompensation. METHODS: Outcomes were compared among patients who had prior hospitalization within 3 months of screening (n = 1,611 [19%]), between 3 and 6 months (n = 1,009 [12%]), between 6 and 12 months (n = 886 [11%]), >12 months (n = 1,746 [21%]), or who had never been hospitalized (n = 3,125 [37%]). RESULTS: Twenty percent of patients without prior HF hospitalization experienced a primary endpoint of cardiovascular death or heart failure (HF) hospitalization during the course of the trial. Despite the increased risk associated with more recent hospitalization, the efficacy of sacubitril/valsartan therapy did not differ from that of enalapril according to the occurrence of or time from hospitalization for HF before screening, with respect to the primary endpoint or with respect to cardiovascular or all-cause mortality. CONCLUSIONS: Patients with recent HF decompensation requiring hospitalization were more likely to experience cardiovascular death or HF hospitalization than those who had never been hospitalized. Patients who were clinically stable, as shown by a remote HF hospitalization (>3 months prior to screening) or by lack of any prior HF hospitalization, were as likely to benefit from sacubitril/valsartan therapy as more recently hospitalized patients. (Prospective Comparison of ARNI with ACEI to Determine Impact on Global Mortality and Morbidity in Heart Failure [PARADIGM-HF]; NCT01035255).",
+      "url": "https://openalex.org/W2469357868",
+      "_adapter": "openalex",
+      "authors": [
+        "Scott David Solomon",
+        "Brian Lee Claggett",
+        "Milton Packer",
+        "Akshay Desai",
+        "Michael R. Zile",
+        "Karl B Swedberg",
+        "Jean Lucien Rouleau",
+        "Victor Chengwei Shi",
+        "Martin P. Lefkowitz",
+        "John J.V. McMurray"
+      ],
+      "venue": "JACC Heart Failure",
+      "publication_date": "2016",
+      "doi": "10.1016/j.jchf.2016.05.002",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "heart failure",
+        "PARADIGM-HF",
+        "heart failure decompensation",
+        "prior hospitalization",
+        "clinical stability",
+        "enalapril",
+        "angiotensin receptor-neprilysin inhibitors",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "time to treatment",
+        "Heart Failure Treatment and Management",
+        "Cardiac Fibrosis and Remodeling",
+        "Renin-Angiotensin System Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "B-Type Natriuretic Peptide During Treatment With Sacubitril/Valsartan: The PARADIGM-HF Trial",
+      "snippet": "B-Type Natriuretic Peptide During Treatment With Sacubitril/Valsartan: The PARADIGM-HF Trial",
+      "full_text": null,
+      "url": "https://openalex.org/W2918599246",
+      "_adapter": "openalex",
+      "authors": [
+        "Peder  Langeland Myhre",
+        "Muthiah Vaduganathan",
+        "Brian Lee Claggett",
+        "Milton Packer",
+        "Akshay Suvas Desai",
+        "Jean Lucien Rouleau",
+        "Michael R. Zile",
+        "Karl B Swedberg",
+        "Martin P. Lefkowitz",
+        "Victor Chengwei Shi",
+        "John J.V. McMurray",
+        "Scott David Solomon"
+      ],
+      "venue": "Journal of the American College of Cardiology",
+      "publication_date": "2019",
+      "doi": "10.1016/j.jacc.2019.01.018",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "brain natriuretic peptide",
+        "NT-proBNP",
+        "sacubitril/valsartan",
+        "neprilysin inhibition",
+        "heart failure",
+        "PARADIGM-HF",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "neprilysin inhibitors",
+        "ACE inhibitors",
+        "Heart Failure Treatment and Management",
+        "Cardiac Fibrosis and Remodeling",
+        "GDF15 and Related Biomarkers"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Reduced Loop Diuretic Use in Patients Taking Sacubitril/Valsartan Compared with Enalapril: The PARADIGM-HF Trial",
+      "snippet": "AIMS: To assess differences in diuretic dose requirements in patients treated with sacubitril/valsartan compared with enalapril in the Prospective comparison of ARNI with ACEI to Determine Impact on Global Mortality and morbidity in Heart Failure (PARADIGM-HF) trial. METHODS AND RESULTS: Overall, 8399 patients with New York Heart Association class II-IV heart failure and reduced LVEF were randomized to sacubitril/valsartan 200 mg bid or enalapril 10 mg twice daily. Loop diuretic doses were assessed at baseline, 6, 12, and 24 months, and furosemide dose equivalents were calculated via multiplic",
+      "full_text": "AIMS: To assess differences in diuretic dose requirements in patients treated with sacubitril/valsartan compared with enalapril in the Prospective comparison of ARNI with ACEI to Determine Impact on Global Mortality and morbidity in Heart Failure (PARADIGM-HF) trial. METHODS AND RESULTS: Overall, 8399 patients with New York Heart Association class II-IV heart failure and reduced LVEF were randomized to sacubitril/valsartan 200 mg bid or enalapril 10 mg twice daily. Loop diuretic doses were assessed at baseline, 6, 12, and 24 months, and furosemide dose equivalents were calculated via multiplication factors (2x for torsemide and 40x for bumetanide). Percentages of participants with reductions or increases in loop diuretic dose were determined. At baseline, 80.8% of participants were taking any diuretics (n = 6290 for loop diuretics, n = 496 for other diuretics); of those, recorded dosage data for loop diuretics were available on 5487 participants. Mean baseline furosemide equivalent doses were 48.2 mg for sacubitril/valsartan and 49.6 mg for enalapril (P = 0.25). Patients treated with sacubitril/valsartan were more likely to reduce diuretic dose and less likely to increase diuretic dose relative to those randomized to enalapril at 6, 12, 24 months post-randomization, with an overall decreased diuretic use of 2.0% (P = 0.02), 4.1% (P < 0.001), and 6.1% (P < 0.001) at 6, 12, and 24 months, respectively, with similar findings in an on-treatment analysis. CONCLUSION: Treatment with sacubitril/valsartan was associated with more loop diuretic dose reductions and fewer dose increases compared with enalapril, suggesting that treatment with sacubitril/valsartan may reduce the requirement for loop diuretics relative to enalapril in patients with heart failure with reduced ejection fraction.",
+      "url": "https://openalex.org/W2914497003",
+      "_adapter": "openalex",
+      "authors": [
+        "Orly Vardeny",
+        "Brian Lee Claggett",
+        "Jessica Kachadourian",
+        "Akshay Suvas Desai",
+        "Milton Packer",
+        "Jean Lucien Rouleau",
+        "Michael R. Zile",
+        "Karl B Swedberg",
+        "Martin P. Lefkowitz",
+        "Victor Chengwei Shi",
+        "John J.V. McMurray",
+        "Scott David Solomon"
+      ],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2019",
+      "doi": "10.1002/ejhf.1402",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "enalapril",
+        "loop diuretics",
+        "diuretic dose reduction",
+        "heart failure with reduced ejection fraction",
+        "PARADIGM-HF",
+        "angiotensin receptor-neprilysin inhibitors",
+        "ACE inhibitors",
+        "torsemide",
+        "bumetanide",
+        "Heart Failure Treatment and Management",
+        "Blood Pressure and Hypertension Studies",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of Sacubitril/Valsartan on Physical and Social Activity Limitations in Patients With Heart Failure: A Secondary Analysis of the PARADIGM-HF Trial",
+      "snippet": "Importance: Health-related quality of life (HRQL) of patients with heart failure is markedly reduced compared with that in patients with other chronic diseases, demonstrating substantial limitations in physical and social activities. In the Prospective Comparison of ARNI With an ACE-Inhibitor to Determine Impact on Global Mortality and Morbidity in Heart Failure (PARADIGM-HF) trial, sacubitril/valsartan improved overall HRQL compared with enalapril, as determined by the Kansas City Cardiomyopathy Questionnaire (KCCQ). Objective: To examine the effects of sacubitril/valsartan on physical and so",
+      "full_text": "Importance: Health-related quality of life (HRQL) of patients with heart failure is markedly reduced compared with that in patients with other chronic diseases, demonstrating substantial limitations in physical and social activities. In the Prospective Comparison of ARNI With an ACE-Inhibitor to Determine Impact on Global Mortality and Morbidity in Heart Failure (PARADIGM-HF) trial, sacubitril/valsartan improved overall HRQL compared with enalapril, as determined by the Kansas City Cardiomyopathy Questionnaire (KCCQ). Objective: To examine the effects of sacubitril/valsartan on physical and social activities. Design, Setting, and Participants: The PARADIGM-HF trial was a randomized, double-blind, active treatment-controlled clinical trial performed from December 8, 2009, to March 31, 2014, in 8399 patients with New York Heart Association class II to IV disease and a left ventricular ejection fraction of 40% or less at 1043 centers in 38 countries. Data analysis was performed from August 1, 2017, to December 25, 2017. Interventions: Sacubitril/valsartan, 200 mg twice daily, or enalapril, 10 mg twice daily. Main Outcomes and Measures: Patients completed HRQL assessments using the KCCQ at randomization, 4-month, 8-month, and annual visits. The effect of sacubitril/valsartan on components of the physical and social limitation sections of the KCCQ at 8 months and longitudinally and related biomarkers and clinical outcomes were studied. Results: At baseline, 7618 of 8399 patients (90.7%) (mean [SD] age, 64 [11] years; 5987 [78.6%] male and 1631 [21.4%] female) completed the initial KCCQ assessment. Patients reported the greatest limitations at baseline in jogging and sexual relationships. Patients receiving sacubitril/valsartan had significantly better adjusted change scores in most physical and social activities at 8 months and during 36 months compared with those receiving enalapril. The largest improvement over enalapril was in household chores (adjusted change score difference, 2.35; 95% CI, 1.19-3.50; P < .001) and sexual relationships (adjusted change score difference, 2.72; 95% CI, 0.97-4.46; P = .002); both persisted through 36 months (overall change score difference, 1.69 [95% CI, 0.78-2.60], P < .001; and 2.36 [95% CI, 1.01-3.71], P = .001, respectively). Conclusions and Relevance: In patients with heart failure with reduced ejection fraction, sacubitril/valsartan significantly improved nearly all KCCQ physical and social activities compared with enalapril, with the largest responses in household chores and sexual relationships. In addition to reduced likelihood of cardiovascular death, all-cause mortality, and heart failure hospitalization, sacubitril/valsartan may improve limitations in common activities in these patients. Trial Registration: clinicaltrials.gov Identifier: NCT01035255.",
+      "url": "https://openalex.org/W2795886217",
+      "_adapter": "openalex",
+      "authors": [
+        "Alvin Chandra",
+        "Eldrin Foster Lewis",
+        "Brian Lee Claggett",
+        "Akshay Suvas Desai",
+        "Milton Packer",
+        "Michael R. Zile",
+        "Karl B Swedberg",
+        "Jean Lucien Rouleau",
+        "Victor Chengwei Shi",
+        "Martin P. Lefkowitz",
+        "Tzvetana Katova",
+        "John J.V. McMurray",
+        "Scott David Solomon"
+      ],
+      "venue": "JAMA Cardiology",
+      "publication_date": "2018",
+      "doi": "10.1001/jamacardio.2018.0398",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "heart failure",
+        "health-related quality of life",
+        "Kansas City Cardiomyopathy Questionnaire",
+        "physical activity limitation",
+        "social activity limitation",
+        "enalapril",
+        "PARADIGM-HF",
+        "angiotensin receptor-neprilysin inhibitors",
+        "left ventricular ejection fraction",
+        "housework",
+        "sexual relationships",
+        "Heart Failure Treatment and Management",
+        "Heart rate and cardiovascular health",
+        "Cardiovascular and exercise physiology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effects of sacubitril/valsartan on glycemia in patients with diabetes and heart failure: the PARAGON-HF and PARADIGM-HF trials",
+      "snippet": "BACKGROUND: Compared with enalapril, sacubitril/valsartan lowered HbA1c and reduced new insulin therapy in patients with heart failure with reduced ejection fraction (HFrEF) and diabetes in the PARADIGM-HF trial. We sought to assess the glycemic effects of sacubitril/valsartan in heart failure with preserved ejection fraction (HFpEF) and diabetes, and across the spectrum of left ventricular ejection fraction (LVEF) in heart failure and diabetes. METHODS: We compared the effect of sacubitril/valsartan, relative to valsartan, on HbA1c, new insulin therapy and hypoglycemia in the randomized contr",
+      "full_text": "BACKGROUND: Compared with enalapril, sacubitril/valsartan lowered HbA1c and reduced new insulin therapy in patients with heart failure with reduced ejection fraction (HFrEF) and diabetes in the PARADIGM-HF trial. We sought to assess the glycemic effects of sacubitril/valsartan in heart failure with preserved ejection fraction (HFpEF) and diabetes, and across the spectrum of left ventricular ejection fraction (LVEF) in heart failure and diabetes. METHODS: We compared the effect of sacubitril/valsartan, relative to valsartan, on HbA1c, new insulin therapy and hypoglycemia in the randomized controlled trial PARAGON-HF, and performed pooled analyses of PARAGON-HF and PARADIGM-HF. RESULTS: Among 2395 patients with HFpEF and diabetes in PARAGON-HF, sacubitril/valsartan compared with valsartan reduced HbA1c (baseline-adjusted between-group difference in HbA1c change at 48 weeks: - 0.24%, 95% CI - 0.33 to - 0.16%, P < 0.001). Numerically, new insulin treatment was initiated less often in the sacubitril/valsartan group than in the valsartan group, but the difference was not statistically significant (12.8% vs. 16.1%; HR: 0.80, 95% CI 0.62-1.02, P = 0.07). Hypoglycemia adverse event reports were low, but more frequent in those receiving sacubitril/valsartan than in the valsartan group (4.2% vs. 2.6%; HR: 1.64, 95% CI 1.05-2.56, P = 0.030). In a pooled analysis of PARAGON-HF and PARADIGM-HF, the effect of sacubitril/valsartan on change in HbA1c was not significantly modified by LVEF (Pinteraction = 0.56). Across the spectrum of LVEF, sacubitril/valsartan reduced new insulin therapy (HR: 0.75, 95% CI 0.63-0.89, P = 0.001), compared with enalapril or valsartan. CONCLUSIONS: Sacubitril/valsartan reduced HbA1c and new insulin therapy in patients with heart failure and diabetes across the spectrum of LVEF but may be associated with a slightly higher risk for hypoglycemia. Trial registration ClinicalTrials.gov NCT01920711.",
+      "url": "https://openalex.org/W4283077273",
+      "_adapter": "openalex",
+      "authors": [
+        "Magnus Olof Wijkman",
+        "Brian Lee Claggett",
+        "Muthiah Vaduganathan",
+        "Jonathan W. Cunningham",
+        "Rasmus Rørth",
+        "Alice M. Jackson",
+        "Milton Packer",
+        "Michael R. Zile",
+        "Jean Lucien Rouleau",
+        "Karl B Swedberg",
+        "Martin P. Lefkowitz",
+        "Sanjiv Jayendra Shah",
+        "Marc Alan Pfeffer",
+        "John J.V. McMurray",
+        "Scott David Solomon"
+      ],
+      "venue": "Cardiovascular Diabetology",
+      "publication_date": "2022",
+      "doi": "10.1186/s12933-022-01545-1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "valsartan",
+        "glycemic control",
+        "diabetes mellitus",
+        "heart failure with preserved ejection fraction",
+        "heart failure with reduced ejection fraction",
+        "HbA1c",
+        "hypoglycemia",
+        "insulin initiation",
+        "left ventricular ejection fraction",
+        "PARAGON-HF",
+        "PARADIGM-HF",
+        "SGLT2 inhibitors",
+        "angiotensin receptor blockers",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy of Sacubitril/Valsartan vs. Enalapril at Lower than Target Doses in Heart Failure with Reduced Ejection Fraction: The PARADIGM-HF Trial",
+      "snippet": "AIMS: In this analysis, we utilized data from PARADIGM-HF to test the hypothesis that participants who exhibited any dose reduction during the trial would have similar benefits from lower doses of sacubitril/valsartan relative to lower doses of enalapril. METHODS AND RESULTS: In a post-hoc analysis from PARADIGM-HF, we characterized patients by whether they received the maximal dose (200 mg sacubitril/valsartan or 10 mg enalapril twice daily) throughout the trial or had any dose reduction to lower doses (100/50/0 mg sacubitril/valsartan or 5/2.5/0 mg enalapril twice daily). The treatment effec",
+      "full_text": "AIMS: In this analysis, we utilized data from PARADIGM-HF to test the hypothesis that participants who exhibited any dose reduction during the trial would have similar benefits from lower doses of sacubitril/valsartan relative to lower doses of enalapril. METHODS AND RESULTS: In a post-hoc analysis from PARADIGM-HF, we characterized patients by whether they received the maximal dose (200 mg sacubitril/valsartan or 10 mg enalapril twice daily) throughout the trial or had any dose reduction to lower doses (100/50/0 mg sacubitril/valsartan or 5/2.5/0 mg enalapril twice daily). The treatment effect for the primary outcome was estimated, stratified by dose level using time-updated Cox regression models. In the two treatment arms, participants with a dose reduction (43% of those randomized to enalapril and 42% of those randomized to sacubitril/valsartan) had similar baseline characteristics and similar baseline predictors of the need for dose reduction. In a time-updated analysis, any dose reduction was associated with a higher subsequent risk of the primary event [hazard ratio (HR) 2.5, 95% confidence interval (CI) 2.2-2.7]. However, the treatment benefit of sacubitril/valsartan over enalapril following a dose reduction was similar (HR 0.80, 95% CI 0.70-0.93, P < 0.001) to that observed in patients who had not experienced any dose reduction (HR 0.79, 95% CI 0.71-0.88, P < 0.001). CONCLUSIONS: In PARADIGM-HF, study medication dose reduction identified patients at higher risk of a major cardiovascular event. The magnitude of benefit for patients on lower doses of sacubitril/valsartan relative to those on lower doses of enalapril was similar to that of patients who remained on target doses of both drugs.",
+      "url": "https://openalex.org/W2413467082",
+      "_adapter": "openalex",
+      "authors": [
+        "Orly Vardeny",
+        "Brian Lee Claggett",
+        "Milton Packer",
+        "Michael R. Zile",
+        "Jean Lucien Rouleau",
+        "Karl B Swedberg",
+        "John R. Teerlink",
+        "Akshay Suvas Desai",
+        "Martin P. Lefkowitz",
+        "Victor Chengwei Shi",
+        "John J.V. McMurray",
+        "Scott David Solomon",
+        "for the Prospective Comparison of ARNI with ACEI to Determine Impact on Global Mortality and Morbidity in Heart Failure (PARADIGM-HF) Investigators"
+      ],
+      "venue": "European Journal of Heart Failure",
+      "publication_date": "2016",
+      "doi": "10.1002/ejhf.580",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "enalapril",
+        "heart failure with reduced ejection fraction",
+        "dose reduction",
+        "PARADIGM-HF",
+        "renin-angiotensin-aldosterone system blockade",
+        "cardiovascular outcomes",
+        "treatment effect heterogeneity",
+        "Heart Failure Treatment and Management",
+        "Heart rate and cardiovascular health",
+        "Cardiac Fibrosis and Remodeling"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of sacubitril/valsartan versus enalapril on glycaemic control in patients with heart failure and diabetes: a post-hoc analysis from the PARADIGM-HF trial",
+      "snippet": "Effect of sacubitril/valsartan versus enalapril on glycaemic control in patients with heart failure and diabetes: a post-hoc analysis from the PARADIGM-HF trial",
+      "full_text": null,
+      "url": "https://openalex.org/W2595010755",
+      "_adapter": "openalex",
+      "authors": [
+        "Jelena P. Seferović",
+        "Brian Lee Claggett",
+        "Sara Bretschger Seidelmann",
+        "Ellen W. Seely",
+        "Milton Packer",
+        "Michael R. Zile",
+        "Jean Lucien Rouleau",
+        "Karl B Swedberg",
+        "Martin P. Lefkowitz",
+        "Victor Chengwei Shi",
+        "Akshay Suvas Desai",
+        "John J.V. McMurray",
+        "Scott David Solomon"
+      ],
+      "venue": "The Lancet Diabetes & Endocrinology",
+      "publication_date": "2017",
+      "doi": "10.1016/s2213-8587(17)30087-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "enalapril",
+        "heart failure with reduced ejection fraction",
+        "type 2 diabetes",
+        "glycemic control",
+        "HbA1c",
+        "insulin initiation",
+        "angiotensin receptor-neprilysin inhibitors",
+        "PARADIGM-HF",
+        "triglycerides",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Heart rate and cardiovascular health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding the early mortality benefit observed in the PARADIGM-HF trial: considerations for the management of heart failure with sacubitril/valsartan",
+      "snippet": "This review aims to elucidate the optimal dosing of angiotensin receptor-neprilysin inhibitor (ARNI) therapy in the heart failure (HF) treatment paradigm through examination of the trial population characteristics and the mortality benefit observed in the Prospective Comparison of ARNI with angiotensin-converting enzyme inhibitor (ACEI) to Determine Impact on Global Mortality and Morbidity in Heart Failure (PARADIGM-HF; NCT01035255) trial. Considerations regarding the initiation and titration of sacubitril/valsartan, a first-in-class ARNI, will also be addressed. The approval of sacubitril/val",
+      "full_text": "This review aims to elucidate the optimal dosing of angiotensin receptor-neprilysin inhibitor (ARNI) therapy in the heart failure (HF) treatment paradigm through examination of the trial population characteristics and the mortality benefit observed in the Prospective Comparison of ARNI with angiotensin-converting enzyme inhibitor (ACEI) to Determine Impact on Global Mortality and Morbidity in Heart Failure (PARADIGM-HF; NCT01035255) trial. Considerations regarding the initiation and titration of sacubitril/valsartan, a first-in-class ARNI, will also be addressed. The approval of sacubitril/valsartan heralded the first novel pharmacological class in over a decade for the treatment of heart failure with reduced ejection fraction (HFrEF). The PARADIGM-HF trial showed that treatment with valsartan/valsartan reduced the risk of first occurrence of either cardiovascular death or HF-related hospitalization (composite primary endpoint) by 20% compared with enalapril in patients with HFrEF. The incremental benefits of treatment with valsartan/valsartan over enalapril demonstrated in the PARADIGM-HF trial led to strong recommendations for its use over ACEIs or angiotensin receptor blockers to further reduce morbidity and mortality in the 2016 and 2017 American College of Cardiology/American Heart Association/Heart Failure Society of America updates to the guidelines for the management of HF. Although the optimal timing for the initiation of valsartan/valsartan has yet to be determined, its early use is likely to have a positive impact on patient outcomes.",
+      "url": "https://openalex.org/W2999687400",
+      "_adapter": "openalex",
+      "authors": [
+        "George G. Sokos",
+        "Amresh Raina"
+      ],
+      "venue": "Vascular Health and Risk Management",
+      "publication_date": "2020",
+      "doi": "10.2147/vhrm.s197291",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "sacubitril/valsartan",
+        "heart failure with reduced ejection fraction",
+        "PARADIGM-HF",
+        "angiotensin receptor-neprilysin inhibitors",
+        "enalapril",
+        "ACE inhibitors",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "Heart Failure Treatment and Management",
+        "Heart rate and cardiovascular health",
+        "Renin-Angiotensin System Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Natriuretic Peptides for Predicting Treatment Response in Heart Failure: Insights From Recent Randomized Controlled Trials.",
+      "snippet": "N-terminal pro-B-type natriuretic peptide (NT-proBNP) has emerged as a cornerstone biomarker in heart failure (HF), serving as a diagnostic, prognostic, and pharmacodynamic tool in randomized controlled trials. Recent HF trials have generated substantial evidence regarding 2 interrelated roles: (1) the relationship between baseline NT-proBNP levels and differential treatment efficacy across drug classes, and (2) the proportional relationship between NT-proBNP reduction and clinical outcome improvement. We synthesize data from pivotal trials of sacubitril/valsartan (angiotensin receptor-neprily",
+      "full_text": "N-terminal pro-B-type natriuretic peptide (NT-proBNP) has emerged as a cornerstone biomarker in heart failure (HF), serving as a diagnostic, prognostic, and pharmacodynamic tool in randomized controlled trials. Recent HF trials have generated substantial evidence regarding 2 interrelated roles: (1) the relationship between baseline NT-proBNP levels and differential treatment efficacy across drug classes, and (2) the proportional relationship between NT-proBNP reduction and clinical outcome improvement. We synthesize data from pivotal trials of sacubitril/valsartan (angiotensin receptor-neprilysin inhibitor, ARNI), sodium-glucose cotransporter 2 (SGLT2) inhibitors, mineralocorticoid receptor antagonists (MRAs), vericiguat, and omecamtiv mecarbil. Across trials in both HF with reduced ejection fraction and HF with mildly reduced or preserved ejection fraction, some drug classes including ARNI, SGLT2 inhibitors, MRA, and device therapies demonstrated consistent relative treatment benefits regardless of baseline NT-proBNP levels. Notable exceptions were vericiguat, a soluble guanylate cyclase stimulator, where patients with higher baseline NT-proBNP derived no benefit; omecamtiv mecarbil, which showed selective benefit in patients with higher NT-proBNP levels; and spironolactone in HFpEF, where benefit was concentrated in patients with the lowest baseline NT-proBNP. With respect to NT-proBNP dynamics, a geometric mean ratio of on-treatment to baseline NT-proBNP consistently parallels the hazard ratio for clinical outcomes across ARNI trials, supporting NT-proBNP change as a robust surrogate endpoint. SGLT2 inhibitors consistently show clinical benefit exceeding the extent of NT-proBNP reduction, reflecting pleiotropic mechanisms. These insights position NT-proBNP not merely as a prognostic marker, but as an outcome-predictive biomarker that may inform patient selection and response monitoring in precision HF management.",
+      "url": "https://doi.org/10.36628/ijhf.2026.0076",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Oh HE",
+        "Hyun J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-08",
+      "doi": "10.36628/ijhf.2026.0076",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43011112",
+      "subject_terms": [
+        "Biomarker",
+        "Treatment outcome",
+        "Heart Failure",
+        "Natriuretic Peptide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can ARNI prevent atrial fibrillation in heart failure with reduced ejection fraction? Real-world evidence meets the randomized benchmark.",
+      "snippet": "Can ARNI prevent atrial fibrillation in heart failure with reduced ejection fraction? Real-world evidence meets the randomized benchmark.",
+      "full_text": null,
+      "url": "https://doi.org/10.1093/ehjcvp/pvag080",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Volpe E",
+        "Jankauskas S",
+        "Mone P",
+        "Pande S",
+        "Danza ML",
+        "Santulli G"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-01",
+      "doi": "10.1093/ehjcvp/pvag080",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42768938",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "HFREF Therapy: Randomized Evidence and Real-World Perspectives.",
+      "snippet": "HFREF Therapy: Randomized Evidence and Real-World Perspectives.",
+      "full_text": null,
+      "url": "https://doi.org/10.36660/abc.20260588",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dan DMDC"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-21",
+      "doi": "10.36660/abc.20260588",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42788607",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The efficacy of add on cardiac resynchronization therapy (CRT) to symptomatic patients with heart failure with reduced ejection fraction on sacubitril/valsartan treatment as regards left ventricle reverse remodeling and functional improvement.",
+      "snippet": "<h4>Background</h4>Heart failure (HF) represents a substantial worldwide healthcare burden, with nearly 26 million people affected. CRT is widely recommended for HFrEF patients with QRS duration > 150 msec, but its role in those with QRS duration of 130-149 msec remains debated. The objective was to evaluate whether adding CRT improves LV reverse remodeling and functional status in symptomatic HFrEF patients receiving maximally tolerated sacubitril/valsartan with QRS duration of 130-149 msec.<h4>Methods</h4>This study included 100 patients with HFrEF (≤ 35%) treated with maximally tolerated sa",
+      "full_text": "<h4>Background</h4>Heart failure (HF) represents a substantial worldwide healthcare burden, with nearly 26 million people affected. CRT is widely recommended for HFrEF patients with QRS duration > 150 msec, but its role in those with QRS duration of 130-149 msec remains debated. The objective was to evaluate whether adding CRT improves LV reverse remodeling and functional status in symptomatic HFrEF patients receiving maximally tolerated sacubitril/valsartan with QRS duration of 130-149 msec.<h4>Methods</h4>This study included 100 patients with HFrEF (≤ 35%) treated with maximally tolerated sacubitril/valsartan and having LBBB morphology with QRS duration of 130-149 msec. Patients were classified into two groups: those receiving CRT and those maintained on medical therapy without CRT. Clinical status, QRS duration, and echocardiographic findings were reassessed after 6 months and compared between groups.<h4>Results</h4>At 6 months, NYHA class improvement occurred more frequently with CRT than without CRT (37 vs. 20 patients, P = 0.004). The decline in end-systolic volume was greater in the CRT group (mean change, 11.42 ± 7.30 vs. 3.54 ± 6.41, P < 0.001). Ejection fraction also showed greater improvement with CRT (mean change, 4.24 ± 3.17 vs. 1.30 ± 2.35, P < 0.001). Hospitalization occurred less frequently in the CRT group (46% vs. 70%, P = 0.03). No deaths were observed in either group throughout follow-up.<h4>Conclusions</h4>In symptomatic HFrEF patients receiving maximally tolerated sacubitril/valsartan with QRS duration of 130-149 msec, adjunctive CRT was associated with greater LV reverse remodeling, improved functional status, and fewer hospitalizations.",
+      "url": "https://doi.org/10.1186/s43044-026-00797-6",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Nazmy NEDM",
+        "Eldamanhory HM",
+        "Badran HA",
+        "Hassan HS"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-10",
+      "doi": "10.1186/s43044-026-00797-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43009735",
+      "subject_terms": [
+        "Cardiac Resynchronization Therapy",
+        "Heart Failure With Reduced Ejection Fraction",
+        "Reverse Remodeling",
+        "Sacubitril/valsartan"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sacubitril/valsartan: from the PARADIGM-HF trial results to heart failure patients in internal medicine. A narrative review",
+      "snippet": "Data regarding the treatment of heart failure (HF) patients derived from randomized, controlled clinical trials, which, with rare exceptions, appear to be distant from the real world of internal medicine. Many trials have been conducted in cardiology departments: however, the characteristics of patients admitted to cardiology wards are largely different from those of patients hospitalized in internal medicine wards. Recently, the PARADIGM-HF study established the efficacy of sacubitril-valsartan – the first drug of the angiotensin II receptor neprilysin inhibitor (ARNI) class - versus enalapri",
+      "full_text": "Data regarding the treatment of heart failure (HF) patients derived from randomized, controlled clinical trials, which, with rare exceptions, appear to be distant from the real world of internal medicine. Many trials have been conducted in cardiology departments: however, the characteristics of patients admitted to cardiology wards are largely different from those of patients hospitalized in internal medicine wards. Recently, the PARADIGM-HF study established the efficacy of sacubitril-valsartan – the first drug of the angiotensin II receptor neprilysin inhibitor (ARNI) class - versus enalapril in increasing survival and reducing hospitalizations in a selected population of HF patients with reduced ventricular function. Although practical guidance on the use of ARNI has been published, it is not specific to HF patients admitted to internal medicine wards. In this review, we examine all available data in order to understand if the characteristics of HF patients followed in internal medicine departments hinder or contraindicate the use of sacubitril-valsartan and what indications appear more appropriate in this setting.",
+      "url": "https://doi.org/10.4081/itjm.2021.1347",
+      "_adapter": "crossref",
+      "authors": [
+        "Valerio Verdiani"
+      ],
+      "venue": "Italian Journal of Medicine",
+      "publication_date": "2021",
+      "doi": "10.4081/itjm.2021.1347",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Sacubitril/valsartan in PARADIGM-HF",
+      "snippet": "Sacubitril/valsartan in PARADIGM-HF",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s2213-8587(17)30173-0",
+      "_adapter": "crossref",
+      "authors": [
+        "Maya Guglin"
+      ],
+      "venue": "The Lancet Diabetes &amp; Endocrinology",
+      "publication_date": "2017",
+      "doi": "10.1016/s2213-8587(17)30173-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sacubitril/Valsartan improves quality of life in patients with HFrEF",
+      "snippet": "Sacubitril/Valsartan improves quality of life in patients with HFrEF",
+      "full_text": null,
+      "url": "https://doi.org/10.1161/blog.20180213.162459",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "HF Waveforms",
+      "publication_date": "2018",
+      "doi": "10.1161/blog.20180213.162459",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Sacubitril/Valsartan improves quality of life in patients with HFrEF",
+      "snippet": "Sacubitril/Valsartan improves quality of life in patients with HFrEF",
+      "full_text": null,
+      "url": "https://doi.org/10.1161/blog.20220831.288234",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "HF Waveforms",
+      "publication_date": "2018",
+      "doi": "10.1161/blog.20220831.288234",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Visual Abstract: Factors Associated with Persistently Low Sacubitril/Valsartan Use",
+      "snippet": "Visual Abstract: Factors Associated with Persistently Low Sacubitril/Valsartan Use",
+      "full_text": null,
+      "url": "https://doi.org/10.1161/blog.20190117.222917",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "HF Waveforms",
+      "publication_date": "2019",
+      "doi": "10.1161/blog.20190117.222917",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Unifying low and high mass star formation through density amplified hubs of filaments",
+      "snippet": "Context: Star formation takes place in giant molecular clouds, resulting in mass-segregated young stellar clusters composed of Sun-like stars, brown dwarves, and massive O-type(50-100\\msun) stars. Aims: To identify candidate hub-filament systems (HFS) in the Milky-Way and examine their role in the formation of the highest mass stars and star clusters. Methods: Filaments around ~35000 HiGAL clumps that are detected using the DisPerSE algorithm. Hub is defined as a junction of three or more filaments. Column density maps were masked by the filament skeletons and averaged for HFS and non-HFS samp",
+      "full_text": "Context: Star formation takes place in giant molecular clouds, resulting in mass-segregated young stellar clusters composed of Sun-like stars, brown dwarves, and massive O-type(50-100\\msun) stars. Aims: To identify candidate hub-filament systems (HFS) in the Milky-Way and examine their role in the formation of the highest mass stars and star clusters. Methods: Filaments around ~35000 HiGAL clumps that are detected using the DisPerSE algorithm. Hub is defined as a junction of three or more filaments. Column density maps were masked by the filament skeletons and averaged for HFS and non-HFS samples to compute the radial profile along the filaments into the clumps. Results: ~3700~(11\\%) are candidate HFS of which, ~2150~(60\\%) are pre-stellar, ~1400~(40\\%) are proto-stellar. All clumps with L>10^4 Lsun and L>10^5 Lsun at distances respectively within 2kpc and 5kpc are located in the hubs of HFS. The column-densities of hubs are found to be enhanced by a factor of ~2 (pre-stellar sources) up to ~10 (proto-stellar sources). Conclusions: All high-mass stars preferentially form in the density enhanced hubs of HFS. This amplification can drive the observed longitudinal flows along filaments providing further mass accretion. Radiation pressure and feedback can escape into the inter-filamentary voids. We propose a \"filaments to clusters\" unified paradigm for star formation, with the following salient features: a) low-intermediate mass stars form in the filaments slowly (10^6yr) and massive stars quickly (10^5yr) in the hub, b) the initial mass function is the sum of stars continuously created in the HFS with all massive stars formed in the hub, c) Feedback dissiption and mass segregation arise naturally due to HFS properties, and c) explain age spreads within bound clusters and formation of isolated OB associations.",
+      "url": "https://arxiv.org/abs/2008.00295v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "M. S. N. Kumar",
+        "P. Palmeirim",
+        "D. Arzoumanian",
+        "S. I. Inutsuka"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-08-01",
+      "doi": "10.1051/0004-6361/202038232",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2008.00295v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Hierarchical Federated Foundation Models over Wireless Networks for Multi-Modal Multi-Task Intelligence: Integration of Edge Learning with D2D/P2P-Enabled Fog Learning Architectures",
+      "snippet": "The rise of foundation models (FMs) has reshaped the landscape of machine learning. As these models continued to grow, leveraging geo-distributed data from wireless devices has become increasingly critical, giving rise to federated foundation models (FFMs). More recently, FMs have evolved into multi-modal multi-task (M3T) FMs (e.g., GPT-4) capable of processing diverse modalities across multiple tasks, which motivates a new underexplored paradigm: M3T FFMs. In this paper, we unveil an unexplored variation of M3T FFMs by proposing hierarchical federated foundation models (HF-FMs), which in turn",
+      "full_text": "The rise of foundation models (FMs) has reshaped the landscape of machine learning. As these models continued to grow, leveraging geo-distributed data from wireless devices has become increasingly critical, giving rise to federated foundation models (FFMs). More recently, FMs have evolved into multi-modal multi-task (M3T) FMs (e.g., GPT-4) capable of processing diverse modalities across multiple tasks, which motivates a new underexplored paradigm: M3T FFMs. In this paper, we unveil an unexplored variation of M3T FFMs by proposing hierarchical federated foundation models (HF-FMs), which in turn expose two overlooked heterogeneity dimensions to fog/edge networks that have a direct impact on these emerging models: (i) heterogeneity in collected modalities and (ii) heterogeneity in executed tasks across fog/edge nodes. HF-FMs strategically align the modular structure of M3T FMs, comprising modality encoders, prompts, mixture-of-experts (MoEs), adapters, and task heads, with the hierarchical nature of fog/edge infrastructures. Moreover, HF-FMs enable the optional usage of device-to-device (D2D) communications, enabling horizontal module relaying and localized cooperative training among nodes when feasible. Through delving into the architectural design of HF-FMs, we highlight their unique capabilities along with a series of tailored future research directions. Finally, to demonstrate their potential, we prototype HF-FMs in a wireless network setting and release the open-source code for the development of HF-FMs with the goal of fostering exploration in this untapped field (GitHub: https://github.com/payamsiabd/M3T-FFM).",
+      "url": "https://arxiv.org/abs/2509.03695v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Payam Abdisarabshali",
+        "Fardis Nadimi",
+        "Kasra Borazjani",
+        "Naji Khosravan",
+        "Minghui Liwang",
+        "Wei Ni",
+        "Dusit Niyato",
+        "Michael Langberg",
+        "Seyyedali Hosseinalipour"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-09-03",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2509.03695v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Polyradical character and spin frustration in fullerene molecules: An ab initio non-collinear Hartree--Fock study",
+      "snippet": "Most {\\em ab initio} calculations on fullerene molecules have been carried out based on the paradigm of the Hückel model. This is consistent with the restricted nature of the independent-particle model underlying such calculations, even in single-reference-based correlated approaches. On the other hand, previous works on some of these molecules using model Hamiltonians have clearly indicated the importance of short-range inter-atomic spin-spin correlations. In this work, we consider {\\em ab initio} non-collinear Hartree--Fock (HF) solutions for representative fullerene systems: the bowl, cage,",
+      "full_text": "Most {\\em ab initio} calculations on fullerene molecules have been carried out based on the paradigm of the Hückel model. This is consistent with the restricted nature of the independent-particle model underlying such calculations, even in single-reference-based correlated approaches. On the other hand, previous works on some of these molecules using model Hamiltonians have clearly indicated the importance of short-range inter-atomic spin-spin correlations. In this work, we consider {\\em ab initio} non-collinear Hartree--Fock (HF) solutions for representative fullerene systems: the bowl, cage, ring, and pentagon isomers of C$_{20}$, and the larger C$_{30}$, C$_{36}$, C$_{60}$, C$_{70}$, and C$_{84}$ fullerene cages. In all cases but the ring we find that the HF minimum corresponds to a truly non-collinear solution with a torsional spin density wave. Optimized geometries at the generalized HF (GHF) level lead to fully symmetric structures, even in those cases where Jahn-Teller distortions have been previously considered. The nature of the GHF solutions is consistent with the $π$-electron space becoming polyradical in nature: each $p$-orbital remains effectively singly occupied. The spin frustration, induced by the pentagon rings in an otherwise anti-ferromagnetic background, is minimized at the HF level by aligning the spins in non-collinear arrangements. The long-range magnetic ordering observed is reminiscent of the character of broken symmetry HF solutions in polyacene systems.",
+      "url": "https://arxiv.org/abs/1408.4386v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Carlos A. Jiménez-Hoyos",
+        "R. Rodríguez-Guzmán",
+        "Gustavo E. Scuseria"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-08-19",
+      "doi": "10.1021/jp508383z",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1408.4386v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Semi-Decentralized Federated Learning with Cooperative D2D Local Model Aggregations",
+      "snippet": "Federated learning has emerged as a popular technique for distributing machine learning (ML) model training across the wireless edge. In this paper, we propose two timescale hybrid federated learning (TT-HF), a semi-decentralized learning architecture that combines the conventional device-to-server communication paradigm for federated learning with device-to-device (D2D) communications for model training. In TT-HF, during each global aggregation interval, devices (i) perform multiple stochastic gradient descent iterations on their individual datasets, and (ii) aperiodically engage in consensus",
+      "full_text": "Federated learning has emerged as a popular technique for distributing machine learning (ML) model training across the wireless edge. In this paper, we propose two timescale hybrid federated learning (TT-HF), a semi-decentralized learning architecture that combines the conventional device-to-server communication paradigm for federated learning with device-to-device (D2D) communications for model training. In TT-HF, during each global aggregation interval, devices (i) perform multiple stochastic gradient descent iterations on their individual datasets, and (ii) aperiodically engage in consensus procedure of their model parameters through cooperative, distributed D2D communications within local clusters. With a new general definition of gradient diversity, we formally study the convergence behavior of TT-HF, resulting in new convergence bounds for distributed ML. We leverage our convergence bounds to develop an adaptive control algorithm that tunes the step size, D2D communication rounds, and global aggregation period of TT-HF over time to target a sublinear convergence rate of O(1/t) while minimizing network resource utilization. Our subsequent experiments demonstrate that TT-HF significantly outperforms the current art in federated learning in terms of model accuracy and/or network energy consumption in different scenarios where local device datasets exhibit statistical heterogeneity. Finally, our numerical evaluations demonstrate robustness against outages caused by fading channels, as well favorable performance with non-convex loss functions.",
+      "url": "https://arxiv.org/abs/2103.10481v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Frank Po-Chen Lin",
+        "Seyyedali Hosseinalipour",
+        "Sheikh Shams Azam",
+        "Christopher G. Brinton",
+        "Nicolo Michelusi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-18",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2103.10481v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Scaling Behavior of Heavy Fermion Metals",
+      "snippet": "Strongly correlated Fermi systems are fundamental systems in physics that are best studied experimentally, which until very recently have lacked theoretical explanations. This review discusses the construction of a theory and the analysis of phenomena occurring in strongly correlated Fermi systems such as heavy-fermion (HF) metals and two-dimensional (2D) Fermi systems. It is shown that the basic properties and the scaling behavior of HF metals can be described within the framework of a fermion condensation quantum phase transition (FCQPT) and extended quasiparticle paradigm that allow us to e",
+      "full_text": "Strongly correlated Fermi systems are fundamental systems in physics that are best studied experimentally, which until very recently have lacked theoretical explanations. This review discusses the construction of a theory and the analysis of phenomena occurring in strongly correlated Fermi systems such as heavy-fermion (HF) metals and two-dimensional (2D) Fermi systems. It is shown that the basic properties and the scaling behavior of HF metals can be described within the framework of a fermion condensation quantum phase transition (FCQPT) and extended quasiparticle paradigm that allow us to explain the non-Fermi liquid behavior observed in strongly correlated Fermi systems. In contrast to the Landau paradigm stating that the quasiparticle effective mass is a constant, the effective mass of new quasiparticles strongly depends on temperature, magnetic field, pressure, and other parameters. Having analyzed collected facts on strongly correlated Fermi systems with quite different microscopic nature, we find these to exhibit the same non-Fermi liquid behavior at FCQPT. We show both analytically and using arguments based entirely on the experimental grounds that the data collected on very different strongly correlated Fermi systems have a universal scaling behavior, and materials with strongly correlated fermions can unexpectedly be uniform in their diversity. Our analysis of strongly correlated systems such as HF metals and 2D Fermi systems is in the context of salient experimental results. Our calculations of the non-Fermi liquid behavior, the scales and thermodynamic, relaxation and transport properties are in good agreement with experimental facts.",
+      "url": "https://arxiv.org/abs/1006.2658v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "V. R. Shaginyan",
+        "M. Ya. Amusia",
+        "A. Z. Msezane",
+        "K. G. Popov"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2010-06-14",
+      "doi": "10.1016/j.physrep.2010.03.001",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1006.2658v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -820,5 +2098,33 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 978.9,
+      "cdc": 1140.5,
+      "clinicaltrials_gov": 346.0,
+      "openfda": 875.3,
+      "openalex": 1008.4,
+      "europe_pmc": 18151.5,
+      "crossref": 2601.2,
+      "arxiv": 633.5
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "PARADIGM-HF trial sacubitril-valsartan",
+    "keyword_query": "PARADIGM-HF",
+    "subject": [
+      "PARADIGM-HF",
+      "trial",
+      "sacubitril-valsartan"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:46:58Z"
   }
 }

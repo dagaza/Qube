@@ -32,6 +32,12 @@
       "openalex": "How does actor-network theory analyze large language model deployment",
       "crossref": "How does actor-network theory analyze large language model deployment",
       "socarxiv": "How does actor-network theory analyze large language model deployment"
+    },
+    "topic": {
+      "openalex": "actor-network theory analyze large language model deployment",
+      "crossref": "actor-network theory analyze large language model deployment",
+      "socarxiv": "actor-network theory analyze large language model deployment",
+      "arxiv": "actor-network theory analyze large language model deployment"
     }
   },
   "candidates": [
@@ -61,6 +67,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -96,6 +108,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -129,6 +147,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -159,6 +183,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -187,6 +217,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -218,6 +254,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -580,6 +622,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -608,6 +655,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -634,6 +686,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -662,6 +719,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -689,6 +751,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -715,6 +782,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "partial",
@@ -801,6 +873,320 @@
       ],
       "label": "partial",
       "label_source": "model"
+    },
+    {
+      "title": "Making the Social Hold: Towards an Actor-Network Theory of Design",
+      "snippet": "The article illustrates the potentials of an Actor-Network Theory (ANT) perspective to design. Drawing on ANT's assumption that objects with their scripts and incorporated programs of action compel and rearticulate new social ties, I argue that design triggers specific ways of enacting the social. It is impossible to understand how a society works without appreciating how design shapes, conditions, facilitates and makes possible everyday sociality. Viewed as a type of connector, not as a separate cold domain of material relations, design's investigation might shed light on other types of non-s",
+      "full_text": "The article illustrates the potentials of an Actor-Network Theory (ANT) perspective to design. Drawing on ANT's assumption that objects with their scripts and incorporated programs of action compel and rearticulate new social ties, I argue that design triggers specific ways of enacting the social. It is impossible to understand how a society works without appreciating how design shapes, conditions, facilitates and makes possible everyday sociality. Viewed as a type of connector, not as a separate cold domain of material relations, design's investigation might shed light on other types of non-social ties that are brought together to make the social durable. The article also discusses some steps towards an ANT of design and suggests a new research program for design studies.",
+      "url": "https://openalex.org/W1987856806",
+      "_adapter": "openalex",
+      "authors": [
+        "Albena Yaneva"
+      ],
+      "venue": "Design and Culture",
+      "publication_date": "2009",
+      "doi": "10.1080/17547075.2009.11643291",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "actor-network theory",
+        "design theory",
+        "sociality",
+        "scripts",
+        "Information Systems Theories and Implementation",
+        "Design Education and Practice",
+        "Innovative Human-Technology Interaction"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Analyzing the Vehicle Insurance Ecosystem in Estonia using Actor-Network Theory",
+      "snippet": "This paper focuses on analyzing the vehicle insurance ecosystem in Estonia that integrated Actor Network Theory (ANT) as theoretical lens to investigate potential transformations in the said ecosystem and to gauge the influence of insurance-oriented telematics technology. The paper combined an interpretive approach applied to a case study method. The study offers insights which are useful to facilitate the alignment of insurance-oriented telematics technology and its practical implementation within social systems. This study is one of the first to examine insurance-oriented telematics technolo",
+      "full_text": "This paper focuses on analyzing the vehicle insurance ecosystem in Estonia that integrated Actor Network Theory (ANT) as theoretical lens to investigate potential transformations in the said ecosystem and to gauge the influence of insurance-oriented telematics technology. The paper combined an interpretive approach applied to a case study method. The study offers insights which are useful to facilitate the alignment of insurance-oriented telematics technology and its practical implementation within social systems. This study is one of the first to examine insurance-oriented telematics technology as a socio-technical process in Estonia.",
+      "url": "https://openalex.org/W2894974888",
+      "_adapter": "openalex",
+      "authors": [
+        "Andrew Adjah Sai",
+        "Anna Naroznaja"
+      ],
+      "venue": "European Scientific Journal ESJ",
+      "publication_date": "2018",
+      "doi": "10.19044/esj.2018.v14n26p45",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "automobile insurance",
+        "actor-network theory",
+        "telematics",
+        "socio-technical systems",
+        "Estonia",
+        "insurance industry transformation",
+        "Information Systems Theories and Implementation",
+        "Insurance and Financial Risk Management",
+        "Digital Innovation in Industries"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using Actor Network Theory to Analyze Chinese Triple-Play Strategy",
+      "snippet": "Using Actor Network Theory to Analyze Chinese Triple-Play Strategy",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/icmss.2011.5999342",
+      "_adapter": "crossref",
+      "authors": [
+        "Hongjuan Nie",
+        "Wenfu Zheng"
+      ],
+      "venue": "2011 International Conference on Management and Service Science",
+      "publication_date": "2011",
+      "doi": "10.1109/icmss.2011.5999342",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Smart Multi-Scenario Task Deployment for AUV Cluster Network: a Large Language Model-Driven Exploration-Enhanced MARL Approach_supp1-3664900.pdf",
+      "snippet": "Smart Multi-Scenario Task Deployment for AUV Cluster Network: a Large Language Model-Driven Exploration-Enhanced MARL Approach_supp1-3664900.pdf",
+      "full_text": null,
+      "url": "https://doi.org/10.1109/tmc.2026.3664900/mm1",
+      "_adapter": "crossref",
+      "authors": [
+        "Guangjie Han"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1109/tmc.2026.3664900/mm1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "‘Classical’ Actor-Network Theory",
+      "snippet": "‘Classical’ Actor-Network Theory",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781473983045.n3",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Actor-Network Theory: Trials, Trails and Translations",
+      "publication_date": "2017",
+      "doi": "10.4135/9781473983045.n3",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Developing an indexing framework based on actor network theory (ANT) to analyze, evaluate, and realize success in sustainable smart city",
+      "snippet": "Developing an indexing framework based on actor network theory (ANT) to analyze, evaluate, and realize success in sustainable smart city",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/s10708-025-11522-2",
+      "_adapter": "crossref",
+      "authors": [
+        "Faramarz Khosravi"
+      ],
+      "venue": "GeoJournal",
+      "publication_date": "2025",
+      "doi": "10.1007/s10708-025-11522-2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Near actor-network theory",
+      "snippet": "Near actor-network theory",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780429470493-6",
+      "_adapter": "crossref",
+      "authors": [
+        "Paolo Landri"
+      ],
+      "venue": "Educational Leadership, Management, and Administration through Actor-Network Theory",
+      "publication_date": "2020",
+      "doi": "10.4324/9780429470493-6",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "LOIS: Learning-Optimized Inference System for Cost-Efficient Large Language Model Deployment",
+      "snippet": "The deployment of Large Language Models (LLMs) at scale presents critical economic and operational challenges, with inference costs representing 60-80% of total AI operational expenditure for production systems. Current infrastructure approaches rely on static resource allocation and manual optimization, resulting in significant cost inefficiencies and suboptimal resource utilization. We present LOIS (Learning-Optimized Inference System), a novel selfoptimizing infrastructure framework that dynamically adapts LLM deployment strategies through reinforcement learning and predictive analytics. LO",
+      "full_text": "The deployment of Large Language Models (LLMs) at scale presents critical economic and operational challenges, with inference costs representing 60-80% of total AI operational expenditure for production systems. Current infrastructure approaches rely on static resource allocation and manual optimization, resulting in significant cost inefficiencies and suboptimal resource utilization. We present LOIS (Learning-Optimized Inference System), a novel selfoptimizing infrastructure framework that dynamically adapts LLM deployment strategies through reinforcement learning and predictive analytics. LOIS incorporates four key innovations: (1) adaptive model routing that intelligently selects optimal models based on query complexity, (2) dynamic quantization that adjusts precision in real-time, (3) predictive resource allocation using workload pattern learning, and (4) multi-tenant optimization that maximizes compute sharing across diverse workloads. Our evaluation combines analytical modeling and discrete-event simulation on production-representative workloads, indicating projected improvements of up to 47% reduction in inference costs, 34% improvement in P95 latency, and 3.2x better GPU utilization compared to baseline Kubernetes orchestration. While results are based on simulation rather than live deployment, the methodology employs empirically-validated performance models and conservative assumptions grounded in published benchmarks. LOIS represents a paradigm shift from reactive infrastructure management to proactive, learning-based optimization, offering a practical architectural foundation for economically sustainable LLM deployment at scale.",
+      "url": "https://doi.org/10.2139/ssrn.6118086",
+      "_adapter": "crossref",
+      "authors": [
+        "Manvitha Potluri"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.6118086",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Actor-Network Theory: Old and New\n\t\t\t\t\tRoots",
+      "snippet": "Actor-Network Theory: Old and New\n\t\t\t\t\tRoots",
+      "full_text": null,
+      "url": "https://doi.org/10.4135/9781473983045.n2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Actor-Network Theory: Trials, Trails and Translations",
+      "publication_date": "2017",
+      "doi": "10.4135/9781473983045.n2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Variational Approach to Quantum Field Theory: Gaussian Approximation and the Perturbative Expansion around It",
+      "snippet": "The functional Schrodinger picture formulation of quantum field theory and the variational Gaussian approximation method based on the formulation are briefly reviewed. After presenting recent attempts to improve the variational approximation, we introduce a new systematic method based on the background field method, which enables one to compute the order-by-order correction terms to the Gaussian approximation of the effective action.",
+      "full_text": "The functional Schrodinger picture formulation of quantum field theory and the variational Gaussian approximation method based on the formulation are briefly reviewed. After presenting recent attempts to improve the variational approximation, we introduce a new systematic method based on the background field method, which enables one to compute the order-by-order correction terms to the Gaussian approximation of the effective action.",
+      "url": "https://arxiv.org/abs/hep-th/9707234v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jae Hyung Yee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1997-07-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "hep-th/9707234v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Game Theory Meets Large Language Models: A Systematic Survey with Taxonomy and New Frontiers",
+      "snippet": "Game theory is a foundational framework for analyzing strategic interactions, and its intersection with large language models (LLMs) is a rapidly growing field. However, existing surveys mainly focus narrowly on using game theory to evaluate LLM behavior. This paper provides the first comprehensive survey of the bidirectional relationship between Game Theory and LLMs. We propose a novel taxonomy that categorizes the research in this intersection into four distinct perspectives: (1) evaluating LLMs in game-based scenarios; (2) improving LLMs using game-theoretic concepts for better interpretabi",
+      "full_text": "Game theory is a foundational framework for analyzing strategic interactions, and its intersection with large language models (LLMs) is a rapidly growing field. However, existing surveys mainly focus narrowly on using game theory to evaluate LLM behavior. This paper provides the first comprehensive survey of the bidirectional relationship between Game Theory and LLMs. We propose a novel taxonomy that categorizes the research in this intersection into four distinct perspectives: (1) evaluating LLMs in game-based scenarios; (2) improving LLMs using game-theoretic concepts for better interpretability and alignment; (3) modeling the competitive landscape of LLM development and its societal impact; and (4) leveraging LLMs to advance game models and to solve corresponding game theory problems. Furthermore, we identify key challenges and outline future research directions. By systematically investigating this interdisciplinary landscape, our survey highlights the mutual influence of game theory and LLMs, fostering progress at the intersection of these fields.",
+      "url": "https://arxiv.org/abs/2502.09053v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Haoran Sun",
+        "Yusen Wu",
+        "Peng Wang",
+        "Wei Chen",
+        "Yukun Cheng",
+        "Xiaotie Deng",
+        "Xu Chu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-02-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2502.09053v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
@@ -815,7 +1201,42 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
-  "routes_added_at": "2026-11-24T16:11:49+0100"
+  "routes_added_at": "2026-11-24T16:11:49+0100",
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 828.5,
+      "crossref": 2545.9,
+      "socarxiv": 399.6,
+      "arxiv": 1415.3
+    }
+  },
+  "topic": {
+    "query": "actor-network theory analyze large language model deployment",
+    "keyword_query": "actor-network theory analyze large language model deployment",
+    "subject": [
+      "actor-network",
+      "theory",
+      "analyze",
+      "large",
+      "language",
+      "model",
+      "deployment"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:32Z"
+  }
 }

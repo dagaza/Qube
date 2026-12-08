@@ -38,10 +38,36 @@
       "crossref": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure",
       "arxiv": "EMPEROR-Reduced empagliflozin heart failure",
       "openalex": "What did the EMPEROR-Reduced trial show for empagliflozin in heart failure"
+    },
+    "topic": {
+      "pubmed": "EMPEROR-Reduced empagliflozin heart failure",
+      "cdc": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "clinicaltrials_gov": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "openfda": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "openalex": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "europe_pmc": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "crossref": "EMPEROR-Reduced trial empagliflozin heart failure",
+      "arxiv": "EMPEROR-Reduced empagliflozin heart failure"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -101,6 +127,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
         }
       ],
       "label": "partial",
@@ -146,6 +177,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -185,6 +221,11 @@
           "query": "production",
           "adapter": "pubmed",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
         }
       ],
       "label": "partial",
@@ -216,6 +257,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -374,6 +420,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -404,6 +456,17 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -429,6 +492,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -461,6 +530,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
@@ -501,6 +576,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -532,6 +613,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -746,6 +833,16 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -785,6 +882,1363 @@
         }
       ],
       "label": null
+    },
+    {
+      "title": "The Impact of Funding Restrictions on the Prescribing of Sodium-Glucose Cotransporter 2 Inhibitors in Adult Heart Failure Management.",
+      "snippet": "Sodium-glucose cotransporter 2 inhibitors (SGLT2is) form a part of guideline-directed medical therapy for heart failure (HF) management. It is recommended for all patients with HF unless contraindicated. In New Zealand (NZ), many patients have restricted access to SGLT2is due to the Special Authority (SA) criteria that requires fulfilment for government finding, as set by government body called the Pharmaceutical Management Agency. Empagliflozin first became funded in NZ in 2021 for the treatment of type 2 diabetes mellitus (T2DM), subject to certain access criteria (called the SA criteria). A",
+      "full_text": "Sodium-glucose cotransporter 2 inhibitors (SGLT2is) form a part of guideline-directed medical therapy for heart failure (HF) management. It is recommended for all patients with HF unless contraindicated. In New Zealand (NZ), many patients have restricted access to SGLT2is due to the Special Authority (SA) criteria that requires fulfilment for government finding, as set by government body called the Pharmaceutical Management Agency. Empagliflozin first became funded in NZ in 2021 for the treatment of type 2 diabetes mellitus (T2DM), subject to certain access criteria (called the SA criteria). After the updates from the European Society of Cardiology and the publication of the EMPEROR-Reduced (Empagliflozin Outcome Trial in Patients With Chronic Heart Failure With Reduced Ejection Fraction) and the EMPEROR-Preserved (Empagliflozin Outcome Trial in Patients With Chronic Heart Failure With Preserved Ejection Fraction) trials, its benefits in HF, independent of diabetes status, became more widely known. The SA criteria at the time of initiating this study (early 2024) included \"target glycated haemoglobin of 53 mmol/mol or less has not been achieved despite the regular use of at least one blood glucose-lowering agent (e.g., metformin, vildagliptin, or insulin) for at least 3 months\", with no funding option for patients with HF without T2DM. We aimed to assess SGLT2i prescribing at discharge following HF admission, including the proportion of patients unable to access empagliflozin due to SA funding restrictions and the proportion meeting SA criteria but not prescribed treatment for an unclear reason. We retrospectively reviewed adult patients discharged from Middlemore Hospital with HF between 1 July and 31 December 2023. Demographic and clinical data, HbA1c, eGFR, echocardiogram findings, and preadmission and discharge medicines were reviewed and assessed against the SA criteria applicable during the study period. Of 646 patients identified, 566 were included and 548 were included in the final analysis. Only 67 patients (12%) were prescribed empagliflozin at discharge. Of the 548 patients, 388 (71%) had HbA1c ≤53 mmol/mol and therefore did not meet the SA criteria; 200 (52%) of these had LVEF ≤40%. Of 93 patients with HbA1c >53 mmol/mol who were not prescribed empagliflozin, 82 (88%) had no documented reason for non-prescribing. Eleven (12%) were receiving concurrent dulaglutide, which precluded funding at the time. Significant funding and prescribing gaps for SGLT2i therapy were identified. Funding restrictions prevented many patients with HF, including those with LVEF ≤40%, from accessing empagliflozin because they did not meet T2DM-based SA criteria. A substantial proportion of patients who met the criteria were also not prescribed empagliflozin for a documented reason. Copyright © 2026 Australian and New Zealand Society of Cardiac and Thoracic Surgeons (ANZSCTS) and the Cardiac Society of Australia and New Zealand (CSANZ). Published by Elsevier B.V. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43139733/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Sun, Athena",
+        "Li, Stephen",
+        "Lee, Mildred",
+        "Ahn, John",
+        "Han, Dug Yeo",
+        "Turaga, Mansi"
+      ],
+      "venue": "Heart, lung & circulation",
+      "publication_date": "2026-Dec",
+      "doi": "10.1016/j.hlc.2026.07.1155",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43139733",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Estimating the Benefits of the Comprehensive Disease-modifying Pharmacological Treatment in Patients with Heart Failure.",
+      "snippet": "To determine the effects of the comprehensive disease-modifying pharmacological approach among patients with heart failure with reduced ejection fraction, a cross-trial, aggregate-data analysis was performed to estimate the expected combined effect of quintuple therapy by multiplying trial-level HRs, assuming independent and multiplicative treatment effects from Phase III randomised clinical trials: EMPHASIS-HF, PARADIGM-HF, pooled DAPA-HF and EMPEROR-Reduced, and pooled VICTORIA and VICTOR. The imputed aggregate treatment effects on the primary endpoint of cardiovascular death or first heart ",
+      "full_text": "To determine the effects of the comprehensive disease-modifying pharmacological approach among patients with heart failure with reduced ejection fraction, a cross-trial, aggregate-data analysis was performed to estimate the expected combined effect of quintuple therapy by multiplying trial-level HRs, assuming independent and multiplicative treatment effects from Phase III randomised clinical trials: EMPHASIS-HF, PARADIGM-HF, pooled DAPA-HF and EMPEROR-Reduced, and pooled VICTORIA and VICTOR. The imputed aggregate treatment effects on the primary endpoint of cardiovascular death or first heart failure hospitalisation were favourable to the quintuple compared with conventional therapy (HR 0.34; 95% CI [0.27-0.42]). This also occurred for cardiovascular death alone (HR 0.47; 95% CI [0.35-0.63]), first heart failure hospitalisation (HR 0.31; 95% CI [0.23-0.40]) and all-cause mortality (HR 0.51; 95% CI [0.39-0.67]). The numbers needed to treat per year for the primary outcome, cardiovascular death and first heart failure hospitalisation were 10, 23 and 15, respectively. Our findings support the potential benefit of comprehensive therapy, with the incremental role of vericiguat likely greatest in higher-risk patients or those with recent worsening heart failure. Copyright © The Author(s), 2026. Published by Radcliffe Group Ltd.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42741561/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Escobar, Carlos",
+        "Caravaca-Pérez, Pedro",
+        "Fernandez-Rodriguez, José Maria",
+        "Gomez-Otero, Ines",
+        "Lozano-Bahamonde, Ainara",
+        "Pérez-Cabeza, Alejandro I",
+        "Pérez-Silvestre, José",
+        "Rafols, Carles",
+        "Saldaña-García, Jesús",
+        "Esteban-Fernández, Alberto"
+      ],
+      "venue": "Cardiac failure review",
+      "publication_date": "2026",
+      "doi": "10.15420/cfr.2026.02",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42741561",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Implantable Cardioverter-Defibrillator Therapy in Contemporary Heart Failure Patients: An Analysis From the EMPEROR-Reduced Trial.",
+      "snippet": "The benefit of an implantable cardioverter-defibrillator (ICD) in patients with heart failure with reduced ejection fraction on foundational therapy that includes a sodium-glucose cotransporter 2 inhibitor is unknown. This study aims to evaluate the impact of an ICD among participants enrolled in EMPEROR-Reduced (Empagliflozin Outcome Trial in Patients with Chronic Heart Failure and a Reduced Ejection Fraction). Propensity score matching was used to compare outcomes in patients with and without an ICD in the placebo and empagliflozin arms of the EMPEROR-Reduced trial. Time-to-event curves and ",
+      "full_text": "The benefit of an implantable cardioverter-defibrillator (ICD) in patients with heart failure with reduced ejection fraction on foundational therapy that includes a sodium-glucose cotransporter 2 inhibitor is unknown. This study aims to evaluate the impact of an ICD among participants enrolled in EMPEROR-Reduced (Empagliflozin Outcome Trial in Patients with Chronic Heart Failure and a Reduced Ejection Fraction). Propensity score matching was used to compare outcomes in patients with and without an ICD in the placebo and empagliflozin arms of the EMPEROR-Reduced trial. Time-to-event curves and Cox regression analysis were used to evaluate the risk of the primary endpoint of sudden cardiac death (SCD). A total of 1,674 patients were included in the analysis of whom 837 (429 on placebo and 408 on empagliflozin) with an ICD at baseline were matched to 837 (424 on placebo and 413 on empagliflozin) without an ICD. Background therapy included an angiotensin-converting enzyme inhibitor/angiotensin receptor blocker/angiotensin receptor blocker-neprilysin inhibitor (≥88%); beta-blockers (≥94%), and mineralocorticoid receptor antagonists (≥65%). Cox regression analysis showed ICD vs non-ICD treatment was associated with a lower risk of SCD in both the empagliflozin (HR: 0.59; 95% CI: 0.26-1.3) and placebo arms of the trial (HR: 0.31; 95% CI: 0.13-0.74), treatment-by-ICD interaction P = 0.30. In patients with heart failure with reduced ejection fraction enrolled in EMPEROR-Reduced, those with an ICD (vs non-ICD) experienced a lower risk of SCD regardless of empagliflozin treatment. Copyright © 2026 The Authors. Published by Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42390420/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Aktaş, Mehmet K",
+        "Talha, Khawaja M",
+        "Goldenberg, Ilan",
+        "Zareba, Wojciech",
+        "Böhm, Michael",
+        "Abdin, Amr",
+        "Brueckmann, Martina",
+        "Zeller, Cordula",
+        "Zaremba-Pechmann, Liliana",
+        "Pocock, Stuart",
+        "Zannad, Faiez",
+        "Anker, Stefan D",
+        "Filippatos, Gerasimos",
+        "Butler, Javed",
+        "Ferreira, João Pedro",
+        "Packer, Milton"
+      ],
+      "venue": "JACC. Heart failure",
+      "publication_date": "2026-Aug",
+      "doi": "10.1016/j.jchf.2026.103166",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "42390420",
+      "publication_types": [
+        "Journal Article",
+        "Observational Study",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "mesh_terms": [
+        "Aged",
+        "Female",
+        "Humans",
+        "Male",
+        "Middle Aged",
+        "Angiotensin-Converting Enzyme Inhibitors",
+        "Benzhydryl Compounds",
+        "Death, Sudden, Cardiac",
+        "Defibrillators, Implantable",
+        "Glucosides",
+        "Heart Failure",
+        "Propensity Score",
+        "Sodium-Glucose Transporter 2 Inhibitors",
+        "Stroke Volume",
+        "Randomized Controlled Trials as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Should statin be used in patients with heart failure?",
+      "snippet": "Statins reduce mortality of patients with coronary artery disease (CAD). However, by protocol, trials have excluded patients with chronic heart failure. Since the prevalent etiology of heart failure is CAD, preventing CAD may prevent heart failure progression. Statins may have other beneficial effects besides cholesterol lowering, such as anti-inflammatory properties and improvement of endothelial function. On the contrary, high levels of cholesterol can be beneficial in heart failure patients on the basis of the ability of serum lipoproteins to modulate inflammatory response. Furthermore, sta",
+      "full_text": "Statins reduce mortality of patients with coronary artery disease (CAD). However, by protocol, trials have excluded patients with chronic heart failure. Since the prevalent etiology of heart failure is CAD, preventing CAD may prevent heart failure progression. Statins may have other beneficial effects besides cholesterol lowering, such as anti-inflammatory properties and improvement of endothelial function. On the contrary, high levels of cholesterol can be beneficial in heart failure patients on the basis of the ability of serum lipoproteins to modulate inflammatory response. Furthermore, statins affecting mitochondrial function can have a deleterious effect on skeletal or cardiac muscles. Despite all these conflicting data, there is no evidence from trials on the effects of statins in patients with heart failure. For this reason, the Gruppo Italiano per lo Studio della Sopravvivenza nell'Infarto Miocardico (GISSI) investigators planned a controlled trial testing the effect of statins in patients with heart failure of different etiology.",
+      "url": "https://data.cdc.gov/d/yqba-zaqn",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "yqba-zaqn",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Carvedilol Prospective Randomized Cumulative Survival (COPERNICUS) trial",
+      "snippet": "Previous trials (Metoprolol CR/XL Randomised Intervention Trial in Congestive Heart Failure [MERIT-HF], Cardiac Insufficiency Bisoprolol Study [CIBIS] II) have demonstrated a mortality benefit of β-adrenergic blockade in patients with mild to moderate heart failure. The recent Carvedilol Prospective Randomized Cumulative Survival (COPERNICUS) trial has extended these results to a more advanced patient population. This trial did not, however, include patients who could not reach compensation, patients with far advanced heart failure symptoms, or a significant number of black patients. Future st",
+      "full_text": "Previous trials (Metoprolol CR/XL Randomised Intervention Trial in Congestive Heart Failure [MERIT-HF], Cardiac Insufficiency Bisoprolol Study [CIBIS] II) have demonstrated a mortality benefit of β-adrenergic blockade in patients with mild to moderate heart failure. The recent Carvedilol Prospective Randomized Cumulative Survival (COPERNICUS) trial has extended these results to a more advanced patient population. This trial did not, however, include patients who could not reach compensation, patients with far advanced heart failure symptoms, or a significant number of black patients. Future studies of β-blockade may focus on these patients or patients with asymptomatic left ventricular dysfunction.",
+      "url": "https://data.cdc.gov/d/4p3q-v5qq",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "4p3q-v5qq",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Statins should be used in patients with heart failure",
+      "snippet": "Treatment to prevent progression of heart failure has been targeted to reverse the consequences of heart failure and to a lesser extent the cause – the atherosclerotic plaque itself. Less than 50% of patients with heart failure are treated with lipid intervention. Heart failure (New York Heart Association [NYHA] functional classes I and II) is associated with an increase in low-density lipoproteins (LDL) and triglycerides while high-density lipoproteins (HDL) is lowered. In NYHA class IV, cholesterol is reduced due to depressed production in the liver. Although lipoproteins, especially LDL and",
+      "full_text": "Treatment to prevent progression of heart failure has been targeted to reverse the consequences of heart failure and to a lesser extent the cause – the atherosclerotic plaque itself. Less than 50% of patients with heart failure are treated with lipid intervention. Heart failure (New York Heart Association [NYHA] functional classes I and II) is associated with an increase in low-density lipoproteins (LDL) and triglycerides while high-density lipoproteins (HDL) is lowered. In NYHA class IV, cholesterol is reduced due to depressed production in the liver. Although lipoproteins, especially LDL and HDL, may have some protective effect in binding and neutralising endotoxins released from the intestine during terminal heart failure, observational studies in patients with heart failure strongly suggest that lipid modification with statins may reduce progression of heart failure as well as reducing heart failure mortality.",
+      "url": "https://data.cdc.gov/d/st9y-ym6f",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "st9y-ym6f",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ELITE II and Val-HeFT are different trials: together what do they tell us?",
+      "snippet": "The Losartan Heart Failure Survival Study (ELITE II) and the Valsartan Heart Failure Trial (Val-HeFT) both evaluated the efficacy and tolerability of a selective angiotensin II receptor antagonist on morbidity and mortality in patients with symptomatic heart failure. The trials differed, however, in terms of their primary hypothesis, study design, and treatment regimens, and this must be taken into consideration when comparing and interpreting the data from these studies. The data are in many ways complementary, and add to our understanding of the optimal treatment of symptomatic heart failure",
+      "full_text": "The Losartan Heart Failure Survival Study (ELITE II) and the Valsartan Heart Failure Trial (Val-HeFT) both evaluated the efficacy and tolerability of a selective angiotensin II receptor antagonist on morbidity and mortality in patients with symptomatic heart failure. The trials differed, however, in terms of their primary hypothesis, study design, and treatment regimens, and this must be taken into consideration when comparing and interpreting the data from these studies. The data are in many ways complementary, and add to our understanding of the optimal treatment of symptomatic heart failure. Additional studies are needed, however, to fully define the role of angiotensin II receptor antagonists in the management of this very heterogeneous group of patients.",
+      "url": "https://data.cdc.gov/d/udtp-yhzi",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "udtp-yhzi",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Do all patients with heart failure require automatic implantable defibrillators for the prevention of sudden death?",
+      "snippet": "Recent clinical trials indicate that approximately two-thirds of patients in New York Heart Association (NYHA) class II and III, who comprise almost 90% of patients with heart failure, die suddenly. Patients in NYHA class IV usually die of progressive heart failure. Implantation of implantable cardioverters defibrillators (ICDs) in this population would represent a huge logistic problem and economic expense. Clinical trials have recently demonstrated that β-blocker therapy with carvedilol, bisoprolol, and toprol XL decrease the sudden death rate by almost 50%, in addition to impacting signific",
+      "full_text": "Recent clinical trials indicate that approximately two-thirds of patients in New York Heart Association (NYHA) class II and III, who comprise almost 90% of patients with heart failure, die suddenly. Patients in NYHA class IV usually die of progressive heart failure. Implantation of implantable cardioverters defibrillators (ICDs) in this population would represent a huge logistic problem and economic expense. Clinical trials have recently demonstrated that β-blocker therapy with carvedilol, bisoprolol, and toprol XL decrease the sudden death rate by almost 50%, in addition to impacting significantly on death due to worsening heart failure. This medical approach is beneficial to all patients, and should be our major therapy. However, it is reasonable to attempt to identify that subpopulations of heart failure patients who could benefit from an ICD.",
+      "url": "https://data.cdc.gov/d/vpjb-8rjv",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "vpjb-8rjv",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Biventricular pacing in heart failure: update on results from clinical trials",
+      "snippet": "Biventricular pacing or resynchronisation therapy is a non-pharmacological therapy for patients with chronic heart failure. Since being originally described in 1994, biventricular pacing has become a subject of intense interest and investigation. This review analyses the results reported in observational series and randomised trials, and seeks to answer two questions. If it works, why does it work? Which heart failure patients will it benefit?",
+      "full_text": "Biventricular pacing or resynchronisation therapy is a non-pharmacological therapy for patients with chronic heart failure. Since being originally described in 1994, biventricular pacing has become a subject of intense interest and investigation. This review analyses the results reported in observational series and randomised trials, and seeks to answer two questions. If it works, why does it work? Which heart failure patients will it benefit?",
+      "url": "https://data.cdc.gov/d/n3sd-vrbq",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "n3sd-vrbq",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exercise training in heart failure",
+      "snippet": "Chronic heart failure (CHF) is a common condition with a poor prognosis. It is associated with poor exercise tolerance and debilitating symptoms. These symptoms appear to be associated with pathophysiological changes that occur systemically in the patient with CHF. Exercise training in carefully selected patients has been shown to be safe and to improve exercise capacity. Many of the pathophysiological abnormalities of CHF are improved by training. Some studies have suggested a possible improvement in morbidity and mortality with training. This review analyzes the controlled clinical trials of",
+      "full_text": "Chronic heart failure (CHF) is a common condition with a poor prognosis. It is associated with poor exercise tolerance and debilitating symptoms. These symptoms appear to be associated with pathophysiological changes that occur systemically in the patient with CHF. Exercise training in carefully selected patients has been shown to be safe and to improve exercise capacity. Many of the pathophysiological abnormalities of CHF are improved by training. Some studies have suggested a possible improvement in morbidity and mortality with training. This review analyzes the controlled clinical trials of exercise training in CHF published to date.",
+      "url": "https://data.cdc.gov/d/36hn-ih62",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "36hn-ih62",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03057977 — EMPagliflozin outcomE tRial in Patients With chrOnic heaRt Failure With Reduced Ejection Fraction (EMPEROR-Reduced)",
+      "snippet": "COMPLETED. Heart Failure. The aim of the study is to investigate the safety and efficacy of empagliflozin versus placebo on top of guideline-directed medical therapy in patients with heart failure with reduced ejection fraction.",
+      "full_text": "The aim of the study is to investigate the safety and efficacy of empagliflozin versus placebo on top of guideline-directed medical therapy in patients with heart failure with reduced ejection fraction.",
+      "url": "https://clinicaltrials.gov/study/NCT03057977",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03057977",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT07599345 — Emulation of the EMPEROR-Reduced Trial Using Healthcare Claims Data",
+      "snippet": "COMPLETED. Heart Failure With Reduced Ejection Fraction, Chronic Heart Failure. Investigators are building an empirical evidence base for real world data through large-scale emulation of randomized controlled trials. The investigators' goal is to understand for what types of clinical questions real world data analyses can be conducted with confidence and how to implement such studies.",
+      "full_text": "Investigators are building an empirical evidence base for real world data through large-scale emulation of randomized controlled trials. The investigators' goal is to understand for what types of clinical questions real world data analyses can be conducted with confidence and how to implement such studies.",
+      "url": "https://clinicaltrials.gov/study/NCT07599345",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT07599345",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure With Reduced Ejection Fraction",
+        "Chronic Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05129722 — Polydiuretic Therapy for HFpEF, a Randomised Controlled Trial",
+      "snippet": "TERMINATED. Heart Failure With Preserved Ejection Fraction. Heart Failure (HF) in Australia affects 1-2% of the population. Heart failure with preserved ejection fraction (HFpEF) refers to a syndrome of clinical heart failure without impairment of systolic cardiac function. HFpEF has few therapeutic agents that are proven to improve outcomes and it was only recently, the published EMPEROR-Preserved trial demonstrated that empagliflozin, a sodium-glucose co",
+      "full_text": "Heart Failure (HF) in Australia affects 1-2% of the population. Heart failure with preserved ejection fraction (HFpEF) refers to a syndrome of clinical heart failure without impairment of systolic cardiac function. HFpEF has few therapeutic agents that are proven to improve outcomes and it was only recently, the published EMPEROR-Preserved trial demonstrated that empagliflozin, a sodium-glucose cotransporter 2 inhibitor (SGLT2i) reduced composite outcome of heart failure hospitalisation and cardiovascular death by 21% among patients with HFpEF.\\[1\\] HFpEF therapies have traditionally aimed at providing symptomatic relief and treating coexisting illnesses.\n\nThis multi-centre randomised clinical trial aims to establish the feasibility of a fixed low dose combination polypill consisting of bumetanide 0.5 mg, eplerenone 25 mg, and empagliflozin 10 mg in patients with HFpEF compared against empagliflozin 10 mg monotherapy in patients with HFpEF.\n\nFixed dose combination low dose diuretics of this nature have not been rigorously studied in patients with HFpEF, and this study aims to help improve the treatment paradigm for this patient population.",
+      "url": "https://clinicaltrials.gov/study/NCT05129722",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05129722",
+      "trial_status": "TERMINATED",
+      "conditions": [
+        "Heart Failure With Preserved Ejection Fraction"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT03057951 — EMPagliflozin outcomE tRial in Patients With chrOnic heaRt Failure With Preserved Ejection Fraction (EMPEROR-Preserved)",
+      "snippet": "COMPLETED. Heart Failure. This is a study in adults with chronic heart failure. People with chronic heart failure may need to be hospitalised for their condition. Some people with chronic heart failure may eventually die from their condition. The purpose of the study is to find out whether a medicine called empagliflozin lowers the chances of patients having to go to hospital for heart failure and whether it improves their",
+      "full_text": "This is a study in adults with chronic heart failure. People with chronic heart failure may need to be hospitalised for their condition. Some people with chronic heart failure may eventually die from their condition. The purpose of the study is to find out whether a medicine called empagliflozin lowers the chances of patients having to go to hospital for heart failure and whether it improves their survival. The study is open to patients with a type of chronic heart failure called chronic heart failure with preserved ejection fraction.\n\nParticipants stay in the study until researchers have enough information about how effective empagliflozin is. It is expected that participants who enter at the very beginning of the enrolment period may be in the study for over 3 years, while participants who enter near the end of the enrolment period may be in the study for less than 2 years. The participants are put into 2 groups. It is decided by chance who gets into which group. One group gets empagliflozin tablets every day and the other group gets placebo tablets every day. Placebo tablets look like empagliflozin tablets but contain no medicine.\n\nParticipants visit the doctors regularly. During these visits, the doctors collect information about the participant's health. The doctors want to know how many patients had to go to hospital because of heart failure or who died from cardiovascular disease.",
+      "url": "https://clinicaltrials.gov/study/NCT03057951",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT03057951",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NCT05050500 — Effects of Dapagliflozin on Inflammatory Factorslevel and Prognosis in Type 2 Diabetes With Acute Myocardial Infarction",
+      "snippet": "COMPLETED. Myocardial Infarction, Diabete Type 2, Glucose Intolerance. Dapagliflozin is one of the SGLT-2 inhibiters. Recent clinical trials have demonstrated that SGLT-2 inhibitors are effective for treating heart failure. The DAPA-HF clinical trial has demonstrated that the effects of empagliflozin and dapagliflozin improve renal outcomes and reduce all-cause and cardiovascular death in patients with HFrEF\\[1\\]. However, its effect on myocardial infarction, the mos",
+      "full_text": "Dapagliflozin is one of the SGLT-2 inhibiters. Recent clinical trials have demonstrated that SGLT-2 inhibitors are effective for treating heart failure. The DAPA-HF clinical trial has demonstrated that the effects of empagliflozin and dapagliflozin improve renal outcomes and reduce all-cause and cardiovascular death in patients with HFrEF\\[1\\]. However, its effect on myocardial infarction, the most common disease leading to death in the population, has not been evaluated sufficiently. A meta-analysis has demonstrated that compared with the control, SGLT2 inhibitor is associated with a reduction in the incidence of major adverse cardiovascular events (MACEs), myocardial infarction, cardiovascular mortality and all-cause mortality\\[2\\]. It seems that dapagliflozin might be effective for patients with acute myocardial infarction based on these studies. Thus, this study aims to evaluate the effect of dapagliflozin on short-term prognosis in patients with acute myocardial infarction compared to placebo.\n\n1. Faiez Zannad, João Pedro Ferreira, Stuart J Pocock et el. SGLT2 inhibitors in patients with heart failure with reduced ejection fraction: a meta-analysis of the EMPEROR-Reduced and DAPA-HF trials. Lancet. 2020 Sep 19;396(10254):819-829.\n2. Cai-Yan Zou, Xue-Kui Liu, Yi-Quan Sang et el. Effects of SGLT2 inhibitors on cardiovascular outcomes and mortality in type 2 diabetes: A meta-analysis. Medicine (Baltimore). 2019 Dec;98(49):e18245.",
+      "url": "https://clinicaltrials.gov/study/NCT05050500",
+      "_adapter": "clinicaltrials_gov",
+      "authors": [],
+      "venue": "ClinicalTrials.gov",
+      "publication_date": null,
+      "document_type": "clinical_trial",
+      "nct_id": "NCT05050500",
+      "trial_status": "COMPLETED",
+      "conditions": [
+        "Myocardial Infarction",
+        "Diabete Type 2",
+        "Glucose Intolerance"
+      ],
+      "retrieval_method": "clinicaltrials_study_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "clinicaltrials_gov",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Empagliflozin in Patients With Heart Failure, Reduced Ejection Fraction, and Volume Overload: EMPEROR-Reduced Trial",
+      "snippet": "BACKGROUND: Investigators have hypothesized that sodium-glucose cotransporter 2 (SGLT2) inhibitors exert diuretic effects that contribute to their ability to reduce serious heart failure events, and this action is particularly important in patients with fluid retention. OBJECTIVES: This study sought to evaluate the effects of the SGLT2 inhibitor empagliflozin on symptoms, health status, and major heart failure outcomes in patients with and without recent volume overload. METHODS: This double-blind randomized trial compared the effects of empagliflozin and placebo in 3,730 patients with heart f",
+      "full_text": "BACKGROUND: Investigators have hypothesized that sodium-glucose cotransporter 2 (SGLT2) inhibitors exert diuretic effects that contribute to their ability to reduce serious heart failure events, and this action is particularly important in patients with fluid retention. OBJECTIVES: This study sought to evaluate the effects of the SGLT2 inhibitor empagliflozin on symptoms, health status, and major heart failure outcomes in patients with and without recent volume overload. METHODS: This double-blind randomized trial compared the effects of empagliflozin and placebo in 3,730 patients with heart failure and a reduced ejection fraction, with or without diabetes. Approximately 40% of the patients had volume overload in the 4 weeks before study enrollment. RESULTS: Patients with recent volume overload were more likely to have been hospitalized for heart failure and to have received an intravenous diuretic agent in an outpatient setting in the previous 12 months, and to experience a heart failure event following randomization, even though they were more likely to be treated with high doses of a loop diuretic agent as an outpatient (all p < 0.001). When compared with placebo, empagliflozin reduced the composite risk of cardiovascular death or hospitalization for heart failure, decreased total hospitalizations for heart failure, and improved health status and functional class. Yet despite the predisposition of patients with recent volume overload to fluid retention, the magnitude of these benefits (even after 1 month of treatment) was not more marked in patients with recent volume overload (interaction p values > 0.05). Changes in body weight, hematocrit, and natriuretic peptides (each potentially indicative of a diuretic action of SGLT2 inhibitors) did not track each other closely in their time course or in individual patients. CONCLUSIONS: Taken together, study findings do not support a dominant role of diuresis in mediating the physiological changes or clinical benefits of SGLT2 inhibitors on the course of heart failure in patients with a reduced ejection fraction. (EMPagliflozin outcomE tRial in Patients With chrOnic heaRt Failure With Reduced Ejection Fraction [EMPEROR-Reduced]; NCT03057977).",
+      "url": "https://openalex.org/W3136177409",
+      "_adapter": "openalex",
+      "authors": [
+        "Milton Packer",
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Gerasimos S Filippatos",
+        "João Pedro Ferreira",
+        "Stuart Pocock",
+        "Naveed A. Sattar",
+        "Martina Brueckmann",
+        "Waheed Jamal",
+        "Daniel Cotton",
+        "Tomoko Iwata",
+        "Faiez M. Zannad"
+      ],
+      "venue": "Journal of the American College of Cardiology",
+      "publication_date": "2021",
+      "doi": "10.1016/j.jacc.2021.01.033",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "SGLT2 inhibitors",
+        "heart failure with reduced ejection fraction",
+        "fluid overload",
+        "diuresis",
+        "fluid retention",
+        "heart failure hospitalization",
+        "cardiovascular mortality",
+        "health status",
+        "functional class",
+        "natriuretic peptides",
+        "loop diuretics",
+        "diabetes mellitus",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Empagliflozin and health-related quality of life outcomes in patients with heart failure with reduced ejection fraction: the EMPEROR-Reduced trial",
+      "snippet": "AIMS: In this secondary analysis of the EMPEROR-Reduced trial, we sought to evaluate whether the benefits of empagliflozin varied by baseline health status and how empagliflozin impacted patient-reported outcomes in patients with heart failure with reduced ejection fraction. METHODS AND RESULTS: Health status was assessed by the Kansas City Cardiomyopathy Questionnaires-clinical summary score (KCCQ-CSS). The influence of baseline KCCQ-CSS (analyzed by tertiles) on the effect of empagliflozin on major outcomes was examined using Cox proportional hazards models. Responder analyses were performed",
+      "full_text": "AIMS: In this secondary analysis of the EMPEROR-Reduced trial, we sought to evaluate whether the benefits of empagliflozin varied by baseline health status and how empagliflozin impacted patient-reported outcomes in patients with heart failure with reduced ejection fraction. METHODS AND RESULTS: Health status was assessed by the Kansas City Cardiomyopathy Questionnaires-clinical summary score (KCCQ-CSS). The influence of baseline KCCQ-CSS (analyzed by tertiles) on the effect of empagliflozin on major outcomes was examined using Cox proportional hazards models. Responder analyses were performed to assess the odds of improvement and deterioration in KCCQ scores related to treatment with empagliflozin. Empagliflozin reduced the primary outcome of cardiovascular death or heart failure hospitalization regardless of baseline KCCQ-CSS tertiles [hazard ratio (HR) 0.83 (0.68-1.02), HR 0.74 (0.58-0.94), and HR 0.61 (0.46-0.82) for <62.5, 62.6-85.4, and ≥85.4 score tertiles, respectively; P-trend = 0.10]. Empagliflozin improved KCCQ-CSS, total symptom score, and overall summary score at 3, 8, and 12 months. More patients on empagliflozin had ≥5-point [odds ratio (OR) 1.20 (1.05-1.37)], 10-point [OR 1.26 (1.10-1.44)], and 15-point [OR 1.29 (1.12-1.48)] improvement and fewer had ≥5-point [OR 0.75 (0.64-0.87)] deterioration in KCCQ-CSS at 3 months. These benefits were sustained at 8 and 12 months and were similar for other KCCQ domains. CONCLUSION: Empagliflozin improved cardiovascular death or heart failure hospitalization risk across the range of baseline health status. Empagliflozin improved health status across various domains, and this benefit was sustained during long-term follow-up. CLINICAL TRIAL REGISTRATION: URL: https://www.clinicaltrials.gov. Unique identifier: NCT03057977.",
+      "url": "https://openalex.org/W3118491390",
+      "_adapter": "openalex",
+      "authors": [
+        "Javed Butler",
+        "Stefan D. Anker",
+        "Gerasimos S Filippatos",
+        "Muhammad Shahzeb Khan",
+        "João Pedro Ferreira",
+        "Stuart Pocock",
+        "Nadia Giannetti",
+        "James L. Januzzi",
+        "Ileana L. Piña",
+        "Carolyn S.P. Lam",
+        "Piotr P. Ponikowski",
+        "Naveed A. Sattar",
+        "Subodh Verma",
+        "Martina Brueckmann",
+        "Waheed Jamal",
+        "Ola Vedin",
+        "Barbara Peil",
+        "Cordula Zeller",
+        "Faiez M. Zannad",
+        "Milton Packer"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2021",
+      "doi": "10.1093/eurheartj/ehaa1007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "heart failure with reduced ejection fraction",
+        "health-related quality of life",
+        "Kansas City Cardiomyopathy Questionnaire",
+        "patient-reported outcomes",
+        "baseline health status",
+        "responder analysis",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "EMPEROR-Reduced trial",
+        "SGLT2 inhibitors",
+        "symptom scores",
+        "treatment response variability",
+        "long-term follow-up",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Empagliflozin on Cardiovascular and Renal Outcomes in Patients With Heart Failure by Baseline Diabetes Status: Results From the EMPEROR-Reduced Trial",
+      "snippet": "BACKGROUND: Sodium-glucose cotransporter 2 inhibitors improve outcomes in patients with heart failure with reduced ejection fraction, but additional information is needed about whether glycemic status influences the magnitude of their benefits on heart failure and renal events. METHODS: Patients with Class II-IV heart failure and a left ventricular ejection fraction ≤40% were randomized to receive empagliflozin (10 mg daily) or placebo in addition to recommended therapy. We prespecified a comparison of the effect of empagliflozin in patients with and without diabetes. RESULTS: Of the 3730 pati",
+      "full_text": "BACKGROUND: Sodium-glucose cotransporter 2 inhibitors improve outcomes in patients with heart failure with reduced ejection fraction, but additional information is needed about whether glycemic status influences the magnitude of their benefits on heart failure and renal events. METHODS: Patients with Class II-IV heart failure and a left ventricular ejection fraction ≤40% were randomized to receive empagliflozin (10 mg daily) or placebo in addition to recommended therapy. We prespecified a comparison of the effect of empagliflozin in patients with and without diabetes. RESULTS: Of the 3730 patients enrolled, 1856 (50%) had diabetes, 1268 (34%) had prediabetes (hemoglobin A1c [HbA1c] 5.7-6.4%), and 606 (16%) had normoglycemia (HbA1c <5.7%). The risks of the primary outcome (cardiovascular death or hospitalization for heart failure), total hospitalizations for heart failure, and adverse renal outcomes were higher in patients with diabetes, but were similar between patients with prediabetes and normoglycemia. Empagliflozin reduced the risk of the primary outcome in patients with and without diabetes (hazard ratio, 0.72 [95% CI, 0.60-0.87] and 0.78 [95% CI, 0.64-0.97], respectively, P-interaction=0.57). Patients with and without diabetes also did not differ with respect to the effect of empagliflozin on total hospitalizations for heart failure, on the decline in estimated glomerular filtration rate over time, and on the risk of serious adverse renal outcomes. Among these end points, the effects of the drug did not differ in patients with prediabetes or normoglycemia. When analyzed as a continuous variable, baseline HbA1c did not significantly modify the benefits of empagliflozin on the primary outcome (P-interaction=0.40). Empagliflozin did not lower HbA1c in patients with prediabetes or normoglycemia and was not associated with increased risk of hypoglycemia. CONCLUSIONS: In EMPEROR-Reduced (Empagliflozin Outcome Trial in Patients With Chronic Heart Failure With Reduced Ejection Fraction), empagliflozin significantly improved cardiovascular and renal outcomes in patients with heart failure and a reduced ejection fraction, independent of baseline diabetes status and across the continuum of HbA1c. Registration: URL: https://www.clinicaltrials.gov; Unique identifier: NCT03057977.",
+      "url": "https://openalex.org/W3103126890",
+      "_adapter": "openalex",
+      "authors": [
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Gerasimos S Filippatos",
+        "Muhammad Shahzeb Khan",
+        "Nikolaus Marx",
+        "Carolyn S.P. Lam",
+        "Sven Schnaidt",
+        "Anne Pernille Ofstad",
+        "Martina Brueckmann",
+        "Waheed Jamal",
+        "E A Bocchi",
+        "Piotr P. Ponikowski",
+        "Sergio V. Perrone",
+        "James L. Januzzi",
+        "Subodh Verma",
+        "Michael Böhm",
+        "João Pedro Ferreira",
+        "Stuart Pocock",
+        "Faiez M. Zannad",
+        "Milton Packer"
+      ],
+      "venue": "Circulation",
+      "publication_date": "2020",
+      "doi": "10.1161/circulationaha.120.051824",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "heart failure with reduced ejection fraction",
+        "SGLT2 inhibitors",
+        "diabetes status",
+        "prediabetes",
+        "normoglycemia",
+        "glycemic control",
+        "baseline HbA1c",
+        "cardiovascular outcomes",
+        "heart failure hospitalization",
+        "renal outcomes",
+        "estimated glomerular filtration rate decline",
+        "hypoglycemia",
+        "EMPEROR-Reduced trial",
+        "subgroup analysis",
+        "Heart Failure Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Influence of neprilysin inhibition on the efficacy and safety of empagliflozin in patients with chronic heart failure and a reduced ejection fraction: the EMPEROR-Reduced trial",
+      "snippet": "AIMS: We evaluated the influence of sacubitril/valsartan on the effects of sodium-glucose cotransporter 2 (SGLT2) inhibition with empagliflozin in patients with heart failure and a reduced ejection fraction. METHODS AND RESULTS: The EMPEROR-Reduced trial randomized 3730 patients with heart failure and an ejection fraction ≤40% to placebo or empagliflozin (10 mg/day), in addition to recommended treatment for heart failure, for a median of 16 months. A total of 727 patients (19.5%) received sacubitril/valsartan at baseline. Analysis of the effect of neprilysin inhibition was 1 of 12 pre-specifie",
+      "full_text": "AIMS: We evaluated the influence of sacubitril/valsartan on the effects of sodium-glucose cotransporter 2 (SGLT2) inhibition with empagliflozin in patients with heart failure and a reduced ejection fraction. METHODS AND RESULTS: The EMPEROR-Reduced trial randomized 3730 patients with heart failure and an ejection fraction ≤40% to placebo or empagliflozin (10 mg/day), in addition to recommended treatment for heart failure, for a median of 16 months. A total of 727 patients (19.5%) received sacubitril/valsartan at baseline. Analysis of the effect of neprilysin inhibition was 1 of 12 pre-specified subgroups. Patients receiving a neprilysin inhibitor were particularly well-treated, as evidenced by lower systolic pressures, heart rates, N-terminal prohormone B-type natriuretic peptide, and greater use of cardiac devices (all P < 0.001) when compared with those not receiving sacubitril/valsartan. Nevertheless, when compared with placebo, empagliflozin reduced the risk of cardiovascular death or hospitalization for heart failure in patients receiving or not receiving sacubitril/valsartan [hazard ratio 0.64 (95% CI 0.45-0.89), P = 0.009 and hazard ratio 0.77 (95% CI 0.66-0.90), P = 0.0008, respectively, interaction P = 0.31]. Empagliflozin slowed the rate of decline in estimated glomerular filtration rate by 1.92 ± 0.80 mL/min/1.73 m2/year in patients taking a neprilysin inhibitor (P = 0.016) and by 1.71 ± 0.35 mL/min/1.73 m2/year in patients not taking a neprilysin inhibitor (P < 0.0001), interaction P = 0.81. Combined inhibition of SGLT2 and neprilysin was well-tolerated. CONCLUSION: The effects on empagliflozin to reduce the risk of heart failure and renal events are not diminished in intensively treated patients who are receiving sacubitril/valsartan. Combined treatment with both SGLT2 and neprilysin inhibitors can be expected to yield substantial additional benefits.",
+      "url": "https://openalex.org/W3124689165",
+      "_adapter": "openalex",
+      "authors": [
+        "Milton Packer",
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Gerasimos S Filippatos",
+        "João Pedro Ferreira",
+        "Stuart Pocock",
+        "Hans‐Peter Brunner‐La Rocca",
+        "Stefan P. Janssens",
+        "Hiroyuki Tsutsui",
+        "Jian Zhang",
+        "Martina Brueckmann",
+        "Waheed Jamal",
+        "Daniel Cotton",
+        "Tomoko Iwata",
+        "Janet M. Schnee",
+        "Faiez M. Zannad"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2021",
+      "doi": "10.1093/eurheartj/ehaa968",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "sacubitril/valsartan",
+        "neprilysin inhibition",
+        "SGLT2 inhibition",
+        "heart failure with reduced ejection fraction",
+        "EMPEROR-Reduced trial",
+        "drug interactions",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "renal function decline",
+        "estimated glomerular filtration rate",
+        "N-terminal proBNP",
+        "drug safety",
+        "combination therapy",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Regional and ethnic influences on the response to empagliflozin in patients with heart failure and a reduced ejection fraction: the EMPEROR-Reduced trial",
+      "snippet": "AIMS: The aim of this article is to explore the influence of region and race/ethnicity on the effects of empagliflozin in the Empagliflozin Outcome Trial in Patients with Chronic Heart Failure and a Reduced Ejection Fraction (EMPEROR-Reduced) trial. METHODS AND RESULTS: Of 3730 patients, 1353 (36.3%) were enrolled in Europe, 1286 (34.5%) in Latin America, 425 (11.4%) in North America, and 493 (13.2%) in Asia; 2629 (70.5%) were White, 257 (6.9%) Black, and 672 (18.0%) Asian. Placebo event rates (per 100 patient-years) for cardiovascular death or heart failure (HF) hospitalization varied by regi",
+      "full_text": "AIMS: The aim of this article is to explore the influence of region and race/ethnicity on the effects of empagliflozin in the Empagliflozin Outcome Trial in Patients with Chronic Heart Failure and a Reduced Ejection Fraction (EMPEROR-Reduced) trial. METHODS AND RESULTS: Of 3730 patients, 1353 (36.3%) were enrolled in Europe, 1286 (34.5%) in Latin America, 425 (11.4%) in North America, and 493 (13.2%) in Asia; 2629 (70.5%) were White, 257 (6.9%) Black, and 672 (18.0%) Asian. Placebo event rates (per 100 patient-years) for cardiovascular death or heart failure (HF) hospitalization varied by region (Asia 27.7, North America 26.4, Latin America 21.4, and Europe 17.5) and race/ethnicity (Black 34.4, Asian 24.3, and White 18.7); driven by differences in HF hospitalization. The ratio of total HF hospitalization to cardiovascular death varied from 5.4 in Asia and 4.8 in North America to 2.1 in Europe; and from 4.8 in Black and 4.2 in Asian to 2.2 in White patients. Groups with the highest ratio had the greatest reduction in the primary outcome with empagliflozin. Inclusion of outpatient worsening HF episodes added more events in Europe vs. other regions; enhanced the placebo event rates in Europe vs. other regions; and increased the relative risk reduction with empagliflozin in Europe from 6% to 26%. CONCLUSIONS: There were notable differences in the placebo event rates for major HF events across diverse regions and race/ethnic groups. The benefit of empagliflozin was most pronounced in groups with the highest ratio of HF hospitalization to cardiovascular death. Regional differences were attenuated when the definition of HF events was expanded to include outpatient worsening HF events.",
+      "url": "https://openalex.org/W3173475545",
+      "_adapter": "openalex",
+      "authors": [
+        "Carolyn S.P. Lam",
+        "João Pedro Ferreira",
+        "Egon Pfarr",
+        "David Sim",
+        "Hiroyuki Tsutsui",
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Gerasimos S Filippatos",
+        "Stuart Pocock",
+        "Naveed A. Sattar",
+        "Subodh Verma",
+        "Martina Brueckmann",
+        "Janet M. Schnee",
+        "Daniel Cotton",
+        "Faiez M. Zannad",
+        "Milton Packer"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2021",
+      "doi": "10.1093/eurheartj/ehab360",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "heart failure with reduced ejection fraction",
+        "regional variation",
+        "race and ethnicity",
+        "EMPEROR-Reduced trial",
+        "cardiovascular mortality",
+        "heart failure hospitalization",
+        "SGLT2 inhibitors",
+        "treatment effect heterogeneity",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Uric acid and sodium-glucose cotransporter-2 inhibition with empagliflozin in heart failure with reduced ejection fraction: the EMPEROR-reduced trial",
+      "snippet": "BACKGROUND: The sodium-glucose cotransporter-2 inhibitor empagliflozin decreases the risk of cardiovascular death or hospitalization for heart failure (HF) in patients with HF with reduced ejection fraction. Empagliflozin reduces serum uric acid (SUA), but the relevance of this effect in patients with HF is unclear. This study aimed to investigate the effect of empagliflozin on SUA levels and the therapeutic efficacy of empagliflozin in relation to SUA. METHODS: The association between SUA and the composite primary outcome of cardiovascular death or hospitalization for worsening HF, its compon",
+      "full_text": "BACKGROUND: The sodium-glucose cotransporter-2 inhibitor empagliflozin decreases the risk of cardiovascular death or hospitalization for heart failure (HF) in patients with HF with reduced ejection fraction. Empagliflozin reduces serum uric acid (SUA), but the relevance of this effect in patients with HF is unclear. This study aimed to investigate the effect of empagliflozin on SUA levels and the therapeutic efficacy of empagliflozin in relation to SUA. METHODS: The association between SUA and the composite primary outcome of cardiovascular death or hospitalization for worsening HF, its components, and all-cause mortality was investigated in 3676 patients of the EMPEROR-Reduced trial (98.6% of the study cohort). The treatment effect of empagliflozin was studied in relation to SUA as continuous variable, to clinical hyperuricaemia (SUA >5.7 mg/dL for women, >7.0 mg/dL for men) and in subgroups of patients of tertiles of SUA. RESULTS: Hyperuricaemia was prevalent in 53% of patients with no sex differences. Elevated SUA (highest tertile, mean SUA 9.38 ± 1.49 mg/dL) was associated with advanced severity of HF and with worst outcome [composite outcome, hazard ratio (HR) 1.64 (95% confidence interval, CI 1.28-2.10); cardiovascular mortality, HR 1.98 (95% CI 1.35-2.91); all-cause mortality, HR 1.8 (95% CI 1.29-2.49), all P < 0.001] in multivariate adjusted analyses, as compared with the lowest tertile. SUA was reduced following treatment with empagliflozin at 4 weeks (vs. placebo: -1.12 ± 0.04 mg/dL, P < 0.0001) and remained lower throughout follow-up, with a similar reduction in all prespecified subgroups. Empagliflozin reduced events of clinically relevant hyperuricaemia (acute gout, gouty arthritis or initiation of anti-gout therapy) by 32% [HR 0.68 (95% CI 0.52-0.89), P = 0.004]. The beneficial effect of empagliflozin on the primary endpoint was independent of baseline SUA [HR 0.76 (95% CI 0.65-0.88), P < 0.001) and of the change in SUA at 4 weeks [HR 0.81 (95% CI 0.69-0.95), P = 0.012]. As a hypothesis-generating finding, an interaction between SUA and treatment effect suggested a benefit of empagliflozin on mortality (cardiovascular and all-cause mortality) in patients in elevated SUA (P for interaction = 0.005 and = 0.011, respectively). CONCLUSION: Hyperuricaemia is common in HF and is an independent predictor of advanced disease severity and increased mortality. Empagliflozin induced a rapid and sustained reduction of SUA levels and of clinical events related to hyperuricaemia. The benefit of empagliflozin on the primary outcome was observed independently of SUA.",
+      "url": "https://openalex.org/W4283823643",
+      "_adapter": "openalex",
+      "authors": [
+        "Wolfram Doehner",
+        "Stefan D. Anker",
+        "Javed Butler",
+        "Faiez M. Zannad",
+        "Gerasimos S Filippatos",
+        "João Pedro Ferreira",
+        "Afshin Salsali",
+        "Carolyn Kaempfer",
+        "Martina Brueckmann",
+        "Stuart Pocock",
+        "James L. Januzzi",
+        "Milton Packer"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2022",
+      "doi": "10.1093/eurheartj/ehac320",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "sodium-glucose cotransporter 2 inhibition",
+        "serum uric acid",
+        "hyperuricemia",
+        "heart failure with reduced ejection fraction",
+        "EMPEROR-Reduced trial",
+        "cardiovascular mortality",
+        "all-cause mortality",
+        "hospitalization for worsening heart failure",
+        "gout flares",
+        "gout",
+        "SGLT2 inhibitors",
+        "urate-lowering therapy",
+        "Heart Failure Treatment and Management",
+        "Gout, Hyperuricemia, Uric Acid",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "EMPEROR-Reduced trial: empagliflozin in patients with heart failure and low ejection fraction",
+      "snippet": "Pozadí: U nemocných se srdečním selháním s i bez diabetes mellitus inhibitory sodíkoglukózového kotransportéru 2 (SGLT2) inhibitory snižují závažné příhody srdečního selhání. Jsou potřeba další důkazy pro SGLT2 inhibitory pro nemocné se srdečním selháním, především u těch s významně sníženou ejekční frakcí a se zvýšenými natriuretickými peptidy.",
+      "full_text": "Pozadí: U nemocných se srdečním selháním s i bez diabetes mellitus inhibitory sodíkoglukózového kotransportéru 2 (SGLT2) inhibitory snižují závažné příhody srdečního selhání. Jsou potřeba další důkazy pro SGLT2 inhibitory pro nemocné se srdečním selháním, především u těch s významně sníženou ejekční frakcí a se zvýšenými natriuretickými peptidy.",
+      "url": "https://openalex.org/W3107010803",
+      "_adapter": "openalex",
+      "authors": [
+        "Jindřich Špinar",
+        "Lenka Špinarová",
+        "Jiří Vítovec"
+      ],
+      "venue": "Intervenční a akutní kardiologie",
+      "publication_date": "2020",
+      "doi": "10.36290/kar.2020.051",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "heart failure",
+        "reduced ejection fraction",
+        "SGLT2 inhibitors",
+        "natriuretic peptides",
+        "EMPEROR-Reduced trial",
+        "diabetes mellitus",
+        "heart failure outcomes",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management",
+        "Cardiovascular Function and Risk Factors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Cost-effectiveness analysis of empagliflozin in patients with heart failure with reduced ejection fraction in Japan based on the EMPEROR-Reduced trial",
+      "snippet": "BACKGROUND: Several studies have reported the cost-effectiveness of sodium-glucose co-transporter 2 inhibitors in heart failure patients; however, their economic implications have not been sufficiently elucidated in Japan. METHODS: A Markov cohort model was developed to evaluate the cost-effectiveness of empagliflozin plus standard of care (SoC) vs. SoC for patients with heart failure with reduced ejection fraction (HFrEF) in Japan. Model inputs, including risk of clinical events, costs, and utilities based on Kansas City Cardiomyopathy Questionnaire Clinical Summary Scores were derived from E",
+      "full_text": "BACKGROUND: Several studies have reported the cost-effectiveness of sodium-glucose co-transporter 2 inhibitors in heart failure patients; however, their economic implications have not been sufficiently elucidated in Japan. METHODS: A Markov cohort model was developed to evaluate the cost-effectiveness of empagliflozin plus standard of care (SoC) vs. SoC for patients with heart failure with reduced ejection fraction (HFrEF) in Japan. Model inputs, including risk of clinical events, costs, and utilities based on Kansas City Cardiomyopathy Questionnaire Clinical Summary Scores were derived from EMPEROR-Reduced trial data, published literature, and a claims database. RESULTS: The model predicted lower lifetime hospitalizations for heart failure (HHFs) and additional quality-adjusted life-years (QALYs; 0.21) for empagliflozin plus SoC vs. SoC in the overall population. Increased costs of ¥100,495/patient ($772/patient), primarily driven by higher drug costs of ¥239,558/patient ($1,840/patient), were largely offset by reduced HHF management costs of -¥166,160/patient (-$1,276/patient), yielding an incremental cost-effectiveness ratio (ICER) of ¥469,672/QALY ($3,608/QALY). Results were consistent among subgroups and sensitivity analyses. In probabilistic sensitivity analysis, 82.5 % of runs were below the Japanese ICER reference value of ¥5,000,000/QALY ($38,408/QALY). CONCLUSIONS: Empagliflozin was demonstrated to be cost-effective for HFrEF patients in Japan based on the EMPEROR-Reduced trial data.",
+      "url": "https://openalex.org/W4322487914",
+      "_adapter": "openalex",
+      "authors": [
+        "Hiroyuki Tsutsui",
+        "Hiroyuki Sakamaki",
+        "Shin‐ichi Momomura",
+        "Yasushi Sakata",
+        "Yutaro Kotobuki",
+        "Stephan Linden",
+        "Odette S. Reifsnider",
+        "Pal Rakonczai",
+        "Matthew Stargardter",
+        "Tatsunori Murata",
+        "Tetsuaki Hirase",
+        "Daisuke Nitta"
+      ],
+      "venue": "Journal of Cardiology",
+      "publication_date": "2023",
+      "doi": "10.1016/j.jjcc.2023.02.007",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "empagliflozin",
+        "heart failure with reduced ejection fraction",
+        "cost-effectiveness",
+        "SGLT2 inhibitors",
+        "EMPEROR-Reduced trial",
+        "quality-adjusted life years",
+        "hospital costs",
+        "drug costs",
+        "Markov cohort model",
+        "Japan",
+        "Health Systems, Economic Evaluations, Quality of Life",
+        "Heart Failure Treatment and Management",
+        "Diabetes Treatment and Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sodium-Glucose Cotransporter 2 Inhibitors: A Scoping Review of Current Evidence, Mechanisms, and Adverse Effects",
+      "snippet": "Sodium-Glucose Cotransporter 2 Inhibitors: A Scoping Review of Current Evidence, Mechanisms, and Adverse Effects",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/13664655",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-16",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "subject_terms": [
+        "Type 2 diabetes",
+        "congestive heart failure",
+        "Chronic Kidney Disease",
+        "Sglt2 Inhibitors",
+        "Cardiovascular-kidney-metabolic Syndrome"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Incretin-Based Therapies and SGLT2 Inhibitors in Obesity-Associated HFpEF: A Systematic Review of Direct and BMI-Stratified Randomized Evidence.",
+      "snippet": "<b>Background/Objectives:</b> Incretin-based therapies have been tested in trials specifically enrolling patients with obesity-related heart failure with preserved ejection fraction (HFpEF), whereas much of the obesity-relevant evidence for sodium-glucose cotransporter 2 (SGLT2) inhibitors derives from body mass index (BMI) subgroups of broader heart-failure trials. We synthesized these evidence streams separately and evaluated their directness and certainty. <b>Methods:</b> PubMed, Web of Science Core Collection, and CENTRAL were searched from inception through 1 July 2026, with supplementary",
+      "full_text": "<b>Background/Objectives:</b> Incretin-based therapies have been tested in trials specifically enrolling patients with obesity-related heart failure with preserved ejection fraction (HFpEF), whereas much of the obesity-relevant evidence for sodium-glucose cotransporter 2 (SGLT2) inhibitors derives from body mass index (BMI) subgroups of broader heart-failure trials. We synthesized these evidence streams separately and evaluated their directness and certainty. <b>Methods:</b> PubMed, Web of Science Core Collection, and CENTRAL were searched from inception through 1 July 2026, with supplementary searches of ClinicalTrials.gov, reference lists, trial names, registration numbers, protocols, and appendices. Randomized trials and randomized trial-derived analyses were eligible if they provided obesity- or BMI-relevant data for health status, 6 min walk distance (6MWD), body weight, or heart-failure/cardiovascular-death outcomes. Risk of bias was evaluated with RoB 2 and certainty with GRADE. Drug classes and evidence strata were analyzed separately. <b>Results:</b> The database searches identified 5258 records; 4461 unique records were screened, 48 reports underwent full-text assessment, and 41 reports were linked to 12 randomized trial programs. Twelve reports from 10 independent trials contributed unique quantitative estimates. In obesity-specific trials, incretin-based therapy improved KCCQ-CSS by 7.38 points (95% CI 5.51 to 9.26; I<sup>2</sup> = 0%; moderate certainty), increased 6MWD by 17.60 m (95% CI 11.86 to 23.35; I<sup>2</sup> = 0%; moderate certainty), and reduced weight by 9.56 percentage points (95% CI -12.71 to -6.42; I<sup>2</sup> = 95.0%; moderate certainty). SUMMIT reported fewer cardiovascular-death or worsening-heart-failure events (HR 0.62, 95% CI 0.41 to 0.95; moderate certainty). For SGLT2 inhibitors, the primary blinded functional synthesis based on two subgroup analyses favored treatment for 6MWD (16.85 m, 95% CI 5.19 to 28.50; I<sup>2</sup> = 11.2%; low certainty), but inference was highly imprecise under t-based Hartung-Knapp analysis. Weight effects were not pooled across evidence tiers: the exact BMI ≥ 30 kg/m<sup>2</sup> EMPEROR-Preserved estimate was -1.48 kg (95% CI -1.84 to -1.13; low certainty), while obesity-enriched trials provided supportive but indirect estimates. In BMI ≥ 30 kg/m<sup>2</sup> strata from EMPEROR-Preserved and DELIVER, the exploratory pooled event estimate was HR 0.80 (95% CI 0.69 to 0.91; I<sup>2</sup> = 12.5%; low certainty), whereas the modified Hartung-Knapp 95% CI was 0.33 to 1.95. <b>Conclusions:</b> Obesity-specific randomized evidence supports clinically relevant improvements in symptoms, functional capacity, and weight with incretin-based therapies. SGLT2 estimates in patients with obesity or high BMI generally favored treatment but were less direct and less certain because they were frequently subgroup-derived, sometimes included participants with LVEF 41-49%, and were based on few independent trials. The findings do not establish class superiority or test a phenotype-guided treatment strategy; rather, they generate a hypothesis for phenotype-informed treatment selection.",
+      "url": "https://doi.org/10.3390/jcm15228885",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Liu H",
+        "Han Q",
+        "Ji Y",
+        "Zhu Y",
+        "Liu C",
+        "Wang F",
+        "Chen J",
+        "Zhu Z",
+        "Ge J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-11-13",
+      "doi": "10.3390/jcm15228885",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43090917",
+      "subject_terms": [
+        "Obesity",
+        "Meta-analysis",
+        "Systematic review",
+        "body mass index",
+        "Sglt2 Inhibitor",
+        "Heart Failure With Preserved Ejection Fraction",
+        "Incretin-based Therapy",
+        "Semaglutide",
+        "Tirzepatide"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SGLT2 Inhibitors in Heart Failure and Comorbidities: Multidimensional Mechanisms and Clinical Evidence.",
+      "snippet": "Heart failure and diabetes mellitus frequently coexist. These two conditions mutually exacerbate each other, significantly increasing the risks of cardiovascular death and rehospitalization. Sodium-glucose cotransporter 2 inhibitors have demonstrated unexpected and profound cardioprotective effects beyond glycemic control in cardiovascular outcome trials, driving a paradigm shift in heart failure treatment. A literature search was conducted to identify key studies, including landmark randomized controlled trials, meta-analyses, and real-world evidence studies. The findings show that sodium-glu",
+      "full_text": "Heart failure and diabetes mellitus frequently coexist. These two conditions mutually exacerbate each other, significantly increasing the risks of cardiovascular death and rehospitalization. Sodium-glucose cotransporter 2 inhibitors have demonstrated unexpected and profound cardioprotective effects beyond glycemic control in cardiovascular outcome trials, driving a paradigm shift in heart failure treatment. A literature search was conducted to identify key studies, including landmark randomized controlled trials, meta-analyses, and real-world evidence studies. The findings show that sodium-glucose cotransporter 2 inhibitors exert cardioprotective effects through multiple mechanisms including hemodynamic optimization, myocardial energy metabolism reprogramming, ionic homeostasis regulation, anti-inflammatory and antioxidant effects, and renoprotection. Real-world evidence studies validate these findings across broader populations. Clear benefits are also observed in special populations, including elderly and frail patients and patients with cancer therapy-related cardiac dysfunction. Regarding safety, although increased risks of genital infections and volume depletion exist, these are generally manageable, while risks of acute kidney injury are significantly reduced, indicating favorable overall tolerability. In sum, sodium-glucose cotransporter 2 inhibitors have established themselves as a cornerstone therapy for patients with heart failure and type 2 diabetes. Future research should focus on elucidating direct cardiac mechanisms, optimizing implementation in routine care, exploring novel combination strategies, and advancing precision medicine-guided individualized treatment. Type 1 diabetes, by contrast, remains a distinct research question and requires dedicated efficacy and safety studies, with particular attention to ketoacidosis risk.",
+      "url": "https://doi.org/10.3390/life16111802",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wu Z",
+        "Tang C"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-26",
+      "doi": "10.3390/life16111802",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "43090623",
+      "subject_terms": [
+        "Diabetes mellitus",
+        "Heart Failure",
+        "cardioprotection",
+        "Clinical Trial",
+        "Sglt2 Inhibitors"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Concordance Between Trial Efficacy and Real-World Effectiveness of Sodium-Glucose Cotransporter 2 Inhibitors in Heart Failure With Reduced Ejection Fraction: A Systematic Review and Meta-Analysis.",
+      "snippet": "Randomized trials established the efficacy of sodium-glucose cotransporter 2 (SGLT2) inhibitors in heart failure with reduced ejection fraction (HFrEF). We assessed whether their effectiveness in routine practice is concordant with trial efficacy, appraising and pooling each evidence stream separately. PubMed/MEDLINE, Cochrane Central Register of Controlled Trials (CENTRAL), and ClinicalTrials.gov were searched from January 1, 2015 to July 2026 for randomized trials and comparative observational studies of SGLT2 inhibitors vs. placebo or nonuse in adults with left ventricular ejection fraction",
+      "full_text": "Randomized trials established the efficacy of sodium-glucose cotransporter 2 (SGLT2) inhibitors in heart failure with reduced ejection fraction (HFrEF). We assessed whether their effectiveness in routine practice is concordant with trial efficacy, appraising and pooling each evidence stream separately. PubMed/MEDLINE, Cochrane Central Register of Controlled Trials (CENTRAL), and ClinicalTrials.gov were searched from January 1, 2015 to July 2026 for randomized trials and comparative observational studies of SGLT2 inhibitors vs. placebo or nonuse in adults with left ventricular ejection fraction ≤40% reporting mortality or heart failure hospitalization. Risk of bias was assessed with the Cochrane Risk of Bias 2 and the Newcastle-Ottawa Scale. Adjusted all-cause mortality was pooled by random-effects meta-analysis with the Hartung-Knapp adjustment; other outcomes were synthesized narratively. Trial and observational estimates were never combined, and certainty was graded with the Grading of Recommendations Assessment, Development and Evaluation (GRADE) criteria. Eleven studies were included (two trials and nine observational). For all-cause mortality, the pooled observational HR (0.75, 95% CI 0.71-0.79; I² = 0%) indicated a larger apparent benefit than the pooled trial estimate (HR 0.87, 0.77-0.98). In one registry, the association attenuated to borderline nonsignificance after adjustment for background therapy. For heart failure hospitalization, a consistent trial benefit (HR 0.69, 0.62-0.78) contrasted with attenuated or null real-world estimates (HR 0.84-1.03). Real-world mortality associations with SGLT2 inhibitors in HFrEF are directionally concordant with trial efficacy, but their larger magnitude most plausibly reflects residual confounding, including co-prescription of other guideline-directed therapy. Real-world hospitalization estimates diverged from trials, likely reflecting outcome ascertainment. With very low-certainty observational evidence, the trial estimate remains the best guide to causal benefit.",
+      "url": "https://doi.org/10.7759/cureus.118487",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Hassanien A",
+        "Elhenedy M",
+        "Elgohari M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-24",
+      "doi": "10.7759/cureus.118487",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42926911",
+      "subject_terms": [
+        "Meta-analysis",
+        "Systematic review",
+        "Comparative Effectiveness",
+        "Sglt2 Inhibitors",
+        "Heart Failure With Reduced Ejection Fraction",
+        "Real-world Evidence"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Effect of Sodium-Glucose Cotransporter-2 (SGLT-2) Inhibitors on Chronic Kidney Disease Progression: A Systematic Review.",
+      "snippet": "Chronic kidney disease (CKD) is a major global health concern characterized by progressive loss of kidney function and an increased risk of cardiovascular morbidity and mortality. Sodium-glucose cotransporter-2 (SGLT-2) inhibitors, initially developed as antihyperglycemic agents for the treatment of type 2 diabetes mellitus (T2DM), have subsequently demonstrated substantial renoprotective effects that extend beyond glycemic control. This systematic review aimed to evaluate current evidence regarding the effects of SGLT-2 inhibitors on CKD progression in adults with and without diabetes. A comp",
+      "full_text": "Chronic kidney disease (CKD) is a major global health concern characterized by progressive loss of kidney function and an increased risk of cardiovascular morbidity and mortality. Sodium-glucose cotransporter-2 (SGLT-2) inhibitors, initially developed as antihyperglycemic agents for the treatment of type 2 diabetes mellitus (T2DM), have subsequently demonstrated substantial renoprotective effects that extend beyond glycemic control. This systematic review aimed to evaluate current evidence regarding the effects of SGLT-2 inhibitors on CKD progression in adults with and without diabetes. A comprehensive literature search was conducted in PubMed/MEDLINE, Scopus, and Google Scholar from database inception through October 2025. Eligible studies included randomized controlled trials (RCTs), systematic reviews and meta-analyses, and prospective or retrospective observational cohort studies evaluating kidney outcomes, including CKD progression, changes in estimated glomerular filtration rate (eGFR), doubling of serum creatinine, and progression to end-stage kidney disease (ESKD). The review was conducted in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 guidelines. Thirty-two studies met the inclusion criteria, comprising 13 RCTs, eight systematic reviews and meta-analyses, and 11 observational cohort studies. Across randomized trials, SGLT-2 inhibitors consistently reduced CKD progression and major adverse kidney outcomes and slowed the decline in kidney function. Dedicated kidney outcome trials demonstrated substantial reductions in adverse kidney outcomes, while meta-analytic evidence confirmed preservation of kidney function across diverse CKD populations, including individuals without diabetes. Real-world observational studies further supported these findings, demonstrating slower eGFR decline and favorable kidney outcomes in routine clinical practice. SGLT-2 inhibitors were generally well tolerated, and meta-analytic evidence demonstrated a reduced risk of acute kidney injury among patients with CKD. Collectively, the available evidence indicates that SGLT-2 inhibitors substantially slow CKD progression and reduce adverse kidney outcomes across diverse CKD populations, including patients with and without diabetes. Their consistent efficacy and favorable safety profile support their role as cornerstone nephroprotective agents in contemporary CKD management. Further research is warranted to clarify their long-term efficacy and safety in underrepresented populations, particularly patients with advanced CKD and non-albuminuric disease.",
+      "url": "https://doi.org/10.7759/cureus.115840",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Nenova DD",
+        "Yankov YG",
+        "Chausheva GM"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-09-05",
+      "doi": "10.7759/cureus.115840",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42840550",
+      "subject_terms": [
+        "Systematic review",
+        "kidney failure",
+        "Chronic Kidney Disease",
+        "Acute Kidney Injury",
+        "Estimated Glomerular Filtration Rate",
+        "Sglt-2 Inhibitors",
+        "Nephroprotection",
+        "Ckd Progression",
+        "Sodium-glucose Cotransporter-2 Inhibitors",
+        "Kidney Outcomes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Correction to: Effect of Empagliflozin on the Clinical Stability of Patients With Heart Failure and a Reduced Ejection Fraction: The EMPEROR-Reduced Trial",
+      "snippet": "Correction to: Effect of Empagliflozin on the Clinical Stability of Patients With Heart Failure and a Reduced Ejection Fraction: The EMPEROR-Reduced Trial",
+      "full_text": null,
+      "url": "https://doi.org/10.1161/cir.0000000000000954",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Circulation",
+      "publication_date": "2021",
+      "doi": "10.1161/cir.0000000000000954",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "EMPEROR reduced - empagliflozin in patients with heart failure and reduced ejection fraction",
+      "snippet": "EMPEROR reduced - empagliflozin in patients with heart failure and reduced ejection fraction",
+      "full_text": null,
+      "url": "https://doi.org/10.36290/vnl.2021.006",
+      "_adapter": "crossref",
+      "authors": [
+        "Jindřich Špinar",
+        "Lenka Špinarová",
+        "Jiří Vítovec"
+      ],
+      "venue": "Vnitřní lékařství",
+      "publication_date": "2021",
+      "doi": "10.36290/vnl.2021.006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Effectiveness of empagliflozin in patients with heart failure and COPD: Results from EMPEROR-Preserved and EMPEROR-Reduced",
+      "snippet": "Abstract Background Heart failure (HF) and chronic obstructive pulmonary disease (COPD) are chronic, progressive syndromes that share numerous risk factors and clinical symptoms. We sought to analyse the relationship between COPD status and outcomes in patients receiving empagliflozin or placebo in the EMPEROR-Preserved and EMPEROR-Reduced trials. Methods and results We analyzed data of 9,718 patients, including 1,238 (12.7%) with COPD. Compared to patients without COPD, patients with COPD were more likely to be in NYHA class III (19.4 vs. 28.4%), to be male (62.4 vs. 69.0%), to have higher bo",
+      "full_text": "Abstract Background Heart failure (HF) and chronic obstructive pulmonary disease (COPD) are chronic, progressive syndromes that share numerous risk factors and clinical symptoms. We sought to analyse the relationship between COPD status and outcomes in patients receiving empagliflozin or placebo in the EMPEROR-Preserved and EMPEROR-Reduced trials. Methods and results We analyzed data of 9,718 patients, including 1,238 (12.7%) with COPD. Compared to patients without COPD, patients with COPD were more likely to be in NYHA class III (19.4 vs. 28.4%), to be male (62.4 vs. 69.0%), to have higher body mass index (29.0±5.7 vs. 29.5±6.1 kg/m2), to be white, to be smoker or ex-smoker (47.1 vs. 71.9%), to be older (69.6±10.5 vs. 72.1±8.7y, all p&amp;lt;0.0001), to have a longer duration of HF (5.0 vs. 5.4y, p=0.04), to have higher haemoglobin and high-sensitivity troponin T values (both p&amp;lt;0.01), and a trend towards more advanced kidney dysfunction. Patients with COPD exhibited a higher adjusted risk of reaching the primary endpoint of first HF hospitalization or CV death compared to those without COPD (adjusted hazard ratio [HR] 1.52, 95% confidence interval [95% CI] 1.28-1.80, p&amp;lt;0.0001). The favorable impact of empagliflozin on the primary outcome remained consistent regardless of COPD status at baseline (no COPD: HR 0.76, 95% CI 0.68-0.84, COPD: HR 0.82, 95% CI 0.66-1.03, p for interaction 0.50, Figure). The effects on HF hospitalizations, cardiovascular and all-cause mortality were not affected by COPD status. The Kansas City Cardiomyopathy Questionnaire showed similar improvement in patients with or without COPD treated with empagliflozin. The distribution of adverse events was comparable between patients receiving empagliflozin and those on placebo, irrespective of COPD status at baseline. Conclusions COPD is frequently encountered in patients with HF and associated with worse outcomes. Among patients with COPD, treatment with empagliflozin is associated with consistent efficacy on outcomes and improvement in quality of life as in patients without COPD.",
+      "url": "https://doi.org/10.1093/eurheartj/ehae666.1171",
+      "_adapter": "crossref",
+      "authors": [
+        "S Von Haehling",
+        "J Butler",
+        "S D Anker"
+      ],
+      "venue": "European Heart Journal",
+      "publication_date": "2024",
+      "doi": "10.1093/eurheartj/ehae666.1171",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "107 Empagliflozin in heart failure with a preserved ejection fraction ≥50%: results from the emperor-preserved clinical trial",
+      "snippet": "107 Empagliflozin in heart failure with a preserved ejection fraction ≥50%: results from the emperor-preserved clinical trial",
+      "full_text": null,
+      "url": "https://doi.org/10.1136/heartjnl-2022-bcs.107",
+      "_adapter": "crossref",
+      "authors": [
+        "Zaheer Yousef"
+      ],
+      "venue": "Heart failure",
+      "publication_date": "2022",
+      "doi": "10.1136/heartjnl-2022-bcs.107",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact Failure Detector",
+      "snippet": "This work proposes a new and flexible unreliable failure detector whose output is related to the trust level of a set of processes. By expressing the relevance of each process of the set by an impact factor value, our approach allows the tuning of the detector output, making possible a softer or stricter monitoring. The idea behind our proposal is that, according to an acceptable margin of failures and the impact factor assigned to processes, in some scenarios, the failure of some low impact processes may not change the user confidence in the set of processes, while the crash of a high impact ",
+      "full_text": "This work proposes a new and flexible unreliable failure detector whose output is related to the trust level of a set of processes. By expressing the relevance of each process of the set by an impact factor value, our approach allows the tuning of the detector output, making possible a softer or stricter monitoring. The idea behind our proposal is that, according to an acceptable margin of failures and the impact factor assigned to processes, in some scenarios, the failure of some low impact processes may not change the user confidence in the set of processes, while the crash of a high impact factor process may seriously affect it. We outline the application scenarios and the proposed unreliable failure detector, giving a detailed account of the concept on which it is based.",
+      "url": "https://arxiv.org/abs/1404.6415v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anubis G. M. Rossetto",
+        "Cláudio F. R. Geyer",
+        "Luciana Arantes",
+        "Pierre Sens"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2014-04-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1404.6415v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Can complexity decrease in Congestive Heart failure?",
+      "snippet": "The complexity of a signal can be measured by the Recurrence period density entropy (RPDE) from the reconstructed phase space. We have chosen a window based RPDE method for the classification of signals, as RPDE is an average entropic measure of the whole phase space. We have observed the changes in the complexity in cardiac signals of normal healthy person (NHP) and congestive heart failure patients (CHFP). The results show that the cardiac dynamics of a healthy subject is more complex and random compare to the same for a heart failure patient, whose dynamics is more deterministic. We have co",
+      "full_text": "The complexity of a signal can be measured by the Recurrence period density entropy (RPDE) from the reconstructed phase space. We have chosen a window based RPDE method for the classification of signals, as RPDE is an average entropic measure of the whole phase space. We have observed the changes in the complexity in cardiac signals of normal healthy person (NHP) and congestive heart failure patients (CHFP). The results show that the cardiac dynamics of a healthy subject is more complex and random compare to the same for a heart failure patient, whose dynamics is more deterministic. We have constructed a general threshold to distinguish the border line between a healthy and a congestive heart failure dynamics. The results may be useful for wide range for physiological and biomedical analysis.",
+      "url": "https://arxiv.org/abs/1508.01734v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sayan Mukherjee",
+        "Sanjay Kumar Palit",
+        "Santo Banerjee",
+        "M. R. K. Ariffin",
+        "Lamberto Rondoni",
+        "D. K. Bhattacharya"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-08-06",
+      "doi": "10.1016/j.physa.2015.07.030",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1508.01734v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predicting Heart Failure with Attention Learning Techniques Utilizing Cardiovascular Data",
+      "snippet": "Cardiovascular diseases (CVDs) encompass a group of disorders affecting the heart and blood vessels, including conditions such as coronary artery disease, heart failure, stroke, and hypertension. In cardiovascular diseases, heart failure is one of the main causes of death and also long-term suffering in patients worldwide. Prediction is one of the risk factors that is highly valuable for treatment and intervention to minimize heart failure. In this work, an attention learning-based heart failure prediction approach is proposed on EHR(electronic health record) cardiovascular data such as ejecti",
+      "full_text": "Cardiovascular diseases (CVDs) encompass a group of disorders affecting the heart and blood vessels, including conditions such as coronary artery disease, heart failure, stroke, and hypertension. In cardiovascular diseases, heart failure is one of the main causes of death and also long-term suffering in patients worldwide. Prediction is one of the risk factors that is highly valuable for treatment and intervention to minimize heart failure. In this work, an attention learning-based heart failure prediction approach is proposed on EHR(electronic health record) cardiovascular data such as ejection fraction and serum creatinine. Moreover, different optimizers with various learning rate approaches are applied to fine-tune the proposed approach. Serum creatinine and ejection fraction are the two most important features to predict the patient's heart failure. The computational result shows that the RMSProp optimizer with 0.001 learning rate has a better prediction based on serum creatinine. On the other hand, the combination of SGD optimizer with 0.01 learning rate exhibits optimum performance based on ejection fraction features. Overall, the proposed attention learning-based approach performs very efficiently in predicting heart failure compared to the existing state-of-the-art such as LSTM approach.",
+      "url": "https://arxiv.org/abs/2407.08289v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ershadul Haque",
+        "Manoranjan Paul",
+        "Faranak Tohidi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.08289v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DeFA: Dependency-Guided Failure Attribution for LLM Agents",
+      "snippet": "Errors in LLM agent executions and their visible consequences can be separated by many steps, making decisive-error localization a matter of understanding both step content and step dependencies. We introduce DeFA, a dependency-guided framework for agent failure attribution. DeFA first combines protocol relations and semantic dependencies into an event dependency graph spanning the trajectory. It then identifies events that may violate task requirements and traces their sources and subsequent effects to construct a failure propagation graph. Finally, DeFA uses step evidence and the steps' role",
+      "full_text": "Errors in LLM agent executions and their visible consequences can be separated by many steps, making decisive-error localization a matter of understanding both step content and step dependencies. We introduce DeFA, a dependency-guided framework for agent failure attribution. DeFA first combines protocol relations and semantic dependencies into an event dependency graph spanning the trajectory. It then identifies events that may violate task requirements and traces their sources and subsequent effects to construct a failure propagation graph. Finally, DeFA uses step evidence and the steps' roles in failure propagation to identify the decisive error, responsible agent, and error category. To support long trajectories, DeFA partitions executions into segments and combines the current segment's detailed content with summaries of the other segments, giving local diagnosis access to global execution context. Across Who and When and the Who and When Pro text subset, DeFA achieves the highest responsible-agent and exact step accuracy with all evaluated backbones, and the highest failure-mode accuracy among taxonomy-aligned methods on Pro. Further experiments on image and video trajectories demonstrate its applicability to multimodal failure attribution. Ablations support the contributions of segmentation, the event dependency graph, and the failure propagation graph. Using DeFA's diagnostic feedback for skill evolution in Trace2Skill improves downstream task accuracy by 6-15 percentage points over the native pipeline, showing that the diagnoses can also support agent improvement on subsequent tasks.",
+      "url": "https://arxiv.org/abs/2610.01256v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Bo Deng",
+        "Xinlei Zheng",
+        "Yi Wei",
+        "Kang Zhou",
+        "Chongyang Tao",
+        "Renzhao Liang",
+        "Xuanren Chen",
+        "Lifan Guo",
+        "Chi Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2610.01256v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Shesop Healthcare: Android application to monitor heart rate variance, display influenza and stress condition using Polar H7",
+      "snippet": "Shesop is an integrated system to make human lives more easily and to help people in terms of healthcare. Stress and influenza classification is a part of Shesop's application for a healthcare devices such as smartwatch, polar and fitbit. The main objective of this paper is to create a proper application to implement the stress and influenza classification. The application use Android studio, XML and Java. Also, while creating this application, all design and program is considered to be available for future updates. The application needs an android smartphone with Bluetooth Low Energy technolo",
+      "full_text": "Shesop is an integrated system to make human lives more easily and to help people in terms of healthcare. Stress and influenza classification is a part of Shesop's application for a healthcare devices such as smartwatch, polar and fitbit. The main objective of this paper is to create a proper application to implement the stress and influenza classification. The application use Android studio, XML and Java. Also, while creating this application, all design and program is considered to be available for future updates. The application needs an android smartphone with Bluetooth Low Energy technology (bluetooth v4.0 or above). SheSop application will accommodate data entry, device picker, data gathering process, result and saving the result. In the end, we could use the polar H7 and this application to get a real-time heart rate, Heart rate variability and diagnose our stress and influenza condition.",
+      "url": "https://arxiv.org/abs/1607.04771v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Andrien Ivander Wijaya",
+        "Ary Setijadi Prihatmanto",
+        "Rifki Wijaya"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-07-16",
+      "doi": "10.13140/RG.2.1.1400.4729",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1607.04771v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes_added_at": "2026-11-25T01:02:13+0100",
@@ -992,5 +2446,36 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 1134.4,
+      "cdc": 1101.2,
+      "clinicaltrials_gov": 368.9,
+      "openfda": 861.9,
+      "openalex": 1087.0,
+      "europe_pmc": 8848.5,
+      "crossref": 4581.3,
+      "arxiv": 430.2
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "EMPEROR-Reduced trial empagliflozin heart failure",
+    "keyword_query": "EMPEROR-Reduced empagliflozin heart failure",
+    "subject": [
+      "EMPEROR-Reduced",
+      "trial",
+      "empagliflozin"
+    ],
+    "facet": [
+      "heart",
+      "failure"
+    ],
+    "captured_at": "2026-12-08T06:46:10Z"
   }
 }

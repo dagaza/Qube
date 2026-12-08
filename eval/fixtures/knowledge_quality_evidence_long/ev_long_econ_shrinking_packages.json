@@ -38,6 +38,14 @@
       "openalex": "Shrinkflation and its effect on consumers and measured inflation",
       "crossref": "Shrinkflation and its effect on consumers and measured inflation",
       "arxiv": "Shrinkflation and its effect on consumers and measured inflation"
+    },
+    "topic": {
+      "repec": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+      "world_bank": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+      "oecd": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+      "openalex": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+      "crossref": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+      "arxiv": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation"
     }
   },
   "routes": {
@@ -78,6 +86,25 @@
         "oecd",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "repec",
+        "world_bank",
+        "oecd",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -96,6 +123,14 @@
       "openalex": 723.8,
       "crossref": 3975.4,
       "arxiv": 925.8
+    },
+    "topic": {
+      "repec": 176.1,
+      "world_bank": 92.3,
+      "oecd": 110.3,
+      "openalex": 694.5,
+      "crossref": 2241.0,
+      "arxiv": 792.2
     }
   },
   "gold_route_discipline": "economics",
@@ -167,6 +202,11 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -191,6 +231,11 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -239,6 +284,11 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -263,6 +313,11 @@
           "query": "production",
           "adapter": "world_bank",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -311,6 +366,11 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -335,6 +395,11 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -357,6 +422,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "oecd",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "oecd",
           "rank": 2
         }
@@ -479,6 +549,11 @@
           "query": "production",
           "adapter": "oecd",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -519,6 +594,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -642,6 +722,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 3
         }
@@ -1751,6 +1836,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1929,6 +2020,12 @@
           "adapter": "arxiv",
           "rank": 6,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1958,6 +2055,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 7,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
           "route_added": true
         }
       ],
@@ -2387,7 +2490,814 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "110111 — 110111:Bread and cereals (Class)",
+      "snippet": "110111:Bread and cereals (Class)",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/110111",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "110111",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "1101110 — 1101110:Bread and cereals",
+      "snippet": "1101110:Bread and cereals",
+      "full_text": null,
+      "url": "https://data.worldbank.org/indicator/1101110",
+      "_adapter": "world_bank",
+      "authors": [
+        "World Bank"
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "1101110",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.0.MLongDev0 — Mean Log Deviation, GE(0)",
+      "snippet": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "full_text": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "url": "https://data.worldbank.org/indicator/3.0.MLongDev0",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.0.MLongDev0",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "3.1.MLongDev0 — Mean Log Deviation, GE(0), Rural",
+      "snippet": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "full_text": "The parameter α in the GE class represents the weight given to distances between incomes at different parts of the income distribution, and can take any real value. For lower values of α, GE is more sensitive to changes in the lower tail of the distribution, and for higher values GE is more sensitive to changes that affect the upper tail. GE(1) is the Theil index.",
+      "url": "https://data.worldbank.org/indicator/3.1.MLongDev0",
+      "_adapter": "world_bank",
+      "authors": [
+        "LAC Equity Lab tabulations of SEDLAC (CEDLAS and the World Bank)."
+      ],
+      "venue": "World Bank Open Data",
+      "publication_date": null,
+      "document_type": "statistical_indicator",
+      "indicator_id": "3.1.MLongDev0",
+      "retrieval_method": "world_bank_indicator_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "world_bank",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES@DF_PRICES_CONTRIB — Contribution to year-on-year inflation by COICOP 1999 by country",
+      "snippet": "Contribution to year-on-year inflation by COICOP 1999 by country",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES@DF_PRICES_CONTRIB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_CONTRIB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB — Contribution to year-on-year inflation by COICOP 2018 by country",
+      "snippet": "Contribution to year-on-year inflation by COICOP 2018 by country",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_CONTRIB",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO@DF_GVA — Gross value added by main economic activity - Regions",
+      "snippet": "Gross value added by main economic activity - Regions",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO@DF_GVA&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO@DF_GVA",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DSD_REG_ECO_ROPI@DF_ECO_ROPI — Economic statistics ROPI-adjusted for inflation - Regions (for 'Developer API')",
+      "snippet": "Economic statistics ROPI-adjusted for inflation - Regions (for 'Developer API')",
+      "full_text": null,
+      "url": "https://data-explorer.oecd.org/vis?df[ds]=DisseminateFinalDMZ&df[id]=DSD_REG_ECO_ROPI@DF_ECO_ROPI&df[ag]=OECD",
+      "_adapter": "oecd",
+      "authors": [
+        "Organisation for Economic Co-operation and Development"
+      ],
+      "venue": "OECD Data Explorer",
+      "publication_date": null,
+      "document_type": "statistical_release",
+      "dataflow_id": "OECD.CFE.EDS,DSD_REG_ECO_ROPI@DF_ECO_ROPI",
+      "retrieval_method": "oecd_dataflow_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "oecd",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "\"Let's Go Shopping at the Square\" Cleveland's Leading Downtown Department Stores: A Business Legacy",
+      "snippet": "This book is a tribute to the eight major downtown Cleveland department stores and their many loyal customers. For over 150 years, these large stores dominated the local retail scene. They represented exciting places that not only provided a full range of goods and services all under one roof, but also, offered a special shopping adventure every time their customers visited.",
+      "full_text": "This book is a tribute to the eight major downtown Cleveland department stores and their many loyal customers. For over 150 years, these large stores dominated the local retail scene. They represented exciting places that not only provided a full range of goods and services all under one roof, but also, offered a special shopping adventure every time their customers visited.",
+      "url": "https://openalex.org/W137765793",
+      "_adapter": "openalex",
+      "authors": [
+        "Richard Klein"
+      ],
+      "venue": "EngagedScholarship @ Cleveland State University (Cleveland State University)",
+      "publication_date": "2014",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "department stores",
+        "downtown Cleveland",
+        "retail history",
+        "shopping",
+        "department store customers",
+        "American History and Culture",
+        "Consumer Retail Behavior Studies",
+        "Biographical and Historical Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Financial stability, deflation, and monetary policy",
+      "snippet": "The paper explores the relationship between financial stability, deflation, and monetary policy. A discussion of narrow liquidity, broad liquidity, market liquidity, and financial distress provides the foundation for the analysis. There are two preliminary conclusions. Equity prices are a misleading guide for interest rate policy. Monetary policy tactics protect market liquidity while maximizing the central bank's leverage over longer-term interest rates and aggregate demand. Monetary policy is a fundamental source of deflation and stagnation risk when price stability is fully credible. A cent",
+      "full_text": "The paper explores the relationship between financial stability, deflation, and monetary policy. A discussion of narrow liquidity, broad liquidity, market liquidity, and financial distress provides the foundation for the analysis. There are two preliminary conclusions. Equity prices are a misleading guide for interest rate policy. Monetary policy tactics protect market liquidity while maximizing the central bank's leverage over longer-term interest rates and aggregate demand. Monetary policy is a fundamental source of deflation and stagnation risk when price stability is fully credible. A central bank can be fooled by its own credibility for low inflation into being insufficiently preemptive in a business expansion. Then monetary policy can be constrained by the zero bound from reducing real interest rates enough in the subsequent contraction. The chain of events that leads to deflation and stagnation can be weakened or broken in a number of places. Monetary policy has the power to preempt deflation and the power to overcome the zero bound to restore prosperity after a deflationary shock. Fiscal policy is likely to be relatively ineffective at best and counterproductive at worst.",
+      "url": "https://openalex.org/W3126132791",
+      "_adapter": "openalex",
+      "authors": [
+        "Marvin S. Goodfriend"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2001",
+      "doi": "10.2139/ssrn.2182229",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "financial stability",
+        "deflation",
+        "monetary policy",
+        "liquidity",
+        "market liquidity",
+        "financial distress",
+        "central bank credibility",
+        "zero lower bound",
+        "real interest rates",
+        "aggregate demand",
+        "business cycles",
+        "fiscal policy",
+        "price stability",
+        "stock prices",
+        "Monetary Policy and Economic Impact",
+        "Economic theories and models"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Limits of Financial Equity: The Federal Reserve, the Depression of 1921, and the End of Wilsonian Progressivism",
+      "snippet": "The Limits of Financial Equity: The Federal Reserve, the Depression of 1921, and the End of Wilsonian Progressivism is an examination of monetary policy and centralized macroeconomic planning in the American economy during the inflationary spiral of the 1910s that culminated in the Depression of 1921. Put forward for consideration is the successful populist campaign for agricultural credit equity by the burgeoning Federal Reserve System; set against a backdrop of intentional inflation, world and domestic citizens competed against as the price and supply chain distortions perpetuated by the pol",
+      "full_text": "The Limits of Financial Equity: The Federal Reserve, the Depression of 1921, and the End of Wilsonian Progressivism is an examination of monetary policy and centralized macroeconomic planning in the American economy during the inflationary spiral of the 1910s that culminated in the Depression of 1921. Put forward for consideration is the successful populist campaign for agricultural credit equity by the burgeoning Federal Reserve System; set against a backdrop of intentional inflation, world and domestic citizens competed against as the price and supply chain distortions perpetuated by the policing of American commerce by the Food Administration, A. Mitchell Palmer’s Department of Justice, and the United States Railroad Administration. Through the extensive use of state and federal financial statements, newspaper reports, and personal papers of the vested parties, the road to the forgotten Depression of 1921 is laid bare and with it the pitfalls of activist governance—from expert management of the economy toward equitable ends to the pitfalls of inflationary finance to the scapegoat of corporate greed—that would return in the crash of 1929 and distort our world view of economic and social ills in every downturn to the present.",
+      "url": "https://openalex.org/W4379378840",
+      "_adapter": "openalex",
+      "authors": [
+        "Terril Hebert"
+      ],
+      "venue": "Louisiana State University",
+      "publication_date": "2022",
+      "doi": "10.31390/gradschool_theses.5692",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "Federal Reserve",
+        "monetary policy",
+        "agricultural credit",
+        "populist movements",
+        "food administration",
+        "Department of Justice",
+        "corporate greed",
+        "financial equity",
+        "Political and Economic history of UK and US",
+        "Monetary Policy and Economic Impact",
+        "Economic Theory and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Finance & Development, June 2009",
+      "snippet": "'Crisis Shakes Europe: Stark Choices Ahead' looks at the harsh toll of the crisis on both Europe's advanced and emerging economies because of the global nature of the shocks that have hit both the financial sector and the real economy, and because of Europe's strong regional and global trade links. Marek Belka, Director of the IMF's European Department, writes in our lead article that beyond the immediate need for crisis management, Europe must revisit the frameworks on which the European Union is based because many have been revealed to be flawed or missing. But in many respects, one key Euro",
+      "full_text": "'Crisis Shakes Europe: Stark Choices Ahead' looks at the harsh toll of the crisis on both Europe's advanced and emerging economies because of the global nature of the shocks that have hit both the financial sector and the real economy, and because of Europe's strong regional and global trade links. Marek Belka, Director of the IMF's European Department, writes in our lead article that beyond the immediate need for crisis management, Europe must revisit the frameworks on which the European Union is based because many have been revealed to be flawed or missing. But in many respects, one key European institution has proved its mettle—the euro. Both Charles Wyplosz and Barry Eichengreen discuss the future of the common currency. Also in this issue, IMF economists rank the current recession as the most severe in the postwar period; John Lipsky, the Fund's First Deputy Managing Director, examines the IMF's role in a postcrisis world; and Giovanni Dell'Ariccia assesses what we have learned about how to manage asset price booms to prevent the bust that has caused such havoc. In addition, we talk to Oxford economist Paul Collier about how to help low-income countries during the current crisis, while Donald Kaberuka, President of the African Development Bank, writes about how African policymakers can prepare to take advantage of a global economic recovery. 'Picture This' looks at what happens when aggressive monetary policy combats a crisis; 'Back to Basics' gives a primer on fiscal policy; and 'Data Spotlight' takes a look at the recent large swings in commodity prices.",
+      "url": "https://openalex.org/W4231888039",
+      "_adapter": "openalex",
+      "authors": [
+        "IMF. External Relations Dept."
+      ],
+      "venue": "Finance & development",
+      "publication_date": "2009",
+      "doi": "10.5089/9781451953718.022",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "2008 financial crisis",
+        "eurozone crisis",
+        "euro",
+        "EU institutions",
+        "recession severity",
+        "asset price booms",
+        "low-income countries",
+        "monetary policy",
+        "fiscal policy",
+        "Global Financial Crisis and Policies",
+        "Economic, financial, and policy analysis",
+        "European Monetary and Fiscal Policies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Locally Owned and Operated: Opposition to Chain Stores, 1925--1940.",
+      "snippet": "During the 1920s, chain stores exploded in numbers throughout the country. Chains claimed to provide mass distribution for a mass production age. According to their executives, traditional retailing raised the cost of living and interfered with prosperity. Small retailers countered these claims by arguing that corporate retailing endangered prosperity because it concentrated ownership in the hands of a few and stripped wealth from the local community. In 1929 and 1930, anti-chain radio broadcasts sparked popular interest in the chains. Critics accused the chains of using their financial might ",
+      "full_text": "During the 1920s, chain stores exploded in numbers throughout the country. Chains claimed to provide mass distribution for a mass production age. According to their executives, traditional retailing raised the cost of living and interfered with prosperity. Small retailers countered these claims by arguing that corporate retailing endangered prosperity because it concentrated ownership in the hands of a few and stripped wealth from the local community. In 1929 and 1930, anti-chain radio broadcasts sparked popular interest in the chains. Critics accused the chains of using their financial might to sell products below cost and drive competitors out of business. They also alleged that chains bilked the public by selling shoddy or short weight products, evading taxes, and cutting services like credit and delivery. Encouraged by these attacks, trade associations throughout the nation sponsored boycotts of the chains. When these campaigns failed to close the chains, retailers shifted their focus to government action. The Capper-Kelly bill would have allowed manufacturers to set retail prices, but it failed to pass through Congress. On a state level, storeowners succeeded in passing special taxes against the chains in more than half of the states, but independent retailers continued to falter. Many storeowners hoped President Roosevelt's recovery efforts would protect them against chain growth. Although the National Recovery Administration disappointed most storeowners, the experience encouraged them to push for other legislation. After the demise of the NRA, small retailers lobbied for the Robinson-Patman Act and the Miller-Tydings Act. These laws controlled chain buying and selling practices. As the 1930s progressed, however, small retailers realized that these laws would not stop the growth of the chains. Because of concerns about consumer prices and the efficiency of the economy, the Roosevelt administration resisted attempts to control the chains further. Independent retailers could no longer hope for government attacks on the chains.",
+      "url": "https://openalex.org/W2755763714",
+      "_adapter": "openalex",
+      "authors": [
+        "Sparks, Cory Lewis"
+      ],
+      "venue": "Louisiana State University",
+      "publication_date": "2000",
+      "doi": "10.31390/gradschool_disstheses.7390",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "retail chains",
+        "small retailers",
+        "retail competition",
+        "Robinson-Patman Act",
+        "National Recovery Administration",
+        "New Deal",
+        "consumer prices",
+        "Roosevelt administration",
+        "American History and Culture",
+        "Consumer Market Behavior and Pricing",
+        "Historical Economic and Social Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Wage stagnation, rising inequality and the financial crisis of 2008",
+      "snippet": "The most widely embraced explanations of the financial crisis of 2008 have centered upon inadequate regulation stemming from laissez-faire ideology, combined with low interest rates. Although these widely-acknowledged causal factors are true, beneath them lie deeper determining forces that have received less notice: wage stagnation and a dramatic increase in inequality in the U.S. over the preceding 35 years. Wage stagnation and heightened inequality generated three dynamics that made the economy vulnerable to systemic dysfunction. The first is that they constrained consumption, reducing profi",
+      "full_text": "The most widely embraced explanations of the financial crisis of 2008 have centered upon inadequate regulation stemming from laissez-faire ideology, combined with low interest rates. Although these widely-acknowledged causal factors are true, beneath them lie deeper determining forces that have received less notice: wage stagnation and a dramatic increase in inequality in the U.S. over the preceding 35 years. Wage stagnation and heightened inequality generated three dynamics that made the economy vulnerable to systemic dysfunction. The first is that they constrained consumption, reducing profitable investment potential in the real economy, and thereby encouraging an every wealthier elite to flood financial markets with credit, helping keep interest rates low, encouraging the creation of new credit instruments and greater indebtedness, and fueling speculation. The second dynamic is that consumption externalities were generated, forcing individuals to struggle harder to find ways to maintain the welfare of their families and maintain their relative social status. The consequence was that over the preceding three decades household saving rates plummeted, households took on evergreater debt, and worked longer hours. The third dynamic is that, as the rich took larger shares of income and wealth, they gained more command over ideology and hence politics. Reducing the size of government, cutting taxes on the rich and reducing welfare for the poor, deregulating the economy, and failing to regulate newly evolving credit instruments flowed out of this ideology.",
+      "url": "https://openalex.org/W3122797259",
+      "_adapter": "openalex",
+      "authors": [
+        "Jon D. Wisman"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2012",
+      "doi": "10.17606/mc7a-f327",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "wage stagnation",
+        "income inequality",
+        "2008 financial crisis",
+        "household saving rate",
+        "household debt",
+        "consumption externalities",
+        "credit growth",
+        "speculation",
+        "deregulation",
+        "wealth inequality",
+        "political ideology",
+        "tax policy",
+        "welfare policy",
+        "Economic Theory and Policy",
+        "Housing, Finance, and Neoliberalism",
+        "Income, Poverty, and Inequality"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inflation is raising prices and reducing real wages – what should be done to support NZ’s low-income households?",
+      "snippet": "Inflation is raising prices and reducing real wages – what should be done to support NZ’s low-income households?",
+      "full_text": null,
+      "url": "https://doi.org/10.64628/aa.fkuun5sfy",
+      "_adapter": "crossref",
+      "authors": [
+        "Murat Ungor"
+      ],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.64628/aa.fkuun5sfy",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Stock Prices of Public Real Estate Companies in Indonesia: Are They Impacted by Inflation?",
+      "snippet": "As a supporter of investment decisions, a private investor or even a corporate entity should be able to analyze exchange-diversified shares. Several factors, such as fundamental and macroeconomic factors, influence stock returns. The current study used a purposive sampling method with a sample of 21 targeted real estate companies. Data were analyzed using the coefficient of determination (R2), multiple regression analysis, paired t-test, and last classics assumption test. The results indicated that (i) inflation, (ii) market price, (iii) profitability, and (iv) leveling do not significantly af",
+      "full_text": "As a supporter of investment decisions, a private investor or even a corporate entity should be able to analyze exchange-diversified shares. Several factors, such as fundamental and macroeconomic factors, influence stock returns. The current study used a purposive sampling method with a sample of 21 targeted real estate companies. Data were analyzed using the coefficient of determination (R2), multiple regression analysis, paired t-test, and last classics assumption test. The results indicated that (i) inflation, (ii) market price, (iii) profitability, and (iv) leveling do not significantly affect the share price. Keywords: inflation, market value, profitability, leverage, stock price",
+      "url": "https://doi.org/10.18502/kss.v7i12.11519",
+      "_adapter": "crossref",
+      "authors": [
+        "Dafita Wahyu Mekarsari",
+        "Heri Widodo"
+      ],
+      "venue": "KnE Social Sciences",
+      "publication_date": "2022",
+      "doi": "10.18502/kss.v7i12.11519",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Real Estate Inflation and Housing Finance in India : Mapping the Correlation between Raising Property Prices &amp; Increasing Home Loans among Indian Cities",
+      "snippet": "Focusing specifically on India — a country that has recently faced recessions partially due to housing bubbles, like many other nations around the world — this research explores in depth how development of real estate linked financing sector have fuelled mortgage led asset price inflation across different cities (both metros &amp; Tier II/III) over decades. Drawing upon a variety of market statistics, policy and economic indicators, the research identifies strong relationships between housing loan availability — by way of loosening mortgage regulations — and property price growth. The study sh",
+      "full_text": "Focusing specifically on India — a country that has recently faced recessions partially due to housing bubbles, like many other nations around the world — this research explores in depth how development of real estate linked financing sector have fuelled mortgage led asset price inflation across different cities (both metros &amp; Tier II/III) over decades. Drawing upon a variety of market statistics, policy and economic indicators, the research identifies strong relationships between housing loan availability — by way of loosening mortgage regulations — and property price growth. The study shows that metropolitan cities have witnessed growth in housing loans at a CAGR of 10-12% over last decade (2010–2020) resulting into similar annual price appreciation for real estate standing between 010-15%. Tier II and III cities alternatively, exhibited slower but more stable growth trends in property prices of 6-8% driven by government push &amp; infrastructure developments. The research emphasizes how this relationship has been altered by a number of variables, including as urbanization, demographic changes, government housing programs, and regulatory reforms like RERA and GST. The results imply that although housing financing has played a significant part in promoting the expansion of the real estate market, the influence varies greatly depending on local market dynamics, infrastructural development, and the state of the local economy.",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i06.29938",
+      "_adapter": "crossref",
+      "authors": [
+        "Asikni Garodia -"
+      ],
+      "venue": "International Journal For Multidisciplinary Research",
+      "publication_date": "2024",
+      "doi": "10.36948/ijfmr.2024.v06i06.29938",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Korea: Inflation has fallen below the target zone. Nationwide house prices remain stable in real terms.",
+      "snippet": "Korea: Inflation has fallen below the target zone. Nationwide house prices remain stable in real terms.",
+      "full_text": null,
+      "url": "https://doi.org/10.1787/061305237328",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2008",
+      "doi": "10.1787/061305237328",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Inflation as a Pretext for Raising Prices: A Test of State-Dependent Cost Pass-Through",
+      "snippet": "This paper tests whether highly concentrated industries use economy-wide inflation as a pretext or a facilitating factor for price increases not justified by costs. General inflation does not precipitate such increases but may alter conditions in ways that favor them. We therefore test whether price-cost pass-through varies across markets with different concentration levels that face the same economy-wide inflation. Our analysis examines pricing in the U.S. airline industry, exploiting uniform changes in costs and inflation across the industry alongside differences in market structure across r",
+      "full_text": "This paper tests whether highly concentrated industries use economy-wide inflation as a pretext or a facilitating factor for price increases not justified by costs. General inflation does not precipitate such increases but may alter conditions in ways that favor them. We therefore test whether price-cost pass-through varies across markets with different concentration levels that face the same economy-wide inflation. Our analysis examines pricing in the U.S. airline industry, exploiting uniform changes in costs and inflation across the industry alongside differences in market structure across routes. This design isolates differences in pricing behavior while holding industry conditions constant. We construct a quarterly panel of route–carrier prices and costs for 2014–2024. Using an instrumental-variables strategy based on the national jet-fuel price series, we estimate how fuel shocks transmit to fares across inflation regimes and market structures. Pass-through is substantial but heterogeneous: a 1 percent increase in fuel costs raises fares by about 0.26 percent in low-inflation periods and 0.50 percent when inflation exceeds 3 percent. Pass-through is also greater on concentrated routes and largest when high inflation and high concentration coincide. Event-study estimates show that pass-through is larger and faster during periods of high inflation, with the incremental response occurring mostly in the shock quarter and the following two quarters. The findings are consistent with state-dependent pricing. They imply that nationwide inflation and market structure jointly determine the speed and incidence of input-cost transmission, supporting the argument that general inflation can increase cost pass-through by firms in noncompetitive markets.",
+      "url": "https://doi.org/10.2139/ssrn.7540768",
+      "_adapter": "crossref",
+      "authors": [
+        "John Kwoka",
+        "Muhammad Shabanpour"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.2139/ssrn.7540768",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Shrinking City",
+      "snippet": "The Shrinking City",
+      "full_text": null,
+      "url": "https://doi.org/10.59962/9780774866187-002",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Quietly Shrinking Cities",
+      "publication_date": "2021",
+      "doi": "10.59962/9780774866187-002",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Booming house prices add to inflation concerns",
+      "snippet": "▪ Rapid house price rises are feeding into a broader asset price boom that's the strongest in decades and also unusually synchronised across assets. This trend has potentially large macroeconomic effects. Recent asset booms haven't generally been inflationary, but the current one, alongside other upward pressures on prices, adds to the need for central bank vigilance. ▪ House prices are growing at over 10% y/y in many major economies, with real prices across the advanced economies climbing at the fastest pace since the peak of 2005. The housing surge is part of a broader asset boom encompassin",
+      "full_text": "▪ Rapid house price rises are feeding into a broader asset price boom that's the strongest in decades and also unusually synchronised across assets. This trend has potentially large macroeconomic effects. Recent asset booms haven't generally been inflationary, but the current one, alongside other upward pressures on prices, adds to the need for central bank vigilance. ▪ House prices are growing at over 10% y/y in many major economies, with real prices across the advanced economies climbing at the fastest pace since the peak of 2005. The housing surge is part of a broader asset boom encompassing stocks and commodities. US stocks already looked overvalued before the pandemic, but the current asset price surge is the biggest in decades and also unusually synchronised across assets. ▪ The asset price boom has potentially large impacts on spending. We forecast US household wealth will rise around 20% this year, a record pace, which could add about 2% to consumer spending. The impact on consumption could be boosted by a revival in home equity withdrawal visible in the US and UK. ▪ Rising asset prices could also be an indicator of inflation risks, especially in the context of loose monetary conditions and other upward pressures. The historical experience is mixed, with asset booms sometimes associated with high inflation but not consistently so. ▪ Well‐anchored inflation expectations cut the risk of asset inflation spilling over to price inflation, but loose monetary conditions could push asset prices even higher, risking an eventual sharp correction. For central banks, neither this outcome nor persistently higher inflation are attractive prospect.",
+      "url": "https://doi.org/10.1111/1468-0319.12569",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Economic Outlook",
+      "publication_date": "2021",
+      "doi": "10.1111/1468-0319.12569",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Canada’s Most Persistent Shrinking City",
+      "snippet": "Canada’s Most Persistent Shrinking City",
+      "full_text": null,
+      "url": "https://doi.org/10.59962/9780774866187-005",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Quietly Shrinking Cities",
+      "publication_date": "2021",
+      "doi": "10.59962/9780774866187-005",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Seeing Like a Shopper: Validating Vision-Language Models as Synthetic Consumers",
+      "snippet": "Language models are widely used as synthetic respondents in surveys, behavioral experiments, and market research. Most of these respondents read text, whereas shoppers in a store choose by looking at shelves, which makes vision-language models (VLMs) natural synthetic shoppers. We test whether VLM shoppers follow real consumers at two levels. At the purchase level, VLM shoppers built from household records plan their trips from a store directory and select products from shelf images, and we compare their purchases with six public datasets from three countries. The synthetic baskets hit held-ou",
+      "full_text": "Language models are widely used as synthetic respondents in surveys, behavioral experiments, and market research. Most of these respondents read text, whereas shoppers in a store choose by looking at shelves, which makes vision-language models (VLMs) natural synthetic shoppers. We test whether VLM shoppers follow real consumers at two levels. At the purchase level, VLM shoppers built from household records plan their trips from a store directory and select products from shelf images, and we compare their purchases with six public datasets from three countries. The synthetic baskets hit held-out purchases as often as the households' own past trips, and synthetic group differences correlate with real ones twice as strongly as those of a trained regression. Without fitting, VLM shoppers reproduce alcohol purchases by gender and age in Russia and trip sizes by store distance in Taiwan, and respond to situations, prices, and displays within measured ranges. At the level of a single shelf choice, a model's answer confounds the product with its position and letter label. We therefore introduce ShelfSight, shelf renderings that vary products, positions, labels, viewpoints, and prices independently, together with a factor model that separates product preferences from the effects of label and position, which we call answer effects. On ShelfSight, hosted VLMs read the shelf, follow stated needs, keep their product preferences across views, and respond to price as budget shoppers. These answer effects, a preference for the letter A and for positions in the image, are estimated once per image type and removed. VLMs are thus good synthetic shoppers whose corrected shelf choices reflect product preferences.",
+      "url": "https://arxiv.org/abs/2611.09977v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Woongki Kim",
+        "Seungkook Baek",
+        "Minhyeok Lee"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-10-31",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2611.09977v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "CARTAN: A Mathematica package for tensor computations",
+      "snippet": "CARTAN is an easy-to-use symbolic, tensor component package based on the popular Mathematica program. CARTAN makes use of the powerful formalism of rigid frames, and can return results both in this frame and in the coordinate basis. CARTAN has predefined functions for computation of tensors such as Riemann, Ricci, Einstein, Weyl, as well as other tensors and invariants. CARTAN works for spaces with curvature and/or torsion with any constant signature and for any number of dimensions. A free copy of CARTAN 1.01 for Unix with the installation program is contained in the file CARTAN.FILES.uu. The",
+      "full_text": "CARTAN is an easy-to-use symbolic, tensor component package based on the popular Mathematica program. CARTAN makes use of the powerful formalism of rigid frames, and can return results both in this frame and in the coordinate basis. CARTAN has predefined functions for computation of tensors such as Riemann, Ricci, Einstein, Weyl, as well as other tensors and invariants. CARTAN works for spaces with curvature and/or torsion with any constant signature and for any number of dimensions. A free copy of CARTAN 1.01 for Unix with the installation program is contained in the file CARTAN.FILES.uu. The documentation is found in CARTAN.DOC.uu. The program has built-in Help functions.",
+      "url": "https://arxiv.org/abs/gr-qc/9502035v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Harald H. Soleng"
+      ],
+      "venue": "arXiv",
+      "publication_date": "1995-02-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "gr-qc/9502035v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Numerical Behavior of the Riemann Zeta Function Using Real-to-Complex Conversion Without Gram Points or Bracketing",
+      "snippet": "The Riemann zeta function and the distribution of its nontrivial zeros on the critical line remain central topics in analytic number theory and large-scale computation. This work develops a numerical framework that replaces classical Gram-point bracketing with a real-to-complex parametrization of the critical line. Combined with high-precision evaluation of the Hardy Z function using the Riemann-Siegel formula with Gabcke type remainder control, this parametrization induces a Valley Scanner algorithm that identifies local minima of the absolute value of Z and refines them using safeguarded New",
+      "full_text": "The Riemann zeta function and the distribution of its nontrivial zeros on the critical line remain central topics in analytic number theory and large-scale computation. This work develops a numerical framework that replaces classical Gram-point bracketing with a real-to-complex parametrization of the critical line. Combined with high-precision evaluation of the Hardy Z function using the Riemann-Siegel formula with Gabcke type remainder control, this parametrization induces a Valley Scanner algorithm that identifies local minima of the absolute value of Z and refines them using safeguarded Newton iterations. The method exploits the mountain-valley geometry of the Z function rather than sign changes, and is implemented in a cloud based C language and MPFR pipeline with parallel execution on multi-core CPU instances. The paper reports Zero computations from the classical low lying range up to heights near 1e20, compares the observed spacing of zeros with Riemann - von Mangoldt predictions across several test windows, and summarizes consistency checks based on independent datasets and a local ball test. The work also introduces a fully real staircase formulation of the explicit-formula correction term for the Chebyshev function, expressed directly in terms of the zero ordinates and derived quantities. All numerical datasets, Docker images, and reproducibility materials are publicly archived via Zenodo and GitHub.",
+      "url": "https://arxiv.org/abs/2512.09960v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jacob Orellana Real"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-12-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2512.09960v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Stock Price Relationship between Holding Companies and Subsidiaries: A Case study of Indonesia Multiholding Companies",
+      "snippet": "This study aimed to examine the correlation between the stock prices of two major Indonesian holding companies, MNC Group and Elang Mahkota Teknologi (Emtek) Group, and their respective subsidiaries as case studies. The data for the analysis were collected from 2013 to 2022, and Spearman correlation was used to determine the strength and direction of the relationship between the stock prices of the holding companies and their subsidiaries. The results of the analysis revealed that there were varying degrees of correlation between the stock prices of the holding companies and their subsidiaries",
+      "full_text": "This study aimed to examine the correlation between the stock prices of two major Indonesian holding companies, MNC Group and Elang Mahkota Teknologi (Emtek) Group, and their respective subsidiaries as case studies. The data for the analysis were collected from 2013 to 2022, and Spearman correlation was used to determine the strength and direction of the relationship between the stock prices of the holding companies and their subsidiaries. The results of the analysis revealed that there were varying degrees of correlation between the stock prices of the holding companies and their subsidiaries. The strongest positive correlation was observed between BHIT and BMTR, while the weakest correlations were found between BHIT and IPTV, and BHIT and MSIN. The correlations were also found to have changed over time, possibly due to market conditions, company-specific events, or changes in industry sectors.In the case of Emtek Group, the analysis suggested that EMTK's stock price movements had a significant impact on the stock prices of its subsidiaries, with varying strengths of relationships. The negative correlation between EMTK and SCMA over the entire period suggested an inverse relationship, while positive correlations with BUKA, AMOR, BBHI, and RSGK indicated a tendency to move in the same direction as EMTK's stock price. The correlations were found to have increased over time, possibly due to market conditions and EMTK's ownership stake in these companies. Overall, the findings of this study suggest that there is a complex interplay between the stock prices of parent companies and their subsidiaries, and that there are a variety of factors that can influence these relationships over time. These findings may be useful for investors in making informed decisions about their investment portfolios, as changes in the correlations could impact their portfolio's performance.",
+      "url": "https://arxiv.org/abs/2303.07244v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Muhammad Aufaristama"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-03-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2303.07244v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Finite groups whose real classes have prime-power size",
+      "snippet": "We present a characterization of the finite groups in which all real classes have prime powers size.",
+      "full_text": "We present a characterization of the finite groups in which all real classes have prime powers size.",
+      "url": "https://arxiv.org/abs/2108.06304v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lorenzo Bonazzi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-08-13",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2108.06304v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:18:55+0100"
+  "routes_added_at": "2026-12-07T15:18:55+0100",
+  "topic": {
+    "query": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+    "keyword_query": "companies quietly shrinking package sizes raising prices fools shoppers add real inflation",
+    "subject": [
+      "companies",
+      "quietly",
+      "shrinking",
+      "package",
+      "sizes",
+      "raising",
+      "prices",
+      "fools",
+      "shoppers",
+      "real",
+      "inflation"
+    ],
+    "facet": [
+      "add"
+    ],
+    "captured_at": "2026-12-08T06:41:56Z"
+  }
 }

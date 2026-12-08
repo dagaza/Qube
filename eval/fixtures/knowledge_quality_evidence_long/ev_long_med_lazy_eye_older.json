@@ -44,6 +44,16 @@
       "europe_pmc": "Amblyopia treatment effectiveness in older children and adults",
       "crossref": "Amblyopia treatment effectiveness in older children and adults",
       "arxiv": "Amblyopia treatment effectiveness in older children and adults"
+    },
+    "topic": {
+      "openalex": "treatments lazy eye work older children adults toddlers",
+      "crossref": "treatments lazy eye work older children adults toddlers",
+      "arxiv": "treatments lazy eye work older children adults toddlers",
+      "pubmed": "treatments lazy eye work older children adults toddlers",
+      "cdc": "treatments lazy eye work older children adults toddlers",
+      "clinicaltrials_gov": "treatments lazy eye work older children adults toddlers",
+      "openfda": "treatments lazy eye work older children adults toddlers",
+      "europe_pmc": "treatments lazy eye work older children adults toddlers"
     }
   },
   "routes": {
@@ -92,6 +102,27 @@
         "openalex",
         "europe_pmc"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -114,6 +145,16 @@
       "europe_pmc": 42697.2,
       "crossref": 10131.4,
       "arxiv": 884.2
+    },
+    "topic": {
+      "openalex": 937.4,
+      "crossref": 3765.6,
+      "arxiv": 703.8,
+      "pubmed": 312.7,
+      "cdc": 1187.1,
+      "clinicaltrials_gov": 263.6,
+      "openfda": 859.1,
+      "europe_pmc": 279.8
     }
   },
   "adapters_skipped_no_key": {
@@ -121,6 +162,9 @@
       "nice"
     ],
     "standalone": [
+      "nice"
+    ],
+    "topic": [
       "nice"
     ]
   },
@@ -162,6 +206,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -464,6 +513,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -492,6 +546,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -516,6 +575,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2
         }
@@ -566,6 +630,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -596,6 +665,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -622,6 +696,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
         }
       ],
       "label": "partial",
@@ -1131,6 +1210,12 @@
           "adapter": "europe_pmc",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1202,6 +1287,12 @@
           "adapter": "europe_pmc",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1269,6 +1360,12 @@
           "adapter": "europe_pmc",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1295,6 +1392,12 @@
           "adapter": "europe_pmc",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1320,6 +1423,12 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7,
           "route_added": true
         }
       ],
@@ -1809,6 +1918,12 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1833,6 +1948,12 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2855,6 +2976,11 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -2886,6 +3012,11 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -2918,6 +3049,11 @@
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -2976,6 +3112,11 @@
           "adapter": "arxiv",
           "rank": 4,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -3009,6 +3150,11 @@
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -3076,7 +3222,729 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Neurological, Psychiatric, and Biochemical Aspects of Thiamine Deficiency in Children and Adults",
+      "snippet": "Thiamine (vitamin B1) is an essential nutrient that serves as a cofactor for a number of enzymes, mostly with mitochondrial localization. Some thiamine-dependent enzymes are involved in energy metabolism and biosynthesis of nucleic acids whereas others are part of the antioxidant machinery. The brain is highly vulnerable to thiamine deficiency due to its heavy reliance on mitochondrial ATP production. This is more evident during rapid growth (i.e., perinatal periods and children) in which thiamine deficiency is commonly associated with either malnutrition or genetic defects. Thiamine deficienc",
+      "full_text": "Thiamine (vitamin B1) is an essential nutrient that serves as a cofactor for a number of enzymes, mostly with mitochondrial localization. Some thiamine-dependent enzymes are involved in energy metabolism and biosynthesis of nucleic acids whereas others are part of the antioxidant machinery. The brain is highly vulnerable to thiamine deficiency due to its heavy reliance on mitochondrial ATP production. This is more evident during rapid growth (i.e., perinatal periods and children) in which thiamine deficiency is commonly associated with either malnutrition or genetic defects. Thiamine deficiency contributes to a number of conditions spanning from mild neurological and psychiatric symptoms (confusion, reduced memory, and sleep disturbances) to severe encephalopathy, ataxia, congestive heart failure, muscle atrophy, and even death. This review discusses the current knowledge on thiamine deficiency and associated morbidity of neurological and psychiatric disorders, with special emphasis on the pediatric population, as well as the putative beneficial effect of thiamine supplementation in autism spectrum disorder (ASD) and other neurological conditions.",
+      "url": "https://openalex.org/W2927973673",
+      "_adapter": "openalex",
+      "authors": [
+        "Shibani Dhir",
+        "Maya Tarasenko",
+        "Eleonora Napoli",
+        "Cecilia Giulivi"
+      ],
+      "venue": "Frontiers in Psychiatry",
+      "publication_date": "2019",
+      "doi": "10.3389/fpsyt.2019.00207",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "thiamine deficiency",
+        "thiamine",
+        "thiamine-dependent enzymes",
+        "mitochondrial bioenergetics",
+        "neurological disorders",
+        "psychiatric symptoms",
+        "encephalopathy",
+        "ataxia",
+        "congestive heart failure",
+        "malnutrition",
+        "autism spectrum disorder",
+        "thiamine supplementation",
+        "child nutrition",
+        "brain vulnerability",
+        "Alcoholism and Thiamine Deficiency",
+        "Biochemical Acid Research Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Saudi initiative for asthma - 2012 update: Guidelines for the diagnosis and management of asthma in adults and children",
+      "snippet": "This an updated guidelines for the diagnosis and management of asthma, developed by the Saudi Initiative for Asthma (SINA) group, a subsidiary of the Saudi Thoracic Society. The main objective of SINA is to have updated guidelines, which are simple to understand and easy to use by non-asthma specialists, including primary care and general practice physicians. This new version includes updates of acute and chronic asthma management, with more emphasis on the use of Asthma Control Test in the management of asthma, and a new section on \"difficult-to-treat asthma.\" Further, the section on asthma i",
+      "full_text": "This an updated guidelines for the diagnosis and management of asthma, developed by the Saudi Initiative for Asthma (SINA) group, a subsidiary of the Saudi Thoracic Society. The main objective of SINA is to have updated guidelines, which are simple to understand and easy to use by non-asthma specialists, including primary care and general practice physicians. This new version includes updates of acute and chronic asthma management, with more emphasis on the use of Asthma Control Test in the management of asthma, and a new section on \"difficult-to-treat asthma.\" Further, the section on asthma in children was re-written to cover different aspects in this age group. The SINA panel is a group of Saudi experts with well-respected academic backgrounds and experience in the field of asthma. The guidelines are formatted based on the available evidence, local literature, and the current situation in Saudi Arabia. There was an emphasis on patient-doctor partnership in the management that also includes a self-management plan. The approach adopted by the SINA group is mainly based on disease control as it is the ultimate goal of treatment.",
+      "url": "https://openalex.org/W2103032229",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohamed Saad Al-Moamary",
+        "SamiA Alhaider",
+        "MohamedS Al-Hajjaj",
+        "Mohammed O. Al Ghobain",
+        "MajdyM. Idrees",
+        "Mohammed O. Zeitouni",
+        "Adel S. Alharbi",
+        "Maha Al Dabbagh",
+        "Hussain Al-Matar",
+        "Hassan S. Alorainy"
+      ],
+      "venue": "Annals of Thoracic Medicine",
+      "publication_date": "2012",
+      "doi": "10.4103/1817-1737.102166",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "asthma",
+        "asthma diagnosis",
+        "asthma management",
+        "Asthma Control Test",
+        "difficult-to-treat asthma",
+        "childhood asthma",
+        "acute asthma",
+        "persistent asthma",
+        "self-management plans",
+        "disease control",
+        "primary care",
+        "Asthma and respiratory diseases",
+        "Clinical practice guidelines implementation",
+        "Occupational exposure and asthma"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Saudi Initiative for Asthma - 2016 update: Guidelines for the diagnosis and management of asthma in adults and children",
+      "snippet": "This is an updated guideline for the diagnosis and management of asthma, developed by the Saudi Initiative for Asthma (SINA) group, a subsidiary of the Saudi Thoracic Society. The main objective of SINA is to have guidelines that are up to date, simple to understand and easy to use by nonasthma specialists, including primary care and general practice physicians. SINA approach is mainly based on symptom control and assessment of risk as it is the ultimate goal of treatment. The new SINA guidelines include updates of acute and chronic asthma management, with more emphasis on the use of asthma co",
+      "full_text": "This is an updated guideline for the diagnosis and management of asthma, developed by the Saudi Initiative for Asthma (SINA) group, a subsidiary of the Saudi Thoracic Society. The main objective of SINA is to have guidelines that are up to date, simple to understand and easy to use by nonasthma specialists, including primary care and general practice physicians. SINA approach is mainly based on symptom control and assessment of risk as it is the ultimate goal of treatment. The new SINA guidelines include updates of acute and chronic asthma management, with more emphasis on the use of asthma control in the management of asthma in adults and children, inclusion of a new medication appendix, and keeping consistency on the management at different age groups. The section on asthma in children is rewritten and expanded where the approach is stratified based on the age. The guidelines are constructed based on the available evidence, local literature, and the current situation in Saudi Arabia. There is also an emphasis on patient-doctor partnership in the management that also includes a self-management plan.",
+      "url": "https://openalex.org/W4238506713",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohamed Saad Al-Moamary",
+        "SamiA Alhaider",
+        "MajdyM. Idrees",
+        "Mohammed O. Al Ghobain",
+        "Mohammed O. Zeitouni",
+        "Adel S. Alharbi",
+        "Abdullah Abdulsalam Yousef",
+        "Hussain Al-Matar",
+        "Hassan S. Alorainy",
+        "MohamedS Al-Hajjaj"
+      ],
+      "venue": "Annals of Thoracic Medicine",
+      "publication_date": "2016",
+      "doi": "10.4103/1817-1737.173196",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "asthma",
+        "asthma diagnosis",
+        "asthma management",
+        "asthma control",
+        "acute asthma",
+        "persistent asthma",
+        "childhood asthma",
+        "adult asthma",
+        "asthma treatment",
+        "risk stratification",
+        "self-management plans",
+        "primary care",
+        "Asthma and respiratory diseases",
+        "Clinical practice guidelines implementation",
+        "Occupational exposure and asthma"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Life as a sensory over-responsive adult : social/emotional challenges, coping mechanisms and treatments",
+      "snippet": "The purpose of this exploratory, qualitative research study was to explicate the lives of 14 Sensory Over-Responsive adults with a particular focus on social/emotional challenges as well as coping mechanisms and treatments. The findings suggest that Sensory Over-Responsivity has had a far-reaching influence on every aspect of a respondent's life: from family to school to relationships to work and to play. Respondents believed that there was a link between their Sensory Over-Responsivity and accompanying social and emotional issues such as anxiety, depression, isolation, withdrawal, and lowered",
+      "full_text": "The purpose of this exploratory, qualitative research study was to explicate the lives of 14 Sensory Over-Responsive adults with a particular focus on social/emotional challenges as well as coping mechanisms and treatments. The findings suggest that Sensory Over-Responsivity has had a far-reaching influence on every aspect of a respondent's life: from family to school to relationships to work and to play. Respondents believed that there was a link between their Sensory Over-Responsivity and accompanying social and emotional issues such as anxiety, depression, isolation, withdrawal, and lowered self-esteem, and they displayed a wide range of adaptive coping behaviors including avoidance, control, self-awareness, relaxation, use of humor, and downtime. In addition, study participants sought out many types of treatment for their Sensory Over-Responsivity most notably, mental health counseling, occupational therapy, exercise, listening therapy, meditation, chiropractic/massage, journaling, and nutritional intervention. The severity of impairment varied by participant, but overall I was struck by the persistence, depth, and breadth of Sensory Over- Responsivity within this small sample. The implication for future work is clear; while this study highlighted some interesting themes, further research is needed.",
+      "url": "https://openalex.org/W2211283286",
+      "_adapter": "openalex",
+      "authors": [
+        "Sarah K Ahn"
+      ],
+      "venue": "Smith ScholarWorks (Smith College)",
+      "publication_date": "2013",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "sensory hypersensitivity",
+        "sensory processing disorders",
+        "adults",
+        "anxiety",
+        "depression",
+        "social isolation",
+        "coping strategies",
+        "avoidance",
+        "self-esteem",
+        "treatment",
+        "occupational therapy",
+        "mental health counseling",
+        "relaxation",
+        "humor",
+        "self-awareness",
+        "Occupational Therapy Practice and Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Traditional Childcare and Treatment of Children's Diseases among the Besermian",
+      "snippet": "The article is based on fieldwork conducted in 1986-2000 among the Besermian (a small ethnic group in North-East Udmurtia, the districts of Iukamen, Iar, Balezino and Glazov, and the Cheptsa watershed). The article overviews the beliefs, customs and healing practices applying to labour, care of the mother and the newborn. Also, Besermian midwives and verbal healers and their practices are reviewed. The Besermian retained traditional medicine longer than the neighbouring groups, especially as regards child healing methods. Diseases and healing practices of complex mythological background are sl",
+      "full_text": "The article is based on fieldwork conducted in 1986-2000 among the Besermian (a small ethnic group in North-East Udmurtia, the districts of Iukamen, Iar, Balezino and Glazov, and the Cheptsa watershed). The article overviews the beliefs, customs and healing practices applying to labour, care of the mother and the newborn. Also, Besermian midwives and verbal healers and their practices are reviewed. The Besermian retained traditional medicine longer than the neighbouring groups, especially as regards child healing methods. Diseases and healing practices of complex mythological background are slowly forgotten, knowledge and practices relayed within a family have survived better. Children's diseases and prophylactics are treated similarly to that of adults. Receiving health from an adult and the ritual of \"new\" birth played an important role.",
+      "url": "https://openalex.org/W2017729158",
+      "_adapter": "openalex",
+      "authors": [
+        "Yelena Popova"
+      ],
+      "venue": "Folklore Electronic Journal of Folklore",
+      "publication_date": "2005",
+      "doi": "10.7592/fejf2005.30.popova",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "traditional medicine",
+        "child illness",
+        "childbirth beliefs",
+        "midwives",
+        "neonatal care",
+        "maternal care",
+        "prophylaxis",
+        "folk healing",
+        "Cultural and Sociopolitical Studies",
+        "Folklore, Mythology, and Literature Studies",
+        "Historical Studies on Reproduction, Gender, Health, and Societal Changes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Analyzing needs of smart homes for older adults",
+      "snippet": "Keywords: Smart home, Older adults, Needs, Projective test, Storytelling.",
+      "full_text": "Keywords: Smart home, Older adults, Needs, Projective test, Storytelling.",
+      "url": "https://openalex.org/W1006114044",
+      "_adapter": "openalex",
+      "authors": [
+        "Yong Ming Kow"
+      ],
+      "venue": "DR-NTU (Nanyang Technological University)",
+      "publication_date": "2005",
+      "doi": "10.32657/10356/5893",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "home automation",
+        "older adults",
+        "user needs",
+        "projective techniques",
+        "storytelling",
+        "aging in place",
+        "assistive technology",
+        "Technology Use by Older Adults",
+        "Assistive Technology in Communication and Mobility",
+        "Aging, Elder Care, and Social Issues"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding eye care access for autistic adults and families: A convergent mixed-methods study",
+      "snippet": "Autistic people face persistent barriers to accessing healthcare, yet little is known about their experiences receiving eye care, despite elevated rates of vision conditions. This convergent mixed-methods study explored the eye care experiences of 127 autistic adults and 69 parents of autistic children living in Australia and Aotearoa New Zealand. Through an online survey incorporating both structured and open-ended items, we examined access patterns, perceived barriers and enablers, and unmet needs. Quantitative data revealed widespread challenges, including sensory discomfort, communication ",
+      "full_text": "Autistic people face persistent barriers to accessing healthcare, yet little is known about their experiences receiving eye care, despite elevated rates of vision conditions. This convergent mixed-methods study explored the eye care experiences of 127 autistic adults and 69 parents of autistic children living in Australia and Aotearoa New Zealand. Through an online survey incorporating both structured and open-ended items, we examined access patterns, perceived barriers and enablers, and unmet needs. Quantitative data revealed widespread challenges, including sensory discomfort, communication difficulties, and financial costs, while qualitative responses foregrounded how provider interaction, clinical pacing, and environmental conditions shaped overall experience. Although participants valued clearer communication and sensory-informed adjustments, these were described as insufficient in the face of structural barriers such as affordability and inaccessible service locations. These findings align with emerging models of autism-informed healthcare that advocate for systemic, rather than ad hoc, approaches to accessibility. Our results underscore the need for proactive, cross-sector solutions developed in partnership with autistic people, which embed neurodiversity-affirming principles into eye care design, delivery, and policy. Addressing these inequities is both an ethical and practical imperative if we are to ensure that eye care services are inclusive, sustainable, and responsive to diverse ways of being. Lay abstractAutistic people often face barriers when using healthcare services, but little is known about their experiences with eye care. This is important because autistic people are more likely to have vision problems like needing glasses, having a lazy eye, or having trouble with how their eyes work together. In this study, we asked 127 autistic adults and 69 parents of autistic children in Australia and Aotearoa New Zealand about their experiences receiving eye care. People completed an online survey that included multiple-choice questions and space to describe their experiences in their own words. Many participants said that eye care could be stressful or confusing. Common challenges included unclear instructions, bright lights, noisy environments, feeling rushed, and staff not understanding autism. Some people avoided going to eye care professionals altogether because they could not afford glasses or found the environment too overwhelming. Participants said that small changes like using plain language, giving more time, and creating a calm environment helped make care more accessible. However, these small changes were not always enough, especially when services were too expensive or hard to get to. To improve access to eye care, changes need to happen at all levels, including how clinics are designed and how staff are trained. These changes should be made together with autistic people to make sure that services meet their needs and feel respectful and welcoming. This study shows the need to redesign eye care so that it works better for autistic people and their families.",
+      "url": "https://openalex.org/W4414374087",
+      "_adapter": "openalex",
+      "authors": [
+        "Chris Edwards",
+        "Abigail M. A. Love",
+        "Ru Ying Cai",
+        "Paul A. Constable",
+        "Daniel C. Love",
+        "Ketan R. Parmar",
+        "Emma Gowen",
+        "Vicki Gibbs"
+      ],
+      "venue": "Autism",
+      "publication_date": "2025",
+      "doi": "10.1177/13623613251371509",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "access to eye care",
+        "barriers to care",
+        "sensory discomfort",
+        "communication difficulties",
+        "financial barriers",
+        "neurodiversity-affirming care",
+        "unmet needs",
+        "parents of autistic children",
+        "health care access",
+        "New Zealand",
+        "service redesign",
+        "employee training",
+        "health equity",
+        "intersectoral collaboration",
+        "Autism Spectrum Disorder Research",
+        "Ophthalmology and Visual Impairment Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Evidence-based psychological treatments for geriatric depression.",
+      "snippet": "Evidence-based psychological treatments for geriatric depression.",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/13753-004",
+      "_adapter": "crossref",
+      "authors": [
+        "Avani Shah",
+        "Forrest Scogin",
+        "Mark Floyd"
+      ],
+      "venue": "Making evidence-based psychological treatments work with older adults.",
+      "publication_date": "2012",
+      "doi": "10.1037/13753-004",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Tab 3: Daily Nutritional Goals, Ages 2 and Older",
+      "snippet": "Tab 3: Daily Nutritional Goals, Ages 2 and Older",
+      "full_text": null,
+      "url": "https://doi.org/10.1542/9781610026840-tab03",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Pediatric Nutrition for Toddlers, School-aged Children, Adolescents, and Young Adults: A Clinical Support Chart",
+      "publication_date": "2023",
+      "doi": "10.1542/9781610026840-tab03",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Trusted Caregiver: The Influence of Eye and Mouth Design Incorporating the Baby Schema Effect in Virtual Humanoid Agents on Older Adults Users' Perception of Trustworthiness",
+      "snippet": "The increasing proportion of the older adult population has made the smart home care industry one of the critical markets for virtual human-like agents. It is crucial to effectively promote a trustworthy human-computer partnership with older adults, enhancing service acceptance and effectiveness. However, few studies have focused on the facial features of the agents themselves, where the \"baby schema\" effect plays a vital role in enhancing trustworthiness. The eyes and mouth, in particular, attract most of the audience's attention and are especially significant. This study explores the impact ",
+      "full_text": "The increasing proportion of the older adult population has made the smart home care industry one of the critical markets for virtual human-like agents. It is crucial to effectively promote a trustworthy human-computer partnership with older adults, enhancing service acceptance and effectiveness. However, few studies have focused on the facial features of the agents themselves, where the \"baby schema\" effect plays a vital role in enhancing trustworthiness. The eyes and mouth, in particular, attract most of the audience's attention and are especially significant. This study explores the impact of eye and mouth design on users' perception of trustworthiness. Specifically, a virtual humanoid agents model was developed, and based on this, 729 virtual facial images of children were designed. Participants (N=162) were asked to evaluate the impact of variations in the size and positioning of the eyes and mouth regions on the perceived credibility of these virtual agents. The results revealed that when the facial aspect ratio (width and height denoted as W and H, respectively) aligned with the \"baby schema\" effect (eye size at 0.25W, mouth size at 0.27W, eye height at 0.64H, eye distance at 0.43W, mouth height at 0.74H, and smile arc at 0.043H), the virtual agents achieved the highest facial credibility. This study proposes a design paradigm for the main facial features of virtual humanoid agents, which can increase the trust of older adults during interactions and significantly contribute to the research on the trustworthiness of virtual humanoid agents.",
+      "url": "https://arxiv.org/abs/2411.18047v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jennifer Hu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.18047v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Reflections on Working with Older Adults in Visualization Research",
+      "snippet": "While older adults represent a growing proportion of the global population, their presence in visualization research remains limited. In this paper, I present reflections from a series of human-subject studies conducted with older adults as part of a multi-year research effort. These studies include a controlled laboratory experiment, online evaluations, and an in-situ investigation with participants above age 60. Based on these experiences, I provide methodological takeaways for conducting visualization research with older participants and propose directions for future work. This work ultimat",
+      "full_text": "While older adults represent a growing proportion of the global population, their presence in visualization research remains limited. In this paper, I present reflections from a series of human-subject studies conducted with older adults as part of a multi-year research effort. These studies include a controlled laboratory experiment, online evaluations, and an in-situ investigation with participants above age 60. Based on these experiences, I provide methodological takeaways for conducting visualization research with older participants and propose directions for future work. This work ultimately aims to provide practical guidance and encourage broader inclusion of older adults as participants in visualization research.",
+      "url": "https://arxiv.org/abs/2608.20696v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zack While"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.20696v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Relating Eye-Tracking Measures With Changes In Knowledge on Search Tasks",
+      "snippet": "We conducted an eye-tracking study where 30 participants performed searches on the web. We measured their topical knowledge before and after each task. Their eye-fixations were labelled as \"reading\" or \"scanning\". The series of reading fixations in a line, called \"reading-sequences\" were characterized by their length in pixels, fixation duration, and the number of fixations making up the sequence. We hypothesize that differences in knowledge-change of participants are reflected in their eye-tracking measures related to reading. Our results show that the participants with higher change in knowl",
+      "full_text": "We conducted an eye-tracking study where 30 participants performed searches on the web. We measured their topical knowledge before and after each task. Their eye-fixations were labelled as \"reading\" or \"scanning\". The series of reading fixations in a line, called \"reading-sequences\" were characterized by their length in pixels, fixation duration, and the number of fixations making up the sequence. We hypothesize that differences in knowledge-change of participants are reflected in their eye-tracking measures related to reading. Our results show that the participants with higher change in knowledge differ significantly in terms of their total reading-sequence-length, reading-sequence-duration, and number of reading fixations, when compared to participants with lower knowledge-change.",
+      "url": "https://arxiv.org/abs/1805.02399v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Nilavra Bhattacharya",
+        "Jacek Gwizdka"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-05-07",
+      "doi": "10.1145/3204493.3204579",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1805.02399v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Health and Nutrition Examination Survey (NHANES) – Vision and Eye Health Surveillance",
+      "snippet": "1999-2008; 2005-2008. This dataset is a de-identified summary table of vision and eye health data indicators from NHANES, stratified by all available combinations of age group, race/ethnicity, sex, and risk factor. NHANES is a program of studies conducted by the National Center for Health Statistics at CDC designed to assess the health and nutritional status of adults and children in the U.S, and combines interviews and physical examinations. NHANES stopped collecting vision and eye health data in 2008. Approximate sample size is 5,000 persons per year. NHANES data for VEHSS includes questions",
+      "full_text": "1999-2008; 2005-2008. This dataset is a de-identified summary table of vision and eye health data indicators from NHANES, stratified by all available combinations of age group, race/ethnicity, sex, and risk factor. NHANES is a program of studies conducted by the National Center for Health Statistics at CDC designed to assess the health and nutritional status of adults and children in the U.S, and combines interviews and physical examinations. NHANES stopped collecting vision and eye health data in 2008. Approximate sample size is 5,000 persons per year. NHANES data for VEHSS includes questions and examinations related to Visual Function, Vision Exam Measures, Eye Health Conditions, Service Utilization, and Examination Measures. Data were suppressed for cell sizes less than 30 persons, or where the relative standard error more than 30% of the mean. Detailed information on VEHSS NHANES analyses can be found on the VEHSS NHANES webpage (https://www.cdc.gov/visionhealth/vehss/data/national-surveys/national-health-and-nutrition-examination-survey.html). Additional information about NHANES can be found on the NHANES website (https://www.cdc.gov/nchs/nhanes/index.htm). The VEHSS NHANES dataset was last updated in June 2018.",
+      "url": "https://data.cdc.gov/d/tdbk-8ubw",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-09-23",
+      "document_type": "government_publication",
+      "dataset_id": "tdbk-8ubw",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Vermont Child Care Provider Data",
+      "snippet": "Vermont Child Care Provider Data including location, capacity, mailing list data and contact information, updated monthly. Data reflects the number of programs in business on the final day of the last complete month prior to the most recent update.",
+      "full_text": "Vermont Child Care Provider Data including location, capacity, mailing list data and contact information, updated monthly. Data reflects the number of programs in business on the final day of the last complete month prior to the most recent update.",
+      "url": "https://data.cdc.gov/d/ctdw-tmfz",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-11-17",
+      "document_type": "government_publication",
+      "dataset_id": "ctdw-tmfz",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Boulder County Licensed Child Care facilities",
+      "snippet": "This dataset includes all non-24 hour licensed child care facilities  in the State of Colorado. It is updated monthly, and is intended for public use. It includes CDHS-issued child care license numbers, legal business names as they appear in the licensing application, the types of service the programs provide, the physical location address es of the programs as they appear in the licensing application, the longitude-latitude coordinate values derived from geocoding services and spatial QA, the valid Colorado Shines quality rating levels (if applicable), total licensed capacities, and CCCAP uti",
+      "full_text": "This dataset includes all non-24 hour licensed child care facilities  in the State of Colorado. It is updated monthly, and is intended for public use. It includes CDHS-issued child care license numbers, legal business names as they appear in the licensing application, the types of service the programs provide, the physical location address es of the programs as they appear in the licensing application, the longitude-latitude coordinate values derived from geocoding services and spatial QA, the valid Colorado Shines quality rating levels (if applicable), total licensed capacities, and CCCAP utilization.\r\n\r\nDisclaimer: The State of Colorado, the Colorado Department of Human Services, and the Office of Early Childhood make no representations or warranties expressed or implied, with respect to the use of data provided herewith regardless of its format or the means of its transmission. There is no guarantee or representation to the user as to the accuracy, currency, suitability, or reliability of this data for any purpose. The user accepts the data “as is”. The State of Colorado assumes no responsibility for loss or damage incurred as a result of any user reliance on this data.\r\nUsers of this information should review or consult the primary data and information sources to ascertain the usability of the information. The State of Colorado does not necessarily endorse any interpretations or products derived from the data.",
+      "url": "https://data.cdc.gov/d/abkc-n6kt",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-01",
+      "document_type": "government_publication",
+      "dataset_id": "abkc-n6kt",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Small Area Profile - Neighborhood Level 2023",
+      "snippet": "Neighborhood level data summarized by demographic, social and economic profiles, and health outcomes and risk factors. Neighborhoods were defined based on the 2020 U.S. Census Bureau, Decennial Census Tracts.",
+      "full_text": "Neighborhood level data summarized by demographic, social and economic profiles, and health outcomes and risk factors. Neighborhoods were defined based on the 2020 U.S. Census Bureau, Decennial Census Tracts.",
+      "url": "https://data.cdc.gov/d/mykk-z8mk",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2024-04-12",
+      "document_type": "government_publication",
+      "dataset_id": "mykk-z8mk",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Small Area Profile - County Level 2023",
+      "snippet": "County level data summarized by demographic, social and economic profiles, and health outcomes and risk factors.",
+      "full_text": "County level data summarized by demographic, social and economic profiles, and health outcomes and risk factors.",
+      "url": "https://data.cdc.gov/d/x489-33mu",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2024-04-12",
+      "document_type": "government_publication",
+      "dataset_id": "x489-33mu",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New York State Commission for the Blind (NYSCB) Comprehensive Service Contractors",
+      "snippet": "This provides information on the location, contact persons, services provided and capacity of New York State Commission for the Blind (NYSCB) Comprehensive Service Contractors.",
+      "full_text": "This provides information on the location, contact persons, services provided and capacity of New York State Commission for the Blind (NYSCB) Comprehensive Service Contractors.",
+      "url": "https://data.cdc.gov/d/gthh-7nri",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-03-19",
+      "document_type": "government_publication",
+      "dataset_id": "gthh-7nri",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Nutrition Education and Behavioral Sciences",
+      "snippet": "Nutrition Education and Behavioral Sciences",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/6265812",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2018-06-28",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Sickle cell disease: an opportunity for palliative care across the life span.",
+      "snippet": "Sickle cell disease is a chronic illness that affects patients physically and emotionally and can do so at an early age. An ecological model of palliative care that involves improved communication among the health care team, patients, and their families can be beneficial. Open and honest communication regarding advance care planning, disease management, relief of pain and other symptoms, and bereavement and grief are all important for the patient, family, and health care team. Given the multiple acute and chronic complications of sickle cell disease, an approach to care that is holistic and co",
+      "full_text": "Sickle cell disease is a chronic illness that affects patients physically and emotionally and can do so at an early age. An ecological model of palliative care that involves improved communication among the health care team, patients, and their families can be beneficial. Open and honest communication regarding advance care planning, disease management, relief of pain and other symptoms, and bereavement and grief are all important for the patient, family, and health care team. Given the multiple acute and chronic complications of sickle cell disease, an approach to care that is holistic and comprehensive may help to improve a patient's biologic function and the perceived health, functional status, and quality of life of the patient and family.",
+      "url": "https://doi.org/10.1016/j.cnur.2010.03.003",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Wilkie DJ",
+        "Johnson B",
+        "Mack AK",
+        "Labotka R",
+        "Molokie RE"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2010-09-01",
+      "doi": "10.1016/j.cnur.2010.03.003",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "20804884",
+      "subject_terms": [
+        "Humans",
+        "Anemia, Sickle Cell",
+        "Palliative Care",
+        "Adaptation, Psychological",
+        "Bereavement",
+        "Models, Theoretical",
+        "Adult",
+        "Middle Aged",
+        "Advance Care Planning",
+        "Disease Management",
+        "Female",
+        "Male",
+        "Pain Management"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Proceedings of the Andalas International Public Health Conference 2017 : Padang, West Sumatera Province, Indonesia. 06-07 September 2017",
+      "snippet": "Proceedings of the Andalas International Public Health Conference 2017 : Padang, West Sumatera Province, Indonesia. 06-07 September 2017",
+      "full_text": null,
+      "url": "https://europepmc.org/article/PMC/5773871",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2017-01-01",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": null,
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:13:13+0100"
+  "routes_added_at": "2026-12-07T15:13:13+0100",
+  "topic": {
+    "query": "treatments lazy eye work older children adults toddlers",
+    "keyword_query": "treatments lazy eye work older children adults toddlers",
+    "subject": [
+      "treatments",
+      "lazy",
+      "eye",
+      "adults",
+      "toddlers"
+    ],
+    "facet": [
+      "work",
+      "older",
+      "children"
+    ],
+    "captured_at": "2026-12-08T06:35:08Z"
+  }
 }

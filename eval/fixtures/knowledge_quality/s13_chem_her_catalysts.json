@@ -36,10 +36,34 @@
       "crossref": "Which catalysts work best for the hydrogen evolution reaction in water splitting",
       "arxiv": "Which catalysts work best for the hydrogen evolution reaction in water splitting",
       "openalex": "Which catalysts work best for the hydrogen evolution reaction in water splitting"
+    },
+    "topic": {
+      "pubchem": "catalysts work hydrogen evolution reaction water splitting",
+      "chembl": "catalysts work hydrogen evolution reaction water splitting",
+      "chemrxiv": "catalysts work hydrogen evolution reaction water splitting",
+      "openalex": "catalysts work hydrogen evolution reaction water splitting",
+      "pubmed": "catalysts work hydrogen evolution reaction water splitting",
+      "crossref": "catalysts work hydrogen evolution reaction water splitting",
+      "arxiv": "catalysts work hydrogen evolution reaction water splitting"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubchem",
+        "chembl",
+        "chemrxiv",
+        "epo_espacenet",
+        "openalex",
+        "pubmed"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubchem",
         "chembl",
@@ -89,6 +113,11 @@
           "recapture": "S24",
           "wording": "primary",
           "late": true
+        },
+        {
+          "query": "topic",
+          "adapter": "pubchem",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -127,6 +156,11 @@
           "recapture": "S24",
           "wording": "primary",
           "late": true
+        },
+        {
+          "query": "topic",
+          "adapter": "pubchem",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -205,6 +239,11 @@
           "recapture": "S24",
           "wording": "primary",
           "late": true
+        },
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -398,6 +437,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -425,6 +470,17 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -447,6 +503,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -497,6 +559,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -534,6 +602,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -561,6 +635,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -711,9 +791,1173 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "TRITIATED WATER",
+      "snippet": "TRITIATED WATER. Small molecule; H2O; MW 22.03; phase -1.0 SMILES: [3H]O[3H]",
+      "full_text": "TRITIATED WATER. Small molecule; H2O; MW 22.03; phase -1.0 SMILES: [3H]O[3H]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2105800",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2105800",
+      "molecular_formula": "H2O",
+      "molecular_weight": "22.03",
+      "canonical_smiles": "[3H]O[3H]",
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "WATER O 15",
+      "snippet": "WATER O 15. Small molecule; H2O; MW 17.02; phase 3.0 SMILES: [15OH2]",
+      "full_text": "WATER O 15. Small molecule; H2O; MW 17.02; phase 3.0 SMILES: [15OH2]",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2106489",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2106489",
+      "molecular_formula": "H2O",
+      "molecular_weight": "17.02",
+      "canonical_smiles": "[15OH2]",
+      "max_clinical_phase": "3.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OINTMENT, ROSE WATER",
+      "snippet": "OINTMENT, ROSE WATER. Unknown; phase -1.0",
+      "full_text": "OINTMENT, ROSE WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2107926",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2107926",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ROSE WATER, STRONGER",
+      "snippet": "ROSE WATER, STRONGER. Unknown; phase -1.0",
+      "full_text": "ROSE WATER, STRONGER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2109223",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2109223",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "ORANGE FLOWER WATER",
+      "snippet": "ORANGE FLOWER WATER. Unknown; phase -1.0",
+      "full_text": "ORANGE FLOWER WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108552",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108552",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PEPPERMINT WATER",
+      "snippet": "PEPPERMINT WATER. Unknown; phase -1.0",
+      "full_text": "PEPPERMINT WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108554",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108554",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "APRICOT KERNEL WATER",
+      "snippet": "APRICOT KERNEL WATER. Unknown; phase -1.0",
+      "full_text": "APRICOT KERNEL WATER. Unknown; phase -1.0",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report/CHEMBL2108984",
+      "_adapter": "chembl",
+      "authors": [
+        "ChEMBL"
+      ],
+      "venue": "ChEMBL",
+      "publication_date": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "bioactive_compound",
+      "chembl_id": "CHEMBL2108984",
+      "molecular_formula": null,
+      "molecular_weight": null,
+      "canonical_smiles": null,
+      "max_clinical_phase": "-1.0",
+      "retrieval_method": "chembl_molecule_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chembl",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Covalent organic frameworks in Lieb lattice for tunable photocatalytic water splitting under visible light",
+      "snippet": "Covalent organic frameworks (COFs) with highly  designable skeleton and inherent pores have emerged as promising organic  photocatalysts for hydrogen production. However, inefficient solar light harvesting, strong  excitonic effect, and the lack of active sites still pose major challenges to  the rational design of COFs for efficient photocatalytic water splitting and  the structure-property relationship has not been established. In this work, we investigated the  fundamental mechanism of photoelectrochemical conversion in fully conjugated  donor (D)-acceptor (A) COFs in Lieb lattice and propo",
+      "full_text": "Covalent organic frameworks (COFs) with highly  designable skeleton and inherent pores have emerged as promising organic  photocatalysts for hydrogen production. However, inefficient solar light harvesting, strong  excitonic effect, and the lack of active sites still pose major challenges to  the rational design of COFs for efficient photocatalytic water splitting and  the structure-property relationship has not been established. In this work, we investigated the  fundamental mechanism of photoelectrochemical conversion in fully conjugated  donor (D)-acceptor (A) COFs in Lieb lattice and proposed a facile strategy to  achieve broad visible and near-infrared absorption, prompt exciton  dissociation, tunable band alignment for overall water splitting, and  metal-free catalysis of hydrogen production. Interestingly, we found that the  exciton binding energy was substantially reduced with the narrowing of optical  band gap and the increase of static dielectric constant. Further, we unraveled  that the hydrogen bond played a vital role in suppressing the overpotential for  hydrogen evolution reaction to enable metal-free catalysis. These  findings not only highlight a novel route to modulating electronic properties  of COFs towards high photocatalytic activity for water splitting, but also  offer tremendous opportunities to design metal-free catalysts for other  chemical transformations.",
+      "url": "https://doi.org/10.26434/chemrxiv.14159444.v2",
+      "_adapter": "chemrxiv",
+      "authors": [
+        "Yu H",
+        "Wang D"
+      ],
+      "venue": "ChemRxiv",
+      "publication_date": "2021-03-18",
+      "doi": "10.26434/chemrxiv.14159444.v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieval_method": "chemrxiv_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chemrxiv",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Universal Scaling Relations for the Rational Design of Molecular Water Oxidation Catalysts with Near- Zero Overpotential",
+      "snippet": "A major roadblock in realizing the large-scale production of hydrogen via electrochemical water splitting is the lack of cost-effective and highly efficient catalysts for the oxygen evolution reaction (OER). In this regard, computational research has driven important developments in the understanding and the design of heterogeneous OER catalysts by establishing linear scaling relations. These relations are of paramount importance since they drastically reduce the amount of time required to traverse the vast chemical search space of potential OER materials. In this work, we interrogate 17 of th",
+      "full_text": "A major roadblock in realizing the large-scale production of hydrogen via electrochemical water splitting is the lack of cost-effective and highly efficient catalysts for the oxygen evolution reaction (OER). In this regard, computational research has driven important developments in the understanding and the design of heterogeneous OER catalysts by establishing linear scaling relations. These relations are of paramount importance since they drastically reduce the amount of time required to traverse the vast chemical search space of potential OER materials. In this work, we interrogate 17 of the most active molecular OER catalysts known to date based on different transition metals (M= Ru, Mn, Fe, Co, Ni, and Cu), and show that they obey the linear scaling relations established for metal oxides. This demonstrates that the conventional OER descriptor established for heterogeneous systems can also be applied to rapidly screen novel molecular catalysts. However, we find that this descriptor underestimates the activity of some of the most active OER complexes as it does not consider the additional one-electron oxidation that these undergo prior to O–O bond formation. Importantly, we show that this additional step allows certain molecular catalysts to circumvent the “overpotential wall” observed for heterogeneous systems (i.e. 370 mV), leading to an enhanced performance in agreement with experimental observations. To describe the activity of such highly active catalysts, we propose a new OER descriptor that opens up the possibility of designing molecular catalysts exhibiting zero theoretical overpotential. With all this knowledge, we establish the fundamental principles for the rational design of ideal OER catalysts to advance the development of water splitting technologies.",
+      "url": "https://doi.org/10.26434/chemrxiv.7963592.v2",
+      "_adapter": "chemrxiv",
+      "authors": [
+        "Craig M",
+        "Coulter G",
+        "dolan e",
+        "Soriano-López J",
+        "Schmitt W",
+        "Garcia-Melchor M"
+      ],
+      "venue": "ChemRxiv",
+      "publication_date": "2019-04-29",
+      "doi": "10.26434/chemrxiv.7963592.v2",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "pmid": null,
+      "retrieval_method": "chemrxiv_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "chemrxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MoS 2 Nanoparticles Grown on Graphene: An Advanced Catalyst for the Hydrogen Evolution Reaction",
+      "snippet": "Advanced materials for electrocatalytic and photoelectrochemical water splitting are central to the area of renewable energy. In this work, we developed a selective solvothermal synthesis of MoS(2) nanoparticles on reduced graphene oxide (RGO) sheets suspended in solution. The resulting MoS(2)/RGO hybrid material possessed nanoscopic few-layer MoS(2) structures with an abundance of exposed edges stacked onto graphene, in strong contrast to large aggregated MoS(2) particles grown freely in solution without GO. The MoS(2)/RGO hybrid exhibited superior electrocatalytic activity in the hydrogen ev",
+      "full_text": "Advanced materials for electrocatalytic and photoelectrochemical water splitting are central to the area of renewable energy. In this work, we developed a selective solvothermal synthesis of MoS(2) nanoparticles on reduced graphene oxide (RGO) sheets suspended in solution. The resulting MoS(2)/RGO hybrid material possessed nanoscopic few-layer MoS(2) structures with an abundance of exposed edges stacked onto graphene, in strong contrast to large aggregated MoS(2) particles grown freely in solution without GO. The MoS(2)/RGO hybrid exhibited superior electrocatalytic activity in the hydrogen evolution reaction (HER) relative to other MoS(2) catalysts. A Tafel slope of ∼41 mV/decade was measured for MoS(2) catalysts in the HER for the first time; this exceeds by far the activity of previous MoS(2) catalysts and results from the abundance of catalytic edge sites on the MoS(2) nanoparticles and the excellent electrical coupling to the underlying graphene network. The ∼41 mV/decade Tafel slope suggested the Volmer-Heyrovsky mechanism for the MoS(2)-catalyzed HER, with electrochemical desorption of hydrogen as the rate-limiting step.",
+      "url": "https://openalex.org/W2043775186",
+      "_adapter": "openalex",
+      "authors": [
+        "Yanguang Li",
+        "Hailiang Wang",
+        "Liming Xie",
+        "Yongye Liang",
+        "Guosong Hong",
+        "Hongjie Dai"
+      ],
+      "venue": "Journal of the American Chemical Society",
+      "publication_date": "2011",
+      "doi": "10.1021/ja201269b",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MoS2 nanoparticles",
+        "reduced graphene oxide",
+        "hydrogen evolution reaction",
+        "electrocatalysis",
+        "solvothermal synthesis",
+        "Tafel slope",
+        "Volmer-Heyrovsky mechanism",
+        "edge sites",
+        "water splitting",
+        "photoelectrochemical water splitting",
+        "hydrogen desorption",
+        "Electrocatalysts for Energy Conversion",
+        "Advanced Photocatalysis Techniques",
+        "2D Materials and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2D MXenes: A New Family of Promising Catalysts for the Hydrogen Evolution Reaction",
+      "snippet": "Developing highly conductive, stable, and active nonprecious hydrogen evolution reaction (HER) catalysts is a key step for the proposed hydrogen economy. However, few catalysts, except for noble metals, meet all the requirements. By using state-of-the-art density functional calculations, herein we demonstrate that 2D MXenes, like Ti 2 C, V 2 C, and Ti 3 C 2, are terminated by a mixture of oxygen atoms and hydroxyl, while Nb 2 C and Nb 4 C 3 O 2 are fully terminated by oxygen atoms under standard conditions [pH 0, p (H 2 ) = 1 bar, U = 0 V vs standard hydrogen electrode], findings in good agree",
+      "full_text": "Developing highly conductive, stable, and active nonprecious hydrogen evolution reaction (HER) catalysts is a key step for the proposed hydrogen economy. However, few catalysts, except for noble metals, meet all the requirements. By using state-of-the-art density functional calculations, herein we demonstrate that 2D MXenes, like Ti 2 C, V 2 C, and Ti 3 C 2, are terminated by a mixture of oxygen atoms and hydroxyl, while Nb 2 C and Nb 4 C 3 O 2 are fully terminated by oxygen atoms under standard conditions [pH 0, p (H 2 ) = 1 bar, U = 0 V vs standard hydrogen electrode], findings in good agreement with experimental observation. Furthermore, all these MXenes are conductive under standard conditions, thus allowing high charge transfer kinetics during the HER. Remarkably, the Gibbs free energy for the adsorption of atomic hydrogen (Δ G H* 0 ) on the terminated O atoms (e.g., Ti 2 CO 2 ) is close to the ideal value (0 eV). Our results demonstrate terminated oxygens as catalytic active sites for the HER at these materials and highlight a family of promising two-dimensional catalysts for water splitting.",
+      "url": "https://openalex.org/W2559458927",
+      "_adapter": "openalex",
+      "authors": [
+        "Guoping Gao",
+        "Anthony Peter O'Mullane",
+        "Aijun Du"
+      ],
+      "venue": "ACS Catalysis",
+      "publication_date": "2016",
+      "doi": "10.1021/acscatal.6b02754",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "MXene",
+        "hydrogen evolution reaction",
+        "non-noble metal catalysts",
+        "surface termination",
+        "oxygen-terminated surface",
+        "hydrogen adsorption",
+        "charge transfer kinetics",
+        "water splitting",
+        "Ti2C",
+        "V2C",
+        "Ti3C2",
+        "Nb2C",
+        "two-dimensional materials",
+        "Electrocatalysts for Energy Conversion",
+        "MXene and MAX Phase Materials",
+        "Hydrogen Storage and Materials"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Strain engineering of electrocatalysts for hydrogen evolution reaction",
+      "snippet": "As the key half reaction of water-splitting electrolysis, the hydrogen evolution reaction (HER) that occurs at the cathode directly determines the overall efficiency of hydrogen production. To improve the efficiency of electrochemical water splitting for hydrogen generation, efficient and robust catalysts need to be developed. Strain engineering, which represents an effective and promising category of strategies, can regulate the electronic structures of catalysts by modulating the lattice strain and ultimately optimizing the HER dynamics. This work critically reviews the recent progress of st",
+      "full_text": "As the key half reaction of water-splitting electrolysis, the hydrogen evolution reaction (HER) that occurs at the cathode directly determines the overall efficiency of hydrogen production. To improve the efficiency of electrochemical water splitting for hydrogen generation, efficient and robust catalysts need to be developed. Strain engineering, which represents an effective and promising category of strategies, can regulate the electronic structures of catalysts by modulating the lattice strain and ultimately optimizing the HER dynamics. This work critically reviews the recent progress of strain engineering in HER and provides future perspectives for this area. The methods and characterization techniques are also introduced in detail. Hopefully this review can provide guidelines for the design and manufacturing of advanced catalysts for HER and other heterogeneous catalysis reactions such as chemical sensing, CO2 reduction and NH3 synthesis.",
+      "url": "https://openalex.org/W4311405651",
+      "_adapter": "openalex",
+      "authors": [
+        "Xinyuan Mao",
+        "Zhuhui Qin",
+        "Shundong Ge",
+        "Chao Rong",
+        "Bowei Zhang",
+        "Fu‐Zhen Xuan"
+      ],
+      "venue": "Materials Horizons",
+      "publication_date": "2023",
+      "doi": "10.1039/d2mh01171a",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "strain engineering",
+        "hydrogen evolution reaction",
+        "electrocatalysts",
+        "lattice strain",
+        "electronic structure modulation",
+        "water splitting",
+        "hydrogen production",
+        "catalyst design",
+        "CO2 reduction",
+        "ammonia synthesis",
+        "chemical sensing",
+        "Electrocatalysts for Energy Conversion",
+        "CO2 Reduction Techniques and Catalysts",
+        "Hydrogen Storage and Materials"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Substituent Effects in Iron Porphyrin Catalysts for the Hydrogen Evolution Reaction**",
+      "snippet": "For a future hydrogen economy, non-precious metal catalysts for the water splitting reactions are needed that can be implemented on a global scale. Metal-nitrogen-carbon (MNC) catalysts with active sites constituting a metal center with fourfold coordination of nitrogen (MN4 ) show promising performance, but an optimization rooted in structure-property relationships has been hampered by their low structural definition. Porphyrin model complexes are studied to transfer insights from well-defined molecules to MNC systems. This work combines experiment and theory to evaluate the influence of porp",
+      "full_text": "For a future hydrogen economy, non-precious metal catalysts for the water splitting reactions are needed that can be implemented on a global scale. Metal-nitrogen-carbon (MNC) catalysts with active sites constituting a metal center with fourfold coordination of nitrogen (MN4 ) show promising performance, but an optimization rooted in structure-property relationships has been hampered by their low structural definition. Porphyrin model complexes are studied to transfer insights from well-defined molecules to MNC systems. This work combines experiment and theory to evaluate the influence of porphyrin substituents on the electronic and electrocatalytic properties of MN4 centers with respect to the hydrogen evolution reaction (HER) in aqueous electrolyte. We found that the choice of substituent affects their utilization on the carbon support and their electrocatalytic performance. We propose an HER mechanism for supported iron porphyrin complexes involving a [FeII (P⋅)]- radical anion intermediate, in which a porphinic nitrogen atom acts as an internal base. While this work focuses on the HER, the limited influence of a simultaneous interaction with the support and an aqueous electrolyte will likely be transferrable to other catalytic applications.",
+      "url": "https://openalex.org/W4307407973",
+      "_adapter": "openalex",
+      "authors": [
+        "Nils Heppe",
+        "Charlotte Gallenkamp",
+        "Stephen Daniel Paul",
+        "Nicole Segura‐Salas",
+        "Niklas von Rhein",
+        "Bernhard Kaiser",
+        "Wolfram Jaegermann",
+        "Atefeh Jafari",
+        "I. Sergueev",
+        "Vera Krewald",
+        "Ulrike I. Kramm"
+      ],
+      "venue": "Chemistry - A European Journal",
+      "publication_date": "2023",
+      "doi": "10.1002/chem.202202465",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "iron porphyrin",
+        "hydrogen evolution reaction",
+        "substituent effects",
+        "metal-nitrogen-carbon catalysts",
+        "electrocatalysis",
+        "radical anion intermediates",
+        "HER mechanism",
+        "structure-property relationships",
+        "non-noble metal catalysts",
+        "water splitting",
+        "carbon support",
+        "Electrocatalysts for Energy Conversion",
+        "Metal-Catalyzed Oxygenation Mechanisms",
+        "Porphyrin and Phthalocyanine Chemistry"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fe- and S-Modified BiOI as Catalysts to Oxygen Evolution and Hydrogen Evolution Reactions in Overall Photoelectrochemical Water Splitting",
+      "snippet": "Developing catalysts with superior activity to hydrogen evolution reaction (HER) and oxygen evolution reaction (OER) is equally important to the overall photoelectrochemical water splitting to produce hydrogen. In this work, bismuth oxyiodide (BiOI), iron-modified bismuth iodide Fe/BiOI, and the sulfurized S-Fe/BiOI were prepared using the solvothermal method. The three materials all have good absorption ability for visible light. The photoelectrochemical catalytic activity of BiOI to oxygen evolution reaction (OER) is significantly enhanced after iron modification, while the sulfurized produc",
+      "full_text": "Developing catalysts with superior activity to hydrogen evolution reaction (HER) and oxygen evolution reaction (OER) is equally important to the overall photoelectrochemical water splitting to produce hydrogen. In this work, bismuth oxyiodide (BiOI), iron-modified bismuth iodide Fe/BiOI, and the sulfurized S-Fe/BiOI were prepared using the solvothermal method. The three materials all have good absorption ability for visible light. The photoelectrochemical catalytic activity of BiOI to oxygen evolution reaction (OER) is significantly enhanced after iron modification, while the sulfurized product S-Fe/BiOI exhibits better catalytic activity to hydrogen evolution reaction (HER). Hence, OER and HER can be simultaneously catalyzed by using Fe/BiOI and S-Fe/BiOI as anodic and cathodic catalysts to facilitate the overall photoelectrochemical water splitting process.",
+      "url": "https://openalex.org/W4389950598",
+      "_adapter": "openalex",
+      "authors": [
+        "Yu Lei",
+        "Hongdian Chen",
+        "Chenyang Shu",
+        "Changguo Chen"
+      ],
+      "venue": "Materials",
+      "publication_date": "2023",
+      "doi": "10.3390/ma17010006",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "bismuth oxyiodide",
+        "iron modification",
+        "sulfidation",
+        "oxygen evolution reaction",
+        "hydrogen evolution reaction",
+        "overall water splitting",
+        "photoelectrochemical water splitting",
+        "visible light absorption",
+        "photocatalysis",
+        "Advanced Photocatalysis Techniques",
+        "Electrocatalysts for Energy Conversion",
+        "TiO2 Photocatalysis and Solar Cells"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MOF-Derived Noble Metal Free Catalysts for Electrochemical Water Splitting",
+      "snippet": "Noble metal free electrocatalysts for water splitting are key to low-cost, sustainable hydrogen production. In this work, we demonstrate that metal-organic frameworks (MOFs) can be controllably converted into catalysts for the oxygen evolution reaction (OER) or the hydrogen evolution reaction (HER). The OER catalyst is composed of FeNi alloy nanoparticles encapsulated in N-doped carbon nanotubes, which is obtained by thermal decomposition of a trimetallic (Zn2+, Fe2+, and Ni2+) zeolitic imidazolate framework (ZIF). It reaches 10 mA cm-2 at the overpotential of 300 mV with a low Tafel slope of ",
+      "full_text": "Noble metal free electrocatalysts for water splitting are key to low-cost, sustainable hydrogen production. In this work, we demonstrate that metal-organic frameworks (MOFs) can be controllably converted into catalysts for the oxygen evolution reaction (OER) or the hydrogen evolution reaction (HER). The OER catalyst is composed of FeNi alloy nanoparticles encapsulated in N-doped carbon nanotubes, which is obtained by thermal decomposition of a trimetallic (Zn2+, Fe2+, and Ni2+) zeolitic imidazolate framework (ZIF). It reaches 10 mA cm-2 at the overpotential of 300 mV with a low Tafel slope of 47.7 mV dec-1. The HER catalyst consists of Ni nanoparticles coated with a thin layer of N-doped carbon. It is obtained by thermal decomposition of a Ni-MOF in NH3. It shows low overpotential of only 77 mV at 20 mA cm-2 with low Tafel slope of 68 mV dec-1. The above noble metal free OER and HER electrocatalysts are applied in an alkaline electrolyzer driven by a commercial polycrystalline solar cell. It achieves electrolysis efficiency of 64.4% at 65 mA cm-2 under sun irradiation of 50 mW cm-2. This practical application shows the promising prospect of low-cost and high-efficiency sustainable hydrogen production from combination of solar cells with high-performance noble metal free electrocatalysts.",
+      "url": "https://openalex.org/W2558691935",
+      "_adapter": "openalex",
+      "authors": [
+        "Zixu Tao",
+        "Teng Wang",
+        "Xiaojuan Wang",
+        "Jie Zheng",
+        "Xingguo Li"
+      ],
+      "venue": "ACS Applied Materials & Interfaces",
+      "publication_date": "2016",
+      "doi": "10.1021/acsami.6b13411",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "metal-organic frameworks",
+        "noble-metal-free electrocatalysts",
+        "oxygen evolution reaction",
+        "hydrogen evolution reaction",
+        "water splitting",
+        "hydrogen production",
+        "FeNi alloy nanoparticles",
+        "nitrogen-doped carbon nanotubes",
+        "zeolitic imidazolate frameworks",
+        "thermal decomposition",
+        "nickel metal-organic framework",
+        "alkaline electrolyzer",
+        "photocatalytic hydrogen evolution",
+        "Electrocatalysts for Energy Conversion",
+        "CO2 Reduction Techniques and Catalysts",
+        "Advanced Photocatalysis Techniques"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Multiscale Interface Engineering of Nickel-Iron Alloy/Sulfide-Based Integral Self-Supporting Electrode for Seawater Electrolysis and Enrofloxacin Electrochemical Sensing.",
+      "snippet": "The interface of electrochemically active materials serves as an important medium for electrochemical reactions, and the construction of multiple and cross-scale interfaces is the key to enhancing reaction activity. Herein, based on the ligand-assisted spatial confinement strategy, dispersed heterogeneous crystalline domains composed of nickel-iron alloys and nickel-iron bimetallic sulfides were constructed under the calcination condition and anchored in situ onto a nitrogen and sulfur codoped two-dimensional carbon network, thereby forming an electrocatalytically active substance with multipl",
+      "full_text": "The interface of electrochemically active materials serves as an important medium for electrochemical reactions, and the construction of multiple and cross-scale interfaces is the key to enhancing reaction activity. Herein, based on the ligand-assisted spatial confinement strategy, dispersed heterogeneous crystalline domains composed of nickel-iron alloys and nickel-iron bimetallic sulfides were constructed under the calcination condition and anchored in situ onto a nitrogen and sulfur codoped two-dimensional carbon network, thereby forming an electrocatalytically active substance with multiple heterogeneous interfaces. Subsequently, it was attached to the nickel foam support through the adhesion of biopolymers to form an integral self-supporting electrode. At the microscopic scale, the strong electronic coupling at the interface between the alloy/dual-metal sulfide/carbon matrix enriched the catalytic sites and regulated the mass transfer of reactants and the adsorption of reaction intermediates. At the macroscopic scale, the electrochemical active substance formed a superhydrophilic/superaerophobic wetting interface on the surface of the nickel foam, improving bubble separation and electrolyte permeation. The synergy of these interface characteristics simultaneously endowed the catalyst with dual functions of electrolyzing seawater and sensing the antibiotic enrofloxacin. In alkaline simulated seawater electrolysis, regardless of the oxygen or hydrogen evolution reaction, a current density of 1000 mA·cm-2 was achieved with a relatively low overpotential, and it could maintain long-term stable operation in the overall water-splitting process. As a sensor, this integral self-supporting electrode was directly used, and it showed a wide linear range, extremely low detection limit, and excellent anti-interference ability for enrofloxacin. This work provides a compelling illustrative example for the design of multiscale interface structures of integral self-supporting electrodes with multifunctional electrochemical applications. © 2026 American Chemical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43124809/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Xiao-Yun",
+        "Sun, Tao",
+        "Xue, Bin"
+      ],
+      "venue": "Langmuir : the ACS journal of surfaces and colloids",
+      "publication_date": "2026-Nov",
+      "doi": "10.1021/acs.langmuir.6c06156",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43124809",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Vacuum-Induced Dynamic Vacancy Engineering: Constructing High-Density O",
+      "snippet": "The alkaline hydrogen evolution reaction (HER) is intrinsically limited by the kinetic mismatch between interfacial water activation and proton supply, which leads to sluggish Volmer kinetics. Herein, a vacuum-induced dynamic vacancy strategy is developed to construct high-density oxygen vacancy-nitrogen (O V -N) Lewis acid-base pairs (LABPs) within Ni@MoN x -O V heterostructures. Interfacial charge redistribution drives electron transfer from Ni to the MoN x -O V domains, generating polarized active sites. In situ spectroscopic characterizations combined with theoretical calculations suggest ",
+      "full_text": "The alkaline hydrogen evolution reaction (HER) is intrinsically limited by the kinetic mismatch between interfacial water activation and proton supply, which leads to sluggish Volmer kinetics. Herein, a vacuum-induced dynamic vacancy strategy is developed to construct high-density oxygen vacancy-nitrogen (O V -N) Lewis acid-base pairs (LABPs) within Ni@MoN x -O V heterostructures. Interfacial charge redistribution drives electron transfer from Ni to the MoN x -O V domains, generating polarized active sites. In situ spectroscopic characterizations combined with theoretical calculations suggest that oxygen vacancies promote H 2 O adsorption, polarization, and O─H bond activation, while nearby Mo─N motifs may facilitate proton transfer through a proposed dynamic NH 3-x /NH 4 + (0≤x≤3) proton-relay pathway. This pathway may contribute to a locally proton-enriched interfacial microenvironment, facilitating the coupling of water dissociation and proton transport and potentially accelerating the Volmer step. The resulting catalyst requires an overpotential of only 18 mV to achieve a current density of 10 mA cm -2 and delivers 1000 mA cm -2 at 1.78 V in an anion exchange membrane (AEM) electrolyzer, demonstrating long-term stability for over 1000 h. This work proposes a novel dynamic vacancy strategy and advances the mechanistic understanding of proton-coupled interfacial electrocatalysis for alkaline hydrogen evolution reaction (HER). © 2026 Wiley‐VCH GmbH.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43113299/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Xu, Wentao",
+        "Ji, Chunbo",
+        "Huang, Qiaoyue",
+        "Lu, Liujie",
+        "Mo, Kunling",
+        "Zhou, Yang",
+        "Mo, Xuyan",
+        "Muhammad, Sheraz",
+        "Zhang, Shuifeng",
+        "Zheng, Fuqin",
+        "Chen, Wei"
+      ],
+      "venue": "Angewandte Chemie (International ed. in English)",
+      "publication_date": "2026-Nov",
+      "doi": "10.1002/anie.7353070",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43113299",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "RuCo Nanocluster Alloys Supported on Vertical Graphene Nanosheets: Rapid Synthesis and Application as Highly Effective Bifunctional Electrocatalysts for Overall Water Splitting.",
+      "snippet": "Hydrogen production via electrochemical water splitting is a promising solution to global energy and environmental challenges, yet it is hindered by sluggish reaction kinetics and complex catalyst systems. Herein, we report a facile Joule heating strategy to fabricate RuCo nanocluster alloys supported on vertical graphene nanosheets as efficient bifunctional electrocatalysts. Experimental characterizations confirm the uniform dispersion of RuCo nanoclusters and strong electronic interactions between Ru and Co, which accelerate the charge transfer and optimize the reaction kinetics. Specificall",
+      "full_text": "Hydrogen production via electrochemical water splitting is a promising solution to global energy and environmental challenges, yet it is hindered by sluggish reaction kinetics and complex catalyst systems. Herein, we report a facile Joule heating strategy to fabricate RuCo nanocluster alloys supported on vertical graphene nanosheets as efficient bifunctional electrocatalysts. Experimental characterizations confirm the uniform dispersion of RuCo nanoclusters and strong electronic interactions between Ru and Co, which accelerate the charge transfer and optimize the reaction kinetics. Specifically, it achieves remarkably low overpotentials of 48 and 188 mV at 10 mA cm -2 for HER and OER, respectively, alongside a robust stability over 1000 h. For overall water splitting, the RuCo catalyst requires a low cell voltage of 1.54 V at 10 mA cm -2 , coupled with outstanding durability even at 100 mA cm -2 . This work provides a versatile synthetic route for high-performance multi-metallic nanocluster catalysts, laying a solid foundation for constructing an efficient overall water splitting system. © 2026 Wiley‐VCH GmbH.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43098979/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Yongqi",
+        "Li, Chen",
+        "Ye, Beirong",
+        "Zhang, Bingxue",
+        "Tang, Chong",
+        "Xia, Xinhui",
+        "Zhang, Yongqi"
+      ],
+      "venue": "Chemistry (Weinheim an der Bergstrasse, Germany)",
+      "publication_date": "2026-Nov",
+      "doi": "10.1002/chem.71971",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43098979",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "W-induced electronic modulation of Ni sites enables selective 5-hydroxymethylfurfural electrooxidation.",
+      "snippet": "Electrocatalytic oxidation of 5-hydroxymethylfurfural (HMF) to 2,5-furandicarboxylic acid (FDCA) offers a sustainable route for biomass valorization, yet maintaining sufficient high-valent nickel active species remains challenging. Herein, a porous Ni 4 W alloy electrocatalyst was fabricated on nickel foam (Ni 4 W@NF) via one-step galvanostatic electrodeposition. X-ray absorption spectroscopy, in situ Raman spectroscopy, and electrochemical measurements reveal that W-induced electronic modulation promotes the formation and redox cycling of high-valent Ni 3+ species. Density functional theory c",
+      "full_text": "Electrocatalytic oxidation of 5-hydroxymethylfurfural (HMF) to 2,5-furandicarboxylic acid (FDCA) offers a sustainable route for biomass valorization, yet maintaining sufficient high-valent nickel active species remains challenging. Herein, a porous Ni 4 W alloy electrocatalyst was fabricated on nickel foam (Ni 4 W@NF) via one-step galvanostatic electrodeposition. X-ray absorption spectroscopy, in situ Raman spectroscopy, and electrochemical measurements reveal that W-induced electronic modulation promotes the formation and redox cycling of high-valent Ni 3+ species. Density functional theory calculations further demonstrate that W selectively strengthens the adsorption of alcohol-containing reaction intermediates, reducing the free-energy change of the rate-determining step (RDS) from 1.05 to 0.82 eV. Consequently, Ni 4 W@NF achieves 99.8% HMF conversion, 99.6% FDCA selectivity, and 97.3% Faradaic efficiency at 1.55 V versus the reversible hydrogen electrode (RHE). Moreover, the catalyst exhibits excellent hydrogen evolution activity, requiring only 94 mV overpotential at -100 mA·cm -2 . A coupled electrolyzer further reduces the cell voltage by 350 mV at 50 mA·cm -2 compared with conventional water splitting. This work establishes W-induced electronic modulation as an effective strategy for designing high-performance nickel-based electrocatalysts for selective biomass oxidation and energy-efficient hydrogen production. Copyright © 2026. Published by Elsevier Inc.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43085258/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Wang, Fuxue",
+        "Zhu, Tong",
+        "Luo, Xiubin",
+        "Ma, Xingchen",
+        "Li, Yaqiang",
+        "Meng, Fan",
+        "Jiang, Jie",
+        "Wang, Guangzhao",
+        "Li, Ruopeng",
+        "Li, Sai",
+        "Zhong, Yu-Wu",
+        "Yao, Jiannian"
+      ],
+      "venue": "Journal of colloid and interface science",
+      "publication_date": "2026-Nov",
+      "doi": "10.1016/j.jcis.2026.142073",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43085258",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Electronic modulation in ordered intermetallic TiPtSi for durable alkaline hydrogen evolution reaction.",
+      "snippet": "Pt catalysts are regarded as highly efficient hydrogen evolution reaction (HER) catalysts due to their suitable adsorption capability toward H* intermediates. However, the limited economic feasibility of noble metal Pt and its unsatisfactory durability under alkaline conditions remain major challenges for developing HER electrocatalysts that achieve both efficient catalytic activity and sustained operational stability. Herein, we report an ordered ternary intermetallic compound TiPtSi as a highly active electrocatalyst for alkaline HER. TiPtSi requires only an overpotential of 47 mV to achieve",
+      "full_text": "Pt catalysts are regarded as highly efficient hydrogen evolution reaction (HER) catalysts due to their suitable adsorption capability toward H* intermediates. However, the limited economic feasibility of noble metal Pt and its unsatisfactory durability under alkaline conditions remain major challenges for developing HER electrocatalysts that achieve both efficient catalytic activity and sustained operational stability. Herein, we report an ordered ternary intermetallic compound TiPtSi as a highly active electrocatalyst for alkaline HER. TiPtSi requires only an overpotential of 47 mV to achieve a current density of 10 mA cm -2 in 1.0 M KOH, outperforming TiSi (225 mV), PtSi (131 mV), commercial 20 wt% Pt/C (69 mV), and many previously reported HER catalysts. Moreover, TiPtSi demonstrates excellent stability, with continuous operation for 330 h at a current density of 100 mA cm -2 . Combined experimental characterizations and density functional theory (DFT) calculations reveal that charge transfer from Ti and Si to Pt generates electron-enriched Pt sites, modulates the Pt electronic structure and slightly elevates its d-band center, consequently regulating H* adsorption behavior. In parallel, electron-deficient Ti sites facilitate H 2 O adsorption and dissociation, thereby accelerating the Volmer-Heyrovsky reaction pathway. Furthermore, the TiPtSi-based overall water splitting system is powered by a solar panel and two 1.5 V batteries, demonstrating its potential for practical hydrogen production applications. Copyright © 2026 Elsevier Inc. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43085250/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zhang, Wanyi",
+        "Tian, Pengfei",
+        "Jiao, Jiaqi",
+        "Yan, Kai",
+        "Luo, Huixia"
+      ],
+      "venue": "Journal of colloid and interface science",
+      "publication_date": "2026-Nov",
+      "doi": "10.1016/j.jcis.2026.142074",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43085250",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Operando electrochemical-spectroscopies on integrated devices for oxygen evolution: Principles, designs and perspectives.",
+      "snippet": "The sluggish oxygen evolution has been regarded as a critical bottleneck for industrialization of water splitting for hydrogen generation. To address this challenge, a variety of electrochemical catalysts have been developed to reduce the excessive anodic energy consumption. However, the onset overpotential barrier of approximately 200-250 mV remains unresolved, primarily due to the lack of a rational kinetic framework for advanced catalyst design. To fully understand the catalytic mechanism, structural characterization of the as-prepared material is insufficient, as the actual active phases o",
+      "full_text": "The sluggish oxygen evolution has been regarded as a critical bottleneck for industrialization of water splitting for hydrogen generation. To address this challenge, a variety of electrochemical catalysts have been developed to reduce the excessive anodic energy consumption. However, the onset overpotential barrier of approximately 200-250 mV remains unresolved, primarily due to the lack of a rational kinetic framework for advanced catalyst design. To fully understand the catalytic mechanism, structural characterization of the as-prepared material is insufficient, as the actual active phases or sites often undergo structural reconstruction from their pristine state during the reaction. Therefore, operando spectroscopic techniques are essential to capture the reactive intermediates. In this review, we provide an overview of in-situ/operando spectroscopic techniques, including Fourier transform infrared spectroscopy (FTIR), Raman spectroscopy, X-ray photoelectron spectroscopy (XPS), X-ray diffraction (XRD), X-ray absorption spectroscopy (XAS), and differential electrochemical mass spectrometry (DEMS). We also discuss the design principles for in-situ/operando spectroscopic measurements and summarize recent advances in spectroelectrochemistry, with a focus on the dynamic mechanisms of benchmark catalysts. We evaluate the advantages and limitations of these techniques and offer perspectives for future development. We believe this review will benefit fundamental mechanistic studies and can be extended to broader electrochemical catalytic fields, such as fuel cells, CO 2 reduction, and lithium-ion batteries. Copyright © 2026 Elsevier B.V. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43084964/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zan, Lingxing",
+        "Liu, Xingyu",
+        "Zhang, Hongling",
+        "Li, Yuehua",
+        "Bo, Xin",
+        "Xia, Huicong",
+        "Fu, Feng"
+      ],
+      "venue": "Advances in colloid and interface science",
+      "publication_date": "2026-Nov",
+      "doi": "10.1016/j.cis.2026.104099",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43084964",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Orbital Hybridization Tailored CuCo-THQ/LDH Heterointerface for Enhanced Alkaline Hydrogen Evolution.",
+      "snippet": "Developing efficient and durable non-precious metal-based electrocatalysts for the alkaline hydrogen evolution reaction (HER) is critical for sustainable green hydrogen production. Although organic-inorganic heterostructures hold great promise for enhancing HER kinetics, their potential remains underexplored. Herein, we constructed an organic-inorganic heterostructure catalyst (CuCo-THQ/LDH) via a d-p orbital hybridization strategy, achieved through the in situ coordination of tetrahydroxy-1,4-benzoquinone hydrate (THQ) with CuCo layered double hydroxides (CuCo-LDH). The planar conjugated stru",
+      "full_text": "Developing efficient and durable non-precious metal-based electrocatalysts for the alkaline hydrogen evolution reaction (HER) is critical for sustainable green hydrogen production. Although organic-inorganic heterostructures hold great promise for enhancing HER kinetics, their potential remains underexplored. Herein, we constructed an organic-inorganic heterostructure catalyst (CuCo-THQ/LDH) via a d-p orbital hybridization strategy, achieved through the in situ coordination of tetrahydroxy-1,4-benzoquinone hydrate (THQ) with CuCo layered double hydroxides (CuCo-LDH). The planar conjugated structure of THQ facilitates effective d-p orbital hybridization at the heterogeneous interface, which precisely modulates the electronic structure and optimizes the d-band center of the active sites. Consequently, the optimized CuCo-THQ/LDH-48 h exhibits exceptional HER performance in 1.0 M KOH, delivering low overpotentials of 55, 167, and 259 mV at 10, 50, and 100 mA cm -2 , respectively. Furthermore, it achieves an overall water-splitting voltage of 1.556 V at 10 mA cm -2 , and maintains robust stability at 100 mA cm -2 for 80 h. This work highlights the potential of hybrid heterostructures in electronic modulation and proposes a rational design strategy for advanced HER electrocatalysts. © 2026 Wiley‐VCH GmbH.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43082264/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Zhaohui",
+        "Tian, Ruixue",
+        "Du, Xing",
+        "Wang, Daheng",
+        "He, Xuan",
+        "Li, Weixin",
+        "Chen, Hui",
+        "Fang, Wei",
+        "Zhang, Haijun",
+        "Yang, Jie",
+        "Zhao, Lei"
+      ],
+      "venue": "Small (Weinheim an der Bergstrasse, Germany)",
+      "publication_date": "2026-Nov",
+      "doi": "10.1002/smll.76915",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43082264",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Interface Engineering of Ni2P/Ni4W Heterostructures with Electron Pump for Efficient Overall Water Splitting.",
+      "snippet": "Local charge redistribution plays a key role in accelerating the kinetics of oxygen evolution reaction (OER) and hydrogen evolution reaction (HER) for efficient overall water splitting. Herein, the Ni2P/Ni4W/NF heterostructure with a fast electron pump and numerous boundaries is constructed by interface engineering. The Ni2P-Ni4W/NF catalyst required overpotentials of only 237 mV and 327 mV to achieve a current density of 200 mA cm-2 for HER and OER in alkaline media, which can be ascribed to the optimized electron distribution and defect-rich boundaries. Density functional theory (DFT) calcul",
+      "full_text": "Local charge redistribution plays a key role in accelerating the kinetics of oxygen evolution reaction (OER) and hydrogen evolution reaction (HER) for efficient overall water splitting. Herein, the Ni2P/Ni4W/NF heterostructure with a fast electron pump and numerous boundaries is constructed by interface engineering. The Ni2P-Ni4W/NF catalyst required overpotentials of only 237 mV and 327 mV to achieve a current density of 200 mA cm-2 for HER and OER in alkaline media, which can be ascribed to the optimized electron distribution and defect-rich boundaries. Density functional theory (DFT) calculations reveal that the difference of work function supports a sustainable electron flow from Ni4W to Ni2P, which can facilitate the kinetics of OER and HER. Moreover, the catalyst exhibited excellent long-term stability for 100 h at an industrial-scale current density of 500 mA cm-2. This work provides a feasible engineering strategy for designing high-performance heterojunction electrocatalysts. © 2026 American Chemical Society.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43076307/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Li, Xiang",
+        "Li, Ju-Ang",
+        "Wu, Hang-Yu",
+        "Deng, Si-Yi",
+        "Lin, Yin-Ying",
+        "Yang, Zi-Zhao",
+        "Luo, Bo-Lin",
+        "Zhao, Zheng-Ping",
+        "Liu, Wen-Liang",
+        "Zhao, Tian-Bao",
+        "Xie, Jing-Yi"
+      ],
+      "venue": "Langmuir : the ACS journal of surfaces and colloids",
+      "publication_date": "2026-Nov",
+      "doi": "10.1021/acs.langmuir.6c06029",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43076307",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Thermally Evaporated MoO3 Nanowires as Oxygen Evolution Reaction Catalysts for Water Splitting Applications",
+      "snippet": "Thermally Evaporated MoO3 Nanowires as Oxygen Evolution Reaction Catalysts for Water Splitting Applications",
+      "full_text": null,
+      "url": "https://doi.org/10.1021/acsanm.3c04288.s001",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2023",
+      "doi": "10.1021/acsanm.3c04288.s001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "snippet": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta08656f/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d5ta08656f/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "snippet": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta08656f/v2/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d5ta08656f/v2/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "snippet": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta08656f/v3/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1039/d5ta08656f/v3/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "snippet": "Review for \"Carbon-Based Catalysts for Hydrazine Oxidation Reaction: A Promising Low-Energy Route for Hydrogen Generation Beyond Conventional Water Splitting\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1039/d5ta08656f/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2025",
+      "doi": "10.1039/d5ta08656f/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Theory of the 2S-2P Lamb shift and 2S hyperfine splitting in muonic hydrogen",
+      "snippet": "The 7 standard deviations between the proton rms charge radius from muonic hydrogen and the CODATA-10 value from hydrogen spectroscopy and electron-scattering has caused considerable discussions. Here, we review the theory of the 2S-2P Lamb shift and 2S hyperfine splitting in muonic hydrogen combining the published contributions and theoretical approaches. The prediction of these quantities is necessary for the determination of both proton charge and Zemach radii from the two 2S-2P transition frequencies measured in muonic hydrogen.",
+      "full_text": "The 7 standard deviations between the proton rms charge radius from muonic hydrogen and the CODATA-10 value from hydrogen spectroscopy and electron-scattering has caused considerable discussions. Here, we review the theory of the 2S-2P Lamb shift and 2S hyperfine splitting in muonic hydrogen combining the published contributions and theoretical approaches. The prediction of these quantities is necessary for the determination of both proton charge and Zemach radii from the two 2S-2P transition frequencies measured in muonic hydrogen.",
+      "url": "https://arxiv.org/abs/1208.2637v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Aldo Antognini",
+        "Franz Kottmann",
+        "François Biraben",
+        "Paul Indelicato",
+        "François Nez",
+        "Randolf Pohl"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2012-08-13",
+      "doi": "10.1016/j.aop.2012.12.003",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1208.2637v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "MoS2 Nanoparticles Grown on Graphene: An Advanced Catalyst for Hydrogen Evolution Reaction",
+      "snippet": "Advanced materials for electrocatalytic and photoelectrochemical water splitting are central to the area of renewable energy. Here, we developed a solvothermal synthesis of MoS2 nanoparticles selectively on reduced graphene oxide (RGO) sheets suspended in solution. The resulting MoS2/RGO hybrid material possessed nanoscopic few-layer MoS2 structures with abundant exposed edges stacked onto graphene, in strong contrast to large aggregated MoS2 particles grown freely in solution without GO. The MoS2/RGO hybrid exhibited superior electrocatalytic activity in the hydrogen evolution reaction (HER) ",
+      "full_text": "Advanced materials for electrocatalytic and photoelectrochemical water splitting are central to the area of renewable energy. Here, we developed a solvothermal synthesis of MoS2 nanoparticles selectively on reduced graphene oxide (RGO) sheets suspended in solution. The resulting MoS2/RGO hybrid material possessed nanoscopic few-layer MoS2 structures with abundant exposed edges stacked onto graphene, in strong contrast to large aggregated MoS2 particles grown freely in solution without GO. The MoS2/RGO hybrid exhibited superior electrocatalytic activity in the hydrogen evolution reaction (HER) to other MoS2 catalysts. A Tafel slope of ~ 41 mV/decade was measured for MoS2 catalysts in HER for the first time, far exceeding the activity of previous MoS2 owing to the abundant catalytic edge sites of MoS2 nanoparticles and excellent electrical coupling to the underlying graphene network. The ~ 41 mV/decade Tafel slope suggested the Volmer-Heyrovsky mechanism for MoS2 catalyzed HER, with electrochemical desorption of hydrogen as the rate-limiting step.",
+      "url": "https://arxiv.org/abs/1104.2966v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yanguang Li",
+        "Hailiang Wang",
+        "Liming Xie",
+        "Yongye Liang",
+        "Guosong Hong",
+        "Hongjie Dai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2011-04-15",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1104.2966v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Solar Thermochemical Water-Splitting Reaction Enhanced by Hydrogen Permeation Membrane",
+      "snippet": "The low conversion rate and efficiency always weaken the performance of thermochemical water-splitting reaction. Herein, we, for the first time, conducted the thermodynamic study of a hydrogen permeable membrane (HPM) in an isothermal thermochemical water-splitting reaction driven by solar energy, which has showed a sharply enhanced conversion rate of 87.8% at 1500 oC and 10-5 atm at permeated side (versus 1.26% with oxygen permeation membrane). According to thermodynamic analysis, the first-law thermodynamic efficiency can reach as high as 59.1%. When taking solar-to-electric efficiency and v",
+      "full_text": "The low conversion rate and efficiency always weaken the performance of thermochemical water-splitting reaction. Herein, we, for the first time, conducted the thermodynamic study of a hydrogen permeable membrane (HPM) in an isothermal thermochemical water-splitting reaction driven by solar energy, which has showed a sharply enhanced conversion rate of 87.8% at 1500 oC and 10-5 atm at permeated side (versus 1.26% with oxygen permeation membrane). According to thermodynamic analysis, the first-law thermodynamic efficiency can reach as high as 59.1%. When taking solar-to-electric efficiency and vacuum pump efficiency into account (for converting separation work into solar energy), we simulated the appreciable efficiency of 3.05% at 1500 oC. The numerical model will provide guidance for the actual production of hydrogen by high temperature solar water splitting. Such novel work manifests the great significance of constructing a HPM reactor for efficient solar thermochemical water splitting, which shows a novel approach for high-temperature solar water splitting.",
+      "url": "https://arxiv.org/abs/1808.02175v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chenxi Sui",
+        "Hongsheng Wang",
+        "Xiang Liu",
+        "Xuejiao Hu"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-08-07",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1808.02175v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Monolayer H-Si-P Semiconductors: Structural stability, electronic structure, optical properties, and Prospects for photocatalytic water splitting",
+      "snippet": "Group IV and V monolayers are the promising state-of-the-art 2D materials owing to their high carrier mobility, tunable bandgaps, and optical linear dichroism along with outstanding electronic and thermoelectric properties. Furthermore, recent studies reveal the stability of free-standing 2D monolayers by hydrogenation. Inspired by this, we systematically predict and investigate the structure and properties of various hydrogen saturated silicon phosphide (H-Si-P) monolayers, based on first-principles calculations. According to the results, H-Si-P monolayers belong to indirect bandgap semicondu",
+      "full_text": "Group IV and V monolayers are the promising state-of-the-art 2D materials owing to their high carrier mobility, tunable bandgaps, and optical linear dichroism along with outstanding electronic and thermoelectric properties. Furthermore, recent studies reveal the stability of free-standing 2D monolayers by hydrogenation. Inspired by this, we systematically predict and investigate the structure and properties of various hydrogen saturated silicon phosphide (H-Si-P) monolayers, based on first-principles calculations. According to the results, H-Si-P monolayers belong to indirect bandgap semiconductors with a highly stable structure. Their bandgaps and band edge positions assessed using accurate hybrid functional are shown to be effectively adjusted by applying a biaxial strain. Furthermore, the absorption spectra of these monolayers, simulated in the context of time-dependent density functional theory, exhibit their excellent potential for solar energy conversion and visible-light-driven photocatalytic water splitting. In this respect, this work provides valuable guidance for finding more 2D semiconductors and nanostructures for nanoelectronic and optoelectronic applications, as well as for photocatalytic water splitting.",
+      "url": "https://arxiv.org/abs/2101.05437v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "X. Q. Shu",
+        "J. H. Lin",
+        "H. Zhang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-01-14",
+      "doi": "10.1039/D1CP01219C",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2101.05437v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Water Bridging Dynamics of Polymerase Chain Reaction in the Gauge Theory Paradigm of Quantum Fields",
+      "snippet": "We discuss the role of water bridging the DNA-enzyme interaction by resorting to recent results showing that London dispersion forces between delocalized electrons of base pairs of DNA are responsible for the formation of dipole modes that can be recognized by \\textit{Taq} polymerase. We describe the dynamic origin of the high efficiency and precise targeting of \\textit{Taq} activity in PCR. The spatiotemporal distribution of interaction couplings, frequencies, amplitudes, and phase modulations comprise a pattern of fields which constitutes the electromagnetic image of DNA in the surrounding w",
+      "full_text": "We discuss the role of water bridging the DNA-enzyme interaction by resorting to recent results showing that London dispersion forces between delocalized electrons of base pairs of DNA are responsible for the formation of dipole modes that can be recognized by \\textit{Taq} polymerase. We describe the dynamic origin of the high efficiency and precise targeting of \\textit{Taq} activity in PCR. The spatiotemporal distribution of interaction couplings, frequencies, amplitudes, and phase modulations comprise a pattern of fields which constitutes the electromagnetic image of DNA in the surrounding water, which is what the polymerase enzyme actually recognizes in the DNA water environment. The experimental realization of PCR amplification, achieved through replacement of the DNA template by the treatment of pure water with electromagnetic signals recorded from viral and bacterial DNA solutions, is found consistent with the gauge theory paradigm of quantum fields.",
+      "url": "https://arxiv.org/abs/1804.02436v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Luc Montagnier",
+        "Jamal Aïssa",
+        "Antonio Capolupo",
+        "Travis J. A. Craddock",
+        "Philip Kurian",
+        "Claude Lavallee",
+        "Albino Polcari",
+        "Paola Romano",
+        "Alberto Tedeschi",
+        "Giuseppe Vitiello"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2018-03-29",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1804.02436v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -897,5 +2141,36 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubchem": 9359.4,
+      "chembl": 8499.5,
+      "chemrxiv": 47760.7,
+      "openalex": 1029.7,
+      "pubmed": 940.1,
+      "crossref": 3148.9,
+      "arxiv": 878.7
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "epo_espacenet"
+    ]
+  },
+  "topic": {
+    "query": "catalysts work hydrogen evolution reaction water splitting",
+    "keyword_query": "catalysts work hydrogen evolution reaction water splitting",
+    "subject": [
+      "catalysts",
+      "work",
+      "hydrogen",
+      "evolution",
+      "reaction",
+      "water",
+      "splitting"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:48:44Z"
   }
 }

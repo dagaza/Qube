@@ -16,12 +16,18 @@
   "capture_profile": "balanced",
   "production_depth": {
     "openalex": 3,
-    "arxiv": 3
+    "arxiv": 3,
+    "crossref": 3
   },
   "adapter_queries": {
     "production": {
       "openalex": "What did the Cluj-Napoca city council decide about bike lanes in October 2026",
       "arxiv": "What did the Cluj-Napoca city council decide about bike lanes in October 2026"
+    },
+    "topic": {
+      "openalex": "Cluj-Napoca city council decide bike lanes October 2026",
+      "crossref": "Cluj-Napoca city council decide bike lanes October 2026",
+      "arxiv": "Cluj-Napoca city council decide bike lanes October 2026"
     }
   },
   "candidates": [
@@ -48,6 +54,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "openalex",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "openalex",
           "rank": 0
         }
@@ -77,6 +88,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -103,6 +119,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 0
         }
@@ -132,6 +153,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 1
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 1
         }
@@ -168,6 +194,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -193,6 +224,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 3
         }
@@ -224,6 +260,11 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -253,10 +294,503 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Road safety in the age of AI: innovations, challenges, and opportunities",
+      "snippet": "ICTCT CONFERENCE 2026: SUBMISSION OPENThe 38th ICTCT conference will take place in Zagreb, Croatia, on 22–23 October 2026. The conference topic is ‘Road safety in the age of AI: innovations, challenges, and opportunities’. Submission is now open.",
+      "full_text": "ICTCT CONFERENCE 2026: SUBMISSION OPENThe 38th ICTCT conference will take place in Zagreb, Croatia, on 22–23 October 2026. The conference topic is ‘Road safety in the age of AI: innovations, challenges, and opportunities’. Submission is now open.",
+      "url": "https://openalex.org/W7119695941",
+      "_adapter": "openalex",
+      "authors": [
+        "Tina Cvahte",
+        "Dario Babić",
+        "Simona Šinko"
+      ],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.63634/tuop5354",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "road safety",
+        "artificial intelligence",
+        "intelligent transportation systems",
+        "Traffic and Road Safety",
+        "Road Transport and Highway Systems",
+        "Autonomous Vehicle Technology and Safety"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A new cross-border research possibility in four countries (Hungary, Slovakia, Ukraine, Romania)",
+      "snippet": "The creation of the cross-border regional innovation strategy has been\r\nexpected to play an important role in enhancement of the interregional and international\r\ncooperation and competitiveness. The creation of the common cross-border network\r\nrepresented a rather exceptional opportunity to test and overcome the border barriers, to\r\nstrengthen transnational and regional co-operation in the field of SMEs, tourism and to\r\nexploit the existing capacities in a more efficient, integrated way. We (The University of\r\nMiskolc/Department of Geography and UNI-FLEXYS) want to create that cross border\r\nne",
+      "full_text": "The creation of the cross-border regional innovation strategy has been\r\nexpected to play an important role in enhancement of the interregional and international\r\ncooperation and competitiveness. The creation of the common cross-border network\r\nrepresented a rather exceptional opportunity to test and overcome the border barriers, to\r\nstrengthen transnational and regional co-operation in the field of SMEs, tourism and to\r\nexploit the existing capacities in a more efficient, integrated way. We (The University of\r\nMiskolc/Department of Geography and UNI-FLEXYS) want to create that cross border\r\nnetwork in that new way. This study focuses on introducing our plans and how we want\r\nto carry out idea.",
+      "url": "https://openalex.org/W203608504",
+      "_adapter": "openalex",
+      "authors": [
+        "Judit Molnár",
+        "Zsuzsa Piskóti",
+        "Beáta Siskáné Szilasi",
+        "Lajos Szalontai"
+      ],
+      "venue": null,
+      "publication_date": "2012",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "cross-border cooperation",
+        "border barriers",
+        "transnational cooperation",
+        "small and medium-sized enterprises",
+        "tourism",
+        "regional innovation networks",
+        "international competitiveness",
+        "Hungary",
+        "Slovakia",
+        "Ukraine",
+        "Romania",
+        "Cross-Border Cooperation and Integration",
+        "Regional Development and Policy",
+        "Interdisciplinary Research and Collaboration"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Digital Ecosystems in Sport Retail: Performance Determinants",
+      "snippet": "Digital Ecosystems in Sport Retail: Performance Determinants",
+      "full_text": null,
+      "url": "https://doi.org/10.24818/ea/2026/72/548",
+      "_adapter": "crossref",
+      "authors": [
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "Cosmin Claudiu loan Prodea",
+        "Gratiela-Flavia Deak",
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "loan Niculaie Negru",
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania"
+      ],
+      "venue": "Amfiteatru Economic",
+      "publication_date": "2026",
+      "doi": "10.24818/ea/2026/72/548",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "AI ASSISTED DECISION MAKING FOR DISTRESSED AND RESTARTING PRODUCTION COMPANIES",
+      "snippet": "In the complex economic environments of the present, production companies are often faced with difficult decisions. Encountering financial, operational or market related distress and seeking restarting opportunities can be successfully approached if dynamic, incomplete, and uncertain information is processed and assessed correctly in short amount of time. AI systems, including LLM, ML and BI, are suitable solutions in this context. The paper proposes a structured combination of multi-criterial decision-making tools and AI instruments to navigate the specifics of these processes in production c",
+      "full_text": "In the complex economic environments of the present, production companies are often faced with difficult decisions. Encountering financial, operational or market related distress and seeking restarting opportunities can be successfully approached if dynamic, incomplete, and uncertain information is processed and assessed correctly in short amount of time. AI systems, including LLM, ML and BI, are suitable solutions in this context. The paper proposes a structured combination of multi-criterial decision-making tools and AI instruments to navigate the specifics of these processes in production companies, taking into account their particular needs related to equipment failure, supply chains, inventories, distribution networks, etc. The framework put forward is modelled for effectiveness and efficiency and its impact is evaluated with the help of a case study in the field of machinery.",
+      "url": "https://doi.org/10.56082/annalsarscieco.2026.3.4",
+      "_adapter": "crossref",
+      "authors": [
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Ștefania Chiribău-Vitlinger",
+        "Mihai Dragomir",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Diana Dragomir",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Florin Popișter",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania"
+      ],
+      "venue": "Annals of the Academy of Romanian Scientists Series on Economy, Law and Sociology",
+      "publication_date": "2026",
+      "doi": "10.56082/annalsarscieco.2026.3.4",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "DEVELOPING A COST MODEL FOR IMPLEMENTING ESG GUIDELINES IN A PRODUCTION COMPANY",
+      "snippet": "The paper focuses on identifying and quantifying the cost impact of the changes required by the implementation of Environmental, Social and Governance (ESG) guidelines in the case of companies active in the manufacturing sector, which have not been involved in this approach before. The study is based on a literature review of the latest proposals in the field and the development of a scenario of the typical tasks, challenges and purchases required by production firms when seeking environmental conformance, social integration and efficient governance in line with current trends in digitalizatio",
+      "full_text": "The paper focuses on identifying and quantifying the cost impact of the changes required by the implementation of Environmental, Social and Governance (ESG) guidelines in the case of companies active in the manufacturing sector, which have not been involved in this approach before. The study is based on a literature review of the latest proposals in the field and the development of a scenario of the typical tasks, challenges and purchases required by production firms when seeking environmental conformance, social integration and efficient governance in line with current trends in digitalization. The impact of climate impact reduction approaches and AI based decision making are the latest examples of technological instruments that complete the tableau of challenges companies must undertake in this area. The model is substantiated through a detailed calculation example for an automotive supplier company.",
+      "url": "https://doi.org/10.56082/annalsarscieco.2026.3.17",
+      "_adapter": "crossref",
+      "authors": [
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Mihai Dragomir",
+        "Ștefania Chiribău-Vitlinger",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Daniela Popescu",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "Diana Dragomir",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania"
+      ],
+      "venue": "Annals of the Academy of Romanian Scientists Series on Economy, Law and Sociology",
+      "publication_date": "2026",
+      "doi": "10.56082/annalsarscieco.2026.3.17",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "On the robotic-assisted rehabilitation of the upper limb using collaborative robots",
+      "snippet": "The paper focuses on the development of an intuitive human-robot interface for the robotic-assisted rehabilitation of the upper limb, using commercially available collaborative robots. Initially developed for various industrial processes, where the humanrobot collaboration within the workflow is required, the collaborative robots’ utility can be extended towards medical applications, especially due to their innate safety functions. A task-oriented training exercise is defined based on specific patient requirements using twodimensional (2D) and three-dimensional (3D) defined trajectories. To il",
+      "full_text": "The paper focuses on the development of an intuitive human-robot interface for the robotic-assisted rehabilitation of the upper limb, using commercially available collaborative robots. Initially developed for various industrial processes, where the humanrobot collaboration within the workflow is required, the collaborative robots’ utility can be extended towards medical applications, especially due to their innate safety functions. A task-oriented training exercise is defined based on specific patient requirements using twodimensional (2D) and three-dimensional (3D) defined trajectories. To illustrate such possibilities, two use-cases have been proposed: a user-defined, training-based maze as a task-oriented approach for the 2D trajectory, and a point-to-point dynamically defined rehabilitation exercise for the 3D trajectory. Validation tests in laboratory conditions using healthy subjects have been performed to validate the proposed robotic-assisted rehabilitation architecture for the upper limb.",
+      "url": "https://doi.org/10.56958/jesi.2025.10.1.1",
+      "_adapter": "crossref",
+      "authors": [
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania/ Technical Sciences Academy of Romania",
+        "DOINA PISLA",
+        "BOGDAN GHERMAN",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "JOSE MACHADO",
+        "DENIS BUTA",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "ALEXANDRU PUSCA",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "ADRIAN PISLA",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "ALEXANDRU NEAMTIU",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "TIBERIU ANTAL",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania",
+        "CALIN VAIDA",
+        "Technical University of Cluj-Napoca, Cluj-Napoca, Romania"
+      ],
+      "venue": "Journal of Engineering Sciences and Innovation",
+      "publication_date": "2025",
+      "doi": "10.56958/jesi.2025.10.1.1",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Fake News Exposure and Financial Performance in Professional Football: A Panel Analysis of Listed European Clubs",
+      "snippet": "Fake News Exposure and Financial Performance in Professional Football: A Panel Analysis of Listed European Clubs",
+      "full_text": null,
+      "url": "https://doi.org/10.24818/ea/2026/73/998",
+      "_adapter": "crossref",
+      "authors": [
+        "Babe?-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "Marius Alin Baciu",
+        "Dumitru Rares Ciocoi-Pop",
+        "Babe?-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "Alina Paula Apostu",
+        "Babe?-Bolyai University of Cluj Napoca, Cluj Napoca, Romania"
+      ],
+      "venue": "Amfiteatru Economic",
+      "publication_date": "2026",
+      "doi": "10.24818/ea/2026/73/998",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Impact of Digital Platforms on Romanian SMEs Competitiveness and Market Access",
+      "snippet": "The Impact of Digital Platforms on Romanian SMEs Competitiveness and Market Access",
+      "full_text": null,
+      "url": "https://doi.org/10.24818/ea/2026/72/689",
+      "_adapter": "crossref",
+      "authors": [
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "Razvan Liviu Nistor",
+        "Nicoleta Dorina Racolta-Paina",
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania",
+        "Gulsah Sedefoglu",
+        "Istanbul Ticaret University, Turkey",
+        "Paul Baru",
+        "Organizatia Patronala in Cercetare si Digitalizare, Cluj-Napoca, Romania",
+        "Adrian Vasile Covasa",
+        "Babes-Bolyai University of Cluj Napoca, Cluj Napoca, Romania"
+      ],
+      "venue": "Amfiteatru Economic",
+      "publication_date": "2026",
+      "doi": "10.24818/ea/2026/72/689",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "OCCURRENCE OF DEOXYNIVALENOL IN BAKERY PRODUCTS AND FLOUR IN COVASNA COUNTY",
+      "snippet": "Fusarium graminearum and Fusarium culmorum are two of the field fungi that produce deoxynivalenol (DON), a type-B trichothecene mycotoxin that has a wide range of harmful effects on both people and animals. DON is the most common trichothecenes toxin and is present across the world, especially in cereal crops like wheat and the products made from them, such as flour, bread, baby food, noodles, breakfast cereals. In an effort to decrease the amount of DON that is consumed through food, European legislation has set maximum limits for bread (500 μg/kg) and flour (750 μg/kg), as well as a temporar",
+      "full_text": "Fusarium graminearum and Fusarium culmorum are two of the field fungi that produce deoxynivalenol (DON), a type-B trichothecene mycotoxin that has a wide range of harmful effects on both people and animals. DON is the most common trichothecenes toxin and is present across the world, especially in cereal crops like wheat and the products made from them, such as flour, bread, baby food, noodles, breakfast cereals. In an effort to decrease the amount of DON that is consumed through food, European legislation has set maximum limits for bread (500 μg/kg) and flour (750 μg/kg), as well as a temporary tolerated daily intake (TDI) of 1 μg/kg body weight. DON may be categorized as a genotoxic substance that can induce apoptotic cell death. It has an impact on the health of both humans and animals, causing acute acute nausea, vomiting, diarrhea, stomach discomfort, headaches, dizziness, and fever. The objective of the study was to determine the presence and the level of mycotoxin DON. The quantitative identification of DON was performed by ELISA using a commercial kit, RIDASCREEN®DON - a competitive enzyme immunoassay. We detected the presence of deoxynivalenol in all 9 samples analyzed with values ranging between 29 and 166 μg/kg, values that did not exceed the maximum limit allowed by the European Union (500 μg/kg). One of the most important aspects of mycotoxin risk assessment is to determine the human exposure to these compounds. The Tolerable Daily Intake (TDI) was calculated and the value ranged between 10.15% and 58.15%, values that although not high, should not be disregarded, taking into account that the average body weight taken into account was 70 kg. Although the products analyzed were safe for consumption in normal amounts, certain groups of people are at higher risk of being exposed, such as those with below-average body weight, children and the elderly.",
+      "url": "https://doi.org/10.61900/spjvs.2024.02.08",
+      "_adapter": "crossref",
+      "authors": [
+        "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca: Cluj-Napoca, RO: Cluj-Napoca, Cluj, RO",
+        "Sorana DAINA",
+        "Andrei Szakacs",
+        "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca: Cluj-Napoca, RO: Cluj-Napoca, Cluj, RO",
+        "Viktoria TOTH",
+        "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca: Cluj-Napoca, RO: Cluj-Napoca, Cluj, RO",
+        "Adrian MACRI",
+        "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca: Cluj-Napoca, RO: Cluj-Napoca, Cluj, RO"
+      ],
+      "venue": "Scientific Papers Journal VETERINARY SERIES",
+      "publication_date": "2024",
+      "doi": "10.61900/spjvs.2024.02.08",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Development of an augmented reality simulator for a robotic system used in single incision laparoscopic surgery",
+      "snippet": "Augmented Reality (AR) became a very useful tool for various domains, with multiple applications in different medical fields, where this technology is integrated in medical training, image-based diagnosis, simulation of medical tasks, or in guiding systems for surgical procedures. The introduction of AR technology in robotic assisted surgery is relatively new and challenging considering the required precision for this type of medical task. The objective of this study is to develop an AR simulator for robotic assisted Single Incision Laparoscopic Surgery (SILS) where the robot performing the pr",
+      "full_text": "Augmented Reality (AR) became a very useful tool for various domains, with multiple applications in different medical fields, where this technology is integrated in medical training, image-based diagnosis, simulation of medical tasks, or in guiding systems for surgical procedures. The introduction of AR technology in robotic assisted surgery is relatively new and challenging considering the required precision for this type of medical task. The objective of this study is to develop an AR simulator for robotic assisted Single Incision Laparoscopic Surgery (SILS) where the robot performing the procedure is embedded in a virtual environment, providing both an interactive training and a simulation environment. The architecture and particularities of the proposed robot for SILS are analyzed for a better understanding of the structure, to obtain the validation of the kinematic model. The final result is represented in the form of an application which can be operated with Hololens 2 device.",
+      "url": "https://doi.org/10.59277/rjts-am.2023.1.01",
+      "_adapter": "crossref",
+      "authors": [
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "CALIN VAIDA",
+        "GABRIELA RUS",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "BOGDAN GHERMAN",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "ALEXANDRU PUSCA",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "PAUL TUCAN",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "IONUT ULINICI",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania",
+        "DOINA PISLA",
+        "CESTER, Technical University of Cluj-Napoca, 400114 Cluj-Napoca, Romania"
+      ],
+      "venue": "Romanian Journal of Technical Sciences - Applied Mechanics",
+      "publication_date": "2023",
+      "doi": "10.59277/rjts-am.2023.1.01",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The 10th AI City Challenge",
+      "snippet": "The 10th AI City Challenge, held with ECCV 2026, marks a decade of community benchmarking for intelligent transportation, smart cities, and physical AI. Since its 2017 start with vehicle detection, classification, and tracking, the challenge has grown into a broad benchmark suite for multi-camera perception, multimodal reasoning, synthetic-to-real learning, generative forecasting, and privacy-preserving evaluation. The 2026 edition continued this growth with 325 registered teams, up from 245 in 2025, and participation from 26 countries and regions, up from 15. Its six primary tracks cover mult",
+      "full_text": "The 10th AI City Challenge, held with ECCV 2026, marks a decade of community benchmarking for intelligent transportation, smart cities, and physical AI. Since its 2017 start with vehicle detection, classification, and tracking, the challenge has grown into a broad benchmark suite for multi-camera perception, multimodal reasoning, synthetic-to-real learning, generative forecasting, and privacy-preserving evaluation. The 2026 edition continued this growth with 325 registered teams, up from 245 in 2025, and participation from 26 countries and regions, up from 15. Its six primary tracks cover multi-camera 3D perception, transportation safety captioning and VQA, traffic anomaly reasoning, text-based person anomaly search, generative traffic video forecasting, and cross-city object detection. Track 3 further includes two out-of-domain leaderboards, submitted as Tracks 7 and 8, for fisheye traffic-violation understanding and pedestrian situated-intent VQA. This paper summarizes the challenge setup, datasets, evaluation protocols, leaderboard results, and workshop papers. Across tracks, successful systems combine foundation models with geometric grounding, retrieval or reranking, synthetic-data design, domain adaptation, and controlled inference.",
+      "url": "https://arxiv.org/abs/2608.17044v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Zheng Tang",
+        "Shuo Wang",
+        "David C. Anastasiu",
+        "Ming-Ching Chang",
+        "Anuj Sharma",
+        "Quan Kong",
+        "Munkhjargal Gochoo",
+        "Jun-Wei Hsieh",
+        "Tomasz Kornuta",
+        "Zhedong Zheng",
+        "Renran Tian",
+        "Judah Goldfeder",
+        "Fulgencio Navarro",
+        "Yuxing Wang",
+        "Yizhou Wang",
+        "Sameer Satish Pusegaonkar",
+        "Anqi Li",
+        "Nalin Dadhich",
+        "Ridham Kachhadiya",
+        "Dhanishtha Patil",
+        "Haoquan Liang",
+        "Jiajun Li",
+        "Han Zhang",
+        "Yilin Zhao",
+        "Zaid Pervaiz Bhat",
+        "Shuyu Yang",
+        "Ashutosh Kumar",
+        "Rong Wang",
+        "Rafael Martin Nieto",
+        "Peter Christiansen",
+        "Ahmed Abduljawad",
+        "Mohanrasu Shanmugam",
+        "Nadeem Shaik",
+        "Sujit Biswas",
+        "Xunlei Wu",
+        "Vidya Murali",
+        "Rama Chellappa"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.17044v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UIC-AIHealth4All at ArchEHR-QA 2026: Answer-First Evidence Grounding for Clinical Question Answering",
+      "snippet": "We describe the UIC-AIHealth4All system for ArchEHR-QA 2026, a shared task on grounded question answering from electronic health records. We participated in Subtasks 2 (evidence identification), 3 (answer generation), and 4 (answer-evidence alignment). For Subtasks 2 and 3, we propose an answer-first pipeline in which the model generates candidate answers citing specific note sentences before classifying the full evidence set, exploiting the asymmetry between judging relevance in the abstract versus relative to a generated answer. For Subtask 4, we apply self-consistency voting over five indep",
+      "full_text": "We describe the UIC-AIHealth4All system for ArchEHR-QA 2026, a shared task on grounded question answering from electronic health records. We participated in Subtasks 2 (evidence identification), 3 (answer generation), and 4 (answer-evidence alignment). For Subtasks 2 and 3, we propose an answer-first pipeline in which the model generates candidate answers citing specific note sentences before classifying the full evidence set, exploiting the asymmetry between judging relevance in the abstract versus relative to a generated answer. For Subtask 4, we apply self-consistency voting over five independent model calls, retaining links by vote threshold. Our pipeline ranked third on evidence identification (Strict Micro F1 62.90), ninth on answer generation (Overall 31.90), and fifth on answer-evidence alignment (F1 79.81). A post-hoc linguistic analysis of 45 stylistic features reveals that model outputs remain 3.2 Flesch-Kincaid grade levels harder to read than clinician-authored references despite matching their word and sentence counts, suggesting readability warrants explicit optimization in clinical NLP systems. Code and prompts are available at https://github.com/mo-arvan/archehr-qa-2026-uic-aihealth4all.",
+      "url": "https://arxiv.org/abs/2608.27467v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mohammad Arvan",
+        "Hossein Haeri",
+        "Natalie Parde",
+        "Rebecca T. Feinstein"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.27467v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
       "label_source": "model"
     }
-  ]
+  ],
+  "routes": {
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 565.2,
+      "crossref": 3475.2,
+      "arxiv": 596.5
+    }
+  },
+  "topic": {
+    "query": "Cluj-Napoca city council decide bike lanes October 2026",
+    "keyword_query": "Cluj-Napoca city council decide bike lanes October 2026",
+    "subject": [
+      "Cluj-Napoca",
+      "city",
+      "council",
+      "decide",
+      "bike",
+      "lanes",
+      "October",
+      "2026"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:36Z"
+  }
 }

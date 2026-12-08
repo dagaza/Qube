@@ -50,6 +50,16 @@
       "europe_pmc": "What do clinical trials show about zelvoraxine for migraine",
       "crossref": "What do clinical trials show about zelvoraxine for migraine",
       "arxiv": "What do clinical trials show about zelvoraxine for migraine"
+    },
+    "topic": {
+      "pubmed": "Clinical trials zelvoraxine migraine",
+      "cdc": "Clinical trials zelvoraxine migraine",
+      "clinicaltrials_gov": "Clinical trials zelvoraxine migraine",
+      "openfda": "Clinical trials zelvoraxine migraine",
+      "openalex": "Clinical trials zelvoraxine migraine",
+      "europe_pmc": "Clinical trials zelvoraxine migraine",
+      "crossref": "Clinical trials zelvoraxine migraine",
+      "arxiv": "Clinical trials zelvoraxine migraine"
     }
   },
   "candidates": [
@@ -405,6 +415,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -427,6 +442,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "cdc",
+          "rank": 1
+        },
+        {
+          "query": "topic",
           "adapter": "cdc",
           "rank": 1
         }
@@ -453,6 +473,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -475,6 +500,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "cdc",
+          "rank": 3
+        },
+        {
+          "query": "topic",
           "adapter": "cdc",
           "rank": 3
         }
@@ -501,6 +531,11 @@
           "query": "production",
           "adapter": "cdc",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -523,6 +558,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "cdc",
+          "rank": 5
+        },
+        {
+          "query": "topic",
           "adapter": "cdc",
           "rank": 5
         }
@@ -735,6 +775,11 @@
           "query": "standalone",
           "adapter": "cdc",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -883,6 +928,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -908,6 +959,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
@@ -937,6 +994,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 2,
           "route_added": true
@@ -983,6 +1046,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1015,6 +1084,12 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
@@ -1052,6 +1127,12 @@
         },
         {
           "query": "standalone",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -1140,6 +1221,696 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Erenumab versus topiramate for the prevention of migraine - analysis of acute medication use and super-responders.",
+      "snippet": "This post-hoc analysis of the randomized, double-blind HER-MES trial compared the use of acute anti-migraine medication (AAMM) between erenumab and topiramate with an emphasis on participants at risk of medication overuse. We evaluated super-responders and examined how super-response relates to changes in AAMM intake. Adults with migraine were randomized to receive subcutaneous erenumab (n = 389, every 4 weeks) or daily oral topiramate (n = 388); in each study arm, 388 patients received the treatment. Changes from baseline over 6 months were analyzed for the proportions of participants using a",
+      "full_text": "This post-hoc analysis of the randomized, double-blind HER-MES trial compared the use of acute anti-migraine medication (AAMM) between erenumab and topiramate with an emphasis on participants at risk of medication overuse. We evaluated super-responders and examined how super-response relates to changes in AAMM intake. Adults with migraine were randomized to receive subcutaneous erenumab (n = 389, every 4 weeks) or daily oral topiramate (n = 388); in each study arm, 388 patients received the treatment. Changes from baseline over 6 months were analyzed for the proportions of participants using acute specific anti migraine medications (ASMM: triptans/ergotamins), and for the mean number of days with ASMM. Subgroup analyses focused on patients at risk of medication overuse (headache). Additionally, super-responders (≥ 75% reduction in monthly migraine days) in the last three months of the double-blind study phase were assessed. The proportion of participants using AAMM and ASMM declined in both groups. ASMM use decreased by 21.7 percentage points with erenumab and by 18.4 percentage points with topiramate. Mean days/month with ASMM use decreased from 7.2 to 3.3 days (-3.9) with erenumab and 7.4 to 4.7 days (-2.7) with topiramate. The proportion of patients at risk of medication overuse (MO) declined from 18.0% to 3.5% with erenumab and from 21.9% to 10.0% with topiramate. Super-responders were significantly more frequent with erenumab than with topiramate (27.0% vs. 14.8%; OR 2.12 [95% CI 1.48, 3.08], p<0.001). The observed mean reductions in days with ASMM use were -4.9 days with erenumab and -4.1 days with topiramate. Baseline ASMM use was similar between super- and non-super-responders in the erenumab arm (80.4% vs. 79.7%), but differed in the topiramate arm (super-responders 52.7%, non-super-responders 87.3%). Among patients classified as being at risk of MO at baseline, 21/70 (30.0%) with erenumab and 6/85 (7,1%) with topiramate were super-responders. Among participants with <10 days of ASMM use at baseline, the corresponding proportions were 81/318 (25.5%) and 49/303 (16.02%). Migraine prevention with erenumab and topiramate both translated into reductions of AAMM and ASMM intake. Erenumab was associated with a lower proportion of patients classified as being at risk of MO/MOH and led to more super-responders. These results are in line with previous reports from the HER-MES trial showing superiority of erenumab versus a non-specific oral migraine preventive drug for multiple clinically relevant outcomes in the treatment of migraine. ClinicalTrials.gov NCT03828539; registration date: 01 February, 2019 TRIAL REGISTRATION: Registration date: 01 February, 2019; Clinical Trial Number NCT03828539 ( https://www. gov/ ) [1]. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43140089/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Reuter, Uwe",
+        "Gendolla, Astrid",
+        "Heinze, Axel",
+        "Jaeger, Kathrin",
+        "Hentschke, Christian",
+        "Ortler, Sonja",
+        "Ehrlich, Marc"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-Dec",
+      "doi": "10.1186/s10194-026-02571-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43140089",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Comparative Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Topiramate",
+        "Migraine Disorders",
+        "Female",
+        "Double-Blind Method",
+        "Adult",
+        "Antibodies, Monoclonal, Humanized",
+        "Male",
+        "Middle Aged",
+        "Treatment Outcome",
+        "Calcitonin Gene-Related Peptide Receptor Antagonists"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A systematic review of economic evaluations of pharmacological interventions for adults with episodic migraine.",
+      "snippet": "Episodic migraine is an increasingly common disorder with considerable associated economic costs. We undertook a systematic review to identify and synthesize full economic evaluations of preventative pharmacological treatments for episodic migraine. We used search terms for migraine/headaches and pharmacological interventions combined with relevant economic terms. Our key inclusion criteria were studies undertaking full economic evaluation that presented costs and outcomes, by treatment arm. We included studies of adults with episodic migraine (< 15 days per month), comparing prophylactic with",
+      "full_text": "Episodic migraine is an increasingly common disorder with considerable associated economic costs. We undertook a systematic review to identify and synthesize full economic evaluations of preventative pharmacological treatments for episodic migraine. We used search terms for migraine/headaches and pharmacological interventions combined with relevant economic terms. Our key inclusion criteria were studies undertaking full economic evaluation that presented costs and outcomes, by treatment arm. We included studies of adults with episodic migraine (< 15 days per month), comparing prophylactic with any comparator, including placebo, usual care, or other prophylactic drugs. Outcomes included monthly migraine days, monthly headache days, headache related disability and health economic measures (including incremental cost-effectiveness ratios). We assessed abstracts and citations, with subsequent full text article review. A comprehensive review of study characteristics, methodology and reporting was undertaken, with quality assessed against established checklists. We conducted searches in October 2025 and updated in February 2026. Fifteen citations met the inclusion criteria and were cost-effectiveness or cost-utility studies evaluating Atogepant (n = 3), Eptinezumab (n = 1), Erenumab (n = 4), Fremanezumab (n = 1), Gabapentin (n = 1), Galcanezumab (n = 1), Propranolol (n = 1), Rimegepant (n = 2) and Topiramate (n = 2) as the intervention. Studies were conducted in six countries and over a 23-year period. There was wide variation in results: Erenumab was cost-effective in two of three studies; Eptinezumab was dominant compared to best supportive care; Fremanezumab was cost-effective in a single study, and Atogepant was not cost-effective. Technical reports of Erenumab, Galcanezumab and Atogepant showed they were cost-effective for those who have failed three prior preventative drug treatments. Most studies performed sensitivity analyses to understand the robustness of results. No studies met all the criteria of the CHEERS reporting checklist for economic evaluations or the Philips' checklist for economic models. We synthesised evidence on the cost-effectiveness of pharmacological treatments of episodic migraine in adults. Based on the findings from technical reports Erenumab, Galcanezumab and Atogepant were cost-effective in patients with previous treatment failures. Journal articles reported Eptinezumab and Fremanezumab to be cost-effective versus best supportive care/placebo. Additional research is required to determine optimal decision making for the preventative treatment of episodic migraine. CRD420251233775. Not applicable. © 2026. The Author(s).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43140054/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Griffin, James",
+        "Naghdi, Seyran",
+        "Frempong, Samuel",
+        "Duncan, Callum",
+        "Tronvik, Erling",
+        "Brown, Anna",
+        "Cooklin, Andrew",
+        "Pearce, Gemma",
+        "Matharu, Manjit",
+        "Mistry, Hema"
+      ],
+      "venue": "The journal of headache and pain",
+      "publication_date": "2026-Sep",
+      "doi": "10.1186/s10194-026-02514-9",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43140054",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Cost-Benefit Analysis",
+        "Cost-Effectiveness Analysis",
+        "Antibodies, Monoclonal, Humanized",
+        "Adult"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Choosing patient-reported outcome measures in migraine: A trial-informed practical framework.",
+      "snippet": "BackgroundMigraine treatment benefit cannot be judged from headache frequency and pain outcomes alone. Patient-reported outcome measures (PROMs) assess function, quality of life, disability, and treatment experience, but differ in construct, recall period and implementation requirements.ObjectiveTo critically appraise PROMs used in trials of calcitonin gene-related peptide (CGRP) pathway treatments and propose a framework for selecting measures by clinical question and construct.MethodsWe conducted a narrative review anchored to randomized phase II/III, III, and IIIb trials of four CGRP monocl",
+      "full_text": "BackgroundMigraine treatment benefit cannot be judged from headache frequency and pain outcomes alone. Patient-reported outcome measures (PROMs) assess function, quality of life, disability, and treatment experience, but differ in construct, recall period and implementation requirements.ObjectiveTo critically appraise PROMs used in trials of calcitonin gene-related peptide (CGRP) pathway treatments and propose a framework for selecting measures by clinical question and construct.MethodsWe conducted a narrative review anchored to randomized phase II/III, III, and IIIb trials of four CGRP monoclonal antibodies and four gepants. PubMed and Embase were searched through July 2026. Eligible secondary analyses were linked to their parent trial families. Trial mapping was supplemented by a targeted, non-exhaustive appraisal using COSMIN criteria and risk-of-bias standards.ResultsThe searches identified 2154 records. The screening yielded 87 unique publications from 39 randomized trial families. The corpus included 29 preventive-treatment and 10 acute-treatment families. Preventive trials commonly combined measures of impact and quality of life, whereas acute trials relied mainly on a single functional-disability item. Across instruments, the main limitations were incomplete evidence for measurement error, responsiveness, cross-cultural validity, and clinically meaningful within-person change.ConclusionNo PROM was uniformly superior across purposes. Selection should follow the clinical question, required construct, recall period, and major limitation. The proposed framework is a trial-informed expert synthesis rather than a formally graded clinical recommendation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129962/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Che, Linyi",
+        "Li, Hui",
+        "Xu, Xiaonuo",
+        "Lu, Yuhang",
+        "Fan, Xiaoping",
+        "Dong, Liang",
+        "Zhou, Jiying"
+      ],
+      "venue": "Cephalalgia : an international journal of headache",
+      "publication_date": "2026-Dec",
+      "doi": "10.1177/03331024261506173",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43129962",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Patient Reported Outcome Measures",
+        "Migraine Disorders",
+        "Randomized Controlled Trials as Topic",
+        "Calcitonin Gene-Related Peptide",
+        "Quality of Life"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine: Final results from a phase 3, open-label extension study.",
+      "snippet": "AimTo report on the three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine from the phase 3, 156-week, open-label safety extension study in participants with chronic migraine (CM) or episodic migraine (EM) who had a prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments.MethodsThis was a 156-week, long-term, open-label extension (OLE) safety study in adult participants with either CM or EM who completed the lead-in PROGRESS or ELEVATE trials, respectiv",
+      "full_text": "AimTo report on the three-year safety, tolerability, clinical efficacy, and functional outcomes of atogepant for the preventive treatment of migraine from the phase 3, 156-week, open-label safety extension study in participants with chronic migraine (CM) or episodic migraine (EM) who had a prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments.MethodsThis was a 156-week, long-term, open-label extension (OLE) safety study in adult participants with either CM or EM who completed the lead-in PROGRESS or ELEVATE trials, respectively. The primary outcome was safety and tolerability of atogepant. Clinical efficacy and functional outcomes were prespecified exploratory analyses. Clinical efficacy endpoints were change from baseline (CFB) in mean monthly migraine days (MMDs), mean monthly headache days (MHDs), mean monthly acute medication use days, and responder rates (CFB ≥ 50%, ≥ 75% or 100% reduction in MMDs). Functional outcomes included CFB in Activity Impairment in Migraine-Diary domain score and Migraine-Specific Quality of Life Questionnaire version 2.1 for 156 weeks. All participants received atogepant 60 mg once daily.ResultsOf 596 participants, 595 (PROGRESS, N = 325; ELEVATE, N = 270) were treated and included in the safety population, and 529 (PROGRESS, N = 285; ELEVATE, N = 244) were included in the modified intention-to-treat population. The mean duration of atogepant exposure was 808.1 days. Overall, 63.2% (376/595) of participants completed the 3-year open-label treatment period. Treatment-emergent adverse events (TEAEs) occurred in 83.2% (495/595) of participants. Common TEAEs (≥ 10%) were COVID-19 (33.6%, 200/595) and nasopharyngitis (15.5%, 92/595). Serious TEAEs occurred in 8.7% (52/595) of participants, including one death attributed to asphyxia from a house fire, and none were related to atogepant. TEAEs leading to study treatment discontinuation occurred in 6.7% (40/595) of participants. Alanine aminotransferase/aspartate aminotransferase ≥ 3× the upper limit of normal occurred in three participants; none met Hy's Law. Improvements in clinical efficacy and functional outcomes observed during the lead-in studies were maintained through 156 weeks. Post-baseline potentially clinically significant (PCS) weight loss of ≥ 7% from lead-in study baseline at any visit was reported in 37.2% (220/592) of participants, whereas 16.7% (99/592) reported PCS weight gain of ≥ 7%.ConclusionsIn this 3-year OLE study, atogepant was safe and well tolerated over three years for the preventive treatment of migraine in participants with CM and EM who had prior inadequate response to two to four classes of conventional oral, non-migraine-specific preventive migraine treatments. Overall safety results were consistent with the known safety profile of atogepant. No new safety signals were identified. Improvements in clinical efficacy and functional outcomes were maintained through 156 weeks.Trial RegistrationClinicalTrials.gov NCT04686136; EudraCT Identifier 2020-002470-27.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43100057/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Ashina, Messoud",
+        "Ashina, Sait",
+        "Tassorelli, Cristina",
+        "Goadsby, Peter J",
+        "Cho, Soo-Jin",
+        "Man, Rebeka",
+        "Guo, Hua",
+        "Cohen, Eric B",
+        "Nagy, Krisztian",
+        "Gandhi, Pranav",
+        "Smith, Jonathan H"
+      ],
+      "venue": "Cephalalgia : an international journal of headache",
+      "publication_date": "2026-Nov",
+      "doi": "10.1177/03331024261500983",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43100057",
+      "publication_types": [
+        "Journal Article",
+        "Clinical Trial, Phase III",
+        "Multicenter Study"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Female",
+        "Male",
+        "Adult",
+        "Treatment Outcome",
+        "Middle Aged",
+        "Pyridines",
+        "Piperidines",
+        "Pyrroles",
+        "Spiro Compounds"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy of mindfulness-based interventions and biofeedback for migraine management: a systematic review and meta-analysis of randomized controlled trials.",
+      "snippet": "This systematic review and meta-analysis of randomized controlled trials aims to analyze the efficacy of mindfulness-based interventions and biofeedback on headache frequency, pain intensity, headache-related disability, psychological distress, and quality of life in adult patients with migraine. The review followed the PRISMA statement and was registered in PROSPERO (CRD420261381587). A structured search was conducted across PubMed, Scopus, and PsycInfo for RCTs published in English between May 2016 and May 2026. Seven clinical trials ( n = 535 participants) met the inclusion criteria. Method",
+      "full_text": "This systematic review and meta-analysis of randomized controlled trials aims to analyze the efficacy of mindfulness-based interventions and biofeedback on headache frequency, pain intensity, headache-related disability, psychological distress, and quality of life in adult patients with migraine. The review followed the PRISMA statement and was registered in PROSPERO (CRD420261381587). A structured search was conducted across PubMed, Scopus, and PsycInfo for RCTs published in English between May 2016 and May 2026. Seven clinical trials ( n = 535 participants) met the inclusion criteria. Methodological quality and risk of bias were evaluated using the Cochrane Risk of Bias 2 (RoB 2) tool. The pooled analysis for headache frequency ( n = 6 studies) showed no statistically significant differences between groups (MD = -0.59; 95% CI: -1.81 to 0.62; p = 0.34). Conversely, significant improvements favoring the experimental groups were found for headache-related disability measured with the HIT-6 scale ( n = 6 studies; MD = -2.28; 95% CI: -4.47 to -0.08; p = 0.04), pain intensity ( n = 3 studies; SMD = -0.39; 95% CI: -0.64 to -0.14; p = 0.002), and health-related quality of life ( n = 3 studies; MD = +5.21; 95% CI: 1.95 to 8.47; p = 0.002). No statistically significant differences were observed for anxiety ( p = 0.30) or depression ( p = 0.88). Interventions incorporating Mindfulness-Based Interventions and Biofeedback do not significantly reduce objective migraine attack frequency compared to control conditions, nor do they yield distinct differences in affective outcomes (anxiety/depression)-which may partly reflect subclinical baseline depression scores in episodic cohorts, active-comparator effects, and instrument heterogeneity. However, they exhibit statistically significant efficacy in decreasing subjective pain intensity, mitigating headache-related functional disability, and restoring health-related quality of life, supporting their role as valuable complementary strategies for self-regulation and clinical coping in migraine management. https://www.crd.york.ac.uk/PROSPERO/view/CRD420261381587, Identifier: CRD420261381587. Copyright © 2026 Zahri-Haidar, Recio-Rodriguez, Sanchez-Aguadero, Lee, López-Mesonero, Lu and Garcia-Yu.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43094805/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zahri-Haidar, Chaimae",
+        "Recio-Rodriguez, Jose I",
+        "Sanchez-Aguadero, Natalia",
+        "Lee, Hsin-Chien",
+        "López-Mesonero, Luis",
+        "Lu, Hsueh-Chen",
+        "Garcia-Yu, Irene A"
+      ],
+      "venue": "Frontiers in neuroscience",
+      "publication_date": "2026",
+      "doi": "10.3389/fnins.2026.1965907",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43094805",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Model-Based Meta-Analysis of the Efficacy of Calcitonin Gene-Related Peptide-Targeting Monoclonal Antibodies for Migraine.",
+      "snippet": "Migraine is a prevalent neurological disorder that significantly impairs quality of life and productivity. Monoclonal antibodies (mAbs) targeting the calcitonin gene-related peptide (CGRP) pathway have been approved for migraine prophylaxis. However, comparative data on these agents are limited. Therefore, we conducted a model-based meta-analysis (MBMA) to indirectly compare the efficacy of erenumab, fremanezumab, galcanezumab, and eptinezumab. A systematic literature review identified 28 randomized controlled trials involving these agents. A longitudinal model was developed to describe the ch",
+      "full_text": "Migraine is a prevalent neurological disorder that significantly impairs quality of life and productivity. Monoclonal antibodies (mAbs) targeting the calcitonin gene-related peptide (CGRP) pathway have been approved for migraine prophylaxis. However, comparative data on these agents are limited. Therefore, we conducted a model-based meta-analysis (MBMA) to indirectly compare the efficacy of erenumab, fremanezumab, galcanezumab, and eptinezumab. A systematic literature review identified 28 randomized controlled trials involving these agents. A longitudinal model was developed to describe the changes in monthly migraine days (MMD) following treatment initiation, incorporating study-specific placebo effects and drug-specific treatment effects. The baseline MMD was included as a power covariate, and dosing regimen effects were included as drug-specific categorical covariates. Model performance was assessed using goodness-of-fit plots, visual predictive checks (VPC), and bootstrap validation (1000 replicates). All agents demonstrated a robust and enduring reduction in MMD. Excluding placebo effects, the estimated treatment effects under standard dosing regimens ranged from approximately -1.5 to -2.0 MMD across agents. Additional regimen-specific effects were identified for high-dose erenumab and eptinezumab, resulting in greater estimated reductions in MMD. This study suggests that anti-CGRP mAbs currently available in major markets (e.g., the United States, Europe, and Asia) provide clinically relevant reductions in MMD, with broadly similar efficacy observed across agents over the 6-month study period. These findings highlight the need for further research into the mechanistic and patient-specific factors influencing treatment response. © 2026 The Author(s). CPT: Pharmacometrics & Systems Pharmacology published by Wiley Periodicals LLC on behalf of American Society for Clinical Pharmacology and Therapeutics.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43074738/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Nakamura, Takahiro",
+        "Hirota, Takeshi",
+        "Tajima, Soichiro",
+        "Ieiri, Ichiro",
+        "Uchida, Mayako"
+      ],
+      "venue": "CPT: pharmacometrics & systems pharmacology",
+      "publication_date": "2026-Dec",
+      "doi": "10.1002/psp4.70379",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43074738",
+      "publication_types": [
+        "Journal Article",
+        "Meta-Analysis",
+        "Systematic Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Calcitonin Gene-Related Peptide",
+        "Antibodies, Monoclonal",
+        "Antibodies, Monoclonal, Humanized",
+        "Randomized Controlled Trials as Topic",
+        "Treatment Outcome"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Greater occipital nerve block with local anesthetics alone or combined with steroids to treat migraine: a meta-analysis.",
+      "snippet": "Greater occipital nerve block (GONB) may be applied using local anesthetics alone or combined with corticosteroids for the treatment of migraine. However, it is uncertain whether the addition of steroids improves the efficacy. The current systematic review and meta-analysis of randomized controlled trials (RCTs) aimed at summarizing, synthesizing, and pooling the evidence comparing the efficacy of GONB with or without corticosteroids in the treatment of patients with migraine. Studies comparing the efficacy of GONB with local anesthetics alone and GONB using local anesthetics plus corticostero",
+      "full_text": "Greater occipital nerve block (GONB) may be applied using local anesthetics alone or combined with corticosteroids for the treatment of migraine. However, it is uncertain whether the addition of steroids improves the efficacy. The current systematic review and meta-analysis of randomized controlled trials (RCTs) aimed at summarizing, synthesizing, and pooling the evidence comparing the efficacy of GONB with or without corticosteroids in the treatment of patients with migraine. Studies comparing the efficacy of GONB with local anesthetics alone and GONB using local anesthetics plus corticosteroids for the treatment of chronic or episodic migraine patients were selected from the PubMed, Embase, and Web of Science databases until March 3, 2025. The outcomes included mean headache intensity and the absolute number of monthly migraine days. The results were expressed as standardized mean difference (SMD), confidence interval (CI), and mean difference (MD). The Risk of Bias 2 (RoB 2; free) tool was used to assess the risk of bias of the studies. The current study was registered on the International Prospective Register of Systematic Reviews (PROSPERO, under registration no. CRD420251032766). A total of 261 patients from 5 RCTs were included. When GONB with local anesthetics plus corticosteroids was compared with GONB with local anesthetics only, no statistically significant differences were found regarding the headache intensity (SMD: 0.23; 95%CI: -0.14 to 0.59; p = 0.232; I 2 = 0%) or monthly migraine days (MD: 0.7; 95%CI: -0.23 to 1.64; p = 0.141; I 2 = 0%). Adding corticosteroids to local anesthetics for GONB did not demonstrate additional benefits for migraine frequency or intensity. However, the evidence was of very low certainty and insufficient to exclude a clinically meaningful effect. The Author(s). This is an open access article published by Thieme under the terms of the Creative Commons Attribution 4.0 International License, permitting copying and reproduction so long as the original work is given appropriate credit (https://creativecommons.org/licenses/by/4.0/).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43072788/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Botta Martins, Victor José",
+        "Pardini Fagundes, Thales",
+        "Neri Di Lorenzo, Tiago",
+        "Pizzolato de Souza, Ana Luisa",
+        "Martins de Almeida, Lucas",
+        "Martins Botelho, Thamíris Aparecida",
+        "Dach, Fabiola"
+      ],
+      "venue": "Arquivos de neuro-psiquiatria",
+      "publication_date": "2026-Dec",
+      "doi": "10.1055/s-0046-1829148",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43072788",
+      "publication_types": [
+        "Journal Article",
+        "Meta-Analysis",
+        "Systematic Review"
+      ],
+      "mesh_terms": [
+        "Humans",
+        "Migraine Disorders",
+        "Anesthetics, Local",
+        "Nerve Block",
+        "Randomized Controlled Trials as Topic",
+        "Treatment Outcome",
+        "Adrenal Cortex Hormones",
+        "Drug Therapy, Combination"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Risk Factors for Normal-tension Glaucoma Progression: A Review.",
+      "snippet": "This review identified disc hemorrhages, intraocular pressure variability, and systemic vascular dysregulation as consistent predictors of normal-tension glaucoma progression, highlighting the need for risk stratification to guide individualized treatment, follow-up, and prognosis. Normal-tension glaucoma (NTG) is characterized by progressive optic neuropathy despite intraocular pressure (IOP) consistently within the conventionally defined normal limits. While some patients remain stable without treatment, others progress rapidly to irreversible vision loss. This review summarizes current evid",
+      "full_text": "This review identified disc hemorrhages, intraocular pressure variability, and systemic vascular dysregulation as consistent predictors of normal-tension glaucoma progression, highlighting the need for risk stratification to guide individualized treatment, follow-up, and prognosis. Normal-tension glaucoma (NTG) is characterized by progressive optic neuropathy despite intraocular pressure (IOP) consistently within the conventionally defined normal limits. While some patients remain stable without treatment, others progress rapidly to irreversible vision loss. This review summarizes current evidence on predictive factors for NTG progression to support future risk stratification tools that aid clinical decision-making and prognosis. A comprehensive search of PubMed, CENTRAL, Ovid MEDLINE, Embase, ClinicalTrials.gov, and the WHO ICTRP identified studies published between 2015 and 2025. Eligible studies included meta-analyses, clinical trials, cohort studies, case-control studies, and case series evaluating predictive factors for NTG onset or progression. Forty-five studies met inclusion criteria. Reported predictors include clinical biomarkers (female sex, younger age, labile IOP), imaging structural biomarkers (retinal nerve fibre layer thinning, macular ganglion cell-inner plexiform layer loss), corneal biomechanics (low corneal hysteresis, high deformability), optic disc morphology (tilted discs, lamina cribrosa defects, disc haemorrhages), systemic/vascular factors (nocturnal hypotension, ocular perfusion pressure variability, migraine, Raynaud's phenomenon, obstructive sleep apnoea), and genetic predispositions. NTG progression results from IOP-dependent and IOP-independent mechanisms. Among predictors, disc haemorrhages, IOP variability, and systemic vascular dysregulation emerge as the most consistent indicators of progression. Identifying at-risk patients is essential for tailoring treatment and follow-up, preventing overtreatment in stable cases, and avoiding irreversible sight loss. Future research could establish practical prognostic tools based on the most influential risk factors. Copyright © 2026 Wolters Kluwer Health, LLC. All rights reserved.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071855/",
+      "_adapter": "pubmed",
+      "authors": [
+        "Zollet, Piero",
+        "Macario, Federico",
+        "Trevisi, Marco",
+        "Ahmed, Sartaj",
+        "Ng, Wai Siene"
+      ],
+      "venue": "Journal of glaucoma",
+      "publication_date": "2026-Nov",
+      "doi": "10.1097/IJG.0000000000002817",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "pmid": "43071855",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "mesh_terms": [],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "pubmed",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Debate: Subgroup analyses in clinical trials: fun to look at - but don't believe them!",
+      "snippet": "Analysis of subgroup results in a clinical trial is surprisingly unreliable, even in a large trial. This is the result of a combination of reduced statistical power, increased variance and the play of chance. Reliance on such analyses is likely to be more erroneous, and hence harmful, than application of the overall proportional (or relative) result in the whole trial to the estimate of absolute risk in that subgroup. Plausible explanations can usually be found for effects that are, in reality, simply due to the play of chance. When clinicians believe such subgroup analyses, there is a real da",
+      "full_text": "Analysis of subgroup results in a clinical trial is surprisingly unreliable, even in a large trial. This is the result of a combination of reduced statistical power, increased variance and the play of chance. Reliance on such analyses is likely to be more erroneous, and hence harmful, than application of the overall proportional (or relative) result in the whole trial to the estimate of absolute risk in that subgroup. Plausible explanations can usually be found for effects that are, in reality, simply due to the play of chance. When clinicians believe such subgroup analyses, there is a real danger of harm to the individual patient.",
+      "url": "https://data.cdc.gov/d/yn2n-vm65",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "yn2n-vm65",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Drugs Under Clinical Trials for the Treatment of Migraine",
+      "snippet": "Drugs Under Clinical Trials for the Treatment of Migraine",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-97-4529-6_12",
+      "_adapter": "crossref",
+      "authors": [
+        "Thangaraj Devadoss",
+        "Ravindra Babu Pingili"
+      ],
+      "venue": "Management of Migraine Pain",
+      "publication_date": "2024",
+      "doi": "10.1007/978-981-97-4529-6_12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Acute management of migraine: clinical trials of triptans versus other agents",
+      "snippet": "Abstract Despite the large number of acute treatment trials, we identified only five published double-blind studies which compare an oral triptan with a non-triptan for the acute treatment of migraine. In these studies, sumatriptan was compared with ergotamine caffeine, aspirin plus metoclopramide, lysine acetyl salicylate plus metoclopramide, to lfenamic acid, and diclofenac-potassium. Sumatriptan was superior to ergotamine caffeine, but no different than the other comparator compounds on the primary study endpoints. In four of the five studies, 2 h headache response for the first attack was ",
+      "full_text": "Abstract Despite the large number of acute treatment trials, we identified only five published double-blind studies which compare an oral triptan with a non-triptan for the acute treatment of migraine. In these studies, sumatriptan was compared with ergotamine caffeine, aspirin plus metoclopramide, lysine acetyl salicylate plus metoclopramide, to lfenamic acid, and diclofenac-potassium. Sumatriptan was superior to ergotamine caffeine, but no different than the other comparator compounds on the primary study endpoints. In four of the five studies, 2 h headache response for the first attack was the primary endpoint.",
+      "url": "https://doi.org/10.1093/oso/9780192632142.003.0041",
+      "_adapter": "crossref",
+      "authors": [
+        "Richard B Lipton.",
+        "Peter J Goadsby"
+      ],
+      "venue": "The Triptans: Novel Drugs for Migraine",
+      "publication_date": "2001",
+      "doi": "10.1093/oso/9780192632142.003.0041",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Headache: Experience with Large Multicenter Trials in the Treatment of Migraine Attacks",
+      "snippet": "Headache: Experience with Large Multicenter Trials in the Treatment of Migraine Attacks",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-1-4471-3787-0_24",
+      "_adapter": "crossref",
+      "authors": [
+        "P. Tfelt-Hansen",
+        "K. Seidelin"
+      ],
+      "venue": "Clinical Trials in Neurology",
+      "publication_date": "2001",
+      "doi": "10.1007/978-1-4471-3787-0_24",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review of clinical trials using early acute intervention with oral triptans for migraine management",
+      "snippet": "Review of clinical trials using early acute intervention with oral triptans for migraine management",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/j.1742-1241.2006.00981.x",
+      "_adapter": "crossref",
+      "authors": [
+        "A. J. DOWSON",
+        "N. T. MATHEW",
+        "J. PASCUAL"
+      ],
+      "venue": "International Journal of Clinical Practice",
+      "publication_date": "2006",
+      "doi": "10.1111/j.1742-1241.2006.00981.x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Clinical Trials in Migraine: Parallel versus Crossover Studies",
+      "snippet": "Most prophylactic drug studies for migraine utilize parallel or crossover formats. Both study designs have disadvantages and advantages. The pros and contras of each study are discussed. The majority of headache investigators seem to favor the parallel study and reasons for this preference are discussed.",
+      "full_text": "Most prophylactic drug studies for migraine utilize parallel or crossover formats. Both study designs have disadvantages and advantages. The pros and contras of each study are discussed. The majority of headache investigators seem to favor the parallel study and reasons for this preference are discussed.",
+      "url": "https://doi.org/10.1159/000110121",
+      "_adapter": "crossref",
+      "authors": [
+        "Robert S. Kunkel"
+      ],
+      "venue": "Neuroepidemiology",
+      "publication_date": "1987",
+      "doi": "10.1159/000110121",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UNIMIB at TREC 2021 Clinical Trials Track",
+      "snippet": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a k",
+      "full_text": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a keyword extraction method with a standard retrieval process based on the BM25 model and a decision-theoretic relevance model that exploits the characteristics of this particular search task. The obtained results show that the proposed keyword extraction method improves 84% of the queries over the TREC's median NDCG@10 measure when combined with either traditional or decision-theoretic relevance models. Moreover, regarding RPEC@10, the employed decision-theoretic model improves 85% of the queries over the reported TREC's median value.",
+      "url": "https://arxiv.org/abs/2207.13514v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Georgios Peikos",
+        "Oscar Espitia",
+        "Gabriella Pasi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-07-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2207.13514v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Negative Spillover: A Potential Source of Bias in Pragmatic Clinical Trials",
+      "snippet": "Pragmatic clinical trials evaluate the effectiveness of health interventions in real-world settings. Negative spillover can arise in a pragmatic trial if the study intervention affects how scarce resources are allocated between patients in the intervention and comparison groups. This can harm patients assigned to the control group and lead to overestimation of treatment effect. While this type of negative spillover is often addressed in trials of social welfare and public health interventions, there is little recognition of this source of bias in the medical literature. In this article, I exam",
+      "full_text": "Pragmatic clinical trials evaluate the effectiveness of health interventions in real-world settings. Negative spillover can arise in a pragmatic trial if the study intervention affects how scarce resources are allocated between patients in the intervention and comparison groups. This can harm patients assigned to the control group and lead to overestimation of treatment effect. While this type of negative spillover is often addressed in trials of social welfare and public health interventions, there is little recognition of this source of bias in the medical literature. In this article, I examine what causes negative spillover and how it may have led clinical trial investigators to overestimate the effect of patient navigation, AI-based physiological alarms, and elective induction of labor. I also suggest ways to detect negative spillover and design trials that avoid this potential source of bias.",
+      "url": "https://arxiv.org/abs/2309.10978v4",
+      "_adapter": "arxiv",
+      "authors": [
+        "Sean Mann"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-09-20",
+      "doi": "10.1186/s13063-024-08675-9",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2309.10978v4",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Lightweight Transformers for Clinical Natural Language Processing",
+      "snippet": "Specialised pre-trained language models are becoming more frequent in NLP since they can potentially outperform models trained on generic texts. BioBERT and BioClinicalBERT are two examples of such models that have shown promise in medical NLP tasks. Many of these models are overparametrised and resource-intensive, but thanks to techniques like Knowledge Distillation (KD), it is possible to create smaller versions that perform almost as well as their larger counterparts. In this work, we specifically focus on development of compact language models for processing clinical texts (i.e. progress n",
+      "full_text": "Specialised pre-trained language models are becoming more frequent in NLP since they can potentially outperform models trained on generic texts. BioBERT and BioClinicalBERT are two examples of such models that have shown promise in medical NLP tasks. Many of these models are overparametrised and resource-intensive, but thanks to techniques like Knowledge Distillation (KD), it is possible to create smaller versions that perform almost as well as their larger counterparts. In this work, we specifically focus on development of compact language models for processing clinical texts (i.e. progress notes, discharge summaries etc). We developed a number of efficient lightweight clinical transformers using knowledge distillation and continual learning, with the number of parameters ranging from 15 million to 65 million. These models performed comparably to larger models such as BioBERT and ClinicalBioBERT and significantly outperformed other compact models trained on general or biomedical data. Our extensive evaluation was done across several standard datasets and covered a wide range of clinical text-mining tasks, including Natural Language Inference, Relation Extraction, Named Entity Recognition, and Sequence Classification. To our knowledge, this is the first comprehensive study specifically focused on creating efficient and compact transformers for clinical NLP tasks. The models and code used in this study can be found on our Huggingface profile at https://huggingface.co/nlpie and Github page at https://github.com/nlpie-research/Lightweight-Clinical-Transformers, respectively, promoting reproducibility of our results.",
+      "url": "https://arxiv.org/abs/2302.04725v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Omid Rohanian",
+        "Mohammadmahdi Nouriborji",
+        "Hannah Jauncey",
+        "Samaneh Kouchaki",
+        "ISARIC Clinical Characterisation Group",
+        "Lei Clifton",
+        "Laura Merson",
+        "David A. Clifton"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-02-09",
+      "doi": "10.1017/S1351324923000542",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2302.04725v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Exploring Text Specific and Blackbox Fairness Algorithms in Multimodal Clinical NLP",
+      "snippet": "Clinical machine learning is increasingly multimodal, collected in both structured tabular formats and unstructured forms such as freetext. We propose a novel task of exploring fairness on a multimodal clinical dataset, adopting equalized odds for the downstream medical prediction tasks. To this end, we investigate a modality-agnostic fairness algorithm - equalized odds post processing - and compare it to a text-specific fairness algorithm: debiased clinical word embeddings. Despite the fact that debiased word embeddings do not explicitly address equalized odds of protected groups, we show tha",
+      "full_text": "Clinical machine learning is increasingly multimodal, collected in both structured tabular formats and unstructured forms such as freetext. We propose a novel task of exploring fairness on a multimodal clinical dataset, adopting equalized odds for the downstream medical prediction tasks. To this end, we investigate a modality-agnostic fairness algorithm - equalized odds post processing - and compare it to a text-specific fairness algorithm: debiased clinical word embeddings. Despite the fact that debiased word embeddings do not explicitly address equalized odds of protected groups, we show that a text-specific approach to fairness may simultaneously achieve a good balance of performance and classical notions of fairness. We hope that our paper inspires future contributions at the critical intersection of clinical NLP and fairness. The full source code is available here: https://github.com/johntiger1/multimodal_fairness",
+      "url": "https://arxiv.org/abs/2011.09625v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "John Chen",
+        "Ian Berlot-Attwell",
+        "Safwan Hossain",
+        "Xindi Wang",
+        "Frank Rudzicz"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-11-19",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2011.09625v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Using Bottleneck Adapters to Identify Cancer in Clinical Notes under Low-Resource Constraints",
+      "snippet": "Processing information locked within clinical health records is a challenging task that remains an active area of research in biomedical NLP. In this work, we evaluate a broad set of machine learning techniques ranging from simple RNNs to specialised transformers such as BioBERT on a dataset containing clinical notes along with a set of annotations indicating whether a sample is cancer-related or not. Furthermore, we specifically employ efficient fine-tuning methods from NLP, namely, bottleneck adapters and prompt tuning, to adapt the models to our specialised task. Our evaluations suggest tha",
+      "full_text": "Processing information locked within clinical health records is a challenging task that remains an active area of research in biomedical NLP. In this work, we evaluate a broad set of machine learning techniques ranging from simple RNNs to specialised transformers such as BioBERT on a dataset containing clinical notes along with a set of annotations indicating whether a sample is cancer-related or not. Furthermore, we specifically employ efficient fine-tuning methods from NLP, namely, bottleneck adapters and prompt tuning, to adapt the models to our specialised task. Our evaluations suggest that fine-tuning a frozen BERT model pre-trained on natural language and with bottleneck adapters outperforms all other strategies, including full fine-tuning of the specialised BioBERT model. Based on our findings, we suggest that using bottleneck adapters in low-resource situations with limited access to labelled data or processing capacity could be a viable strategy in biomedical text mining. The code used in the experiments are going to be made available at https://github.com/omidrohanian/bottleneck-adapters.",
+      "url": "https://arxiv.org/abs/2210.09440v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Omid Rohanian",
+        "Hannah Jauncey",
+        "Mohammadmahdi Nouriborji",
+        "Vinod Kumar Chauhan",
+        "Bronner P. Gonçalves",
+        "Christiana Kartsonaki",
+        "ISARIC Clinical Characterisation Group",
+        "Laura Merson",
+        "David Clifton"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-10-17",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2210.09440v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
@@ -1174,7 +1945,52 @@
         "crossref",
         "arxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
     }
   },
-  "routes_added_at": "2026-11-24T16:11:55+0100"
+  "routes_added_at": "2026-11-24T16:11:55+0100",
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 1071.9,
+      "cdc": 3207.9,
+      "clinicaltrials_gov": 267.2,
+      "openfda": 1040.8,
+      "openalex": 560.3,
+      "europe_pmc": 6865.3,
+      "crossref": 2249.3,
+      "arxiv": 575.2
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "Clinical trials zelvoraxine migraine",
+    "keyword_query": "Clinical trials zelvoraxine migraine",
+    "subject": [
+      "Clinical",
+      "trials",
+      "zelvoraxine",
+      "migraine"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:45:52Z"
+  }
 }

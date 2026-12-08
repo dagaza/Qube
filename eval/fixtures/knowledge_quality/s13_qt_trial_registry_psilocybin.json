@@ -38,10 +38,36 @@
       "arxiv": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
       "europe_pmc": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients",
       "openalex": "Are there phase 3 clinical trials of psilocybin for depression recruiting patients"
+    },
+    "topic": {
+      "pubmed": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "cdc": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "clinicaltrials_gov": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "openfda": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "openalex": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "europe_pmc": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "crossref": "phase 3 clinical trials psilocybin depression recruiting patients",
+      "arxiv": "phase 3 clinical trials psilocybin depression recruiting patients"
     }
   },
   "routes": {
     "production": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "pubmed",
         "nice",
@@ -85,6 +111,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -116,6 +147,11 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -147,6 +183,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -265,6 +306,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -292,6 +339,12 @@
           "adapter": "crossref",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -316,6 +369,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -354,6 +413,12 @@
           "adapter": "arxiv",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -383,6 +448,12 @@
           "adapter": "arxiv",
           "rank": 1,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -410,6 +481,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
@@ -445,6 +522,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 0
+        },
+        {
+          "query": "topic",
           "adapter": "europe_pmc",
           "rank": 0
         }
@@ -502,6 +584,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -530,6 +617,11 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "europe_pmc",
+          "rank": 2
+        },
+        {
+          "query": "topic",
           "adapter": "europe_pmc",
           "rank": 2
         }
@@ -578,6 +670,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -684,6 +781,11 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
         }
       ],
       "label": "partial",
@@ -722,6 +824,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -784,9 +891,864 @@
           "rank": 2,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Use of diffusion and perfusion magnetic resonance imaging as a tool in acute stroke clinical trials",
+      "snippet": "In light of the slow progress in developing effective therapies for ischemic stroke, magnetic resonance imaging techniques have emerged as new tools in stroke clinical trials. Rapid imaging with magnetic resonance imaging, diffusion weighted imaging, perfusion imaging and angiography are being incorporated into phase II and phase III stroke trials to optimize patient selection based on positive imaging diagnosis of the ischemic pathophysiology specifically related to a drug's mechanism of action and as a direct biomarker of the effect of a treatment's effect on the brain.",
+      "full_text": "In light of the slow progress in developing effective therapies for ischemic stroke, magnetic resonance imaging techniques have emerged as new tools in stroke clinical trials. Rapid imaging with magnetic resonance imaging, diffusion weighted imaging, perfusion imaging and angiography are being incorporated into phase II and phase III stroke trials to optimize patient selection based on positive imaging diagnosis of the ischemic pathophysiology specifically related to a drug's mechanism of action and as a direct biomarker of the effect of a treatment's effect on the brain.",
+      "url": "https://data.cdc.gov/d/c8ic-d37v",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "c8ic-d37v",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Quality of life effects of antithrombin III in sepsis survivors: results from the KyberSept trial [ISRCTN22931023]",
+      "snippet": "Introduction\n          Treatment of sepsis is aimed at increasing both the duration and quality of survival. A long-term focus on quality of life (QoL) in clinical trial evaluations of sepsis care should be a priority.\n        \n        \n          Method\n          QoL data were used to evaluate the effects of intravenous antithrombin III treatment for severe sepsis measured for up to 90 days during the follow-up phase of the KyberSept phase III clinical trial. A visual analog scale and a Karnofsky scale were used to measure physical, psychologic, and social QoL at regular intervals. Changes fro",
+      "full_text": "Introduction\n          Treatment of sepsis is aimed at increasing both the duration and quality of survival. A long-term focus on quality of life (QoL) in clinical trial evaluations of sepsis care should be a priority.\n        \n        \n          Method\n          QoL data were used to evaluate the effects of intravenous antithrombin III treatment for severe sepsis measured for up to 90 days during the follow-up phase of the KyberSept phase III clinical trial. A visual analog scale and a Karnofsky scale were used to measure physical, psychologic, and social QoL at regular intervals. Changes from baseline between placebo and antithrombin III groups were assessed using Wilcoxon statistical tests, with additional analyses by severity of illness and admitting diagnosis.\n        \n        \n          Results\n          Among all sepsis survivors in the trial, there was a significant advantage on some attributes of QoL in the antithrombin III subgroup of patients who did not receive heparin as compared with the corresponding placebo group.\n        \n        \n          Discussion\n          The present study represents the first attempt to evaluate patient QoL over a relatively long period in a large, randomized, placebo-controlled sepsis trial. Over a 90-day period, survivors of severe sepsis receiving antithrombin III experienced significant improvements as compared with placebo on several attributes of QoL. In conclusion, the present study demonstrated that clinical improvements over an extended time period with antithrombin III were complemented by improvements in QoL, particularly in social and psychologic functioning, in many patients.",
+      "url": "https://data.cdc.gov/d/cbu9-mt3k",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "cbu9-mt3k",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Design and intermediate results of the Lower Extremity Arterial Disease Event Reduction (LEADER)* trial of bezafibrate in men with lower extremity arterial disease [ISRCTN41194621]",
+      "snippet": "Background\n          Raised levels of both triglycerides and fibrinogen, each of which are reduced by bezafibrate, may contribute to lower extremity arterial disease (LEAD). This condition is characterized by a particularly high incidence of coronary heart disease (CHD) and stroke, but is little studied thus far in randomised controlled trials.\n        \n        \n          Method\n          Patients were recruited through 85 practices in the British Medical Research Council General Practice Research Framework and through nine hospital vascular clinics. The treatment regimen, which is double-blin",
+      "full_text": "Background\n          Raised levels of both triglycerides and fibrinogen, each of which are reduced by bezafibrate, may contribute to lower extremity arterial disease (LEAD). This condition is characterized by a particularly high incidence of coronary heart disease (CHD) and stroke, but is little studied thus far in randomised controlled trials.\n        \n        \n          Method\n          Patients were recruited through 85 practices in the British Medical Research Council General Practice Research Framework and through nine hospital vascular clinics. The treatment regimen, which is double-blind and placebo-controlled, is bezafibrate 400 mg/day. The 1568 patients recruited represent 86% of those eligible at screening.\n        \n        \n          Results\n          None of the anticipated side effects (mainly gastrointestinal) differed between the two groups. Nearly 80% of the total person-years accrued at 3 years were spent on trial treatment. Bezafibrate significantly reduced total cholesterol by approximately 8.0% and low-density lipoprotein (LDL)-cholesterol by approximately 9.0%, and increased high-density lipoprotein (HDL)-cholesterol by approximately 11.0% initially, falling to about 6.0% at 3 years. Triglycerides were significantly reduced by about 23.0% and fibrinogen by about 14.0%. Plasma creatinine rose by approximately 11% in those on active treatment. All of these effects were highly significant (P < 0.0001). Bezafibrate had no effect on the level of C-reactive protein (CRP).\n        \n        \n          Conclusion\n          The trial recruited an unusually high proportion of eligible patients, ensuring the general applicability of its results. The fibrinogen-lowering and lipid-modifying effects of bezafibrate were confirmed. Although bezafibrate lowers fibrinogen, it has no effect on CRP; this suggests that the reduction in fibrinogen is due to an effect on its metabolism rather than suppression of an inflammatory response.",
+      "url": "https://data.cdc.gov/d/2xje-z7zy",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "2xje-z7zy",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "PISA. The effect of paracetamol (acetaminophen) and ibuprofen on body temperature in acute stroke: Protocol for a phase II double-blind randomised placebo-controlled trial [ISRCTN98608690]",
+      "snippet": "Background\n          During the first days after stroke, one to two fifths of the patients develop fever or subfebrile temperatures. Body temperature is a strong prognostic factor after stroke. Pharmacological reduction of temperature in patients with acute ischaemic stroke may improve their functional outcome. Previously, we studied the effect of high dose (6 g daily) and low dose (3 g daily) paracetamol (acetaminophen) in a randomised placebo-controlled trial of 75 patients with acute ischemic stroke. In the high-dose paracetamol group, mean body temperature at 12 and 24 hours after start of",
+      "full_text": "Background\n          During the first days after stroke, one to two fifths of the patients develop fever or subfebrile temperatures. Body temperature is a strong prognostic factor after stroke. Pharmacological reduction of temperature in patients with acute ischaemic stroke may improve their functional outcome. Previously, we studied the effect of high dose (6 g daily) and low dose (3 g daily) paracetamol (acetaminophen) in a randomised placebo-controlled trial of 75 patients with acute ischemic stroke. In the high-dose paracetamol group, mean body temperature at 12 and 24 hours after start of treatment was 0.4°C lower than in the placebo group. The effect of ibuprofen, another potent antipyretic drug, on body-core temperature in normothermic patients has not been studied.\n        \n        \n          Aim\n          The aim of the present trial is to study the effects of high-dose paracetamol and ibuprofen on body temperature in patients with acute ischaemic stroke, and to study the safety of these treatments.\n        \n        \n          Design\n          Seventy-five (3 × 25) patients with acute ischaemic stroke confined to the anterior circulation will be randomised to treatment with either: 400 mg ibuprofen, 1000 mg acetaminophen, or with placebo 6 times daily during 5 days. Body-temperatures will be measured with a rectal electronic thermometer at the start of treatment and after 24 hours. An infrared tympanic thermometer will be used to monitor body temperature at 2-hour intervals during the first 24 hours and at 12-hour intervals thereafter. The primary outcome measure will be rectal temperature at 24 hours after the start of treatment. The study results will be analysed on an intent-to-treat basis, but an on-treatment analysis will also be performed. No formal interim analysis will be carried out.",
+      "url": "https://data.cdc.gov/d/ryt2-ggjm",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "ryt2-ggjm",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Differential response to right unilateral ECT in depressed patients: impact of comorbidity and severity of illness [ISRCTN39974945]",
+      "snippet": "Background\n          Recent electroconvulsive therapy (ECT) efficacy studies of right unilateral (RUL) ECT may not apply to real life clinics with a wide range of patients with major depressive episodes.\n        \n        \n          Methods\n          The study included two groups of patients. In addition to a homogeneous group of patients with major depression according to DSM-IV criteria with severity of the major depressive episode > 16 scores on 17-item Hamilton Rating Scale for Depression (HDRS) (Group 1, n = 16), we included a heterogeneous group of patients with less severe major depressi",
+      "full_text": "Background\n          Recent electroconvulsive therapy (ECT) efficacy studies of right unilateral (RUL) ECT may not apply to real life clinics with a wide range of patients with major depressive episodes.\n        \n        \n          Methods\n          The study included two groups of patients. In addition to a homogeneous group of patients with major depression according to DSM-IV criteria with severity of the major depressive episode > 16 scores on 17-item Hamilton Rating Scale for Depression (HDRS) (Group 1, n = 16), we included a heterogeneous group of patients with less severe major depressive episodes or with a variety of comorbid conditions (Group 2, n = 24). We randomly assigned the patients to an RUL ECT treatment dosed at 5 or 2.5 times seizure threshold with an intent-to-treat design. The outcomes measured blindly were HDRS, number of treatments, and Mini-Mental State Examination (MMSE). The patients were considered to have responded to treatment if the improvement in HDRS score was at least 60% and they had a total score of less than ten.\n        \n        \n          Results\n          The Group 2 patients responded poorer (8% vs. 63%), and had more often simultaneous worsening in their MMSE scores than Group 1 patients. The differences in the outcomes between the two different doses of RUL ECT treatment were not statistically significant.\n        \n        \n          Conclusions\n          ECT effectiveness seems to be lower in real-life heterogeneous patient groups than in homogeneous patient samples used in experimental efficacy trials.",
+      "url": "https://data.cdc.gov/d/g3vn-u66q",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-09-06",
+      "document_type": "government_publication",
+      "dataset_id": "g3vn-u66q",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Psilocybin with psychological support for treatment-resistant depression: an open-label feasibility study",
+      "snippet": "BACKGROUND: Psilocybin is a serotonin receptor agonist that occurs naturally in some mushroom species. Recent studies have assessed the therapeutic potential of psilocybin for various conditions, including end-of-life anxiety, obsessive-compulsive disorder, and smoking and alcohol dependence, with promising preliminary results. Here, we aimed to investigate the feasibility, safety, and efficacy of psilocybin in patients with unipolar treatment-resistant depression. METHODS: In this open-label feasibility trial, 12 patients (six men, six women) with moderate-to-severe, unipolar, treatment-resis",
+      "full_text": "BACKGROUND: Psilocybin is a serotonin receptor agonist that occurs naturally in some mushroom species. Recent studies have assessed the therapeutic potential of psilocybin for various conditions, including end-of-life anxiety, obsessive-compulsive disorder, and smoking and alcohol dependence, with promising preliminary results. Here, we aimed to investigate the feasibility, safety, and efficacy of psilocybin in patients with unipolar treatment-resistant depression. METHODS: In this open-label feasibility trial, 12 patients (six men, six women) with moderate-to-severe, unipolar, treatment-resistant major depression received two oral doses of psilocybin (10 mg and 25 mg, 7 days apart) in a supportive setting. There was no control group. Psychological support was provided before, during, and after each session. The primary outcome measure for feasibility was patient-reported intensity of psilocybin's effects. Patients were monitored for adverse reactions during the dosing sessions and subsequent clinic and remote follow-up. Depressive symptoms were assessed with standard assessments from 1 week to 3 months after treatment, with the 16-item Quick Inventory of Depressive Symptoms (QIDS) serving as the primary efficacy outcome. This trial is registered with ISRCTN, number ISRCTN14426797. FINDINGS: Psilocybin's acute psychedelic effects typically became detectable 30-60 min after dosing, peaked 2-3 h after dosing, and subsided to negligible levels at least 6 h after dosing. Mean self-rated intensity (on a 0-1 scale) was 0·51 (SD 0·36) for the low-dose session and 0·75 (SD 0·27) for the high-dose session. Psilocybin was well tolerated by all of the patients, and no serious or unexpected adverse events occurred. The adverse reactions we noted were transient anxiety during drug onset (all patients), transient confusion or thought disorder (nine patients), mild and transient nausea (four patients), and transient headache (four patients). Relative to baseline, depressive symptoms were markedly reduced 1 week (mean QIDS difference -11·8, 95% CI -9·15 to -14·35, p=0·002, Hedges' g=3·1) and 3 months (-9·2, 95% CI -5·69 to -12·71, p=0·003, Hedges' g=2) after high-dose treatment. Marked and sustained improvements in anxiety and anhedonia were also noted. INTERPRETATION: This study provides preliminary support for the safety and efficacy of psilocybin for treatment-resistant depression and motivates further trials, with more rigorous designs, to better examine the therapeutic potential of this approach. FUNDING: Medical Research Council.",
+      "url": "https://openalex.org/W2396675581",
+      "_adapter": "openalex",
+      "authors": [
+        "Robin Lester Carhart-Harris",
+        "Mark Bolstridge",
+        "James Rucker",
+        "Camilla Day",
+        "David Erritzøe",
+        "Mendel Kaelen",
+        "Michael Bloomfield",
+        "James A Rickard",
+        "Ben Forbes",
+        "Amanda Feilding",
+        "David M. Taylor",
+        "Steve Pilling",
+        "Valerie H. Curran",
+        "David John Nutt"
+      ],
+      "venue": "The Lancet Psychiatry",
+      "publication_date": "2016",
+      "doi": "10.1016/s2215-0366(16)30065-7",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "psilocybin",
+        "treatment-resistant depression",
+        "unipolar major depression",
+        "psychedelic therapy",
+        "psychological support",
+        "adverse effects",
+        "depressive symptom reduction",
+        "serotonin receptor agonists",
+        "feasibility and safety",
+        "dose comparison",
+        "remote follow-up",
+        "end-of-life anxiety",
+        "obsessive-compulsive disorder",
+        "transdiagnostic treatment",
+        "psychedelic-assisted psychotherapy",
+        "Psychedelics and Drug Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Psilocybin with psychological support for treatment-resistant depression: six-month follow-up",
+      "snippet": "RATIONALE: Recent clinical trials are reporting marked improvements in mental health outcomes with psychedelic drug-assisted psychotherapy. OBJECTIVES: Here, we report on safety and efficacy outcomes for up to 6 months in an open-label trial of psilocybin for treatment-resistant depression. METHODS: Twenty patients (six females) with (mostly) severe, unipolar, treatment-resistant major depression received two oral doses of psilocybin (10 and 25 mg, 7 days apart) in a supportive setting. Depressive symptoms were assessed from 1 week to 6 months post-treatment, with the self-rated QIDS-SR16 as t",
+      "full_text": "RATIONALE: Recent clinical trials are reporting marked improvements in mental health outcomes with psychedelic drug-assisted psychotherapy. OBJECTIVES: Here, we report on safety and efficacy outcomes for up to 6 months in an open-label trial of psilocybin for treatment-resistant depression. METHODS: Twenty patients (six females) with (mostly) severe, unipolar, treatment-resistant major depression received two oral doses of psilocybin (10 and 25 mg, 7 days apart) in a supportive setting. Depressive symptoms were assessed from 1 week to 6 months post-treatment, with the self-rated QIDS-SR16 as the primary outcome measure. RESULTS: Treatment was generally well tolerated. Relative to baseline, marked reductions in depressive symptoms were observed for the first 5 weeks post-treatment (Cohen's d = 2.2 at week 1 and 2.3 at week 5, both p < 0.001); nine and four patients met the criteria for response and remission at week 5. Results remained positive at 3 and 6 months (Cohen's d = 1.5 and 1.4, respectively, both p < 0.001). No patients sought conventional antidepressant treatment within 5 weeks of psilocybin. Reductions in depressive symptoms at 5 weeks were predicted by the quality of the acute psychedelic experience. CONCLUSIONS: Although limited conclusions can be drawn about treatment efficacy from open-label trials, tolerability was good, effect sizes large and symptom improvements appeared rapidly after just two psilocybin treatment sessions and remained significant 6 months post-treatment in a treatment-resistant cohort. Psilocybin represents a promising paradigm for unresponsive depression that warrants further research in double-blind randomised control trials.",
+      "url": "https://openalex.org/W2767530231",
+      "_adapter": "openalex",
+      "authors": [
+        "Robin Lester Carhart-Harris",
+        "Mark Bolstridge",
+        "Camilla Day",
+        "James Rucker",
+        "Rosalind Watts",
+        "David Erritzøe",
+        "Mendel Kaelen",
+        "Bruna Giribaldi",
+        "Michael Bloomfield",
+        "Stephen Pilling",
+        "J. A. Rickard",
+        "Benjamin Forbes",
+        "Amanda Feilding",
+        "David M. Taylor",
+        "H. Valerie Curran",
+        "David John Nutt"
+      ],
+      "venue": "Psychopharmacology",
+      "publication_date": "2017",
+      "doi": "10.1007/s00213-017-4771-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "psilocybin",
+        "treatment-resistant depression",
+        "psychedelic-assisted psychotherapy",
+        "major depressive disorder",
+        "depressive symptom reduction",
+        "tolerability",
+        "long-term follow-up",
+        "QIDS-SR16",
+        "Psychedelics and Drug Studies",
+        "Treatment of Major Depression",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and Safety of Psilocybin in Treatment-Resistant Major Depression: The EPISODE Randomized Clinical Trial",
+      "snippet": "Importance: Psilocybin shows promise in treating depression, although limitations of previous research warrant further research. Objective: To investigate the efficacy and safety of oral psilocybin, 25 mg, with adjunct psychotherapy in treatment-resistant depression (TRD). Design, Setting, and Participants: This was a 2-center, triple-blinded (investigator, participant, rater), phase 2b, active placebo-controlled randomized clinical trial. Participants were randomized to 4 groups in ratios 2:2:1:1, receiving 2 doses 6 weeks apart (week 0, week 6) as follows: (1) placebo (nicotinamide, 100 mg) ",
+      "full_text": "Importance: Psilocybin shows promise in treating depression, although limitations of previous research warrant further research. Objective: To investigate the efficacy and safety of oral psilocybin, 25 mg, with adjunct psychotherapy in treatment-resistant depression (TRD). Design, Setting, and Participants: This was a 2-center, triple-blinded (investigator, participant, rater), phase 2b, active placebo-controlled randomized clinical trial. Participants were randomized to 4 groups in ratios 2:2:1:1, receiving 2 doses 6 weeks apart (week 0, week 6) as follows: (1) placebo (nicotinamide, 100 mg) then psilocybin, 25 mg; (2) psilocybin, 5 mg, then 25 mg; and (3) psilocybin, 25 mg, then 5 mg or psilocybin, 25 mg, twice embedded in psychotherapeutic sessions. Participants aged 25 to 65 years with TRD and withdrawn from antidepressant medication were recruited predominantly from 2 outpatient settings in Germany. Study data were analyzed from April 2024 to November 2025. Interventions: Oral synthetic psilocybin, 25 mg; psilocybin, 5 mg; or nicotinamide, 100 mg administered with psychotherapeutic sessions. Main Outcomes and Measures: The primary end point was treatment response (≥50% reduction on the Hamilton Rating Scale for Depression [HAMD17]) at week 6 before the second dose. Key secondary end points were response on the Beck Depression Inventory II (BDI-II) and mean change from baseline on the HAMD17 and BDI-II at week 6. Results: A total of 144 participants (mean [SD] age, 42.6 [10.8] years; 85 male [59.0%]) were randomized, and 142 were included in the primary efficacy analysis: psilocybin, 25 mg (n = 47), psilocybin, 5 mg (n = 48), and nicotinamide (n = 47). Response rates on the primary end point were 17.0% in the group receiving psilocybin, 25 mg; 12.5% in the group receiving psilocybin, 5 mg; and 10.6% in the group receiving nicotinamide. The first hierarchical comparison was nonsignificant (psilocybin, 25 mg vs nicotinamide, adjusted odds ratio [OR], 1.73; 95% CI, 0.53-6.23; P = .19; 1-sided α P = .03); consequently, further formal testing was not performed. Analyses of key secondary end points (mean changes from baseline on HAMD17 and BDI-II) provided exploratory evidence of a clinically meaningful effect of psilocybin, 25 mg. Psilocybin, 25 mg, was linked to adverse events, predominantly acutely, and was associated with higher reports of suicidal ideation on dosing days (4% vs 1%-2% in comparator conditions). Two serious adverse reactions were reported after psilocybin, 25 mg, including 1 case of hallucinogen persisting perception disorder. Conclusion and Relevance: In this randomized clinical trial, psilocybin, 25 mg, with adjunct psychotherapy, was associated with a clinically meaningful reduction in depressive symptoms in individuals with TRD, although findings did not show a significant effect on the primary outcome. The treatment was well tolerated by most participants, although safety signals were observed. While overall this constituted an inconclusive trial, these results add to the existing evidence on the potential of psilocybin treatment for depression. Trial Registration: ClinicalTrials.gov Identifier: NCT04670081.",
+      "url": "https://openalex.org/W7138853109",
+      "_adapter": "openalex",
+      "authors": [
+        "Lea Julia Mertens",
+        "Michael Koslowski",
+        "Felix Betzler",
+        "Manuela Brand",
+        "Ricarda Evens",
+        "Laura Kärtner",
+        "Andrea Jungaberle",
+        "Henrik Jungaberle",
+        "Tomislav Majić",
+        "Christian Nikolaus Schmitz",
+        "Andreas Ströhle",
+        "Dennis Scharf",
+        "Moritz Spangemacher",
+        "Max Wolff",
+        "Zahra Assadi",
+        "Scharif Bahri",
+        "Lilith Becher",
+        "Luca V. Färber",
+        "Niklas Kirchen",
+        "Eugenia Kulakova",
+        "Linda C. Kunz",
+        "Andy Meijer",
+        "Barbara Rohrmoser",
+        "Stefan Wellek",
+        "Moritz Berger",
+        "Gerhard Gründer"
+      ],
+      "venue": "JAMA Psychiatry",
+      "publication_date": "2026",
+      "doi": "10.1001/jamapsychiatry.2026.0132",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "psilocybin",
+        "treatment-resistant depression",
+        "major depressive disorder",
+        "psychedelic therapy",
+        "dose comparison",
+        "antidepressant discontinuation",
+        "treatment response",
+        "adverse events",
+        "depression remission",
+        "relapse prevention",
+        "Psychedelics and Drug Studies",
+        "Treatment of Major Depression",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Assessment of Psilocybin Therapy for Patients With Cancer and Major Depression Disorder",
+      "snippet": "This nonrandomized controlled trial used a 1-to-1 therapist-to-patient ratio to administer psilocybin to groups of patients with cancer who were diagnosed with major depression disorder to create a scalable, rapidly effective depression treatment.",
+      "full_text": "This nonrandomized controlled trial used a 1-to-1 therapist-to-patient ratio to administer psilocybin to groups of patients with cancer who were diagnosed with major depression disorder to create a scalable, rapidly effective depression treatment.",
+      "url": "https://openalex.org/W4365444032",
+      "_adapter": "openalex",
+      "authors": [
+        "Manish Agrawal",
+        "Ezekiel Emanuel",
+        "Brian D. Richards",
+        "William A. Richards",
+        "Kim Roddy",
+        "Paul M. Thambi"
+      ],
+      "venue": "JAMA Oncology",
+      "publication_date": "2023",
+      "doi": "10.1001/jamaoncol.2023.0351",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "psilocybin",
+        "major depressive disorder",
+        "cancer patients",
+        "psychedelic therapy",
+        "depression treatment",
+        "group therapy",
+        "Psychedelics and Drug Studies",
+        "Treatment of Major Depression",
+        "Cancer survivorship and care"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Direct Quantitation of Psilocybin and Psilocin by &lt;sup&gt;1&lt;/sup&gt;H and &lt;sup&gt;31&lt;/sup&gt;P qNMR in Wild &lt;i&gt;Psilocybe&lt;/i&gt; from Greece.",
+      "snippet": "The genus <i>Psilocybe</i> (Basidiomycota) comprises over 300 mushroom-forming species, many of which produce the secondary metabolite psilocybin, a prodrug of its dephosphorylated active metabolite psilocin. Psilocybin has recently attracted significant interest, with numerous active, recruiting, and completed clinical trials registered on ClinicalTrials.gov, primarily investigating its therapeutic potential in central nervous system disorders. Nonetheless, psilocybin remains a controlled substance in many jurisdictions, posing regulatory and legal challenges, not only for clinical research b",
+      "full_text": "The genus <i>Psilocybe</i> (Basidiomycota) comprises over 300 mushroom-forming species, many of which produce the secondary metabolite psilocybin, a prodrug of its dephosphorylated active metabolite psilocin. Psilocybin has recently attracted significant interest, with numerous active, recruiting, and completed clinical trials registered on ClinicalTrials.gov, primarily investigating its therapeutic potential in central nervous system disorders. Nonetheless, psilocybin remains a controlled substance in many jurisdictions, posing regulatory and legal challenges, not only for clinical research but also for forensic analysis, standardization, and quality control, since it is required as a reference material in chromatographic analyses. To this end, qNMR-based methods for rapid quantitation of psilocybin and psilocin were developed using wild-origin <i>Psilocybe</i> fruitbodies, preserved in the Dried Specimen Collection of the Mycetotheca ATHUM (NKUA). A dephosphorylation step was employed to convert psilocybin to psilocin, followed by GC-MS analysis, confirming its presence in mycelium of the isolated strains. Both native and dephosphorylated extracts were analyzed by <sup>1</sup>H and <sup>31</sup>P qNMR in D<sub>2</sub>O using calcium formate and dimethyl methylphosphonate as internal standards, respectively. To the best of our knowledge, this represents the first officially documented occurrence of a psychoactive <i>Psilocybe</i> species from Greece in the peer-reviewed scientific literature as well as the application of reference-standard-free qNMR methods for the quantitation of a psilocybin- and psilocin-containing fungus.",
+      "url": "https://doi.org/10.1021/acsomega.5c13069",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Dadiotis E",
+        "Antonopoulos RK",
+        "Cheilari A",
+        "Kortsinoglou AM",
+        "Melliou E",
+        "Mitsis V",
+        "Ioannidis K",
+        "Thankappan B",
+        "Delgoda R",
+        "Gonou-Zagou Z",
+        "Magiatis P"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-10-09",
+      "doi": "10.1021/acsomega.5c13069",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42924128",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Psilocybin in Older Adults: Therapeutic Opportunities in Inflammation-Driven Disorders of Aging-From Depression to Neurodegeneration.",
+      "snippet": "Aging is associated with chronic, low-grade inflammation (\"inflammaging\"), which contributes to neuropsychiatric and neurodegenerative disorders such as depression, Alzheimer's disease, and Parkinson's disease. Conventional pharmacotherapies often provide limited benefit in older adults and are further complicated by polypharmacy and drug-drug interactions. Psilocybin, a serotonergic psychedelic acting primarily as a partial agonist at the 5-HT<sub>2A</sub> receptor and currently undergoing accelerated clinical development, has emerged as a potential multimodal therapeutic agent addressing the",
+      "full_text": "Aging is associated with chronic, low-grade inflammation (\"inflammaging\"), which contributes to neuropsychiatric and neurodegenerative disorders such as depression, Alzheimer's disease, and Parkinson's disease. Conventional pharmacotherapies often provide limited benefit in older adults and are further complicated by polypharmacy and drug-drug interactions. Psilocybin, a serotonergic psychedelic acting primarily as a partial agonist at the 5-HT<sub>2A</sub> receptor and currently undergoing accelerated clinical development, has emerged as a potential multimodal therapeutic agent addressing these challenges. Acting via its active metabolite psilocin, 5-HT<sub>2A</sub> receptor-mediated signaling modulates cortical glutamatergic transmission, enhances tropomyosin receptor kinase B/brain-derived neurotrophic factor (TrkB/BDNF) pathways, and modulates neuroimmune cascades (includingnuclear factor kappa B (NF-κB), with convergent systems-level effects such as reorganization of the default mode network. Human studies report acute reductions in TNF-α with variable effects on IL-6 and CRP, consistent with an immunomodulatory profile. Pharmacokinetically, psilocybin shows properties advantageous in geriatric care: rapid onset, short half-life, and predominant phase-II glucuronidation, reducing interaction risk. Controlled studies demonstrate rapid antidepressant and anxiolytic effects in major depressive disorder, treatment-resistant depression, and existential distress, with emerging feasibility signals in neurodegeneration. Together, these findings support the hypothesis that a time-limited, mechanism-based intervention may improve mood and cognition while attenuating inflammation. This review integrates current evidence on psilocybin's neuroimmune and pharmacokinetic mechanisms relevant to aging, outlining its potential role in inflammation-related disorders and highlighting the need for targeted studies in older adults, who remain underrepresented in psychedelic research.",
+      "url": "https://doi.org/10.3390/ijms27104229",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Jóźwiak-Bębenista M",
+        "Stasiak A",
+        "Sienkiewicz M",
+        "Kwiatkowski P",
+        "Kowalczyk E"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-09",
+      "doi": "10.3390/ijms27104229",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42196212",
+      "subject_terms": [
+        "Serotonin",
+        "Receptor",
+        "Depression",
+        "Neurodegenerative diseases",
+        "Inflammation",
+        "Aged",
+        "neuronal plasticity",
+        "5-ht2a",
+        "Psilocybin",
+        "Animals",
+        "Humans",
+        "Hallucinogens",
+        "Aging"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Short-Term and Late-Term Effects of Psilocybin on Symptoms in Major Depression: A Randomized Clinical Trial.",
+      "snippet": "<h4>Importance</h4>Psilocybin has been proposed as a rapid-acting antidepressant (onset <2 weeks) with sustained effects (>6 weeks), but evidence from randomized clinical trials remains limited, particularly in the broader major depressive disorder (MDD) population.<h4>Objective</h4>To assess short-term and long-term antidepressant effects of psilocybin therapy in patients with MDD.<h4>Design, setting, and participants</h4>This double-blind, placebo-controlled randomized clinical trial of participants diagnosed with moderate to severe recurrent MDD was conducted at the Northern Stockholm Psych",
+      "full_text": "<h4>Importance</h4>Psilocybin has been proposed as a rapid-acting antidepressant (onset <2 weeks) with sustained effects (>6 weeks), but evidence from randomized clinical trials remains limited, particularly in the broader major depressive disorder (MDD) population.<h4>Objective</h4>To assess short-term and long-term antidepressant effects of psilocybin therapy in patients with MDD.<h4>Design, setting, and participants</h4>This double-blind, placebo-controlled randomized clinical trial of participants diagnosed with moderate to severe recurrent MDD was conducted at the Northern Stockholm Psychiatric Clinic between January 26, 2021, and February 19, 2024. Statistical analysis was performed from February 20, 2024, to June 20, 2025.<h4>Interventions</h4>Participants received a single dose of psilocybin (25 mg) or active placebo (niacin, 100 mg) and 5 psychotherapeutic support sessions during 17 days.<h4>Main outcomes and measures</h4>The primary end point was between-group difference in change in Montgomery-Åsberg Depression Rating Scale (MADRS) score from baseline to day 8. Secondary end points included MADRS scores on days 15, 42, and 365, as well as monthly self-reports (MADRS-S) of depressive symptoms, disability, quality of life, and anxiety throughout the 365-day follow-up.<h4>Results</h4>The study included 35 participants (21 [60%] female; mean [SD] age, 41.0 [10.1] years) diagnosed with moderate to severe recurrent MDD, with 17 randomized to the psilocybin group and 18 to the niacin group. The study met its primary end point with a significant mean between-group difference (model estimated) in change in MADRS score on day 8 (-7.27; 95% CI, -12.89 to -1.65; P = .01) in favor of psilocybin. The between-group difference was significant also on days 15 (mean difference, -11.03; 95% CI, -16.65 to -5.42; P < .001) and 42 (mean difference, -8.33; -13.94 to -2.71; P = .004) but no longer on day 365 (mean difference, -3.68; -9.30 to 1.94; P = .20). For MADRS-S, the psilocybin group had a significantly greater reduction beginning at day 2 (mean difference, -9.58; 95% CI, -16.05 to -3.11; P = .004), with group differences persisting through day 102 (mean difference, -6.60; 95% CI, -13.01 to -0.19; P = .04) and then isolated effects at days 283 and 343. Most reported treatment-emergent adverse events were transient and of mild to moderate severity. No drug-related serious adverse events were reported. Two participants in the psilocybin group reported persistent, severe anxiety that required medical attention.<h4>Conclusions and relevance</h4>In this randomized clinical trial of MDD, a single dose of psilocybin was associated with rapid antidepressant effects, observed by day 2 and persisting for more than 3 months on secondary outcomes; psilocybin was generally well tolerated, but some individuals required additional support after dosing due to anxiety. These results suggest that psilocybin may provide a rapid and relatively long-lasting antidepressant effect on major depressive disorder, warranting further investigation into repeated dosing or adjunctive treatment strategies.<h4>Trial registration</h4>ClinicalTrials.gov Identifier: NCT04630964.",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.12589",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Yngwe H",
+        "Plavén-Sigray P",
+        "Ekman CJ",
+        "Henje E",
+        "Berglund A",
+        "Tiger M",
+        "Beckman M",
+        "Lundberg J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-01",
+      "doi": "10.1001/jamanetworkopen.2026.12589",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42138922",
+      "subject_terms": [
+        "Humans",
+        "Hallucinogens",
+        "Antidepressive Agents",
+        "Treatment Outcome",
+        "Double-Blind Method",
+        "Psychiatric Status Rating Scales",
+        "Adult",
+        "Middle Aged",
+        "Female",
+        "Male",
+        "Psilocybin",
+        "Major Depressive Disorder"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Short- and Long-Acting Psychedelics: Structure-Activity Relationships, Pharmacology, and Implications for Neuropsychiatric Therapeutics.",
+      "snippet": "Psychedelics have re-emerged as promising therapeutics for neuropsychiatric disorders, including depression, anxiety, post-traumatic stress disorder, and substance use disorders. While their beneficial effects are largely attributed to serotonin 2A (5-HT2A) receptor activation, psychedelics exhibit substantial diversity in chemical structure, receptor binding kinetics, metabolism, and duration of action. These differences underpin the distinction between short-acting psychedelics like <i>N,N</i>-dimethyltryptamine (DMT) and 5-methoxy-DMT, and long-acting compounds like lysergic acid diethylami",
+      "full_text": "Psychedelics have re-emerged as promising therapeutics for neuropsychiatric disorders, including depression, anxiety, post-traumatic stress disorder, and substance use disorders. While their beneficial effects are largely attributed to serotonin 2A (5-HT2A) receptor activation, psychedelics exhibit substantial diversity in chemical structure, receptor binding kinetics, metabolism, and duration of action. These differences underpin the distinction between short-acting psychedelics like <i>N,N</i>-dimethyltryptamine (DMT) and 5-methoxy-DMT, and long-acting compounds like lysergic acid diethylamide (LSD) and mescaline. Short-acting psychedelics may offer advantages in clinical settings where brief therapeutic sessions are preferred, while long-acting agents may be relatively more effective for clinical outcomes. This review highlights the chemistry, structure-activity relationships, and pharmacology of both short- and long-acting psychedelics. We examine key functional group modifications that influence receptor binding affinity, efficacy, and duration. By integrating insights from synthetic chemistry, pharmacology, and clinical effects, this review provides a framework for rational psychedelic drug development aimed at producing next-generation antidepressants, anxiolytics, and substance use disorder treatments with controlled and predictable clinical effects.",
+      "url": "https://doi.org/10.1021/acschemneuro.6c00202",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bhat A",
+        "Zolali E",
+        "Sakib MA",
+        "Rahimian M",
+        "McMahon LR",
+        "German N",
+        "Obeng S"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-08",
+      "doi": "10.1021/acschemneuro.6c00202",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42257400",
+      "subject_terms": [
+        "5-ht2a",
+        "Long-acting",
+        "Psilocybin",
+        "Short-acting",
+        "Psychedelics",
+        "Animals",
+        "Humans",
+        "Hallucinogens",
+        "Mental Disorders",
+        "Structure-Activity Relationship"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Psychedelic-induced hypomania and mania: a systematic review and meta-analysis.",
+      "snippet": "Serotonergic psychedelics are increasingly investigated as treatments for affective disorders. Concerns persist regarding their potential to induce hypomania or mania, particularly in individuals with bipolar spectrum vulnerability. Whether these substances precipitate transient mood switches or contribute to persistent bipolar illness or diagnostic transition remains unclear. We conducted a systematic review of human studies examining manic or hypomanic symptoms following exposure to serotonergic psychedelics (psilocybin, LSD, mescaline, DMT/ayahuasca) or MDMA (CRD420251160656). Databases and",
+      "full_text": "Serotonergic psychedelics are increasingly investigated as treatments for affective disorders. Concerns persist regarding their potential to induce hypomania or mania, particularly in individuals with bipolar spectrum vulnerability. Whether these substances precipitate transient mood switches or contribute to persistent bipolar illness or diagnostic transition remains unclear. We conducted a systematic review of human studies examining manic or hypomanic symptoms following exposure to serotonergic psychedelics (psilocybin, LSD, mescaline, DMT/ayahuasca) or MDMA (CRD420251160656). Databases and trial registries were searched through January 26, 2026. Eligible designs included randomized and non-randomized clinical studies, registry-based cohorts, cross-sectional surveys, and longitudinal observational studies. Outcomes included dysphoria/euphoria, manic or hypomanic symptoms and transition to bipolar disorder. Risk of bias was assessed using ROBINS-I, ROB2 or NIH tools. Twenty-three studies met inclusion criteria, four contributing to meta-analysis. Rates of psychedelic-associated dysphoria/euphoria, hypomania or mania ranged from 5.8% in controlled trials of psilocybin-assisted psychotherapy for major depressive disorders to 30% in naturalistic studies of individuals with bipolar disorder. When present, manic symptoms were typically acute and self-limited. Observational studies identified higher risks among individuals with bipolar I disorder, familial vulnerability, polysubstance use, and unsupervised or illegal use. Registry-based cohorts examining diagnostic transitions showed a prevalence of subsequent transition to bipolar disorder of 4% (95% CI 2-8%; N = 7478; I² = 32.1%), with little evidence for a hallucinogen-specific signal. Overall, serotonergic psychedelics appear to pose a low but clinically meaningful relative risk of transient mood-related symptoms in susceptible individuals while remaining relatively safe in controlled clinical settings. Long-term outcomes and repeated exposure remain insufficiently studied, underscoring the need for rigorous longitudinal research.",
+      "url": "https://doi.org/10.1038/s41380-026-03657-6",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Eskinazi M",
+        "Nasserdine R",
+        "Cusin RM",
+        "Baniotoupoulos P",
+        "Saccaro LF",
+        "De Pieri M",
+        "Corino T",
+        "Seragnoli F",
+        "Briefer JF",
+        "Aboulafia Brakha T",
+        "Richard-Lepouriel H",
+        "Penzenstadler L",
+        "Böge K",
+        "Kirchner M",
+        "Zullino D",
+        "Højlund M",
+        "Sapienza J",
+        "Bosia M",
+        "Catalan A",
+        "Vieta E",
+        "Solmi M",
+        "Sabé M"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-05-29",
+      "doi": "10.1038/s41380-026-03657-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42215638",
+      "subject_terms": [
+        "Humans",
+        "N-Methyl-3,4-methylenedioxyamphetamine",
+        "Lysergic Acid Diethylamide",
+        "Hallucinogens",
+        "Bipolar Disorder",
+        "Psilocybin",
+        "Mania"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "snippet": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0161-6420(13)31576-0",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ophthalmology",
+      "publication_date": "1993",
+      "doi": "10.1016/s0161-6420(13)31576-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Eye Institute supported Clinical Trials Currendy Recruiting Patients",
+      "snippet": "National Eye Institute supported Clinical Trials Currendy Recruiting Patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0161-6420(13)31977-0",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ophthalmology",
+      "publication_date": "1992",
+      "doi": "10.1016/s0161-6420(13)31977-0",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "snippet": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0161-6420(13)32020-x",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ophthalmology",
+      "publication_date": "1992",
+      "doi": "10.1016/s0161-6420(13)32020-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "snippet": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0161-6420(13)31782-5",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ophthalmology",
+      "publication_date": "1992",
+      "doi": "10.1016/s0161-6420(13)31782-5",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "snippet": "National Eye Institute-supported Clinical Trials Currently Recruiting Patients",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/s0161-6420(13)31447-x",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Ophthalmology",
+      "publication_date": "1993",
+      "doi": "10.1016/s0161-6420(13)31447-x",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Modelling and forecasting patient recruitment in clinical trials with patients' dropout",
+      "snippet": "This paper focuses on statistical modelling and prediction of patient recruitment in clinical trials accounting for patients dropout. The recruitment model is based on a Poisson-gamma model introduced by Anisimov and Fedorov (2007), where the patients arrive at different centres according to Poisson processes with rates viewed as gamma-distributed random variables. Each patient can drop the study during some screening period. Managing the dropout process is of a major importance but data related to dropout are rarely correctly collected. In this paper, a few models of dropout are proposed. The",
+      "full_text": "This paper focuses on statistical modelling and prediction of patient recruitment in clinical trials accounting for patients dropout. The recruitment model is based on a Poisson-gamma model introduced by Anisimov and Fedorov (2007), where the patients arrive at different centres according to Poisson processes with rates viewed as gamma-distributed random variables. Each patient can drop the study during some screening period. Managing the dropout process is of a major importance but data related to dropout are rarely correctly collected. In this paper, a few models of dropout are proposed. The technique for estimating parameters and predicting the number of recruited patients over time and the recruitment time is developed. Simulation results confirm the applicability of the technique and thus, the necessity to account for patients dropout at the stage of forecasting recruitment in clinical trials.",
+      "url": "https://arxiv.org/abs/2202.06779v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vladimir Anisimov",
+        "Guillaume Mijoule",
+        "Armando Turchetta",
+        "Nicolas Savy"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-02-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2202.06779v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Leveraging contact network structure in the design of cluster randomized trials",
+      "snippet": "Background: In settings where proof-of-principle trials have succeeded but the effectiveness of different forms of implementation remains uncertain, trials that not only generate information about intervention effects but also provide public health benefit would be useful. Cluster randomized trials (CRT) capture both direct and indirect intervention effects; the latter depends heavily on contact networks within and across clusters. We propose a novel class of connectivity-informed trial designs that leverages information about such networks in order to improve public health impact and preserve",
+      "full_text": "Background: In settings where proof-of-principle trials have succeeded but the effectiveness of different forms of implementation remains uncertain, trials that not only generate information about intervention effects but also provide public health benefit would be useful. Cluster randomized trials (CRT) capture both direct and indirect intervention effects; the latter depends heavily on contact networks within and across clusters. We propose a novel class of connectivity-informed trial designs that leverages information about such networks in order to improve public health impact and preserve ability to detect intervention effects. Methods: We consider CRTs in which the order of enrollment is based on the total number of ties between individuals across clusters (based either on the total number of inter-cluster connections or on connections only to untreated clusters). We include options analogous both to traditional Parallel and Stepped Wedge designs. We also allow for control clusters to be \"held-back\" from re-randomization for some period. We investigate the performance epidemic control and power to detect vaccine effect performance of these designs by simulating vaccination trials during an SEIR-type epidemic using a network-structured agent-based model. Results: In our simulations, connectivity-informed designs have lower peak infectiousness than comparable traditional designs and reduce cumulative incidence by 20%, but with little impact on time to end of epidemic and reduced power to detect differences in incidence across clusters. However even a brief \"holdback\" period restores most of the power lost compared to traditional approaches. Conclusion: Incorporating information about cluster connectivity in design of CRTs can increase their public health impact, especially in acute outbreak settings, with modest cost in power to detect an effective intervention.",
+      "url": "https://arxiv.org/abs/1610.09926v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Guy Harling",
+        "Rui Wang",
+        "Jukka-Pekka Onnela",
+        "Victor De Gruttola"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2016-10-28",
+      "doi": "10.1177/1740774516673355",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1610.09926v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "UNIMIB at TREC 2021 Clinical Trials Track",
+      "snippet": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a k",
+      "full_text": "This contribution summarizes the participation of the UNIMIB team to the TREC 2021 Clinical Trials Track. We have investigated the effect of different query representations combined with several retrieval models on the retrieval performance. First, we have implemented a neural re-ranking approach to study the effectiveness of dense text representations. Additionally, we have investigated the effectiveness of a novel decision-theoretic model for relevance estimation. Finally, both of the above relevance models have been compared with standard retrieval approaches. In particular, we combined a keyword extraction method with a standard retrieval process based on the BM25 model and a decision-theoretic relevance model that exploits the characteristics of this particular search task. The obtained results show that the proposed keyword extraction method improves 84% of the queries over the TREC's median NDCG@10 measure when combined with either traditional or decision-theoretic relevance models. Moreover, regarding RPEC@10, the employed decision-theoretic model improves 85% of the queries over the reported TREC's median value.",
+      "url": "https://arxiv.org/abs/2207.13514v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Georgios Peikos",
+        "Oscar Espitia",
+        "Gabriella Pasi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-07-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2207.13514v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Patient recruitment forecasting in clinical trials using time-dependent Poisson-gamma model and homogeneity testing criteria",
+      "snippet": "Clinical trials in the modern era are characterized by their complexity and high costs and usually involve hundreds/thousands of patients to be recruited across multiple clinical centres in many countries, as typically a rather large sample size is required in order to prove the efficiency of a particular drug. As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the operational success of clinical trials. A classic Poisson-gamma (PG) recruitment model assume",
+      "full_text": "Clinical trials in the modern era are characterized by their complexity and high costs and usually involve hundreds/thousands of patients to be recruited across multiple clinical centres in many countries, as typically a rather large sample size is required in order to prove the efficiency of a particular drug. As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the operational success of clinical trials. A classic Poisson-gamma (PG) recruitment model assumes time-homogeneous recruitment rates. However, there can be potential time-trends in the recruitment driven by various factors, e.g. seasonal changes, exhaustion of patients on particular treatments in some centres, etc. Recently a few authors considered some extensions of the PG model to time-dependent rates under some particular assumptions. In this paper, a natural generalization of the original PG model to a PG model with non-homogeneous time-dependent rates is introduced. It is also proposed a new analytic methodology for modelling/forecasting patient recruitment using a Poisson-gamma approximation of recruitment processes in different countries and globally. The properties of some tests on homogeneity of the rates (non-parametric one using a Poisson model and two parametric tests using Poisson and PG model) are investigated. The techniques for modeling and simulation of the recruitment using time-dependent model are discussed. For re-projection of the remaining recruitment it is proposed to use a moving window and re-estimating parameters at every interim time. The results are supported by simulation of some artificial data sets.",
+      "url": "https://arxiv.org/abs/2411.17393v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Volodymyr Anisimov",
+        "Lucas Oliver"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-26",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.17393v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The MADRS Pipeline: Supporting Depression Assessment in Clinical Trials",
+      "snippet": "Depression is a major mental disorder for which diagnosis relies primarily on clinical assessments. Automated methods to support its detection via the psychiatric MADRS scale are getting more and more attention. While existing solutions primarily focus on detecting the disorder from different text sources (e.g., online text, social media), there is still limited support for clinical trials, where clinical assessments are conducted through structured interviews based on standard guidelines such as SIGMA. In this work, we develop a LLM pipeline specifically designed to support clinicians in supp",
+      "full_text": "Depression is a major mental disorder for which diagnosis relies primarily on clinical assessments. Automated methods to support its detection via the psychiatric MADRS scale are getting more and more attention. While existing solutions primarily focus on detecting the disorder from different text sources (e.g., online text, social media), there is still limited support for clinical trials, where clinical assessments are conducted through structured interviews based on standard guidelines such as SIGMA. In this work, we develop a LLM pipeline specifically designed to support clinicians in supporting the assessment of depression in patients enrolled in clinical trials. Our pipeline converts audio interviews into transcripts, maps them into the ten MADRS symptom items, estimates their severity, and identify problematic clinical ratings associated with them. Evaluation on real clinical interviews shows a strong overall correlation of 0.867 with expert ratings, providing interpretable support for future assessments in clinical trials.",
+      "url": "https://arxiv.org/abs/2607.28190v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Mila Fodor",
+        "Katalin Ócsai",
+        "Francesco Periti",
+        "Rien Sonck",
+        "Alex Boudreau"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-07-30",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2607.28190v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
       "label_source": "model"
     }
   ],
@@ -1014,5 +1976,38 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "pubmed": 611.2,
+      "cdc": 1513.1,
+      "clinicaltrials_gov": 263.5,
+      "openfda": 1024.6,
+      "openalex": 900.6,
+      "europe_pmc": 19747.2,
+      "crossref": 3418.6,
+      "arxiv": 881.8
+    }
+  },
+  "adapters_skipped_no_key": {
+    "topic": [
+      "nice"
+    ]
+  },
+  "topic": {
+    "query": "phase 3 clinical trials psilocybin depression recruiting patients",
+    "keyword_query": "phase 3 clinical trials psilocybin depression recruiting patients",
+    "subject": [
+      "phase",
+      "3",
+      "clinical",
+      "trials",
+      "psilocybin",
+      "depression",
+      "recruiting",
+      "patients"
+    ],
+    "facet": [],
+    "captured_at": "2026-12-08T06:49:58Z"
   }
 }

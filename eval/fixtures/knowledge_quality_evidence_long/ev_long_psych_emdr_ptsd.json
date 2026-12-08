@@ -40,6 +40,16 @@
       "pubmed": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
       "crossref": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements",
       "arxiv": "EMDR versus trauma-focused psychotherapy for PTSD and the role of eye movements"
+    },
+    "topic": {
+      "pubmed": "EMDR therapy work standard talking PTSD eye movements",
+      "cdc": "EMDR therapy work standard talking PTSD eye movements",
+      "clinicaltrials_gov": "EMDR therapy work standard talking PTSD eye movements",
+      "openfda": "EMDR therapy work standard talking PTSD eye movements",
+      "openalex": "EMDR therapy work standard talking PTSD eye movements",
+      "europe_pmc": "EMDR therapy work standard talking PTSD eye movements",
+      "crossref": "EMDR therapy work standard talking PTSD eye movements",
+      "arxiv": "EMDR therapy work standard talking PTSD eye movements"
     }
   },
   "routes": {
@@ -80,6 +90,27 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -98,10 +129,23 @@
       "crossref": 11644.8,
       "arxiv": 1021.2,
       "pubmed": 939.6
+    },
+    "topic": {
+      "pubmed": 399.0,
+      "cdc": 2017.6,
+      "clinicaltrials_gov": 262.1,
+      "openfda": 1051.3,
+      "openalex": 655.3,
+      "europe_pmc": 385.5,
+      "crossref": 3172.7,
+      "arxiv": 773.2
     }
   },
   "adapters_skipped_no_key": {
     "production": [
+      "nice"
+    ],
+    "topic": [
       "nice"
     ]
   },
@@ -681,6 +725,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -1006,6 +1055,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1286,6 +1340,12 @@
           "adapter": "crossref",
           "rank": 0,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -1372,6 +1432,12 @@
           "adapter": "crossref",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -1394,6 +1460,12 @@
       "retrieved": [
         {
           "query": "production",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "topic",
           "adapter": "crossref",
           "rank": 4,
           "route_added": true
@@ -1700,6 +1772,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1762,6 +1840,12 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "relevant",
@@ -1919,6 +2003,11 @@
           "query": "standalone",
           "adapter": "crossref",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -1972,6 +2061,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2000,6 +2095,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2035,6 +2136,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2062,6 +2169,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2089,6 +2202,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -2148,11 +2267,773 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Crash Incident Details CY 1997 - Current Annual County Transportation",
+      "snippet": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under i",
+      "full_text": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under its own power in its\ncustomary manner without further damage or hazard to the vehicle, other traffic elements, or\nthe roadway, and therefore requires towing.\nCrash data does not include non-reportable crashes or near misses\nCrash data may not contain complete information, some elements may be unknown\n\nData fields that may help with CODE4PA 2018 event Leveraging Data to help Fight the Opioid Epidemic \nDRUG_RELATED \tAt least one Driver or Pedestrian with Drugs reported or suspected \tNUMBER \nThis is a flag that defines whether the crash involved a driver or pedestrian was suspected of using drugs or was actually tested and had drugs in their system.  If a driver or pedestrian is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nDRUGGED_DRIVER \tAt least one Driver with Drugs reported or suspected \tNUMBER \nThis flag is similar to drug_related, but it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or was actually tested and had drugs in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nILLEGAL_DRUG_RELATED \tAt Least 1 Driver or Pedestrian had reported or suspected Illegal Drug Use \tNUMBER \nThis flag is similar to drug_related, but it only applies to illegal drugs.  It defines whether the crash involved a driver or pedestrian suspected of using illegal drugs.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nIMPAIRED_DRIVER \tAt least One Driver was Impaired by Drugs or Alcohol \tNUMBER \nThis flag is similar to drug_related, but it includes both alcohol and drugs and it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or alcohol or was actually tested and had drugs or alcohol in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n* For additional information please review the Crash Data Information pdf attachment in the About This Dataset section of the Primer on this dataset.",
+      "url": "https://data.cdc.gov/d/dc5b-gebx",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-08-12",
+      "document_type": "government_publication",
+      "dataset_id": "dc5b-gebx",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EMDR Effects on Pursuit Eye Movements",
+      "snippet": "This study aimed to objectivize the quality of smooth pursuit eye movements in a standard laboratory task before and after an Eye Movement Desensitization and Reprocessing (EMDR) session run on seven healthy volunteers. EMDR was applied on autobiographic worries causing moderate distress. The EMDR session was complete in 5 out of the 7 cases; distress measured by SUDS (Subjective Units of Discomfort Scale) decreased to a near zero value. Smooth pursuit eye movements were recorded by an Eyelink II video system before and after EMDR. For the five complete sessions, pursuit eye movement improved ",
+      "full_text": "This study aimed to objectivize the quality of smooth pursuit eye movements in a standard laboratory task before and after an Eye Movement Desensitization and Reprocessing (EMDR) session run on seven healthy volunteers. EMDR was applied on autobiographic worries causing moderate distress. The EMDR session was complete in 5 out of the 7 cases; distress measured by SUDS (Subjective Units of Discomfort Scale) decreased to a near zero value. Smooth pursuit eye movements were recorded by an Eyelink II video system before and after EMDR. For the five complete sessions, pursuit eye movement improved after their EMDR session. Notably, the number of saccade intrusions-catch-up saccades (CUS)-decreased and, reciprocally, there was an increase in the smooth components of the pursuit. Such an increase in the smoothness of the pursuit presumably reflects an improvement in the use of visual attention needed to follow the target accurately. Perhaps EMDR reduces distress thereby activating a cholinergic effect known to improve ocular pursuit.",
+      "url": "https://openalex.org/W1980686571",
+      "_adapter": "openalex",
+      "authors": [
+        "Zoï Kapoula",
+        "Qing Yang",
+        "Audrey Bonnet",
+        "Pauline Bourtoire",
+        "Jean Sandretto"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2010",
+      "doi": "10.1371/journal.pone.0010762",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "smooth pursuit eye movements",
+        "catch-up saccades",
+        "visual attention",
+        "cholinergic effects",
+        "anxiety reduction",
+        "subjective units of distress",
+        "Posttraumatic Stress Disorder Research",
+        "Gaze Tracking and Assistive Technology",
+        "Psychotherapy Techniques and Applications"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Integrating Compassion into EMDR for PTSD",
+      "snippet": "Post-traumatic stress disorder (PTSD) often involves feeling-states of shame and self-loathing. Traditional exposure-based treatments, which are effective for fear-based PTSD, are sometimes limited in effectiveness when working with these emotional experiences: clients with high levels of shame, guilt, or disgust may experience ‘blocks’ in processing when attempting eye movement desensitization and reprocessing (EMDR). Developed to help people who suffer from pervasive shame and self-attack, compassion focused therapy (CFT) is based upon an evolutionary framework, and draws on research from hu",
+      "full_text": "Post-traumatic stress disorder (PTSD) often involves feeling-states of shame and self-loathing. Traditional exposure-based treatments, which are effective for fear-based PTSD, are sometimes limited in effectiveness when working with these emotional experiences: clients with high levels of shame, guilt, or disgust may experience ‘blocks’ in processing when attempting eye movement desensitization and reprocessing (EMDR). Developed to help people who suffer from pervasive shame and self-attack, compassion focused therapy (CFT) is based upon an evolutionary framework, and draws on research from human neurobiology and attachment theory to understand how humans respond to different types of threat. This paper describes a protocol for integrating compassion focused techniques into EMDR therapy with the aim of facilitating adaptive information processing. Two case examples outline the use of the protocol and describe clients’ reflections on the process. We suggest that CFT approaches can be successfully integrated with EMDR when working with experiences of shame and self-blame.",
+      "url": "https://openalex.org/W4389200640",
+      "_adapter": "openalex",
+      "authors": [
+        "Matthew G. Whalley",
+        "Deborah Lee"
+      ],
+      "venue": "OBM Integrative and Complementary Medicine",
+      "publication_date": "2023",
+      "doi": "10.21926/obm.icm.2304058",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "post-traumatic stress disorder",
+        "EMDR",
+        "compassion-focused therapy",
+        "shame",
+        "self-blame",
+        "self-hatred",
+        "guilt",
+        "disgust",
+        "adaptive information processing",
+        "trauma treatment",
+        "attachment theory",
+        "evolutionary psychology",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EMDR Treatment of Distressful Experiences That Fail to Meet the Criteria for PTSD",
+      "snippet": "Eye movement desensitization and reprocessing (EMDR) is thought to successfully treat not only posttraumatic stress disorder (PTSD) but also other psychiatric disorders and mental health problems inasmuch as these have experiential contributions. This randomized clinical trial investigated the effects of treatment of distressful experiences (or small “t” trauma) that fail to meet the criteria for PTSD. Three hours of a slightly adapted form of EMDR were compared to active listening (attentional placebo, also 3 hours) and wait list. Results with 90 participants showed that EMDR produced signifi",
+      "full_text": "Eye movement desensitization and reprocessing (EMDR) is thought to successfully treat not only posttraumatic stress disorder (PTSD) but also other psychiatric disorders and mental health problems inasmuch as these have experiential contributions. This randomized clinical trial investigated the effects of treatment of distressful experiences (or small “t” trauma) that fail to meet the criteria for PTSD. Three hours of a slightly adapted form of EMDR were compared to active listening (attentional placebo, also 3 hours) and wait list. Results with 90 participants showed that EMDR produced significantly lower scores on the Impact of Event Scale than active listening or wait list. EMDR also resulted in a significantly smaller increase on the State-Trait Anxiety Inventory (State subscale) after memory recall. Some limitations and implications of findings are discussed.",
+      "url": "https://openalex.org/W2028685552",
+      "_adapter": "openalex",
+      "authors": [
+        "Robert Cvetek"
+      ],
+      "venue": "Journal of EMDR Practice and Research",
+      "publication_date": "2008",
+      "doi": "10.1891/1933-3196.2.1.2",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "active listening",
+        "Impact of Event Scale",
+        "state anxiety",
+        "memory retrieval",
+        "trauma-focused psychotherapy",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EMDR therapy for PTSD after motor vehicle accidents: meta-analytic evidence for specific treatment",
+      "snippet": "Motor vehicle accident (MVA) victims may suffer both acute and post-traumatic stress disorders (PTSD). With PTSD affecting social, interpersonal and occupational functioning, clinicians as well as the National Institute of Health are very interested in identifying the most effective psychological treatment to reduce PTSD. From research findings, eye movement desensitization and reprocessing (EMDR) therapy is considered as one of the effective treatment of PTSD. In this paper, we present the results of a meta-analysis of fMRI studies on PTSD after MVA through activation likelihood estimation. W",
+      "full_text": "Motor vehicle accident (MVA) victims may suffer both acute and post-traumatic stress disorders (PTSD). With PTSD affecting social, interpersonal and occupational functioning, clinicians as well as the National Institute of Health are very interested in identifying the most effective psychological treatment to reduce PTSD. From research findings, eye movement desensitization and reprocessing (EMDR) therapy is considered as one of the effective treatment of PTSD. In this paper, we present the results of a meta-analysis of fMRI studies on PTSD after MVA through activation likelihood estimation. We found that PTSD following MVA is characterized by neural modifications in the anterior cingulate cortex (ACC), a cerebral structure involved in fear-conditioning mechanisms. Basing on previous findings in both humans and animals, which demonstrate that desensitization techniques and extinction protocols act on the limbic system, the effectiveness of EMDR and of cognitive behavioral therapies (CBT) may be related to the fact that during these therapies the ACC is stimulated by desensitization.",
+      "url": "https://openalex.org/W2021319700",
+      "_adapter": "openalex",
+      "authors": [
+        "Maddalena Boccia",
+        "Laura Piccardi",
+        "Pierluigi Cordellieri",
+        "Cecilia Guariglia",
+        "Anna Maria Giannini"
+      ],
+      "venue": "Frontiers in Human Neuroscience",
+      "publication_date": "2015",
+      "doi": "10.3389/fnhum.2015.00213",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "motor vehicle accidents",
+        "anterior cingulate cortex",
+        "fear conditioning",
+        "cognitive behavioral therapy",
+        "extinction",
+        "limbic system",
+        "trauma treatment",
+        "Posttraumatic Stress Disorder Research",
+        "Memory Processes and Influences",
+        "Traumatic Brain Injury Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "A five-day inpatient EMDR treatment programme for PTSD: pilot study",
+      "snippet": "Background: Trauma-focused psychotherapies for posttraumatic stress disorder (PTSD) have been demonstrated to be efficacious, but also have considerable non-response and dropout rates. Intensive treatment may lead to faster symptom reduction, which may contribute to treatment motivation and thereby to reduction of dropout. Objective: The aim of the current study was to investigate the feasibility and preliminary effectiveness of an intensive five-day inpatient treatment with Eye Movement Desensitization and Reprocessing (EMDR) and trauma-informed yoga for patients with PTSD. Method: A non-cont",
+      "full_text": "Background: Trauma-focused psychotherapies for posttraumatic stress disorder (PTSD) have been demonstrated to be efficacious, but also have considerable non-response and dropout rates. Intensive treatment may lead to faster symptom reduction, which may contribute to treatment motivation and thereby to reduction of dropout. Objective: The aim of the current study was to investigate the feasibility and preliminary effectiveness of an intensive five-day inpatient treatment with Eye Movement Desensitization and Reprocessing (EMDR) and trauma-informed yoga for patients with PTSD. Method: A non-controlled pilot study with 12 adult patients with PTSD was conducted. At baseline the PTSD diagnosis was assessed with the Clinician-Administered PTSD Scale (CAPS-5) and comorbid disorders with the Mini International Neuropsychiatric Interview (MINI). Primary outcome was self-reported PTSD symptom severity (PTSD Check List for DSM-5; PCL-5) measured at the beginning of day 1 (T1), at the end of day 5 (T2) and at follow-up on day 21 (T3). Reliable change indexes (RCI) and clinically significant changes were calculated. Results: From T1 to T3, PTSD symptoms significantly improved with a large effect size (Cohen's d = 0.91). Nine of the 11 patients who completed treatment showed reliable changes in terms of self-reported PTSD. At T3, two of the patients no longer met criteria for PTSD as measured with the PCL-5. One patient dropped out after the first day. No serious adverse events occurred. Conclusions: The majority of patients in our pilot study experienced symptom reduction consistent with reliable changes in this five-day inpatient treatment with EMDR and yoga. Randomized controlled trials - with longer follow up periods - are needed to properly determine efficacy and efficiency of intensive clinical treatments for PTSD compared to regular treatment. This is one of the first studies to show that intensive EMDR treatment is feasible and is indicative of reliable improvement in PTSD symptoms in a very short time frame.",
+      "url": "https://openalex.org/W2789458230",
+      "_adapter": "openalex",
+      "authors": [
+        "Mayaris Zepeda Méndez",
+        "Mirjam J. Nijdam",
+        "F. Jackie June ter Heide",
+        "Niels van der Aa",
+        "Miranda Olff"
+      ],
+      "venue": "European Journal of Psychotraumatology",
+      "publication_date": "2018",
+      "doi": "10.1080/20008198.2018.1425575",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "post-traumatic stress disorder",
+        "EMDR",
+        "inpatient care",
+        "intensive psychotherapy",
+        "trauma-informed yoga",
+        "treatment feasibility",
+        "treatment discontinuation",
+        "PTSD symptom severity",
+        "reliable change index",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Sleep and related disorders"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Efficacy and mechanisms of action of EMDR as a treatment for PTSD",
+      "snippet": "The first aim of this thesis was to describe the characteristics of Posttraumatic Stress Disorder (PTSD) and to elucidate its place as a symptom disorder that sometimes develops when people are exposed to a traumatic event. The current major theoretical approaches to account for why some people who are exposed to trauma develop PTSD and the mechanisms by which this occurs were described. Three classes of theories were reviewed: conditioning/learning approach; information processing theories with a particular focus on the meaning of the trauma event; and biological models with an emphasis on re",
+      "full_text": "The first aim of this thesis was to describe the characteristics of Posttraumatic Stress Disorder (PTSD) and to elucidate its place as a symptom disorder that sometimes develops when people are exposed to a traumatic event. The current major theoretical approaches to account for why some people who are exposed to trauma develop PTSD and the mechanisms by which this occurs were described. Three classes of theories were reviewed: conditioning/learning approach; information processing theories with a particular focus on the meaning of the trauma event; and biological models with an emphasis on recent neurocircuitry and neurochemistry models. Successful treatment approaches were then reviewed which indicated two major contenders for the most efficacious treatment for PTSD: traditional cognitive behaviour therapies (CBT) using either stress inoculation or prolonged exposure; and eye movement desensitisation and processing (EMDR). Prior to the first study (Lee, Gavriel, Drummond, Richards, and Greenwald, 2002), a review of the literature indicated equivalent effects for EMDR and CBT. There had been very few direct comparison studies and each had serious methodological flaws, particularly with respect to random assignment and treatment fidelity. Therefore, the first study ensured adequate attention to these areas and involved a direct comparison between the two procedures using a sample of 24 participants diagnosed with PTSD. EMDR and stress inoculation training with prolonged exposure were found to lead to similar symptom improvement at the end of treatment, apart from a slight advantage for EMDR on intrusion symptoms. Both treatments led to significantly greater symptom reduction than a wait list control condition. At follow-up, EMDR led to greater gains on both self-report and observer rated measures of PTSD and self-report measures of depression. Overall, the findings were similar to those described in previously published studies, with a suggestion that EMDR was slightly more efficient than the standard CBT approach. Given that the evidence suggested that EMDR was a more efficient treatment, it became critical to understand the underlying processes. A process study was undertaken that examined the responses of people with PTSD receiving EMDR treatment (Lee, Taylor, and Drummond, 2006). Guided by process studies of other treatments and theories that might account for why EMDR is effective, participants' responses were examined to see which models better accounted for symptom improvement. The main analysis tested whether or not the responses were consistent with processes that occurred during traditional CBT treatment, which prior research had identified as reliving, or whether they were more consistent with Shapiro's proposal that enhanced information processing occurs because there is a dual focus of attention (that is, the person simultaneously focuses on an external stimulus and on the traumatic memory) (Shapiro, 1995). The responses made by 44 participants were coded by an independent rater according to whether they were primarily reliving, distancing, affect or material other than the primary trauma. The coding system was found to have satisfactory inter-rater reliability. Greatest improvement occurred when the participant processed in a more detached or distant manner, whereas reliving responses were not associated with improvement. Cross-lagged panel correlations suggested that processing in a more detached manner was a consequence of the EMDR procedure rather than a measure that co-varied with improvement. The findings underscored a difference in the processes that underlie EMDR and traditional CBT. The major question left unanswered from this second study was what causes this distancing process? Competing views were that it was facilitated by eye movement; alternatively, the therapist's instructions to participants might have precipitated this distancing phenomenon. The third study tested these ideas by randomly assignin",
+      "url": "https://openalex.org/W1544564934",
+      "_adapter": "openalex",
+      "authors": [
+        "Christopher William Lee"
+      ],
+      "venue": "Murdoch University Research Portal",
+      "publication_date": "2006",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "EMDR",
+        "post-traumatic stress disorder",
+        "stress inoculation training",
+        "cognitive behavioral therapy",
+        "treatment process",
+        "information processing",
+        "trauma reprocessing",
+        "intrusive memories",
+        "depression",
+        "intervention fidelity",
+        "trauma exposure",
+        "information processing theory",
+        "Posttraumatic Stress Disorder Research",
+        "Psychotherapy Techniques and Applications",
+        "Psychoanalysis and Psychopathology Research"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Eye movement desensitisation and reprocessing for post-traumatic stress in survivors of critical illness (EMERALD): a mixed-methods, randomised, single-blind, parallel group-controlled, feasibility trial.",
+      "snippet": "<h4>Background</h4>Eye movement desensitisation and reprocessing (EMDR) is a guideline-recommended treatment for post-traumatic stress disorder (PTSD), but evidence in survivors of critical illness remains limited. We assessed the feasibility, acceptability, and safety of EMDR for critical care survivors with clinically significant post-traumatic stress symptoms, and generated exploratory clinical outcome estimates to inform a future definitive trial.<h4>Methods</h4>We conducted a mixed-methods, randomised, single-blind, parallel group-controlled, feasibility trial at three UK National Health ",
+      "full_text": "<h4>Background</h4>Eye movement desensitisation and reprocessing (EMDR) is a guideline-recommended treatment for post-traumatic stress disorder (PTSD), but evidence in survivors of critical illness remains limited. We assessed the feasibility, acceptability, and safety of EMDR for critical care survivors with clinically significant post-traumatic stress symptoms, and generated exploratory clinical outcome estimates to inform a future definitive trial.<h4>Methods</h4>We conducted a mixed-methods, randomised, single-blind, parallel group-controlled, feasibility trial at three UK National Health Service hospitals. Adults (≥18 years) with an intensive care stay >24 h were approached before hospital discharge and followed within an observational cohort. At 2-3 months, participants were screened for post-traumatic stress symptoms (Impact of Event Scale-Revised); those scoring ≥22 were invited and randomly assigned (1:1) to EMDR plus treatment as usual (TAU) or TAU. EMDR comprised up to 16 sessions delivered face-to-face or online by accredited therapists. Primary outcomes were feasibility (recruitment, retention, intervention uptake, fidelity) and safety. Symptoms were assessed using Clinician-administered PTSD Scale for Diagnostic and Statistical Manual-5 (CAPS-5) at 3 and 12 months. Analyses followed intention-to-treat principles. The trial was registered on ClinicalTrials.gov (NCT05591625) and is closed to recruitment.<h4>Findings</h4>Between Feb 20, 2023, and May 13, 2024, 160 patients were recruited to the observational cohort; 40 were randomised, with 20 allocated to EMDR plus TAU and 20 to TAU. Median age was 59.5 years (IQR 52.0-66.0); 21 participants (53%) were female and 19 (48%) were male. At 12 months, 39 (98%, 95% CI 86.8-99.9) of 40 randomised participants completed CAPS-5 follow-up. In the EMDR plus TAU group, 18 (90%, 95% CI 68.3-98.8) of 20 participants initiated treatment; mean sessions attended was 10.4 (SD 7.0), and 15 (75%) of 20 completed a full therapeutic course. Mean CAPS-5 score change was -15.6 (SD 12.5) in the EMDR plus TAU group and -1.6 (SD 11.8) in the TAU group, giving an exploratory unadjusted between-group difference of -14.1 points (95% CI -22.0 to -6.2). No treatment-related serious adverse events were identified.<h4>Interpretation</h4>A staged trial pathway of symptom screening, clinician-rated PTSD assessment, randomisation, and EMDR delivery was feasible and broadly acceptable in survivors of critical illness with clinically significant post-traumatic stress symptoms. Exploratory clinician-rated PTSD outcome estimates were hypothesis-generating and support progression to a definitive multicentre trial, but should not be interpreted as evidence of treatment effectiveness.<h4>Funding</h4>Andrew Bates was funded by National Institute for Health and Care Research Clinical Doctoral Research fellowship (grant number: NIHR302160).",
+      "url": "https://doi.org/10.1016/j.eclinm.2026.104082",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Bates A",
+        "Cusack R",
+        "Golding H",
+        "Moyses H",
+        "Southam H",
+        "Rushbrook S",
+        "Highfield J",
+        "Pattison N",
+        "Baldwin DS",
+        "Grocott MPW"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-13",
+      "doi": "10.1016/j.eclinm.2026.104082",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42518933",
+      "subject_terms": [
+        "Intensive care units",
+        "Critical illness",
+        "Post-traumatic",
+        "Survivors",
+        "Stress Disorders",
+        "Feasibility Studies",
+        "Eye Movement Desensitization Reprocessing"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Posttraumatic stress disorder from early childhood to late adolescence: a resilience-oriented approach to prevention, diagnosis, and clinical management.",
+      "snippet": "Posttraumatic stress disorder (PTSD) in children and adolescents remains underrecognized despite its significant developmental, relational, and public health impact. This narrative review synthesizes evidence on the prevention, diagnosis, and management of PTSD from early childhood through late adolescence, emphasizing a resilience-oriented and multisystemic framework. Developmentally informed assessment is essential to capture age-specific symptom patterns and to distinguish PTSD from complex PTSD, increasingly observed after chronic interpersonal trauma. Trauma-focused psychotherapies-partic",
+      "full_text": "Posttraumatic stress disorder (PTSD) in children and adolescents remains underrecognized despite its significant developmental, relational, and public health impact. This narrative review synthesizes evidence on the prevention, diagnosis, and management of PTSD from early childhood through late adolescence, emphasizing a resilience-oriented and multisystemic framework. Developmentally informed assessment is essential to capture age-specific symptom patterns and to distinguish PTSD from complex PTSD, increasingly observed after chronic interpersonal trauma. Trauma-focused psychotherapies-particularly trauma-focused cognitive behavioral therapy (TF-CBT)-are the gold standard, with eye movement desensitization and reprocessing (EMDR) and narrative exposure therapy (KidNET) as effective alternatives. In the early post-trauma phase, single-session debriefing is discouraged, whereas selective multisession interventions such as the Child and Family Traumatic Stress Intervention (CFTSI) reduce acute distress and strengthen caregiver support. No pharmacological treatment is approved for pediatric PTSD; psychotherapy remains first-line, with selective serotonin reuptake inhibitors considered only for severe, persistent, or comorbid cases after shared decision-making. Recovery depends not only on symptom reduction but also on restoring safety, attachment, and agency through coordinated interventions involving family, peers, schools, and communities. Integrating resilience-building and social-support strategies across clinical, educational, and policy levels is key to sustainable recovery and long-term developmental health.",
+      "url": "https://doi.org/10.1007/s44192-026-00488-3",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kerbage H",
+        "Bui E",
+        "Revet A",
+        "Denis H",
+        "Purper-Ouakil D",
+        "Rolling J"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-06-03",
+      "doi": "10.1007/s44192-026-00488-3",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42234257",
+      "subject_terms": [
+        "children and adolescents",
+        "Posttraumatic Stress Disorder",
+        "Trauma-focused Psychotherapy",
+        "Resilience Promotion",
+        "Family And Social Support"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A multicentred two-arm parallel single-blind superiority randomised controlled trial comparing psychological and emotional stabilisation with eye movement desensitisation and reprocessing and treatment-as-usual to treatment-as-usual with adults with intellectual disabilities who have post-traumatic stress disorder (the Trauma-AID trial): protocol.",
+      "snippet": "<h4>Introduction</h4>The primary objective of this clinical trial is to determine the clinical and cost-effectiveness of psychoeducation and emotional stabilisation (PES), together with eye movement desensitisation and reprocessing (EMDR) plus treatment-as-usual (TAU) in reducing symptoms of post-traumatic stress disorder (PTSD) among adults with intellectual disabilities compared with TAU. Secondary objectives include: (1) determining whether PES/EMDR plus TAU is superior to TAU in improving mental health problems and quality of life (QoL) among adults with intellectual disabilities who had a",
+      "full_text": "<h4>Introduction</h4>The primary objective of this clinical trial is to determine the clinical and cost-effectiveness of psychoeducation and emotional stabilisation (PES), together with eye movement desensitisation and reprocessing (EMDR) plus treatment-as-usual (TAU) in reducing symptoms of post-traumatic stress disorder (PTSD) among adults with intellectual disabilities compared with TAU. Secondary objectives include: (1) determining whether PES/EMDR plus TAU is superior to TAU in improving mental health problems and quality of life (QoL) among adults with intellectual disabilities who had a diagnosis of PTSD and (2) completing a process evaluation to examine intervention implementation and acceptability.<h4>Methods</h4>This is a two-arm parallel single-blind randomised controlled trial comparing PES-EMDR+TAU to TAU including an internal pilot phase. Outcome data will be captured prior to randomisation, and at 4 (after PES), 8 (after EMDR) and 14 months postrandomisation by masked assessors. 144 adults with intellectual disabilities with a diagnosis of PTSD will be allocated (1:1) randomly using minimisation from National Health Service (NHS) community and inpatients services for adults with intellectual disabilities in England. Participants are eligible to take part in this trial if: (1) they are aged 18 or older, but younger than 66, (2) have a Full Scale IQ<75, (3) meet diagnostic criteria for PTSD and (4) have suffered a major identified trauma at least a year earlier and (5) are able to communicate using English and have capacity to consent to take part in this clinical trial. Participants allocated to the active intervention will receive 10 sessions of PES, followed by up to 15 sessions of EMDR alongside TAU. The active intervention is being delivered by psychologists experienced in working with adults with intellectual disabilities who have received additional intervention training. TAU is likely to include medication, behaviour support plans designed to target challenging behaviour, or non-trauma-focused psychological interventions. The primary outcome is a measure of PTSD symptoms. Secondary outcomes are other mental health problems, including anxiety and depression, challenging behaviour, participant and carer QoL, and carer burden. We are also capturing cost data to allow for a cost-utility analysis. A process evaluation will be completed using data generated from semistructured interviews with a sample of participants, therapists and carers alongside the capture of fidelity and adherence data.<h4>Analysis</h4>The primary outcome will be assessed using an intention-to-treat analysis. Baseline characteristics will be compared between arms to determine whether any potentially influential imbalance occurred. The primary outcome will be analysed by analysis of covariance, adjusting for baseline values of the outcome and any variables used in the randomisation process. Secondary outcomes will be analysed using linear or logistic regression models as appropriate reflecting the distribution of the outcome variable. The treatment effect will be estimated as an adjusted difference between sample means, presented with 95% CIs and p values. A complier average causal effect analysis will be considered should the data availability be sufficient to estimate the impact of non-compliance. A series of subgroup analyses on the primary outcomes will be considered considering differences in the Impact of Event Scale-Intellectual Disabilities scores at 14 months for (1) differing levels of general intellectual functioning and (2) PTSD versus complex PTSD.<h4>Ethics and dissemination</h4>This clinical trial was designed to allow for conclusions about whether PES/EMDR+TAU is efficacious in reducing symptoms of PTSD, relative to TAU, for adults with intellectual disabilities. A favourable ethical opinion has been received from an NHS ethics committee in the UK. The findings from this trial will be published within peer-reviewed journals ",
+      "url": "https://doi.org/10.1136/bmjopen-2025-108818",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Willner P",
+        "Anderson P",
+        "Bisson JI",
+        "Clifford C",
+        "Cooper V",
+        "Farrell D",
+        "Harris S",
+        "Hiles S",
+        "Holland G",
+        "Hutchings HA",
+        "Murphy GH",
+        "Rose J",
+        "Stenfert-Kroese B",
+        "Unwin GL",
+        "Watkins A",
+        "Willott S",
+        "Langdon PE"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-12-17",
+      "doi": "10.1136/bmjopen-2025-108818",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "41407413",
+      "subject_terms": [
+        "Mental health",
+        "Clinical Trial",
+        "Adult Psychiatry",
+        "Humans",
+        "Single-Blind Method",
+        "Stress Disorders, Post-Traumatic",
+        "Quality of Life",
+        "Adult",
+        "Cost-Benefit Analysis",
+        "Female",
+        "Male",
+        "Multicenter Studies as Topic",
+        "Randomized Controlled Trials as Topic",
+        "Eye Movement Desensitization Reprocessing",
+        "Intellectual Disability",
+        "Equivalence Trials as Topic"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Psychological and psychosocial interventions for trauma-related psychological distress in adults living in ongoing conflict.",
+      "snippet": "<h4>Objectives</h4>This is a protocol for a Cochrane Review (intervention). The objectives are as follows: To evaluate the relative benefit and harms of different psychotherapeutic or psychosocial interventions for trauma-related psychological distress in adults affected by ongoing conflict.",
+      "full_text": "<h4>Objectives</h4>This is a protocol for a Cochrane Review (intervention). The objectives are as follows: To evaluate the relative benefit and harms of different psychotherapeutic or psychosocial interventions for trauma-related psychological distress in adults affected by ongoing conflict.",
+      "url": "https://doi.org/10.1002/14651858.cd016367",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Mahomed-Kola S",
+        "Mall S",
+        "Daniels K",
+        "Haffejee S",
+        "Veronese G",
+        "Abujamei Y",
+        "Hohlfeld A",
+        "Ras Y",
+        "Balakrishna Y",
+        "Kagee A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2026-07-29",
+      "doi": "10.1002/14651858.cd016367",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "42522780",
+      "subject_terms": [
+        "Humans",
+        "Stress, Psychological",
+        "Stress Disorders, Post-Traumatic",
+        "Psychotherapy",
+        "Psychological Distress",
+        "Conflict, Psychological",
+        "Psychosocial Intervention"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The therapeutic relationship in EMDR therapy-A survey.",
+      "snippet": "The history of EMDR therapy goes back to 1987, when it was introduced as EMD, a novel treatment for PTSD by Francine Shapiro. Over the course of time EMD developed into the comprehensive therapy approach named EMDR therapy. The development of the Adaptive Information Processing (AIP) Model, the model of pathogenesis and change of EMDR therapy, was a milestone in this development from technique to psychotherapy approach. Lately a description of the therapeutic relationship in EMDR therapy has been proposed based on attachment theory. The therapeutic relationship has been described as a core ele",
+      "full_text": "The history of EMDR therapy goes back to 1987, when it was introduced as EMD, a novel treatment for PTSD by Francine Shapiro. Over the course of time EMD developed into the comprehensive therapy approach named EMDR therapy. The development of the Adaptive Information Processing (AIP) Model, the model of pathogenesis and change of EMDR therapy, was a milestone in this development from technique to psychotherapy approach. Lately a description of the therapeutic relationship in EMDR therapy has been proposed based on attachment theory. The therapeutic relationship has been described as a core element of EMDR Therapy, and seems to be related to the structure of EMDR Therapy. An internet-based survey of EMDR therapists in several waves was used to evaluate whether EMDR therapists support the above mentioned description of the therapeutic relationship in EMDR therapy. The self-experience of the EMDR therapists in EMDR therapy as elicited in the survey seems to support the description of the therapeutic relationship in EMDR therapy. Even if the survey was only conducted with EMDR therapists, thus limiting the informative value on the patient population in general, it offers valuable insights into the therapeutic relationship in EMDR Therapy. Implications for treatment, training and research will be discussed.",
+      "url": "https://doi.org/10.3389/fpsyg.2025.1519665",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Hase M",
+        "Brisch KH",
+        "Solomon RM",
+        "Hase A"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-03-17",
+      "doi": "10.3389/fpsyg.2025.1519665",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40166400",
+      "subject_terms": [
+        "Research",
+        "Training",
+        "Therapeutic Relationship",
+        "Attachment Theory",
+        "Emdr Therapy",
+        "Adaptive Information Processing"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "A summary review of the development of using a brief imagery-competing task intervention (ICTI) for reducing intrusive memories of psychological trauma: applications in healthcare settings for both staff and patients.",
+      "snippet": "Psychological trauma for those utilising and delivering healthcare is common, and in particular the experience of repeated and unwanted intrusive memories (IM) of the trauma can occur. There are several psychological interventions that have been shown to be effective with the full syndrome of Post Traumatic Stress Disorder (PTSD), but researchers have only recently explored targeted interventions for IMs. This review provides a summary of a body of work on a behavioural technique called \"Imagery Competing Task Intervention\" (ICTI) for intrusive memories after trauma by Holmes and colleagues. T",
+      "full_text": "Psychological trauma for those utilising and delivering healthcare is common, and in particular the experience of repeated and unwanted intrusive memories (IM) of the trauma can occur. There are several psychological interventions that have been shown to be effective with the full syndrome of Post Traumatic Stress Disorder (PTSD), but researchers have only recently explored targeted interventions for IMs. This review provides a summary of a body of work on a behavioural technique called \"Imagery Competing Task Intervention\" (ICTI) for intrusive memories after trauma by Holmes and colleagues. The papers presented outline the underlying cognitive science, the historical development of the intervention, and its application to various different populations in healthcare settings including clinical tests of efficacy. Settings and populations include traumatic events experienced by emergency department patients and emergency caesarean section patients, as well as after work-related trauma experienced by intensive care staff and wider healthcare staff. Timing of ICTI intervention delivery has included the same day of trauma, within 72 h and for older memories weeks, months (or years) post-trauma. The intervention has been delivered with a guided session, which in some studies is in person and some remotely via digital health application. There is a brief overview of other related interventions. The ICTI approach shows potential scalability in trauma laden environments such as healthcare, where exposure is unlikely to be limited or managed and symptoms such as subclinical IMs are common. As such the intervention could be used in a preventing-and-treating approach and in subclinical-to-clinical samples who have IMs after exposure to psychological trauma. Future research would be needed to test ICTI as an intervention for the full syndrome of PTSD.",
+      "url": "https://doi.org/10.1007/s44192-025-00205-6",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Highfield J",
+        "Iyadurai L",
+        "Holmes EA"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-05-27",
+      "doi": "10.1007/s44192-025-00205-6",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40425895",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Brief intensive EMDR therapy for PTSD in adults with mild intellectual disability or borderline intellectual functioning and behavioural problems: a multiple baseline design study.",
+      "snippet": "<b>Background:</b> Individuals with mild intellectual disability (MID; IQ 50-70) or borderline intellectual functioning (BIF; IQ 70-85) are at an elevated risk of post-traumatic stress disorder (PTSD), with PTSD symptoms possibly associated with behavioural problems. It is important to test the effectiveness of trauma-focused treatments, such as eye movement desensitisation and reprocessing (EMDR) therapy, for adults with MID-BIF, PTSD, and severe behavioural problems.<b>Objective:</b> To determine the safety and effectiveness of brief intensive EMDR therapy carried out by a team of rotating t",
+      "full_text": "<b>Background:</b> Individuals with mild intellectual disability (MID; IQ 50-70) or borderline intellectual functioning (BIF; IQ 70-85) are at an elevated risk of post-traumatic stress disorder (PTSD), with PTSD symptoms possibly associated with behavioural problems. It is important to test the effectiveness of trauma-focused treatments, such as eye movement desensitisation and reprocessing (EMDR) therapy, for adults with MID-BIF, PTSD, and severe behavioural problems.<b>Objective:</b> To determine the safety and effectiveness of brief intensive EMDR therapy carried out by a team of rotating therapists in adults with MID-BIF, PTSD, and severe behavioural problems.<b>Methods:</b> Using a randomised non-concurrent multiple baseline between-subjects design, 11 adults with MID-BIF, PTSD, and severe behavioural problems received a maximum of 16 intensive EMDR sessions twice daily for a maximum of two weeks from six different EMDR therapists. Primary outcome measurements included severity of PTSD symptoms, PTSD diagnostic status, and adverse events. Secondary outcome measurements included the frequency and severity of behavioural problems, presence of adaptive behaviour, and the use of involuntary care. Outcome measurements were assessed at baseline, during the intervention and post-intervention phases, and at the follow-up phases, and subject to randomisation tests for statistical significance.<b>Results:</b> Intensive EMDR therapy carried out by a team of rotating therapists resulted in significant decreases in PTSD symptoms (<i>M</i><sub>difference</sub> = 15.84, <i>p</i> < .001) with nine of 11 participants no longer meeting the PTSD diagnostic criteria immediately following treatment and at the 9-week follow-up. Randomisation tests revealed no significant changes in adaptive behaviour, frequency, and severity of behavioural problems. Additionally, no decrease in the use of involuntary care measures was observed. One participant dropped out; no adverse events were observed.<b>Conclusions:</b> Brief intensive EMDR therapy for individuals with MID-BIF and severe behavioural problems, conducted by a team of rotating therapists, can be done safely and effectively to reduce PTSD symptoms.",
+      "url": "https://doi.org/10.1080/20008066.2025.2495642",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Versluis A",
+        "de Jongh A",
+        "Mevissen L",
+        "Schuengel C",
+        "Bakkum L",
+        "Didden R"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-05-19",
+      "doi": "10.1080/20008066.2025.2495642",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40387140",
+      "subject_terms": [
+        "Post-traumatic Stress Disorder",
+        "Mild Intellectual Disability",
+        "Trastorno De Estrés Postraumático",
+        "Borderline Intellectual Functioning",
+        "Intensive Emdr-therapy",
+        "Rotating Therapists",
+        "Discapacidad Intelectual Leve",
+        "Funcionamiento Intelectual Limítrofe",
+        "Terapeutas Rotativos",
+        "Terapia Emdr Intensiva",
+        "Humans",
+        "Treatment Outcome",
+        "Stress Disorders, Post-Traumatic",
+        "Adult",
+        "Middle Aged",
+        "Female"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Bilateral Eye Movements and EEG Coherence During Negative Memories: Implications for PTSD and EMDR",
+      "snippet": "Bilateral Eye Movements and EEG Coherence During Negative Memories: Implications for PTSD and EMDR",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e710702011-001",
+      "_adapter": "crossref",
+      "authors": [
+        "Matthew Yaggie",
+        "Larry C. Stevens",
+        "Seth Miller",
+        "Angela Abbott",
+        "Melissa Scott"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2011",
+      "doi": "10.1037/e710702011-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Bilateral Eye Movements and EEG Coherence During Positive Memories: Implications for PTSD and EMDR",
+      "snippet": "Bilateral Eye Movements and EEG Coherence During Positive Memories: Implications for PTSD and EMDR",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/e710652011-001",
+      "_adapter": "crossref",
+      "authors": [
+        "Brandon Keller",
+        "Larry C. Stevens",
+        "Kateryna Boyce",
+        "Colleen Lui",
+        "James Murray"
+      ],
+      "venue": "PsycEXTRA Dataset",
+      "publication_date": "2011",
+      "doi": "10.1037/e710652011-001",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "430. Lateral Eye Movements Preferentially Increase Fixation Rate for Those With PTSD: A Potential Mechanism for EMDR",
+      "snippet": "430. Lateral Eye Movements Preferentially Increase Fixation Rate for Those With PTSD: A Potential Mechanism for EMDR",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.biopsych.2025.02.668",
+      "_adapter": "crossref",
+      "authors": [
+        "Hannah Marlatte",
+        "Jennifer Ryan",
+        "Asaf Gilboa"
+      ],
+      "venue": "Biological Psychiatry",
+      "publication_date": "2025",
+      "doi": "10.1016/j.biopsych.2025.02.668",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EMDR Protocol for PTSD in Patients Affected by Multiple Sclerosis",
+      "snippet": "EMDR Protocol for PTSD in Patients Affected by Multiple Sclerosis",
+      "full_text": null,
+      "url": "https://doi.org/10.1891/9780826194220.0013",
+      "_adapter": "crossref",
+      "authors": [
+        "Luca Ostacoli",
+        "Gabriella Bertino",
+        "Manuela Negro",
+        "Sara Carletto",
+        "Marilyn Luber"
+      ],
+      "venue": "Eye Movement Desensitization and Reprocessing (EMDR) Therapy Scripted Protocols and Summary Sheets",
+      "publication_date": "2018",
+      "doi": "10.1891/9780826194220.0013",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "eye2vec: Learning Distributed Representations of Eye Movement for Program Comprehension Analysis",
+      "snippet": "This paper presents eye2vec, an infrastructure for analyzing software developers' eye movements while reading source code. In common eye-tracking studies in program comprehension, researchers must preselect analysis targets such as control flow or syntactic elements, and then develop analysis methods to extract appropriate metrics from the fixation for source code. Here, researchers can define various levels of AOIs like words, lines, or code blocks, and the difference leads to different results. Moreover, the interpretation of fixation for word/line can vary across the purposes of the analyse",
+      "full_text": "This paper presents eye2vec, an infrastructure for analyzing software developers' eye movements while reading source code. In common eye-tracking studies in program comprehension, researchers must preselect analysis targets such as control flow or syntactic elements, and then develop analysis methods to extract appropriate metrics from the fixation for source code. Here, researchers can define various levels of AOIs like words, lines, or code blocks, and the difference leads to different results. Moreover, the interpretation of fixation for word/line can vary across the purposes of the analyses. Hence, the eye-tracking analysis is a difficult task that depends on the time-consuming manual work of the researchers. eye2vec represents continuous two fixations as transitions between syntactic elements using distributed representations. The distributed representation facilitates the adoption of diverse data analysis methods with rich semantic interpretations.",
+      "url": "https://arxiv.org/abs/2510.11722v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Haruhiko Yoshioka",
+        "Kazumasa Shimari",
+        "Hidetake Uwano",
+        "Kenichi Matsumoto"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-10-03",
+      "doi": "10.1145/3715669.3726801",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2510.11722v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
       "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:17:51+0100"
+  "routes_added_at": "2026-12-07T15:17:51+0100",
+  "topic": {
+    "query": "EMDR therapy work standard talking PTSD eye movements",
+    "keyword_query": "EMDR therapy work standard talking PTSD eye movements",
+    "subject": [
+      "EMDR",
+      "therapy",
+      "work",
+      "PTSD",
+      "eye",
+      "movements"
+    ],
+    "facet": [
+      "standard",
+      "talking"
+    ],
+    "captured_at": "2026-12-08T06:41:40Z"
+  }
 }

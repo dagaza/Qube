@@ -32,6 +32,12 @@
       "pubmed": "Effect of growth mindset interventions on academic achievement",
       "crossref": "Effect of growth mindset interventions on academic achievement",
       "arxiv": "Effect of growth mindset interventions on academic achievement"
+    },
+    "topic": {
+      "openalex": "days teaching students growth mindset improves grades failed replications",
+      "crossref": "days teaching students growth mindset improves grades failed replications",
+      "arxiv": "days teaching students growth mindset improves grades failed replications",
+      "pubmed": "days teaching students growth mindset improves grades failed replications"
     }
   },
   "routes": {
@@ -68,6 +74,23 @@
         "openalex",
         "crossref"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "pubmed",
+        "openalex",
+        "crossref"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -82,6 +105,12 @@
       "crossref": 6108.2,
       "arxiv": 819.8,
       "pubmed": 1005.4
+    },
+    "topic": {
+      "openalex": 751.8,
+      "crossref": 2746.5,
+      "arxiv": 615.4,
+      "pubmed": 611.2
     }
   },
   "gold_route_discipline": "psychology",
@@ -121,6 +150,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -160,6 +194,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "partial",
@@ -201,6 +240,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
         }
       ],
       "label": "partial",
@@ -446,6 +490,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "relevant",
@@ -781,6 +830,11 @@
           "query": "standalone",
           "adapter": "openalex",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
         }
       ],
       "label": "relevant",
@@ -18430,6 +18484,11 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -18638,7 +18697,565 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Teacher Impact on Student Growth Mindset",
+      "snippet": "The main goals of this study were to determine if student growth mindset impacted achievement and motivation and to see if gender and ethnicity made a difference in the type of mindset a student possesses. The study was conducted in a suburban middle school in Georgia with a predominantly white population and above-average socio-economic status. Ninety-five students from four 7th grade social studies classes took part in the eight-week study. The results from the study showed that there was no statistically significant relationship between mindset gains and academic gains; however, there was a",
+      "full_text": "The main goals of this study were to determine if student growth mindset impacted achievement and motivation and to see if gender and ethnicity made a difference in the type of mindset a student possesses. The study was conducted in a suburban middle school in Georgia with a predominantly white population and above-average socio-economic status. Ninety-five students from four 7th grade social studies classes took part in the eight-week study. The results from the study showed that there was no statistically significant relationship between mindset gains and academic gains; however, there was a strong positive, statistically significant relationship between mindset gains and motivation gains. These results indicated that motivation could be the linking factor between mindset and higher academic achievement.",
+      "url": "https://openalex.org/W3183627638",
+      "_adapter": "openalex",
+      "authors": [
+        "Cassandra Jennings",
+        "Joshua A. Cuevas"
+      ],
+      "venue": "Perspectives In Learning",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "growth mindset",
+        "student motivation",
+        "academic performance",
+        "teacher influence",
+        "gender differences",
+        "ethnicity",
+        "junior high school students",
+        "social studies education",
+        "mindset intervention",
+        "Education, Achievement, and Giftedness",
+        "Grit, Self-Efficacy, and Motivation",
+        "Motivation and Self-Concept in Sports"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Teacher and Teaching Effects on Students' Academic Behaviors and Mindsets",
+      "snippet": "A growing body of evidence has identified a range of academic behaviors and mindsets other than test scores as important contributors to children’s long-term success. The authors extend a complementary line of research focusing on the role that teachers play in developing these outcomes.",
+      "full_text": "A growing body of evidence has identified a range of academic behaviors and mindsets other than test scores as important contributors to children’s long-term success. The authors extend a complementary line of research focusing on the role that teachers play in developing these outcomes.",
+      "url": "https://openalex.org/W2286714211",
+      "_adapter": "openalex",
+      "authors": [
+        "David Blazar",
+        "Matthew A. Kraft"
+      ],
+      "venue": "RePEc: Research Papers in Economics",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "teacher effects",
+        "academic behavior",
+        "growth mindset",
+        "academic performance",
+        "teacher influence",
+        "School Choice and Performance",
+        "Education, Achievement, and Giftedness",
+        "Educational Environments and Student Outcomes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Student Mindsets Matter: Experimental Evidence from a Growth Mindset Intervention in Brazil",
+      "snippet": "This study examines the impact of an SMS-based growth mindset training on secondary students in São Paulo State, Brazil, in the aftermath of the pandemic. We implemented a cluster-randomized design involving 108,345 students across 624 schools. We assigned students to one of five treatment groups, each emphasizing different potential mechanisms associated with the growth mindset literature, or a control group. Pooling the different SMS content variations, the intervention led to a 10% increase in the prevalence of growth mindset among treated students compared to the control group. The treatme",
+      "full_text": "This study examines the impact of an SMS-based growth mindset training on secondary students in São Paulo State, Brazil, in the aftermath of the pandemic. We implemented a cluster-randomized design involving 108,345 students across 624 schools. We assigned students to one of five treatment groups, each emphasizing different potential mechanisms associated with the growth mindset literature, or a control group. Pooling the different SMS content variations, the intervention led to a 10% increase in the prevalence of growth mindset among treated students compared to the control group. The treatment also decreased student absenteeism by half as in-person classes resumed. These effects are twice as large as those observed in a placebo treatment group, whereby students received messages without growth mindset content. Different from previous findings in the literature, we estimate significant and sizeable average treatment effects on standardized test scores: the intervention increased the control average learning rate over that period by up to 68%. Among the five different content variations, messages emphasizing dynamic complementarities of school effort outperformed other treatments, such as those emphasizing returns to effort or risk-taking, in promoting growth mindsets and enhancing learning outcomes.",
+      "url": "https://openalex.org/W4410940810",
+      "_adapter": "openalex",
+      "authors": [
+        "Guilherme Lichand",
+        "Eric Bettinger",
+        "Ana T. Ribeiro",
+        "Carlos Alberto Dória",
+        "Mari Rege",
+        "David Scott Yeager"
+      ],
+      "venue": "Research Square",
+      "publication_date": "2025",
+      "doi": "10.21203/rs.3.rs-6683253/v1",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "growth mindset",
+        "text messaging intervention",
+        "text messaging",
+        "high school students",
+        "school absenteeism",
+        "standardized test scores",
+        "learning outcomes",
+        "post-pandemic education",
+        "school effort",
+        "risk-taking",
+        "Education, Achievement, and Giftedness",
+        "School Choice and Performance",
+        "Grit, Self-Efficacy, and Motivation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Growth mindset for students and families",
+      "snippet": "Growth mindset for students and families",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781003631491-13",
+      "_adapter": "crossref",
+      "authors": [
+        "Chris Hildrew"
+      ],
+      "venue": "Beyond a Growth Mindset School",
+      "publication_date": "2025",
+      "doi": "10.4324/9781003631491-13",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Growth mindset for students and families",
+      "snippet": "Growth mindset for students and families",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781315179506-12",
+      "_adapter": "crossref",
+      "authors": [
+        "Chris Hildrew"
+      ],
+      "venue": "Becoming a Growth Mindset School",
+      "publication_date": "2018",
+      "doi": "10.4324/9781315179506-12",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Testing the association of growth mindset and grades across a challenging transition: Is growth mindset associated with grades?",
+      "snippet": "Testing the association of growth mindset and grades across a challenging transition: Is growth mindset associated with grades?",
+      "full_text": null,
+      "url": "https://doi.org/10.1016/j.intell.2020.101471",
+      "_adapter": "crossref",
+      "authors": [
+        "Yue Li",
+        "Timothy C. Bates"
+      ],
+      "venue": "Intelligence",
+      "publication_date": "2020",
+      "doi": "10.1016/j.intell.2020.101471",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Growth Mindset",
+      "snippet": "Growth Mindset",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9781003238683-14",
+      "_adapter": "crossref",
+      "authors": [
+        "Emily Mofield",
+        "Megan Parker Peters"
+      ],
+      "venue": "Teaching TENACITY, RESILIENCE, and a DRIVE FOR EXCELLENCE",
+      "publication_date": "2021",
+      "doi": "10.4324/9781003238683-14",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Growth Mindset Intervention Improves Performance of Highly Nontraditional Introductory Psychology Students at a Community College",
+      "snippet": "Background Research suggests growth mindset interventions can support student achievement, particularly among students at risk of academic struggle, but it remains underspecified which at-risk populations will benefit from such interventions. Objectives This study aimed to experimentally evaluate whether highly (vs. moderately or minimally) nontraditional community college students would benefit from a growth mindset intervention and whether their performance differed at baseline and after the intervention. Method A sample of 155 students in introductory psychology at a 2-year community colleg",
+      "full_text": "Background Research suggests growth mindset interventions can support student achievement, particularly among students at risk of academic struggle, but it remains underspecified which at-risk populations will benefit from such interventions. Objectives This study aimed to experimentally evaluate whether highly (vs. moderately or minimally) nontraditional community college students would benefit from a growth mindset intervention and whether their performance differed at baseline and after the intervention. Method A sample of 155 students in introductory psychology at a 2-year community college was randomly assigned to complete a growth mindset or control intervention, and all participants completed an extensive background survey. Results Results showed improved exam performance among highly nontraditional students in the mindset (vs. control) condition but no benefit among other students. Highly nontraditional students showed similar pre-intervention performance to peers, but their exam scores declined more over the semester than did control peers. Conclusion Growth mindset interventions may offer a low-cost strategy for supporting nontraditional community college students at risk of a downward performance trajectory. Teaching Implications Instructors can use easily administered mindset interventions to support at-risk students’ academic performance. They may also wish to evaluate the performance-related messages they convey to students and work to create a growth-oriented classroom environment.",
+      "url": "https://doi.org/10.1177/00986283211053806",
+      "_adapter": "crossref",
+      "authors": [
+        "Angela Fink",
+        "Paul S. Mattson",
+        "Michael J. Cahill",
+        "Regina F. Frey",
+        "Mark A. McDaniel"
+      ],
+      "venue": "Teaching of Psychology",
+      "publication_date": "2023",
+      "doi": "10.1177/00986283211053806",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Confounds in “failed” replications",
+      "snippet": "<p>Reproducibility is essential to science, yet a distressingly large number of research findings do not seem to replicate. Here I discuss one underappreciated reason for this state of affairs. I make my case by noting that, due to artifacts, several of the replication failures of the vastly advertised \"Open Science Collaboration’s Reproducibility Project: Psychology\" turned out to be invalid. Although these artifacts would have been obvious on perusal of the data, such perusal was deemed undesirable because of its post hoc nature and was left out. However, while data do not lie, unforeseen co",
+      "full_text": "<p>Reproducibility is essential to science, yet a distressingly large number of research findings do not seem to replicate. Here I discuss one underappreciated reason for this state of affairs. I make my case by noting that, due to artifacts, several of the replication failures of the vastly advertised \"Open Science Collaboration’s Reproducibility Project: Psychology\" turned out to be invalid. Although these artifacts would have been obvious on perusal of the data, such perusal was deemed undesirable because of its post hoc nature and was left out. However, while data do not lie, unforeseen confounds can render them unable to speak to the question of interest. I look further into one unusual case in which a major artifact could be removed statistically—the nonreplication of the effect of fertility on partnered women’s preference for single over attached men. I show that the “failed replication” datasets contain a gross bias in stimulus allocation which is absent in the original dataset; controlling for it replicates the original study’s main finding. I conclude that, before being used to make a scientific point, all data should undergo a minimal quality control—a provision, it appears, not always required of those collected for purpose of replication. Because unexpected confounds and biases can be laid bare only after the fact, we must get over our understandable reluctance to engage in anything post hoc. The reproach attached to p-hacking cannot exempt us from the obligation to (openly) take a good look at our data.</p>",
+      "url": "https://doi.org/10.31222/osf.io/a3q8j",
+      "_adapter": "crossref",
+      "authors": [
+        "Paola Bressan"
+      ],
+      "venue": null,
+      "publication_date": "2020",
+      "doi": "10.31222/osf.io/a3q8j",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Confounds in “failed” replications",
+      "snippet": "<p>Reproducibility is essential to science, yet a distressingly large number of research findings do not seem to replicate. Here I discuss one underappreciated reason for this state of affairs. I make my case by noting that, due to artifacts, several of the replication failures of the vastly advertised Open Science Collaboration’s Reproducibility Project: Psychology turned out to be invalid. Although these artifacts would have been obvious on perusal of the data, such perusal was deemed undesirable because of its post hoc nature and was left out. However, while data do not lie, unforeseen conf",
+      "full_text": "<p>Reproducibility is essential to science, yet a distressingly large number of research findings do not seem to replicate. Here I discuss one underappreciated reason for this state of affairs. I make my case by noting that, due to artifacts, several of the replication failures of the vastly advertised Open Science Collaboration’s Reproducibility Project: Psychology turned out to be invalid. Although these artifacts would have been obvious on perusal of the data, such perusal was deemed undesirable because of its post hoc nature and was left out. However, while data do not lie, unforeseen confounds can render them unable to speak to the question of interest. I look further into one unusual case in which a major artifact could be removed statistically—the nonreplication of the effect of fertility on partnered women’s preference for single over attached men. I show that the “failed replication” datasets contain a gross bias in stimulus allocation which is absent in the original dataset; controlling for it replicates the original study’s main finding. I conclude that, before being used to make a scientific point, all data should undergo a minimal quality control—a provision, it appears, not always required of those collected for purpose of replication. Because unexpected confounds and biases can be laid bare only after the fact, we must get over our understandable reluctance to engage in anything post hoc. The reproach attached to p-hacking cannot exempt us from the obligation to (openly) take a good look at our data.</p>",
+      "url": "https://doi.org/10.31234/osf.io/gth8u",
+      "_adapter": "crossref",
+      "authors": [
+        "Paola Bressan"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.31234/osf.io/gth8u",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Students’ growth mindset: Relation to teacher beliefs, teaching practices, and school climate",
+      "snippet": "<p>To effectively cultivate students' growth mindset, it is important to identify contextual factors that may communicate mindset messages to students. The present study examined the association of students' growth mindset with various dimensions of teacher beliefs (mindset, self-efficacy), teaching practices (guided inquiry, group work, task differentiation, in-class ability grouping, mastery and normative evaluations), and school climate (holistic development, in-school ability grouping). Participants were 2200 ten-year-old students, 358 teachers, and 65 principals from Finnish elementary sc",
+      "full_text": "<p>To effectively cultivate students' growth mindset, it is important to identify contextual factors that may communicate mindset messages to students. The present study examined the association of students' growth mindset with various dimensions of teacher beliefs (mindset, self-efficacy), teaching practices (guided inquiry, group work, task differentiation, in-class ability grouping, mastery and normative evaluations), and school climate (holistic development, in-school ability grouping). Participants were 2200 ten-year-old students, 358 teachers, and 65 principals from Finnish elementary schools that participated in the OECD Survey on Social and Emotional Skills. Multilevel analyses show that students endorsed more of a growth mindset in classrooms where teachers used guided inquiry and in schools that emphasized students' social-emotional development. In contrast, students endorsed more of a fixed mindset when teachers assigned different tasks to different students based on ability. Implications for how to combine teaching practices to support students’ growth mindset are discussed.</p>",
+      "url": "https://doi.org/10.31234/osf.io/xdrty",
+      "_adapter": "crossref",
+      "authors": [
+        "Junlin Yu",
+        "Pia Kreijkes",
+        "Katariina Salmela-Aro"
+      ],
+      "venue": null,
+      "publication_date": "2022",
+      "doi": "10.31234/osf.io/xdrty",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Prevalence of a growth mindset among introductory astronomy students",
+      "snippet": "While many previous studies have indicated that encouraging a growth mindset can improve student learning outcomes, this conclusion's applicability to college-level astronomy classrooms remains poorly understood owing to the variation in students' overall and domain-specific learning attitudes. To address this, we surveyed undergraduate students in an introductory astronomy class about their attitudes towards learning astronomy over the course of five semesters. Overall, students felt an affinity for astronomy, felt moderately competent, perceived astronomy to be intermediate in terms of diffi",
+      "full_text": "While many previous studies have indicated that encouraging a growth mindset can improve student learning outcomes, this conclusion's applicability to college-level astronomy classrooms remains poorly understood owing to the variation in students' overall and domain-specific learning attitudes. To address this, we surveyed undergraduate students in an introductory astronomy class about their attitudes towards learning astronomy over the course of five semesters. Overall, students felt an affinity for astronomy, felt moderately competent, perceived astronomy to be intermediate in terms of difficulty, and agreed strongly with standard statements reflecting a \"growth mindset,\" i.e., the belief that intelligence is malleable rather than fixed from birth. Their responses were stable over the course of the semester and did not appear to depend strongly on student demographics. The unexpected start of the COVID-19 pandemic and the associated shift to all-virtual learning correlated with a drop in their affinity for astronomy, a small decrease in their perceived competence, and an increase in the perceived difficulty of the topic. Their overall learning mindset showed negligible change during this time, emphasizing the stability of their belief in a growth mindset as compared to other measured learning attitudes. However, more nuanced questions about their behaviors and interpretations in the classroom, about how they felt \"in the moment\", and about what factors were most important for their success in the class revealed significantly lower alignment with a growth mindset. This suggests that while introductory astronomy students may believe that they have a growth mindset, this mindset is not necessarily reflected in their self-reported classroom behaviors or measured responses to actual learning challenges.",
+      "url": "https://arxiv.org/abs/2407.06147v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Moire K. M. Prescott",
+        "Laura Madson",
+        "Sandra M. Way",
+        "Kelly N. Sanderson"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-07-08",
+      "doi": "10.1103/PhysRevPhysEducRes.20.010140",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2407.06147v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Growth Mindset Practices in an Introductory Physical Computing Classroom: High School Students' Engagement with Debugging by Design Activities",
+      "snippet": "Background and Context: While debugging is recognized as an essential practice, for many students, encountering bugs can generate emotional responses such as fear and anxiety that can lead to disengagement and the avoidance of computer programming. Growth mindsets can support perseverance and learning in these situations, yet few studies have investigated how growth mindsets emerge in practice amongst K-12 computing students facing physical computing debugging challenges. Objective: We seek to understand what (if any) growth mindset practices high school students exhibited when creating and ex",
+      "full_text": "Background and Context: While debugging is recognized as an essential practice, for many students, encountering bugs can generate emotional responses such as fear and anxiety that can lead to disengagement and the avoidance of computer programming. Growth mindsets can support perseverance and learning in these situations, yet few studies have investigated how growth mindsets emerge in practice amongst K-12 computing students facing physical computing debugging challenges. Objective: We seek to understand what (if any) growth mindset practices high school students exhibited when creating and exchanging buggy physical computing projects for their peers to solve during a Debugging by Design activity as part of their introductory computing course. Method: We focused on moment-to-moment microgenetic analysis of student interactions in designing and solving bugs for others to examine the practices students exhibited that demonstrated the development of a growth mindset and the contexts in which these practices emerged. Findings: We identified five emergent growth mindset practices: choosing challenges that lead to more learning, persisting after setbacks, giving and valuing praise for effort, approaching learning as constant improvement, and developing comfort with failure. Students most often exhibited these practices in peer-to-peer interactions and while making buggy physical computing projects for their peers to solve. Implications: Our analysis contributes to a more holistic understanding of students' social, emotional, and motivational approaches to debugging physical computing projects through the characterization of growth mindset practices. The presented inventory of growth mindset practices may be helpful to further study growth mindset in action in other computing settings.",
+      "url": "https://arxiv.org/abs/2402.01885v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Luis Morales-Navarro",
+        "Deborah A. Fields",
+        "Yasmin B. Kafai"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-02-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2402.01885v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Closing the Gap between Teaching and Assessment",
+      "snippet": "Evidence-based teaching is based upon a model of learning in which assessment plays a central role.",
+      "full_text": "Evidence-based teaching is based upon a model of learning in which assessment plays a central role.",
+      "url": "https://arxiv.org/abs/1701.02356v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Chandralekha Singh"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-01-09",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1701.02356v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Distribution Matching for Machine Teaching",
+      "snippet": "Machine teaching is an inverse problem of machine learning that aims at steering the student learner towards its target hypothesis, in which the teacher has already known the student's learning parameters. Previous studies on machine teaching focused on balancing the teaching risk and cost to find those best teaching examples deriving the student model. This optimization solver is in general ineffective when the student learner does not disclose any cue of the learning parameters. To supervise such a teaching scenario, this paper presents a distribution matching-based machine teaching strategy",
+      "full_text": "Machine teaching is an inverse problem of machine learning that aims at steering the student learner towards its target hypothesis, in which the teacher has already known the student's learning parameters. Previous studies on machine teaching focused on balancing the teaching risk and cost to find those best teaching examples deriving the student model. This optimization solver is in general ineffective when the student learner does not disclose any cue of the learning parameters. To supervise such a teaching scenario, this paper presents a distribution matching-based machine teaching strategy. Specifically, this strategy backwardly and iteratively performs the halving operation on the teaching cost to find a desired teaching set. Technically, our strategy can be expressed as a cost-controlled optimization process that finds the optimal teaching examples without further exploring in the parameter distribution of the student learner. Then, given any a limited teaching cost, the training examples will be closed-form. Theoretical analysis and experiment results demonstrate this strategy.",
+      "url": "https://arxiv.org/abs/2105.13809v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Xiaofeng Cao",
+        "Ivor W. Tsang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-05-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2105.13809v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teaching relativity at the AstroCamp",
+      "snippet": "The AstroCamp is an academic excellence program in the field of astronomy and physics for students in the last 3 years of pre-university education, which often includes a course (or a significant part thereof) on Relativity. After an introduction to the principles, goals and structure of the camp, I describe the approach followed by camp lecturers (myself and others) for teaching Special and General Relativity, and some lessons learned and feedback from the students. I also provide some thoughts on the differences between the physics and mathematics secondary school curricula in Portugal and i",
+      "full_text": "The AstroCamp is an academic excellence program in the field of astronomy and physics for students in the last 3 years of pre-university education, which often includes a course (or a significant part thereof) on Relativity. After an introduction to the principles, goals and structure of the camp, I describe the approach followed by camp lecturers (myself and others) for teaching Special and General Relativity, and some lessons learned and feedback from the students. I also provide some thoughts on the differences between the physics and mathematics secondary school curricula in Portugal and in other countries, and on how these curricula could be modernized.",
+      "url": "https://arxiv.org/abs/2109.13270v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "C. J. A. P. Martins"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-09-27",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2109.13270v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Teaching Logic to Information Systems Students: Challenges and Opportunities",
+      "snippet": "In contrast to Computer Science, where the fundamental role of Logic is widely recognized, it plays a practically non-existent role in Information Systems curricula. In this paper we argue that instead of Logic's exclusion from the IS curriculum, a significant adaptation of the contents, as well as teaching methodologies, is required for an alignment with the needs of IS practitioners. We present our vision for such adaptation and report on concrete steps towards its implementation in the design and teaching of a course for graduate IS students at the University of Haifa. We discuss the course",
+      "full_text": "In contrast to Computer Science, where the fundamental role of Logic is widely recognized, it plays a practically non-existent role in Information Systems curricula. In this paper we argue that instead of Logic's exclusion from the IS curriculum, a significant adaptation of the contents, as well as teaching methodologies, is required for an alignment with the needs of IS practitioners. We present our vision for such adaptation and report on concrete steps towards its implementation in the design and teaching of a course for graduate IS students at the University of Haifa. We discuss the course plan and present some data on the students' feedback on the course.",
+      "url": "https://arxiv.org/abs/1507.03687v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Anna Zamansky",
+        "Eitan Farchi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2015-07-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1507.03687v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Students taught by a first-time instructor using active learning teaching strategies outperform students taught by a highly-regarded traditional instructor",
+      "snippet": "In this paper we put forth a model for physics course reform that uniquely uses proven, research-based active learning strategies to help students improve their physics knowledge and problem-solving skills. In this study, we compared the exam performance of students in two sections of the same introductory physics course. One section (the traditional section, N = 258) was taught by an instructor who is highly regarded for his lectures, but did not use any active learning teaching strategies. The other section (the reformed section, N = 217) was taught by an instructor who had never before taug",
+      "full_text": "In this paper we put forth a model for physics course reform that uniquely uses proven, research-based active learning strategies to help students improve their physics knowledge and problem-solving skills. In this study, we compared the exam performance of students in two sections of the same introductory physics course. One section (the traditional section, N = 258) was taught by an instructor who is highly regarded for his lectures, but did not use any active learning teaching strategies. The other section (the reformed section, N = 217) was taught by an instructor who had never before taught a physics class but who was trained in physics and astronomy education research and who did use active learning teaching strategies. Students in the reformed section significantly outperformed students in the traditional section on common exam questions over the course of the semester, regardless of whether the question was conceptual or quantitative. This reform effort has been successful at improving students' learning and significantly increasing the department's use of active learning strategies at the introductory level and beyond.",
+      "url": "https://arxiv.org/abs/2004.09684v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Colin S. Wallace",
+        "Edward E. Prather",
+        "John A. Milsom",
+        "Ken Johns",
+        "Srin Manne"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2020-04-21",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2004.09684v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:18:07+0100"
+  "routes_added_at": "2026-12-07T15:18:07+0100",
+  "topic": {
+    "query": "days teaching students growth mindset improves grades failed replications",
+    "keyword_query": "days teaching students growth mindset improves grades failed replications",
+    "subject": [
+      "growth",
+      "mindset",
+      "improves",
+      "grades",
+      "failed",
+      "replications"
+    ],
+    "facet": [
+      "days",
+      "teaching",
+      "students"
+    ],
+    "captured_at": "2026-12-08T06:41:45Z"
+  }
 }

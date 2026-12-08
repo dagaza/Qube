@@ -25,6 +25,12 @@
       "openalex": "What is the social construction of technology (SCOT) approach",
       "arxiv": "What is the social construction of technology (SCOT) approach",
       "crossref": "What is the social construction of technology (SCOT) approach"
+    },
+    "topic": {
+      "openalex": "social construction technology SCOT",
+      "crossref": "social construction technology SCOT",
+      "socarxiv": "social construction technology SCOT",
+      "arxiv": "social construction technology SCOT"
     }
   },
   "candidates": [
@@ -103,6 +109,16 @@
           "rank": 1,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
         }
       ],
       "label": "partial",
@@ -244,6 +260,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -271,6 +293,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -300,6 +328,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -327,6 +361,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -355,6 +395,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -383,6 +429,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -415,6 +467,11 @@
           "rank": 0,
           "recapture": "S24",
           "wording": "primary"
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
         }
       ],
       "label": "relevant",
@@ -453,10 +510,490 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Extending the Social Construction of Technology (SCOT) Framework to the Digital World",
+      "snippet": "Extending the Social Construction of Technology (SCOT) Framework to the Digital World",
+      "full_text": null,
+      "url": "https://openalex.org/W2560164777",
+      "_adapter": "openalex",
+      "authors": [
+        "Peter J. van Baalen",
+        "Paul C. van Fenema",
+        "Claudia Loebbecke"
+      ],
+      "venue": "International Conference on Information Systems",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "digital technologies",
+        "technology adoption",
+        "Information Systems Theories and Implementation",
+        "Technology Adoption and User Behaviour",
+        "Management and Organizational Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Construction of Technology (SCOT) lecture slides",
+      "snippet": "Social Construction of Technology (SCOT) lecture slides",
+      "full_text": null,
+      "url": "https://openalex.org/W3162193328",
+      "_adapter": "openalex",
+      "authors": [
+        "Susan Halford"
+      ],
+      "venue": "EdShare Southampton (University of Southampton)",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": false,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social construction of technology",
+        "technology and society",
+        "technology studies",
+        "sociology of technology",
+        "Information Systems Theories and Implementation",
+        "Innovation, Technology, and Society",
+        "Education, Politics, and Culture Studies"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Learning from the social construction of environmental indicators: From the retrospective to the pro-active use of SCOT in technology development",
+      "snippet": "Learning from the social construction of environmental indicators: From the retrospective to the pro-active use of SCOT in technology development",
+      "full_text": null,
+      "url": "https://openalex.org/W1964437701",
+      "_adapter": "openalex",
+      "authors": [
+        "Morten Elle",
+        "Sven Dammann",
+        "Justus Lentsch",
+        "Klaus Hansen"
+      ],
+      "venue": "Building and Environment",
+      "publication_date": "2009",
+      "doi": "10.1016/j.buildenv.2009.05.011",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "environmental indicators",
+        "technological progress",
+        "multi-actor decision-making",
+        "action research",
+        "professional boundaries",
+        "stakeholder communication",
+        "Sustainable Building Design and Assessment",
+        "Construction Management and Sustainability",
+        "Information Systems Theories and Implementation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An Article on \"Artifact of Bicycle and Bakelite\" Theory Social Construction of Technology SCOT with the theme of Technology and Society",
+      "snippet": "Technologies or innovations for example we can say wheel, computer, mobile, bicycle etc. All of these shapes and organize the world as well as our lives. To illustrate the SCOT analysis, we can use the case of the social construction of the safety bicycle in the late nineteenth century Wiebe Bijker,1987 . Major changes have taken place over the last decade in the world of bicycles. These changes point to short comings in Pinch and Bijker's analytical framework. In particular, SCOT looks closely into the workings of technology, its account of society doesnt allow a sufficiently complex understa",
+      "full_text": "Technologies or innovations for example we can say wheel, computer, mobile, bicycle etc. All of these shapes and organize the world as well as our lives. To illustrate the SCOT analysis, we can use the case of the social construction of the safety bicycle in the late nineteenth century Wiebe Bijker,1987 . Major changes have taken place over the last decade in the world of bicycles. These changes point to short comings in Pinch and Bijker's analytical framework. In particular, SCOT looks closely into the workings of technology, its account of society doesnt allow a sufficiently complex understanding of exactly how it is that social features come to be built into technological artifact Wiebe Bijker,1987 . The theory of social construction of technology SCOT , also known as technological determinism, applies to how we are able to interpret the bicycle from both a historical and modern standpoint. The \"interpretative flexibility\" inherent within this theory stands for a group dependent lens of analysis Lohan, M.2000 . Bijker touches specifically on the example of the air tire and how the advancement of this element was viewed by various users-the racers were concerned about speed, others appreciated its convenience and stability while producers were focused on economic outcomes. \"Relevant social groups do not simply see different aspects of one artifact. The meaning given by a relevant social group actually constitutes the artefacts\" Brown.edu, 2018 . Pranav Patel | Sunkara Manisha | Ajay Kumar Samariya \"An Article on \"Artifact of Bicycle & Bakelite\" Theory- Social Construction of Technology (SCOT) with the theme of Technology and Society\" Published in International Journal of Trend in Scientific Research and Development (ijtsrd), ISSN: 2456-6470, Volume-3 | Issue-6 , October 2019, URL: https://www.ijtsrd.com/papers/ijtsrd29129.pdf",
+      "url": "https://openalex.org/W4288110502",
+      "_adapter": "openalex",
+      "authors": [
+        "Pranav Patel",
+        "Sunkara Manisha",
+        "Ajay Kumar Samariya"
+      ],
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_date": "2019",
+      "doi": "10.5281/zenodo.3588887",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "social construction of technology",
+        "bicycles",
+        "Bakelite",
+        "technological determinism",
+        "interpretive flexibility",
+        "bicycle tires",
+        "technology and society",
+        "Innovation, Technology, and Society",
+        "Historical Studies and Socio-cultural Analysis",
+        "Information Systems Theories and Implementation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "New Media and Social Construction of Technology (SCOT) on Cak Ed Online Delivery Service in Lamongan Regency",
+      "snippet": "The study analyzes Cak Ed's online delivery service in Lamongan using SCOT (Social Construction of Technology) theory. The data collection method in this study used observations on social media and interviews. SCOT theory is relevant for analyzing technological developments as social constructions in society. The development of information and communication technology is influenced by how the community can innovate to create new things through technology. The presence of communication technology in terms of transportation for online delivery services, Cak Ed Delivery, in Lamongan Regency is a ",
+      "full_text": "The study analyzes Cak Ed's online delivery service in Lamongan using SCOT (Social Construction of Technology) theory. The data collection method in this study used observations on social media and interviews. SCOT theory is relevant for analyzing technological developments as social constructions in society. The development of information and communication technology is influenced by how the community can innovate to create new things through technology. The presence of communication technology in terms of transportation for online delivery services, Cak Ed Delivery, in Lamongan Regency is a real example of the implementation of social construction in society and new media. This study indicates that Cak Ed Delivery as local online transportation in Lamongan Regency can compete and develop forward as a solution to overcome the problems of the people of Lamongan Regency in terms of transportation and shopping in an easy, cheap, fast, safe, and comfortable way.",
+      "url": "https://openalex.org/W7223715258",
+      "_adapter": "openalex",
+      "authors": [
+        "Nur Mahmudah El Madja"
+      ],
+      "venue": "MUHARRIK Jurnal Dakwah dan Sosial",
+      "publication_date": "2021",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "online delivery services",
+        "social construction of technology",
+        "new media",
+        "information and communication technologies",
+        "Lamongan Regency",
+        "e-commerce",
+        "community innovation",
+        "Digital Economy and Work Transformation",
+        "Media and Digital Communication",
+        "Information Systems Theories and Implementation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Innovation transfer in construction: re-interpreting factor-based research from the perspective of the social construction of technology (SCOT)",
+      "snippet": "Purpose The construction industry has shown an inherent inability to adopt advanced technological innovations. The construction innovation literature is highly fragmented and outlines an overwhelming number of factors that arguably influence the transfer of technological innovations in construction. Factor-based research in the construction innovation literature tends to set out technological innovations and their adoption as socially neutral events, overlooking the role of context in the adoption process. Hence, the authors’ understanding of how technological innovations are transferred and i",
+      "full_text": "Purpose The construction industry has shown an inherent inability to adopt advanced technological innovations. The construction innovation literature is highly fragmented and outlines an overwhelming number of factors that arguably influence the transfer of technological innovations in construction. Factor-based research in the construction innovation literature tends to set out technological innovations and their adoption as socially neutral events, overlooking the role of context in the adoption process. Hence, the authors’ understanding of how technological innovations are transferred and implemented in the construction industry remains limited by the constraints of reductionist approaches adopted by factor-based research. This paper aims to advance the authors’ understanding of the actual experiences of technological innovations transfer in construction. Instead of introducing another set of factors, the research, through empirical investigation, develops a comprehensive and holistic framework to re-interpret the existing factor-based literature taking into consideration the role of the construction context and the socially constructed nature of technological innovations. Design/methodology/approach This research uses a participatory exploratory multiple case study design strategy, which has much in common with action research. The factors that could influence the transfer of technological innovations were investigated in three selected case studies over an extended period of time. During the research, a prototype system application of construction integration was used as a basis to discuss the adoption of technological innovations. Findings The findings suggest moving from the commonly held beliefs in the rational school of technological innovation and the functionalist paradigm towards constructivist approaches to capture the role of context and the stoically constructed nature of technological innovations. It is suggested that construction companies need to develop management capabilities to manage the changing political environments of the adoption process. The research supports the emerging view of technological innovations in construction as a collaborative-based innovation, which is a function of relationships and context. Research limitations/implications The research is limited by the settings of the action research design and the use of an interpretive approach. Because the focus was on investigating the “why” question, little attention was given to the “how” question. Accordingly, the findings provide little insights into the way organizations can manage the changing political and social environment of the adoption process. The authors also acknowledge that in spite of their best efforts to build a theoretically grounded framework of factors, they may have overlooked some relevant studies. However, the objective of this research was not to conduct a systematic literature review or to come up with a framework that quantitatively captures all previous research studies; instead, the objective was to build a holistic framework that can be used as a base to analyze the role of construction context and the socially constructed nature of technological innovations in the adoption process. Practical implications The research offers several practical insights. First, it suggests that construction companies need to develop management capabilities to be able to lead the changing political environment of the adoption process successfully. Second, the research supports the emerging view of technological innovations in construction as a collaborative-based innovation that is a function of relationship. From a policy perspective, the research provides the basis to reconsider the effectiveness of federal and provincial policies that promote advanced technological Initiatives. The majority of these policies focus on the technical aspects in assessing the adoption of technological innovation, providing little incentives to compani",
+      "url": "https://openalex.org/W4293272017",
+      "_adapter": "openalex",
+      "authors": [
+        "Mohamad Hassan Wafai",
+        "Ghassan Fouad Aouad"
+      ],
+      "venue": "Construction Innovation",
+      "publication_date": "2022",
+      "doi": "10.1108/ci-08-2017-0070",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "construction industry",
+        "social construction of technology",
+        "collaborative innovation",
+        "management capability",
+        "constructivist approach",
+        "functionalist paradigm",
+        "construction companies",
+        "participatory action research",
+        "holistic framework",
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Construction Management and Sustainability"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "An Article on “Artifact of Bicycle & Bakelite” Theory- Social Construction of Technology (SCOT) with the theme of Technology and Society",
+      "snippet": "An Article on “Artifact of Bicycle & Bakelite” Theory- Social Construction of Technology (SCOT) with the theme of Technology and Society",
+      "full_text": null,
+      "url": "https://openalex.org/W2982771928",
+      "_adapter": "openalex",
+      "authors": [
+        "Sunkara Manisha",
+        "Ajay Kumar Samariya",
+        "Pranav M. Patel"
+      ],
+      "venue": "International Journal of Trend in Scientific Research and Development",
+      "publication_date": "2020",
+      "doi": null,
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "social construction of technology",
+        "technology and society",
+        "bicycles",
+        "Bakelite",
+        "Innovation, Technology, and Society",
+        "Information Systems Theories and Implementation",
+        "Historical Studies and Socio-cultural Analysis"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Membongkar Ulang Inovasi Digital: Telaah Kritis Aplikasi PeduliLindungi dalam Perspektif Social Construction of Technology (SCOT)",
+      "snippet": "Inovasi aplikasi digital berkembang pesat tatkala pandemi Covid-19 mulai terjadi pada tahun 2020. Beragam platform digital, salah satunya PeduliLindungi, dibentuk sebagai bentuk adaptasi terhadap pandemi serta langkah penanggulangan persebaran virus Covid-19. Studi ini berfokus kepada telaah kritis terhadap aplikasi PeduliLindungi sebagai salah satu inovasi yang tumbuh berkembang pada masa pandemi Covid-19. Dengan menggunakan framework bernama Social Construction of Technology (SCOT), studi ini menemukan bahwa platform aplikasi PeduliLindungi tumbuh berkembang seiring dengan pertemuan pengetah",
+      "full_text": "Inovasi aplikasi digital berkembang pesat tatkala pandemi Covid-19 mulai terjadi pada tahun 2020. Beragam platform digital, salah satunya PeduliLindungi, dibentuk sebagai bentuk adaptasi terhadap pandemi serta langkah penanggulangan persebaran virus Covid-19. Studi ini berfokus kepada telaah kritis terhadap aplikasi PeduliLindungi sebagai salah satu inovasi yang tumbuh berkembang pada masa pandemi Covid-19. Dengan menggunakan framework bernama Social Construction of Technology (SCOT), studi ini menemukan bahwa platform aplikasi PeduliLindungi tumbuh berkembang seiring dengan pertemuan pengetahuan serta interaksi sosial diantara manusia. Dengan kata lain, aplikasi PeduliLindungi bukan platform yang dibentuk sebagai respon krisis pandemi Covid-19. Justru sebaliknya, aktivitas manusia yang melahirkan aplikasi PeduliLindungi. Lebih jauh, studi ini menggunakan metode penelitian yang digunakan adalah historiografi dengan pendekatan konstruktivis. Adapun data dalam penelitian ini memanfaatkan beberapa berita, dokumen, jurnal yang berkaitan dengan platform aplikasi PeduliLindungi.",
+      "url": "https://doi.org/10.52000/jsi.v2i3.115",
+      "_adapter": "crossref",
+      "authors": [
+        "Rahmayani Rahmayani",
+        "Arga Pribadi Imawan"
+      ],
+      "venue": "Jurnal Studi Inovasi",
+      "publication_date": "2022",
+      "doi": "10.52000/jsi.v2i3.115",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Layanan Over-The-Top (OTT) Dalam  Perspektif Social Construction of Technology (SCOT)",
+      "snippet": "Over-The-Top (OTT) services have revolutionized how individuals access and consume media content, generating new dynamics in the relationship between technology, society, and culture. This study aims to conceptually examine the development of OTT through the lens of the Social Construction of Technology (SCOT) to understand how social construction shapes the direction, meaning, and use of OTT technologies. This approach focuses on social actors, relevant groups, and the diverse interpretations of OTT, from design and adoption processes to emerging regulatory and cultural controversies. Employi",
+      "full_text": "Over-The-Top (OTT) services have revolutionized how individuals access and consume media content, generating new dynamics in the relationship between technology, society, and culture. This study aims to conceptually examine the development of OTT through the lens of the Social Construction of Technology (SCOT) to understand how social construction shapes the direction, meaning, and use of OTT technologies. This approach focuses on social actors, relevant groups, and the diverse interpretations of OTT, from design and adoption processes to emerging regulatory and cultural controversies. Employing a literature review method, the study draws on 15 scholarly articles from various global contexts, including Indonesia, South Korea, and Europe. The findings reveal that the adoption and perception of OTT are not solely determined by technological capabilities, but also shaped by social values, market pressures, cultural identities, and social anxieties such as Fear of Missing Out (FoMO). This study recommends a participatory approach in the development of OTT technologies to ensure greater inclusivity and responsiveness to societal needs.",
+      "url": "https://doi.org/10.37329/ganaya.v8i3.4525",
+      "_adapter": "crossref",
+      "authors": [
+        "Alfrida Esther Madame Hutapea",
+        "Sari Riantika Damayanti",
+        "Zahwa Salsabilla"
+      ],
+      "venue": "Ganaya : Jurnal Ilmu Sosial dan Humaniora",
+      "publication_date": "2025",
+      "doi": "10.37329/ganaya.v8i3.4525",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Social construction of technology (SCoT) from generation X’s shopping experiences to omnichannel as new way of shopping",
+      "snippet": "&lt;p&gt;&lt;em&gt;Omnichannel is considered a new way of shopping that integrates online and offline methods to offer seamless shopping experiences. Omnichannel requires consumers adaptation to use the internet, mobile devices, and social media as tools for seamless shopping experiences. Based on 2021 YouGov’s report on omnichannel retail, 83% of Indonesians already used dual channels to shop, including generation X. How does generation X accept omnichannel and its technology as a new way of shopping? Using Social Construction of Technology (SCoT) theory, generation X is positioned as a relev",
+      "full_text": "&lt;p&gt;&lt;em&gt;Omnichannel is considered a new way of shopping that integrates online and offline methods to offer seamless shopping experiences. Omnichannel requires consumers adaptation to use the internet, mobile devices, and social media as tools for seamless shopping experiences. Based on 2021 YouGov’s report on omnichannel retail, 83% of Indonesians already used dual channels to shop, including generation X. How does generation X accept omnichannel and its technology as a new way of shopping? Using Social Construction of Technology (SCoT) theory, generation X is positioned as a relevant social group, and their interpretative flexibility on how they give meaning to omnichannel as a new way of shopping will be analyzed; followed by understanding their closure or common agreement towards webrooming, showrooming, buying online pick-up in store, and buying online return in-store as the attributes of omnichannel; then finally analyzing their stabilization in accepting omnichannel as a new way of shopping. Using the&lt;/em&gt;&lt;em&gt; &lt;/em&gt;&lt;em&gt;interpretative phenomenological analysis, this research was conducted by interviewing generation X to understand their acceptance of omnichannel. The results of this research show that generation X has no hesitation to omnichannel, but they saw it as additional services rather than integration of seamless shopping experiences.&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;&lt;em&gt;&lt;/em&gt;&lt;/strong&gt;&lt;em&gt;&lt;br /&gt;&lt;/em&gt;&lt;em&gt;&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;em&gt;&lt;br /&gt;&lt;/em&gt;&lt;/p&gt;",
+      "url": "https://doi.org/10.30813/bricolage.v8i2.3338",
+      "_adapter": "crossref",
+      "authors": [
+        "Irvan Permana",
+        "Karina Gan"
+      ],
+      "venue": "Bricolage : Jurnal Magister Ilmu Komunikasi",
+      "publication_date": "2022",
+      "doi": "10.30813/bricolage.v8i2.3338",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Strukturasi Giddens dan Social Construction of Technology (SCoT) Sebagai Pisau Analisis Alternatif Penelitian Sosial Atas Teknologi Media Baru",
+      "snippet": "Artikel ini menawarkan alternatif kerangka konseptual penelitian terhadap teknologi komunikasi semisal teknologi media baru. Kerangka konseptual yang ditawarkan menggunakan cara pandang paradigma konstruktivis dimana teknologi dipandang sebagai produk konstruksi sosial. Social Construction of Technology (SCoT) adalah konsep yang dikembangkan Pinch dan Bijker (1984). Seiring waktu SCoT mendapat perhatian dari akademisi-akademisi lain serta mengalami perkembangan dan modifikasi. Pada artikel ini penulis mencoba menyandingkan penggunaan SCoT dengan pendekatan agen-struktur dari teori strukturasi ",
+      "full_text": "Artikel ini menawarkan alternatif kerangka konseptual penelitian terhadap teknologi komunikasi semisal teknologi media baru. Kerangka konseptual yang ditawarkan menggunakan cara pandang paradigma konstruktivis dimana teknologi dipandang sebagai produk konstruksi sosial. Social Construction of Technology (SCoT) adalah konsep yang dikembangkan Pinch dan Bijker (1984). Seiring waktu SCoT mendapat perhatian dari akademisi-akademisi lain serta mengalami perkembangan dan modifikasi. Pada artikel ini penulis mencoba menyandingkan penggunaan SCoT dengan pendekatan agen-struktur dari teori strukturasi Giddens. Kerangka konsep tersebut telah dicobakan dalam penelitian penulis di tahun 2011. Teknologi yang diteliti adalah teknologi media sosial, sementara agen yang dimaksud adalah pengguna media sosial, kemudian budaya komunikasi ditempatkan sebagai struktur sosial yang berperan sebagai konteks yang lebih luas. Kerangka konseptual seperti dijelaskan di sini terutama bermanfaat untuk menguraikan hubungan teknologi dan masyarakat serta menjawab pertanyaan bagaimana proses saling membentuk terjadi antara teknologi dengan perilaku sosial dalam masyarakat. Key words: Teknologi, Media Baru, Strukturasi, Social Construction of Technology, Konstruktivis, Giddens",
+      "url": "https://doi.org/10.31937/ultimacomm.v6i2.417",
+      "_adapter": "crossref",
+      "authors": [
+        "Adi Wibowo Octavianto"
+      ],
+      "venue": "Ultimacomm: Jurnal Ilmu Komunikasi",
+      "publication_date": "2014",
+      "doi": "10.31937/ultimacomm.v6i2.417",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Understanding Construction Technology Transfer from a ‘SCOT’ Perspective",
+      "snippet": "Understanding Construction Technology Transfer from a ‘SCOT’ Perspective",
+      "full_text": null,
+      "url": "https://doi.org/10.1007/978-981-10-6190-5_133",
+      "_adapter": "crossref",
+      "authors": [
+        "K. Oti-Sarpong",
+        "R. Leiringer"
+      ],
+      "venue": "Proceedings of the 21st International Symposium on Advancement of Construction Management and Real Estate",
+      "publication_date": "2018",
+      "doi": "10.1007/978-981-10-6190-5_133",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Midterm Status Report of the ILC Technology Network Activities",
+      "snippet": "The ILC Technology Network (ITN) was established in 2022 by the ILC International Development Team, a subcommittee of the International Committee for Future Accelerators, to advance engineering studies toward the realisation of the International Linear Collider (ILC). While the ITN work packages focus on engineering activities for the ILC, their topics are also relevant to a broad range of accelerator applications in particle physics and beyond. These work packages are being carried out now by laboratories in Asia and Europe in close collaboration. This report summarises the current status of ",
+      "full_text": "The ILC Technology Network (ITN) was established in 2022 by the ILC International Development Team, a subcommittee of the International Committee for Future Accelerators, to advance engineering studies toward the realisation of the International Linear Collider (ILC). While the ITN work packages focus on engineering activities for the ILC, their topics are also relevant to a broad range of accelerator applications in particle physics and beyond. These work packages are being carried out now by laboratories in Asia and Europe in close collaboration. This report summarises the current status of the ITN activities.",
+      "url": "https://arxiv.org/abs/2603.01172v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "ILC Technology Network"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-03-01",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2603.01172v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Comparing Global Tourism Flows Measured by Official Census and Social Sensing",
+      "snippet": "A better understanding of the behavior of tourists is strategic for improving services in the competitive and important economic segment of global tourism. Critical studies in the literature often explore the issue using traditional data, such as questionnaires or interviews. Traditional approaches provide precious information; however, they impose challenges to obtaining large-scale data, making it hard to study worldwide patterns. Location-based social networks (LBSNs) can potentially mitigate such issues due to the relatively low cost of acquiring large amounts of behavioral data. Neverthel",
+      "full_text": "A better understanding of the behavior of tourists is strategic for improving services in the competitive and important economic segment of global tourism. Critical studies in the literature often explore the issue using traditional data, such as questionnaires or interviews. Traditional approaches provide precious information; however, they impose challenges to obtaining large-scale data, making it hard to study worldwide patterns. Location-based social networks (LBSNs) can potentially mitigate such issues due to the relatively low cost of acquiring large amounts of behavioral data. Nevertheless, before using such data for studying tourists' behavior, it is necessary to verify whether the information adequately reveals the behavior measured with traditional data -- considered the ground truth. Thus, the present work investigates in which countries the global tourism network measured with an LBSN agreeably reflects the behavior estimated by the World Tourism Organization using traditional methods. Although we could find exceptions, the results suggest that, for most countries, LBSN data can satisfactorily represent the behavior studied. We have an indication that, in countries with high correlations between results obtained from both datasets, LBSN data can be used in research regarding the mobility of the tourists in the studied context.",
+      "url": "https://arxiv.org/abs/2203.06015v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Lucas Skora",
+        "Helen Senefonte",
+        "Myriam Delgado",
+        "Ricardo Lüders",
+        "Thiago Silva"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2022-03-11",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2203.06015v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
   "routes": {
     "production": {
+      "production": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ]
+    },
+    "topic": {
       "production": [
         "openalex",
         "crossref",
@@ -592,5 +1129,26 @@
         }
       }
     }
+  },
+  "adapter_latency_ms": {
+    "topic": {
+      "openalex": 650.1,
+      "crossref": 2428.0,
+      "socarxiv": 374.6,
+      "arxiv": 512.0
+    }
+  },
+  "topic": {
+    "query": "social construction technology SCOT",
+    "keyword_query": "social construction technology SCOT",
+    "subject": [
+      "technology",
+      "SCOT"
+    ],
+    "facet": [
+      "social",
+      "construction"
+    ],
+    "captured_at": "2026-12-08T06:44:46Z"
   }
 }

@@ -32,6 +32,12 @@
       "socarxiv": "Loneliness across age groups and its trend in large surveys",
       "crossref": "Loneliness across age groups and its trend in large surveys",
       "arxiv": "Loneliness across age groups and its trend in large surveys"
+    },
+    "topic": {
+      "openalex": "young adults lonelier older media story large surveys trend time",
+      "crossref": "young adults lonelier older media story large surveys trend time",
+      "arxiv": "young adults lonelier older media story large surveys trend time",
+      "socarxiv": "young adults lonelier older media story large surveys trend time"
     }
   },
   "routes": {
@@ -68,6 +74,23 @@
         "crossref",
         "socarxiv"
       ]
+    },
+    "topic": {
+      "production": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "openalex",
+        "crossref",
+        "socarxiv"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -82,6 +105,12 @@
       "crossref": 4989.8,
       "arxiv": 1102.8,
       "socarxiv": 371.5
+    },
+    "topic": {
+      "openalex": 735.9,
+      "crossref": 3437.6,
+      "arxiv": 1098.5,
+      "socarxiv": 396.1
     }
   },
   "gold_route_discipline": "sociology",
@@ -795,6 +824,11 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2
         }
       ],
       "label": "relevant",
@@ -18354,7 +18388,784 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Social media use, online experiences, and loneliness among young adults: A cohort study",
+      "snippet": "This study investigated patterns of digital technology use and their associations with loneliness in a cohort of 1632 young adults (mean age 26) in the UK who had been followed prospectively since childhood by the Environmental Risk Longitudinal Twin Study. Data were collected via an online survey in 2019-2020. Although overall time spent online was associated with greater loneliness, this was not the case for social media usage specifically. Use of social media platforms (e.g., Facebook, Instagram, Twitter) showed no association with loneliness. Instead, greater loneliness was associated with",
+      "full_text": "This study investigated patterns of digital technology use and their associations with loneliness in a cohort of 1632 young adults (mean age 26) in the UK who had been followed prospectively since childhood by the Environmental Risk Longitudinal Twin Study. Data were collected via an online survey in 2019-2020. Although overall time spent online was associated with greater loneliness, this was not the case for social media usage specifically. Use of social media platforms (e.g., Facebook, Instagram, Twitter) showed no association with loneliness. Instead, greater loneliness was associated with the use of Reddit and dating apps, while the use of WhatsApp was associated with lower loneliness. However, individuals who reported more compulsive use of digital technology, or experiences of online victimization, were lonelier on average, suggesting that the types of experiences individuals encounter online may be more related to loneliness than using particular platforms per se. Associations were robust to controls for a prior history of depression or anxiety at age 18. Moreover, findings remained broadly consistent between those who participated before versus during COVID-19 lockdown measures. An exception was that certain types of media characterized by passive consumption were associated with loneliness prior to, but not during lockdown.",
+      "url": "https://openalex.org/W4410280615",
+      "_adapter": "openalex",
+      "authors": [
+        "Timothy Matthews",
+        "Louise Arseneault",
+        "Bridget T. Bryan",
+        "Helen Louise Fisher",
+        "Rebecca Gray",
+        "Joanne Henchy",
+        "Terrie E. Moffitt",
+        "Candice L. Odgers"
+      ],
+      "venue": "Annals of the New York Academy of Sciences",
+      "publication_date": "2025",
+      "doi": "10.1111/nyas.15370",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "social media use",
+        "young adults",
+        "digital technology use",
+        "cyber victimization",
+        "dating apps",
+        "Reddit",
+        "WhatsApp",
+        "COVID-19 lockdown",
+        "Environmental Risk Longitudinal Twin Study",
+        "social connectedness",
+        "Impact of Technology on Adolescents",
+        "Health disparities and outcomes",
+        "Media and Digital Communication"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The causes of loneliness: The perspective of young adults in London’s most deprived areas",
+      "snippet": "Young adults are currently the loneliest demographic in the UK and other Western countries, yet little is known about how they see the causes of their loneliness. Thus, the objective of this study is to explore the subjective causes of loneliness among young adults (18-24 years old), particularly those of lower socio-economic status (SES) who are in employment, renting and living in the most deprived areas, since they are the loneliest in the UK. Utilising a free association technique and thematic analysis, and embedded in a phenomenological framework, the subjective causes of loneliness in a ",
+      "full_text": "Young adults are currently the loneliest demographic in the UK and other Western countries, yet little is known about how they see the causes of their loneliness. Thus, the objective of this study is to explore the subjective causes of loneliness among young adults (18-24 years old), particularly those of lower socio-economic status (SES) who are in employment, renting and living in the most deprived areas, since they are the loneliest in the UK. Utilising a free association technique and thematic analysis, and embedded in a phenomenological framework, the subjective causes of loneliness in a matched sample of 48 young adults in the four most deprived boroughs of London are found to cluster around five themes: The Feeling of Being Disconnected, Contemporary Culture, Pressure, Social Comparison and Transitions Between Life Stages. Disconnection arises from feeling one does not matter, is not understood or is unable to express oneself. Challenges pertaining to social media and materialism in contemporary culture contribute to loneliness as does pressure associated with work, fitting in and social comparison. Social media play a major role in exacerbating these experiences. Finally, transitions between life stages such as breakups, loss of significant others and transitory stages to do with education and employment are felt to cause loneliness. The findings suggest potential avenues for loneliness reduction.",
+      "url": "https://openalex.org/W4226374033",
+      "_adapter": "openalex",
+      "authors": [
+        "Sam Fardghassemi",
+        "Hélène Joffé"
+      ],
+      "venue": "PLoS ONE",
+      "publication_date": "2022",
+      "doi": "10.1371/journal.pone.0264638",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "young adults",
+        "social deprivation",
+        "low socioeconomic status",
+        "social media",
+        "materialism",
+        "social comparison",
+        "social pressure",
+        "life transitions",
+        "social disconnection",
+        "London",
+        "Health disparities and outcomes",
+        "Youth Education and Societal Dynamics",
+        "Impact of Technology on Adolescents"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "The double-sided coin of loneliness and social media – young adults’ experiences and perceptions",
+      "snippet": "Introduction Youth is associated with various emotions and experiences that can negatively affect young adults’ health and well-being, loneliness being one of them. Experiences of loneliness can have a negative impact on young adults’ psychological well-being and quality of life. The aim of this study was to investigate young adults’ experiences and perceptions of loneliness and its association with social media. Methods Guided by a semi-structured interview guide, data material was collected in the form of essays with nine young adults aged 19-27. Qualitative content analysis was used to anal",
+      "full_text": "Introduction Youth is associated with various emotions and experiences that can negatively affect young adults’ health and well-being, loneliness being one of them. Experiences of loneliness can have a negative impact on young adults’ psychological well-being and quality of life. The aim of this study was to investigate young adults’ experiences and perceptions of loneliness and its association with social media. Methods Guided by a semi-structured interview guide, data material was collected in the form of essays with nine young adults aged 19-27. Qualitative content analysis was used to analyze the data. Results Three main categories and eight subthemes emerged. The main categories were: Negative experiences of involuntary loneliness, Positive experiences of voluntary loneliness, and Social media is a double-sided coin vis-à-vis loneliness. Discussion Impacted by various complex individual aspects, loneliness for young adults can be both positive and negative, and social media’s association with loneliness can be considered double-sided.",
+      "url": "https://openalex.org/W4391300373",
+      "_adapter": "openalex",
+      "authors": [
+        "Emelie Käcko",
+        "Jessica Anne Viveka Hemberg",
+        "Pia Nyman-Kurkiala"
+      ],
+      "venue": "International Journal of Adolescence and Youth",
+      "publication_date": "2024",
+      "doi": "10.1080/02673843.2024.2306889",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "social media",
+        "young adults",
+        "involuntary loneliness",
+        "psychological well-being",
+        "quality of life",
+        "youth mental health",
+        "social media use",
+        "Impact of Technology on Adolescents",
+        "Health disparities and outcomes",
+        "COVID-19 and Mental Health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Adolescents’ and young adults’ experiences of loneliness and their thoughts about its alleviation",
+      "snippet": "Society has undergone rapid changes over the last decade affecting adolescents and their mental health as well as experiences of loneliness. The aim of this study is to examine loneliness from adolescents’ and young adults’ perspectives. Data was collected through semi-structured interviews with eleven (n = 11) Finnish adolescents and young adults aged 17–28 and analysed using qualitative content analysis. Two main themes and six subthemes were found. The main themes were: risk factors for loneliness and different ways of alleviating loneliness. Risk factors for involuntary loneliness were: so",
+      "full_text": "Society has undergone rapid changes over the last decade affecting adolescents and their mental health as well as experiences of loneliness. The aim of this study is to examine loneliness from adolescents’ and young adults’ perspectives. Data was collected through semi-structured interviews with eleven (n = 11) Finnish adolescents and young adults aged 17–28 and analysed using qualitative content analysis. Two main themes and six subthemes were found. The main themes were: risk factors for loneliness and different ways of alleviating loneliness. Risk factors for involuntary loneliness were: social transitions, isolation, not having anyone to contact, group differences, social expectations, viewing other companionships, ill-being, negative emotions, former destructive experiences or a negative self-image. Preventive measures, effective coping strategies together with tertiary measures are depicted and discussed. Risk factors should be identified in order to be able to effectively and adequately address involuntary loneliness amongst adolescents and young adults.",
+      "url": "https://openalex.org/W3148758904",
+      "_adapter": "openalex",
+      "authors": [
+        "Amanda Jasmin Emilia Sundqvist",
+        "Jessica Anne Viveka Hemberg"
+      ],
+      "venue": "International Journal of Adolescence and Youth",
+      "publication_date": "2021",
+      "doi": "10.1080/02673843.2021.1908903",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "adolescents",
+        "young adults",
+        "involuntary loneliness",
+        "risk factors",
+        "coping strategies",
+        "social transition",
+        "social isolation",
+        "social expectations",
+        "self-image",
+        "mental health",
+        "loneliness prevention",
+        "Health disparities and outcomes",
+        "Child and Adolescent Psychosocial and Emotional Development",
+        "Psychology and Mental Health"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Loneliness Among Youth and Young Adults",
+      "snippet": "Loneliness Among Youth and Young Adults",
+      "full_text": null,
+      "url": "https://openalex.org/W7165614032",
+      "_adapter": "openalex",
+      "authors": [
+        "Viviana Horigian",
+        "Jessica Hemberg",
+        "Renae Schmidt"
+      ],
+      "venue": "Frontiers research topics",
+      "publication_date": "2026",
+      "doi": "10.3389/978-2-8325-8202-2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "youth",
+        "young adults",
+        "social isolation",
+        "adolescent mental health",
+        "Health disparities and outcomes",
+        "Child and Adolescent Psychosocial and Emotional Development",
+        "Impact of Technology on Adolescents"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Is it love or loneliness? Exploring the impact of everyday digital technology use on the wellbeing of older adults",
+      "snippet": "Loneliness is a prevalent phenomenon within the older adult population. Previous literature suggests that technology use, specifically internet use, can alleviate loneliness and improve wellbeing. This research study follows 32 people over the age of 65 using a digital technology for six months. A mixed-method approach was used to collect quantitative and qualitative data throughout the time period. The repeated questionnaire measured changes in frequency of use, emotional attachment towards a device, a sense of belonging and perceptions of self-worth, whilst an event-based diary was used to n",
+      "full_text": "Loneliness is a prevalent phenomenon within the older adult population. Previous literature suggests that technology use, specifically internet use, can alleviate loneliness and improve wellbeing. This research study follows 32 people over the age of 65 using a digital technology for six months. A mixed-method approach was used to collect quantitative and qualitative data throughout the time period. The repeated questionnaire measured changes in frequency of use, emotional attachment towards a device, a sense of belonging and perceptions of self-worth, whilst an event-based diary was used to note usages and influences of technology on lifestyle. Results revealed positive relationships between frequency of use and emotional attachment and frequency of use and perceptions of self-worth. There was no significant relationship between frequency of use and a sense of belonging for the aggregate data. There was, however, a negative relationship between emotional attachment towards a device and a sense of belonging, suggesting a fine balance between technology use to improve self-esteem through connections with social networks and an over-dependence on technology that can actually reduce feelings of belonging.",
+      "url": "https://openalex.org/W2794452403",
+      "_adapter": "openalex",
+      "authors": [
+        "Carolyn Wilson‐Nash"
+      ],
+      "venue": "Ageing and Society",
+      "publication_date": "2017",
+      "doi": "10.1017/s0144686x16001537",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "older adults",
+        "digital technology use",
+        "internet use",
+        "well-being",
+        "sense of belonging",
+        "self-worth",
+        "social networks",
+        "aging",
+        "Technology Use by Older Adults",
+        "Aging and Gerontology Research",
+        "Aging, Elder Care, and Social Issues"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "‘It's a lonely old world’: Developing a multidimensional understanding of loneliness in farming",
+      "snippet": "This article develops a multidimensional understanding of loneliness in farming communities, based on qualitative research with the UK farming community. It presents a conceptual model of loneliness in farming and uses evidence from workshops and interviews with farmers, farm family members and farm support practitioners to explore the various ways in which loneliness is manifested and experienced within the specific context of farming environments, cultures and identities. A range of farming‐specific factors commonly contribute to experiences of loneliness within this community, and we argue ",
+      "full_text": "This article develops a multidimensional understanding of loneliness in farming communities, based on qualitative research with the UK farming community. It presents a conceptual model of loneliness in farming and uses evidence from workshops and interviews with farmers, farm family members and farm support practitioners to explore the various ways in which loneliness is manifested and experienced within the specific context of farming environments, cultures and identities. A range of farming‐specific factors commonly contribute to experiences of loneliness within this community, and we argue that these can be conceptualised as relating to three varying, but interlinking, dimensions of loneliness: social, emotional and cultural. We also discuss the role that certain elements of farming culture and identity play in shaping the ways in which loneliness is experienced and managed. Finally, we consider some of the implications of our findings and suggest priorities for action from a range of stakeholders including the government, the public, farm support organisations and the farming community themselves. Understanding the complexities and nuances of loneliness within farming is important in order to mitigate the issue and help address wider mental health problems within this population.",
+      "url": "https://openalex.org/W4295008765",
+      "_adapter": "openalex",
+      "authors": [
+        "Rebecca Wheeler",
+        "Matt Lobley",
+        "Jude McCann",
+        "Alex Phillimore"
+      ],
+      "venue": "Sociologia Ruralis",
+      "publication_date": "2022",
+      "doi": "10.1111/soru.12399",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "loneliness",
+        "agricultural communities",
+        "farmers",
+        "farm households",
+        "agricultural culture",
+        "social loneliness",
+        "emotional loneliness",
+        "mental health",
+        "Agriculture and Farm Safety",
+        "Rural development and sustainability",
+        "Health disparities and outcomes"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The role of ChatGPT in mitigating loneliness among older adults: An exploratory study",
+      "snippet": "Purpose: This exploratory study aims to investigate the potential of ChatGPT in mitigating loneliness among older adults. Design/methodology/approach: 20 participants aged 60 and above engaged in three conversational sessions with ChatGPT over two weeks. Data collection involved pre- and post-intervention assessments using the UCLA Loneliness Scale, analysis of conversation transcripts, and semi-structured interviews. Findings: Our findings indicate that ChatGPT shows promise in alleviating loneliness among older adults. Participants found the tool easy to use, engaging, and emotionally suppor",
+      "full_text": "Purpose: This exploratory study aims to investigate the potential of ChatGPT in mitigating loneliness among older adults. Design/methodology/approach: 20 participants aged 60 and above engaged in three conversational sessions with ChatGPT over two weeks. Data collection involved pre- and post-intervention assessments using the UCLA Loneliness Scale, analysis of conversation transcripts, and semi-structured interviews. Findings: Our findings indicate that ChatGPT shows promise in alleviating loneliness among older adults. Participants found the tool easy to use, engaging, and emotionally supportive. They established an emotional connection with ChatGPT, suggesting its potential to provide comfort and companionship to those experiencing loneliness. Conclusion: ChatGPT demonstrates potential as a tool to address loneliness in older adults, offering emotional support and engagement. However, it should be viewed as a complement rather than a replacement for human interaction. Future research should explore its long-term efficacy and its integration with other interventions.",
+      "url": "https://openalex.org/W4400466627",
+      "_adapter": "openalex",
+      "authors": [
+        "Karima Matar Almazroui",
+        "Mohammed Alzyoudi"
+      ],
+      "venue": "Online Journal of Communication and Media Technologies",
+      "publication_date": "2024",
+      "doi": "10.30935/ojcmt/14777",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "ChatGPT",
+        "loneliness",
+        "older adults",
+        "chatbots",
+        "emotional support",
+        "human-technology interaction",
+        "companionship",
+        "loneliness interventions",
+        "Technology Use by Older Adults",
+        "Social Robot Interaction and HRI",
+        "AI in Service Interactions"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Are U.S. older adults getting lonelier? Age, period, and cohort differences.",
+      "snippet": "<p>In this study, we examine whether perceived loneliness is greater among the Baby Boomers—individuals born 1948–1965—relative to those born 1920–1947, and whether older adults have become lonelier over the past decade (2005–2016). We use data from the National Social Life, Health and Aging Project (NSHAP) and from the Health and Retirement Study (HRS) collected during 2005–16 to estimate differences in loneliness associated with age, birth year and survey timepoint. Overall, loneliness decreases with age through the early 70s, after which it increases. We find no evidence that loneliness is ",
+      "full_text": "<p>In this study, we examine whether perceived loneliness is greater among the Baby Boomers—individuals born 1948–1965—relative to those born 1920–1947, and whether older adults have become lonelier over the past decade (2005–2016). We use data from the National Social Life, Health and Aging Project (NSHAP) and from the Health and Retirement Study (HRS) collected during 2005–16 to estimate differences in loneliness associated with age, birth year and survey timepoint. Overall, loneliness decreases with age through the early 70s, after which it increases. We find no evidence that loneliness is substantially higher among the Baby Boomers or that it has increased over the past decade.</p>",
+      "url": "https://doi.org/10.31234/osf.io/vx9nh",
+      "_adapter": "crossref",
+      "authors": [
+        "Louise Hawkley",
+        "Kristen Wroblewski",
+        "Till Kaiser",
+        "Maike Luhmann",
+        "L. Philip Schumm"
+      ],
+      "venue": null,
+      "publication_date": "2019",
+      "doi": "10.31234/osf.io/vx9nh",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": null,
+      "document_type": "preprint",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Supplemental Material for Are U.S. Older Adults Getting Lonelier? Age, Period, and Cohort Differences",
+      "snippet": "Supplemental Material for Are U.S. Older Adults Getting Lonelier? Age, Period, and Cohort Differences",
+      "full_text": null,
+      "url": "https://doi.org/10.1037/pag0000365.supp",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Psychology and Aging",
+      "publication_date": "2019",
+      "doi": "10.1037/pag0000365.supp",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Measurement Invariance of Media Literacy Between Young Adults and Older Adults in South Korea (Poster 9)",
+      "snippet": "Measurement Invariance of Media Literacy Between Young Adults and Older Adults in South Korea (Poster 9)",
+      "full_text": null,
+      "url": "https://doi.org/10.3102/ip.26.2286546",
+      "_adapter": "crossref",
+      "authors": [
+        "Eunho Jo"
+      ],
+      "venue": "AERA 2026",
+      "publication_date": "2026",
+      "doi": "10.3102/ip.26.2286546",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "snippet": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/odi.70300/v2/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/odi.70300/v2/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "snippet": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/odi.70300/v1/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/odi.70300/v1/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "snippet": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/odi.70300/v2/review2",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/odi.70300/v2/review2",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "snippet": "Review for \"Burden of Oral Diseases in Adults Aged 70 Years and Older: Time-Trend Analysis of Global Burden of Disease Study 2021\"",
+      "full_text": null,
+      "url": "https://doi.org/10.1111/odi.70300/v1/review1",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2026",
+      "doi": "10.1111/odi.70300/v1/review1",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Navigating Privacy and Trust: AI Assistants as Social Support for Older Adults",
+      "snippet": "AI assistants are increasingly integrated into older adults' daily lives, offering new opportunities for social support and accessibility while raising important questions about privacy, autonomy, and trust. As these systems become embedded in caregiving and social networks, older adults must navigate trade-offs between usability, data privacy, and personal agency across different interaction contexts. Although prior work has explored AI assistants' potential benefits, further research is needed to understand how perceived usefulness and risk shape adoption and engagement. This paper examines ",
+      "full_text": "AI assistants are increasingly integrated into older adults' daily lives, offering new opportunities for social support and accessibility while raising important questions about privacy, autonomy, and trust. As these systems become embedded in caregiving and social networks, older adults must navigate trade-offs between usability, data privacy, and personal agency across different interaction contexts. Although prior work has explored AI assistants' potential benefits, further research is needed to understand how perceived usefulness and risk shape adoption and engagement. This paper examines these dynamics and advocates for participatory design approaches that position older adults as active decision makers in shaping AI assistant functionality. By advancing a framework for privacy-aware, user-centered AI design, this work contributes to ongoing discussions on developing ethical and transparent AI systems that enhance well-being without compromising user control.",
+      "url": "https://arxiv.org/abs/2505.02975v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Karina LaRubbio",
+        "Malcolm Grba",
+        "Diana Freed"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2025-05-05",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2505.02975v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Predictors of Loneliness in Older Adults Using Multimodal Analysis of Speech and Language",
+      "snippet": "Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process feeling lonely and how their language differs at different levels of feeling loneliness. Our multimodal framework combined linguistic features (psycholinguistic dictionaries, n-grams, and topic model",
+      "full_text": "Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process feeling lonely and how their language differs at different levels of feeling loneliness. Our multimodal framework combined linguistic features (psycholinguistic dictionaries, n-grams, and topic models) with acoustic features (pitch, tone, loudness) to examine associations with self-reported loneliness scores. Both predefined and data-driven methods captured patterns in verbal content and vocal delivery. Higher loneliness was associated with negations(r = 0.11), negative tone(r = 0.12), and conflict-related language. Lower loneliness was linked to social references(r = -0.18), motivational drives(r = -0.11), and emotional richness in speech(r = -0.12). We also found that the multimodal model (r = 0.298) outperforms the text-only and audio-only models. Findings suggest that loneliness manifests through both linguistic and acoustic cues, supporting the potential of speech-based analysis in psychological assessments and as an early indicator of emotional loneliness when used alongside existing assessments, rather than as standalone diagnostic tools.",
+      "url": "https://arxiv.org/abs/2609.02606v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Vinmay Khandode",
+        "Sai Karthik Kosuri",
+        "Neil K. R. Sehgal",
+        "Adam Greene",
+        "Elif Alpoge",
+        "Elana Duffy",
+        "Matthew Lee Smith",
+        "Thomas K. M. Cudjoe",
+        "Sharath Chandra Guntuku"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-02",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.02606v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Requirements Engineering for Older Adult Digital Health Software: A Systematic Literature Review",
+      "snippet": "Growth of the older adult population has led to an increasing interest in technology-supported aged care. However, the area has some challenges such as a lack of caregivers and limitations in understanding the emotional, social, physical, and mental well-being needs of seniors. Furthermore, there is a gap in the understanding between developers and ageing people of their requirements. Digital health can be important in supporting older adults wellbeing, emotional requirements, and social needs. Requirements Engineering (RE) is a major software engineering field, which can help to identify, eli",
+      "full_text": "Growth of the older adult population has led to an increasing interest in technology-supported aged care. However, the area has some challenges such as a lack of caregivers and limitations in understanding the emotional, social, physical, and mental well-being needs of seniors. Furthermore, there is a gap in the understanding between developers and ageing people of their requirements. Digital health can be important in supporting older adults wellbeing, emotional requirements, and social needs. Requirements Engineering (RE) is a major software engineering field, which can help to identify, elicit and prioritize the requirements of stakeholders and ensure that the systems meet standards for performance, reliability, and usability. We carried out a systematic review of the literature on RE for older adult digital health software. This was necessary to show the representatives of the current stage of understanding the needs of older adults in aged care digital health. Using established guidelines outlined by the Kitchenham method, the PRISMA and the PICO guideline, we developed a protocol, followed by the systematic exploration of eight databases. This resulted in 69 primary studies of high relevance, which were subsequently subjected to data extraction, synthesis, and reporting. We highlight key RE processes in digital health software for ageing people. It explored the utilization of technology for older user well-being and care, and the evaluations of such solutions. The review also identified key limitations found in existing primary studies that inspire future research opportunities. The results indicate that requirement gathering and understanding have a significant variation between different studies. The differences are in the quality, depth, and techniques adopted for requirement gathering and these differences are largely due to uneven adoption of RE methods.",
+      "url": "https://arxiv.org/abs/2411.03656v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Yuqing Xiao",
+        "John Grundy",
+        "Anuradha Madugalla"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-11-06",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2411.03656v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "The Role of AI in Peer Support for Young People: A Study of Preferences for Human- and AI-Generated Responses",
+      "snippet": "Generative Artificial Intelligence (AI) is integrated into everyday technology, including news, education, and social media. AI has further pervaded private conversations as conversational partners, auto-completion, and response suggestions. As social media becomes young people's main method of peer support exchange, we need to understand when and how AI can facilitate and assist in such exchanges in a beneficial, safe, and socially appropriate way. We asked 622 young people to complete an online survey and evaluate blinded human- and AI-generated responses to help-seeking messages. We found t",
+      "full_text": "Generative Artificial Intelligence (AI) is integrated into everyday technology, including news, education, and social media. AI has further pervaded private conversations as conversational partners, auto-completion, and response suggestions. As social media becomes young people's main method of peer support exchange, we need to understand when and how AI can facilitate and assist in such exchanges in a beneficial, safe, and socially appropriate way. We asked 622 young people to complete an online survey and evaluate blinded human- and AI-generated responses to help-seeking messages. We found that participants preferred the AI-generated response to situations about relationships, self-expression, and physical health. However, when addressing a sensitive topic, like suicidal thoughts, young people preferred the human response. We also discuss the role of training in online peer support exchange and its implications for supporting young people's well-being. Disclaimer: This paper includes sensitive topics, including suicide ideation. Reader discretion is advised.",
+      "url": "https://arxiv.org/abs/2405.02711v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Jordyn Young",
+        "Laala M Jawara",
+        "Diep N Nguyen",
+        "Brian Daly",
+        "Jina Huh-Yoo",
+        "Afsaneh Razi"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2024-05-04",
+      "doi": "10.1145/3613904.3642574",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2405.02711v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Social Media Identity Deception Detection: A Survey",
+      "snippet": "Social media have been growing rapidly and become essential elements of many people's lives. Meanwhile, social media have also come to be a popular source for identity deception. Many social media identity deception cases have arisen over the past few years. Recent studies have been conducted to prevent and detect identity deception. This survey analyses various identity deception attacks, which can be categorized into fake profile, identity theft and identity cloning. This survey provides a detailed review of social media identity deception detection techniques. It also identifies primary res",
+      "full_text": "Social media have been growing rapidly and become essential elements of many people's lives. Meanwhile, social media have also come to be a popular source for identity deception. Many social media identity deception cases have arisen over the past few years. Recent studies have been conducted to prevent and detect identity deception. This survey analyses various identity deception attacks, which can be categorized into fake profile, identity theft and identity cloning. This survey provides a detailed review of social media identity deception detection techniques. It also identifies primary research challenges and issues in the existing detection techniques. This article is expected to benefit both researchers and social media providers.",
+      "url": "https://arxiv.org/abs/2103.04673v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Ahmed Alharbi",
+        "Hai Dong",
+        "Xun Yi",
+        "Zahir Tari",
+        "Ibrahim Khalil"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2021-03-08",
+      "doi": "10.1145/3446372",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2103.04673v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "When a Story Feels Like Mine: How Personalized Narratives and Humor Shape Older Adults' Empathy toward LLM-Generated Peer Health Stories",
+      "snippet": "Peer stories have been shown to boost self-efficacy in older adults' health behavior change. Despite their effectiveness, peer stories are difficult to deploy in health promotion at scale given the difficulty of matching the diverse health concerns and coping styles of heterogeneous older populations. Large language models (LLMs) have been shown to generate authentic narratives, yet how personalization and narrative affective style, such as humor, jointly shape older adults' responses remains unknown. We developed a theory-driven system that generates first-person peer health narratives varyin",
+      "full_text": "Peer stories have been shown to boost self-efficacy in older adults' health behavior change. Despite their effectiveness, peer stories are difficult to deploy in health promotion at scale given the difficulty of matching the diverse health concerns and coping styles of heterogeneous older populations. Large language models (LLMs) have been shown to generate authentic narratives, yet how personalization and narrative affective style, such as humor, jointly shape older adults' responses remains unknown. We developed a theory-driven system that generates first-person peer health narratives varying in personalization and humor through a three-stage LLM pipeline grounded in self-efficacy mechanisms. Thirty-one older adults were invited to participate in a within-subjects lab study. Results showed that personalization increased perceived relatability and relevance of peer stories, especially for older adults with lower humor preference. These findings position individual differences in affective styles as a second dimension in designing personalization for LLM-assisted health communication.",
+      "url": "https://arxiv.org/abs/2609.16374v2",
+      "_adapter": "arxiv",
+      "authors": [
+        "Kexin Quan",
+        "Precious Olalere",
+        "Smit Desai",
+        "Jessie Chin"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-09-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2609.16374v2",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Detection and Resolution of Rumours in Social Media: A Survey",
+      "snippet": "Despite the increasing use of social media platforms for information and news gathering, its unmoderated nature often leads to the emergence and spread of rumours, i.e. pieces of information that are unverified at the time of posting. At the same time, the openness of social media platforms provides opportunities to study how users share and discuss rumours, and to explore how natural language processing and data mining techniques may be used to find ways of determining their veracity. In this survey we introduce and discuss two types of rumours that circulate on social media; long-standing ru",
+      "full_text": "Despite the increasing use of social media platforms for information and news gathering, its unmoderated nature often leads to the emergence and spread of rumours, i.e. pieces of information that are unverified at the time of posting. At the same time, the openness of social media platforms provides opportunities to study how users share and discuss rumours, and to explore how natural language processing and data mining techniques may be used to find ways of determining their veracity. In this survey we introduce and discuss two types of rumours that circulate on social media; long-standing rumours that circulate for long periods of time, and newly-emerging rumours spawned during fast-paced events such as breaking news, where reports are released piecemeal and often with an unverified status in their early stages. We provide an overview of research into social media rumours with the ultimate goal of developing a rumour classification system that consists of four components: rumour detection, rumour tracking, rumour stance classification and rumour veracity classification. We delve into the approaches presented in the scientific literature for the development of each of these four components. We summarise the efforts and achievements so far towards the development of rumour classification systems and conclude with suggestions for avenues for future research in social media mining for detection and resolution of rumours.",
+      "url": "https://arxiv.org/abs/1704.00656v3",
+      "_adapter": "arxiv",
+      "authors": [
+        "Arkaitz Zubiaga",
+        "Ahmet Aker",
+        "Kalina Bontcheva",
+        "Maria Liakata",
+        "Rob Procter"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2017-04-03",
+      "doi": "10.1145/3161603",
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "1704.00656v3",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Older Adults' Experiences with Misinformation on Social Media",
+      "snippet": "Older adults habitually encounter misinformation on social media, but there is little knowledge about their experiences with it. In this study, we combined a qualitative survey (n=119) with in-depth interviews (n=21) to investigate how older adults in America conceptualize, discern, and contextualize social media misinformation. As misinformation on social media in the past was driven towards influencing voting outcomes, we were particularly interested to approach our study from a voting intention perspective. We found that 62% of the participants intending to vote Democrat saw a manipulative ",
+      "full_text": "Older adults habitually encounter misinformation on social media, but there is little knowledge about their experiences with it. In this study, we combined a qualitative survey (n=119) with in-depth interviews (n=21) to investigate how older adults in America conceptualize, discern, and contextualize social media misinformation. As misinformation on social media in the past was driven towards influencing voting outcomes, we were particularly interested to approach our study from a voting intention perspective. We found that 62% of the participants intending to vote Democrat saw a manipulative political purpose behind the spread of misinformation while only 5% of those intending to vote Republican believed misinformation has a political dissent purpose. Regardless of the voting intentions, most participants relied on source heuristics combined with fact-checking to discern truth from misinformation on social media. The biggest concern about the misinformation, among all the participants, was that it increasingly leads to biased reasoning influenced by personal values and feelings instead of reasoning based on objective evidence. The participants intending to vote Democrat were in 74% of the cases concerned that misinformation will cause escalation of extremism in the future, while those intending to vote Republican, were undecided, or planned to abstain were concerned that misinformation will further erode the trust in democratic institutions, specifically in the context of public health and free and fair elections. During our interviews, we found that 63% of the participants who intended to vote Republican, were fully aware and acknowledged that Republican or conservative voices often time speak misinformation, even though they are closely aligned to their political ideology.",
+      "url": "https://arxiv.org/abs/2312.09354v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Filipo Sharevski",
+        "Jennifer Vander Loop"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2023-12-14",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2312.09354v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:20:24+0100"
+  "routes_added_at": "2026-12-07T15:20:24+0100",
+  "topic": {
+    "query": "young adults lonelier older media story large surveys trend time",
+    "keyword_query": "young adults lonelier older media story large surveys trend time",
+    "subject": [
+      "young",
+      "adults",
+      "lonelier",
+      "large",
+      "surveys",
+      "trend"
+    ],
+    "facet": [
+      "older",
+      "media",
+      "story",
+      "time"
+    ],
+    "captured_at": "2026-12-08T06:42:25Z"
+  }
 }

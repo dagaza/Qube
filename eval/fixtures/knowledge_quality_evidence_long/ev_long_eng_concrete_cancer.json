@@ -42,6 +42,17 @@
       "ietf_rfc": "Causes and durable repairs of concrete deterioration in bridges and dams",
       "crossref": "Causes and durable repairs of concrete deterioration in bridges and dams",
       "arxiv": "Causes and durable repairs of concrete deterioration in bridges and dams"
+    },
+    "topic": {
+      "pubmed": "causes concrete cancer old bridges repair stop returning",
+      "cdc": "causes concrete cancer old bridges repair stop returning",
+      "clinicaltrials_gov": "causes concrete cancer old bridges repair stop returning",
+      "openfda": "causes concrete cancer old bridges repair stop returning",
+      "openalex": "causes concrete cancer old bridges repair stop returning",
+      "europe_pmc": "causes concrete cancer old bridges repair stop returning",
+      "crossref": "causes concrete cancer old bridges repair stop returning",
+      "arxiv": "causes concrete cancer old bridges repair stop returning",
+      "ietf_rfc": "causes concrete cancer old bridges repair stop returning"
     }
   },
   "routes": {
@@ -86,6 +97,29 @@
         "arxiv",
         "openalex"
       ]
+    },
+    "topic": {
+      "production": [
+        "pubmed",
+        "nice",
+        "cdc",
+        "clinicaltrials_gov",
+        "openfda",
+        "openalex",
+        "europe_pmc"
+      ],
+      "no_discipline_routing": [
+        "openalex",
+        "crossref",
+        "arxiv"
+      ],
+      "gold_discipline": [
+        "ieee_xplore",
+        "ietf_rfc",
+        "epo_espacenet",
+        "arxiv",
+        "openalex"
+      ]
     }
   },
   "adapter_latency_ms": {
@@ -105,6 +139,17 @@
       "crossref": 15909.5,
       "arxiv": 711.2,
       "ietf_rfc": 424.0
+    },
+    "topic": {
+      "pubmed": 320.5,
+      "cdc": 1683.1,
+      "clinicaltrials_gov": 260.2,
+      "openfda": 1052.0,
+      "openalex": 973.5,
+      "europe_pmc": 16448.8,
+      "crossref": 5492.3,
+      "arxiv": 746.5,
+      "ietf_rfc": 686.1
     }
   },
   "adapters_skipped_no_key": {
@@ -114,6 +159,11 @@
       "epo_espacenet"
     ],
     "standalone": [
+      "ieee_xplore",
+      "epo_espacenet"
+    ],
+    "topic": [
+      "nice",
       "ieee_xplore",
       "epo_espacenet"
     ]
@@ -199,6 +249,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -237,6 +292,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 3
         }
       ],
       "label": "irrelevant",
@@ -274,6 +334,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 3
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 6
         }
       ],
       "label": "irrelevant",
@@ -385,6 +450,11 @@
           "query": "production",
           "adapter": "openalex",
           "rank": 5
+        },
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -855,6 +925,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 1
         }
       ],
       "label": "irrelevant",
@@ -880,6 +955,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 1
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 0
         }
       ],
       "label": "irrelevant",
@@ -905,6 +985,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 7
         }
       ],
       "label": "irrelevant",
@@ -955,6 +1040,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 4
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 2
         }
       ],
       "label": "irrelevant",
@@ -1005,6 +1095,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 6
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 5
         }
       ],
       "label": "irrelevant",
@@ -1030,6 +1125,11 @@
           "query": "production",
           "adapter": "europe_pmc",
           "rank": 7
+        },
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 4
         }
       ],
       "label": "irrelevant",
@@ -1054,6 +1154,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 0,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -1185,6 +1291,12 @@
           "adapter": "crossref",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "partial",
@@ -1211,6 +1323,12 @@
           "query": "production",
           "adapter": "crossref",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 1,
           "route_added": true
         }
       ],
@@ -1301,6 +1419,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 0
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 0,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1335,6 +1459,12 @@
           "adapter": "arxiv",
           "rank": 2,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 1,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1368,6 +1498,12 @@
           "adapter": "arxiv",
           "rank": 3,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 2,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1395,6 +1531,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 4,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 5,
           "route_added": true
         }
       ],
@@ -1438,6 +1580,12 @@
           "adapter": "arxiv",
           "rank": 5,
           "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 3,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1466,6 +1614,12 @@
           "query": "production",
           "adapter": "arxiv",
           "rank": 6,
+          "route_added": true
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 4,
           "route_added": true
         }
       ],
@@ -1752,6 +1906,12 @@
           "query": "standalone",
           "adapter": "arxiv",
           "rank": 2
+        },
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 6,
+          "route_added": true
         }
       ],
       "label": "irrelevant",
@@ -1873,7 +2033,499 @@
       ],
       "label": "irrelevant",
       "label_source": "model"
+    },
+    {
+      "title": "Energy Resources - Damage Prevention (PUBLIC)",
+      "snippet": "This version redacts all sensitive information including the person making the report, street number, longitude, latitude, geolocation, and name of excavator. This dataset contains information necessary to compute the number of reportable incidents occurring per month on Mesa’s natural gas system and determine the cause of any damages that may occur.",
+      "full_text": "This version redacts all sensitive information including the person making the report, street number, longitude, latitude, geolocation, and name of excavator. This dataset contains information necessary to compute the number of reportable incidents occurring per month on Mesa’s natural gas system and determine the cause of any damages that may occur.",
+      "url": "https://data.cdc.gov/d/xrvf-6qa2",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-12-02",
+      "document_type": "government_publication",
+      "dataset_id": "xrvf-6qa2",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Crash Incident Details CY 1997 - Current Annual County Transportation",
+      "snippet": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under i",
+      "full_text": "Crash data reported to the Pennsylvania Department of Transportation.  Includes data involving drivers, passengers, and motor vehicles for researching highway safety.  This data can be used to investigate traffic crashes, fatalities and injuries statewide and in specific counties or municipalities. \nAn incident that occurs on a highway or traffic way that is open to the public by right or custom and involved\nat least one motor vehicle in transport. An incident is reportable if it involves:\nInjury to or death of any person, or\nDamage to any vehicle to the extent that it cannot be driven under its own power in its\ncustomary manner without further damage or hazard to the vehicle, other traffic elements, or\nthe roadway, and therefore requires towing.\nCrash data does not include non-reportable crashes or near misses\nCrash data may not contain complete information, some elements may be unknown\n\nData fields that may help with CODE4PA 2018 event Leveraging Data to help Fight the Opioid Epidemic \nDRUG_RELATED \tAt least one Driver or Pedestrian with Drugs reported or suspected \tNUMBER \nThis is a flag that defines whether the crash involved a driver or pedestrian was suspected of using drugs or was actually tested and had drugs in their system.  If a driver or pedestrian is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nDRUGGED_DRIVER \tAt least one Driver with Drugs reported or suspected \tNUMBER \nThis flag is similar to drug_related, but it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or was actually tested and had drugs in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nILLEGAL_DRUG_RELATED \tAt Least 1 Driver or Pedestrian had reported or suspected Illegal Drug Use \tNUMBER \nThis flag is similar to drug_related, but it only applies to illegal drugs.  It defines whether the crash involved a driver or pedestrian suspected of using illegal drugs.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n\nIMPAIRED_DRIVER \tAt least One Driver was Impaired by Drugs or Alcohol \tNUMBER \nThis flag is similar to drug_related, but it includes both alcohol and drugs and it only applies to drivers.  It defines whether the crash involved a driver suspected of using drugs or alcohol or was actually tested and had drugs or alcohol in their system.  If a driver is suspected and were tested, but the test results show no drugs, this situation would not be included.\n* For additional information please review the Crash Data Information pdf attachment in the About This Dataset section of the Primer on this dataset.",
+      "url": "https://data.cdc.gov/d/dc5b-gebx",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2025-08-12",
+      "document_type": "government_publication",
+      "dataset_id": "dc5b-gebx",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 1
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "2025 NTD Annual Data - Revenue Sources",
+      "snippet": "The Revenue Sources dataset details sources of revenue for public transit service as reported to the National Transit Database (NTD) by each public transit agency in the 2025 report year.\n\nThis file is also published at https://www.transit.dot.gov/ntd/ntd-data, under the Product Type of \"Annual Database (Excel).\" Equivalent datasets from 2018 through 2024 can also be found using that link.\n\nIf you have any other questions about this table, please contact the NTD Help Desk at NTDHelp@dot.gov.",
+      "full_text": "The Revenue Sources dataset details sources of revenue for public transit service as reported to the National Transit Database (NTD) by each public transit agency in the 2025 report year.\n\nThis file is also published at https://www.transit.dot.gov/ntd/ntd-data, under the Product Type of \"Annual Database (Excel).\" Equivalent datasets from 2018 through 2024 can also be found using that link.\n\nIf you have any other questions about this table, please contact the NTD Help Desk at NTDHelp@dot.gov.",
+      "url": "https://data.cdc.gov/d/vg59-wfc4",
+      "_adapter": "cdc",
+      "authors": [
+        "Centers for Disease Control and Prevention"
+      ],
+      "venue": "CDC Open Data",
+      "publication_date": "2026-10-14",
+      "document_type": "government_publication",
+      "dataset_id": "vg59-wfc4",
+      "retrieval_method": "cdc_open_data_search",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "cdc",
+          "rank": 2
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Safety and Health on Bridge Repair, Renovation and Demolition Projects",
+      "snippet": "ROSA P serves as an archival repository of USDOT-published products including scientific findings, journal articles, guidelines, recommendations, or other information authored or co-authored by USDOT or funded partners. As a repository, ROSA P retains documents in their original published format to ensure public access to scientific information.",
+      "full_text": "ROSA P serves as an archival repository of USDOT-published products including scientific findings, journal articles, guidelines, recommendations, or other information authored or co-authored by USDOT or funded partners. As a repository, ROSA P retains documents in their original published format to ensure public access to scientific information.",
+      "url": "https://openalex.org/W3198795326",
+      "_adapter": "openalex",
+      "authors": [
+        "Ken Hoffner"
+      ],
+      "venue": "ROSA P",
+      "publication_date": "2016",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "bridge repair",
+        "bridge renovation",
+        "bridge demolition",
+        "occupational safety",
+        "employee health",
+        "construction safety",
+        "highway bridges",
+        "Occupational Health and Safety Research",
+        "Construction Engineering and Safety",
+        "Occupational Health and Safety in Workplaces"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 0
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Laboratory Testing of High Performance Repair Materials for Pavements and Bridge Decks",
+      "snippet": "Because of numerous freezing and thawing cycles happening during the year in the state of Ohio, pavement partial-depth patching has become a common maintenance activity in this state. The Ohio Department of Transportation (ODOT) has a need for durable, more permanent high performing pavement and bridge deck materials that allow for a faster repair and for user safety. However, new or proprietary products are difficult to specify unless incorporated into a construction project for research purposes or procurement of the product complies with the ODOT's direct purchasing requirements. This resea",
+      "full_text": "Because of numerous freezing and thawing cycles happening during the year in the state of Ohio, pavement partial-depth patching has become a common maintenance activity in this state. The Ohio Department of Transportation (ODOT) has a need for durable, more permanent high performing pavement and bridge deck materials that allow for a faster repair and for user safety. However, new or proprietary products are difficult to specify unless incorporated into a construction project for research purposes or procurement of the product complies with the ODOT's direct purchasing requirements. This research project was conducted in three main phases, literature review and selecting the proper materials, field patching and inspection of the materials, and laboratory testing of the materials to compare the results to the field inspections. All these phases were conducted in order to specify for use in future ODOT construction, based on the field and laboratory performances of the products. As the last phase of this research project, this thesis investigates the properties and performance of the selected products used for partial-depth repair of concrete pavement in a laboratory. The materials were tested for freeze-thaw, modulus of elasticity, strength, shrinkage, ultrasonic pulse velocity, mass change, and scaling damage to quantify their characteristics relative to those products known to work well. The objective of this study was to document the investigation of the lab testing of selected repair materials for partial-depth repair. The investigation determined the acceptable laboratory tests for comparative analysis of existing repair materials. Eventually, the investigated materials were ranked based on their overall performance considering economic aspect and their laboratory and field performances",
+      "url": "https://openalex.org/W2346410611",
+      "_adapter": "openalex",
+      "authors": [
+        "Kamran Amini"
+      ],
+      "venue": "EngagedScholarship @ Cleveland State University (Cleveland State University)",
+      "publication_date": "2015",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "subject_terms": [
+        "concrete pavement repair",
+        "bridge deck repair",
+        "freeze-thaw resistance",
+        "elastic modulus",
+        "compressive strength",
+        "shrinkage",
+        "ultrasonic pulse velocity",
+        "mass change",
+        "material specifications",
+        "Ohio Department of Transportation",
+        "Geotechnical and construction materials studies",
+        "Civil and Structural Engineering Research",
+        "Asphalt Pavement Performance Evaluation"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 1
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Responsibility, repair and care in Sierra Leone's health system",
+      "snippet": "Central to the workings of a hospital are the technical and bureaucratic systems that ensure the effective coordination of information and biological materials of patients across time and space. In this paper, which is based on ethnographic research in a public referral hospital in Freetown, Sierra Leone, conducted between October 2018 and September 2019, we adopt a patient pathway approach to examine moments of breakdown and repair in the coordination of patient care. Through the in-depth analysis of a single patient pathway through the hospital, we show how coordination work depends on frequ",
+      "full_text": "Central to the workings of a hospital are the technical and bureaucratic systems that ensure the effective coordination of information and biological materials of patients across time and space. In this paper, which is based on ethnographic research in a public referral hospital in Freetown, Sierra Leone, conducted between October 2018 and September 2019, we adopt a patient pathway approach to examine moments of breakdown and repair in the coordination of patient care. Through the in-depth analysis of a single patient pathway through the hospital, we show how coordination work depends on frequent small acts of intervention and improvisation by multiple people across the pathway, including doctors, managers, nurses, patients and their relatives. We argue that such interventions depend on the individualisation of responsibility for 'making the system work' and are best conceptualised as acts of temporary repair and care for the health system itself. Examining how responsibility for the repair of the system is distributed and valued, both within the hospital and in terms of broader structures of health funding and policy, we argue, is essential to developing more sustainable systems for repair.",
+      "url": "https://openalex.org/W3184900506",
+      "_adapter": "openalex",
+      "authors": [
+        "Eva Vernooij",
+        "Francess Koker",
+        "Alice Street"
+      ],
+      "venue": "Social Science & Medicine",
+      "publication_date": "2021",
+      "doi": "10.1016/j.socscimed.2021.114260",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "care pathways",
+        "hospital care coordination",
+        "temporary repair",
+        "improvisation",
+        "public referral hospitals",
+        "Freetown",
+        "health system sustainability",
+        "distribution of responsibility",
+        "Healthcare Systems and Reforms",
+        "Healthcare Systems and Practices",
+        "Health Services Management and Policy"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 5
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Oral Cancer",
+      "snippet": "Oral cancer is a significant public health challenge globally. Although the oral cavity is easily accessible, early diagnosis remains slow compared to the enhanced detection of cancers of the breast, colon, prostate, and melanoma. As a result, the mortality rate from oral cancer for the past four decades has remained high at over 50% in spite of advances in treatment modalities. This contrasts with considerable decrease in mortality rates for cancers of the breast, colon, prostate, and melanoma during the same period. This book attempts to provide a reference-friendly update on the etiologic/r",
+      "full_text": "Oral cancer is a significant public health challenge globally. Although the oral cavity is easily accessible, early diagnosis remains slow compared to the enhanced detection of cancers of the breast, colon, prostate, and melanoma. As a result, the mortality rate from oral cancer for the past four decades has remained high at over 50% in spite of advances in treatment modalities. This contrasts with considerable decrease in mortality rates for cancers of the breast, colon, prostate, and melanoma during the same period. This book attempts to provide a reference-friendly update on the etiologic/risk factors, current clinical diagnostic tools, management philosophies, molecular biomarkers, and progression indicators of oral cancer.",
+      "url": "https://openalex.org/W4231538111",
+      "_adapter": "openalex",
+      "authors": [
+        "Kalu U.E. Ogbureke"
+      ],
+      "venue": "InTech eBooks",
+      "publication_date": "2012",
+      "doi": "10.5772/1260",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "subject_terms": [
+        "oral cancer",
+        "early diagnosis",
+        "cancer mortality",
+        "etiology",
+        "risk factors",
+        "diagnosis",
+        "cancer management",
+        "molecular biomarkers",
+        "disease progression",
+        "Head and Neck Cancer Studies",
+        "Oral Health Pathology and Treatment",
+        "Oral health in cancer treatment"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "openalex",
+          "rank": 7
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "NADPH oxidases: redox regulation of cell homeostasis and disease.",
+      "snippet": "The redox signaling network in mammals has garnered enormous interest and taken on major biological significance in recent years as the scope of NADPH oxidases (NOXs) as regulators of physiological signaling and cellular degeneration has grown exponentially. All NOX isoforms have in common the capacity to generate reactive oxygen species (ROS) superoxide anion (O<sub>2</sub><sup>•-</sup>) and/or hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>). A baseline, normal level of ROS formation supports a wide range of processes under physiological conditions. A disruption in redox balance caused by eith",
+      "full_text": "The redox signaling network in mammals has garnered enormous interest and taken on major biological significance in recent years as the scope of NADPH oxidases (NOXs) as regulators of physiological signaling and cellular degeneration has grown exponentially. All NOX isoforms have in common the capacity to generate reactive oxygen species (ROS) superoxide anion (O<sub>2</sub><sup>•-</sup>) and/or hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>). A baseline, normal level of ROS formation supports a wide range of processes under physiological conditions. A disruption in redox balance caused by either the suppression or \"super\" induction of NOX off balance with antioxidant systems is associated with myriad diseases and cell/tissue damage. Over the past two to three decades, our understanding of NOXs has progressed from almost entirely a phagocyte-, antimicrobial-centered perspective to that of a family of enzymes that is vital to broad cellular function and organismal homeostasis. It is becoming increasingly evident that highly regulated, targeted oxidative protein modifications are elicited in a spatiotemporal manner and initiated at cell membranes in humans by seven NOX isoforms [NOXs 1, 2, 3, 4, 5 and dual oxidases (DUOXs) 1 and 2]. In a sense, this renders NOX-ROS signaling akin to that of other second messenger systems involving localized Ca<sup>2+</sup> dynamics and tyrosine kinase transactivation. Accordingly, the study of ROS compartmentalization in subcellular organelles has been shown to be crucial to elucidating their role in cell phenotype modulation under physiological and pathophysiological conditions. The NOXs are as distinct in their distribution and activation as they are in their cellular functions, ranging from host defense, second messenger posttranslational modifications (PTMs) to transcriptional, epigenetic, and (de)differentiating effects. This review integrates past knowledge in the field with new focus areas on the leading edge of NOX-centered ROS signaling, including how a new wave of structural information provides insights for NOX biology and targeted therapies.",
+      "url": "https://doi.org/10.1152/physrev.00034.2023",
+      "_adapter": "europe_pmc",
+      "authors": [
+        "Kračun D",
+        "Lopes LR",
+        "Cifuentes-Pagano E",
+        "Pagano PJ"
+      ],
+      "venue": "Europe PMC",
+      "publication_date": "2025-01-15",
+      "doi": "10.1152/physrev.00034.2023",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": false,
+      "document_type": "journal_abstract",
+      "pmid": "39814410",
+      "subject_terms": [
+        "Physiology",
+        "Disease",
+        "NADPH oxidase",
+        "Nox",
+        "Redox Signaling",
+        "Animals",
+        "Humans",
+        "Reactive Oxygen Species",
+        "Signal Transduction",
+        "Oxidation-Reduction",
+        "Homeostasis",
+        "NADPH Oxidases"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 3
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "EACR 2025 Congress: Innovative Cancer Science, 16-19 June 2025.",
+      "snippet": "Abstracts submitted to the 'EACR 2025 Congress: Innovative Cancer Science', from 16-19 June 2025 and accepted by the Congress Organising Committee are published in this Supplement of Molecular Oncology, an affiliated journal of the European Association for Cancer Research (EACR).",
+      "full_text": "Abstracts submitted to the 'EACR 2025 Congress: Innovative Cancer Science', from 16-19 June 2025 and accepted by the Congress Organising Committee are published in this Supplement of Molecular Oncology, an affiliated journal of the European Association for Cancer Research (EACR).",
+      "url": "https://doi.org/10.1002/1878-0261.70070",
+      "_adapter": "europe_pmc",
+      "authors": [],
+      "venue": "Europe PMC",
+      "publication_date": "2025-06-01",
+      "doi": "10.1002/1878-0261.70070",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": true,
+      "document_type": "journal_abstract",
+      "pmid": "40498965",
+      "subject_terms": [
+        "Animals",
+        "Humans",
+        "Neoplasms",
+        "Medical Oncology"
+      ],
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "europe_pmc",
+          "rank": 6
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Performance Evaluation and Maintenance of Concrete Bridges in Cold Regions",
+      "snippet": "Performance Evaluation and Maintenance of Concrete Bridges in Cold Regions",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51682367",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "publication_date": "2011",
+      "doi": "10.14359/51682367",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 2,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Laboratory Investigations on the Repair of GFRP-Reinforced Concrete Bridge deck Slabs",
+      "snippet": "Laboratory Investigations on the Repair of GFRP-Reinforced Concrete Bridge deck Slabs",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51682376",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "publication_date": "2011",
+      "doi": "10.14359/51682376",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 3,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Repair and Protection of Reinforced Concrete Bridges",
+      "snippet": "Repair and Protection of Reinforced Concrete Bridges",
+      "full_text": null,
+      "url": "https://doi.org/10.4324/9780203497791-7",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "Concrete Bridge Engineering",
+      "publication_date": "1987",
+      "doi": "10.4324/9780203497791-7",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 4,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "Case Study in the Evaluation and Repair of ASR Deterioration in Concrete Bridge Beams",
+      "snippet": "Case Study in the Evaluation and Repair of ASR Deterioration in Concrete Bridge Beams",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51682375",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "publication_date": "2011",
+      "doi": "10.14359/51682375",
+      "peer_reviewed": true,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 6,
+          "route_added": true
+        }
+      ],
+      "label": "relevant",
+      "label_source": "model"
+    },
+    {
+      "title": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "snippet": "SP-277: Recent Advances in Maintenance and Repair of Concrete Bridges",
+      "full_text": null,
+      "url": "https://doi.org/10.14359/51682324",
+      "_adapter": "crossref",
+      "authors": [],
+      "venue": null,
+      "publication_date": "2011",
+      "doi": "10.14359/51682324",
+      "peer_reviewed": false,
+      "preprint": false,
+      "open_access": null,
+      "document_type": "journal_abstract",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "crossref",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "partial",
+      "label_source": "model"
+    },
+    {
+      "title": "Metalens stereoscopic optical palpation for imaging cancer mechanics",
+      "snippet": "Accurate intraoperative margin assessment is critical for complete resection of solid tumours. However, surgeons routinely rely on manual palpation, which is highly subjective and fundamentally limited by poor spatial resolution, and pre-operative imaging lacks real-time feedback. While emerging optical elastography techniques offer quantitative mechanical contrast, their reliance on bulky optical components necessitates cumbersome alignment and hinders integration into miniaturised surgical instruments. Here, we report metalens stereoscopic optical palpation (MSOP), a nanophotonic imaging pla",
+      "full_text": "Accurate intraoperative margin assessment is critical for complete resection of solid tumours. However, surgeons routinely rely on manual palpation, which is highly subjective and fundamentally limited by poor spatial resolution, and pre-operative imaging lacks real-time feedback. While emerging optical elastography techniques offer quantitative mechanical contrast, their reliance on bulky optical components necessitates cumbersome alignment and hinders integration into miniaturised surgical instruments. Here, we report metalens stereoscopic optical palpation (MSOP), a nanophotonic imaging platform leveraging a binocular metalens integrated with a single CMOS sensor to achieve high-fidelity, self-aligned elastography. By replacing complex bulk optics with a compact stereoscopic architecture, MSOP enables robust, high-contrast mapping of tissue surface stress. Following validation in heterogeneous silicone phantoms, we demonstrate MSOP's translational potential by characterising the mechanical signatures of malignancies in fresh mouse pancreatic cancer models, as well as excised human breast and liver specimens. By providing reliable, label-free mechanical contrast across diverse oncological landscapes, MSOP offers a compact tool for precise intraoperative margin delineation to reduce re-excision rates and improve surgical outcomes.",
+      "url": "https://arxiv.org/abs/2608.24305v1",
+      "_adapter": "arxiv",
+      "authors": [
+        "Haoyi Yu",
+        "Rhys Jones",
+        "Chi Li",
+        "Bo He",
+        "Renate Zilkens",
+        "Louise N. Winteringham",
+        "Laura Gale",
+        "Mireille Hardie",
+        "Fiona Bellamy",
+        "Saud Hamza",
+        "Christobel M. Saunders",
+        "Liver Cancer Collaborative",
+        "Stefan A. Maier",
+        "Brendan F. Kennedy",
+        "Haoran Ren",
+        "Qi Fang"
+      ],
+      "venue": "arXiv",
+      "publication_date": "2026-08-25",
+      "doi": null,
+      "peer_reviewed": false,
+      "preprint": true,
+      "open_access": true,
+      "document_type": "preprint",
+      "arxiv_id": "2608.24305v1",
+      "retrieved": [
+        {
+          "query": "topic",
+          "adapter": "arxiv",
+          "rank": 7,
+          "route_added": true
+        }
+      ],
+      "label": "irrelevant",
+      "label_source": "model"
     }
   ],
-  "routes_added_at": "2026-12-07T15:16:11+0100"
+  "routes_added_at": "2026-12-07T15:16:11+0100",
+  "topic": {
+    "query": "causes concrete cancer old bridges repair stop returning",
+    "keyword_query": "causes concrete cancer old bridges repair stop returning",
+    "subject": [
+      "causes",
+      "concrete",
+      "cancer",
+      "old",
+      "bridges"
+    ],
+    "facet": [
+      "repair",
+      "stop",
+      "returning"
+    ],
+    "captured_at": "2026-12-08T06:40:57Z"
+  }
 }
